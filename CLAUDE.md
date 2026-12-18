@@ -131,7 +131,8 @@ Only 32 of the 88 program names appear in all eight years. Some changes are spel
 
 - **Python 3.14 or later** for the data pipeline. Use the virtual environment in `.venv/`. Packages are listed in `requirements.txt`.
 - **TypeScript** for anything on the web, later.
-- Reading PDF pages needs poppler (`brew install poppler`).
+- Reading PDF pages needs poppler (`brew install poppler`). To get or search their text without it, use `ai-scripts/pdf_text.js`.
+- **`ai-scripts/`** holds small reusable lookup and checking tools. Look there before writing a new one.
 
 ```sh
 # Set up
@@ -150,4 +151,4 @@ python3 -m venv .venv
 - The main branch is `main`.
 - PDFs are ignored, so a fresh clone won't have them. They need their own backup.
 - Everything stays in this one repository.
-- Don't commit or push without Henrik's OK.
+- Don't commit or push without Henrik's OK. "Dev update" from Henrik means commit and push everything waiting.

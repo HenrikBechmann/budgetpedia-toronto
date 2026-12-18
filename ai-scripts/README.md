@@ -1,0 +1,13 @@
+# AI scripts
+
+Small tools Claude uses for looking things up and checking work. They only read files and print results. The pipeline that produces the data is in `scripts/` and doesn't depend on anything here.
+
+| Script | What it does |
+|---|---|
+| `pdf_text.js` | Shows or searches the text of a PDF, by PDF page number. Needs macOS, but not poppler. |
+| `check_rows.py` | Compares every row in `working/` and `output/` with the City's workbooks. |
+
+How to run each one is at the top of its file.
+
+- Add a script here when a second session would want it. One-off scripts stay in the session's scratch folder.
+- Reviewers should still write their own code to recompute totals. A shared script can share a mistake.

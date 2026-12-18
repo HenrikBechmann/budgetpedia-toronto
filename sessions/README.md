@@ -20,6 +20,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | **run the next pbrief** / **run the next cbrief** | Takes the first brief of that kind in the queue that isn't waiting, or the one Henrik names. Sets it to `running`, does the work, adds the Report and updates the queue. |
 | **review the current cbrief** | In a fresh session, adds the Review to the coding brief most recently finished. |
 | **open the agenda** | Starts a planning session. Reads `agenda.md`, brings Henrik the open questions with recommendations, turns settled items into briefs, and trims the list. |
+| **dev update** | Henrik's OK to commit and push everything waiting. First look at what's there: leave out, and mention, anything unfinished or belonging to a session that's still running. |
 | **create a brief for …** | Writes the brief and adds it to the queue. Doesn't run it. |
 
 ## Rules

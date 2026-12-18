@@ -35,6 +35,7 @@ The proposed approach is to leave the City's original figures untouched and reco
 | `scripts/` | The scripts that create the CSVs and the restated budgets |
 | `notes/` | Project notes and background |
 | `sessions/` | Planning and coding briefs, with review notes |
+| `ai-scripts/` | Small tools for looking things up and checking work |
 | `CLAUDE.md` | Working rules, file layout and the full list of known data problems |
 
 The spreadsheets are in `data/summary by category/source/`.

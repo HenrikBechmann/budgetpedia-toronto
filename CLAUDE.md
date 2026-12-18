@@ -6,7 +6,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** the workbooks are exported to yearly CSVs in `working/`. The 2026 journal entries and classifications are approved in `mappings/`, but no code applies them yet. The `prepare-budget-year` skill is a draft.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026 is normalized in `output/` but not independently reviewed. The `prepare-budget-year` skill is a draft, not yet tested on another year.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 
@@ -43,6 +43,10 @@ Skills start from Henrik's own method. When Henrik corrects a result, add the ge
 - Say "approved budget", not "spending", for the workbook figures. They are budgets, not actuals.
 - Separate what the files show from guesses about why.
 
+## Notes for outside readers
+
+Each restated year gets a page in `docs/`, such as `docs/2026-budget-restated.md`. Expect skeptical readers. Use plain language, give the evidence for every change, separate estimates from facts, list the weak points, and explain how to check the figures. Update the page whenever the mappings or output change.
+
 ## Data layers
 
 | Folder | Contents | Changed by |
@@ -50,7 +54,9 @@ Skills start from Henrik's own method. When Henrik corrects a result, add the ge
 | `data/` | The City's original files | Nobody |
 | `working/` | One CSV per year: rows and labels exactly as published, plus year, source file, sheet and row number | `scripts/export_working.py` only |
 | `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source | Henrik, or Claude with Henrik's approval |
-| `output/` (not created yet) | The combined dataset, original and corrected values side by side | Scripts only |
+| `output/` | Normalized budgets by year, original and adjusted values side by side. Later, the combined dataset | Scripts only |
+
+Every file in `output/` ends with a `produced_on` column, the date that version was produced. It changes only when the contents change.
 
 Never hand-edit `working/`; it is overwritten on every export. It keeps the defects listed below, including the 2021 filler rows. Only completely blank rows are skipped (200 in 2022, 1,372 in 2024).
 
@@ -100,7 +106,7 @@ From 2022 on, the whole gap sits in three rate-supported programs: Toronto Water
 
 ### Workbook totals don't match the budget books
 
-The books give these tax and rate supported totals, in $ billions: 13.47 (2019), 13.5 (2020), 14.02, 14.99, 16.17, 17.12, 18.8, 18.9 (2026). Workbook revenues are higher every year, by about 0.6% in 2019 and 2–2.5% in 2024–2026. The reason is unknown. Resolve or disclose this before publishing totals.
+The books give these tax and rate supported totals, in $ billions: 13.47 (2019), 13.5 (2020), 14.02, 14.99, 16.17, 17.12, 18.8, 18.9 (2026). Workbook revenues are higher every year, by about 0.6% in 2019 and 2–2.5% in 2024–2026. For 2026 the reason is known: the book's gross total (18,863,701 thousand, PDF p. 269) leaves out the special levies (458,754 thousand, p. 263). Together they equal the workbook's revenues to the thousand. The other years haven't been checked. Resolve or disclose them before publishing totals.
 
 ### Categories change
 
@@ -134,6 +140,9 @@ python3 -m venv .venv
 
 # Rebuild working/ from the workbooks
 .venv/bin/python scripts/export_working.py
+
+# Apply a year's approved mappings and rebuild its files in output/
+.venv/bin/python scripts/normalize_year.py 2026
 ```
 
 ## Git

@@ -69,7 +69,7 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - Inter-divisional recoveries become negative expenses. They must net to zero city-wide against the charges. They don't net to zero within a program, so keep them visible there.
 - Recoveries from capital become negative expenses. The City does this itself in 2026 (`Contra-Cap` items). Earlier files show them as revenue under `Transfers From Capital` or `xTransfers From Capital`, so they need a rule.
 - Other recoveries and supplier discounts become negative expenses.
-- Fee rebates and refunds become negative revenue.
+- Fee rebates and refunds become negative revenue. So do tax write-offs, because that tax is never collected.
 
 Check the labels on both sides. The City may already post an offset correctly, and it may change a label or a side between years.
 
@@ -85,6 +85,7 @@ Report the numbers, not just "passed".
 | Each rate-supported program after its entry | Exactly zero |
 | Inter-divisional charges plus recoveries | Zero |
 | Surpluses, capital from current and net debt charges | Match the budget book |
+| Total revenues | Match the budget book's gross total plus the special levies it excludes (2026: PDF pp. 269 and 263) |
 | Offsets | Change revenues and expenses equally, and leave the surplus alone |
 
 **A zero balance doesn't prove the classifications are right.** A misclassified row still sums to zero. Compare with the budget book wherever it has a matching figure.
@@ -92,6 +93,10 @@ Report the numbers, not just "passed".
 ### 6. Bring it to Henrik
 
 Show the short statement, what differs from the previous year, and each open question with a recommendation. Wait for approval before any code applies the entries.
+
+### 7. Explain it
+
+Once the approved entries are applied with `scripts/normalize_year.py`, write `docs/{year}-budget-restated.md` for outside readers, some of them skeptical. Use the 2026 page as the model. Take every figure from `output/`, and say plainly what is estimated, what is uncertain and what hasn't been reviewed.
 
 ## Stop and ask when
 

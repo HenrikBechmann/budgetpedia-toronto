@@ -2,7 +2,9 @@
 
 Budgetpedia Toronto is building a consistent, traceable dataset of the City of Toronto's approved operating budgets, so that journalists, advocates and residents can compare them from year to year.
 
-**Status:** early. The City's spreadsheets have been exported to one CSV per year. There is no combined dataset yet.
+**Status:** early. The City's spreadsheets have been exported to one CSV per year, and the 2026 budget has been restated as a first trial. There is no combined dataset yet.
+
+**Start here:** [Toronto's 2026 operating budget, restated](docs/2026-budget-restated.md) explains what was changed, the evidence and the weak points.
 
 ## Why this is needed
 
@@ -27,7 +29,10 @@ The proposed approach is to leave the City's original figures untouched and reco
 | `data/` | Source files from the City of Toronto |
 | `data/MANIFEST.sha256` | Checksums for all source files |
 | `working/` | One CSV per year, with rows and labels exactly as published and the source row number added |
-| `scripts/` | The script that creates the CSVs |
+| `mappings/` | Every approved change, with its reason and source |
+| `output/` | Restated budgets, with the City's original values alongside |
+| `docs/` | Plain-language explanations of the restated figures |
+| `scripts/` | The scripts that create the CSVs and the restated budgets |
 | `notes/` | Project notes and background |
 | `sessions/` | Planning and coding briefs, with review notes |
 | `CLAUDE.md` | Working rules, file layout and the full list of known data problems |
@@ -38,4 +43,4 @@ The budget books, annual financial reports and council agenda items are PDFs, ab
 
 ## Using the figures
 
-These are approved budgets, not actual spending. Before comparing years or quoting totals, read "Known problems" in [CLAUDE.md](CLAUDE.md). In particular, the spreadsheet totals don't match the totals in the City's budget books, and the reason is not yet known.
+These are approved budgets, not actual spending. Before comparing years or quoting totals, read "Known problems" in [CLAUDE.md](CLAUDE.md). In particular, the spreadsheet totals don't match the totals in the City's budget books. The reason is known for 2026, but the other years haven't been checked.

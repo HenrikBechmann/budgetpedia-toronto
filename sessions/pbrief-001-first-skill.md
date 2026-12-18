@@ -48,7 +48,7 @@ depends_on: none
 
 **2026-12-18:** Henrik approved the 2026 journal entries (J01–J04) and classification rules (C01–C12, D01, D02) as written: "I approve the mappings". The files were then renamed without `.proposed`.
 
-Not changed by this approval: tax write-offs stay as expenses. Claude had recommended moving them to offsets, but the approved rules don't do that. Open until Henrik decides.
+**2026-12-18, later:** Henrik asked to "offset the tax write-offs" ($33.3M, 2 rows). Added as rule C13. The figures in the Report below were calculated before this change.
 
 ## Report
 

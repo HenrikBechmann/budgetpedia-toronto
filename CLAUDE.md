@@ -3,8 +3,22 @@
 Turns the City of Toronto's published budget files (2019–2026) into one consistent, documented dataset.
 
 - **First deliverable:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
-- **Audience:** journalists and advocates. They need figures they can trace, cite and download.
+- **Later:** a dashboard for exploring the data, in this same repository.
+- **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
 - **Status:** source data only. There is no pipeline code yet.
+
+Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
+
+## Workflow
+
+1. **Plan:** compare the structures of the years in question and propose mappings, each with a reason and source.
+2. **Approve:** Henrik approves or corrects the mappings. Don't write mapping or combining code before this. A wrong mapping can still reconcile perfectly.
+3. **Code:** write the scripts that clean, map and combine the data.
+4. **Review:** in a fresh session, with only the original files, the approved mappings and the output, recompute the totals. Look for dropped rows, double counting and unexplained jumps.
+
+Planning and coding briefs go in `sessions/`, with review notes alongside the coding briefs.
+
+Don't use mappings from the original Budgetpedia site for now. Work from the City's files.
 
 ## Rules for working with the data
 
@@ -12,7 +26,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - Every output row must trace back to its source file, sheet and row number.
 - Keep the City's original labels next to any standardized ones.
 - Never drop, merge or adjust rows silently. Report counts and dollar totals before and after each step.
-- A name mapping is a judgement. Record the evidence for it, and separate pure renames ("&" to "and") from reorganizations, where the program's scope may have changed. Ask when unsure.
+- A name mapping is a judgement. Keep mappings in their own table, not in code. Record the reason and source for each, and separate pure renames ("&" to "and") from reorganizations, where the program's scope may have changed. Ask when unsure.
 - Cite PDFs by file name and PDF page number.
 - Say "approved budget", not "spending", for the workbook figures. They are budgets, not actuals.
 - Separate what the files show from guesses about why.
@@ -94,4 +108,5 @@ Add the setup, run and test commands here once they exist.
 
 - The main branch is `main`.
 - PDFs are ignored, so a fresh clone won't have them. They need their own backup.
-- Don't commit or push unless asked.
+- Everything stays in this one repository.
+- Don't commit or push without Henrik's OK.

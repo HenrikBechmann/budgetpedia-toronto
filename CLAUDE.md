@@ -1,0 +1,97 @@
+# Budgetpedia Toronto
+
+Turns the City of Toronto's published budget files (2019–2026) into one consistent, documented dataset.
+
+- **First deliverable:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
+- **Audience:** journalists and advocates. They need figures they can trace, cite and download.
+- **Status:** source data only. There is no pipeline code yet.
+
+## Rules for working with the data
+
+- Never edit, rename or re-save anything under `data/`. Corrections belong in code or mapping files.
+- Every output row must trace back to its source file, sheet and row number.
+- Keep the City's original labels next to any standardized ones.
+- Never drop, merge or adjust rows silently. Report counts and dollar totals before and after each step.
+- A name mapping is a judgement. Record the evidence for it, and separate pure renames ("&" to "and") from reorganizations, where the program's scope may have changed. Ask when unsure.
+- Cite PDFs by file name and PDF page number.
+- Say "approved budget", not "spending", for the workbook figures. They are budgets, not actuals.
+- Separate what the files show from guesses about why.
+
+## Source data
+
+| Folder in `data/` | Contents | In git |
+|---|---|---|
+| `summary by category/source/` | 8 operating budget workbooks, 2019–2026 | Yes |
+| `budget books/` | 8 budget summary PDFs, 2019–2026 | No |
+| `financial reports/` | 6 annual financial report PDFs, 2020–2025 (no 2019) | No |
+| `budget agendas/` | 27 council agenda item PDFs, 2019–2026 | No |
+| `operating budget variances/`, `capital budget variances/`, `reserve reports/` | Empty so far | – |
+
+File names start with the year. All the PDFs have extractable text, so they don't need OCR.
+
+`data/MANIFEST.sha256` has a checksum for every workbook and PDF. Run these from the project root:
+
+```sh
+# Check the files
+shasum -a 256 -c data/MANIFEST.sha256
+
+# Rebuild after adding files
+find data -type f \( -name '*.pdf' -o -name '*.xlsx' \) -print0 | sort -z | xargs -0 shasum -a 256 > data/MANIFEST.sha256
+```
+
+## Workbook layout
+
+Read only the main sheet: `2019`, `open data` (2020), `2021`, and `Open Data` (2022–2026). The 2019, 2021, 2022 and 2023 files also have hidden sheets. In 2019, some of those carry a Cluster column that the main sheet lacks.
+
+The columns are the same every year: Program, Service, Activity, Expense/Revenue, Category Name, Sub-Category Name, Commitment item, and the amount, whose header is the year.
+
+Amounts are in dollars. Expenses are positive and revenues negative, so a balanced budget sums to zero. Negative expense rows do occur (gapping, for example) and are not errors in themselves.
+
+## Known problems
+
+### Totals are not comparable across 2021/2022
+
+| $ millions | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|
+| Expenses | 13,553.6 | 13,672.5 | 14,205.1 | 14,225.1 | 15,431.1 | 16,386.5 | 18,131.3 | 18,143.5 |
+| Revenues | 13,553.6 | 13,672.5 | 14,205.1 | 15,228.4 | 16,468.0 | 17,474.3 | 19,273.6 | 19,322.5 |
+| Revenues minus expenses | 0.0 | 0.0 | 0.0 | 1,003.4 | 1,036.8 | 1,087.8 | 1,142.2 | 1,179.0 |
+
+From 2022 on, the whole gap sits in three rate-supported programs: Toronto Water (94–97% of it), Solid Waste Management Services and Toronto Parking Authority. All other programs together still balance. Toronto Water's contributions to reserves fall from $957M in 2021 to $12M in 2022, which suggests that those contributions were left out of the later files. That cause is not confirmed.
+
+### Workbook totals don't match the budget books
+
+The books give these tax and rate supported totals, in $ billions: 13.47 (2019), 13.5 (2020), 14.02, 14.99, 16.17, 17.12, 18.8, 18.9 (2026). Workbook revenues are higher every year, by about 0.6% in 2019 and 2–2.5% in 2024–2026. The reason is unknown. Resolve or disclose this before publishing totals.
+
+### Categories change
+
+- `Salaries And Benefits` (2019–2020) becomes `Salaries` and `Benefits` from 2021.
+- `Licences & Permits Revenue`, `Other Subsidies` and `Sundry and Other Revenues` appear only in 2019–2020. `Other Revenue` starts in 2021.
+- 2021 has no `Inter-Divisional Charges` or `Inter-Divisional Recoveries`. Every other year has both.
+- `Transfers From Capital` is spelled `xTransfers From Capital` in 2025 and is absent in 2026.
+- `Contribution To Capital` falls from about $345M in 2023 to under $2M from 2024.
+
+### Names change
+
+Only 32 of the 88 program names appear in all eight years. Some changes are spelling, such as `Fire Services` to `Toronto Fire Services`. Others are reorganizations, such as `Parks, Forestry & Recreation`, then `Parks, Recreation and Forestry` (2025), then `Parks and Recreation` plus `Environment, Climate and Forestry` (2026). Commitment items vary most: 180 of about 1,250 labels appear in every year.
+
+### Row-level defects
+
+- 2021: 3,689 filler rows with `0` in every column, starting at row 17129.
+- 2024: row 19958 is blank except for spaces in column I. 2025 also has stray spaces in column I on row 19958, but that row holds real data.
+- 2022–2026: about 1,100–1,300 rows a year repeat another row's seven labels. Sum them; don't deduplicate.
+- 2019–2023: about 170 rows a year have leading or trailing spaces in a label.
+
+## Tools
+
+- **Python 3.14 or later** for the data pipeline. Use a virtual environment in `.venv/`. Reading `.xlsx` with pandas also needs `openpyxl`.
+- **TypeScript** for anything on the web, later.
+- Reading PDF pages needs poppler (`brew install poppler`).
+
+Add the setup, run and test commands here once they exist.
+
+## Git
+
+- The main branch is `main`.
+- PDFs are ignored, so a fresh clone won't have them. They need their own backup.
+- Don't commit or push unless asked.

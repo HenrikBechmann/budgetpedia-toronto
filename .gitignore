@@ -1,0 +1,27 @@
+# Source PDFs are kept out of git (about 250 MB). data/MANIFEST.sha256 lists them.
+data/**/*.pdf
+
+# macOS
+.DS_Store
+
+# Excel lock files
+~$*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# Node
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local settings and secrets
+.env
+.env.*
+!.env.example
+.claude/settings.local.json

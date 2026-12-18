@@ -1,6 +1,6 @@
 ---
 title: First skill, correct and extend one year's spreadsheet
-status: waiting (Henrik's description of the steps)
+status: done
 written: 2026-12-18
 depends_on: none
 ---
@@ -46,14 +46,36 @@ depends_on: none
 
 ## Approval
 
-_(Henrik's decision on each proposal, with the date)_
+**2026-12-18:** Henrik approved the 2026 journal entries (J01–J04) and classification rules (C01–C12, D01, D02) as written: "I approve the mappings". The files were then renamed without `.proposed`.
+
+Not changed by this approval: tax write-offs stay as expenses. Claude had recommended moving them to offsets, but the approved rules don't do that. Open until Henrik decides.
 
 ## Report
 
-- **Model and usage:** model used, `/usage` at start and end if taken
+- **Model and usage:** Opus 5.5. No `/usage` reading taken.
 - **Produced:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+  - `.claude/skills/prepare-budget-year/SKILL.md`
+  - `mappings/2026.journal-entries.csv`: 4 entries, 7 lines
+  - `mappings/2026.classification.csv`: 14 rules covering all 18,034 rows
+  - `sessions/cbrief-001-apply-journal-and-classification.md`, a draft
+- **Result as approved** (2026, $ millions, City's signs):
+
+  | | |
+  |---|---:|
+  | Revenues | −16,928.9 |
+  | Expenses | 15,826.3 |
+  | Operating surplus | −1,102.6 |
+  | Net internal transfers | 1,102.6 |
+  | Balance | 0.0 |
+
+  The exact balance is −$0.24, which is rounding in the published file.
+- **Matches with the 2026 budget book, PDF p. 263:** the Water, Waste and Parking surpluses, capital from current (96,941 thousand) and net debt charges (718,067 thousand, after reserve draws). The book's notes 1 and 2 say the surpluses are capital contributions and, for Parking, partly a dividend to the City.
+- **Open points** (each is handled in the approved rules as described):
+  1. Other Recoveries ($92.0M, 84 rows): the file shows the program but not who pays. Proposed as offsets throughout. The largest, Exhibition Place ($14.6M, Exhibitions & Events), could be outside income from event clients.
+  2. Tax write-offs ($33.3M) and tax increment grants ($41.3M, TIEGs): left as expenses. Under the discount rule they could offset tax revenue.
+  3. Contributions from local boards ($28.7M), the smaller Parking Authority payments ($5.7M) and Legal Services' "Cont From Current" ($0.8M): left as revenue. Some may be internal.
+- **Left out:** parking tag enforcement (step 5 of the method), which Henrik has put off until later.
+- **What the skill should learn:** already in the draft. The main lessons are that a zero balance doesn't prove the classifications, that the City's labels don't reliably show what is for capital, and that the City can move an offset from one side to the other between years.
 
 ## Review
 

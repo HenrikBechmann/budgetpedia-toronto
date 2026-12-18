@@ -25,3 +25,6 @@ dist/
 .env.*
 !.env.example
 .claude/settings.local.json
+
+# LibreOffice lock files
+.~lock.*#

@@ -6,7 +6,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** the workbooks are exported to yearly CSVs in `working/`. No skills, mappings or combined dataset yet.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. The 2026 journal entries and classifications are approved in `mappings/`, but no code applies them yet. The `prepare-budget-year` skill is a draft.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 
@@ -49,7 +49,7 @@ Skills start from Henrik's own method. When Henrik corrects a result, add the ge
 |---|---|---|
 | `data/` | The City's original files | Nobody |
 | `working/` | One CSV per year: rows and labels exactly as published, plus year, source file, sheet and row number | `scripts/export_working.py` only |
-| `mappings/` (not created yet) | Small CSVs of corrections and added attributes, each with a reason and source | Henrik, or Claude with Henrik's approval |
+| `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source | Henrik, or Claude with Henrik's approval |
 | `output/` (not created yet) | The combined dataset, original and corrected values side by side | Scripts only |
 
 Never hand-edit `working/`; it is overwritten on every export. It keeps the defects listed below, including the 2021 filler rows. Only completely blank rows are skipped (200 in 2022, 1,372 in 2024).
@@ -96,7 +96,7 @@ Amounts are in dollars. Expenses are positive and revenues negative, so a balanc
 | Revenues | 13,553.6 | 13,672.5 | 14,205.1 | 15,228.4 | 16,468.0 | 17,474.3 | 19,273.6 | 19,322.5 |
 | Revenues minus expenses | 0.0 | 0.0 | 0.0 | 1,003.4 | 1,036.8 | 1,087.8 | 1,142.2 | 1,179.0 |
 
-From 2022 on, the whole gap sits in three rate-supported programs: Toronto Water (94–97% of it), Solid Waste Management Services and Toronto Parking Authority. All other programs together still balance. Toronto Water's contributions to reserves fall from $957M in 2021 to $12M in 2022, which suggests that those contributions were left out of the later files. That cause is not confirmed.
+From 2022 on, the whole gap sits in three rate-supported programs: Toronto Water (94–97% of it), Solid Waste Management Services and Toronto Parking Authority. All other programs together still balance. Toronto Water's contributions to reserves fall from $957M in 2021 to $12M in 2022, which suggests that those contributions were left out of the later files. For 2026 the budget book confirms it (PDF p. 263): the same three amounts are listed as capital contributions and, for Parking, partly a dividend to the City. The other years haven't been checked.
 
 ### Workbook totals don't match the budget books
 
@@ -107,8 +107,8 @@ The books give these tax and rate supported totals, in $ billions: 13.47 (2019),
 - `Salaries And Benefits` (2019–2020) becomes `Salaries` and `Benefits` from 2021.
 - `Licences & Permits Revenue`, `Other Subsidies` and `Sundry and Other Revenues` appear only in 2019–2020. `Other Revenue` starts in 2021.
 - 2021 has no `Inter-Divisional Charges` or `Inter-Divisional Recoveries`. Every other year has both.
-- `Transfers From Capital` is spelled `xTransfers From Capital` in 2025 and is absent in 2026.
-- `Contribution To Capital` falls from about $345M in 2023 to under $2M from 2024.
+- `Transfers From Capital` is spelled `xTransfers From Capital` in 2025 ($308.6M, as revenue) and is absent in 2026. In 2026, $337.5M of capital recoveries appear as negative expenses instead (`Contra-Cap` items), so published totals for 2025 and 2026 aren't comparable.
+- `Contribution To Capital` falls from about $345M in 2023 to under $2M from 2024. Capital from current is labelled as a contribution to reserve funds instead (confirmed for 2026).
 
 ### Names change
 

@@ -1,0 +1,108 @@
+---
+name: prepare-budget-year
+description: Turn one year of the City of Toronto's operating budget (working/{year}.operating-budget.csv) into proposed journal entries and classifications for a normalized budget, where revenues less expenses less net internal transfers equals zero. Use when asked to prepare, normalize, correct or extend a budget year.
+---
+
+# Prepare a budget year
+
+Method: Henrik Bechmann. Status: draft, written from 2026 only and not yet tested on another year.
+
+## What this produces
+
+The City's file mixes outside money with money moved between the City's own pockets. This skill separates them, so that:
+
+> revenues − expenses − net internal transfers = 0
+
+The operating surplus is revenues less expenses. The net internal transfers show where that surplus goes: debt principal, capital and reserves.
+
+It writes two proposals for Henrik to approve, and no code that applies them:
+
+- `mappings/{year}.journal-entries.proposed.csv`: rows to add
+- `mappings/{year}.classification.proposed.csv`: rules that give every published row an adjusted type
+
+Once Henrik approves, rename them without `.proposed` and record the approval in the brief. Use the approved 2026 files, `mappings/2026.journal-entries.csv` and `mappings/2026.classification.csv`, as the model for columns and wording.
+
+## Ground rules
+
+- Keep the City's signs: expenses positive, revenues negative. A balanced budget sums to zero.
+- Never change a published row. Amounts change only through journal entries; meaning changes only through the added `adj_` columns.
+- Every entry and rule carries a reason, a source and a status. Mark estimates `ESTIMATE` in the reason.
+- Start labels that the City doesn't use with `(added)`.
+- Use scripts to process rows, and read summaries rather than the rows themselves.
+
+## Steps
+
+### 1. Check the file
+
+Confirm the row count and total. The year in the amount column's heading is not an amount. Check CLAUDE.md for that year's known defects, such as 2021's filler rows.
+
+### 2. Balance it
+
+1. Sum each program. Find which programs make up the gap. From 2022 on, expect Toronto Water, Solid Waste Management Services and Toronto Parking Authority.
+2. Confirm that all other programs together sum to zero, within $1. If they don't, stop and ask.
+3. Compare the three surpluses with "Non Levy Operation" in the budget book's operating budget appendix (2026: PDF p. 263).
+4. Add one balancing entry per program, posted inside that program as an internal transfer. A surplus is savings, not revenue.
+   - Water and Waste: to capital.
+   - Parking: split between the dividend paid to the City and its own capital. The dividend should equal the `Trans Fr Parking` row in Non-Program Revenues. If that row is larger than the surplus, stop and ask.
+
+Years that already balance need no entries here. Check instead how the City posted the surpluses. In 2021 it used services named "Program Admin Contribution for Surplus / Deficit".
+
+### 3. Split debt charges
+
+Interest is an expense. Principal is an internal transfer. Back out the published line, then add an interest line and a principal line. The three must sum to zero.
+
+For the ratio, use the long-term debt note in the **previous** year's annual financial report, which schedules principal and interest for the coming year. Round to a whole percent. For 2026: 58% principal, 42% interest.
+
+Use only the ratio, because the schedule's total doesn't match the budget line. If there is no report for the previous year, use 50/50 and say so.
+
+### 4. Classify every row
+
+Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first matching rule wins, and the last two rules are the defaults.
+
+**Transfers**
+- Contributions to and from reserves, and contributions to capital.
+- The Parking dividend row.
+- Flag contributions for insurance, vehicles and sick leave as `operating set-aside`. They are transfers on paper but pay for running costs.
+- Don't rely on the City's label to find money for capital. Since 2024, capital from current has been labelled as a contribution to reserve funds.
+
+**Offsets.** Foreseeable recoveries and discounts reduce the related expense or revenue. The amount and sign stay the same; only the type changes.
+- Inter-divisional recoveries become negative expenses. They must net to zero city-wide against the charges. They don't net to zero within a program, so keep them visible there.
+- Recoveries from capital become negative expenses. The City does this itself in 2026 (`Contra-Cap` items). Earlier files show them as revenue under `Transfers From Capital` or `xTransfers From Capital`, so they need a rule.
+- Other recoveries and supplier discounts become negative expenses.
+- Fee rebates and refunds become negative revenue.
+
+Check the labels on both sides. The City may already post an offset correctly, and it may change a label or a side between years.
+
+### 5. Check
+
+Report the numbers, not just "passed".
+
+| Check | Expected |
+|---|---|
+| Rows classified | Every row, once |
+| Published total plus balancing entries | Zero, within $1 |
+| Each split entry | Exactly zero |
+| Each rate-supported program after its entry | Exactly zero |
+| Inter-divisional charges plus recoveries | Zero |
+| Surpluses, capital from current and net debt charges | Match the budget book |
+| Offsets | Change revenues and expenses equally, and leave the surplus alone |
+
+**A zero balance doesn't prove the classifications are right.** A misclassified row still sums to zero. Compare with the budget book wherever it has a matching figure.
+
+### 6. Bring it to Henrik
+
+Show the short statement, what differs from the previous year, and each open question with a recommendation. Wait for approval before any code applies the entries.
+
+## Stop and ask when
+
+- the gap comes from any other program, or the rest of the City doesn't balance
+- a category or commitment item looks like a transfer or recovery but no rule covers it
+- a category that was there the year before has gone, or a new one appears
+- the budget book disagrees with the file
+- a rule from another year matches no rows, or far more or fewer dollars than it did then
+
+## Not covered yet
+
+- Parking tag enforcement as its own program. The budget book gives its total revenue and expense, but the rows haven't been identified.
+- Matching program names between years.
+- Payments between the City and its boards, other than the Parking dividend.

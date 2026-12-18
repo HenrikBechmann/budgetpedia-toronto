@@ -35,8 +35,10 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [pbrief-001](pbrief-001-first-skill.md) | First skill: correct and extend one year's spreadsheet | waiting: Henrik's description of the steps |
+| [cbrief-001](cbrief-001-apply-journal-and-classification.md) | Apply the 2026 journal entries and classifications | queued |
 
 ## Done
 
-None yet.
+| Brief | Title | Finished |
+|---|---|---|
+| [pbrief-001](pbrief-001-first-skill.md) | First skill: correct and extend one year's spreadsheet | 2026-12-18 |

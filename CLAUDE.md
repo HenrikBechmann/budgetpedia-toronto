@@ -2,10 +2,11 @@
 
 Turns the City of Toronto's published budget files (2019–2026) into one consistent, documented dataset.
 
-- **First deliverable:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
+- **Main objective:** develop reusable skills for processing the City's budget spreadsheets. The first one corrects and extends a single year's spreadsheet.
+- **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** the workbooks are exported to yearly CSVs in `working/`. No mappings or combined dataset yet.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. No skills, mappings or combined dataset yet.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 
@@ -16,9 +17,20 @@ Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. W
 3. **Code:** write the scripts that clean, map and combine the data.
 4. **Review:** in a fresh session, with only the original files, the approved mappings and the output, recompute the totals. Look for dropped rows, double counting and unexplained jumps.
 
-Planning and coding briefs go in `sessions/`, with review notes alongside the coding briefs.
+Work runs from numbered briefs in `sessions/`. Read `sessions/README.md` before running, reviewing or writing one; it has the rules and the queue.
 
 Don't use mappings from the original Budgetpedia site for now. Work from the City's files.
+
+## Skills
+
+Skills live in `.claude/skills/<name>/SKILL.md`. Each kind of knowledge has one place:
+
+- **Skill:** the method. Steps, how to make each judgement, when to stop and ask, what to check.
+- **`scripts/`:** arithmetic and repeatable processing, which the skill says when to run.
+- **`mappings/`:** approved decisions for specific years.
+- **This file:** project facts and rules that apply to all work.
+
+Skills start from Henrik's own method. When Henrik corrects a result, add the general rule to the skill, not just the fix for that year. Test a skill by running it in a fresh session on a year it hasn't seen.
 
 ## Rules for working with the data
 

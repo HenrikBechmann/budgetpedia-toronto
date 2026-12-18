@@ -1,0 +1,42 @@
+# Sessions
+
+Planning and coding work runs from numbered briefs, one file each. This page holds the rules and the queue only. History stays in the briefs, so keep this page short.
+
+Adapted from the Workboxes sessions repository.
+
+## Two kinds of brief
+
+- **Planning brief (`pbrief-NNN-short-title.md`):** works out a method, a set of proposed mappings or a design. It writes no processing code. Start from `TEMPLATE-pbrief.md`.
+- **Coding brief (`cbrief-NNN-short-title.md`):** builds something already decided. Start from `TEMPLATE-cbrief.md`.
+
+Each file has three parts: the **Brief**, a **Report** added by the session that runs it, and a **Review** added by a fresh session. Once a brief is running, don't change its Brief section. Put corrections in the Report.
+
+Status is one of `queued`, `waiting` (say on what), `running` or `done`.
+
+## What Henrik says
+
+| Prompt | What the session does |
+|---|---|
+| **run the next pbrief** / **run the next cbrief** | Takes the first brief of that kind in the queue that isn't waiting, or the one Henrik names. Sets it to `running`, does the work, adds the Report and updates the queue. |
+| **review the current cbrief** | In a fresh session, adds the Review to the coding brief most recently finished. |
+| **create a brief for …** | Writes the brief and adds it to the queue. Doesn't run it. |
+
+## Rules
+
+1. **Approval comes before code.** A coding brief that depends on mappings can't start until Henrik's approval is recorded, with its date, in the planning brief.
+2. **Check the brief against the files.** It may be out of date. If it's wrong in a way that changes the result, stop and ask.
+3. **Bring decisions to Henrik with a recommendation.** Don't make them silently.
+4. **Feed the skill.** Each Report says what the skill should learn. Write it as a general rule, not a fix for one year.
+5. **Reviews start fresh.** The reviewer uses only the original files, the approved mappings, the output and the brief. They recompute the totals and look for dropped rows, double counting and unexplained jumps.
+6. **Watch usage.** Workboxes shares the weekly allowance and has priority. For larger sessions, ask Henrik for a `/usage` reading at the start and end, and note both in the Report. Let scripts process the rows and print summaries.
+7. **Commit or push only with Henrik's OK.**
+
+## Queue
+
+| Brief | Title | Status |
+|---|---|---|
+| [pbrief-001](pbrief-001-first-skill.md) | First skill: correct and extend one year's spreadsheet | waiting: Henrik's description of the steps |
+
+## Done
+
+None yet.

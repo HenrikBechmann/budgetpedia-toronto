@@ -29,7 +29,7 @@ The proposed approach is to leave the City's original figures untouched and reco
 | `working/` | One CSV per year, with rows and labels exactly as published and the source row number added |
 | `scripts/` | The script that creates the CSVs |
 | `notes/` | Project notes and background |
-| `sessions/` | Planning and coding briefs, with review notes (none yet) |
+| `sessions/` | Planning and coding briefs, with review notes |
 | `CLAUDE.md` | Working rules, file layout and the full list of known data problems |
 
 The spreadsheets are in `data/summary by category/source/`.

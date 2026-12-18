@@ -5,7 +5,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **First deliverable:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** source data only. There is no pipeline code yet.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. No mappings or combined dataset yet.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 
@@ -30,6 +30,19 @@ Don't use mappings from the original Budgetpedia site for now. Work from the Cit
 - Cite PDFs by file name and PDF page number.
 - Say "approved budget", not "spending", for the workbook figures. They are budgets, not actuals.
 - Separate what the files show from guesses about why.
+
+## Data layers
+
+| Folder | Contents | Changed by |
+|---|---|---|
+| `data/` | The City's original files | Nobody |
+| `working/` | One CSV per year: rows and labels exactly as published, plus year, source file, sheet and row number | `scripts/export_working.py` only |
+| `mappings/` (not created yet) | Small CSVs of corrections and added attributes, each with a reason and source | Henrik, or Claude with Henrik's approval |
+| `output/` (not created yet) | The combined dataset, original and corrected values side by side | Scripts only |
+
+Never hand-edit `working/`; it is overwritten on every export. It keeps the defects listed below, including the 2021 filler rows. Only completely blank rows are skipped (200 in 2022, 1,372 in 2024).
+
+Changes to dollar amounts, or added rows, go in a separate adjustments file so they can't be mistaken for the City's figures.
 
 ## Source data
 
@@ -98,11 +111,18 @@ Only 32 of the 88 program names appear in all eight years. Some changes are spel
 
 ## Tools
 
-- **Python 3.14 or later** for the data pipeline. Use a virtual environment in `.venv/`. Reading `.xlsx` with pandas also needs `openpyxl`.
+- **Python 3.14 or later** for the data pipeline. Use the virtual environment in `.venv/`. Packages are listed in `requirements.txt`.
 - **TypeScript** for anything on the web, later.
 - Reading PDF pages needs poppler (`brew install poppler`).
 
-Add the setup, run and test commands here once they exist.
+```sh
+# Set up
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+
+# Rebuild working/ from the workbooks
+.venv/bin/python scripts/export_working.py
+```
 
 ## Git
 

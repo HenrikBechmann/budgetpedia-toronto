@@ -2,7 +2,7 @@
 
 Budgetpedia Toronto is building a consistent, traceable dataset of the City of Toronto's approved operating budgets, so that journalists, advocates and residents can compare them from year to year.
 
-**Status:** early. The source files are collected and checked. There is no combined dataset or code yet.
+**Status:** early. The City's spreadsheets have been exported to one CSV per year. There is no combined dataset yet.
 
 ## Why this is needed
 
@@ -26,6 +26,8 @@ The proposed approach is to leave the City's original figures untouched and reco
 |---|---|
 | `data/` | Source files from the City of Toronto |
 | `data/MANIFEST.sha256` | Checksums for all source files |
+| `working/` | One CSV per year, with rows and labels exactly as published and the source row number added |
+| `scripts/` | The script that creates the CSVs |
 | `notes/` | Project notes and background |
 | `sessions/` | Planning and coding briefs, with review notes (none yet) |
 | `CLAUDE.md` | Working rules, file layout and the full list of known data problems |

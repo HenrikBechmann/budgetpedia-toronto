@@ -27,6 +27,7 @@ The proposed approach is to leave the City's original figures untouched and reco
 | Path | Contents |
 |---|---|
 | `data/` | Source files from the City of Toronto |
+| `data/summaries/` | Summary tables copied from the City's budget books, in thousands of dollars |
 | `data/MANIFEST.sha256` | Checksums for all source files |
 | `working/` | One CSV per year, with rows and labels exactly as published and the source row number added |
 | `mappings/` | Every approved change, with its reason and source |

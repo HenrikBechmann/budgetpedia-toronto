@@ -47,6 +47,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | Brief | Title | Status |
 |---|---|---|
 | [cbrief-002](cbrief-002-review-fixes-2026.md) | Fix what the 2026 review found | queued |
+| [cbrief-003](cbrief-003-corporate-offsets-2026.md) | Offset the corporate accounts' wrong-side amounts, 2026 | waiting (cbrief-002) |
 
 ## Done
 

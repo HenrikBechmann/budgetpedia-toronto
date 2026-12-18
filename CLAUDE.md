@@ -34,7 +34,7 @@ Skills start from Henrik's own method. When Henrik corrects a result, add the ge
 
 ## Rules for working with the data
 
-- Never edit, rename or re-save anything under `data/`. Corrections belong in code or mapping files.
+- Never edit, rename or re-save anything under `data/`, except `data/summaries/`, which a script writes. Corrections belong in code or mapping files.
 - Every output row must trace back to its source file, sheet and row number.
 - Keep the City's original labels next to any standardized ones.
 - Never drop, merge or adjust rows silently. Report counts and dollar totals before and after each step.
@@ -52,6 +52,7 @@ Each restated year gets a page in `docs/`, such as `docs/2026-budget-restated.md
 | Folder | Contents | Changed by |
 |---|---|---|
 | `data/` | The City's original files | Nobody |
+| `data/summaries/` | Summary tables copied from the budget books (2026 so far): net, expenditures and revenues, in thousands of dollars | `scripts/export_summaries.py` only |
 | `working/` | One CSV per year: rows and labels exactly as published, plus year, source file, sheet and row number | `scripts/export_working.py` only |
 | `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source | Henrik, or Claude with Henrik's approval |
 | `output/` | Normalized budgets by year, original and adjusted values side by side. Later, the combined dataset | Scripts only |
@@ -141,6 +142,9 @@ python3 -m venv .venv
 
 # Rebuild working/ from the workbooks
 .venv/bin/python scripts/export_working.py
+
+# Copy a year's summary tables from its budget book into data/summaries/
+.venv/bin/python scripts/export_summaries.py 2026
 
 # Apply a year's approved mappings and rebuild its files in output/
 .venv/bin/python scripts/normalize_year.py 2026

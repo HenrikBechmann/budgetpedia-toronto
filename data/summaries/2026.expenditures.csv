@@ -1,0 +1,110 @@
+year,pdf_page,row,section,group,item,kind,2025_budget,2025_projection,2026_budget,2027_plan,2028_plan,change,change_percent,note,source_file
+2026,264,1,Community and Emergency Services,,Economic Development and Culture,line,108293,108685,112418,112622,116842,4125,3.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,2,Community and Emergency Services,,Parks and Recreation,line,488911,481800,494944,551746,568973,6033,1.2,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,3,Community and Emergency Services,,Toronto Emergency Management,line,8249,7520,8949,6639,6749,699,8.5,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,4,Community and Emergency Services,,Toronto Fire Services,line,575043,604737,587874,596179,604148,12832,2.2,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,5,Community and Emergency Services,,Toronto Paramedic Services,line,393374,365979,451282,475021,489880,57907,14.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,6,Community and Emergency Services,,Toronto Shelter and Support Services,line,912032,837579,786168,727580,693242,-125864,-13.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,7,Community and Emergency Services,,Sub-Total Community and Emergency Services,subtotal,2485902,2406300,2441634,2469787,2479833,-44268,-1.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,8,Community Development and Social Services,,Children's Services,line,1677477,1588925,1582693,1587343,1590437,-94784,-5.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,9,Community Development and Social Services,,Seniors Services and Long-Term Care,line,427421,422035,451131,470473,488954,23709,5.5,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,10,Community Development and Social Services,,Social Development,line,151394,154684,157721,159475,159214,6327,4.2,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,11,Community Development and Social Services,,Toronto Employment and Social Services,line,1373516,1197727,1318883,1331304,1337848,-54633,-4.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,12,Community Development and Social Services,,Sub-Total Community Development and Social Services,subtotal,3629808,3363371,3510428,3548596,3576453,-119380,-3.3,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,13,Infrastructure Services,,Engineering and Construction Services,line,10810,9732,11332,12067,12501,522,4.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,14,Infrastructure Services,,Municipal Licensing and Standards,line,91090,87781,98000,101974,104508,6910,7.6,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,15,Infrastructure Services,,"Policy, Planning, Finance and Admin",line,19316,18738,20876,21862,22582,1560,8.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,16,Infrastructure Services,,Transit Expansion,line,9122,8246,9878,12766,13368,756,8.3,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,17,Infrastructure Services,,Transportation Services,line,530937,540574,515964,526335,573320,-14974,-2.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,18,Infrastructure Services,,Sub-Total Infrastructure Services,subtotal,661276,665070,656050,675005,726278,-5226,-0.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,19,Development & Growth Services,,City Planning,line,46110,48930,48472,50982,52519,2363,5.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,20,Development & Growth Services,,Development Review,line,54592,54392,58317,60384,62145,3725,6.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,21,Development & Growth Services,,Housing Secretariat,line,852446,837288,866817,886733,892743,14371,1.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,22,Development & Growth Services,,Toronto Building,line,91670,79544,102112,107698,110448,10442,11.4,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,23,Development & Growth Services,,Sub-Total Development & Growth Services,subtotal,1044817,1020153,1075718,1105797,1117855,30901,3.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,24,Corporate Services,,Corporate Real Estate Management,line,212732,222516,225330,236259,246655,12598,5.9,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,25,Corporate Services,,Customer Experience,line,22764,23512,24423,25215,25831,1659,7.3,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,26,Corporate Services,,"Environment, Climate and Forestry",line,112914,105855,117151,124199,127491,4237,3.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,27,Corporate Services,,Fleet Services,line,77112,77662,95588,102098,107254,18476,24.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,28,Corporate Services,,Technology Services,line,171546,165697,181425,196053,206855,9880,5.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,29,Corporate Services,,Toronto Cyber Security,line,34351,33665,35992,37677,38614,1642,4.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,30,Corporate Services,,Sub-Total Corporate Services,subtotal,631419,628907,679910,721500,752700,48491,7.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,31,Finance and Treasury Services,,Financial Operations and Control,line,79685,72031,77312,80268,82157,-2373,-3.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,32,Finance and Treasury Services,,Office of the Chief Financial Officer and Treasurer,line,43641,39043,45885,47787,48853,2244,5.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,33,Finance and Treasury Services,,Sub-Total Finance and Treasury Services,subtotal,123326,111074,123197,128054,131010,-129,-0.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,34,City Manager,,City Manager Services (Excluding FIFA),line,78016,101815,84569,86051,87668,6553,8.4,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,35,City Manager,,City Manager Services (FIFA Only),line,54697,,189997,53,,135301,247.4,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,36,City Manager,,Sub-Total City Manager,subtotal,132713,101815,274567,86104,87668,141854,106.9,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,37,Other City Programs,,City Clerk's Office,line,57377,57617,76137,61401,62884,18760,32.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,38,Other City Programs,,City Council,line,29689,27939,33521,32570,32481,3831,12.9,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,39,Other City Programs,,Court Services,line,40196,35174,41941,43001,43941,1745,4.3,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,40,Other City Programs,,Legal Services,line,69056,60870,72710,77870,80901,3654,5.3,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,41,Other City Programs,,Mayor's Office,line,3129,3079,3194,3259,3312,65,2.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,42,Other City Programs,,Sub-Total Other City Programs,subtotal,199447,184679,227502,218101,223518,28055,14.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,43,Accountability Offices,,Auditor General's Office,line,8828,8580,9119,9560,9929,291,3.3,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,44,Accountability Offices,,Office of the Integrity Commissioner,line,845,655,873,894,912,28,3.3,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,45,Accountability Offices,,Office of the Lobbyist Registrar,line,1437,1037,1483,1558,1604,46,3.2,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,46,Accountability Offices,,Office of the Ombudsman,line,4072,3997,4254,4441,4588,182,4.5,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,47,Accountability Offices,,Sub-Total Accountability Offices,subtotal,15182,14269,15728,16453,17033,547,3.6,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,48,,,TOTAL - CITY OPERATIONS,total,8923891,8495638,9004734,8969398,9112349,80843,0.9,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,49,Agencies,,CreateTO,line,15393,15393,16258,16577,16902,865,5.6,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,50,Agencies,,Exhibition Place,line,70363,75122,79899,72201,74547,9536,13.6,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,51,Agencies,,Heritage Toronto,line,1620,1384,1528,1435,1469,-92,-5.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,52,Agencies,,Sankofa Square,line,3464,3489,3803,4078,4396,339,9.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,53,Agencies,,TO Live,line,45273,42651,43007,44512,46070,-2266,-5.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,54,Agencies,,Toronto and Region Conservation Authority,line,11935,11935,12293,12600,12915,358,3.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,55,Agencies,,Toronto Atmospheric Fund,line,12224,,11700,12051,12292,-524,-4.3,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,56,Agencies,,Toronto Police Service,line,1538687,1573385,1704298,1779008,1880825,165611,10.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,57,Agencies,,Toronto Police Service Board,line,3609,3537,3708,3769,3839,99,2.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,58,Agencies,,Toronto Public Health,line,301511,261214,307422,313863,318138,5911,2.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,59,Agencies,,Toronto Public Library,line,273301,278112,296057,320302,344917,22756,8.3,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,60,Agencies,,Toronto Transit Commission - Conventional,line,2674655,2555300,2825853,2913122,3002758,151199,5.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,61,Agencies,,Toronto Transit Commission - Wheel Trans,line,182707,187133,201655,211171,219596,18948,10.4,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,62,Agencies,,Toronto Zoo,line,72624,69074,76036,78749,81258,3412,4.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,63,Agencies,,TOTAL - AGENCIES,total,5207366,5077732,5583518,5783437,6019922,376152,7.2,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,264,64,,,TOTAL CITY OPERATIONS & AGENCIES,total,14131256,13573370,14588251,14752835,15132270,456995,3.2,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,65,Corporate Accounts,Capital & Corporate Financing,Capital from Current,line,278724,152796,156941,251260,323663,-121783,-43.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,66,Corporate Accounts,Capital & Corporate Financing,Debt Charges,line,968531,972722,1018013,1098115,1150006,49482,5.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,67,Corporate Accounts,Capital & Corporate Financing,Technology Sustainment,line,21297,21297,21297,21297,21297,,0.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,68,Corporate Accounts,Capital & Corporate Financing,Capital & Corporate Financing,subtotal,1268553,1146815,1196251,1370672,1494966,-72301,-5.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,69,Corporate Accounts,Non-Program Expenditures,Assessment Function (MPAC),line,49069,49069,51074,53116,55239,2006,4.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,70,Corporate Accounts,Non-Program Expenditures,Funding of Employee Related Liabilities,line,83065,83065,68049,68126,70706,-15016,-18.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,71,Corporate Accounts,Non-Program Expenditures,Heritage Property Taxes Rebate,line,1500,1057,1250,1250,1250,-250,-16.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,72,Corporate Accounts,Non-Program Expenditures,Insurance Contributions,line,53862,53862,53886,55871,57857,24,0.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,73,Corporate Accounts,Non-Program Expenditures,Other Corporate Expenditures,line,6,13563,-21977,85667,168213,-21983,n/a,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,74,Corporate Accounts,Non-Program Expenditures,Parking Tag Enforcement & Operations Exp,line,72207,68948,76594,78864,81354,4387,6.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,75,Corporate Accounts,Non-Program Expenditures,Programs Funded from Reserve Funds,line,167590,161651,163469,168217,173750,-4122,-2.5,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,76,Corporate Accounts,Non-Program Expenditures,Solid Waste Management Services Rebate,line,75371,75371,75371,75371,75371,,0.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,77,Corporate Accounts,Non-Program Expenditures,Tax Deficiencies / Write Offs,line,25000,31981,25000,83975,81475,0,0.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,78,Corporate Accounts,Non-Program Expenditures,Tax Increment Equivalent Grants (TIEG),line,44686,27468,41294,62854,64762,-3392,-7.6,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,79,Corporate Accounts,Non-Program Expenditures,Tax Increment Funding (TIF),line,7231,7231,7231,7231,7231,,0.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,80,Corporate Accounts,Non-Program Expenditures,Non-Program Expenditures,subtotal,579587,573265,541240,740542,837207,-38347,-6.6,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,81,Corporate Accounts,Non Program Revenues,Administrative Support Recoveries - Water,line,,,,,,,n/a,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,82,Corporate Accounts,Non Program Revenues,Administrative Support Recoveries - Health & EMS,line,,,,,,,n/a,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,83,Corporate Accounts,Non Program Revenues,Casino Woodbine Revenues,line,134,134,134,134,134,,0.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,84,Corporate Accounts,Non Program Revenues,Dividend Income,line,25000,25000,25000,25000,25000,,0.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,85,Corporate Accounts,Non Program Revenues,Interest/Investment Earnings,line,17172,11859,13477,13848,14230,-3696,-21.5,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,86,Corporate Accounts,Non Program Revenues,Municipal Accommodation Tax (MAT),line,73120,73120,62431,39288,44625,-10689,-14.6,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,87,Corporate Accounts,Non Program Revenues,Municipal Land Transfer Tax,line,215047,30119,65047,130047,195047,-150000,-69.8,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,88,Corporate Accounts,Non Program Revenues,Other Corporate Revenues,line,67,67,67,67,69067,,0.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,89,Corporate Accounts,Non Program Revenues,Other Tax Revenues,line,176,176,166,166,166,-10,-5.7,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,90,Corporate Accounts,Non Program Revenues,Parking Authority Revenues,line,,,,,,,n/a,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,91,Corporate Accounts,Non Program Revenues,Parking Tag Enforcement & Operations Rev,line,,,,,,,n/a,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,92,Corporate Accounts,Non Program Revenues,Payments in Lieu of Taxes,line,,,,,,,n/a,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,93,Corporate Accounts,Non Program Revenues,Provincial Revenue,line,,,,,,,n/a,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,94,Corporate Accounts,Non Program Revenues,Supplementary Taxes,line,,,,,,,n/a,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,95,Corporate Accounts,Non Program Revenues,Tax Penalty Revenue,line,,,,,,,n/a,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,96,Corporate Accounts,Non Program Revenues,Third Party Sign Tax,line,,,,,,,n/a,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,97,Corporate Accounts,Non Program Revenues,Vacant Home Tax,line,105000,105000,95000,87000,87000,-10000,-9.5,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,98,Corporate Accounts,Non Program Revenues,Non-Program Revenues,subtotal,435717,245475,261322,295550,435269,-174395,-40.0,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,99,Corporate Accounts,,Arena Boards of Management,line,11523,11805,12111,12402,12712,588,5.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,100,Corporate Accounts,,Association of Community Centres,line,13698,13216,14812,15083,15553,1114,8.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,101,Corporate Accounts,,TOTAL - CORPORATE ACCOUNTS,total,2309077,1990574,2025737,2434249,2795707,-283340,-12.3,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,102,,,TOTAL LEVY OPERATING BUDGET BEFORE ASSESSMENT GROWTH AND TAX INCREASE*,total,16440334,15563944,16613988,17187084,17927978,173654,1.1,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,103,,,City Building Fund (CBF),line,383757,383757,458754,458754,458754,34297,8.1,"Merged cells in the book: from the year's budget on, the figures cover this line and the next",2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,104,,,Grouping Capital Levies (CBF and Special Scarborough Transit,line,40699,40699,,,,,,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,105,,,TOTAL LEVY OPERATING BUDGET and CBF,total,16864790,15988400,17072742,17645838,18386731,207952,1.2,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,106,NON LEVY OPERATION,,Solid Waste Management Services,line,424354,418171,406468,411631,433099,-17885,-4.2,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,107,NON LEVY OPERATION,,Toronto Parking Authority,line,144174,136911,121882,125014,128225,-22292,-15.5,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,108,NON LEVY OPERATION,,Toronto Water,line,518567,512334,542361,564651,590823,23794,4.6,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf
+2026,265,109,NON LEVY OPERATION,,TOTAL NON LEVY OPERATING BUDGET,total,1087095,1067415,1070711,1101295,1152147,-16383,-1.5,,2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf

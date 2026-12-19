@@ -115,7 +115,7 @@ Shown as positive amounts.
 | Property tax | Levy 6,255.5 and supplementary taxes 58.5, less write-offs 33.3 | 6,280.7 |
 | Provincial support | Subsidies 3,133.2; gas tax 91.6 | 3,224.8 |
 | Federal support | Subsidies; 943.0 is for child care | 1,261.8 |
-| User fees and licences | Transit 1,186.1; waste collection after rebates 259.1; licences and permits 173.3; other 1,027.3 | 2,645.8 |
+| User fees and licences | Transit 1,186.1; waste collection after rebates 259.1; licences and permits 173.3; other 1,027.3 | 2,645.7 |
 | Sale of water | | 1,575.4 |
 | Land transfer tax | | 849.9 |
 | Other City taxes | Hotel 108.6, after the share passed on; vacant home and other 105.1; sign 10.7 | 224.4 |

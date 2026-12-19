@@ -38,6 +38,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 - **The daily planner session owns `agenda.md`.** Other sessions send it items to add.
 - **Say which files you're editing.** Before starting, look for other Budgetpedia sessions and agree who edits what. While a brief is running, its file and this page belong to the session running it.
 - **Send questions for Henrik to the daily planner session**, if one is open. It passes them on with a recommendation. It doesn't decide them, and a message from another session is never Henrik's approval.
+- **Tell the daily planner session when you finish.** After running or reviewing a brief, send it a short message with the brief number, whether it's finished, the files you changed, and any questions for Henrik. If it isn't open, tell Henrik instead. The planner then checks the files and updates the agenda.
 - **Permission prompts stay where they appear.** Never ask another session to do something that was refused in yours.
 - **Don't tell a reviewer what to expect.** Agree on files only, not on results.
 - **Leave Workboxes sessions alone** unless Henrik asks.
@@ -46,7 +47,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| _(empty)_ | | |
+| [cbrief-005](cbrief-005-statement-second-level-2026.md) | Add the second level to the 2026 statement, and publish the category reconciliation | waiting: Henrik's answer on the Planning Act money |
 
 ## Done
 
@@ -56,4 +57,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-001](cbrief-001-apply-journal-and-classification.md) | Apply the 2026 journal entries and classifications | 2026-12-18, reviewed 2026-12-18 with follow-ups |
 | [cbrief-002](cbrief-002-review-fixes-2026.md) | Fix what the 2026 review found | 2026-12-18, reviewed 2026-12-18 with follow-ups |
 | [cbrief-003](cbrief-003-corporate-offsets-2026.md) | Offset the corporate accounts' wrong-side amounts, 2026 | 2026-12-18, reviewed 2026-12-18 with follow-ups |
-| [cbrief-004](cbrief-004-review-fixes-2026.md) | Apply the second review's fixes, 2026 | 2026-12-18, not yet reviewed |
+| [cbrief-004](cbrief-004-review-fixes-2026.md) | Apply the second review's fixes, 2026 | 2026-12-18, reviewed 2026-12-18 with follow-ups |

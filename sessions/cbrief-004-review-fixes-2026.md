@@ -166,9 +166,67 @@ Read downloaded notes from a scratch folder. Don't add them to `data/`; list the
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-18)_
 
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
+**Result:** the figures are sound and the mappings were applied as approved. No row is missing, repeated or counted twice that I could find. Nothing here changes a figure unless Henrik decides question 1 below. The explanation page needs four small corrections, and the script's checks have a gap that matters for cbrief-005. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match, to the cent.
+  - I read the 2026 workbook with my own code and applied the rules and journal entries without using the project's scripts. All ten lines match `output/2026.statement.csv` and `mappings/2026.expected-totals.csv`:
+
+    | Line | Amount | Rows |
+    |---|---:|---:|
+    | Revenues | −16,980,198,206.03 | 686 |
+    | Expenses | 15,732,332,416.30 | 16,989 |
+    | Operating surplus | −1,247,865,789.73 | 17,675 |
+    | Net internal transfers | 1,247,865,789.49 | 369 |
+    | Balance | −0.24 | 18,044 |
+
+  - Every file in `data/` matches its checksum. A clean copy of the project rebuilt `output/` byte for byte.
+  - The budget book comparisons on the page are correct, and so are the PDF citations I checked in the book, the financial report, the council agenda and the five budget notes.
+- **Dropped rows, double counting, unexplained jumps:** none found.
+  - All 18,034 City rows are in the output once, with the same labels and amounts. The other 10 rows are the journal lines.
+  - I looked for equal amounts paid by one program and received by another, from $0.5M up. The conservation authority payment (C18) is the only confirmed double count, and it is now offset.
+  - FIFA money passed on to seven programs, $74.1M in all, is not counted twice. Each internal charge (rows 656–662) has an equal recovery. The council agenda lists the same amounts (`2026.Budget.Agenda Item History - 2026.MPB38.1.pdf`, PDF p. 18).
+  - The changes from cbrief-003 come only from the seven C17 rows and the one C18 row.
+- **Mappings applied as approved:** yes.
+  - Assigning every row again from the rules gave no differences in rule, type, category, offset or flag.
+  - Since cbrief-003, only C17, C18, the counts and totals of C01 and D01, and the new expected totals have changed. The journal entries haven't.
 - **Problems and follow-ups:**
+
+  **1. Planning Act money is treated differently from development charges.** Thirteen rows labelled `Cont Frm Plan Act Rf`, −$1,255,069.21 in all, still count as draws on the City's own reserves. The largest is $800,000 at the TTC (row 14924).
+  - The budget book describes this reserve as "Contributions from Property Developers" (PDF p. 80). The financial report passage that the page cites for development charges covers both kinds (PDF p. 46).
+  - Counting them as revenue would raise revenues and the surplus by $1.3M, or 0.1% of the surplus.
+
+  **2. The script accepts some wrong mapping files.** All the bad inputs in the brief stopped it, with nothing written. So did the earlier briefs' cases that I repeated. Eight new ones got through and changed the output. The statement totals stayed the same, so nothing warned of it. The current files contain none of these errors.
+
+  | Bad input | Where I tried it |
+  |---|---|
+  | Misspelled category | C17, and journal line J04.2 |
+  | Blank category | C18 |
+  | Offset changed from yes to no | C18 |
+  | Flag removed | C02 |
+  | Invented service name | J01 |
+  | Wrong revenue or expense side | J03.1 |
+  | Blank reason and source | J04.2 |
+
+  - *Why:* the expected totals don't cover categories or offsets within revenues and expenses. The label check skips service names, and skips any line that has an `(added)` label.
+  - *Suggested fix:* add expected totals by type, category and offset. Require a category, reason and source. Check the service name and the side on every journal line.
+  - cbrief-005 groups rows by category and offset, so this is best fixed first or as part of it.
+
+  **3. Corrections to the explanation page**
+  - **Transportation, $39.1M (row 17663).** The page suggests that this is street furniture money, with the last payment in 2026. The same budget notes still show $15.6M going into that reserve in both 2027 and 2028 (261731, p. 33). So the agreement probably doesn't explain the whole amount, and the page should say so.
+  - **Debt line in the budget book comparison.** It says "after money drawn from reserves". The 299,946 thousand subtracted includes 45,907 thousand of development charges (row 108), which the page now counts as revenue. Name them, as the reserve line does.
+  - **Development charges.** The page leaves out the best objection. The City's accounts recognize these charges when it spends on growth-related capital (financial report, PDF p. 49), but $45.9M of the $53.7M here goes to debt charges.
+  - **What the script checks.** The page says that added rows can't use labels the City doesn't use unless they are marked `(added)`. Service names aren't checked. The ones on J01, J02 and J03 aren't in the 2026 file and aren't marked. The mapping says they come from 2021; the page should say so too.
+
+  **4. Worth adding, not errors**
+  - **Capital recoveries.** Exhibition Place's notes say that $1.0M recovered from the capital budget moved from revenue to a "contra expense account, following updated reporting guidelines" (261777, p. 10). This is direct evidence that the `Contra-Cap` rows reflect a change in how the City reports.
+  - **Exhibition Place, $14.6M (row 3665).** Its notes show $16.2M of one-time event fees and wage recoveries being reversed in 2027 (p. 11). Some of the $14.6M may therefore come from the World Cup. Add it to the questions for the City.
+  - **FIFA.** A further $7.5M of "Sundry Revenue" (row 686) also has no named payer. With row 683, it makes up the notes' $39.7M.
+
+  **5. After the follow-ups:** the page (under "No separate person has checked it") and `CLAUDE.md` still say that these changes haven't been reviewed.
+
+- **Questions for Henrik:**
+  1. **Planning Act money, $1.3M:** count it as revenue, like development charges? *Recommendation:* yes, for consistency. It needs a new rule and new expected totals, and it would change some of the figures in cbrief-005. If not, the page should disclose it.
+  2. **Fix the script's checks before cbrief-005 runs, or as part of it?** *Recommendation:* put this, the page corrections and question 1 in one short brief that runs first.
+  3. **The three decisions in the Report** (leave CreateTO's $16.3M as revenue, keep the five budget notes in `data/`, and send the City one request). *Recommendation:* I agree with the Report on all three. Add Exhibition Place's $14.6M and the other $7.5M for FIFA to the request.

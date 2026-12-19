@@ -1,6 +1,6 @@
 ---
 title: Add the second level to the 2026 statement, and publish the category reconciliation
-status: waiting (the review of cbrief-004)
+status: waiting (Henrik's answer on the Planning Act money)
 written: 2026-12-18
 written_at: d8b0168
 depends_on: cbrief-004 and its Review
@@ -19,6 +19,29 @@ depends_on: cbrief-004 and its Review
 - The Review section of cbrief-004. If it changes any figure below, stop and ask.
 
 **Approval:** Henrik, 2026-12-18, in the daily planner session: "yes to the grouping rules (subject to refinement later)", with one change: fewer revenue groups, combining investment income and the smaller lines into one, named "All other revenue" (Henrik, 2026-12-18). The rules below include that change. They also move Service And Rent's Food & Beverage ($28,000) to direct service costs, which was part of what Henrik was asked to approve.
+
+### First: the cbrief-004 review's fixes
+
+Do these before the groups, and confirm that the statement still matches `mappings/2026.expected-totals.csv`.
+
+- **Script checks** (Review, item 2). Add expected totals by type, category and offset. Require a category, reason and source on every rule and journal line. Check the service name and the side on every journal line, including those with an `(added)` label. Service names on J01 to J03 come from 2021, so mark them in a way the check accepts.
+- **Page corrections** (items 3 and 5), and the additions in item 4.
+- **Planning Act money** (item 1): **not approved yet.** If Henrik approves, 13 rows labelled `Cont Frm Plan Act Rf` (-1,255,069.21) move from reserve draws to "All other revenue", and the figures below are updated before this brief runs.
+
+### Label the result as pro forma
+
+Henrik, 2026-12-18: the City is unlikely to answer questions, so do our best with the unclear items, call the output "pro forma or some such", and add notes.
+
+- Call it a **pro forma statement** in the title of the explanation page. Say at once what that means, for example: "This is our best estimate of what the City's budget would look like as an ordinary income statement. The City didn't produce it."
+- Add one table of the estimates and open items: the amount, what we assumed, why, and how the result changes if we're wrong. Include:
+  - the 42% interest share of debt charges, and the budget book's chart, which suggests about 44% (PDF p. 88)
+  - the unnamed payers: Transportation $39.1M (row 17663), FIFA $32.2M and $7.5M (rows 683 and 686), and Exhibition Place $14.6M (row 3665)
+  - CreateTO's $16.3M (row 1981), which stays in revenue (Henrik, 2026-12-18)
+  - the $616.4M of outsourcing labelled only "Other Expenses"
+  - reserve draws, whose labels mostly don't say where the money first came from
+- Don't say or imply that the City was asked, or that it declined to answer.
+
+The five budget notes that the page cites are now in `data/budget notes/`, with checksums. Keep the web links, and add the file names.
 
 ### Group rules
 

@@ -8,10 +8,11 @@ Last updated: 2026-12-19
 
 For the next daily planner session. Henrik plans to call it "Budgetpedia daily planner for Saturday December 19". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below.
 
-**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. They are fixed in cbrief-007 (2026-12-19), with no change to a figure or a group. The planner checked cbrief-007 against its brief and the files, but no fresh session has reviewed it yet. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
+**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. They are fixed in cbrief-007 (2026-12-19), with no change to a figure or a group. A fresh session reviewed cbrief-007 the same day and found it sound, with three small follow-ups. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
 **Waiting for Henrik**
 
+- When to make the cbrief-007 review's fixes. Claude suggests updating the review status on the page and in `CLAUDE.md` now, and leaving the other two for the next coding brief.
 - Remove the old Google Sheets version, `2026.pro-forma-statement`, from the Products folder. Drive won't let Claude remove it.
 
 **Settled since (Henrik)**
@@ -33,9 +34,11 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Then, in order**
 
-1. Review [cbrief-007](cbrief-007-review-fixes-2026.md) in a fresh session. It changed the skill, the script's checks and the explanation page.
-2. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in another fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. It measures its own token use and time by step, so that the other years can be planned (Henrik, 2026-12-19).
-3. Compare its proposals with the list below, bring Henrik the questions, then correct the skill.
+1. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in a fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. It measures its own token use and time by step, so that the other years can be planned (Henrik, 2026-12-19).
+2. Compare its proposals with the list below, bring Henrik the questions, then correct the skill.
+3. Include the cbrief-007 review's two fixes in the next coding brief, if Henrik agrees (asked 2026-12-19). Neither changes a figure, and the planner has confirmed both against the files.
+   - **Page:** one sentence on row 6029. It is the only negative expense row in Non-Program Expenditures, so at least $8.2M of the book's −$22.0M line must be netted inside rows that are positive overall.
+   - **Script:** require each entry's lines to be numbered 1, 2, 3 and so on, and reject a second approval date that is earlier than the first.
 
 **For the planner: what we already knew about 2025.** pbrief-002 tells its session not to read this page until its proposals are written. Check whether it found these:
 

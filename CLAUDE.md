@@ -174,8 +174,7 @@ python3 -m venv .venv
 .venv/bin/python scripts/normalize_year.py 2026
 
 # Build the formatted statement in data/products/ (needs LibreOffice).
-# Out of date since cbrief-005: it stops until it reads mappings/2026.groups.csv
-# and the new reserve line names. The 2026 file still shows cbrief-004's figures.
+# Run it again whenever the year's files in output/ change.
 .venv/bin/python scripts/export_products.py 2026
 ```
 

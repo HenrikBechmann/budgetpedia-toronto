@@ -8,7 +8,7 @@ Last updated: 2026-12-19
 
 For the next daily planner session. Henrik plans to call it "Budgetpedia daily planner for Saturday December 19". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below.
 
-**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, which is approved and queued. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
+**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, which is built but not yet reviewed. The planner session checked its figures against the brief, and they match to the cent. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
 **Waiting for Henrik**
 
@@ -22,18 +22,18 @@ Nothing.
   - The fixes go in one short brief, before the spreadsheet is rebuilt.
 - **Hotel rent ($89.2M) moves from Grants and transfers to Outsourcing** (2026-12-19), beside the per diems. This replaces the decision of 2026-12-18. The City buys the rooms. Household stabilization stays in Grants and transfers. Added to cbrief-006, and tested in a scratch copy.
 - **The $41.3M of developer tax grants (TIEGs) stay an expense** (2026-12-19). No mapping change. See question 1 below.
-- **Update the formatted spreadsheet after cbrief-006** (2026-12-19), so that it is rebuilt only once. The planner session does it. Until then it shows cbrief-004's figures.
+- **The formatted spreadsheet is rebuilt from cbrief-006** (2026-12-19): `data/products/2026.pro-forma-normalized-statement.ods`. It replaces `2026.pro-forma-statement.ods` and has the new name, both credits and wider headings. The copy on Drive is still the old one. Henrik sees the new file before it is replaced.
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
-- **Layout of the formatted spreadsheet:** "looks good" (2026-12-19). Henrik's one comment was that some headings on the Rows sheet were cut off in Google Sheets. `scripts/export_products.py` now makes those columns wider and the heading row taller. It takes effect at the next rebuild.
-- **To do at the next rebuild:** put the name and both credits on the spreadsheet, and change "pro forma" to "pro forma normalized" in its title and file name, and to "normalized" in its sheet names, which need to be short. The explanation page already has both (cbrief-005). Keep the notes that say which figures are estimates and that the work is a draft prepared with an AI assistant.
+- **Layout of the formatted spreadsheet:** "looks good" (2026-12-19). Henrik's one comment was that some headings on the Rows sheet were cut off in Google Sheets. `scripts/export_products.py` now makes those columns wider and the heading row taller.
+- **Notes to keep in the spreadsheet:** which figures are estimates, and that the work is a draft prepared with an AI assistant.
 - **Baseline first.** Get the yearly statements reasonably good in nominal dollars, before any comparisons.
 
 **Then, in order**
 
-1. Henrik says "run the next cbrief" in a new session.
-2. Update `scripts/export_products.py`: read the groups from `mappings/`, add rule R20 and use the new reserve line names. The cbrief-005 session reports that it stops until then. Then rebuild the spreadsheet, and replace the Drive copy. Add a Google Sheets version; see Ideas.
+1. Review cbrief-006 in a fresh session. Henrik says "review the current cbrief".
+2. Henrik looks at the rebuilt spreadsheet. Then replace the Drive copy, check the headings in Google Sheets, and add a Google Sheets version; see Ideas.
 3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
 
 **Worth remembering**

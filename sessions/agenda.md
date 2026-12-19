@@ -12,7 +12,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-- **The 2022 workbook.** See question 11 below.
+Nothing.
 
 **Settled since (Henrik)**
 
@@ -28,6 +28,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 - **The 2025 mappings are approved** (2026-12-19), with the decisions recorded in [pbrief-002](pbrief-002-test-skill-on-2025.md). Two differ from what was proposed. Debt interest is 43%, from the City's own 2025 report. Two unexplained corporate amounts ($7.5M and $5.9M) both lower expenses. The 2025 statement shows revenues of $16,973.6M, expenses of $15,156.3M and an operating surplus of $1,817.2M. It isn't built in `output/` yet.
 - **The skill is corrected from the 2025 test** (2026-12-19). It now also starts by checking that the files are the right ones.
 - **The 2025 sources are the right files** (checked 2026-12-19 at Henrik's request). The workbook is identical to the City's current download, and its totals match the 2025 budget book.
+- **The 2022 workbook is now the City's current copy** (2026-12-19), and `working/2022.operating-budget.csv` is rebuilt from it. Our earlier copy had the same 19,714 rows, labels and amounts in a different order, so its row numbers didn't match the City's file. Nothing published used them. All eight workbooks are now identical to the City's downloads. *Still to do:* correct the 2022 facts in `CLAUDE.md` once cbrief-008 is finished, because that session is editing the file. Its defect note is out of date, and the blank rows are now 1,096 instead of 200.
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
@@ -105,8 +106,6 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
    For now, TCHC stays a grant. This follows from the scope above. The circle goes around the programs in the detailed budget, so the statement still reconciles to it. The explanation page says so and gives its full budget. A wider circle that matches the audited statements can come with the note 21 reconciliation; see Ideas.
 
 10. **From the cbrief-004 review: settled.** The Planning Act money, the script's checks and the page corrections are all in cbrief-005, which has been reviewed.
-
-11. **The 2022 workbook isn't the City's current copy.** Found on 2026-12-19, when every workbook was compared with the City's download. The other seven are identical. Ours for 2022 has the same 19,714 rows, labels and amounts, but in a different order, so a reader who downloads the City's file would find other rows at our row numbers. Nothing published uses 2022 yet. *Recommendation:* replace our copy with the City's, then rebuild the 2022 working file, before any work on 2022.
 
 ## Next up
 

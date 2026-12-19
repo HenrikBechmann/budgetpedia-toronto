@@ -8,11 +8,11 @@ Last updated: 2026-12-19
 
 For the next daily planner session. Henrik plans to call it "Budgetpedia daily planner for Saturday December 19". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below.
 
-**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, which is built but not yet reviewed. The planner session checked its figures against the brief, and they match to the cent. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
+**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. None changes a figure or a group. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
 **Waiting for Henrik**
 
-Nothing.
+- **Put the cbrief-006 review's five follow-ups in one short brief, before the 2025 test?** The reviewer and the planner both recommend yes. They are listed in the Review section of [cbrief-006](cbrief-006-review-fixes-2026.md). The planner checked items 1, 2 and 4 against the files, and they hold.
 
 **Settled since (Henrik)**
 
@@ -33,9 +33,9 @@ Nothing.
 
 **Then, in order**
 
-1. Review cbrief-006 in a fresh session. Henrik says "review the current cbrief".
-2. Henrik looks at the rebuilt spreadsheet. Then replace the Drive copy, check the headings in Google Sheets, and add a Google Sheets version; see Ideas.
-3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
+1. Make the cbrief-006 review's fixes, once Henrik answers the question above.
+2. Update the review wording in the spreadsheet, rebuild it, and replace the Drive copy. Henrik approved the replacement on 2026-12-19, for after the review. Upload the `.ods` and a Google Sheets version, check both, then move the old `.ods` to the trash. Drive won't let Claude remove the old Google Sheets version, so Henrik does that. The new files will have new links.
+3. Write a planning brief for testing the `prepare-budget-year` skill on 2025, and queue it without running it. Henrik approved this on 2026-12-19, for after the review is settled. The test produces proposed mappings and questions, not a finished statement. It runs in a fresh session.
 
 **Worth remembering**
 
@@ -103,11 +103,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 ## Next up
 
-Suggested order, not yet agreed:
-
-1. Review [cbrief-006](cbrief-006-review-fixes-2026.md) in a fresh session. Henrik says "review the current cbrief".
-2. Replace the spreadsheet in the Drive folder with the rebuilt one, once Henrik gives the OK.
-3. Test the `prepare-budget-year` skill on 2025 in a fresh session. Write its brief after the review, which may change the skill.
+See "Then, in order" in the carryforward section at the top.
 
 ## Where this is heading
 

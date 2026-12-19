@@ -48,6 +48,8 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [cbrief-010](cbrief-010-spreadsheet-checks.md) | Close the gaps in the spreadsheet script's checks, and correct its wording | queued |
+| [pbrief-003](pbrief-003-plan-2024.md) | Propose the 2024 mappings, starting with row 5218 | queued |
 
 ## Done
 

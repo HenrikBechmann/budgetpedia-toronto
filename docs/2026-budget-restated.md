@@ -73,7 +73,7 @@ The City's detailed budget is a cash plan. It lists money moving between the Cit
 |---|---:|
 | Investment income | 309.3 |
 | Other City taxes: hotel, vacant home, third-party signs and others | 224.4 |
-| Fines and penalties, including those for late property tax | 192.7 |
+| Fines and penalties, including those for late property tax. For parking tickets, see [parking tags as a whole](#parking-tags-as-a-whole). | 192.7 |
 | Payments in lieu of tax, made by governments on property that is exempt from tax | 111.0 |
 | Everything else, including $53.7 million of development charges and $1.3 million of Planning Act money. This is after subtracting the $17.0 million [cost of collecting taxes and earning investment income](#7-recoveries-rebates-and-other-offsets). | 305.7 |
 
@@ -169,6 +169,31 @@ We asked what the City's money buys. Paying a supplier for a service to people i
 - The hotel line is missing from the lists of commitments in the 2024 and 2025 reports. They don't say why. The lists cover only the City's "most significant" obligations, and their smallest items are $60 million in 2024 and $50 million in 2025, so a $47 million contract may have been too small to list. Either way, we have no later evidence of this kind for the hotel rent, although the 2026 budget still has $89.2 million for it.
 
 If you disagree about both, outsourcing falls to $3,360.1 million and grants and transfers rises to $2,555.0 million. Total expenses don't change.
+
+### Parking tags as a whole
+
+The statement doesn't show what parking tickets cost and bring in, because the money is spread over several lines. This table puts it together. It uses the City's own figures and changes nothing in the statement.
+
+| Parking tags, 2026 approved budget | $ millions |
+|---|---:|
+| Toronto Police Service Parking Enforcement Unit | 66.2 |
+| Payments to the Province | 10.4 |
+| **Costs** | **76.6** |
+| **Revenue** | **155.6** |
+| **Revenue less costs** | **79.0** |
+| Support from other City programs, not included above | not found |
+
+**Sources:** Council approved the unit's budget and the three totals (agenda item 2026.MPB38.1, PDF pp. 23 and 25). The budget book has the same costs and revenue (PDF pp. 265 and 267). The payments to the Province are row 6039 of the detailed budget.
+
+**Before you use these figures:**
+
+- **The costs aren't complete.** Other City programs process the tickets and handle disputes. In 2025 the City put that support at $14.4 million ([Briefing Note 9](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252539.pdf), PDF p. 3). A City staff report says that there is a briefing note for 2026 too ([PDF p. 3](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261659.pdf)), but we haven't found it.
+- **Don't subtract them from the statement's lines.** The unit's costs include $3.4 million for its capital contribution and $1.1 million for other reserves, and its revenue includes $1.4 million drawn from reserves ([budget notes](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261633.pdf), PDF p. 12). The statement treats money like that as transfers inside the City, not as costs or revenue.
+- **The revenue isn't the `Fines` row.** That row, in the City's corporate accounts, is $157.9 million (row 6073). The files don't explain the difference.
+
+**Why this is only a table:** the detailed budget doesn't list the unit as a program, so we can't pick out all of its rows. Two amounts can be matched: its capital contribution (row 6023, $3,366,400) and the payments to the Province. Its salaries and benefits, $55.2 million, have no row of their own. They may be inside larger corporate rows, but nothing in the files shows that.
+
+**Some ticket processing can be seen in another program.** Financial Operations and Control has a service named `RS-Parking Ticket`, with $2.8 million of costs (rows 3970 to 3986). It isn't in the table. A second service there combines parking tickets with property tax and utility accounts, and the file doesn't split them.
 
 ## Money moved between the City's own accounts
 
@@ -410,7 +435,7 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 **Another session then checked that rewording, and revision 2 of the 2026 spreadsheet.** It worked out the totals again from the City's detailed budget, and every row and total matched to the cent. No figure differs from revision 1.
 
-**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed.
+**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement.
 
 ## Check it yourself
 
@@ -456,10 +481,13 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
 - City of Toronto, [2025 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2026/08/8df0-2025-CoT-Annual-Financial-Report.pdf), for the debt split, the City's accounting rules and the latest shelter contracts: `2025.8df0-2025-CoT-Annual-Financial-Report.pdf`
 - City of Toronto, [2024 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2025/08/9515-2024-City-of-Toronto-Financial-Report.pdf), for the shelter contracts: `2024.9515-2024-City-of-Toronto-Financial-Report.pdf`
 - City of Toronto, [2023 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2024/09/95d9-2023-City-of-Toronto-Financial-Report.pdf), for the shelter contracts and hotel rooms: `2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`
-- City Council agenda item [2026.MPB38.1](https://secure.toronto.ca/council/agenda-item.do?item=2026.MPB38.1), on the special levies (p. 25 of our copy): `2026.Budget.Agenda Item History - 2026.MPB38.1.pdf`. The link opens a web page. Our copy is a PDF that we printed from it on 2026-12-18, so the page number applies only to our copy.
+- City Council agenda item [2026.MPB38.1](https://secure.toronto.ca/council/agenda-item.do?item=2026.MPB38.1), on the special levies (p. 25 of our copy) and parking tags (pp. 23 and 25): `2026.Budget.Agenda Item History - 2026.MPB38.1.pdf`. The link opens a web page. Our copy is a PDF that we printed from it on 2026-12-18, so the page number applies only to our copy.
 - City of Toronto, 2026 budget notes, linked from that agenda item:
   - [Transportation Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf): `2026.Transportation Services.backgroundfile-261731.pdf`
   - [City Manager Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261682.pdf): `2026.City Manager Services.backgroundfile-261682.pdf`
   - [CreateTO](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261791.pdf): `2026.CreateTO.backgroundfile-261791.pdf`
   - [Exhibition Place](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261777.pdf): `2026.Exhibition Place.backgroundfile-261777.pdf`
   - [Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261780.pdf): `2026.Toronto and Region Conservation Authority.backgroundfile-261780.pdf`
+  - [Toronto Police Service Parking Enforcement Unit](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261633.pdf): `2026.Toronto Police Service Parking Enforcement Unit.backgroundfile-261633.pdf`
+- City of Toronto, [2025 Briefing Note 9, Parking Tags Enforcement and Operations](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252539.pdf), for the support costs: `2025.Briefing Note 9 Parking Tags Enforcement and Operations.backgroundfile-252539.pdf`
+- City of Toronto, [staff report on the 2026 tax-supported budget](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261659.pdf), which mentions the 2026 briefing note. We read it on the City's website and didn't keep a copy.

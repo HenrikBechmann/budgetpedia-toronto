@@ -76,7 +76,7 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 | In all other revenue | $ millions |
 |---|---:|
 | Investment income | 267.5 |
-| Fines and penalties, including those for late property tax | 247.8 |
+| Fines and penalties, including those for late property tax. For parking tickets, see [parking tags as a whole](#parking-tags-as-a-whole). | 247.8 |
 | Other City taxes: hotel, vacant home, third-party signs and others | 232.1 |
 | Payments in lieu of tax, made by governments on property that is exempt from tax | 105.6 |
 | Everything else, including $47.9 million of development charges and $0.5 million of Planning Act money. This is after subtracting two items that the City lists as negative revenue: $34.0 million of ["Other Recoveries"](#an-unexplained-340-million-taken-off-revenue) and $20.7 million for the [cost of collecting taxes and earning investment income](#7-recoveries-rebates-and-other-offsets). | 206.2 |
@@ -175,6 +175,37 @@ We asked what the City's money buys. Paying a supplier for a service to people i
 - We found no later evidence of this kind for the hotel rent. The 2024 report's list of commitments doesn't include hotels, and doesn't say why.
 
 If you disagree about both, outsourcing falls to $3,290.4 million and grants and transfers rises to $2,680.3 million. Total expenses don't change.
+
+### Parking tags as a whole
+
+Parking tickets bring in money and cost money, but the statement spreads both over several lines. This table puts them together. The figures are the City's own, and nothing in the statement changes.
+
+| Parking tags, 2025 approved budget | $ millions |
+|---|---:|
+| Toronto Police Service Parking Enforcement Unit | 59.7 |
+| Payments to the Province | 10.7 |
+| **Costs** | **70.4** |
+| **Revenue** | **145.0** |
+| **Revenue less costs** | **74.6** |
+| Support from other City programs, not included above | 14.4 |
+| Revenue less costs and support | 60.3 |
+
+The amounts were added before rounding, so the last line looks $0.1 million off.
+
+**Sources:** the costs and the revenue are in the budget book (PDF pp. 105 and 107). We worked out the difference. Council approved $57.5 million for the unit, and a further $2.2 million for a 2024 collective agreement (agenda item 2025.MPB27.1, PDF p. 16). The payments to the Province are row 7027 of the detailed budget. The support is from the City's [Briefing Note 9](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252539.pdf) (PDF p. 3).
+
+**Before you use these figures:**
+
+- **The support figure is too high for parking alone.** It is $6.6 million for Legal Services, $6.0 million for Revenue Services and $1.8 million for Court Services. The briefing note says that the Legal Services amount also covers disputes over red light and speed camera penalties. All three amounts are in those programs' own budgets.
+- **The briefing note's own result is $62.4 million,** about $2.2 million more than ours. It is dated January 10, 2025, and leaves out the collective agreement money.
+- **Not all of the revenue is from parking tags.** Tags bring in $142.8 million. The other $2.1 million is in the unit's own budget (Briefing Note 9, PDF p. 2), and includes the $1.3 million from reserves mentioned below.
+- **Don't subtract these figures from the statement's lines.** The unit's costs include $3.3 million for its capital contribution and $0.9 million for other reserves, and its revenue includes $1.3 million drawn from reserves ([budget notes](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-251987.pdf), PDF p. 11). The statement treats money like that as transfers inside the City, not as costs or revenue.
+- **The revenue isn't the `Fines` row.** That row, in the City's corporate accounts, is $219.5 million (row 7073). The files don't explain the difference.
+- **The City's 2026 budget book gives a higher cost for 2025,** $72.2 million (PDF p. 265). That is a later restatement. We use the figure in the 2025 book.
+
+**Why this is only a table:** the detailed budget doesn't list the unit as a program, so we can't pick out all of its rows. Two amounts can be matched: its capital contribution (row 7008, $3,268,400) and the payments to the Province. Its salaries and benefits, $47.9 million before the collective agreement money, have no row of their own. They may be inside larger corporate rows, such as row 7015 ($150.1 million of regular pay), but nothing in the files shows that.
+
+**Some ticket processing can be seen in another program.** Financial Operations and Control has a service named `RS-Parking Ticket`, with $3.0 million of costs (rows 4315 to 4367). Don't add it to the table: the support figure already covers ticket processing. The service's costs are less than the $6.0 million that the briefing note gives for Revenue Services, and we don't know why.
 
 ## Money moved between the City's own accounts
 
@@ -456,7 +487,7 @@ No row in the detailed budget names any of these funds, so we left the money in 
 
 **A second Claude session then checked those changes, and the 2025 spreadsheet.** It worked out the totals again from the City's detailed budget, and every row and total matched to the cent. It found the figures added to this page right.
 
-**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed.
+**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement.
 
 ## Check it yourself
 
@@ -486,8 +517,11 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
 - City of Toronto, [2025 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2026/08/8df0-2025-CoT-Annual-Financial-Report.pdf), for the debt split, the City's accounting rules and Toronto Hydro: `2025.8df0-2025-CoT-Annual-Financial-Report.pdf`
 - City of Toronto, [2024 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2025/08/9515-2024-City-of-Toronto-Financial-Report.pdf), for the debt schedule and the shelter contracts: `2024.9515-2024-City-of-Toronto-Financial-Report.pdf`
 - City of Toronto, [2023 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2024/09/95d9-2023-City-of-Toronto-Financial-Report.pdf), for the hotel rooms: `2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`
-- City Council agenda item [2025.MPB27.1](https://secure.toronto.ca/council/agenda-item.do?item=2025.MPB27.1), on the special levies (p. 18 of our copy): `2025.Budget.Agenda Item History - 2025.MPB27.1.pdf`. The link opens a web page. Our copy is a PDF printed from it, so the page number applies only to our copy.
+- City Council agenda item [2025.MPB27.1](https://secure.toronto.ca/council/agenda-item.do?item=2025.MPB27.1), on the special levies (p. 18 of our copy) and the Parking Enforcement Unit (p. 16): `2025.Budget.Agenda Item History - 2025.MPB27.1.pdf`. The link opens a web page. Our copy is a PDF printed from it, so the page number applies only to our copy.
 - City of Toronto, [2025 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252448.pdf): `2025.Toronto and Region Conservation Authority.backgroundfile-252448.pdf`
+- City of Toronto, [2025 budget notes for the Toronto Police Service Parking Enforcement Unit](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-251987.pdf): `2025.Toronto Police Service Parking Enforcement Unit.backgroundfile-251987.pdf`
+- City of Toronto, [2025 Briefing Note 9, Parking Tags Enforcement and Operations](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252539.pdf): `2025.Briefing Note 9 Parking Tags Enforcement and Operations.backgroundfile-252539.pdf`
+- City of Toronto, [2026 Budget Summary](https://www.toronto.ca/wp-content/uploads/2026/05/8f04-2026-City-of-Toronto-Budget-Summary.pdf), for the restated 2025 cost of parking tags: `2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf`
 - City of Toronto, [2024 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242320.pdf), for the two rates of increase: `2024.Toronto and Region Conservation Authority.backgroundfile-242320.pdf`
 - City of Toronto, [2026 budget notes for Transportation Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf), on street furniture revenue: `2026.Transportation Services.backgroundfile-261731.pdf`
 - City of Toronto, [2026 budget notes for Exhibition Place](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261777.pdf), on how the City now lists capital recoveries: `2026.Exhibition Place.backgroundfile-261777.pdf`

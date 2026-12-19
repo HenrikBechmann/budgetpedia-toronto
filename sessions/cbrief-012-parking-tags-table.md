@@ -1,6 +1,6 @@
 ---
 title: Add a "Parking tags as a whole" table to the 2026 and 2025 pages
-status: queued
+status: done
 written: 2026-12-19
 written_at: eda9622
 depends_on: none
@@ -72,13 +72,30 @@ Use plain language and millions of dollars, like the rest of each page. One shor
 
 ## Report
 
-- **Model and usage:** model used, `/usage` at start and end if taken
-- **Built:**
-- **Check results:** the actual numbers
-- **What the brief got wrong:**
+Run on 2026-12-19. Both pages have the section "Parking tags as a whole", at the end of "Where the money goes", with a link from the fines figure. No mapping, statement figure or spreadsheet changed.
+
+- **Model and usage:** Claude Opus 5.5. No `/usage` reading was taken.
+- **Built:** the two sections, the two links, the added sources, and a sentence under "Not reviewed yet" on each page. Each page shows its own year only.
+- **Check results:**
+  - A script in the session's scratch folder ran 74 checks, and all passed. It compares the figures with the cited PDF page or row, and fails if an amount in the new sections isn't on its list of sourced amounts (13 amounts for 2026, 25 for 2025). It also checks the links inside both pages.
+  - **Read by eye, not by script:** the tables in Briefing Note 9, PDF pp. 2 and 3, which are images. These are 5,956.6, 1,844.5, 6,577.4 and 14,378.5 for support; 142,849.0, 2,145.3 and 144,994.3 for revenue; and 62,423.5 for the note's net. The note's text also gives $14.379 million and $62.424 million.
+  - 2026: 66,199.3 + 10,395.0 = 76,594.3, and 155,580 − 76,594 = 78,986. 2025: 57,509.8 + 2,167 + 10,682.5 = 70,359.3, and 144,994 − 70,359 = 74,635. After support, 60,256.5.
+  - `output/`, `mappings/`, `working/` and `data/products/` are unchanged, and the three published spreadsheets match `revisions.csv`.
+  - `git diff` shows no change to any figure that was already on either page.
+  - The five toronto.ca PDF links work. The two agenda links on secure.toronto.ca return 403 to a script, so they weren't tested. Both addresses were on the pages before.
+- **What the brief got wrong:** nothing that changes the table. Four details:
+  - The two 2025 files are no longer "Not saved". Another session saved them in `data/budget notes/` while this ran, with Henrik's approval according to the planner. They are identical to the copies checked here, and the 2025 page cites them by name.
+  - "Costs, as Council approved them" doesn't quite fit 2025. Council's decision gives the unit's amounts, and approves Parking Tag Operations "as set out in Briefing Note 9". The total of 70,359 is the budget book's. The page says which is which.
+  - The unit's "own" 2,145.3 of revenue in 2025 includes 1,325.3 drawn from reserves, so the page doesn't say that the unit earned it.
+  - Financial Operations and Control has a second service with parking tickets in its name, `RS-Tax, Utility & Parking Ticket Client Services`: 9,330.1 of costs in 2026 (57 rows) and 8,613.4 in 2025 (132 rows). It also covers property tax and utility accounts, and the file doesn't split them. The 2026 page mentions it without an amount.
 - **Left out, and why:**
+  - The 2026 split of revenue between tags and the unit, because no document gives it.
+  - The Parking Authority's own enforcement, and the corporate salary row for 2026. They don't help a reader use the table.
+  - The 2026 briefing note. A web search didn't find it either.
 - **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+  - Whether to save the 2026 staff report (backgroundfile-261659), which the 2026 page now cites. Recommended, because every other cited document is saved.
+  - Whether to add the table to the 2024 page. Briefing Note 9 has the figures.
+- **What the skill should learn:** when an activity's money is spread over several programs, a small table beside the statement can show it without changing any mapping. Use the City's own totals, say what they include that the statement treats differently, and list the rows that can and can't be matched. Check what a "revenue" figure contains, because it may include draws from reserves.
 
 ## Review
 

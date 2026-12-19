@@ -48,7 +48,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-012](cbrief-012-parking-tags-table.md) | Add a "Parking tags as a whole" table to the 2026 and 2025 pages | queued |
+| – | Nothing queued | – |
 
 ## Done
 
@@ -68,3 +68,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [pbrief-003](pbrief-003-plan-2024.md) | Propose the 2024 mappings, starting with row 5218 | 2026-12-19, approved by Henrik 2026-12-19 |
 | [cbrief-010](cbrief-010-spreadsheet-checks.md) | Close the gaps in the spreadsheet script's checks, and correct its wording | 2026-12-19, reviewed 2026-12-19 with follow-ups |
 | [cbrief-011](cbrief-011-restate-2024.md) | Build the 2024 normalized budget and its page | 2026-12-19, not reviewed yet |
+| [cbrief-012](cbrief-012-parking-tags-table.md) | Add a "Parking tags as a whole" table to the 2026 and 2025 pages | 2026-12-19, not reviewed yet |

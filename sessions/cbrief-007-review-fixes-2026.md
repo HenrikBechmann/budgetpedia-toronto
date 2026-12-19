@@ -132,9 +132,50 @@ Add the newer evidence to `notes/2026-12-18-statement-second-level.md`.
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
 
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
-- **Problems and follow-ups:**
+**Result:** the work is sound, and everything in the brief was done. No figure, group or total changed. Every bad input that the brief lists now stops the script. There are three small follow-ups, and none changes a figure. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match, to the cent.
+  - I read the 2026 workbook with my own code and applied the rules, entries and groups without the project's scripts. All 24 lines match `output/2026.statement.csv` and `mappings/2026.expected-totals.csv`, in amounts and row counts:
+
+    | Line | Amount | Rows |
+    |---|---:|---:|
+    | Revenues | −16,981,453,275.24 | 699 |
+    | Expenses | 15,732,332,416.30 | 16,989 |
+    | Operating surplus | −1,249,120,858.94 | 17,688 |
+    | Net internal transfers | 1,249,120,858.70 | 356 |
+    | Balance | −0.24 | 18,044 |
+
+  - The 22 lines of expected classifications and the 19 lines of the table by category match too.
+  - All 55 files in the checksum list are unchanged. A scratch copy rebuilt `output/` byte for byte, with the old files in place and again from an empty folder.
+- **Dropped rows, double counting, unexplained jumps:** none found. All 18,034 City rows are in the output once, with the City's labels and amounts. The other 10 rows are the journal lines. `output/` hasn't changed since the cbrief-006 review.
+- **Mappings applied as approved:** yes.
+  - In the grouping rules, only E07's reason and source changed.
+  - The list of labels kept its six rows and gained the 17 in the brief. They match the journal entries that Henrik approved on 2026-12-18. The one later change to those labels is the `(2021)` mark on the service names, added 2026-12-19.
+- **The page:** sections 1, 2, 4 and 5 of the brief are all there.
+  - The table of negative amounts is right: 391 rows, 7 labels, −$550,581,715.72. So are the salary and rental figures.
+  - The shelter and hotel figures match the 2023, 2024 and 2025 reports on the pages cited. So do the smallest items in the 2024 and 2025 lists, $60M and $50M.
+  - I searched the 2026 budget book and the three 2026 agenda items for hotel rent and per diems. Nothing there adds to the evidence or contradicts it.
+  - The links within the project work.
+- **Break tests:** 58 bad inputs, each in its own scratch copy, all stopped the script with nothing written. They include every case in the brief. The old script, with the old list of labels, accepted the cbrief-006 review's five, as the Report says.
+- **Not checked:** the formatted spreadsheet and its Drive copy (out of scope), the web links, and the PDF citations that this brief didn't change.
+
+**Problems and follow-ups**
+
+**1. Row 6029 can't be the whole explanation for the book's negative line.** The page says that the row (−$13.8M) may be part of "Other Corporate Expenditures" (−$22.0M, PDF p. 265). It could say a little more:
+
+- The detailed budget's expenses for Non-Program Expenditures come to $541,240,033.72. That is the book's total for the same table, to the thousand.
+- Row 6029 is the only negative expense row in that program. So at least $8.2M of other negative amounts must be netted inside rows that are positive overall.
+- *Suggested fix:* one sentence on the page. It also shows readers that the list of negative rows can't show every reduction.
+
+**2. The script doesn't check the line numbers in a journal entry.** Two lines of J05 can both be numbered 1, or a line can have no number, and the script writes the result. The totals stay right, but two output rows then have the same entry and line, so they can't be told apart by it. The current files have no such error.
+
+- *Suggested fix:* require each entry's lines to be numbered 1, 2, 3 and so on.
+- The status check also passes dates and references that make no sense: a date in 1999, a second date earlier than the first, a rule "Z99" or a brief "cbrief-999". This matters less, because the form and Henrik's name are still required. Rejecting a second date that is earlier than the first would be enough.
+
+**3. After this review:** the page ("Who has checked it") and `CLAUDE.md` (Status) still say that this brief's changes haven't been reviewed.
+
+**Question for Henrik**
+
+- **When to make these fixes?** *Recommendation:* update the review status now. Put the other two in the coding brief that follows the 2025 test. That test doesn't run this script, so it needn't wait.

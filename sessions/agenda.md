@@ -12,7 +12,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-- **`CLAUDE.md`:** its source table still says that `operating budget variances/` is empty. It now holds one file.
+- Nothing right now.
 
 **Settled since (Henrik)**
 

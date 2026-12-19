@@ -37,7 +37,7 @@ The proposed approach is to leave the City's original figures untouched and reco
 | `notes/` | Project notes and background |
 | `sessions/` | Planning and coding briefs, with review notes |
 | `ai-scripts/` | Small tools for looking things up and checking work |
-| `CLAUDE.md` | Working rules, file layout and the full list of known data problems |
+| `CLAUDE.md` | Working rules, file layout and a short list of known data problems |
 
 The spreadsheets are in `data/summary by category/source/`.
 
@@ -45,7 +45,7 @@ The budget books, annual financial reports and council agenda items are PDFs, ab
 
 ## Using the figures
 
-These are approved budgets, not actual spending. Before comparing years or quoting totals, read "Known problems" in [CLAUDE.md](CLAUDE.md). In particular, the spreadsheet totals don't match the totals in the City's budget books. The reason is known for 2025 and 2026, but the other years haven't been checked.
+These are approved budgets, not actual spending. Before comparing years or quoting totals, read [Known problems in the City's budget files](notes/known-data-problems.md). In particular, the spreadsheet totals don't match the totals in the City's budget books. The reason is known for 2024 to 2026, but the other years haven't been checked.
 
 ## Licences and credit
 

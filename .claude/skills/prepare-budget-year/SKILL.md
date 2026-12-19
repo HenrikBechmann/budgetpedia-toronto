@@ -52,6 +52,8 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 
 ### 1. Check the files
 
+**Read `notes/known-data-problems.md` first.** It lists the problems already found in the City's files, by year. Read it even if the brief says to leave the rest of `notes/` alone, unless the brief names this file. Look for each problem in the new year, and add what you find when the work is approved.
+
 **Make sure they are the right ones.**
 - Compare the workbook's checksum with the City's current download ([the dataset page](https://open.toronto.ca/dataset/budget-operating-budget-program-summary-by-expenditure-category/)). If they differ, compare the rows and their order, and stop and ask which one to use.
 - Confirm from its first page that each PDF is the year you think it is.
@@ -65,7 +67,7 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 
 Compare the working file with the City's workbook row by row: all seven labels, the amount, the row number, and no missing or extra rows. `ai-scripts/check_rows.py {year}` does this. Matching totals aren't enough, because two errors can cancel out.
 
-Confirm the row count and total. The year in the amount column's heading is not an amount. Check CLAUDE.md for that year's known defects, such as 2021's filler rows.
+Confirm the row count and total. The year in the amount column's heading is not an amount. Check `notes/known-data-problems.md` for that year's defects, such as 2021's filler rows.
 
 ### 2. Balance it
 

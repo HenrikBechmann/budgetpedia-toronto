@@ -48,7 +48,8 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-013](cbrief-013-staff-positions.md) | Tables of operating and capital staff positions by program, from the council agenda items | queued |
+| [cbrief-013](cbrief-013-staff-positions.md) | Tables of operating and capital staff positions by program, 2019 to 2026 | queued |
+| [cbrief-014](cbrief-014-wording-2024.md) | Wording fixes from the cbrief-011 review, and the parking tags table for 2024 | queued |
 
 ## Done
 

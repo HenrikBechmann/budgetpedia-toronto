@@ -1,0 +1,108 @@
+---
+title: Wording fixes from the cbrief-011 review, and the parking tags table for 2024
+status: queued
+written: 2026-12-19
+written_at: 73f002e
+depends_on: none
+---
+
+# cbrief-014: Wording fixes from the cbrief-011 review, and the parking tags table for 2024
+
+## Brief
+
+**Goal:** the 2024 page has its best evidence for row 5218, a parking tags table and the right review status. All three pages mention the small payments between City programs. Two mapping reasons and the skill are up to date. **No figure in the statements changes.**
+
+**Approval:** Henrik approved all of this on 2026-12-19, in the planner session, including the new wording for rules C21 and R13. Only the `reason` and `source` text of those rules may change.
+
+**Inputs:** the Review in [cbrief-011](cbrief-011-restate-2024.md), the Report in [cbrief-012](cbrief-012-parking-tags-table.md), the three pages in `docs/`, and the City documents cited below. Check every figure here against its source. Amounts are in thousands of dollars unless marked.
+
+### 1. Parking tags on the 2024 page
+
+Add "Parking tags as a whole" in the same place and style as on the 2025 page, with a link from the fines figure.
+
+| Line | Amount | Source |
+|---|---:|---|
+| Parking Enforcement Unit | 52,839.3 | 2024.MPB15.1, PDF p. 21 |
+| Payments to the Province | 10,500.6 | Detailed budget, row 5183 |
+| Costs | 63,339.9 | 2024 budget book, PDF p. 107 |
+| Revenue | 122,705.7 | 2024 budget book, PDF p. 109 |
+| Revenue less costs | 59,365.8 | Worked out |
+| Support from other programs, not included above | 11,633.2 | 2025 Briefing Note 9, PDF p. 3: Revenue Services 5,093.5, Court Services 1,659.4, Legal Services 4,880.4 |
+
+- **Say why the support figure comes from the 2025 note.** The 2024 note (Briefing Note 4, backgroundfile-242417) gives 16,845.3. Its Revenue Services line is 10,500.6, the same as the payments to the Province. It probably repeats them by mistake. Mark that as an inference.
+- **Council's decision** says that Parking Tag Operations are approved "as set out in Briefing Note 4" (2024.MPB15.1, PDF p. 23).
+- **What the statement treats differently.** The unit's budget includes 2,268.4 contributed to capital, 724.7 contributed to reserves and 878.4 drawn from reserves (backgroundfile-242384, PDF p. 12).
+- **The unit's own revenue** is 1,498.4, so tags bring in about 121,207.3. Check this against the 2025 note's 2024 column.
+- **The `Fines` row** in the corporate accounts is row 5213, $102,458,897.26. For 2024 it is smaller than the parking revenue. The 2026 and 2025 pages say that the files don't explain the difference; check whether that holds here.
+- **Rows that can be matched.** We found no row for the capital contribution of 2,268.4 in a quick search. Look again, and say what you find. The Office of the Controller has a service named `RS-Parking Ticket` (rows 6068 to 6119), and a second one that combines parking tickets with property tax and utility accounts. The support figure already covers ticket processing, so don't add them.
+
+### 2. Row 5218 ($250.3 million) on the 2024 page and in rule C21
+
+Add this to the page's evidence, and cite the pages in C21's `source` in `mappings/2024.classification.csv`. The report is `2024.Operating Variance Report Year Ended December 31.backgroundfile-257057.pdf`.
+
+| Net budget | As approved | In the year-end report | Change |
+|---|---:|---:|---:|
+| Other Corporate Revenues | −589,794 (budget book, PDF p. 105) | −339,794 (PDF p. 13) | 250,000 |
+| Toronto Shelter and Support Services | 488,956 (detailed budget) | 241,178 (PDF p. 12) | −247,778 |
+
+- The shelter program's revenue budget goes from 299,944 to 605,135 (PDF p. 16). That is 305,191, so other changes are mixed in.
+- **Mark as an inference:** the City moved the $250 million to the shelter program during the year. No page says so.
+- The City's 2024 financial report says that it recognized $262 million from the program in 2024 and $192 million in 2023 (PDF p. 77). That is money received, not budgeted.
+- None of this explains the other $300,000 in the row. Keep the case against.
+
+### 3. Rule R13's reason, 2024 and 2025
+
+In `mappings/2024.groups.csv`, add that row 5214 ($45,297,000, "Interest Income") is probably interest on late taxes, because the budget book lists "Tax Penalty Revenue" of 45,272 thousand (PDF p. 109). Add the same point for row 7079 in `mappings/2025.groups.csv`, with the 2025 book's figure and page. Mark both as inferences. The 2024 page already says this. Check that the 2025 page does too, and add a sentence if not.
+
+### 4. Payments between City programs, on all three pages
+
+Add a sentence or two under "Some internal payments may remain". A few rows are labelled "Cont From Current", which suggests money from the City's own operating budget. We count them as revenue, and they aren't in the figure that the paragraph gives.
+
+| Year | Revenue rows | Total | "Cont To Current" expense, Toronto Police Services Board |
+|---|---|---:|---|
+| 2024 | 1911 ($480,133), 4518 ($575,700), 4607 ($240,186) | $1,296,019 | Row 14243, $575,000 |
+| 2025 | 6280 ($575,700), 6375 ($255,380.45) | $831,080.45 | Row 15956, $575,000 |
+| 2026 | 5345 ($575,700), 5436 ($255,380.45) | $831,080.45 | Row 14046, $575,000 |
+
+The Police Services Board's payment is probably the other side of the $575,700 in Legal Services, although they differ by $700. Mark that as an inference. The surplus doesn't change either way. Check that no other row has these labels.
+
+### 5. Review status and a saved copy
+
+- **2024 page:** the top and "Who has checked it" say that nobody has reviewed it. Say that a separate Claude session reviewed it on 2026-12-19 and what it found, and that no separate person has. Follow the 2025 page. The changes made by this brief go under "Not reviewed yet". `README.md` and `CLAUDE.md` are already updated.
+- **2026 page:** Sources says of the staff report (backgroundfile-261659) that we "didn't keep a copy". We now have one: `2026.Staff Report Tax Supported Budget.backgroundfile-261659.pdf`.
+- **2024 page, Sources:** add the two parking documents, the 2025 briefing note and the year-end variance report.
+- **`notes/known-data-problems.md`:** update the line on "Other Recoveries" if the new evidence changes it, and add the "Cont From Current" rows.
+
+### 6. Lessons for the skill
+
+Add these to `.claude/skills/prepare-budget-year/SKILL.md`, as general rules. Merge them with what is there, and don't repeat a rule.
+
+1. Check the City labels quoted on a page against the file by script, word for word.
+2. When a page says what other years show, check every year, and report the ones that don't fit.
+3. Say "zero" or "no rows", not "empty".
+4. Have the page check list the numbers that it didn't test.
+5. Compare single rows with the budget book's lines, not only category totals.
+6. Compare the budget in the year-end variance report with the approved one. A change can show what an unexplained corporate row was for. (The skill already mentions this; check that it's enough.)
+7. Look for "Cont From Current" and "Cont To Current", which suggest payments between City programs.
+8. When an activity's money is spread over several programs, a small table beside the statement can show it without changing a mapping. Use the City's own totals, say what they include that the statement treats differently, and list the rows that can and can't be matched. Check whether "revenue" includes draws from reserves.
+
+**Checks**
+
+- Rebuild 2024 and 2025 with `scripts/normalize_year.py` in a scratch copy. Every file in `output/` is identical to the one there now. The reasons for C21 and R13 aren't copied into any output file, so a difference means that something else changed.
+- In `mappings/`, only the `reason` and `source` of C21 (2024) and R13 (2024 and 2025) differ.
+- `git diff` shows no change to a figure that was already on a page.
+- Every new figure and quote is found in its source by script. List the ones checked by eye, with the page.
+- `working/` and `data/` are unchanged, and the three published spreadsheets match `data/products/revisions.csv`.
+- Links inside the pages work.
+
+**Out of scope:** any figure in a statement, any other rule, the spreadsheets and `scripts/product_notes.py`, and the 2024 spreadsheet, which is the next brief.
+
+**Done when:** the six parts are in the files, the checks pass, and the Report gives their results.
+
+## Report
+
+_(added by the session that runs it)_
+
+## Review
+
+_(added by a fresh session)_

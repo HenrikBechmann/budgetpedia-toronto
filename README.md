@@ -2,7 +2,7 @@
 
 Budgetpedia Toronto is building a consistent, traceable dataset of the City of Toronto's approved operating budgets, so that journalists, advocates and residents can compare them from year to year.
 
-**Status:** early. The City's spreadsheets have been exported to one CSV per year, and the 2026, 2025 and 2024 budgets have been restated. Separate AI sessions have reviewed 2026 and 2025, and their spreadsheets. 2024 hasn't been reviewed yet, and has no formatted spreadsheet. No separate person has reviewed any of them. There is no combined dataset, and the restated years shouldn't be compared line by line.
+**Status:** early. The City's spreadsheets have been exported to one CSV per year, and the 2026, 2025 and 2024 budgets have been restated. Separate AI sessions have reviewed all three, and the spreadsheets for 2026 and 2025. 2024 has no formatted spreadsheet yet. No separate person has reviewed any of them. There is no combined dataset, and the restated years shouldn't be compared line by line.
 
 **Start here:** [Toronto's 2026 operating budget, restated](docs/2026-budget-restated.md) explains what was changed, the evidence and the weak points. There are pages like it for [2025](docs/2025-budget-restated.md) and [2024](docs/2024-budget-restated.md).
 
@@ -41,7 +41,7 @@ The proposed approach is to leave the City's original figures untouched and reco
 
 The spreadsheets are in `data/summary by category/source/`.
 
-The budget books, annual financial reports, council agenda items, budget notes and variance reports are PDFs, about 260 MB in total. They are not stored in git, so a fresh clone won't include them.
+The budget books, annual financial reports, council agenda items, budget notes and variance reports are PDFs, about 350 MB in total. They are not stored in git, so a fresh clone won't include them.
 
 **Copies of the source files**, PDFs and spreadsheets, are in a [public folder on Google Drive](https://drive.google.com/drive/folders/1OHfr1esAZWI0ttugJ6hy3Cy3EGcFRRI4), with the same folder names as `data/`. It is updated by hand, so the newest files may not be there yet. To check that a copy is the one we used, compare its checksum with the one in `data/MANIFEST.sha256`.
 

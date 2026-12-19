@@ -80,8 +80,8 @@ Changes to dollar amounts, or added rows, go in a separate adjustments file so t
 | `budget books/` | 8 budget summary PDFs, 2019–2026 | No |
 | `financial reports/` | 6 annual financial report PDFs, 2020–2025 (no 2019) | No |
 | `budget agendas/` | 27 council agenda item PDFs, 2019–2026 | No |
-| `budget notes/` | 13 budget notes and related reports: 7 for 2024 (programs, reserve forecast, corporate reserve draws), 1 for 2025 and 5 for 2026. The explanation pages cite them. The number in each file name is the one in its toronto.ca address. | No |
-| `operating budget variances/` | 1 operating variance report PDF, for the first nine months of 2024. It says that the approved budget includes $250 million of federal refugee shelter funding. The number in the file name is the one in its toronto.ca address. | No |
+| `budget notes/` | 14 budget notes and related reports: 7 for 2024 (programs, reserve forecast, corporate reserve draws), 1 for 2025 and 6 for 2026. The explanation pages cite them. The number in each file name is the one in its toronto.ca address. | No |
+| `operating budget variances/` | 2 operating variance report PDFs for 2024. Use the one for the year ended December 31. The nine-month one is partial, and is kept because the 2024 page quotes it on the $250 million of federal refugee shelter funding. The number in the file name is the one in its toronto.ca address. | No |
 | `capital budget variances/`, `reserve reports/` | Empty so far | – |
 
 File names start with the year. All the PDFs have extractable text, so they don't need OCR.

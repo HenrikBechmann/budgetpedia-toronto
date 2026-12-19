@@ -48,6 +48,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [cbrief-012](cbrief-012-parking-tags-table.md) | Add a "Parking tags as a whole" table to the 2026 and 2025 pages | queued |
 
 ## Done
 

@@ -62,7 +62,7 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 - Look for three more kinds of document in the council agenda items. In 2024 they explained most of the unnamed corporate rows:
   - The appendix to the staff budget report that lists corporate reserve draws by fund, in dollars.
   - The reserve forecast, which lists draws by fund and program, in thousands.
-  - The year's operating variance reports, which say what the approved budget includes.
+  - The operating variance report for the year ended December 31. Earlier reports in the year are partial, so cite one only for something that the year-end report doesn't say. Compare the year-end report's Budget column with the budget book, line by line. Where a corporate line fell and a program's line rose by about the same amount, the City probably moved that budget during the year, which can show what an unnamed row was for. In 2024, $250.0M left Other Corporate Revenues this way.
 - Check whether a document describes the proposed budget or the approved one. A budget note can say that money isn't in the budget, and council can add it later.
 
 Compare the working file with the City's workbook row by row: all seven labels, the amount, the row number, and no missing or extra rows. `ai-scripts/check_rows.py {year}` does this. Matching totals aren't enough, because two errors can cancel out.

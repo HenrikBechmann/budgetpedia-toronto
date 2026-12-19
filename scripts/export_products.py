@@ -10,6 +10,9 @@ Totals in the file are formulas over its Rows sheet. Before writing, the script
 reads the calculated values back and compares them with output/. If anything
 differs, it stops and writes nothing. Needs LibreOffice.
 
+The Statement sheet shows the date and time that the spreadsheet was made, in Toronto
+time, because there can be several versions in a day. The figures have their own date.
+
 The notes and open items in this file describe 2026 only.
 """
 
@@ -21,8 +24,10 @@ import sys
 import tempfile
 import zipfile
 from collections import defaultdict
+from datetime import datetime
 from decimal import Decimal
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -266,7 +271,7 @@ def header(ws, row, names, numeric):
     height(ws, row, *((name, ws.column_dimensions[get_column_letter(i)].width * 0.85) for i, name in enumerate(names, 1)))
 
 
-def build(rows, rules, year, produced_on, agreed):
+def build(rows, rules, year, produced_on, agreed, made):
     n = len(rows) + 1
     col = {k: f"Rows!${c}$2:${c}${n}" for k, c in zip(
         ("row", "program", "service", "activity", "side", "category", "sub", "item", "amount",
@@ -285,7 +290,7 @@ def build(rows, rules, year, produced_on, agreed):
     ws, r = sheet(wb, "Statement", f"City of Toronto: {year} operating budget, pro forma normalized statement", [
         "The City's approved budget, rearranged into an ordinary income statement (\"normalized\"). It is our version and partly estimated (\"pro forma\"). "
         "The City didn't produce it. It counts money that comes into or goes out of the City as a whole, and shows money moved between the City's own accounts separately.",
-        f"$ millions. Draft, figures of {produced_on}. Source: the City's {year} detailed budget (its approved operating budget spreadsheet), "
+        f"$ millions. Draft. This version was made on {made:%Y-%m-%d at %H:%M} (Toronto time), from figures of {produced_on}. Source: the City's {year} detailed budget (its approved operating budget spreadsheet), "
         f"{sum(x['row_kind'] == 'published' for x in rows):,} rows, plus {sum(x['row_kind'] == 'journal' for x in rows)} added by us. "
         "These are budgeted amounts, not actual spending.",
         f"Made by {CREDIT}, with an AI assistant (Claude). Separate AI reviews checked the figures and our changes against the City's file, "
@@ -661,7 +666,8 @@ def main():
         stop(f"the bridge doesn't cover these rules: {sorted(changes ^ covered)}")
 
     agreed = max(re.findall(r"\d{4}-\d\d-\d\d", (ROOT / f"mappings/{year}.groups.csv").read_text(encoding="utf-8")))
-    book, check = build(rows, rules, year, rows[0]["produced_on"], agreed)
+    made = datetime.now(ZoneInfo("America/Toronto"))
+    book, check = build(rows, rules, year, rows[0]["produced_on"], agreed, made)
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
         draft = folder / f"{year}.pro-forma-normalized-statement.xlsx"
@@ -673,7 +679,7 @@ def main():
         target = ROOT / "data/products" / ods.name
         target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ods, target)
-    print(f"{target.relative_to(ROOT)}: {len(rows):,} rows; {checked} totals match output/")
+    print(f"{target.relative_to(ROOT)}, made {made:%Y-%m-%d %H:%M}: {len(rows):,} rows; {checked} totals match output/")
 
 
 if __name__ == "__main__":

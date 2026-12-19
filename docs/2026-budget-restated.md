@@ -379,23 +379,16 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the changes.
 
-**Separate Claude sessions have reviewed it five times** against the City's original detailed budget. Each matched the totals to the cent.
+**Separate Claude sessions have reviewed it six times** against the City's original detailed budget. Each matched the totals to the cent.
 
 - The first found the gas tax problem.
 - The second found the double-counted conservation authority payment, the development charges, and errors and gaps on this page.
 - The third found the Planning Act money, gaps in the script's checks and four errors on this page.
 - The fourth checked the Planning Act change, the groups of revenues and expenses, and the table by category. It found two kinds of property tax in different groups, large or unclear items that this page left out, and more gaps in the script's checks.
-
 - The fifth checked the two changes that followed: payments in lieu of tax moved to direct service costs, and hotel rent moved to outsourcing. It found no error in the figures. It found newer evidence on shelter contracts, vacancy adjustments ($169.8 million) that this page didn't mention, rent in two groups, and five wrong inputs that the script still accepted.
+- The sixth checked the changes made after the fifth: the list of [negative amounts among the expenses](#negative-amounts-among-the-expenses), the newer evidence on shelter contracts and hotel rooms, the note on rent in outsourcing, and the newest checks in the script. It found no error in the figures.
 
-**The changes made after the fifth review haven't been reviewed yet.** They are:
-
-- the list of [negative amounts among the expenses](#negative-amounts-among-the-expenses)
-- the newer evidence on shelter contracts and hotel rooms
-- the note on rent in outsourcing
-- the newest checks in the script
-
-None of them changes a figure in the data files.
+**The sixth review's two suggestions haven't been acted on yet.** Neither changes a figure. This page should say that row 6029 can't be the whole explanation for the City's negative line of −$22.0 million. And the script should reject missing or repeated line numbers within an added entry, and approval dates that are out of order. The current files have neither error.
 
 ## Check it yourself
 

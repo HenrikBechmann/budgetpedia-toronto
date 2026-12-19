@@ -12,8 +12,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-- When to make the cbrief-007 review's fixes. Claude suggests updating the review status on the page and in `CLAUDE.md` now, and leaving the other two for the next coding brief.
-- Remove the old Google Sheets version, `2026.pro-forma-statement`, from the Products folder. Drive won't let Claude remove it.
+Nothing.
 
 **Settled since (Henrik)**
 
@@ -24,7 +23,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 - **Hotel rent ($89.2M) moves from Grants and transfers to Outsourcing** (2026-12-19), beside the per diems. This replaces the decision of 2026-12-18. The City buys the rooms. Household stabilization stays in Grants and transfers. Added to cbrief-006, and tested in a scratch copy.
 - **The $41.3M of developer tax grants (TIEGs) stay an expense** (2026-12-19). No mapping change. See question 1 below.
 - **The test for corporate offsets** (2026-12-19): offset an item only if it is a cost of raising that revenue, or a recovery of that expense. The heading the City lists it under doesn't decide this. Henrik asked about the revenue lines on the budget book's expenditure page (PDF p. 265, $261.3M) and the expenditure lines on its revenue page (p. 267, $550.6M). By this test, $53.3M and $3.4M are offsets, as the mappings already have them, so nothing changes. Added to the skill.
-- **The formatted spreadsheet is rebuilt from cbrief-006** (2026-12-19): `data/products/2026.pro-forma-normalized-statement.ods`. It replaces `2026.pro-forma-statement.ods` and has the new name, both credits and wider headings. Rebuilt again after cbrief-007, and the copy in the public Products folder was replaced the same day: [the `.ods`](https://drive.google.com/file/d/1FzHYTILxFjcfmqXqICOndkHLvjC2yCGl/view) and [a Google Sheets version](https://docs.google.com/spreadsheets/d/1CvnvrBMT0LudzFfX0aMjro1syvYeobH4uMFk_nEd9gY/edit). Both have new links. The Google version matches the original in every cell, apart from 47 that Google rounds to 10 digits. The old `.ods` is in Drive's trash for 30 days. Since then, the spreadsheet also shows the date and time it was made (Henrik, 2026-12-19), because there can be several versions in a day. The copies on Drive don't have that yet. The figures are the same.
+- **The formatted spreadsheet is rebuilt from cbrief-006** (2026-12-19): `data/products/2026.pro-forma-normalized-statement.ods`. It replaces `2026.pro-forma-statement.ods` and has the new name, both credits and wider headings. Rebuilt again after cbrief-007, and the copy in the public Products folder was replaced the same day: [the `.ods`](https://drive.google.com/file/d/1SnTaCukySKlpVRH-LiOSqgZquWk-E0UJ/view) and [a Google Sheets version](https://docs.google.com/spreadsheets/d/1tBd6UUBmIOFo7Ui4v-d4vGST8gjNMdQRDwWPCZ2MXw8/edit). Both have new links. The Google version matches the original in every cell, apart from Google's rounding to about 10 digits. The spreadsheet shows the date and time it was made, because there can be several versions in a day (Henrik, 2026-12-19). These copies are the 12:02 version. Earlier versions that Claude uploaded are in Drive's trash for 30 days.
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
@@ -36,7 +35,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 1. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in a fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. It measures its own token use and time by step, so that the other years can be planned (Henrik, 2026-12-19).
 2. Compare its proposals with the list below, bring Henrik the questions, then correct the skill.
-3. Include the cbrief-007 review's two fixes in the next coding brief, if Henrik agrees (asked 2026-12-19). Neither changes a figure, and the planner has confirmed both against the files.
+3. Include the cbrief-007 review's two fixes in the next coding brief (Henrik agreed, 2026-12-19). The review status on the page and in `CLAUDE.md` is already updated. When the fixes are made, also remove the page's paragraph that says they haven't been. Neither changes a figure, and the planner has confirmed both against the files.
    - **Page:** one sentence on row 6029. It is the only negative expense row in Non-Program Expenditures, so at least $8.2M of the book's −$22.0M line must be netted inside rows that are positive overall.
    - **Script:** require each entry's lines to be numbered 1, 2, 3 and so on, and reject a second approval date that is earlier than the first.
 

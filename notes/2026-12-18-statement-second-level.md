@@ -2,7 +2,7 @@
 
 The second level sorts the statement's expenses and revenues into a few groups that readers will recognize. This page records what was decided, why, and what is still weak.
 
-**Status:** approved by Henrik on 2026-12-18, subject to refinement later. The rules are in [cbrief-005](../sessions/cbrief-005-statement-second-level-2026.md), which hasn't been built yet.
+**Status:** approved by Henrik on 2026-12-18, subject to refinement later. The rules are in [cbrief-005](../sessions/cbrief-005-statement-second-level-2026.md), built on 2026-12-19.
 
 **Figures:** 2026 approved budget, $ millions. They match `output/` as built and reviewed in cbrief-004, before the Planning Act decision of 2026-12-19. That decision adds 1.3 to "Other" revenue, so "All other revenue" becomes 1,143.1 and total revenues 16,981.5.
 

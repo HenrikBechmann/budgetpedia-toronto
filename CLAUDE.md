@@ -6,7 +6,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026 is normalized in `output/`. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-003. The changes in cbrief-004 haven't been reviewed yet. The `prepare-budget-year` skill is a draft, not yet tested on another year.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026 is normalized in `output/`. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-004. The changes in cbrief-005 haven't been reviewed yet. The `prepare-budget-year` skill is a draft, not yet tested on another year.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 
@@ -43,6 +43,14 @@ Skills start from Henrik's own method. When Henrik corrects a result, add the ge
 - Say "approved budget", not "spending", for the workbook figures. They are budgets, not actuals.
 - Separate what the files show from guesses about why.
 
+## Agreed terms
+
+- **Pro forma normalized statement:** the result. "Normalized" means rearranged into an ordinary income statement. "Pro forma" means that it's our version and partly estimated. After the first use, "normalized" alone is fine.
+- **Detailed budget:** the City's published operating budget spreadsheet. Use it on pages for outside readers, instead of "workbook" or "spreadsheet".
+- **Operating surplus:** outside revenue less outside expenses. The City's "operating budget" also includes transfers to and from reserves and capital, so define the term at first use.
+- **Statement base:** the figures a statement starts from. Here it is "City of Toronto budgets", on every line of `output/{year}.statement.csv`. A later skill may use audited statements instead.
+- **The circle around the City:** count the money that crosses it. Money moved inside it is a transfer. Debt principal does cross it, but it repays borrowing, so it isn't an expense.
+
 ## Notes for outside readers
 
 Each restated year gets a page in `docs/`, such as `docs/2026-budget-restated.md`. Expect skeptical readers. Use plain language, give the evidence for every change, separate estimates from facts, list the weak points, and explain how to check the figures. Update the page whenever the mappings or output change.
@@ -55,8 +63,8 @@ Each restated year gets a page in `docs/`, such as `docs/2026-budget-restated.md
 | `data/summaries/` | Summary tables copied from the budget books (2026 so far): net, expenditures and revenues, in thousands of dollars | `scripts/export_summaries.py` only |
 | `data/products/` | Formatted spreadsheets for people to read (2026 so far), in OpenDocument format (.ods). Totals are formulas over the rows, checked against `output/` | `scripts/export_products.py` only |
 | `working/` | One CSV per year: rows and labels exactly as published, plus year, source file, sheet and row number | `scripts/export_working.py` only |
-| `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source. Also `{year}.expected-totals.csv`, the statement totals that the approved mappings should give | Henrik, or Claude with Henrik's approval |
-| `output/` | Normalized budgets by year, original and adjusted values side by side. Later, the combined dataset | Scripts only |
+| `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source. `{year}.groups.csv` holds the rules that sort revenues and expenses into the statement's groups. Also `{year}.expected-totals.csv` and `{year}.expected-classification.csv`, the totals that the approved mappings should give: by statement line, and by type, category, offset and flag | Henrik, or Claude with Henrik's approval |
+| `output/` | Normalized budgets by year, original and adjusted values side by side, with the statement and its reconciliation. `{year}.by-category.csv` shows how each of the City's categories was treated. Later, the combined dataset | Scripts only |
 
 Every file in `output/` ends with a `produced_on` column, the date that version was produced. It changes only when the contents change.
 
@@ -119,7 +127,11 @@ In 2019–2024, Non-Program Revenues has a separate reserve fund draw of $91.6M 
 
 ### Development charges appear as a reserve fund draw
 
-The 2026 workbook shows $53.7M of development charges as a draw from a reserve fund (`Cont Frm Dev Chg Rf`, 7 rows). Rule C17 counts them as outside revenue. The budget book counts them as reserve draws, so add them back when comparing with it. The other years haven't been checked.
+The 2026 workbook shows $53.7M of development charges as a draw from a reserve fund (`Cont Frm Dev Chg Rf`, 7 rows). Rule C17 counts them as outside revenue. The budget book counts them as reserve draws, so add them back when comparing with it.
+
+Planning Act money is the same kind of case: $1.3M in 2026 (`Cont Frm Plan Act Rf`, 13 rows), counted as outside revenue by rule C19. Add it back too. These were the last 2026 draws whose label names an outside source. The rest say only "Reserves" or "Res Fund".
+
+The other years haven't been checked for either.
 
 ### Categories change
 
@@ -161,7 +173,9 @@ python3 -m venv .venv
 # Apply a year's approved mappings and rebuild its files in output/
 .venv/bin/python scripts/normalize_year.py 2026
 
-# Build the formatted statement in data/products/ (needs LibreOffice)
+# Build the formatted statement in data/products/ (needs LibreOffice).
+# Out of date since cbrief-005: it stops until it reads mappings/2026.groups.csv
+# and the new reserve line names. The 2026 file still shows cbrief-004's figures.
 .venv/bin/python scripts/export_products.py 2026
 ```
 

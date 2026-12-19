@@ -15,19 +15,22 @@ The City's file mixes outside money with money moved between the City's own pock
 
 The operating surplus is revenues less expenses. The net internal transfers show where that surplus goes: debt principal, capital and reserves.
 
-It writes two proposals for Henrik to approve, and no code that applies them:
+**Statement base: City of Toronto budgets.** The figures start from the City's approved budgets, not its audited statements, and every line of the statement says so. Don't mix the two. A separate skill may later start from the audited statements.
+
+It writes three proposals for Henrik to approve, and no code that applies them:
 
 - `mappings/{year}.journal-entries.proposed.csv`: rows to add
 - `mappings/{year}.classification.proposed.csv`: rules that give every published row an adjusted type
+- `mappings/{year}.groups.proposed.csv`: rules that sort revenues and expenses into the statement's groups
 
-Once Henrik approves, rename them without `.proposed` and record the approval in the brief. Use the approved 2026 files, `mappings/2026.journal-entries.csv` and `mappings/2026.classification.csv`, as the model for columns and wording.
+Once Henrik approves, rename them without `.proposed` and record the approval in the brief. Use the approved 2026 files, `mappings/2026.journal-entries.csv`, `mappings/2026.classification.csv` and `mappings/2026.groups.csv`, as the model for columns and wording.
 
 ## Ground rules
 
 - Keep the City's signs: expenses positive, revenues negative. A balanced budget sums to zero.
 - Never change a published row. Amounts change only through journal entries; meaning changes only through the added `adj_` columns.
 - Every entry and rule carries a reason, a source and a status. Mark estimates `ESTIMATE` in the reason.
-- Start labels that the City doesn't use with `(added)`.
+- Start labels that the City doesn't use with `(added)`. If a service name comes from another year's file, start it with that year, such as `(2021)`. The script checks that the program used it then.
 - Use scripts to process rows, and read summaries rather than the rows themselves.
 
 ## Steps
@@ -65,7 +68,7 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - Contributions to and from reserves, and contributions to capital.
 - The Parking dividend row.
 - Some reserve draws are outside money that only passes through a reserve fund, such as provincial gas tax. Compare provincial subsidies and reserve draws with the budget book's table. If one is short by what the other is over, look for that amount in the book, then split the row with a journal entry so that the outside money is revenue. If no row shows it separately, mark the choice of row as an inference.
-- Check every restricted reserve for outside money, not only the ones the book flags. Development charges are an example: the book itself counts them as reserve draws, so the comparison won't reveal them. Look at the labels of all reserve draws.
+- Check every restricted reserve for outside money, not only the ones the book flags. Development charges are an example: the book itself counts them as reserve draws, so the comparison won't reveal them. Look at the labels of all reserve draws. Where a label names an outside source, ask whether to count it as revenue, however small it is, so that like amounts are treated alike. Say on the page what is left: draws whose labels don't name a source may also include outside money.
 - Flag contributions for insurance, vehicles and sick leave as `operating set-aside`. They are transfers on paper but pay for running costs.
 - Don't rely on the City's label to find money for capital. Since 2024, capital from current has been labelled as a contribution to reserve funds.
 
@@ -85,7 +88,18 @@ If the file doesn't name who pays a large contribution or recovery, read that pr
 
 Check the labels on both sides. The City may already post an offset correctly, and it may change a label or a side between years.
 
-### 5. Check
+### 5. Group revenues and expenses
+
+Sort every row that isn't a transfer into the statement's groups, using 2026's as the model. The groups are judgements: choose the one a reader would expect. The arithmetic isn't: every row is in exactly one group, and the groups add up to the totals.
+
+- **Test each rule for labels filed in unexpected places.** List the commitment items it catches, with their dollars, and look for ones that don't belong. In 2026 the City filed water sales under Taxation, and a "Tax Levy" row that isn't property tax.
+- **Name the items instead of relying on a broad category** when a category mixes different things. Put the specific rules first, because the first match wins.
+- **Don't add a catch-all rule.** A row that matches nothing should stop the script, so that someone looks at it.
+- **Publish the share of each group whose purpose isn't known.** In 2026, $616.4M of outsourcing (17.1%) was labelled only "Other Expenses".
+- **Offsets stay with their revenue** when the file shows which one they reduce. Otherwise, give them a line of their own.
+- **Leave out lines that come to zero,** such as internal charges, when you explain the statement, but say that they do.
+
+### 6. Check
 
 Report the numbers, not just "passed".
 
@@ -101,20 +115,25 @@ Report the numbers, not just "passed".
 | Total revenues | Match the budget book's gross total plus the special levies it excludes (2026: PDF pp. 269 and 263) |
 | Each category, leaving out the rate-supported programs | Matches the budget book's table by commitment item group (2026: PDF p. 269). Take out the special levies first |
 | Offsets | Change revenues and expenses equally, and leave the surplus alone |
+| Rows grouped | Every revenue and expense row, once, and no transfers |
+| Groups | Add up to total revenues and total expenses |
+| Each of the City's categories | Its revenue, expense and transfer parts add up to the City's total, to the cent |
 
 **Matching total revenues doesn't prove it either.** It can't reveal outside money labelled as a reserve draw. Only the category comparison can.
 
 **A zero balance doesn't prove the classifications are right.** A misclassified row still sums to zero. Compare with the budget book wherever it has a matching figure.
 
-### 6. Bring it to Henrik
+### 7. Bring it to Henrik
 
 Show the short statement, what differs from the previous year, and each open question with a recommendation. Wait for approval before any code applies the entries.
 
-After approval, write `mappings/{year}.expected-totals.csv` from the approved figures, with 2026's file as the model. The script stops if the result differs from it. Never fill it in by copying the totals from a run that failed.
+After approval, write `mappings/{year}.expected-totals.csv` from the approved figures, with 2026's file as the model. Write `mappings/{year}.expected-classification.csv` too, with rows and amounts by type, category, offset and flag. It catches a wrong category or offset that leaves the totals unchanged. The script stops if the result differs from either. Never fill them in by copying the totals from a run that failed.
 
-### 7. Explain it
+### 8. Explain it
 
-Once the approved entries are applied with `scripts/normalize_year.py`, write `docs/{year}-budget-restated.md` for outside readers, some of them skeptical. Use the 2026 page as the model. Take every figure from `output/`, and say plainly what is estimated, what is uncertain and what hasn't been reviewed.
+Once the approved entries are applied with `scripts/normalize_year.py`, write `docs/{year}-budget-restated.md` for outside readers, some of them skeptical. Use the 2026 page as the model. Take every figure from `output/`, and say plainly what is estimated, what is uncertain and what hasn't been reviewed. State the statement base near the top.
+
+Put the estimates and open items in one table: the amount, what was assumed, why, and how the result changes if that is wrong. For each judgement, give the best case against it.
 
 Check every sentence about the totals against the signs of their parts. For example, don't say that money is "added to reserves" if more is drawn out than put in. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
 

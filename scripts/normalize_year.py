@@ -6,24 +6,31 @@ Reads   working/{year}.operating-budget.csv      the City's rows, unchanged
         the City's workbook in data/             to confirm that those rows are unchanged
         mappings/{year}.journal-entries.csv      approved rows to add
         mappings/{year}.classification.csv       approved rules, first match wins
+        mappings/{year}.groups.csv               approved rules for the second level, first match wins
         mappings/{year}.expected-totals.csv      the statement those mappings should produce
+        mappings/{year}.expected-classification.csv  rows and amounts by type, category and offset
 Writes  output/{year}.normalized-budget.csv      City rows, then added rows, with adjusted columns
-        output/{year}.statement.csv              revenues, expenses, transfers, balance
+        output/{year}.statement.csv              revenues, expenses, their groups, transfers, balance
         output/{year}.reconciliation.csv         each step from the City's totals to the adjusted ones
+        output/{year}.by-category.csv            how each of the City's categories was treated
 
 Decisions about a year belong in mappings/, never in this file. Expenses are
 positive and revenues negative, as in the City's files. If a check fails, the
 script stops and writes nothing.
 
-The balance can't show that a row is in the wrong place, so the statement must also
-match expected-totals.csv in every line. When approved mappings change, work out the
-new totals separately and update that file. Don't copy them from a failed run.
+The balance can't show that a row is in the wrong place, so the results must also match
+both expected files in every line. When approved mappings change, work out the new
+totals separately and update those files. Don't copy them from a failed run.
+
+In the statement, a line with a group is part of the line above it, and "Net reserves"
+is a subtotal. Don't add either one in again.
 
 Every output row ends with produced_on, the date this version of the figures was
 produced. Running the script again without changing the results keeps the date.
 """
 
 import csv
+import re
 import sys
 from collections import defaultdict
 from datetime import date
@@ -35,8 +42,10 @@ from export_working import OUTPUT_HEADER, find_workbook, read_rows
 ROOT = Path(__file__).resolve().parent.parent
 TYPES = ("revenue", "expense", "transfer")
 PUBLISHED_TYPE = {"Revenues": "revenue", "Expenses": "expense"}
-ADDED_COLUMNS = ["row_kind", "entry_id", "entry_line", "rule_id",
-                 "adj_type", "adj_category", "is_offset", "flag"]
+ADDED_COLUMNS = ["row_kind", "entry_id", "entry_line", "rule_id", "group_rule_id",
+                 "adj_type", "adj_category", "group", "is_offset", "flag"]
+STATEMENT_BASE = "City of Toronto budgets"  # on every statement line; not the audited statements
+RESERVES = ("Contributions to reserves", "Contributions from reserves")
 ZERO = Decimal(0)
 LABELS = ["program", "service", "activity", "expense_revenue", "category", "sub_category",
           "commitment_item"]
@@ -102,6 +111,13 @@ def matches(rule, row):
                  or row["commitment_item"] in rule["match_commitment_item"].split(";")))
 
 
+def in_group(rule, row):
+    """Like matches(), but every match column may be a list separated by ";"."""
+    return all(rule[f"match_{c}"] == "" or row[c] in rule[f"match_{c}"].split(";")
+               for c in ("adj_type", "is_offset", "category", "sub_category",
+                         "commitment_item", "source_row"))
+
+
 def split_problems(entries, source):
     """Split entries that don't agree with the City's row they replace, or share one."""
     found, used = [], {}
@@ -124,21 +140,64 @@ def split_problems(entries, source):
     return found
 
 
-def unknown_labels(journal, published):
-    """Journal lines whose category labels the City doesn't use together that year."""
+def label_problems(journal, published):
+    """Journal lines with labels or a side that the City doesn't use that year and that aren't marked.
+
+    "(added)" marks a label of our own. "(2021)" marks a service name that the City
+    last used for that program in 2021, and it must be in that year's working file.
+    """
     labels = LABELS[3:]  # Expense/Revenue, category, sub-category, commitment item
-    used = {tuple(r[c] for c in labels) for r in published}
-    return [f"{x['entry_id']}.{x['line']} labels aren't used together in the City's file"
-            for x in journal if tuple(x[c] for c in labels) not in used
-            and not any(x[c].startswith("(added)") for c in labels)]
+    found, services = [], {}
+
+    def used_services(year):
+        if year not in services:
+            path = ROOT / "working" / f"{year}.operating-budget.csv"
+            rows = read(path)[0] if path.exists() else []
+            services[year] = {(r["program"], r["service"]) for r in rows}
+        return services[year]
+
+    for line in journal:
+        name = f"{line['entry_id']}.{line['line']}"
+        ours = [c for c in labels if line[c].startswith("(added)")]
+        known = [c for c in labels if c not in ours]
+        if tuple(line[c] for c in known) not in {tuple(r[c] for c in known) for r in published}:
+            found.append(f"{name} labels aren't used together in the City's file")
+        earlier = re.fullmatch(r"\((\d{4})\) (.+)", line["service"])
+        if line["service"].startswith("(added)"):
+            if line["program"] not in {r["program"] for r in published}:
+                found.append(f"{name} program isn't in the City's file")
+        elif earlier and (line["program"], earlier[2]) not in used_services(earlier[1]):
+            found.append(f"{name} service isn't in the City's {earlier[1]} file for that program")
+        elif not earlier and (line["program"], line["service"]) not in {
+                (r["program"], r["service"]) for r in published}:
+            found.append(f"{name} service isn't in the City's file for that program, and isn't marked")
+        # A split is compared with its source row. A balancing line has no source row, so its
+        # side must agree with its sign: money going out is a positive expense.
+        side = "Expenses" if Decimal(line["amount"]) > 0 else "Revenues"
+        if line["kind"] == "balancing" and line["expense_revenue"] != side:
+            found.append(f"{name} is on the {line['expense_revenue']} side, but its sign says {side}")
+    return found
+
+
+def classification_problems(output, expected):
+    """Differences from the expected rows and amounts by type, category, offset and flag."""
+    keys = ["adj_type", "adj_category", "is_offset", "flag"]
+    actual = defaultdict(lambda: (0, ZERO))
+    for r in output:
+        count, amount = actual[tuple(r[k] for k in keys)]
+        actual[tuple(r[k] for k in keys)] = (count + 1, amount + Decimal(r["amount"]))
+    wanted = {tuple(r[k] for k in keys): (int(r["rows"]), Decimal(r["amount"])) for r in expected}
+    found = [f"{' / '.join(k)}: {actual.get(k, 'missing')}, expected {wanted.get(k, 'no such line')}"
+             for k in dict.fromkeys([*actual, *wanted]) if actual.get(k) != wanted.get(k)]
+    return found + (["a line is repeated"] if len(expected) != len(wanted) else [])
 
 
 def statement_problems(statement, expected):
     """Lines of the statement that differ from the expected totals, in either direction."""
     def lines(rows):
-        return {(r["section"], r["item"]): (Decimal(r["amount"]), int(r["rows"])) for r in rows}
+        return {(r["section"], r["item"], r["group"]): (Decimal(r["amount"]), int(r["rows"])) for r in rows}
     actual, wanted = lines(statement), lines(expected)
-    found = [f"{key[1]}: {actual.get(key, 'missing')}, expected {wanted.get(key, 'no such line')}"
+    found = [f"{key[2] or key[1]}: {actual.get(key, 'missing')}, expected {wanted.get(key, 'no such line')}"
              for key in dict.fromkeys([*actual, *wanted]) if actual.get(key) != wanted.get(key)]
     return found + (["a line is repeated"] if len(expected) != len(wanted) else [])
 
@@ -147,10 +206,16 @@ def main(year):
     published, columns = read(ROOT / "working" / f"{year}.operating-budget.csv")
     journal, _ = read(ROOT / "mappings" / f"{year}.journal-entries.csv")
     rules, _ = read(ROOT / "mappings" / f"{year}.classification.csv")
-    totals_file = ROOT / "mappings" / f"{year}.expected-totals.csv"
-    if not totals_file.exists():
-        sys.exit(f"Stopped: {totals_file.name} is missing from mappings/. Nothing was written.")
-    expected, _ = read(totals_file)
+
+    def required(name):
+        path = ROOT / "mappings" / f"{year}.{name}.csv"
+        if not path.exists():
+            sys.exit(f"Stopped: {path.name} is missing from mappings/. Nothing was written.")
+        return read(path)[0]
+
+    group_rules = required("groups")
+    expected = required("expected-totals")
+    expected_classes = required("expected-classification")
 
     failures = []
 
@@ -165,8 +230,16 @@ def main(year):
     if found:
         sys.exit("\n".join(["", *found[:10], f"Stopped: {len(found):,} difference(s) from the workbook. "
                             "Nothing was written."]))
-    check(all(x["status"].startswith("approved") for x in journal + rules + expected),
+    check(all(x["status"].startswith("approved") 
+              for x in journal + rules + group_rules + expected + expected_classes),
           "every journal line, rule and expected total is approved")
+    check(all(x[c].strip() for x in journal + rules for c in ("adj_category", "reason", "source")),
+          "every journal line and rule has a category, a reason and a source")
+    check(all(x[c].strip() for x in group_rules for c in ("group", "reason", "source"))
+          and all(x["match_adj_type"] in ("revenue", "expense") for x in group_rules),
+          "every grouping rule has a side, a group, a reason and a source")
+    check(all(len({x["rule_id"] for x in y}) == len(y) for y in (rules, group_rules)),
+          "no rule number is used twice")
     check(all(x["adj_type"] in TYPES for x in journal + rules), "every adjusted type is known")
     check(all(x["is_offset"] in ("yes", "no") for x in rules), "every is_offset is yes or no")
     check(all(x["year"] == year for x in journal), f"every journal line is for {year}")
@@ -208,8 +281,8 @@ def main(year):
                              "is_offset": "no", "flag": ""})
     found = split_problems(entries, source)
     check(not found, "; ".join(["every split matches the one City row it replaces", *found]))
-    found = unknown_labels(journal, published)
-    check(not found, "; ".join(["every journal line uses the City's labels, or is marked (added)", *found]))
+    found = label_problems(journal, published)
+    check(not found, "; ".join(["every journal line uses the City's labels and side, or is marked", *found]))
     for entry_id, lines in entries.items():
         kind = lines[0]["kind"]
         if kind == "split":
@@ -226,23 +299,76 @@ def main(year):
     balance = total(output)
     check(abs(balance) <= TOLERANCE, f"final balance {balance:,.2f} is within ${TOLERANCE} of zero")
 
+    # Sort revenues and expenses, City rows and added rows alike, into the statement's groups
+    ungrouped, by_group_rule = [], defaultdict(list)
+    for row in output:
+        row |= {"group": "", "group_rule_id": ""}
+        if row["adj_type"] == "transfer":
+            continue
+        rule = next((x for x in group_rules if in_group(x, row)), None)
+        if rule is None:
+            ungrouped.append(row["source_row"] or row["entry_id"])
+            continue
+        by_group_rule[rule["rule_id"]].append(row)
+        row |= {"group": rule["group"], "group_rule_id": rule["rule_id"]}
+    check(not ungrouped, "; ".join(["every revenue and expense row has a group",
+                                    *(f"no grouping rule for {x}" for x in ungrouped[:10])]))
+    for rule in group_rules:
+        rows = by_group_rule[rule["rule_id"]]
+        check(len(rows) == int(rule["expected_rows"])
+              and total(rows) == Decimal(rule["expected_amount"]),
+              f"{rule['rule_id']}: {len(rows):,} rows, {total(rows):,.2f}")
+
+    found = classification_problems(output, expected_classes)
+    check(not found, "; ".join(["every type, category, offset and flag matches the expected totals", *found]))
+
     # Statement
     of_type = {t: [r for r in output if r["adj_type"] == t] for t in TYPES}
     statement = []
 
-    def add(section, item, rows):
+    def add(section, item, rows, group=""):
         rows = list(rows)
-        statement.append({"section": section, "item": item, "amount": total(rows), "rows": len(rows)})
+        statement.append({"section": section, "item": item, "group": group,
+                          "amount": total(rows), "rows": len(rows),
+                          "statement_base": STATEMENT_BASE})
 
-    add("Operating", "Revenues", of_type["revenue"])
-    add("Operating", "Expenses", of_type["expense"])
+    for kind, item in (("revenue", "Revenues"), ("expense", "Expenses")):
+        add("Operating", item, of_type[kind])
+        for group in dict.fromkeys(r["group"] for r in of_type[kind]):
+            add("Operating", item, (r for r in of_type[kind] if r["group"] == group), group)
     add("Operating", "Operating surplus", of_type["revenue"] + of_type["expense"])
     for name in dict.fromkeys(r["adj_category"] for r in of_type["transfer"]):
         add("Internal transfers", name, (r for r in of_type["transfer"] if r["adj_category"] == name))
+    add("Internal transfers", "Net reserves",
+        (r for r in of_type["transfer"] if r["adj_category"] in RESERVES))
     add("Internal transfers", "Net internal transfers", of_type["transfer"])
     add("Balance", "Balance", output)
+    # Lines go in the order of the expected totals
+    place = {(r["section"], r["item"], r["group"]): n for n, r in enumerate(expected)}
+    statement.sort(key=lambda r: place.get((r["section"], r["item"], r["group"]), len(place)))
     found = statement_problems(statement, expected)
     check(not found, "; ".join(["every line of the statement matches the expected totals", *found]))
+
+    # How each of the City's categories was treated, with the rows we added on their own lines
+    by_category = []
+    for row_kind in ("published", "journal"):
+        kind_rows = [r for r in output if r["row_kind"] == row_kind]
+        for side, category in sorted({(r["expense_revenue"], r["category"]) for r in kind_rows}):
+            def here(rows):
+                return [r for r in rows if (r["expense_revenue"], r["category"]) == (side, category)]
+            city, ours = here(published) if row_kind == "published" else [], here(kind_rows)
+            by_category.append({
+                "row_kind": row_kind, "expense_revenue": side, "category": category,
+                "city_rows": len(city), "city_amount": total(city),
+                "added_rows": 0 if city else len(ours),
+                **{f"treated_as_{t}": total(r for r in ours if r["adj_type"] == t) for t in TYPES},
+                "entries": ";".join(dict.fromkeys(r["entry_id"] for r in ours if r["entry_id"]))})
+    treated = [sum((r[f"treated_as_{t}"] for t in TYPES), ZERO) for r in by_category]
+    check(all(t == r["city_amount"] for t, r in zip(treated, by_category) if r["row_kind"] == "published")
+          and sum(r["city_rows"] for r in by_category) == len(published)
+          and sum((r["city_amount"] for r in by_category), ZERO) == total(published)
+          and sum(treated, ZERO) == balance,
+          f"all {len({r['category'] for r in published})} of the City's categories reconcile to the cent")
     if failures:
         sys.exit(f"\nStopped: {len(failures)} check(s) failed. Nothing was written.")
 
@@ -277,14 +403,16 @@ def main(year):
     out.mkdir(exist_ok=True)
     files = {out / f"{year}.normalized-budget.csv": (columns + ADDED_COLUMNS, output),
              out / f"{year}.statement.csv": (list(statement[0]), statement),
-             out / f"{year}.reconciliation.csv": (list(steps[0]), steps)}
+             out / f"{year}.reconciliation.csv": (list(steps[0]), steps),
+             out / f"{year}.by-category.csv": (list(by_category[0]), by_category)}
     produced_on = production_date(files)
     for path, (names, rows) in files.items():
         write(path, names + ["produced_on"], [r | {"produced_on": produced_on} for r in rows])
 
     print(f"\n{year} statement, produced on {produced_on} ($ millions, City's signs)")
     for s in statement:
-        print(f"  {s['item']:<30}{s['amount'] / 1_000_000:>12,.1f}{s['rows']:>9,} rows")
+        name = "    " + s["group"] if s["group"] else s["item"]
+        print(f"  {name:<30}{s['amount'] / 1_000_000:>12,.1f}{s['rows']:>9,} rows")
 
 
 if __name__ == "__main__":

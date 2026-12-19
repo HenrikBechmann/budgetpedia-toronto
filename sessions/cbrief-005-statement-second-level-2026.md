@@ -1,6 +1,6 @@
 ---
 title: Add the second level to the 2026 statement, and publish the category reconciliation
-status: queued
+status: done
 written: 2026-12-18, updated 2026-12-19
 written_at: d8b0168
 depends_on: cbrief-004 and its Review
@@ -190,13 +190,38 @@ Henrik, 2026-12-18: list contributions from reserves and contributions to reserv
 
 ## Report
 
-- **Model and usage:** model used, `/usage` at start and end if taken
+_(2026-12-19)_
+
+- **Model and usage:** Opus 5.5. No `/usage` reading taken.
 - **Built:**
-- **Check results:** the actual numbers
+  - **Script checks first,** as the brief asks. `scripts/normalize_year.py` now checks types, categories, offsets and flags against expected totals. It also requires a category, reason and source everywhere, and checks the program and service names and the side of every journal line. The statement matched cbrief-004's before anything else changed.
+  - **Rule C19** for the Planning Act money, and the new count for C01.
+  - **The second level:** `mappings/2026.groups.csv` (29 rules), `group` and `group_rule_id` columns, the groups and net reserves in the statement, and the renamed reserve lines.
+  - **`output/2026.by-category.csv`**, the reconciliation to the City's categories.
+  - **The explanation page**, rewritten as a pro forma normalized statement, with every point in the brief. `CLAUDE.md` and the skill are updated.
+- **Check results:**
+  - **Every figure in the brief matches to the cent:** all 29 group rules, the 13 groups, the four lines that C19 changes, and the transfers table. Revenues −16,981,453,275.24 (699 rows), expenses 15,732,332,416.30 (16,989), surplus −1,249,120,858.94, net transfers 1,249,120,858.70, balance −0.24 (18,044).
+  - **Nothing else changed** from cbrief-004's output: only C19's 13 rows, the two renamed labels (256 and 92 rows), the service names on four journal lines, the new columns and the date.
+  - **Break tests:** 34 bad inputs each stopped the script with nothing written, and an unchanged copy passed. They cover the six in this brief and the eight from the review.
+  - **A second run** gives identical files. `check_rows.py 2026` finds 18,034 of 18,034 rows in both files. Every file in `data/` matches its checksum.
+  - **The page:** I recomputed the totals, groups, shares, transfers and what-if figures from `output/`, and looked up the PDF passages again.
 - **What the brief got wrong:**
+  - The financial report doesn't say that Toronto Hydro paid a $60M dividend. Its words are "Distribution to City" (PDF p. 81), so the page quotes that.
+  - "One line for each of the City's 15 categories and each side" gives 15 lines, not 30, because each category appears on only one side.
+- **Differences from the brief:**
+  - **`statement_base` column**, added to every line of the statement at Henrik's request during the run: "City of Toronto budgets". Henrik expects a later skill to start from audited statements instead. The page and the skill say it too.
+  - **`mappings/2026.expected-classification.csv`** is a separate file, because its lines don't fit the layout of the expected totals.
+  - **Service names from 2021** on J01, J02 and J03 now start with `(2021)`. The script checks that the program used the name that year.
 - **Left out, and why:**
+  - **The formatted spreadsheet** (`data/products/2026.pro-forma-statement.ods`) is out of scope, so it still shows cbrief-004's figures. `scripts/export_products.py` will stop until it reads the new groups file, knows rule R20 and uses the new reserve names.
 - **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+  1. **Update the formatted spreadsheet next?** *Recommendation:* yes, after this brief is reviewed, so that it is only rebuilt once.
+- **What the skill should learn** (added to the skill):
+  - Test grouping rules for labels filed in unexpected places, name items instead of relying on a broad category, and don't add a catch-all.
+  - Publish the share of each group whose purpose isn't known.
+  - Ask about reserve draws whose label names an outside source, however small, so that like amounts are treated alike.
+  - Keep expected totals by category and offset too. A wrong category can leave every total unchanged.
+  - State the statement base, put the estimates in one table, and give the best case against each judgement.
 
 ## Review
 

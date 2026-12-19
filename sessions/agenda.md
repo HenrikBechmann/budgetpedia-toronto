@@ -12,7 +12,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-- Nothing right now.
+- **From the cbrief-010 review:** should listing a spreadsheet as published require the checksum of the reviewed file? The reviewer recommends yes, and the planner agrees. Without it, a draft that was rebuilt after its review could be listed without a warning.
 
 **Settled since (Henrik)**
 
@@ -50,8 +50,8 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 **Then, in order**
 
 1. Run [cbrief-011](cbrief-011-restate-2024.md), which builds the 2024 output and its page.
-2. Review [cbrief-010](cbrief-010-spreadsheet-checks.md) in a fresh session. It is finished. It changed only the spreadsheet script and its wording. The new wording waits for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
-3. After cbrief-011 is reviewed, write a brief for the 2024 spreadsheet. State the two principles in the spreadsheets' notes at the same time.
+2. [cbrief-010](cbrief-010-spreadsheet-checks.md) is finished and reviewed (2026-12-19). The work is sound, and no figure changed. Its new wording waits for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
+3. After cbrief-011 is reviewed, write a brief for the 2024 spreadsheet. State the two principles in the spreadsheets' notes at the same time. Include the three follow-ups from the cbrief-010 review: the checksum of the reviewed file (if Henrik agrees), listing a revision before editing the wording for the next one, and the gaps in the typed-amount check.
 4. Before 2023, write a small kept tool in `ai-scripts/` that compares each rule's rows and dollars with an approved year's, and lists labels that moved. Both planning sessions wrote a throwaway version.
 5. Then the earlier years. Henrik's post says the plan is to go back to 2020, or maybe 2019.
 

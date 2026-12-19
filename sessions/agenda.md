@@ -12,7 +12,9 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-Nothing.
+1. The `CLAUDE.md` wording for `data/products/` and the rebuild commands, proposed in the [cbrief-009](cbrief-009-spreadsheet-revisions.md) Report. Recommendation: approve it.
+2. The TTC's "Other Expenses" on the 2025 page: $253.7M leaves out Wheel-Trans ($14.3M). Recommendation: change it to $267.9M, as on the 2026 page and in the 2025 spreadsheet.
+3. The two skill lessons in the same Report. Recommendation: add them.
 
 **Settled since (Henrik)**
 
@@ -40,7 +42,7 @@ Nothing.
 
 **Then, in order**
 
-1. Run [cbrief-009](cbrief-009-spreadsheet-revisions.md) in a fresh session: the page fixes from the cbrief-008 review, revision numbers, a list of changes, the City's licence notice and the word "nominal" on the spreadsheets, and the first 2025 spreadsheet. Then review it and, with Henrik's OK, upload the new files beside the published one.
+1. Review [cbrief-009](cbrief-009-spreadsheet-revisions.md) in a fresh session. It finished on 2026-12-19. Don't rebuild the two new spreadsheets before they are published, because each build gets a new checksum. Then, with Henrik's OK, upload them beside the published 2026 one and list each with `--published`.
 2. Choose the next year. 2024 is the natural one. It will also test the corrected skill, and its −$250.3M "Other Recoveries" row needs a look first.
 
 **Worth remembering**

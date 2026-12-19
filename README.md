@@ -2,9 +2,9 @@
 
 Budgetpedia Toronto is building a consistent, traceable dataset of the City of Toronto's approved operating budgets, so that journalists, advocates and residents can compare them from year to year.
 
-**Status:** early. The City's spreadsheets have been exported to one CSV per year, and the 2026 and 2025 budgets have been restated. Separate AI sessions have reviewed both, and their spreadsheets. No separate person has. There is no combined dataset, and the two restated years shouldn't be compared line by line.
+**Status:** early. The City's spreadsheets have been exported to one CSV per year, and the 2026, 2025 and 2024 budgets have been restated. Separate AI sessions have reviewed 2026 and 2025, and their spreadsheets. 2024 hasn't been reviewed yet, and has no formatted spreadsheet. No separate person has reviewed any of them. There is no combined dataset, and the restated years shouldn't be compared line by line.
 
-**Start here:** [Toronto's 2026 operating budget, restated](docs/2026-budget-restated.md) explains what was changed, the evidence and the weak points. There is a page like it for [2025](docs/2025-budget-restated.md).
+**Start here:** [Toronto's 2026 operating budget, restated](docs/2026-budget-restated.md) explains what was changed, the evidence and the weak points. There are pages like it for [2025](docs/2025-budget-restated.md) and [2024](docs/2024-budget-restated.md).
 
 ## Why this is needed
 

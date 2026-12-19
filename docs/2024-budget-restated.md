@@ -1,0 +1,577 @@
+# Toronto's 2024 operating budget: a pro forma normalized statement
+
+This page takes the budget that the City of Toronto approved for 2024 and sets it out as an ordinary income statement: money in, money out, and the difference. We call that **normalized**. We also call it **pro forma**, because it is our version and parts of it are estimated. The City didn't produce it.
+
+Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
+
+- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Nobody has reviewed it yet. See [who has checked it](#who-has-checked-it).
+- **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
+- **The dollars are nominal.** They are 2024 dollars, not adjusted for inflation.
+- **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
+
+## The result
+
+| 2024 approved budget, $ millions | City's detailed budget | Normalized |
+|---|---:|---:|
+| Revenues | 17,474.3 | 15,427.0 |
+| Expenses | 16,386.5 | 13,788.1 |
+| **Operating surplus** (revenues less expenses) | **1,087.8** | **1,638.9** |
+| Net internal transfers | not shown | 1,638.9 |
+| **Balance** | **1,087.8** | **0.0** |
+
+**"Operating surplus" here means money from outside the City, less costs paid to people and organizations outside it.** The City uses "operating budget" for something wider. Its version also includes money moved to and from reserves, money moved to capital projects and repayments of debt, and it is set so that nothing is left over.
+
+**The $1,638.9 million is not spare cash.** The budget assigns all of it:
+
+- $1,067.6 million goes to infrastructure
+- $525.9 million repays debt
+- $45.4 million is the net amount added to reserves
+
+**About the signs.** Revenues and surpluses are positive numbers on this page. In the City's detailed budget and in our data files, revenues are negative and expenses are positive. In [2024.statement.csv](../output/2024.statement.csv), the surplus is therefore −1,638,901,426.54.
+
+## The idea behind it
+
+Two principles explain the changes on this page.
+
+### First principle: money moved inside the City is neither revenue nor an expense
+
+Draw a circle around the City, and count the money that crosses it. Money that comes in from outside is revenue. Money that goes out to pay for something is an expense. Money that moves from one City account to another never crosses the circle, so it is neither.
+
+**One exception is debt.** Repaying principal does send money out, to lenders. But it repays borrowing and lowers what the City owes, so it isn't counted as an expense. Interest is.
+
+**The City does much the same for its own financial statements.** Its 2024 financial report says that the budget shown there "Does not recognize contributions to or withdrawals from reserves and discretionary reserve funds, receipt of proceeds from the issuance and principal repayments of long-term debt, and recovery of costs from internal programs" (PDF p. 10). It also says that "All intercompany assets and liabilities and sources of financing and expenses have been eliminated" (p. 46). The City goes further than we do. It also brings in other agencies and corporations, and replaces capital spending with a yearly charge for wear (amortization).
+
+### Second principle: recoveries and discounts reduce the cost or revenue they belong to
+
+When the City gets part of a cost back, the real cost was lower. When it gives back part of a fee, it really earned less. So a supplier discount lowers expenses, and a rebate on waste fees lowers revenue. We call these **offsets**.
+
+**The test:** we offset an amount only if it recovers part of that expense, or is a cost of raising that revenue. Rebates, refunds and taxes that won't be collected also lower revenue. Other money from outside stays in revenue, even if it helps pay for a particular cost. In a few cases the City's files don't show what an amount recovers, and this page says so.
+
+**An offset never changes the surplus.** It lowers revenues and expenses by the same amount. Offsets are listed under [change 7](#7-recoveries-rebates-and-other-offsets) and [change 8](#8-costs-charged-to-capital-projects).
+
+### Why bother?
+
+The detailed budget is a cash plan that mixes money from outside with money moving between the City's own accounts. That has four effects:
+
+1. **It doesn't balance.** Its revenues are $1,087.8 million more than its expenses, although the City's budget is balanced.
+2. **It counts some money twice.** A charge from one division to another is a cost in the first and a revenue in the second.
+3. **It treats savings as spending and withdrawals as income.** Putting money into a reserve is listed as an expense, and taking it out is listed as revenue.
+4. **It treats some money given back as income or spending.** A supplier discount is listed as revenue, not as a lower cost. A waste fee rebate is listed as an expense, not as a lower fee.
+
+## Where the money comes from
+
+| Revenues | $ millions | Share | What's in it |
+|---|---:|---:|---|
+| Property tax | 5,678.5 | 36.8% | The levy (5,658.7), supplementary taxes (47.0) and a smaller levy (9.9), less tax that isn't expected to be collected (37.1) |
+| Provincial support | 2,946.0 | 19.1% | Subsidies, and $91.6 million of gas tax |
+| Federal support | 1,160.1 | 7.5% | Subsidies, of which $573.0 million is for Children's Services, and $250.3 million that we think is [support for refugee claimants](#a-judgement-2503-million-for-sheltering-refugee-claimants) |
+| User fees and licences | 2,317.7 | 15.0% | Fees, licences and permits, less rebates and refunds. Transit brings in $1,084.0 million, including $7.3 million from Wheel-Trans. |
+| Sale of water | 1,453.6 | 9.4% | Water charges |
+| Land transfer tax | 880.1 | 5.7% | The City's tax on property sales |
+| All other revenue | 991.1 | 6.4% | See below |
+| **Total** | **15,427.0** | | |
+
+**All other revenue** combines smaller lines:
+
+| In all other revenue | $ millions |
+|---|---:|
+| Interest and investment income | 276.8 |
+| Fines and penalties | 200.0 |
+| Other City taxes: hotel, vacant home, third-party signs and others. This is after subtracting $31.7 million of [hotel tax passed on](#7-recoveries-rebates-and-other-offsets). | 126.4 |
+| Payments in lieu of tax, made by governments on property that is exempt from tax | 98.6 |
+| Everything else, including $73.9 million of development charges, a $30.0 million [dividend from CreateTO](#a-judgement-the-300-million-createto-dividend) and $2.2 million of Planning Act money. This is after subtracting $13.8 million for the [cost of collecting taxes and earning investment income](#7-recoveries-rebates-and-other-offsets). | 289.2 |
+
+To separate these yourself, use the `group_rule_id` column in [2024.normalized-budget.csv](../output/2024.normalized-budget.csv). [2024.groups.csv](../mappings/2024.groups.csv) explains each rule.
+
+**The City's labels don't name the source of $155.6 million of this revenue.** They are only "Sundry Revenue" ($84.7 million), "Contrib - Other" ($69.7 million), "Cont-Others" ($1.1 million) and "Others" ($0.1 million), in 107 rows. That is 15.7% of the group and 1.0% of all revenues. The largest amounts are:
+
+- $36.7 million in Transportation Services (row 18198)
+- $34.8 million in the City's corporate accounts (row 5219)
+- $30.0 million in the same accounts (row 5216). We think that this one is the CreateTO dividend, [explained below](#a-judgement-the-300-million-createto-dividend).
+- $11.4 million at the Toronto Atmospheric Fund (row 12699)
+- $4.9 million at the Toronto Parking Authority (row 14204)
+
+**Don't confuse this group with the City's category called `Other Revenue`.** That one is much broader. It also holds property tax, the land transfer tax and water sales.
+
+**About these groups:**
+
+- **One "Tax Levy" row isn't property tax.** Row 5225, $65.2 million, has the same label as the property tax levy. It matches the budget book's vacant home tax ($55.0 million) plus its other tax revenues ($10.2 million), so we count it with other City taxes (PDF p. 109).
+- **Investment income includes a dividend.** The largest row is $231.5 million (row 5215). The budget book shows $153.6 million of interest and investment earnings and $80.0 million of dividend income (PDF p. 109). Those two lines come to about $2.1 million more than the row, and we don't know why. The book doesn't name who pays the dividend. We think it is Toronto Hydro, which paid the City $84 million in 2024 (2024 financial report, PDF p. 83). That is an inference.
+- **$45.3 million of the interest is probably a charge on late taxes.** Row 5214 is labelled only "Interest Income". The budget book has no such line, but its "Tax Penalty Revenue" is almost the same amount, $45.272 million (PDF p. 109). If so, it belongs with fines and penalties. Both are in all other revenue, so no line of the statement would change.
+- **Some government money may be in the wrong group.** All other revenue includes $22.9 million that the Toronto Police Service lists as "Grants & Subsidies" (row 14237). The City doesn't say which government it comes from.
+
+### A judgement: $250.3 million for sheltering refugee claimants
+
+Row 5218, in the City's corporate revenues, is $250,300,000. It is labelled only "Other Recoveries". **No page that we found names this row or says who pays it.** We think that $250 million of it is federal money for sheltering refugee claimants, so we count the row as federal support.
+
+**Evidence:**
+
+- **The budget expected that amount for that purpose.** The budget book says that the City closed its budget gap partly with "new ($382 million) and required ($250 million) intergovernmental funding as part of the Ontario-Toronto New Deal Agreement and Refugee funding support respectively" (PDF p. 8).
+- **The book names the program.** It expects "An ongoing commitment of Interim Housing Assistance Program (IHAP) federal funding to address the estimated $250 million in annual costs of shelters support for refugees and asylum seekers in 2024" (PDF p. 103).
+- **A City report says that it is in the approved budget.** "Included in the 2024 Operating Budget, Toronto Shelter and Support Services has a budgeted recovery of $250 million in the Interim Housing Assistance Program (IHAP) funding" ([variance report for the first nine months of 2024](https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-251139.pdf), PDF p. 2). No row in the shelter division shows it.
+- **The row is usually small.** The same label in the same accounts is $300,000 in the City's 2022, 2023 and 2026 detailed budgets, and $500,000 in 2020 and 2021. So 2024 looks like the usual amount plus exactly $250 million. The exception is 2025, when the row is an [unexplained $34.0 million that lowers revenue](2025-budget-restated.md#an-unexplained-340-million-taken-off-revenue).
+
+**The case against:**
+
+- The budget book doesn't count it as federal. It lists $589.9 million of "Other Corporate Revenues" without a breakdown (PDF p. 109), and its total for federal subsidies, $909.8 million, matches the detailed budget without this row (p. 112).
+- The shelter division's budget notes say that "no confirmation from the Federal government for financial support has been received and thus has not been included in the budget" ([2024 notes](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242343.pdf), PDF p. 11), and that "no revenue is reflected in the 2024 Budget" (p. 14). Those notes came out before the budget was approved, and describe that division's budget, not the corporate accounts.
+- The other $300,000 in the row may come from somewhere else.
+
+**If you see it differently,** the surplus stays the same:
+
+| $ millions | Revenues | Expenses | Federal support | All other revenue |
+|---|---:|---:|---:|---:|
+| As we show it: federal support | 15,427.0 | 13,788.1 | 1,160.1 | 991.1 |
+| As other revenue | 15,427.0 | 13,788.1 | 909.8 | 1,241.4 |
+| As an offset, because the label says "Recoveries" | 15,176.7 | 13,537.8 | 909.8 | 991.1 |
+
+We don't treat it as an offset because it is a government paying for a program, which is what a subsidy is.
+
+### A judgement: the $30.0 million CreateTO dividend
+
+Row 5216, in the City's corporate revenues, is exactly $30,000,000, and is labelled only "Contrib - Other". City Council's budget decision includes an "increase of $30.0 million in Non-Program Revenues to reflect a special one-time dividend from the CreateTO" (agenda item 2024.MPB15.1, p. 24 of our copy). CreateTO is the City's real estate agency. We count the dividend as outside revenue.
+
+**Why:** it isn't paid from anything else in the detailed budget. CreateTO's revenue there, $18.5 million in three rows (1890 to 1892), only covers its own costs. Another Council decision says where the dividend comes from. It asks CreateTO "to facilitate dividend declarations by the Board of Directors of Build Toronto Inc. in the amount of $30 million in 2024" (agenda item 2024.CC15.1, p. 8 of our copy). Build Toronto has no program in the detailed budget, so the money comes from outside the circle that this page can draw.
+
+**The case against:** Build Toronto belongs to the City. The City includes it in its own financial statements (2024 financial report, PDF p. 46), and there the dividend would cancel out. On that view it is money moving inside the City, from property that it already owned. **Revenues and the surplus would each be $30.0 million lower,** at $15,397.0 million and $1,608.9 million.
+
+## Where the money goes
+
+| Expenses | $ millions | Share | What's in it |
+|---|---:|---:|---|
+| Direct service costs | 8,311.9 | 60.3% | Salaries 5,620.5; benefits 1,718.4; materials and supplies 869.8; equipment 90.7; 203.7 of insurance, rentals, phones, realty taxes, postage, training and similar costs; 40.9 of general financial expenses; and 18.0 of payments in lieu of property tax. Less 250.2 of [staff and other costs charged to capital projects](#8-costs-charged-to-capital-projects). |
+| Outsourcing | 2,962.7 | 21.5% | Contracted services 1,969.4, of which child care is 988.6; other services 758.0, of which hotel rent is 31.0; shelter rentals 101.3; property assessment 47.3; professional fees 45.0; consulting 22.1; repairs 19.5, of which 9.2 looks like transit fares for clients |
+| Grants and transfers | 2,333.7 | 16.9% | Payments to people and organizations. The largest are subsidies to nonprofits 606.1, grants 534.5, shelter supplements 438.4 and basic needs 396.5. The total is after a negative row of 44.0, labelled "Income Credits" (row 13447). |
+| Debt interest | 380.8 | 2.8% | An estimate. See [debt payments](#2-debt-payments-split-in-two). |
+| Offsets | −200.9 | −1.5% | Recoveries 180.8; corporate fees and sundry revenue 13.4; the conservation authority payment 5.7; supplier discounts 0.9. They lower expenses. |
+| **Total** | **13,788.1** | | |
+
+Charges between City divisions aren't shown, because they come to zero: $313.9 million charged, and the same amount recovered. The data files show them as "Internal charges".
+
+**The purpose of $508.5 million of outsourcing isn't known.** The City labels it only "Other Expenses" (177 rows). That is 17.2% of the group and 3.7% of all expenses. The largest amounts are at the TTC, including Wheel-Trans ($256.3 million), the Toronto Police Service ($59.5 million), the Toronto Parking Authority ($51.1 million), Toronto Shelter and Support Services ($48.0 million) and the Housing Secretariat ($27.8 million).
+
+**The groups are judgements.** The City's categories weren't designed for this, so the fit is loose in places:
+
+- **Hotel rent, shelter rentals and per diems** count as outsourcing, but they support people directly. See [below](#a-judgement-hotel-rent-shelter-rentals-and-per-diems).
+- **General financial expenses** ($40.9 million) count as direct service costs. Almost all of it, $39.6 million, is the TTC's, including Wheel-Trans (rows 15297 and 15314). The label is `Finance Exp General`, and the files don't say what it pays for. We think that it is mostly insurance and claims, because in 2025 every row with this label is zero and the TTC has new insurance rows. That is an inference. The City files it with its grants and similar payments. If it belongs there, $40.9 million moves from direct service costs to grants and transfers.
+- **Other rentals** ($36.9 million) count as direct service costs, but some rented space may be used for programs, not staff.
+- **Some rent is in outsourcing instead.** The City files `Rental-Oper. Costs` ($8.8 million, 34 rows) under `Contracted Services`, so it stays there with the rest of that category.
+- **Repairs** ($19.5 million, in outsourcing) includes $9.2 million labelled "Pub Transit- Clients" (17 rows). The label suggests transit fares for clients, not repairs. The City files it under `Repair & Maintenance`.
+- **Property tax the City pays** is in direct service costs: $34.1 million of realty taxes and $18.0 million of payments in lieu of tax. The City files the second with its grants, but it is a tax on property that the City uses, and nobody receives a grant.
+- **Grants and transfers** includes $17.8 million in one row labelled only `Ere-Purch, Services`, in Toronto Employment and Social Services (row 13320).
+- **Offsets** are kept apart because the detailed budget doesn't link each one to the cost it reduces.
+
+The groups don't affect the totals. Each row is in exactly one group.
+
+### Negative amounts among the expenses
+
+Some of the City's expense rows are negative, so they lower the totals above. We left them where the City put them:
+
+| Label in the detailed budget | Group | Negative rows | $ | What it seems to be |
+|---|---|---:|---:|---|
+| `Vacancy Adjustments` | Direct service costs | 177 | −155,746,217.52 | Savings expected from unfilled jobs |
+| `Income Credits` | Grants and transfers | 1 | −44,000,000.00 | **Not explained in the files** (row 13447, Toronto Employment and Social Services) |
+| `Vacation Pay (Perm)`, `Vacation Pay (P/T)`, `Benefits To Be Dist` and `P/T - Reg Pay Sap` | Direct service costs | 15 | −3.66 | Rounding |
+| **Total** | | **193** | **−199,746,221.18** | |
+
+**Vacancy adjustments** have 179 rows in 28 programs. Besides the 177 negative rows, 2 are positive, so the net amount is −$155,740,317.51. They lower salaries from $5,776.3 million to $5,620.5 million, or by 2.7%. The budget book's policy is that "Salary budgets should be adjusted for vacancies that will not be filled and for staff turnover" (PDF p. 84). Linking these rows to that policy is our reading of the label.
+
+**The Income Credits row** lowers grants and transfers by $44.0 million. The label could mean money that people on social assistance earn or receive, which lowers what the City pays them. That is only a guess. If the row is really revenue, revenues and expenses would both be $44.0 million higher.
+
+This table covers rows that the City lists as expenses. It leaves out two reserve contributions that come to −$0.27, and amounts that the City lists as revenue and that we moved to lower expenses: the offsets line, recoveries between divisions, and [costs charged to capital projects](#8-costs-charged-to-capital-projects).
+
+### A judgement: hotel rent, shelter rentals and per diems
+
+Three costs of sheltering and housing people are in outsourcing. Together they are $312.4 million, or 10.5% of the group.
+
+| Label in the detailed budget | Where | Row | $ |
+|---|---|---:|---:|
+| `Welfar Per Diem Cost` | Toronto Shelter and Support Services | 15194 | 163,705,329.66 |
+| `Welfar Per Diem Cost` | Housing Secretariat | 4188 | 16,439,045.63 |
+| `Rental Of Prop.` | Toronto Shelter and Support Services | 15210 | 101,301,634.80 |
+| `Motel/Hotel Rent Chg` | Toronto Shelter and Support Services | 15225 | 30,957,048.31 |
+| `Motel/Hotel Rent Chg` | Toronto Public Health | 14858 | 8,290.83 |
+
+We asked what the City's money buys. Paying a supplier for a service to people is outsourcing. Giving money to people or organizations is a grant or transfer. Renting space for the City's own work is a direct service cost.
+
+**The shelter rentals are the least certain.** The label says only that property is rented, and other rows with this label are in direct service costs. We count this one as outsourcing because we think that it is mostly hotel rooms for people who need shelter:
+
+- The division's 2024 budget notes list $274.0 million for the "Sustained Temporary Hotel Program (costs include room rents, food, security, cleaning materials, etc.)" ([notes](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242343.pdf), PDF p. 23). The hotel rent rows hold only $31.0 million.
+- In 2025 the City's amount under this label falls to $7.1 million, and its hotel rent label rises to $109.7 million. That looks like the same cost under a new label.
+
+Neither document names the row. By the 2025 figure, about $7 million of it may be ordinary rent. If all of it is, $101.3 million moves from outsourcing to direct service costs, which become $2,861.4 million and $8,413.2 million.
+
+**Evidence for the other two:**
+
+- The City files the hotel rent under `Services`, and the per diems under `Contracted Services`. Both are within `Service And Rent`.
+- The hotel rent buys rooms. The City's 2023 financial report lists "Short term hotel accommodations for meeting the increased demand of shelter beds" among its contractual commitments, with $47 million due in 2024 (PDF p. 70).
+- The per diems look like payments to operators for each person housed. The City's 2024 financial report lists "Contracts with non-profit organizations for additional shelter services" among its commitments, with $104 million due in 2025 (PDF p. 73). The list doesn't mention per diems, so the link is our inference.
+
+**The case against:**
+
+- All three support people directly, as grants and transfers do.
+- The per diem label doesn't say who is paid.
+- The files we have found don't say who runs the hotel sites from day to day.
+
+If you think that all of them are grants or transfers, outsourcing falls to $2,650.3 million and grants and transfers rises to $2,646.1 million. Total expenses don't change.
+
+## Money moved between the City's own accounts
+
+| Internal transfers | $ millions |
+|---|---:|
+| Contributions to reserves | 1,147.3 |
+| Contributions from reserves | −1,101.9 |
+| *Net reserves* | *45.4* |
+| To capital projects | 1,067.6 |
+| Debt principal | 525.9 |
+| **Net internal transfers** | **1,638.9** |
+
+Net reserves is a subtotal of the two lines above it. It is positive, so the budget puts $45.4 million more into reserves than it takes out. Development charges, Planning Act money and the provincial gas tax aren't in the withdrawals, because we count them as revenue.
+
+The Toronto Parking Authority's dividend to the City doesn't appear because one part of the City pays it and another receives it, so it cancels out.
+
+Not all of the $1,147.3 million going into reserves is savings. It includes:
+
+- **$354.8 million from special property tax levies** (row 5229): $314.1 million for the City Building Fund, which pays for transit and housing projects, and $40.7 million for the Scarborough subway (budget book, PDF p. 105).
+- **$287.0 million for capital projects**, which the City calls "capital from current". The detailed budget labels it as a contribution to reserve funds (row 109), but the budget book lists the same amount as capital (PDF p. 107). The book also shows $150.0 million of revenue against it (p. 109), which leaves a net $137.0 million (p. 105). The detailed budget labels that revenue as a recovery from other City divisions (row 114), so we treat it as an internal charge.
+
+## What was changed
+
+### 1. The missing $1,087.8 million
+
+The whole gap is in three programs that are funded by fees. The detailed budget shows their surpluses, but not where the money goes. We added it.
+
+| Program | Added, $ | Where it goes |
+|---|---:|---|
+| Toronto Water | 1,040,383,947 | Its capital projects |
+| Solid Waste | 15,524,758 | Its capital projects |
+| Toronto Parking Authority | 31,921,459 | $21,972,007 to the City as a dividend, and $9,949,452 to its capital projects |
+
+**Evidence:** the City's budget book lists the same three amounts. Its notes say that they are capital contributions and, for Parking, a dividend plus capital (PDF p. 105). The dividend is also in row 5220, and in the book's corporate revenues at $22.0 million (p. 109).
+
+### 2. Debt payments split in two
+
+The detailed budget has one row for debt charges, $906.7 million (row 111). Interest is a cost. Repaying what was borrowed is not. We split the row into $380.8 million of interest (42%) and $525.9 million of principal.
+
+**This split is an estimate.** The City's budget files don't give one for this row. There are two pieces of evidence:
+
+| Evidence | Interest share |
+|---|---:|
+| The 2024 financial report converts the approved budget to accounting rules. One of its adjustments takes out $522 million of "Debt principal repayments" (PDF p. 12). That leaves $384.7 million of the $906.7 million. | 42.4% |
+| What the City paid in 2024: $422 million of interest and $550 million of principal (2024 financial report, PDF p. 60) | 43.4% |
+
+We rounded the first to 42%. It is the closer match, because it is about the approved budget. The second also includes the debt of organizations such as Toronto Community Housing.
+
+**The case against:** the report doesn't say that its $522 million comes from this row. Also, the previous year's report expected $619 million of principal repayments in 2024 (2023 financial report, PDF p. 57). That figure covers more than this row, and the schedule gives no interest to go with it.
+
+**Each percentage point moves $9.1 million** between interest and principal. At 40%, interest would be $362.7 million and principal $544.0 million. The surplus would be $18.1 million higher, at $1,657.0 million.
+
+**Each year's page takes its split from the best evidence for that year,** and the sources differ. Don't read anything into small differences between the years' percentages.
+
+### 3. Reserves and capital counted as transfers
+
+Money put into reserves or capital projects is no longer an expense, and money taken out of reserves is no longer revenue. The table of [internal transfers](#money-moved-between-the-citys-own-accounts) shows the amounts. Sections 4 to 6 explain three exceptions.
+
+### 4. Provincial gas tax counted as provincial money
+
+The province gives the City a share of its gas tax. The detailed budget has no line for it. We took $91.6 million out of the money drawn from reserves and counted it as revenue from the province. This raises the surplus by $91.6 million.
+
+**Evidence:**
+
+- The budget book lists $91.6 million of "Provincial Gas Tax" among the City's corporate revenues (PDF p. 109). It says that the gas tax is counted with provincial subsidies (p. 112, note 1).
+- Leaving out the three fee-funded programs, the detailed budget shows $91.6 million less than the book in provincial subsidies.
+- The City's [forecast of reserve balances](https://www.toronto.ca/legdocs/mmis/2024/mpb/bgrd/backgroundfile-242897.pdf) shows $91.6 million leaving the gas tax fund for the corporate revenue accounts (PDF p. 7).
+- The City's 2019 detailed budget has a separate reserve line of exactly $91,600,000 in the same place (row 15951).
+
+**Its place in the 2024 file is an inference.** We took it from row 5209, a $92,478,400 draw labelled only "Cont From Res Fund". No row says that it is gas tax. But the rest of the row can be traced. The $878,400 left over equals two smaller draws that the City planned for the same accounts: $544,600 from the sick leave fund and $333,800 from the police sick pay fund. The forecast shows both, in thousands of dollars (PDF p. 21). That part stays a transfer.
+
+### 5. Development charges counted as revenue
+
+Developers pay the City these charges to help pay for the infrastructure that growth needs. The City holds the money in a reserve fund until it is used. The detailed budget lists $73.9 million of it as money drawn from reserves. We count it as revenue, for the same reason as the gas tax: it comes from outside the City and only passes through a reserve fund. This raises the surplus by $73.9 million.
+
+This is only the part used in the operating budget. Other development charges pay for capital projects, and aren't in these figures.
+
+| Rows labelled `Cont Frm Dev Chg Rf` | Row | $ |
+|---|---:|---:|
+| Debt charges | 112 | 37,149,235.26 |
+| Housing Secretariat | 4131 | 31,565,728.00 |
+| Toronto Public Library | 15023 | 4,406,027.00 |
+| Office of the Controller | 6283 | 330,444.11 |
+| Office of the Controller | 6117 | 273,398.02 |
+| Toronto Water | 15811 | 195,000.00 |
+| **Total** | | **73,919,832.39** |
+
+**The total is 54% higher than the $47.9 million on the [2025 page](2025-budget-restated.md#5-development-charges-counted-as-revenue).** The main reason is the Housing Secretariat's $31.6 million, from the fund for affordable housing. In 2025 that program's row is zero.
+
+**Evidence:**
+
+- The six labels name the fund. The City's reserve forecast shows the two largest amounts leaving the development charge funds, to the nearest thousand dollars (PDF pp. 1 and 2).
+- The budget book says that these charges "are fees collected from developers at the time a building permit is issued" (PDF p. 44).
+- The City's 2024 financial report says that contributions from developers are "recorded as deferred revenue" (PDF p. 48).
+
+**The case against:**
+
+- The budget book counts these amounts as money drawn from reserves.
+- The City recognizes this money as revenue "Once the City incurs growth-related capital expenditures on qualifying capital projects" (2024 financial report, PDF p. 51). But $37.1 million of it goes to debt charges, not directly to building something.
+- Some of it was probably collected in earlier years, so it isn't all new money in 2024. The forecast shows no operating contributions to the affordable housing fund in 2024, only withdrawals (PDF p. 2).
+
+Without it, revenues and the surplus would each be $73.9 million lower.
+
+**Another $0.8 million probably stays in the transfers.** A City list of corporate reserve draws includes $800,000 from the development charge fund for studies ([Appendix 3](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242118.pdf), PDF p. 1). It is one of six draws that add up to row 5189, $173.6 million, which is labelled only "Cont From Res Fund". Because the row doesn't name the fund, we left all of it as a transfer. Counting the $0.8 million as revenue would raise revenues and the surplus by that much.
+
+### 6. Planning Act money counted as revenue
+
+Developers also pay the City for community improvements, under agreements made through Ontario's Planning Act. The detailed budget lists $2,249,108.18 of this money as drawn from reserves, in 14 rows labelled `Cont Frm Plan Act Rf`. We count it as revenue, like development charges. It is restricted money, which the City can't spend freely.
+
+**Most of it may have the wrong label.** One row is $1,784,757.00, in Economic Development and Culture (row 2099). The City's reserve forecast shows that program drawing $1.780 million from the Land Acquisition fund instead (PDF p. 26). From the Planning Act funds, it shows the program drawing only $205,000 (p. 7), which is close to the program's other row of $200,000 (row 2365). We follow the detailed budget's label. If the forecast is right, $1.8 million goes back to the transfers, and revenues and the surplus fall by that much.
+
+**A smaller amount may be missing.** The same forecast shows Yonge-Dundas Square drawing $230,000 of Planning Act money (PDF p. 7). The detailed budget has a draw of exactly that amount there, labelled only "Cont From Reserves" (row 18583). We left it as a transfer.
+
+**Evidence:** the budget book describes one of these funds as "Previously Collected Section 37 Contributions by property owners under the Former Section 37 of the Provincial Planning Act" (PDF p. 49). The 2024 financial report says that "obligatory reserve funds are classified as a liability known as deferred revenues" (PDF p. 9).
+
+**The case against:** as with development charges, the budget book counts it as money drawn from reserves, and the description says that it was collected earlier. Without it, revenues and the surplus would each be $2.2 million lower.
+
+**No other withdrawal has a label that names an outside source.** The rest, $1,101.9 million, say only "Reserves" or "Res Fund". See [weak points](#weak-points) for what we could trace, and for the restricted funds that are probably among them.
+
+### 7. Recoveries, rebates and other offsets
+
+These now reduce the related cost or revenue instead of being counted separately. Each one lowers revenues and expenses by the same amount, so **none of them affects the $1,638.9 million.**
+
+| $ millions | Amount |
+|---|---:|
+| Charges between City divisions | 313.9 |
+| Costs recovered from others, and supplier discounts | 181.8 |
+| Waste fee rebates and refunds | 75.9 |
+| Property tax billed but not expected to be collected | 37.1 |
+| Hotel tax passed on | 31.7 |
+| Costs of collecting taxes and earning investment income | 13.8 |
+| Fees and sundry revenue listed among corporate expenses | 13.4 |
+| Toronto Water's payment to the conservation authority | 5.7 |
+
+**The City removes the internal charges too.** When its 2024 financial report converts the approved budget to accounting rules, it lists $314 million of "internal cost recoveries" among the adjustments (PDF p. 12).
+
+**The conservation authority payment was counted twice.** The Toronto and Region Conservation Authority isn't a City agency, but the City's funding for it is a program in the detailed budget. That program shows $5,742,883.30 of revenue, labelled only "Contrib - Other" (row 12695). The authority's [2024 budget notes](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242320.pdf) say that its budget will need "a water revenue contribution of approximately $5.743 million" (PDF p. 9). Toronto Water lists a payment of $5,726,074.86 (row 15730). So we count the money once, as Water's expense.
+
+**The two amounts differ by $16,808.44.** We removed the authority's figure, so expenses may be too low by that much. The two programs seem to have used different rates of increase on the same 2023 amount. The [2025 page](2025-budget-restated.md#7-recoveries-rebates-and-other-offsets) gives the arithmetic.
+
+The next items come from the City's corporate accounts, where some costs are listed among revenues and some revenues among expenses.
+
+- **Hotel tax passed on.** The City budgets $82.4 million in hotel tax and transfers $31.7 million of it. We count only what is left as revenue. The files don't say who receives the transfer.
+- **Costs of collecting taxes and earning investment income.** Most of this, $9.6 million of the $13.8 million, is labelled only "Other Expenses" (row 5207), so we don't know what it pays for. It is separate from the $508.5 million of outsourcing with the same label. Online service fees are $3.3 million.
+
+**Three amounts among the corporate expenses are unexplained.** The City lists all three as revenue, inside the program that holds its corporate expenses. The files don't say what they are for, or which expense they recover.
+
+| Label in the detailed budget | Row | $ |
+|---|---:|---:|
+| `Other Recoveries` | 5191 | 27,430,000.00 |
+| `Fees, Svc Charges` | 5194 | 7,520,161.18 |
+| `Sundry Revenue` | 5192 | 5,900,000.00 |
+| **Total** | | **40,850,161.18** |
+
+We lower expenses with them: the first because its label says that it is a recovery, and the other two because the City lists them among its expenses. The first is in the table above with costs recovered from others. **The case against** is that nothing shows what they recover, and the labels of the last two suggest ordinary income. **If all three are ordinary revenue,** revenues rise to $15,467.9 million and expenses to $13,829.0 million, and the surplus stays the same.
+
+One corporate item stays in revenue: $9.9 million labelled "Tax Levy" that the City lists beside its tax write-offs (row 5193). We think that this levy pays for part of the write-offs, so we keep both with property tax. That is our inference.
+
+### 8. Costs charged to capital projects
+
+Some staff work on building projects that are paid for from the separate capital budget. The City charges their cost to those projects. In 2024 it lists the $250.2 million that comes back as **revenue**, in 145 rows across 31 programs (`Trans Fr Capital Fnd`). We use it to **lower direct service costs** instead. The largest amounts are in Engineering and Construction Services ($63.6 million), Parks, Forestry and Recreation ($26.9 million), and Transportation Services ($25.9 million).
+
+| $ millions | With this change | Without it |
+|---|---:|---:|
+| Revenues | 15,427.0 | 15,677.2 |
+| Expenses | 13,788.1 | 14,038.3 |
+| Operating surplus | 1,638.9 | 1,638.9 |
+
+**Why we did it:**
+
+- This page aims to show the cost of running the City. Time spent on building projects isn't part of that.
+- The money comes from the City's own capital budget, not from outside, so it isn't revenue.
+- The City makes the same change itself in 2026. Its 2026 detailed budget lists these recoveries as negative expenses. One 2026 budget note calls this "a contra expense account, following updated reporting guidelines" ([Exhibition Place](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261777.pdf), PDF p. 10).
+- The 2024 budget book's glossary describes capital positions as "permanent or temporary positions funded by capital projects" (PDF p. 155).
+
+**The case against:** we show money going *to* capital projects as an internal transfer, so you could expect money coming *from* them to be shown the same way. Expenses would then be $250.2 million higher and the surplus $250.2 million lower, at $1,388.7 million. Also, the files don't say that all of it pays for staff. Some may belong in another expense group.
+
+## From the City's totals to ours
+
+| $ millions | Revenues | Expenses |
+|---|---:|---:|
+| City's detailed budget | 17,474.3 | 16,386.5 |
+| Reserves, leaving provincial gas tax, development charges and Planning Act money in revenues | −1,101.9 | −1,147.3 |
+| Contributions to capital already in the detailed budget | | −1.8 |
+| Parking dividend | −22.0 | |
+| Debt principal | | −525.9 |
+| Charges between divisions | −313.9 | −313.9 |
+| Costs charged to capital projects | −250.2 | −250.2 |
+| Recoveries and supplier discounts | −181.8 | −181.8 |
+| Toronto Water's payment to the conservation authority | −5.7 | −5.7 |
+| Rebates, refunds and uncollected tax | −112.9 | −112.9 |
+| Corporate costs and revenues listed on the opposite side | −58.9 | −58.9 |
+| **Normalized** | **15,427.0** | **13,788.1** |
+
+Figures may not add exactly because of rounding. The exact version, with a reason and source for every step, is in [2024.reconciliation.csv](../output/2024.reconciliation.csv).
+
+**To start from the City's own categories instead,** open [2024.by-category.csv](../output/2024.by-category.csv). It has one line for each of the City's 16 categories, such as `Salaries` or `Other Revenue`, and separate lines for the rows we added.
+
+- `city_rows` and `city_amount` are the City's. They add up to the City's 18,585 rows and −1,087,830,164.08.
+- `treated_as_revenue`, `treated_as_expense` and `treated_as_transfer` show where we put that money. On the City's lines, the three add up to `city_amount`.
+- To see the rows behind a line, filter `category` in [2024.normalized-budget.csv](../output/2024.normalized-budget.csv).
+
+## How it compares with the City's budget book
+
+The budget book is a separate City document. All of these figures but the last agree to the nearest thousand dollars:
+
+| $ thousands | Detailed budget | Budget book | PDF page |
+|---|---:|---:|---|
+| Total budget | 17,474,347 | 17,119,552 + 354,795 in special levies, which the book's total leaves out | 112, 105 |
+| Water surplus | 1,040,384 | 1,040,384 | 105 |
+| Solid Waste surplus | 15,525 | 15,525 | 105 |
+| Parking surplus | 31,921 | 31,921 | 105 |
+| Debt charges, less 180,860 drawn from reserves, of which 37,149 is development charges | 725,839 | 725,839 | 105 |
+| Federal funding, without the 250,300 in row 5218 | 909,779 | 909,779 | 112 |
+| Provincial funding: 2,853,012 in subsidies, plus 91,600 in gas tax | 2,944,612 | 2,944,612 | 112 |
+| Drawn from reserves: 1,099,884 as normalized, plus 73,725 in development charges and 2,249 in Planning Act money | 1,175,858 | 1,175,848 | 112 |
+
+The last three lines leave out the three fee-funded programs, as the book does. In the last line we also add back development charges and Planning Act money, because the book counts them as money drawn from reserves.
+
+**The two documents differ in two large ways:**
+
+- **Special levies.** The book's total leaves out $354.8 million of property tax for transit and housing. The detailed budget includes it.
+- **Gas tax.** The book counts $91.6 million of it with provincial money. The detailed budget has it among the money drawn from reserves. The last two lines of the table compare only after it is moved.
+
+**Two small differences have no explanation:**
+
+- **About $10 thousand is in different categories.** The detailed budget draws $10 thousand more from reserves than the book, and has about $9 thousand less in the book's other revenue categories. The totals agree, so it looks like one small amount listed under two different labels.
+- **$845 thousand in the tax write-offs.** The detailed budget has $35.4 million of write-offs (row 5164) and a $9.9 million levy beside them (row 5193). That leaves $25.5 million. The book's line for tax write-offs is $24.7 million (PDF p. 107). The book's totals for the whole program match the detailed budget, so the difference must be in another of its lines.
+
+**The book also divides the corporate revenues differently.** It shows $19.7 million more on its land transfer tax line than the detailed budget has under that label (PDF p. 109). We think that $16.0 million of this is a draw on the Capital Financing reserve, which is part of row 5210. We can't place the rest. The totals for these accounts agree.
+
+The first line of the table matters most. The book's total matches the detailed budget's revenues, not its expenses. That supports the view that the detailed budget leaves out $1,087.8 million on the expense side.
+
+## Estimates and open items
+
+The City's files leave some questions open. This table lists what we assumed, and what changes if we're wrong.
+
+| Item | Amount, $ millions | What we assumed | Why | If we're wrong |
+|---|---:|---|---|---|
+| Interest share of debt charges (row 111) | 380.8 of 906.7 | 42% is interest | The 2024 financial report takes $522 million of principal out of the budget (PDF p. 12) | Each point moves 9.1. At 40%, the surplus rises by 18.1, to 1,657.0. |
+| "Other Recoveries" in corporate revenues (row 5218) | 250.3 | Federal support for sheltering refugee claimants | The budget expected $250 million of it | As other revenue, only the groups change. As an offset, revenues fall to 15,176.7 and expenses to 13,537.8. |
+| Costs charged to capital projects (145 rows) | 250.2 | They lower direct service costs | The City lists them that way in 2026 | As revenue, both totals rise by 250.2 and the surplus stays the same. As a transfer, the surplus falls to 1,388.7. |
+| Provincial gas tax (part of row 5209) | 91.6 | Provincial money inside a reserve draw | The budget book lists it by name | The surplus falls by 91.6 if it isn't outside money. The book says that it is. |
+| Development charges (6 rows) | 73.9 | Outside revenue | Developers pay them | As a transfer, revenues and the surplus fall by 73.9 |
+| Planning Act money (14 rows) | 2.2 | Outside revenue | Developers pay it | As a transfer, revenues and the surplus fall by 2.2, or by 1.8 if only row 2099 is mislabelled |
+| Three amounts among corporate expenses (rows 5191, 5192 and 5194) | 40.9 | They lower expenses | The City lists them inside its corporate expenses | If they are ordinary revenue, revenues and expenses both rise by 40.9 |
+| CreateTO dividend (row 5216) | 30.0 | Outside revenue | No row in the detailed budget pays it | If it is internal, revenues and the surplus fall by 30.0 |
+| Transportation Services, "Contrib - Other" (row 18198) | 36.7 | Outside revenue | The label doesn't name a payer | If it came from a City reserve, the surplus falls by 36.7. If another City program paid it, revenues and expenses fall equally. |
+| All revenue with an unnamed source (107 rows, including rows 18198 and 5216) | 155.6 | Outside revenue | The City lists it as revenue, and the labels don't name a payer | The same, for any part of it |
+| Exhibition Place, "Other Recoveries" (row 3418) | 12.0 | A recovery that lowers expenses | The label calls it a recovery | If it is ordinary income, revenues and expenses both rise by 12.0 |
+| CreateTO, "Cont - Local Boards" (row 1890) | 12.7 | Outside revenue | We can't tell how much is paid by the City itself | Revenues and expenses fall equally by the internal part |
+| Shelter rentals (row 15210) | 101.3 | Mostly hotel rooms, so services bought from others | The division's hotel program is much larger than its hotel rent rows | As ordinary rent, 101.3 moves from outsourcing to direct service costs. The totals don't change. |
+| Hotel rent and per diems (4 rows) | 211.1 | Services bought from others | The City files them under `Service And Rent` | Up to 211.1 moves from outsourcing to grants and transfers. The totals don't change. |
+| General financial expenses (5 rows) | 40.9 | A running cost, probably insurance | In 2025 the rows with this label are zero, and the TTC has new insurance rows | It moves from direct service costs to grants and transfers. The totals don't change. |
+| Outsourcing labelled only "Other Expenses" (177 rows) | 508.5 | Bought from others | The City files it under `Service And Rent` | Money moves between expense groups. The totals don't change. |
+| Income Credits (row 13447) | −44.0 | It lowers grants and transfers | The City lists it as a negative expense | If it is revenue, revenues and expenses both rise by 44.0 |
+| Withdrawals from reserves | 1,101.9 | The City's own money | Their labels say only "Reserves" or "Res Fund" | Any outside money in them would raise revenues and the surplus |
+
+**A lead on the Transportation Services amount (row 18198).** It is $36,716,942.58. The same activity puts $35,500,890.00 into a reserve (row 18149), which is $1,216,052.58 less. The City's reserve forecast shows that $35.5 million going into the Public Realm fund (PDF p. 29). The 2024 financial report lists a "Street Furniture Program" that will pay the City $37 million in 2025 and $39 million in 2026 (PDF p. 72). The City's [2026 budget notes](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf) link the fund's income to street furniture revenue (PDF p. 13). So this may be outside money on its way to a reserve. That is an inference, because no document names the row. It stays in revenue.
+
+## Weak points
+
+**Most reserve draws don't say where the money came from.** Their labels name no fund. With two City documents, we could work out what four of the largest rows hold:
+
+| Row | $ millions | What it holds | Source |
+|---|---:|---|---|
+| 5210 | 321.4 | Tax Rate Stabilization reserve 305.4; Capital Financing reserve 16.0 | Reserve forecast, PDF pp. 17 and 12 |
+| 5189 | 173.6 | Insurance 79.5; employee benefits 61.0; sick leave 21.0; workers' compensation 7.8; innovation 3.5; development charges for studies 0.8 | Appendix 3, PDF p. 1 |
+| 113 | 143.7 | City Building 60.0; Solid Waste debt 43.9; debt servicing 32.0; Vacant Home Tax 7.8 | Appendix 3, PDF p. 1 |
+| 5209, after the gas tax | 0.9 | Sick leave 0.5; police sick pay 0.3 | Appendix 3, PDF p. 1 |
+
+- **It is an inference.** No row names these funds. We matched them because the amounts add up to each row, to the nearest few thousand dollars.
+- **They stay transfers.** Except for the $0.8 million of development charges, these look like the City's own money: savings, taxes it already collected, and amounts set aside from its own budget.
+- **We haven't traced the other $462.3 million** of the $1,101.9 million to named funds.
+
+**Draws from some restricted funds can't be matched to rows.** The reserve forecast shows money leaving several more funds for the operating budget. Their names suggest that they may hold money from outside the City, or money that can be used only for set purposes. No row in the detailed budget names any of them.
+
+| Reserve fund or group in the forecast | Operating withdrawals in 2024, $ millions | PDF page |
+|---|---:|---|
+| State of Good Repair funds, not counting the Solid Waste debt fund in row 113 | 107.8 | 10, 28–30 |
+| *of which Public Realm* | *38.7* | 29 |
+| *of which Development Application Review* | *32.5* | 29 |
+| *of which Tree Canopy* | *21.1* | 28 |
+| Building Code Act | 31.7 | 7 |
+| Community Initiatives (affordable housing and child care) | 25.8 | 27 |
+| Community Services (National Child Benefit, social housing and others) | 13.2 | 8 |
+| Ontario Works | 13.0 | 25 |
+| Land Acquisition, not counting the $1.8 million described in [change 6](#6-planning-act-money-counted-as-revenue) | 12.0 | 26 |
+| Vehicle for Hire | 4.2 | 23 |
+| Third Party Agreements | 2.0 | 8, 9 |
+
+We left all of this in the transfers. If some of it is from outside, revenues and the surplus should be higher by that part. Some is clearly not: the same forecast shows the Public Realm and Tree Canopy funds receiving money from the operating budget too.
+
+**These two documents came before the approved budget.** The forecast came with the Mayor's proposed budget, and Appendix 3 is headed "2024 Staff Prepared Budget". The approved amounts may differ. The 2024 budget book describes the City's reserve funds but has no table of withdrawals from them, so we had nothing later to use.
+
+**Some reserves work like ordinary costs.** Of the money going into reserves, $155.5 million is for insurance, vehicles and sick leave. We treat it as a transfer and flag it in the data. If you count it as an expense, the surplus falls to $1,483.4 million.
+
+**Some internal payments may remain.** We still count $32.1 million from City boards and the Parking Authority as revenue (23 rows), because we couldn't tell how much of it is internal. CreateTO's $12.7 million is the largest amount in it. Removing the internal part would lower revenues and expenses equally.
+
+**The City may be paying some property tax to itself.** City programs budget $52.2 million for property tax and payments in lieu of it, in 26 rows. Some of that probably comes back to the City as tax revenue, which would count it twice. The 2024 financial report says that the Parking Authority paid the City $22 million of property tax in 2024 (PDF p. 55). Some may go to landlords or the province instead. Removing the internal part would lower revenues and expenses equally.
+
+**Toronto Community Housing is only partly here.** The City owns the corporation, but we treat it as an outside organization, because its own accounts aren't in the detailed budget. The budget book gives a 2024 operating budget of $750 million for it and the Toronto Seniors Housing Corporation together (PDF p. 129). The book says that this is included in the Housing Secretariat's budget. The detailed budget's total for the Secretariat matches the book's, but none of its rows names either corporation.
+
+- **One payment can be traced.** Row 5161 is $33,580,000, labelled only as a transfer to local boards and agencies. Council's budget decision includes "one-time funding of $33.580 million in 2024 to fund one-time costs in Toronto Community Housing Corporation" (agenda item 2024.MPB15.1, p. 23 of our copy). The amounts match, so we think that they are the same. We count it as an expense.
+
+**Some tax rebates are counted as expenses.** The detailed budget has $45.1 million in grants to developers, based on the added property tax from their projects (TIEGs, row 5163). The budget book gives the same amount. It also lists $7.2 million in tax increment funding and $1.9 million in heritage property rebates (PDF p. 107). We have those two only from the book, because no row in the detailed budget names them. We subtract waste fee rebates from revenue, so you could argue for treating these the same way. That would lower revenues and expenses equally. We keep the developer grants as an expense, because they go to outside parties and the City budgets them as a cost.
+
+**Don't compare this page with another year's page line by line.** The interest share comes from different sources in each year. The City also changes its labels. In 2024, for example, the shelter rentals and the general financial expenses carry labels whose amounts are small or zero in 2025, and the support for refugee claimants has no label of its own. Programs may have changed too. A comparison needs its own checking, which hasn't been done.
+
+**A zero balance is not proof.** If we put a row in the wrong category, the total would still be zero. That is why the rules are published and why we compare with the budget book.
+
+**This isn't an accounting statement.** It leaves out things that audited statements include, such as the yearly charge for wear on buildings and equipment. Don't compare it with the City's audited financial statements.
+
+## Who has checked it
+
+**No separate person has checked it, and this page hasn't been reviewed.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2024. The method is the one used for the [2026](2026-budget-restated.md) and [2025](2025-budget-restated.md) statements.
+
+**Claude's own checks, on 2026-12-19:**
+
+- The totals on this page match ones that another Claude session worked out with separate code, before this version was built.
+- A script compared the figures and quotes on this page with our data files, the City's detailed budget and the PDF pages cited.
+
+These aren't a review. The same assistant did the work and the checking, so it could have made the same mistake in both. We will say here when a review has been done, and what it found.
+
+## Check it yourself
+
+1. Open the City's detailed budget, `data/summary by category/source/2024.approved-operating-budget-summary-2024.xlsx`. Our copy was identical to the one on the City's website on 2026-12-19. Add up the amount column on the `Open Data` sheet, without the heading. You should get −1,087,830,164.08. The City lists revenues as negative numbers.
+2. Open [2024.normalized-budget.csv](../output/2024.normalized-budget.csv). It has the City's 18,585 rows, each with its original row number, followed by the 10 rows we added, marked `journal`.
+3. Add up its `amount` column. You should get −0.41. The 41 cents is rounding in the City's file.
+4. Filter on `rule_id` to see every row a rule changed, then read the rule in [2024.classification.csv](../mappings/2024.classification.csv). The added rows are explained in [2024.journal-entries.csv](../mappings/2024.journal-entries.csv).
+5. Filter on `group` and add up `amount` to check any line in the tables of revenues and expenses. The rule for each row is in `group_rule_id`, and explained in [2024.groups.csv](../mappings/2024.groups.csv).
+6. Disagree with a choice? Change `adj_type` or `group` for those rows and add up the totals again.
+
+In [2024.statement.csv](../output/2024.statement.csv), a line with a `group` is part of the line above it that has none. "Net reserves" is a subtotal. Don't add either a second time.
+
+The last column, `produced_on`, is the date this version of the figures was produced. Quote it when you cite them. It changes only when the contents of the file change.
+
+To rebuild everything, run `.venv/bin/python scripts/normalize_year.py 2024`. The script stops without writing anything if a row is missing, repeated or different from the City's, if a rule matches other rows than the ones approved, if an approval is missing, or if any total differs from the approved one. The [2026 page](2026-budget-restated.md#check-it-yourself) has the full list of checks. They are the same for every year.
+
+**Names we added are marked.** `(added)` means that the name is ours. `(2021)` means that the City last used the name for that program in its 2021 detailed budget. The entries for Water, Solid Waste and Parking use three such service names. [2024.added-labels.csv](../mappings/2024.added-labels.csv) lists every approved name.
+
+These checks catch accidental changes. They can't tell you whether an approved rule was a good decision.
+
+## Sources
+
+The detailed budget is in this repository. The PDFs aren't, so the links go to the City's website, and the file names are the ones we use. Page numbers on this page are PDF page numbers, which can differ from the numbers printed on the pages.
+
+- City of Toronto, approved operating budget summary, 2024 (the detailed budget): [2024.approved-operating-budget-summary-2024.xlsx](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2024.approved-operating-budget-summary-2024.xlsx). The link downloads the file, about 3 MB.
+- City of Toronto, [2024 Budget Summary](https://www.toronto.ca/wp-content/uploads/2024/05/9569-2024-City-of-Toronto-Budget-Summary.pdf) (the budget book): `2024.9569-2024-City-of-Toronto-Budget-Summary.pdf`
+- City of Toronto, [2024 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2025/08/9515-2024-City-of-Toronto-Financial-Report.pdf), for the debt split, the City's accounting rules and Toronto Hydro: `2024.9515-2024-City-of-Toronto-Financial-Report.pdf`
+- City of Toronto, [2023 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2024/09/95d9-2023-City-of-Toronto-Financial-Report.pdf), for the hotel rooms and the debt schedule: `2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`
+- City of Toronto, [Operating Variance Report for the first nine months of 2024](https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-251139.pdf), on refugee shelter funding: `2024.Operating Variance Report Nine Months.backgroundfile-251139.pdf`
+- City Council agenda item [2024.MPB15.1](https://secure.toronto.ca/council/agenda-item.do?item=2024.MPB15.1), the 2024 budget decision (pp. 23 and 24 of our copy): `2024.Budget.Agenda Item History - 2024.MPB15.1.pdf`
+- City Council agenda item [2024.CC15.1](https://secure.toronto.ca/council/agenda-item.do?item=2024.CC15.1), on the CreateTO dividend (p. 8 of our copy): `2024.Implementation.Agenda Item History - 2024.CC15.1.pdf`. This link and the one above open web pages. Our copies are PDFs printed from them, so the page numbers apply only to our copies.
+- City of Toronto, [Reserves and Reserve Funds Balance Forecast](https://www.toronto.ca/legdocs/mmis/2024/mpb/bgrd/backgroundfile-242897.pdf), published with the Mayor's proposed 2024 budget: `2024.Reserves and Reserve Funds Balance Forecast.backgroundfile-242897.pdf`
+- City of Toronto, [Appendix 3: contributions to and withdrawals from reserves in corporate accounts](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242118.pdf), from the 2024 staff-prepared budget: `2024.Appendix 3 Corporate Accounts Reserve Contributions and Withdrawals.backgroundfile-242118.pdf`
+- City of Toronto, [2024 budget notes for Toronto Shelter and Support Services](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242343.pdf), on hotels and refugee claimants: `2024.Toronto Shelter and Support Services.backgroundfile-242343.pdf`
+- City of Toronto, [2024 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242320.pdf): `2024.Toronto and Region Conservation Authority.backgroundfile-242320.pdf`
+- City of Toronto, [2026 budget notes for Transportation Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf), on street furniture revenue: `2026.Transportation Services.backgroundfile-261731.pdf`
+- City of Toronto, [2026 budget notes for Exhibition Place](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261777.pdf), on how the City now lists capital recoveries: `2026.Exhibition Place.backgroundfile-261777.pdf`
+- City of Toronto, approved operating budget summaries for other years, for the separate gas tax line and for labels that changed: [2019](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2019.OperatingBudget.xlsx), [2022](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2022.approved-operating-budget-summary-2022.xlsx), [2023](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2023.approved-operating-budget-summary-2023.xlsx), [2025](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2025.approved-operating-budget-summary-2025.xlsx) and [2026](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2026.approved-operating-budget-summary-2026.xlsx). These links download the files.

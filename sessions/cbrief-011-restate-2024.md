@@ -1,6 +1,6 @@
 ---
 title: Build the 2024 normalized budget and its page
-status: queued
+status: done
 written: 2026-12-19
 written_at: 8692c54
 depends_on: pbrief-003, approved 2026-12-19
@@ -77,13 +77,49 @@ Update the README (status, start here, and the sentence saying for which years t
 
 ## Report
 
-- **Model and usage:** model used, `/usage` at start and end if taken
+- **Model and usage:** Claude Opus 5.5, 2026-12-19. No `/usage` reading was taken. From `ai-scripts/session_usage.py`, shortly before this Report: 34 replies, 5,139 new input tokens, 712,371 written to cache, 2,961,946 read from cache, 93,353 output, 21 minutes of working time. The session's context was summarized once along the way.
 - **Built:**
-- **Check results:** the actual numbers
-- **What the brief got wrong:**
-- **Left out, and why:**
+  - **Output:** the four `output/2024.*` files, with the same columns as 2025.
+  - **Page:** `docs/2024-budget-restated.md`.
+  - **Pointers:** `README.md` and the status line in `CLAUDE.md`. The "Using the figures" sentence in the README already said 2024 to 2026, so it didn't change.
+- **Check results, output:**
+  - **Rows:** all 18,585 City rows, once each and in order, with 10 journal rows after them. Labels and amounts are the same as in `working/`, and `normalize_year.py` and `ai-scripts/check_rows.py` both matched them to the workbook. Every row has one classification rule.
+  - **Totals:** published −1,087,830,164.08; balance −0.41. Revenues 15,427,022,302.04 (721 rows), expenses 13,788,120,875.50 (17,483), surplus 1,638,901,426.54 and net internal transfers 1,638,901,426.13 (391). All 24 lines of the statement match `2024.expected-totals.csv` to the cent, with the same row counts. The classification and added labels match their approved files too.
+  - **Journal entries:** J01 to J03 add 1,040,383,946.99, 15,524,757.55 and 31,921,459.13, which brings Toronto Water, Solid Waste and the Parking Authority to 0.00 each. J04 and J05 net to 0.00.
+  - **Internal charges:** 313,936,522.40 charged and the same recovered, a net of 0.00.
+  - **Offsets:** 765,013,606.24 moves from revenue to lower expenses, and 158,397,163.09 of negative expenses moves to lower revenue. Each row moves whole, so both sides change by the same amount.
+  - **Groups:** all 18,204 revenue and expense rows have one group, and no transfer has any. The groups add to the totals exactly.
+  - **Categories:** all 16 reconcile to the cent.
+  - **A second run** gives identical files. The 2025 and 2026 output files are unchanged. All 64 source files match their checksums.
+- **Check results, against the budget book** (thousands of dollars, ours first):
+  - **Match to the nearest thousand:**
+    - Total with special levies: 17,474,347 (17,119,552 + 354,795).
+    - Surpluses: Water 1,040,384, Solid Waste 15,525, Parking 31,921.
+    - Debt charges: 906,699 gross, 180,860 revenue, 725,839 net. Capital from current: 287,039, 150,000 and 137,039.
+    - Gross and revenue: Capital & Corporate Financing 1,215,034 and 330,860; Non-Program Expenditures 836,503 and 287,799; Non-Program Revenues 252,258 and 2,367,363; community centres 11,562 and 332; arenas 10,793 and 10,031; the three rate programs together 1,047,604 and 2,135,434.
+    - Categories, PDF p. 112, without the rate programs: salaries and benefits 6,984,160; materials 737,459; equipment 69,317; service and rent 2,942,874; contributions to capital 1,768; contributions to reserves 680,493 after taking out the levies; other expenditures 3,568,048; federal 909,779; provincial 2,944,612, counting the gas tax; user fees 1,692,236; licences 135,192; transfers from capital 227,181.
+  - **Differ:**
+    - Reserve draws are 1,175,858 against 1,175,848, and sundry revenue 2,571,362 against 2,571,372. The two cancel, within rounding. Nobody has explained them.
+    - Tax write-offs are 25,541 against 24,696, a difference of 845. The program's total matches.
+    - The land transfer tax line is 880,085 against 899,752. The page covers it.
+- **Check results, page:**
+  - A script ran 520 checks on the figures, labels, row numbers, quotes and cited PDF pages, and all passed on the final version. It lists the numbers it didn't cover, and I read those by eye.
+  - The first run caught four mistakes, now fixed: a City label with its words in the wrong order; a 2025 label called empty when its amounts are zero; the evidence on row 5218 leaving out the years that don't fit (2020, 2021 and 2025); and a page citation that only half supported its point.
+  - All links within the repository work. The workbook and toronto.ca PDF links open, and the files are the same size as ours. Two council links (2024.MPB15.1 and 2024.CC15.1 on `secure.toronto.ca`) refuse automated checks, so someone should click them.
+- **What the brief got wrong:** nothing that changes a result.
+- **Findings about the approved mappings.** I changed none, and the page discloses them:
+  - **Row 5214, $45,297,000, "Interest Income",** is probably interest on late taxes. The budget book lists "Tax Penalty Revenue" of 45,272 thousand. Rule R13's reason calls it investment income. Both are in all other revenue, so no statement line would change.
+  - **Row 18583, $230,000,** Yonge-Dundas Square, matches a Planning Act draw in the reserve forecast, but its label names no source. It stays a transfer.
+  - **Row 2099, $1,784,757,** is labelled as Planning Act money, but the forecast shows that draw in the Land Acquisition fund. It stays revenue, as C19 says.
+- **Left out, and why:** the 2024 formatted spreadsheet and Google Drive, which are out of scope. The lessons below aren't in the skill yet, because the brief doesn't list the skill as something to change.
 - **Decisions still needed from Henrik:**
+  1. **Correct R13's reason to say that row 5214 is probably late-tax interest?** *Recommendation:* yes, after the review. It changes words only. 2025 row 7079 has the same pattern, so do both.
 - **What the skill should learn:**
+  - Check the City's labels on the page against the file by script, word for word. A label retyped from memory can be wrong and still look right.
+  - When the page says what other years show, check every year, and report the ones that don't fit.
+  - Say "zero" or "no rows", not "empty". They are different facts.
+  - Have the page check list the numbers it didn't test, so that gaps are visible.
+  - Compare single rows with the budget book's lines, not only the totals of a category. An item can sit under a misleading label without changing any total.
 
 ## Review
 

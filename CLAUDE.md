@@ -6,7 +6,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026 and 2025 are normalized in `output/`, each with a page in `docs/`. The 2024 mappings are approved (2026-12-19), but its output isn't built yet. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-009. The spreadsheets published so far are 2026 revisions 1 and 2, and 2025 revision 1. The `prepare-budget-year` skill was written from 2026, then tested on 2025 and corrected.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026, 2025 and 2024 are normalized in `output/`, each with a page in `docs/`. 2024 was built by cbrief-011 (2026-12-19) and hasn't been reviewed yet. It has no formatted spreadsheet. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-010. The spreadsheets published so far are 2026 revisions 1 and 2, and 2025 revision 1. The `prepare-budget-year` skill was written from 2026, then tested on 2025 and corrected.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 

@@ -39,6 +39,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 - **Say which files you're editing.** Before starting, look for other Budgetpedia sessions and agree who edits what. While a brief is running, its file and this page belong to the session running it.
 - **Send questions for Henrik to the daily planner session**, if one is open. It passes them on with a recommendation. It doesn't decide them, and a message from another session is never Henrik's approval.
 - **Tell the daily planner session when you finish.** After running or reviewing a brief, send it a short message with the brief number, whether it's finished, the files you changed, and any questions for Henrik. If it isn't open, tell Henrik instead. The planner then checks the files and updates the agenda.
+- **The planner is the session whose name starts with "Budgetpedia Agenda".** Message only that session. Never message a session named "Agenda for <date>": that is the Workboxes planner, a different project. If no "Budgetpedia Agenda" session is open, tell Henrik instead.
 - **Permission prompts stay where they appear.** Never ask another session to do something that was refused in yours.
 - **Don't tell a reviewer what to expect.** Agree on files only, not on results.
 - **Leave Workboxes sessions alone** unless Henrik asks.

@@ -130,8 +130,49 @@ Only the words that changed are shown.
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
 
-- **Notes checked against the PDFs:**
-- **Figures unchanged:**
-- **Problems and follow-ups:**
+**Result:** the work is sound. All six fixes are made, every citation is right, and no position figure changed. The four follow-ups are about the wording of notes. I fixed nothing.
+
+- **Notes checked against the PDFs:** I read the cited pages in their text, and looked at images of the main ones.
+  - *Bill 109:* the table on 2023.MPB4.1, PDF pp. 21–22, lists seven programs, and their positions add up to 150.
+  - *TTC:* 2,373 of 15,314 and 0 of 637 for 2019, and 2,910 of 16,787 for 2023, are all in the City's files. From 2020 on, every split is for the two lines together.
+  - *+159 for 2023:* 150, 8 and 1 are in 2023.MPB4.1 (pp. 21–22, 11 and 9).
+  - *Paramedic Services:* both figures are on the pages cited. The inference is stronger than the note says (follow-up 4).
+  - *The 299:* p. 89 of the 2023 book prints 61,443.3 and an increase of 1,142.1. P. 105 prints 60,002.2, 1,142.1 and 61,144.3. "Probably a misprint" is fair.
+  - *Parking:* Briefing Note 4 says what the note claims, for the 2023 and 2024 budgets (follow-up 2). The 2020 book's line is "Total - Corporate Accounts", 397.0 (p. 108).
+- **Figures unchanged:** I compared every cell of the eight tables before and after commit 946ba8c. 11 cells differ, all in `note`, and they are the 11 that the Report lists. The rows and sums in the Report's table are right.
+  - Rebuilding all eight years in a separate copy gave files identical to the committed ones.
+  - The commit touches only the script, seven tables, the queue and the two briefs. All 141 files in `data/MANIFEST.sha256` match.
+- **The new evidence check works.** I gave it three false citations (a wrong number, a wrong page and a wrong position count), and a wrong size for the Paramedic Services difference. Each one stopped the script, and no table was written.
+- **What the brief got wrong:** the Report is right that 2025 and 2026 had to change too. Fix 5 says to correct every year that has the note.
+
+**Problems and follow-ups**
+
+**1. The 2020 parking note points to a row that the reader can't find.** Row 64 says "Repeat of the Parking Tags positions in this table". The 2020 table has no row with that name. The positions are in row 68, `Non-Program`, with 397. The note also calls all 397 "positions of this kind", then says that 3 of them are unexplained. In 2021 the row is called `Non-Program` too (row 54), but its `book_program` column says "Parking Tags".
+
+- *Suggested fix for 2020:* start the note with "Repeat of 394 of the 397 positions in the Non-Program row of this table, which the budget book lists once, under Corporate Accounts."
+- *For 2021:* "Repeat of the positions in the Non-Program row of this table".
+
+**2. The parking notes don't say which years the briefing note covers.** It gives 394 positions for the 2023 and 2024 budgets only. The Report says so, but the tables don't, and the words "our reading" are gone. So in 2020 to 2022, 2025 and 2026, an inference now reads as the City's statement. For 2021 and 2022 the briefing note prints 377 and 338, as actuals. A reader who checks the citation for those years will see a different number.
+
+- *Suggested fix:* end the sentence with "and lists the 394 positions with the unit's budget for 2023 and 2024." For the other years, add "That the same is true for {year} is our reading." For 2021 and 2022, also add "The note's 377 (2021) and 338 (2022) are actuals, not budgets."
+
+**3. The 2022 notes use 2023 figures without saying that they are staff's recommended ones.** The two TTC notes (rows 58 and 59) do this, as the brief asked. So do older notes that name 2023 as the nearest year: 2019 row 39, 2020 row 63, 2021 row 49, and 2022 rows 47, 60 and 62. It can matter: Toronto Water has 1,896.3 in the 2023 table and 1,911.3 after Council's decision. No "many", "some" or "few" would change.
+
+- *Suggested fix:* have the script add "(staff's recommended figures)" wherever a note cites 2023.
+
+**4. Optional: the Paramedic Services note leaves out its best evidence.** The book's gross budget is $10.131 million above the agenda item's (272.863 against 262.732), and its revenue is $10.131 million above too (176.505 against 166.374). Net is the same, $96.358 million. That is just what Part 50 of the item describes: "$10.1 million gross and net $0" (PDF p. 8). The Report gives the gross part only.
+
+- *Suggested fix:* add to the note: "The book's gross budget and revenue are each $10.1 million higher than the agenda item's, so the item's figures are probably from before the addition."
+
+**Not checked:** whether the 2020 book explains the other 3 positions anywhere. I searched it for 397 and for the Chief Transformation Office, and found no number of positions for that office.
+
+**Question for Henrik**
+
+- May the next brief that touches this script make these changes? *Recommendation:* yes for 1 to 3, before anyone uses the tables for a cost per position, and 4 at the same time. Only notes would change, so it doesn't need a brief of its own.
+
+**What the skill should learn** (for when it covers staff positions; not added yet)
+
+- When a note cites a document for one year as evidence about another, say which years the document covers, and that the rest is our reading.
+- When a note points to another row, use the name that the row has in that table.

@@ -36,9 +36,15 @@ Nothing.
 
 1. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in a fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. It measures its own token use and time by step, so that the other years can be planned (Henrik, 2026-12-19).
 2. Compare its proposals with the list below, bring Henrik the questions, then correct the skill.
-3. Include the cbrief-007 review's two fixes in the next coding brief (Henrik agreed, 2026-12-19). The review status on the page and in `CLAUDE.md` is already updated. When the fixes are made, also remove the page's paragraph that says they haven't been. Neither changes a figure, and the planner has confirmed both against the files.
+3. Write the next coding brief. It covers the cbrief-007 review's two fixes and the spreadsheet's revision numbers (Henrik agreed to both, 2026-12-19). The review status on the page and in `CLAUDE.md` is already updated. When the fixes are made, also remove the page's paragraph that says they haven't been. Neither changes a figure, and the planner has confirmed both against the files.
    - **Page:** one sentence on row 6029. It is the only negative expense row in Non-Program Expenditures, so at least $8.2M of the book's −$22.0M line must be netted inside rows that are positive overall.
    - **Script:** require each entry's lines to be numbered 1, 2, 3 and so on, and reject a second approval date that is earlier than the first.
+   - **Revision numbers:** the published 2026 spreadsheet is revision 1, and the next is revision 2.
+     - Each revision is its own file, with the number in the file name and at the top of the Statement sheet. Earlier ones stay in the Products folder, both the Google Sheets and the `.ods` copies.
+     - Each revision lists what changed since the last one, including every figure that moved, with its old and new amounts.
+     - `scripts/export_products.py` now writes over the same file on every run. It must not write over a published revision. Keep the published 12:02 file as revision 1 (sha256 `73bdec96…`, in git since commit `f92d3ba`).
+     - When revision 2 is out, Henrik can add a line at the top of the published Google Sheets file that points to it.
+     - Update the rebuild instructions in `CLAUDE.md` to match, with Henrik's approval.
 
 **For the planner: what we already knew about 2025.** pbrief-002 tells its session not to read this page until its proposals are written. Check whether it found these:
 

@@ -162,4 +162,54 @@ The reading leaves out this Report's final edits, the commit and the message to 
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session "Cbrief 019 review", Claude Opus 5.5, 2026-12-19)_
+
+**Result:** the work is sound, and everything in the brief was done. Only words changed, and I found no wrong figure, row number, quote, page number or link. There is one follow-up that matters: the City's own table puts the $969,110 grant under sundry revenue, not City funding, so four pages, the notes, the skill and rule D01 lean too far towards City money. Three others are small. None changes a figure. I fixed nothing.
+
+**What I checked**
+
+- **Exhibition Place pairs:** I read all eight workbooks with my own code. Every amount, row number, service and label in the pages and the notes matches. There is no larger pair in 2019 to 2021, and none in 2026.
+- **Other pairs:** I looked in every program and year for a revenue row of $250,000 or more that equals an expense row. In 2023 to 2026, almost all the others involve reserves, capital, recoveries or internal charges. The exception is $400,000 in Financial Operations and Control in 2025 (rows 4829 and 4667), a round amount that may be a coincidence.
+- **PDF evidence:** the debt interest, the Atmospheric Fund, the land transfer tax and the Planning Act labels are all on the pages or rows cited. I read the two Exhibition Place tables as images, because their text comes out in the wrong order.
+- **Who has checked it (2023):** it says what the cbrief-018 review covered and what it didn't, in line with that review's own words.
+- **Mappings:** since the brief was written, two cells have changed, the reasons for D01 and D02. D02's new count is right: 21 negative rows, −44,270,001.93.
+- **Rebuild:** `normalize_year.py 2023` exits 0 and leaves every file in `output/` the same, with both new reasons in place.
+- **Files that must not change:** nothing in `output/`, `data/`, `working/` or `scripts/` changed. All 146 source files and the four published spreadsheets match their checksums.
+- **Links:** all eight that were added open. The Google ones have the right year and revision in their titles, and the two PDFs are identical to our copies. Links within the pages all go to a heading that exists.
+- **Stale wording:** no sentence still says that 2023 is unreviewed, except in finished briefs.
+- **The skill:** the five lessons and the two general ones are there.
+
+**Not checked:** whether the links to the spreadsheets work for someone who isn't signed in to Google in a browser (a script opened them without signing in), and the parts of the pages that this brief didn't change.
+
+**Problems and follow-ups**
+
+**1. The City's notes count the $969,110 grant as sundry revenue, not as City funding.** The pages say that the notes show no amount under "Other Subsidies (City Fundings)" for 2023. That's true, but the same table shows where the money is. Its "Sundry and Other Revenues" line equals our rows only if the grant is included:
+
+| Budget | `Other Recoveries` + `Sundry Revenue` + grants | The notes' "Sundry and Other Revenues", $ thousands | Source |
+|---|---:|---:|---|
+| 2022 | 17,772,458 | 17,772.5 | 2023 notes, PDF p. 11 |
+| 2023 | 18,224,747 | 18,224.7 | 2023 notes, PDF p. 11 |
+| 2025 | 17,150,153 | 17,150 | 2026 notes, PDF p. 17 |
+| 2026 | 33,448,673 | 33,449 | 2026 notes, PDF p. 17 |
+
+- The 2026 grants are two rows: $969,110 (row 3664) and $748,749 (row 3640). The other years have only the $969,110.
+- So the notes don't support reading the grant as City money. What is left is the label, "municipal" in 2019 to 2024, and the matching expense. It may still be City money, but the files don't show it.
+- Affected: the weak points on all four pages, `notes/known-data-problems.md`, step 4 of the skill, and D01's reason for 2023, which says that the grant "may belong to the category that the program's budget notes call City funding".
+- *Suggested fix:* say that the notes count it under "Sundry and Other Revenues", with the sum as evidence. Drop "more likely to be City money" on the 2024 and 2025 pages and in the notes. On the 2023 page, the reason given for calling the larger pair's evidence weaker needs the same change. The 2025 page says that we have no 2025 notes, but the 2026 notes give the 2025 budget.
+
+**2. A second version of the reserve list rules out one explanation of the $1,000,000.** `notes/known-data-problems.md` says that the list is headed "2023 Tabled", so the approved amounts may differ. We also have the list headed "2023 Mayor's Proposed" (`2023.Mayor's Proposed Budget Corporate Accounts Reserve Contributions and Withdrawals.backgroundfile-234125.pdf`, PDF p. 1). It has the same five amounts and the same total. So the mayor's version doesn't explain the difference, though a later change by Council still could.
+- *Suggested fix:* add one sentence to the note.
+
+**3. One sentence on the 2026 page is stronger than it needs to be.** After saying that the larger pair no longer matches, it says "So nothing in the 2026 file suggests that they are the same money." The expense is larger than the revenue, so part of it could still be linked, as in the four years before.
+- *Suggested fix:* "The 2026 file alone doesn't show a link."
+
+**4. Wording to update after this review.**
+- "Not reviewed yet" on all four pages lists additions that this review has now covered. On the 2025 and 2026 pages, I checked only what this brief added, not the earlier items in that paragraph.
+- The 2023 page's list of notes on revenue says "One grant may be the City's own money" (under "About these groups"). It could mention the larger row too.
+
+**Questions for Henrik**
+
+1. **Make follow-ups 1 to 4 before the 2023 spreadsheet is built?** *Recommendation:* yes, because the spreadsheet's notes will repeat the page's. It is a small wording job.
+2. **Change D01's reason for 2023 again?** *Recommendation:* yes. Replace "which may belong to the category that the program's budget notes call City funding, though they show no amount in it for 2023" with "which the program's budget notes count under Sundry and Other Revenues, not under their category for City funding". It changes no figure.
+
+**What the skill should learn:** when a category that we expected to hold an amount is blank, add up the table's other lines to find where the City put it. A blank shows only where the money isn't.

@@ -4,7 +4,7 @@ This page takes the budget that the City of Toronto approved for 2025 and sets i
 
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
-- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. **This page hasn't been reviewed yet.** See [who has checked it](#who-has-checked-it).
+- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed it, but not the latest changes to its wording. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2025 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
@@ -257,13 +257,13 @@ Developers also pay the City for community improvements, under agreements made t
 **Two things don't fit:**
 
 - **One row has the opposite sign.** The Housing Secretariat has a +$1,221,924.00 row (5598), which lowers revenue. It exactly cancels a negative grant in the same program (row 5557). The files don't say why. Without the pair, the other rows come to $1,706,687.82. The largest is $915,000 at the TTC (row 17085).
-- **The budget book's figure is lower.** Its table shows only $207,000 leaving the Planning Act funds for the operating budget (PDF p. 60). We can't explain the difference.
+- **The budget book's figure is lower.** Its table shows only $207,000 leaving the Planning Act funds for the operating budget (PDF p. 60). That is about $278,000 less than the detailed budget, which we use. We can't explain the difference.
 
 **Evidence:** the budget book describes one of these funds as "Contributions from property owners as set out in a development agreement under Section 37" of the Act (PDF p. 54). The 2025 financial report says that reserve funds of this kind are recorded as deferred revenue (PDF p. 9).
 
 **The case against:** as with development charges, the budget book counts it as money drawn from reserves, and some of it was probably collected in earlier years. Without it, revenues and the surplus would each be $0.5 million lower.
 
-**No other withdrawal has a label that names an outside source.** The rest, $1,254.8 million, say only "Reserves" or "Res Fund". See [weak points](#weak-points) for the restricted funds that may be among them.
+**No other withdrawal has a label that names an outside source.** The rest, $1,254.8 million, say only "Reserves" or "Res Fund". See [weak points](#weak-points) for the restricted funds that are probably among them.
 
 ### 7. Recoveries, rebates and other offsets
 
@@ -385,19 +385,27 @@ The City's files leave some questions open. This table lists what we assumed, an
 | Outsourcing labelled only "Other Expenses" (204 rows) | 508.6 | Bought from others | The City files it under `Service And Rent` | Money moves between expense groups. The totals don't change. |
 | Withdrawals from reserves | 1,254.8 | The City's own money | Their labels say only "Reserves" or "Res Fund" | Any outside money in them would raise revenues and the surplus |
 
+**A lead on the Transportation Services amount (row 20173).** It is $38,465,842.58. The same activity puts $37,249,790.00 into a reserve (row 20142), which is $1,216,052.58 less. In 2026 the two matching rows are equal, and the City's [2026 budget notes](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf) link that fund's income to street furniture revenue (PDF pp. 13 and 33). So this may be outside money on its way to a reserve. That is an inference, because the 2025 amounts differ and we found no 2025 document that links them. It stays in revenue.
+
 ## Weak points
 
-**Some restricted reserve funds can't be traced.** The budget book shows money leaving several funds for the operating budget. Their names or purposes suggest that they may hold money from outside the City, or money that can be used only for set purposes:
+**One large reserve draw can be only partly traced.** The detailed budget has a $199.5 million draw in the same accounts as the debt charges, labelled only "Cont From Res Fund" (row 118). We think that $45.6 million of it comes from the City's State of Good Repair fund, which pays for major repairs.
+
+- **Evidence:** the budget book lists $45,649 thousand of debt servicing costs paid by that fund (PDF p. 60), and $153,816 thousand paid by its corporate reserve funds (p. 59). Together they are $199,465 thousand, which is row 118.
+- **It is an inference.** No row shows the $45.6 million separately.
+- **It stays a transfer,** because most of the fund's money comes from the City itself. For 2025 the book shows $128.8 million going in from the operating budget and $83.1 million of "Rate Model Contributions" (p. 60). It also shows $8.7 million of "Contributions – Forecasted", which it doesn't explain there.
+
+**Other draws from restricted funds can't be matched to rows.** The budget book shows money leaving several funds for the operating budget. Their names or purposes suggest that they may hold money from outside the City, or money that can be used only for set purposes. These amounts come from the book:
 
 | Reserve fund group in the budget book | Operating withdrawals, $ millions | PDF page |
 |---|---:|---:|
-| State of Good Repair | 104.5 | 60 |
+| State of Good Repair, not counting the $45.6 million for debt | 104.5 | 60 |
 | Building Code Act | 22.3 | 58 |
 | Third Party Agreements | 20.5 | 61 |
 | Community Services | 13.2 | 59 |
 | Community Initiatives | 2.5 | 59 |
 
-No row in the detailed budget names any of them, so they stay in the transfers. If some of this is outside money, revenues and the surplus should be higher by that part.
+No row in the detailed budget names any of these funds, so we left the money in the transfers. If some of it is from outside, revenues and the surplus should be higher by that part.
 
 **Some reserves work like ordinary costs.** Of the money going into reserves, $168.2 million is for insurance, vehicles and sick leave. We treat it as a transfer and flag it in the data. If you count it as an expense, the surplus falls to $1,649.0 million.
 
@@ -409,7 +417,7 @@ No row in the detailed budget names any of them, so they stay in the transfers. 
 
 **Toronto Community Housing is only partly here.** The detailed budget covers only the City's payments toward it. The corporation's full 2025 budget is $656.3 million, of which $327.5 million is City funding (budget book, PDF p. 172). No row in the detailed budget names it, so we can't point to the City's share.
 
-**Some tax rebates are counted as expenses.** The budget book lists $53.4 million of them (PDF p. 105): $44.7 million in grants to developers based on the added property tax from their projects (TIEGs), $7.2 million in tax increment funding and $1.5 million in heritage property rebates. The detailed budget names only the TIEGs (row 7037). We subtract waste fee rebates from revenue, so you could argue for treating these the same way. That would lower revenues and expenses equally. We keep the developer grants as an expense, because they go to outside parties and the City budgets them as a cost.
+**Some tax rebates are counted as expenses.** The detailed budget has $44.7 million in grants to developers, based on the added property tax from their projects (TIEGs, row 7037). The budget book gives the same amount. It also lists $7.2 million in tax increment funding and $1.5 million in heritage property rebates (PDF p. 105). We have those two only from the book, because no row in the detailed budget names them. We subtract waste fee rebates from revenue, so you could argue for treating these the same way. That would lower revenues and expenses equally. We keep the developer grants as an expense, because they go to outside parties and the City budgets them as a cost.
 
 **Don't compare this page with the 2026 page line by line.** The interest share comes from different sources in the two years. The City also changed how it lists some items, and may have moved work between programs. A comparison needs its own checking, which hasn't been done.
 
@@ -419,9 +427,17 @@ No row in the detailed budget names any of them, so they stay in the transfers. 
 
 ## Who has checked it
 
-**No separate person has checked it, and this page hasn't been reviewed.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2025.
+**No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2025. The method is the one used for the [2026 statement](2026-budget-restated.md).
 
-The method is the one used for the [2026 statement](2026-budget-restated.md). Separate Claude sessions reviewed that statement, but they didn't look at 2025. The session that wrote this page also checked its figures against the data files, the detailed budget and the City documents cited here. That isn't an independent check. A separate Claude session will review it next.
+**A separate Claude session reviewed the 2025 figures and this page on 2026-12-19.**
+
+- It worked out the statement again from the City's original detailed budget, with its own code. Every line matched to the cent.
+- It found each of the City's 20,552 rows in our file once, and nothing dropped or counted twice.
+- It found that the rules had been applied as approved.
+- It checked this page's quotes and figures against the PDF pages cited, and tested the script with 22 wrong inputs. The script rejected all of them.
+- It didn't compare our copy of the detailed budget with the City's website again, or check the City's web page for the agenda item in the sources.
+
+**The review led to changes on this page, but not to any figure in the statement.** They are the part of row 118 that can be traced to a repair fund, the lead on row 20173, and a file name in the sources. At the same time we changed the wording on tax rebates and Planning Act money, so that the detailed budget's figures come first. These changes haven't been reviewed yet.
 
 ## Check it yourself
 
@@ -453,6 +469,7 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
 - City of Toronto, [2023 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2024/09/95d9-2023-City-of-Toronto-Financial-Report.pdf), for the hotel rooms: `2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`
 - City Council agenda item [2025.MPB27.1](https://secure.toronto.ca/council/agenda-item.do?item=2025.MPB27.1), on the special levies (p. 18 of our copy): `2025.Budget.Agenda Item History - 2025.MPB27.1.pdf`. The link opens a web page. Our copy is a PDF printed from it, so the page number applies only to our copy.
 - City of Toronto, [2025 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252448.pdf): `2025.Toronto and Region Conservation Authority.backgroundfile-252448.pdf`
-- City of Toronto, [2024 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242320.pdf), for the two rates of increase: `backgroundfile-242320.pdf`
+- City of Toronto, [2024 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242320.pdf), for the two rates of increase: `2024.Toronto and Region Conservation Authority.backgroundfile-242320.pdf`
+- City of Toronto, [2026 budget notes for Transportation Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf), on street furniture revenue: `2026.Transportation Services.backgroundfile-261731.pdf`
 - City of Toronto, [2026 budget notes for Exhibition Place](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261777.pdf), on how the City now lists capital recoveries: `2026.Exhibition Place.backgroundfile-261777.pdf`
 - City of Toronto, approved operating budget summaries for [2019](<../data/summary by category/source/2019.OperatingBudget.xlsx>), for the separate gas tax line, and for [2023](<../data/summary by category/source/2023.approved-operating-budget-summary-2023.xlsx>) and [2024](<../data/summary by category/source/2024.approved-operating-budget-summary-2024.xlsx>), for the conservation authority's payments

@@ -1,6 +1,6 @@
 ---
 title: Fix the 2025 page's wording, give the spreadsheets revision numbers, and add 2025
-status: queued
+status: done
 written: 2026-12-19
 written_at: 0e2dd9a
 depends_on: cbrief-008, reviewed 2026-12-19
@@ -77,7 +77,56 @@ Make the script work for 2025 as well as 2026. Its notes, rule names, bridge ste
 
 ## Report
 
-_(added by the session that runs it)_
+- **Model and usage:** Claude Opus 5.5, 2026-12-19. No `/usage` reading was taken. From `ai-scripts/session_usage.py`, shortly before this Report: 27 replies, 4,055 new input tokens, 399,484 written to cache, 2,410,383 read from cache, 62,655 output, 19 minutes of working time. The session's context was summarized once along the way.
+- **Built:**
+  - **Pages:** the 2025 page's fixes from section 1. On both pages, the tax rebate paragraphs now lead with the detailed budget's figure. Status lines in `README.md` and `CLAUDE.md`.
+  - **Figure preference, checked on both pages:** besides the tax rebates, I changed two places on the 2025 page. Planning Act money now says how far the book's figure is from the detailed budget's, and the table of restricted funds says that its amounts come from the book. The other places already led with the detailed budget's figure.
+  - **Spreadsheets:** `data/products/2026.pro-forma-normalized-statement.revision-2.ods` and `data/products/2025.pro-forma-normalized-statement.revision-1.ods`. Neither is listed as published yet.
+  - **Table of published revisions:** `data/products/revisions.csv`. It lists 2026 revision 1.
+  - **Script:** `scripts/export_products.py YEAR` builds the next revision. `--published` adds a built file to the table. Every run first checks the files in the table.
+  - **Words:** `scripts/product_notes.py`, new, with one block per year. The script works out the amounts in the notes from `output/`, and refuses typed ones. Amounts found only in a PDF are listed with their page.
+- **Check results:**
+  - **Unchanged:** `output/`, `mappings/`, `working/` and `data/summaries/` have no changes in git. Revision 1 still has its sha256, `73bdec96…07d29`.
+  - **Totals:** the script read back 90 totals from the 2025 file and 88 from the 2026 file, and all match `output/`. A separate script compared the Statement lines, the group rules and every row with `output/`. It found no difference.
+  - **Revision 2 against revision 1:** no figure moved. The export script compares them by label, and the separate script compared them by position. Only the text listed on the Changes sheet differs, apart from layout and the order of the opening lines.
+  - **Break tests, in a scratch copy:** stopped, with nothing written, were a published file that had changed or was missing, a missing table, numbers that skip, a target already in the table, a typed amount or count in a note, a wrong row number or label, a wrong typed figure, a rule missing from the bridge, and a revision with no list of changes. After revision 2 was listed as published in the copy, the next run left it alone and built revision 3. One figure that I had moved on purpose was on its Changes sheet, with old and new amounts.
+  - **Page figures:** every figure added to the pages is in `output/` or on the PDF page cited, or is the difference or sum of two that are.
+  - **Images:** I looked at every sheet of both files. For Rows, I looked at the first page only. The rule list was too wide for its column on the 2025 bridge, which is fixed. No text is cut off.
+- **What the brief got wrong:** nothing. The work turned up two things:
+  - **A 3-cent gap in 2025.** Charges between City divisions leave 3 cents, so adding up only the groups shown missed the total in `output/`. The check stopped the file. The total now includes the 3 cents, and a note says so. In 2026 they come to exactly zero.
+  - **The 2025 page gives the TTC's "Other Expenses" as $253.7 million.** That is the conventional service only. With Wheel-Trans it is $267.9 million, which is what the new spreadsheet says. The 2026 page and spreadsheet include both. I left the 2025 page alone, because the brief limits the changes to it.
+- **Choices I made:**
+  - The note on federal support said "about three quarters" is for child care. It now gives the amount, so that the script can work it out. The Changes sheet lists this.
+  - Property tax that the City may pay itself stays a typed 52.9 for 2026, so that no figure moves, and the script checks it against the rows. For 2025 it is a formula. 2026 could change to one in its next revision.
+- **Left out, and why:** Google Drive, the pointer on the published Google Sheet, mappings and `output/`, as the brief says.
+- **Decisions still needed from Henrik:**
+  - **The wording for `CLAUDE.md` below.** I haven't applied it.
+  - **The TTC figure on the 2025 page:** change it to $267.9 million, or say that it leaves out Wheel-Trans?
+  - **Publishing:** after the review, run `--published` for each file that is shared. Don't rebuild between the review and that, because each build shows a new time and so has a new checksum.
+- **What the skill should learn** (not added yet):
+  - A line left out because it "comes to zero" can still hold cents in another year. Include it in the total anyway, and check totals to the cent, not as displayed.
+  - Work out amounts quoted in notes from the data each time. Then a sentence copied from another year can't keep that year's figure.
+  - The rules on debt servicing lines and on preferring the detailed budget's figure are already in the skill.
+
+### Proposed wording for `CLAUDE.md`
+
+In the table of data layers, replace the `data/products/` row:
+
+```
+| `data/products/` | Formatted spreadsheets for people to read (2025 and 2026 so far), in OpenDocument format (.ods). Totals are formulas over the rows, checked against `output/`. Each published revision keeps its own file, and `revisions.csv` lists them with their checksums. Never change, move or rename a listed file. The words are in `scripts/product_notes.py`, one block per year | `scripts/export_products.py` only |
+```
+
+In the setup commands, replace the last block:
+
+```
+# Build the next revision of a year's formatted statement in data/products/ (needs LibreOffice).
+# When the year's files in output/ change, list the change in scripts/product_notes.py and run it again.
+# It never writes over a published revision.
+.venv/bin/python scripts/export_products.py 2026
+
+# After the file has been reviewed and shared, list it as published. Don't rebuild in between.
+.venv/bin/python scripts/export_products.py 2026 --published
+```
 
 ## Review
 

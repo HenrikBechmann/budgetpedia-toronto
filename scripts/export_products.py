@@ -1,22 +1,32 @@
 """Build a formatted spreadsheet (.ods) of one year's pro forma normalized statement.
 
-    .venv/bin/python scripts/export_products.py 2026
+    .venv/bin/python scripts/export_products.py 2026              build the next revision
+    .venv/bin/python scripts/export_products.py 2026 --published  list that revision as published
 
 Reads   output/{year}.normalized-budget.csv and output/{year}.statement.csv
         mappings/{year}.groups.csv   the approved grouping rules
-Writes  data/products/{year}.pro-forma-normalized-statement.ods
+        scripts/product_notes.py     the words, one block per year
+        data/products/revisions.csv  the published revisions, with their checksums
+Writes  data/products/{year}.pro-forma-normalized-statement.revision-{number}.ods
+
+Revisions: the number is one more than the year's last published revision, so the file can
+be rebuilt until it is published. Every run first checks that each listed file is there and
+unchanged. A listed file is never written over. Run --published only for a file that has
+been reviewed and shared. Don't rebuild between the review and that, because each build
+shows a new time.
 
 Totals in the file are formulas over its Rows sheet. Before writing, the script
 reads the calculated values back and compares them with output/. If anything
 differs, it stops and writes nothing. Needs LibreOffice.
 
+The Changes sheet comes from comparing each revision's file with the one before it.
+
 The Statement sheet shows the date and time that the spreadsheet was made, in Toronto
 time, because there can be several versions in a day. The figures have their own date.
-
-The notes and open items in this file describe 2026 only.
 """
 
 import csv
+import hashlib
 import re
 import shutil
 import subprocess
@@ -26,6 +36,7 @@ import zipfile
 from collections import defaultdict
 from datetime import datetime
 from decimal import Decimal
+from itertools import product
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -34,164 +45,133 @@ from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.utils.cell import coordinate_to_tuple
 
+import product_notes as shared
+
 ROOT = Path(__file__).resolve().parent.parent
 SOFFICE = shutil.which("soffice") or "/Applications/LibreOffice.app/Contents/MacOS/soffice"
+PRODUCTS = ROOT / "data/products"
+REVISIONS = PRODUCTS / "revisions.csv"
+REVISION_COLUMNS = ["year", "revision", "file", "sha256", "published_on"]
 CREDIT = "Budgetpedia (Henrik Bechmann)"
+LICENCE = "Contains information licensed under the Open Government Licence – Toronto"
+LICENCE_LINK = "https://open.toronto.ca/open-data-licence/"
+TORONTO = ZoneInfo("America/Toronto")
 
 NAVY, GREY, PALE, BAND = "1F3A5F", "595959", "EEF2F7", "D9E2EC"
 MILLIONS = '#,##0.0;-#,##0.0;"–"'
 DOLLARS = '#,##0.00;-#,##0.00;"–"'
 COUNT = '#,##0;-#,##0;"–"'
+EXACT = "#,##0.00######;-#,##0.00######;0.00"
 PERCENT = '0.0%;-0.0%;"–"'
 THIN, MEDIUM = Side(style="thin", color="808080"), Side(style="medium", color=NAVY)
 DOUBLE = Side(style="double", color=NAVY)
 
-# Plain names for the approved rules, in the order shown on the bridge
-STEPS = [
-    ("Add the surpluses of Water, Waste and Parking", ["J01", "J02", "J03"],
-     "The City's file leaves out where these surpluses go: capital projects and, for Parking, partly a dividend to the City."),
-    ("Debt principal", ["J04"], "Repaying a loan isn't a cost. The 58% share is an estimate."),
-    ("Money put into reserves", ["C02", "C03", "C04"], "The City is setting its own money aside."),
-    ("Money taken from reserves", ["C01"], "The City is using its own savings. It isn't new revenue."),
-    ("Provincial gas tax", ["J05"], "Provincial money that only passes through a reserve fund, so it counts as revenue."),
-    ("Contributions to capital already in the file", ["C05"], "Money moved to the City's own capital budget."),
-    ("Parking Authority dividend", ["C12"], "Paid by one part of the City to another."),
-    ("Charges between City divisions", ["C06"], "One division pays another. Counting both sides would count the cost twice."),
-    ("Recoveries and supplier discounts", ["C07", "C08", "C09"], "Shown as a reduction in cost, not as revenue."),
-    ("Toronto Water's payment to the conservation authority", ["C18"], "The file lists it twice. It is now counted once."),
-    ("Rebates, refunds and uncollected tax", ["C10", "C11", "C13"], "Shown as a reduction in revenue, not as a cost."),
-    ("Corporate costs and fees listed on the opposite side", ["C14", "C15", "C16"],
-     "For example, the costs of collecting a tax now reduce that tax revenue."),
-]
-
-REVENUE = [
-    ("Property tax", "The property tax levy and supplementary taxes, less tax that isn't expected to be collected."),
-    ("Provincial support", "Provincial subsidies, plus $91.6M of gas tax that the City shows as a reserve draw."),
-    ("Federal support", "Federal subsidies. About three quarters is for child care."),
-    ("User fees and licences", "Transit fares, waste fees after rebates, licences, permits and other fees."),
-    ("Sale of water", "Water and wastewater charges."),
-    ("Land transfer tax", "The City's own tax on property sales."),
-    ("All other revenue", "Investment income, fines, hotel and vacant home taxes, payments in lieu of tax, development charges, Planning Act money and smaller items."),
-]
-EXPENSE = [
-    ("Direct service costs", "Salaries, benefits, materials and equipment, plus insurance, rentals, phones, training, travel and the property tax the City pays."),
-    ("Outsourcing", "Services bought from others. Child care is the largest part. Includes $324.0M of hotel rent and per diems for people who need housing, and $616.4M that the City labels only \"Other Expenses\"."),
-    ("Grants and transfers", "Payments to people and organizations, including social assistance and housing."),
-    ("Debt interest", "An estimate: 42% of the City's single line for debt charges."),
-    ("Offsets", "Costs recovered from others, supplier discounts and similar items. They reduce expenses."),
-]
-TRANSFERS = [
-    ("To capital", "Operating money used for capital projects, including the Water and Waste surpluses."),
-    ("Debt principal", "Repayment of borrowing. An estimate: 58% of the City's line for debt charges."),
-    ("Parking Authority dividend", "Paid by the Parking Authority and received by the City, so it comes to zero."),
-]
-
-RULE_NAMES = {
-    "E01": "Charges between City divisions, and the matching recoveries",
-    "E02": "Recoveries, supplier discounts and fees listed among corporate expenses",
-    "E03": "Interest share of debt charges (estimate)",
-    "E04": "Property assessment services",
-    "E05": "Household stabilization",
-    "E06": "Insurance, rentals, phones, realty taxes, postage, training, travel and meetings",
-    "E07": "The rest of the City's Service And Rent category, including child care, hotel rent and per diems",
-    "E08": "The rest of the City's Other Expenditures category",
-    "E09": "Salaries, benefits, materials, supplies and equipment",
-    "E10": "Payments in lieu of property tax",
-    "R01": "Vacant home tax and other taxes (the City labels this row \"Tax Levy\")",
-    "R02": "Land transfer tax",
-    "R03": "Hotel tax and sign tax",
-    "R04": "Less: hotel tax passed on",
-    "R05": "Property tax levy and supplementary taxes",
-    "R06": "Less: tax billed but not expected to be collected",
-    "R07": "Provincial subsidies",
-    "R08": "Provincial gas tax",
-    "R09": "Federal subsidies",
-    "R10": "Sale of water",
-    "R11": "Less: waste fee rebates and refunds",
-    "R12": "User fees, licences and permits",
-    "R13": "Investment income",
-    "R14": "Fines and penalties",
-    "R15": "Payments in lieu of tax",
-    "R16": "Development charges",
-    "R17": "Less: costs of collecting taxes and earning investment income",
-    "R18": "Miscellaneous revenue and other subsidies",
-    "R19": "Donations",
-    "R20": "Planning Act money from developers",
-}
-
-# Title, formula over the Rows sheet, what was assumed, what changes if it's wrong
-OPEN_ITEMS = [
-    ("Estimates", None, None, None),
-    ("Interest share of debt charges", ("line", "Debt interest", 1),
-     "The City's file has one line for debt charges. We count 42% as interest, based on the payment schedule in the City's 2025 financial report (PDF p. 58).",
-     "A chart in the budget book suggests about 44% (PDF p. 88). The operating surplus would be about $20M lower."),
-    ("Where the provincial gas tax is", ("line_rule", "R08", -1),
-     "No 2026 row names it. We took it from row 6070, a reserve draw. The amount is in the budget book (PDF p. 267).",
-     "It could be in row 6071 instead. The totals would be the same."),
-    ("Who pays, or what it's for", None, None, None),
-    ("Outsourcing labelled only \"Other Expenses\"", ("expense_item", "Other Expenses", 1),
-     "We count it as outsourcing. TTC ($348.9M) and Police ($84.9M) are the largest amounts.",
-     "Some could belong in another expense group. Total expenses wouldn't change."),
-    ("Revenue with no named payer", ("revenue_items", ("Sundry Revenue", "Contrib - Other", "Cont-Others"), -1),
-     "We count it as outside revenue. The labels are only \"Sundry Revenue\", \"Contrib - Other\" or \"Cont-Others\". Includes the next three items.",
-     "The surplus would be lower by any part that came from City reserves. If another City program paid some of it, revenues and expenses would fall equally."),
-    ("Transportation Services contribution", ("row", "17663", -1),
-     "We count it as outside revenue. The budget notes suggest street furniture income, but don't name the payer.",
-     "If it came from a City reserve, the surplus would be lower by this amount. If another City program paid it, revenues and expenses would fall equally."),
-    ("FIFA World Cup contribution", ("row", "683", -1),
-     "We count it as outside revenue. The budget notes don't name a payer.", "As above."),
-    ("FIFA World Cup sundry revenue", ("row", "686", -1),
-     "We count it as outside revenue. The label is only \"Sundry Revenue\".", "As above."),
-    ("Money drawn from reserves", ("line", "Contributions from reserves", -1),
-     "We count it as the City's own savings. The labels say only \"Reserves\" or \"Res Fund\".",
-     "Any outside money in it would raise revenues and the surplus."),
-    ("Exhibition Place recoveries", ("row", "3665", -1),
-     "The City labels it a recovery, so it reduces expenses.",
-     "If it is ordinary income, revenues and expenses would both rise by this amount."),
-    ("CreateTO's budget", ("row", "1981", -1),
-     "We count it as outside revenue. Some of it is recovered from the City's own capital projects.",
-     "The part paid by City programs would come out of both revenues and expenses. The part paid from capital would lower the surplus."),
-    ("Transfer to local boards and agencies", ("row", "6069", 1),
-     "Almost certainly the City's yearly investment in Toronto Hydro, an outside organization, so it stays an expense. The row doesn't name Hydro.",
-     "If it is an investment and not a cost, expenses would be lower and the surplus higher by this amount."),
-    ("Savings from unfilled jobs", ("item", "Vacancy Adjustments", -1),
-     "The City subtracts these from salaries, in 195 rows labelled \"Vacancy Adjustments\". We left them that way. That they are expected savings is our reading of the label.",
-     "They are part of the budget either way. If the savings don't happen, actual costs would be higher."),
-    ("Income credits", ("row", "12900", -1),
-     "One negative row that lowers grants and transfers. The file doesn't explain it. We left it where the City put it.",
-     "If it belongs elsewhere, grants and transfers would be higher by this amount."),
-    ("Negative pay in the corporate accounts", ("row", "6029", -1),
-     "One negative row, labelled as regular pay, that lowers direct service costs. Neither the file nor the budget book explains it.",
-     "If it belongs elsewhere, direct service costs would be higher by this amount."),
-    ("Judgements about the circle around the City", None, None, None),
-    ("Staff costs charged to capital projects", ("contra", None, -1),
-     "The City already subtracts these from expenses. We left them that way.",
-     "Treated as a transfer from capital, expenses would be higher and the surplus lower by this amount."),
-    ("Reserves for running costs", ("rule", "C02", 1),
-     "Money set aside for insurance, vehicles and sick leave. We count it as a transfer to reserves.",
-     "Counted as a cost, expenses would be higher and the surplus lower by this amount."),
-    ("Development charges", ("item", "Cont Frm Dev Chg Rf", -1),
-     "Counted as revenue. Developers pay it, and it only passes through a reserve fund.",
-     "Counted as money drawn from reserves, as the City does, the surplus would be lower by this amount."),
-    ("Planning Act money", ("item", "Cont Frm Plan Act Rf", -1),
-     "Counted as revenue, like development charges. It is restricted: the City can't spend it freely.", "As above."),
-    ("Hotel rent and per diems for people who need housing", ("expense_items", ("Motel/Hotel Rent Chg", "Welfar Per Diem Cost"), 1),
-     "Counted as outsourcing, because the City buys a service. The per diem label doesn't say who is paid.",
-     "Counted as grants and transfers, it would move between expense groups. Total expenses wouldn't change."),
-    ("Tax grants to developers", ("row", "6047", 1),
-     "Counted as an expense, because they go to outside parties and the City budgets them as a cost.",
-     "Treated as a rebate, revenues and expenses would both be lower by this amount. The surplus wouldn't change."),
-    ("Property tax the City may pay itself", 52.9,
-     "City programs budget this for property tax and payments in lieu of it. We left it in.",
-     "The part that comes back to the City would come out of both revenues and expenses."),
-    ("Toronto Community Housing", 342.2,
-     "The City's file covers only the City's support, not the housing corporation's full $672.1M budget (budget book, PDF p. 151). No row names it.",
-     "Including the whole corporation would raise both revenues and expenses."),
-]
-
-
 def stop(message):
     sys.exit(f"STOPPED, nothing written: {message}")
+
+
+def read_revisions():
+    """The published revisions. Stops if a listed file is missing or has changed."""
+    if not REVISIONS.exists():
+        stop(f"{REVISIONS.name} is missing, so published files can't be protected")
+    with REVISIONS.open(encoding="utf-8", newline="") as file:
+        reader = csv.DictReader(file)
+        listed = list(reader)
+    if reader.fieldnames != REVISION_COLUMNS:
+        stop(f"{REVISIONS.name} should have the columns {REVISION_COLUMNS}")
+    if len({x["file"] for x in listed}) != len(listed):
+        stop(f"{REVISIONS.name} lists a file twice")
+    for year in {x["year"] for x in listed}:
+        numbers = [x["revision"] for x in listed if x["year"] == year]
+        if numbers != [str(n) for n in range(1, len(numbers) + 1)]:
+            stop(f"the {year} revisions in {REVISIONS.name} aren't numbered 1, 2, 3 and so on")
+    for x in listed:
+        path = PRODUCTS / x["file"]
+        if not path.exists():
+            stop(f"{x['file']} was published, but it's missing")
+        if checksum(path) != x["sha256"]:
+            stop(f"{x['file']} was published, and it has changed since")
+    return listed
+
+
+def checksum(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def match(row, want):
+    """Whether a row has the values that a filter in product_notes.py asks for."""
+    return all(row[FIELDS[k]] in (v if isinstance(v, tuple) else (v,)) for k, v in want.items())
+
+
+FIELDS = {"row": "source_row", "program": "program", "category": "category", "item": "commitment_item", "type": "adj_type",
+          "line": "line", "group_rule": "group_rule", "rule": "change"}
+
+
+def add_up(rows, filters):
+    """Total of the rows that match one filter or several. Stops if a filter matches nothing."""
+    total = Decimal(0)
+    for want in filters if isinstance(filters, tuple) else (filters,):
+        found = [Decimal(x["amount"]) for x in rows if match(x, want)]
+        if not found:
+            stop(f"a note in product_notes.py relies on rows that don't exist: {want}")
+        total += sum(found)
+    return total
+
+
+def year_notes(rows, rules, year):
+    """This year's words from product_notes.py, with every amount worked out from the rows."""
+    block = shared.YEARS[year]
+    values = {}
+    for name, (kind, *how) in {**shared.FIGURES, **block["figures"]}.items():
+        if kind == "millions":
+            values[name] = f"${add_up(rows, how[0]) * how[1] / 1000000:,.1f}M"
+        elif kind == "percent":
+            values[name] = f"{add_up(rows, how[0]) / add_up(rows, how[1]):.0%}"
+        elif kind == "rows":
+            values[name] = f"{sum(match(x, how[0]) for x in rows):,} rows"
+        elif kind == "debt_at":  # how far the surplus moves if this percentage of debt charges is interest, and the decimals to show
+            interest, both = (add_up(rows, shared.FIGURES["interest_share"][n]) for n in (1, 2))
+            values[name] = f"${abs(both * how[0] / 100 - interest) / 1000000:,.{how[1]}f}M"
+        else:
+            values[name] = how[0]
+    by_row = {x["source_row"]: x["commitment_item"] for x in rows if x["row_kind"] == "published"}
+    for number, label in block["named_rows"].items():
+        if by_row.get(number) != label:
+            stop(f"the notes name row {number} as \"{label}\", but it is \"{by_row.get(number)}\"")
+
+    def fill(text):
+        typed = re.search(r"\$\d[\d,.]*|\d%|\b\d[\d,]* rows", text)
+        if typed:
+            stop(f"an amount is typed into a note, so it can't be checked: {typed[0]} in \"{text}\"")
+        for number in re.findall(r"\brows? (\d+)", text):
+            if number not in block["named_rows"]:
+                stop(f"a note names row {number}, which isn't in named_rows")
+        return text.format(**values)
+
+    names = {**shared.RULE_NAMES, **block["rule_names"]}
+    if {x[0] for x in rules} != set(names):
+        stop(f"the grouping rules don't match the plain names in product_notes.py: {sorted({x[0] for x in rules} ^ set(names))}")
+    steps = [(label, ids, fill(why)) for label, ids, why in shared.STEPS + block["steps"]]
+    covered = [i for _, ids, _ in steps for i in ids] + sorted(shared.NOT_STEPS | block["not_steps"])
+    if sorted(covered) != sorted({x["change"] for x in rows}):
+        stop(f"the bridge doesn't cover these rules once each: {sorted(set(covered) ^ {x['change'] for x in rows}) or covered}")
+    items = []
+    for label, source, assumed, wrong in block["open_items"]:
+        if source and not isinstance(source[0], float):
+            add_up(rows, source[0])
+        elif source and source[1] and abs(add_up(rows, source[1]) / 1000000 - Decimal(str(source[0]))) > Decimal("0.05"):
+            stop(f"\"{label}\" was typed in as {source[0]}, but output/ gives {add_up(rows, source[1]) / 1000000:.3f}")
+        items.append((label, source, assumed and fill(assumed), wrong and fill(wrong)))
+    left = add_up(rows, {"line": "Internal charges"}) * 100
+    return {
+        "revenue": [(group, fill(block["revenue"].get(group, note))) for group, note in shared.REVENUE],
+        "expense": [(group, fill(block["expense"].get(group, note))) for group, note in shared.EXPENSE],
+        "transfers": [(line, fill(note)) for line, note in shared.TRANSFERS],
+        "levies": fill("Money set aside. Includes {levies} from special property tax levies for transit and housing."),
+        "divisions": fill(shared.DIVISIONS + (f" The {abs(left):.0f} cents left over, from rounding in the City's file, are in total expenses." if left else "")),
+        "steps": steps, "steps_footnote": fill(block["steps_footnote"]), "rule_names": names, "open_items": items,
+        "reviewed": block["reviewed"], "typed_note": block["typed_note"], "changes": block["changes"],
+    }
 
 
 def group_rows(rows, year):
@@ -199,11 +179,10 @@ def group_rows(rows, year):
     with (ROOT / f"mappings/{year}.groups.csv").open(encoding="utf-8-sig", newline="") as file:
         rules = [(x["rule_id"], x["match_adj_type"], x["reason"], x["group"], int(x["expected_rows"]), Decimal(x["expected_amount"]))
                  for x in csv.DictReader(file)]
-    if {x[0] for x in rules} != set(RULE_NAMES):
-        stop("the grouping rules don't match the plain names in this script")
     approved, seen = {x[0]: (x[1], x[3]) for x in rules}, defaultdict(lambda: [0, Decimal(0)])
     for row in rows:
         row["group_rule"] = row["group_rule_id"]
+        row["change"] = row["entry_id"] if row["row_kind"] == "journal" else row["rule_id"]
         row["line"] = row["adj_category"] if row["adj_type"] == "transfer" else row["group"]
         if row["adj_type"] == "transfer":
             if row["group"] or row["group_rule"]:
@@ -271,7 +250,7 @@ def header(ws, row, names, numeric):
     height(ws, row, *((name, ws.column_dimensions[get_column_letter(i)].width * 0.85) for i, name in enumerate(names, 1)))
 
 
-def build(rows, rules, year, produced_on, agreed, made):
+def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     n = len(rows) + 1
     col = {k: f"Rows!${c}$2:${c}${n}" for k, c in zip(
         ("row", "program", "service", "activity", "side", "category", "sub", "item", "amount",
@@ -281,6 +260,7 @@ def build(rows, rules, year, produced_on, agreed, made):
         return f"SUMIFS({col['amount']}," + ",".join(f'{col[k]},{v}' for k, v in pairs) + ")"
 
     q = lambda s: '"' + s.replace('"', '""') + '"'
+    produced_on = rows[0]["produced_on"]
     wb = Workbook()
     wb.remove(wb.active)
     check = {}
@@ -288,14 +268,18 @@ def build(rows, rules, year, produced_on, agreed, made):
     # Statement
     widths = [44, 14, 12, 78]
     ws, r = sheet(wb, "Statement", f"City of Toronto: {year} operating budget, pro forma normalized statement", [
+        "$ millions, nominal (not adjusted for inflation)",
         "The City's approved budget, rearranged into an ordinary income statement (\"normalized\"). It is our version and partly estimated (\"pro forma\"). "
         "The City didn't produce it. It counts money that comes into or goes out of the City as a whole, and shows money moved between the City's own accounts separately.",
-        f"$ millions. Draft. This version was made on {made:%Y-%m-%d at %H:%M} (Toronto time), from figures of {produced_on}. Source: the City's {year} detailed budget (its approved operating budget spreadsheet), "
+        f"Revision {revision}, a draft made on {made:%Y-%m-%d at %H:%M} (Toronto time), from figures of {produced_on}. The Changes sheet says what changed in each revision. "
+        f"Made by {CREDIT}, with an AI assistant (Claude). {notes['reviewed']}",
+        f"Source: the City's {year} detailed budget (its approved operating budget spreadsheet), "
         f"{sum(x['row_kind'] == 'published' for x in rows):,} rows, plus {sum(x['row_kind'] == 'journal' for x in rows)} added by us. "
         "These are budgeted amounts, not actual spending.",
-        f"Made by {CREDIT}, with an AI assistant (Claude). Separate AI reviews checked the figures and our changes against the City's file, "
-        "but not the notes in this spreadsheet. No separate person has checked it.",
+        LICENCE,
     ], widths, landscape=False)
+    put(ws, "A2", ws["A2"].value, bold=True)
+    put(ws, f"A{r - 2}", LICENCE, color="0563C1").hyperlink = LICENCE_LINK
     header(ws, r, ["", "$ millions", "Share", "What's in it"], {2, 3})
     r += 1
 
@@ -329,28 +313,32 @@ def build(rows, rules, year, produced_on, agreed, made):
         for label, note in items:
             line(label, f"={sign}{total(('type', q(type_)), ('line', f'$A{r}'))}/1000000", note,
                  f"=B{r}/B${end}", key=(type_, label))
-        return line(total_label, f"=SUM(B{first}:B{end - 1})", "", f"=SUM(C{first}:C{end - 1})", "total", (type_, None))
+        # Charges between City divisions have no line of their own, but cents can be left in them
+        unseen = "+" + total(("type", q("expense")), ("line", q("Internal charges"))) + "/1000000" if type_ == "expense" else ""
+        return line(total_label, f"=SUM(B{first}:B{end - 1}){unseen}", "", f"=SUM(C{first}:C{end - 1})", "total", (type_, None))
 
-    rev = block("Revenues", REVENUE, "revenue", "-", "Total revenues")
+    rev = block("Revenues", notes["revenue"], "revenue", "-", "Total revenues")
     r += 1
-    exp = block("Expenses", EXPENSE, "expense", "", "Total expenses")
+    exp = block("Expenses", notes["expense"], "expense", "", "Total expenses")
     r += 1
     surplus = line("Operating surplus", f"=B{rev}-B{exp}", "Revenues from outside the City, less expenses paid outside the City.", None, "result", "surplus")
     r += 1
     section("Net internal transfers: where the surplus goes")
     t = lambda label: f"={total(('type', q('transfer')), ('line', q(label)))}/1000000"
     a = line("Contributions to reserves", t("Contributions to reserves"),
-             "Money set aside. Includes $458.8M from special property tax levies for transit and housing.", key=("transfer", "Contributions to reserves"))
+             notes["levies"], key=("transfer", "Contributions to reserves"))
     b = line("Contributions from reserves", t("Contributions from reserves"),
              "Money drawn from reserves for this budget. Leaves out gas tax, development charges and Planning Act money, which count as revenue.", key=("transfer", "Contributions from reserves"))
-    net = line("Net reserves", f"=B{a}+B{b}", "Negative: this budget takes more out of reserves than it puts in.", None, "sub", "net reserves")
-    others = [line(x, t(x), note, key=("transfer", x)) for x, note in TRANSFERS]
+    net = line("Net reserves", f"=B{a}+B{b}", "Negative: this budget takes more out of reserves than it puts in." if statement["Net reserves", ""] < 0
+               else "Positive: this budget puts more into reserves than it takes out.", None, "sub", "net reserves")
+    others = [line(x, t(x), note, key=("transfer", x)) for x, note in notes["transfers"]]
     nt = line("Net internal transfers", f"=B{net}+SUM(B{others[0]}:B{others[-1]})", "", None, "total", ("transfer", None))
     r += 1
-    line("Balance", f"=ROUND(B{surplus}-B{nt},3)", "Operating surplus less net internal transfers. The exact figure is 24 cents, from rounding in the City's file.", None, "result", "zero")
+    line("Balance", f"=ROUND(B{surplus}-B{nt},3)", "Operating surplus less net internal transfers. "
+         f"The exact figure is {abs(statement['Balance', '']) * 100:.0f} cents, from rounding in the City's file.", None, "result", "zero")
     r += 1
     for text in (
-        "Charges between City divisions aren't shown. The charges ($322.6M) and the matching recoveries come to zero.",
+        notes["divisions"],
         "The groups are judgements meant to be recognizable. The City's categories weren't designed for this, so some fits are loose. "
         "See the sheets Inside each group, and Open items.",
         "This isn't an audited or accounting statement. It leaves out depreciation, for example, so don't compare it with the City's financial statements.",
@@ -362,11 +350,12 @@ def build(rows, rules, year, produced_on, agreed, made):
     ws.page_setup.fitToHeight = 1
 
     # Bridge
-    widths = [50, 13, 13, 14, 15, 70, 15]
+    widths = [50, 13, 13, 14, 15, 72, 19]
     ws, r = sheet(wb, "From City to normalized", "From the City's totals to ours", [
         "Each step moves amounts between columns, or adds an amount that is missing from the City's file. $ millions. "
         "To see the rows behind a step, filter the Rows sheet on its change rules. Rules D01 and D02 mark rows left as the City has them.",
-        "The City's file doesn't balance: revenues are $1,179.0M higher than expenses. The first step explains why.",
+        f"The City's file doesn't balance: revenues are ${-sum(Decimal(x['amount']) for x in rows if x['row_kind'] == 'published') / 1000000:,.1f}M higher than expenses. "
+        "The first step explains why.",
     ], widths)
     header(ws, r, ["Step", "Revenues", "Expenses", "Internal transfers", "Left to explain", "Why", "Change rules"], {2, 3, 4, 5})
     r += 1
@@ -386,7 +375,7 @@ def build(rows, rules, year, produced_on, agreed, made):
         r += 1
 
     bridge("The City's detailed budget", [f"=-{city('Revenues')}/1000000", f"={city('Expenses')}/1000000", 0], "As published.", "total")
-    for label, ids, why in STEPS:
+    for label, ids, why in notes["steps"]:
         rev_f = "-(" + "+".join(f"{total(('rule', q(i)), ('type', q('revenue')))}-{city('Revenues', ('rule', q(i)))}" for i in ids) + ")"
         exp_f = "+".join(f"{total(('rule', q(i)), ('type', q('expense')))}-{city('Expenses', ('rule', q(i)))}" for i in ids)
         tra_f = "+".join(total(("rule", q(i)), ("type", q("transfer"))) for i in ids)
@@ -395,7 +384,9 @@ def build(rows, rules, year, produced_on, agreed, made):
     bridge("Normalized", [f"=SUM({c}{start}:{c}{end - 1})" for c in "BCD"], "Matches the Statement sheet.", "total")
     for c, k in zip("BCD", ("revenue", "expense", "transfer")):
         check[("From City to normalized", f"{c}{end}")] = (k, None)
-    put(ws, f"A{r + 1}", "Development charges ($53.7M) and Planning Act money ($1.3M) aren't steps. The City lists them under revenues as reserve draws, and we keep them in revenue.", color=GREY, italic=True)
+    ws.merge_cells(f"A{r + 1}:G{r + 1}")
+    put(ws, f"A{r + 1}", notes["steps_footnote"], color=GREY, italic=True, wrap=True)
+    height(ws, r + 1, (notes["steps_footnote"], sum(widths)))
     ws.freeze_panes = f"B{start}"
 
     # Groups
@@ -407,18 +398,18 @@ def build(rows, rules, year, produced_on, agreed, made):
     header(ws, r, ["Group", "What's in it", "$ millions", "Rows", "Rule"], {3, 4})
     r += 1
     top = r
-    for group, type_, sign in ([(g, "revenue", "-") for g, _ in REVENUE] + [(g, "expense", "") for g, _ in EXPENSE]
+    for group, type_, sign in ([(g, "revenue", "-") for g, _ in notes["revenue"]] + [(g, "expense", "") for g, _ in notes["expense"]]
                                + [("Internal charges", "expense", "")]):
         mine = [x for x in rules if x[3] == group and x[1] == type_]
         mine.sort(key=lambda x: -abs(x[5]))
         first = r
         for rule in mine:
             put(ws, f"A{r}", group if r == first else None, bold=True, color=NAVY, top=THIN if r == first else None)
-            put(ws, f"B{r}", RULE_NAMES[rule[0]], wrap=True, top=THIN if r == first else None)
+            put(ws, f"B{r}", notes["rule_names"][rule[0]], wrap=True, top=THIN if r == first else None)
             put(ws, f"C{r}", f"={sign}{total(('group_rule', f'$E{r}'))}/1000000", MILLIONS, top=THIN if r == first else None)
             put(ws, f"D{r}", f"=COUNTIF({col['group_rule']},$E{r})", COUNT, color=GREY, top=THIN if r == first else None)
             put(ws, f"E{r}", rule[0], color=GREY, indent=1, top=THIN if r == first else None)
-            height(ws, r, (RULE_NAMES[rule[0]], widths[1]))
+            height(ws, r, (notes["rule_names"][rule[0]], widths[1]))
             check[("Inside each group", f"C{r}")] = ("rule", rule[0], sign)
             r += 1
         if len(mine) > 1:
@@ -496,37 +487,62 @@ def build(rows, rules, year, produced_on, agreed, made):
     header(ws, r, ["Item", "$ millions", "What we assumed", "If that's wrong"], {2})
     r += 1
     top = r
-    for label, source, assumed, wrong in OPEN_ITEMS:
+    for label, source, assumed, wrong in notes["open_items"]:
         if assumed is None:
             for c in "ABCD":
                 put(ws, f"{c}{r}", label if c == "A" else None, bold=True, color=NAVY, fill=BAND)
             ws.row_dimensions[r].height = 18
             r += 1
             continue
-        if isinstance(source, tuple):
-            kind, value, sign = source
-            s = "-" if sign < 0 else ""
-            if kind in ("revenue_items", "expense_items"):
-                parts = "+".join(total(("item", q(v)), ("type", q(kind.partition("_")[0]))) for v in value)
-                formula = f"={s}({parts})/1000000"
-            elif kind == "contra":
-                formula = f"=-({total(('item', q('Contra-Cap-S&B')))}+{total(('item', q('Contra-Cap-Othr')))})/1000000"
-            else:
-                field = {"line_rule": "group_rule", "expense_item": "item"}.get(kind, kind)
-                condition = (field, value if kind == "row" else q(value))
-                more = [("type", q("expense"))] if kind == "expense_item" else []
-                formula = f"={s}{total(condition, *more)}/1000000"
-            check[("Open items", f"B{r}")] = ("open", kind, value, sign)
+        typed = isinstance(source[0], float)
+        if typed:
+            formula = source[0]
         else:
-            formula = source
+            filters, sign = source
+            # One SUMIFS for each combination of values
+            parts = [total(*((k, v if k == "row" else q(v)) for k, v in zip(want, values)))
+                     for want in (filters if isinstance(filters, tuple) else (filters,))
+                     for values in product(*(v if isinstance(v, tuple) else (v,) for v in want.values()))]
+            formula = f"={'-' if sign < 0 else ''}({'+'.join(parts)})/1000000"
+            check[("Open items", f"B{r}")] = ("open", filters, sign)
         put(ws, f"A{r}", label, bold=True, wrap=True, bottom=THIN)
-        put(ws, f"B{r}", formula, MILLIONS, bottom=THIN, color="0000FF" if not isinstance(source, tuple) else "000000")
+        put(ws, f"B{r}", formula, MILLIONS, bottom=THIN, color="0000FF" if typed else "000000")
         put(ws, f"C{r}", assumed, wrap=True, bottom=THIN, indent=1)
-        put(ws, f"D{r}", wrong, wrap=True, bottom=THIN)
-        height(ws, r, (assumed, 68), (wrong, 70), (label, 36))
+        put(ws, f"D{r}", wrong, wrap=True, bottom=THIN, indent=1)
+        height(ws, r, (assumed, 68), (wrong, 68), (label, 36))
         r += 1
-    put(ws, f"A{r + 1}", "Figures in blue were typed in from our notes and the budget book. The others are calculated from the Rows sheet.", color=GREY, italic=True)
+    put(ws, f"A{r + 1}", notes["typed_note"], color=GREY, italic=True)
     ws.freeze_panes = f"B{top}"
+
+    # Changes
+    if history:
+        widths = [30, 62, 24, 20, 20]
+        ws, r = sheet(wb, "Changes", "What changed in each revision", [
+            "Newest first. The script that made this file compared the figures on every sheet with those in the revision before, and the rows one by one. "
+            "Amounts are in the units of their own sheet.",
+        ], widths)
+        for number, date, figures in reversed(history):
+            for c in "ABCDE":
+                put(ws, f"{c}{r}", f"Revision {number}, made on {date}" if c == "A" else None, bold=True, color=NAVY, fill=BAND, size=11)
+            ws.row_dimensions[r].height = 18
+            r += 1
+            for text in notes["changes"][number] + ([figures["summary"]] if figures else []):
+                ws.merge_cells(f"A{r}:E{r}")
+                put(ws, f"A{r}", "• " + text, wrap=True)
+                height(ws, r, (text, sum(widths)))
+                r += 1
+            if figures and figures["moved"]:
+                header(ws, r, ["Sheet", "Figure", "Column", f"Revision {number - 1}", f"Revision {number}"], {4, 5})
+                r += 1
+                for (title, *labels, column), old, new in figures["moved"]:
+                    label = " – ".join(str(x) for x in labels if x)
+                    for c, v in zip("ABC", (title, label, column)):
+                        put(ws, f"{c}{r}", v, wrap=True, bottom=THIN)
+                    for c, v in zip("DE", (old, new)):
+                        put(ws, f"{c}{r}", "not listed" if v is None else v, EXACT, bottom=THIN, align="right")
+                    height(ws, r, (label, widths[1]))
+                    r += 1
+            r += 1
 
     # Rows
     ws = wb.create_sheet("Rows")
@@ -542,7 +558,7 @@ def build(rows, rules, year, produced_on, agreed, made):
         journal = x["row_kind"] == "journal"
         values = [int(x["source_row"]) if x["source_row"] else None, x["program"], x["service"], x["activity"], x["expense_revenue"],
                    x["category"], x["sub_category"], x["commitment_item"], float(x["amount"]), x["adj_type"], x["line"], x["group_rule"],
-                   x["entry_id"] if journal else x["rule_id"], "Added" if journal else "City"]
+                   x["change"], "Added" if journal else "City"]
         for i, value in enumerate(values, 1):
             c = ws.cell(r, i, value)
             c.font = font
@@ -629,18 +645,7 @@ def verify(path, check, rows, statement):
         elif key[0] == "city":
             want, scale = amount(lambda x: x["row_kind"] == "published" and x["expense_revenue"] == key[1]), 1
         elif key[0] == "open":
-            match = {
-                "line": lambda x: x["line"] == key[2],
-                "line_rule": lambda x: x["group_rule"] == key[2],
-                "item": lambda x: x["commitment_item"] == key[2],
-                "expense_item": lambda x: x["commitment_item"] == key[2] and x["adj_type"] == "expense",
-                "revenue_items": lambda x: x["commitment_item"] in key[2] and x["adj_type"] == "revenue",
-                "expense_items": lambda x: x["commitment_item"] in key[2] and x["adj_type"] == "expense",
-                "rule": lambda x: x["rule_id"] == key[2],
-                "row": lambda x: x["source_row"] == key[2],
-                "contra": lambda x: x["commitment_item"].startswith("Contra-Cap"),
-            }[key[1]]
-            want = amount(match) * key[3]
+            want = add_up(rows, key[1]) * key[2]
         elif key[0] == "rule":
             want = amount(lambda x: x["group_rule"] == key[1]) * (-1 if key[2] else 1)
         else:
@@ -652,34 +657,146 @@ def verify(path, check, rows, statement):
     return len(check)
 
 
+def figures_in(path):
+    """Every number in a finished spreadsheet, by sheet, section, label and column. Rows are kept apart."""
+    book, figures, rows = load_workbook(path, data_only=True), {}, {}
+    for ws in book:
+        if ws.title == "Changes":
+            continue
+        lines = list(ws.iter_rows(values_only=True))
+        if ws.title == "Rows":
+            for line in lines[1:]:
+                if line[0] is None and line[1] is None:
+                    continue
+                # An added row is known by its entry, label and treatment, and its place among rows with the same three
+                key = (line[13], line[0], line[12], line[7], line[9]) if line[13] == "Added" else (line[13], line[0], None, line[7], None)
+                while line[13] == "Added" and key in rows:
+                    key = (*key[:5], key[5] + 1 if len(key) > 5 else 2)
+                if key in rows or (line[13] == "City" and line[0] is None):
+                    stop(f"two rows look the same in {path.name}: {key}")
+                rows[key] = dict(zip(lines[0], line))
+            continue
+        top = next((n for n, line in enumerate(lines) if sum(isinstance(v, str) and v != "" for v in line) >= 3), None)
+        if top is None:
+            stop(f"no headings on the sheet {ws.title} in {path.name}")
+        section = first = ""
+        for line in lines[top + 1:]:
+            numbers = {lines[top][n]: v for n, v in enumerate(line) if isinstance(v, (int, float)) and not isinstance(v, bool)}
+            first = line[0] or first
+            if not numbers:
+                section = line[0] or section
+                continue
+            second = line[1] if isinstance(line[1], str) else ""
+            for column, value in numbers.items():
+                key = (ws.title, section if line[0] or not second else "", first, second, column)
+                if key in figures:
+                    stop(f"two figures have the same labels in {path.name}: {key}")
+                figures[key] = value
+    return figures, rows
+
+
+def compare(old, new, number):
+    """What moved between two revisions: figures with their old and new amounts, and rows."""
+    (old_figures, old_rows), (new_figures, new_rows) = old, new
+    moved = []
+    for key in [*new_figures, *(k for k in old_figures if k not in new_figures)]:
+        a, b = old_figures.get(key), new_figures.get(key)
+        # Amounts count as moved from a cent: 1e-8 in $ millions and shares
+        small = 1e-8 if "millions" in key[-1] or key[0] in ("Statement", "From City to normalized") else 0.005
+        if a is None or b is None or abs(a - b) > small:
+            moved.append((key, a, b))
+    changed = 0
+    for key in [*new_rows, *(k for k in old_rows if k not in new_rows)]:
+        a, b = old_rows.get(key), new_rows.get(key)
+        if a is None or b is None or abs(a["Amount, $"] - b["Amount, $"]) > 0.005:
+            name = f"City row {key[1]}" if key[0] == "City" else f"Added by {key[2]}"
+            moved.append((("Rows", name, key[3], "Amount, $"), a and a["Amount, $"], b and b["Amount, $"]))
+        elif {k: v for k, v in a.items() if k != "Amount, $"} != {k: v for k, v in b.items() if k != "Amount, $"}:
+            changed += 1
+    summary = (f"{len(moved):,} {'figure' if len(moved) == 1 else 'figures'} moved, listed below." if moved else
+               f"No figure moved. All {len(new_figures):,} figures on the other sheets, and the amounts of all {len(new_rows):,} rows, are the same as in revision {number - 1}.")
+    summary += f" Rows with a different label, group or rule: {changed:,}." if changed else " No row has a different label, group or rule."
+    return {"moved": moved, "summary": summary}
+
+
+def made_on(path):
+    """The date that a spreadsheet says it was made."""
+    text = " ".join(str(c.value) for line in load_workbook(path, read_only=True)["Statement"].iter_rows(max_row=8) for c in line if c.value)
+    found = re.search(r"made on (\d{4}-\d\d-\d\d)", text)
+    if not found:
+        stop(f"{path.name} doesn't say when it was made")
+    return found[1]
+
+
+def publish(year, listed):
+    """Add the latest draft to the table of published revisions."""
+    number = sum(x["year"] == year for x in listed) + 1
+    path = PRODUCTS / f"{year}.pro-forma-normalized-statement.revision-{number}.ods"
+    if not path.exists():
+        stop(f"{path.name} hasn't been built")
+    row = {"year": year, "revision": number, "file": path.name, "sha256": checksum(path), "published_on": f"{datetime.now(TORONTO):%Y-%m-%d}"}
+    rows = sorted([*listed, row], key=lambda x: (x["year"], int(x["revision"])))
+    with REVISIONS.open("w", encoding="utf-8", newline="") as file:
+        writer = csv.DictWriter(file, REVISION_COLUMNS, lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+    print(f"{path.name} is now listed as published, sha256 {row['sha256']}")
+
+
 def main():
-    if sys.argv[1:] != ["2026"]:
-        sys.exit("Usage: export_products.py 2026. The notes in this script cover only 2026.")
-    year = sys.argv[1]
+    year, *more = sys.argv[1:] or [""]
+    if year not in shared.YEARS or more not in ([], ["--published"]):
+        sys.exit(f"Usage: export_products.py YEAR [--published]. Years with notes: {', '.join(sorted(shared.YEARS))}.")
+    listed = read_revisions()
+    if more:
+        return publish(year, listed)
+    earlier = [x for x in listed if x["year"] == year]
+    revision = len(earlier) + 1
+    target = PRODUCTS / f"{year}.pro-forma-normalized-statement.revision-{revision}.ods"
+    if target.name in {x["file"] for x in listed}:
+        stop(f"{target.name} was published, so it can't be written over")
+
     read = lambda name: list(csv.DictReader((ROOT / "output" / f"{year}.{name}.csv").open(encoding="utf-8-sig", newline="")))
     rows = read("normalized-budget")
     statement = {(x["item"], x["group"]): Decimal(x["amount"]) for x in read("statement")}
     rules = group_rows(rows, year)
-    changes = {x["entry_id"] or x["rule_id"] for x in rows}
-    covered = {i for _, ids, _ in STEPS for i in ids} | {"C17", "C19", "D01", "D02"}
-    if changes != covered:
-        stop(f"the bridge doesn't cover these rules: {sorted(changes ^ covered)}")
+    notes = year_notes(rows, rules, year)
+    if set(notes["changes"]) != set(range(1, revision + 1)):
+        stop(f"product_notes.py needs a list of changes for each {year} revision from 1 to {revision}, and no others")
 
     agreed = max(re.findall(r"\d{4}-\d\d-\d\d", (ROOT / f"mappings/{year}.groups.csv").read_text(encoding="utf-8")))
-    made = datetime.now(ZoneInfo("America/Toronto"))
-    book, check = build(rows, rules, year, rows[0]["produced_on"], agreed, made)
+    made = datetime.now(TORONTO)
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
-        draft = folder / f"{year}.pro-forma-normalized-statement.xlsx"
-        book.save(draft)
-        ods = convert(draft, "ods", folder)
-        add_view_settings(ods, book)
-        # Read the values back from the finished .ods, not from the draft
-        checked = verify(convert(ods, "xlsx", folder), check, rows, statement)
-        target = ROOT / "data/products" / ods.name
-        target.parent.mkdir(exist_ok=True)
+
+        def make(history):
+            book, check = build(rows, rules, statement, notes, year, revision, history, agreed, made)
+            draft = folder / f"{target.stem}.xlsx"
+            book.save(draft)
+            ods = convert(draft, "ods", folder)
+            add_view_settings(ods, book)
+            # Read the values back from the finished .ods, not from the draft
+            back = convert(ods, "xlsx", folder)
+            return ods, back, verify(back, check, rows, statement)
+
+        history, before = [], None
+        for x in earlier:
+            copy = folder / f"published-{x['revision']}.ods"
+            shutil.copyfile(PRODUCTS / x["file"], copy)
+            copy = convert(copy, "xlsx", folder)
+            figures = figures_in(copy)
+            history.append((int(x["revision"]), made_on(copy), before and compare(before, figures, int(x["revision"]))))
+            before = figures
+        # The Changes sheet needs the new figures, so build once to get them, then again with the sheet
+        difference = compare(before, figures_in(make([])[1]), revision) if before else None
+        ods, back, checked = make([*history, (revision, f"{made:%Y-%m-%d}", difference)])
+        if before and compare(before, figures_in(back), revision) != difference:
+            stop("the finished file's figures aren't the ones on its Changes sheet")
+        read_revisions()
         shutil.copyfile(ods, target)
     print(f"{target.relative_to(ROOT)}, made {made:%Y-%m-%d %H:%M}: {len(rows):,} rows; {checked} totals match output/")
+    if difference:
+        print(difference["summary"])
 
 
 if __name__ == "__main__":

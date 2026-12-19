@@ -370,7 +370,7 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 **Toronto Community Housing is only partly here.** The detailed budget covers only the City's payments toward it. The corporation's full 2026 budget is $672.1 million, of which $342.2 million comes from the City (budget book, PDF p. 151). No row in the detailed budget names it, so we can't point to the City's share.
 
-**Some tax rebates are counted as expenses.** The budget book lists $49.8 million of them (PDF p. 265): $41.3 million in grants to developers based on the added property tax from their projects (TIEGs), $7.2 million in tax increment funding and $1.3 million in heritage property rebates. The detailed budget has a row only for the TIEGs (row 6047). We couldn't find rows that match the other two. We subtract waste fee rebates from revenue, so you could argue for treating these the same way. That would lower revenues and expenses equally. We keep the developer grants as an expense, because they go to outside parties and the City budgets them as a cost.
+**Some tax rebates are counted as expenses.** The detailed budget has $41.3 million in grants to developers, based on the added property tax from their projects (TIEGs, row 6047). The budget book gives the same amount. It also lists $7.2 million in tax increment funding and $1.3 million in heritage property rebates (PDF p. 265). We have those two only from the book, because we couldn't find rows that match them. We subtract waste fee rebates from revenue, so you could argue for treating these the same way. That would lower revenues and expenses equally. We keep the developer grants as an expense, because they go to outside parties and the City budgets them as a cost.
 
 **A zero balance is not proof.** If we put a row in the wrong category, the total would still be zero. That is why the rules are published and why we compare with the budget book.
 
@@ -389,7 +389,9 @@ The City's files leave some questions open. This table lists what we assumed, an
 - The fifth checked the two changes that followed: payments in lieu of tax moved to direct service costs, and hotel rent moved to outsourcing. It found no error in the figures. It found newer evidence on shelter contracts, vacancy adjustments ($169.8 million) that this page didn't mention, rent in two groups, and five wrong inputs that the script still accepted.
 - The sixth checked the changes made after the fifth: the list of [negative amounts among the expenses](#negative-amounts-among-the-expenses), the newer evidence on shelter contracts and hotel rooms, the note on rent in outsourcing, and the newest checks in the script. It found no error in the figures.
 
-**Both of the sixth review's suggestions have since been acted on.** This page now says that row 6029 can't be the whole explanation for the City's negative line of −$22.0 million. And the script now rejects added entries with missing, repeated or out-of-order line numbers, and approval dates that are out of order. No 2026 figure changed: the script gives exactly the same files as before. These two changes haven't been reviewed yet.
+**Both of the sixth review's suggestions have since been acted on.** This page now says that row 6029 can't be the whole explanation for the City's negative line of −$22.0 million. And the script now rejects added entries with missing, repeated or out-of-order line numbers, and approval dates that are out of order. No 2026 figure changed: the script gives exactly the same files as before.
+
+**The session that reviewed the [2025 page](2025-budget-restated.md#who-has-checked-it) confirmed both changes.** It also worked out the 2026 figures again, and they matched. It tested the script's new checks with 2025 files only, not 2026 ones. Since then, we have reworded the weak point on tax rebates, so that the detailed budget's figure comes first. That rewording hasn't been reviewed.
 
 ## Check it yourself
 

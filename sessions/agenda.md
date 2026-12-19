@@ -1,6 +1,6 @@
 # Agenda
 
-What the planning session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill.
+What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill.
 
 Last updated: 2026-12-18
 
@@ -13,35 +13,10 @@ Last updated: 2026-12-18
 
 2. **Second level of the statement.** Henrik wants a design discussion before anything is built. Claude's proposal is to start from the resource allocation layout in [Henrik's 2021 budget model](../notes/2026-12-18-integrated-budget-model.md), with gross, offset and net side by side, and to add the functional and organizational groupings as separate columns later. To settle:
    - Investment income: Henrik leans towards keeping it in revenue (2026-12-18), with debt interest as its own expense line. Claude agrees. Confirm when the layout is approved.
-   - Kinds of expense: Henrik's rule (2026-12-18) sorts them by the City's own category names. The groups are estimates, because the categories aren't pure. 2026 amounts are from a trial run with cbrief-002 and cbrief-003 applied:
-
-     | Group | City categories | 2026, $ millions |
-     |---|---|---|
-     | Direct service costs | Salaries, Benefits, Materials & Supplies, Equipment | 9,211.9 |
-     | Outsourcing | Service And Rent | 3,945.6 |
-     | Grants and transfers | Other Expenditures, without debt interest | 2,269.0 |
-     | Debt interest | Added by this project | 427.6 |
-     | Offsets | Recoveries, corporate expenses, discounts | −122.0 |
-     | **Total expenses** | | **15,732.1** |
-
-     To settle: does all of Service And Rent count as outsourcing? About $282M of it isn't work done by others: insurance, rentals, phones, realty taxes, postage, training and travel. The City's sub-category column would separate it. Another $964M is in a sub-category called only "Services", including $349M of unexplained "Other Expenses" at the TTC. The 2021 model counted part of Service And Rent as direct costs.
-   - Kinds of revenue: Henrik wants property tax as its own line, then provincial and federal support, then the rest (2026-12-18). Claude's draft, from the same trial run and with revenue shown as positive:
-
-     | Line | What's in it | 2026, $ millions |
-     |---|---|---|
-     | Property tax | Levy and supplementary taxes, less write-offs | 6,274.5 |
-     | Provincial support | Includes $91.6M of gas tax | 3,224.8 |
-     | Federal support |  | 1,261.8 |
-     | User fees and licences | Transit 1,186.1; waste collection after rebates 259.1; licences and permits 173.3; other 1,027.3 | 2,645.8 |
-     | Sale of water |  | 1,575.4 |
-     | Other City taxes | Land transfer 849.9; hotel 108.6; vacant home and other 105.1; sign 10.7 | 1,074.3 |
-     | Investment income |  | 309.3 |
-     | Fines and penalties |  | 192.7 |
-     | Payments in lieu of tax | Paid by governments on property that is exempt from tax | 111.0 |
-     | Other |  | 256.7 |
-     | **Total revenue** | | **16,926.3** |
-
-     Watch for: workbook row 6087 is labelled "Tax Levy" ($105.1M) but isn't the property tax levy. It equals the budget book's Vacant Home Tax ($95.0M) plus Other Tax Revenues ($10.1M) (PDF p. 267), so it needs an approved mapping.
+   - Kinds of expense and revenue: Henrik has set the main groups. The decisions, 2026 amounts, reasons and weak points are in [the second-level notes](../notes/2026-12-18-statement-second-level.md). Still open:
+     - $616M of outsourcing is labelled only "Other Expenses". Claude suggests leaving it there and telling readers.
+     - Row 6087, labelled "Tax Levy", is really the vacant home tax and other taxes ($105M). It needs an approved mapping.
+     - Confirm the remaining revenue lines, and whether to rename "Grants and transfers" to "Grants and support for people".
    - May the 2021 spreadsheet's row assignments be the starting point? `CLAUDE.md` rules out mappings from the original Budgetpedia site. These are later and Henrik's own, but they would still need approval for 2026.
 
 3. **Category names.** Use the names in the 2021 model, with the City's names beside them? Claude suggests yes. Henrik would approve the mapping first.

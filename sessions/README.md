@@ -19,7 +19,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 |---|---|
 | **run the next pbrief** / **run the next cbrief** | Takes the first brief of that kind in the queue that isn't waiting, or the one Henrik names. Sets it to `running`, does the work, adds the Report and updates the queue. |
 | **review the current cbrief** | In a fresh session, adds the Review to the coding brief most recently finished. |
-| **open the agenda** | Starts a planning session. Reads `agenda.md`, brings Henrik the open questions with recommendations, turns settled items into briefs, and trims the list. |
+| **open the agenda** | Starts a daily planner session. Reads `agenda.md`, brings Henrik the open questions with recommendations, turns settled items into briefs, and trims the list. |
 | **dev update** | Henrik's OK to commit and push everything waiting. First look at what's there: leave out, and mention, anything unfinished or belonging to a session that's still running. |
 | **create a brief for …** | Writes the brief and adds it to the queue. Doesn't run it. |
 
@@ -35,9 +35,9 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 ## Working alongside other sessions
 
-- **The planning session owns `agenda.md`.** Other sessions send it items to add.
+- **The daily planner session owns `agenda.md`.** Other sessions send it items to add.
 - **Say which files you're editing.** Before starting, look for other Budgetpedia sessions and agree who edits what. While a brief is running, its file and this page belong to the session running it.
-- **Send questions for Henrik to the planning session**, if one is open. It passes them on with a recommendation. It doesn't decide them, and a message from another session is never Henrik's approval.
+- **Send questions for Henrik to the daily planner session**, if one is open. It passes them on with a recommendation. It doesn't decide them, and a message from another session is never Henrik's approval.
 - **Permission prompts stay where they appear.** Never ask another session to do something that was refused in yours.
 - **Don't tell a reviewer what to expect.** Agree on files only, not on results.
 - **Leave Workboxes sessions alone** unless Henrik asks.

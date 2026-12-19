@@ -105,9 +105,9 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 Suggested order, not yet agreed:
 
-1. Run [cbrief-006](cbrief-006-review-fixes-2026.md), which is approved and queued.
-2. Update the formatted spreadsheet (Henrik agreed, 2026-12-19).
-3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
+1. Review [cbrief-006](cbrief-006-review-fixes-2026.md) in a fresh session. Henrik says "review the current cbrief".
+2. Replace the spreadsheet in the Drive folder with the rebuilt one, once Henrik gives the OK.
+3. Test the `prepare-budget-year` skill on 2025 in a fresh session. Write its brief after the review, which may change the skill.
 
 ## Where this is heading
 

@@ -84,7 +84,18 @@ Two revenue rows at Exhibition Place have an expense row of exactly the same amo
 
 - The revenue row comes first in each pair. `Miscellaneous` is spelled `Misc` except in 2022 and 2023. The grant is `Munic Grants/Subs` in 2019 to 2021 and 2024, `Municipal Grants & Subsidies` in 2022 and 2023, and `Grants & Subsidies` in 2025 and 2026.
 - That the rows are linked is an inference. The files don't say whether one part of the City pays another, or whether outside money is passed on.
-- The grant is more likely to be City money. The 2023 budget notes have a category named "Other Subsidies (City Fundings)" (PDF p. 11), but with amounts only for 2020 and 2021. The 2026 notes have no such category (PDF p. 17). We have no notes for the other years.
+- Nothing shows that the grant is City money. What suggests it is the label ("municipal" in 2019 to 2024) and the matching expense. The City's budget notes count it under "Sundry and Other Revenues". The sum of our rows matches that line only if the grant is included:
+
+  | Budget | `Other Recoveries`, `Sundry Revenue` and grants | The notes' "Sundry and Other Revenues", in thousands | Source |
+  |---|---:|---:|---|
+  | 2022 | $17,772,458 | $17,772.5 | 2023 notes, PDF p. 11 |
+  | 2023 | $18,224,747 | $18,224.7 | 2023 notes, PDF p. 11 |
+  | 2025 | $17,150,153 | $17,150 | 2026 notes, PDF p. 17 |
+  | 2026 | $33,448,673 | $33,449 | 2026 notes, PDF p. 17 |
+
+  - The 2026 sum includes a second grant of $748,749 (row 3640), which no expense matches.
+  - The 2023 notes have a category named "Other Subsidies (City Fundings)", but with amounts only for 2020 and 2021. The 2026 notes have no such category.
+  - We have no notes that give the budgets for 2019 to 2021 or 2024.
 - The statements for 2023 to 2026 count all of these rows as revenue and as an expense, and the pages disclose them. If the money is internal, revenues and expenses are each too high by that amount. The surplus doesn't change. Henrik will decide the treatment later, for all years together.
 
 ## Corporate contributions to reserves, 2023
@@ -93,7 +104,7 @@ The City's list of corporate contributions to reserves (staff report's Appendix 
 
 - The difference is in rows 217, 219 and 5719, which come to $32,892,182.36. The list's lines that aren't matched by other rows come to $33,892,182: debt servicing stabilization, vehicle reserve for IT, child care capital, corporate conference, and police vehicles and equipment.
 - The likeliest reading is that the list's $1,994,000 for the police is in row 5719, $5,005,419. No row names it.
-- Nothing that we found explains the $1,000,000. The list is headed "2023 Tabled", so the approved amounts may differ. It changes no figure.
+- Nothing that we found explains the $1,000,000. The list is headed "2023 Tabled", so the approved amounts may differ. A later list, headed "2023 Mayor's Proposed" (`2023.Mayor's Proposed Budget Corporate Accounts Reserve Contributions and Withdrawals.backgroundfile-234125.pdf`, PDF p. 1), has the same five amounts and the same total. So the mayor's version doesn't explain the difference, though a later change by Council still could. It changes no figure.
 
 ## Categories change
 

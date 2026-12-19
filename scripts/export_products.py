@@ -119,14 +119,17 @@ FIELDS = {"row": "source_row", "program": "program", "category": "category", "it
 
 
 def add_up(rows, filters):
-    """Total of the rows that match one filter or several. Stops if a filter matches nothing."""
-    total = Decimal(0)
-    for want in filters if isinstance(filters, tuple) else (filters,):
-        found = [Decimal(x["amount"]) for x in rows if match(x, want)]
-        if not found:
-            stop(f"a note in product_notes.py relies on rows that don't exist: {want}")
-        total += sum(found)
-    return total
+    """Total of the rows that match one filter or several. Stops if a filter, or one of the values in it, matches nothing."""
+    return sum((Decimal(x["amount"]) for want in (filters if isinstance(filters, tuple) else (filters,)) for x in find(rows, want)), Decimal(0))
+
+
+def find(rows, want):
+    """The rows that match one filter. Stops if there are none, or if one of the values in a tuple isn't in any of them."""
+    found = [x for x in rows if match(x, want)]
+    unused = [v for k, values in want.items() if isinstance(values, tuple) for v in values if not any(x[FIELDS[k]] == v for x in found)]
+    if not found or unused:
+        stop(f"a note in product_notes.py relies on rows that don't exist: {want}" + (f", for {unused}" if found else ""))
+    return found
 
 
 NUMBER_WORD = (r"\b(?:an?|half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|"
@@ -170,6 +173,10 @@ def check_words():
 def year_notes(rows, rules, year):
     """This year's words from product_notes.py, with every amount worked out from the rows."""
     block = shared.YEARS[year]
+    for side, lines in (("revenue", shared.REVENUE + [(x[0], x[2]) for x in block.get("extra_revenue", [])]), ("expense", shared.EXPENSE)):
+        unknown = set(block[side]) - {x[0] for x in lines}
+        if unknown:
+            stop(f"product_notes.py has a {side} note for a line that isn't on the {year} statement: {sorted(unknown)}")
     values = {}
     for name, (kind, *how) in {**shared.FIGURES, **block["figures"]}.items():
         if kind == "millions":
@@ -179,10 +186,12 @@ def year_notes(rows, rules, year):
             if left <= 0:
                 stop(f"the figure {name} ({year}) should be more than zero, but it is {left}")
             values[name] = f"${left:,.1f}M"
+        elif kind == "without":  # the rows of one filter, less the rows of another
+            values[name] = f"${(add_up(rows, how[0]) - add_up(rows, how[1])) * how[2] / 1000000:,.1f}M"
         elif kind == "percent":
             values[name] = f"{add_up(rows, how[0]) / add_up(rows, how[1]):.0%}"
         elif kind == "rows":
-            values[name] = f"{sum(match(x, how[0]) for x in rows):,} rows"
+            values[name] = f"{len(find(rows, how[0])):,} rows"
         elif kind == "debt_at":  # how far the surplus moves if this percentage of debt charges is interest, and the decimals to show
             interest, both = (add_up(rows, shared.FIGURES["interest_share"][n]) for n in (1, 2))
             values[name] = f"${abs(both * how[0] / 100 - interest) / 1000000:,.{how[1]}f}M"
@@ -214,8 +223,12 @@ def year_notes(rows, rules, year):
             stop(f"\"{label}\" was typed in as {source[0]}, but output/ gives {add_up(rows, source[1]) / 1000000:.3f}")
         items.append((label, source, assumed and fill(assumed), wrong and fill(wrong)))
     left = add_up(rows, {"line": "Internal charges"}) * 100
+    revenue = [(group, fill(block["revenue"].get(group, note))) for group, note in shared.REVENUE]
+    for group, after, note in block.get("extra_revenue", []):  # a line that only this year has
+        revenue.insert(next(n for n, x in enumerate(revenue, 1) if x[0] == after), (group, fill(note)))
     return {
-        "revenue": [(group, fill(block["revenue"].get(group, note))) for group, note in shared.REVENUE],
+        "revenue": revenue,
+        "without": [(label, group, fill(note)) for label, group, note in block.get("surplus_without", [])],
         "expense": [(group, fill(block["expense"].get(group, note))) for group, note in shared.EXPENSE],
         "transfers": [(line, fill(note)) for line, note in shared.TRANSFERS],
         "principles": [fill(x) for x in shared.PRINCIPLES],
@@ -381,6 +394,8 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     exp = block("Expenses", notes["expense"], "expense", "", "Total expenses")
     r += 1
     surplus = line("Operating surplus", f"=B{rev}-B{exp}", "Revenues from outside the City, less expenses paid outside the City.", None, "result", "surplus")
+    for label, group, note in notes["without"]:  # what the surplus would be without one line of revenue
+        line(label, f"=B{surplus}-{next(ref for (_, ref), key in check.items() if key == ('revenue', group))}", note, None, "sub", ("without", group))
     r += 1
     section("Net internal transfers: where the surplus goes")
     t = lambda label: f"={total(('type', q('transfer')), ('line', q(label)))}/1000000"
@@ -570,7 +585,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
         put(ws, f"B{r}", formula, MILLIONS, bottom=THIN, color="0000FF" if typed else "000000")
         put(ws, f"C{r}", assumed, wrap=True, bottom=THIN, indent=1)
         put(ws, f"D{r}", wrong, wrap=True, bottom=THIN, indent=1)
-        height(ws, r, (assumed, 68), (wrong, 68), (label, 36))
+        height(ws, r, (assumed, 62), (wrong, 62), (label, 36))
         r += 1
     put(ws, f"A{r + 1}", notes["typed_note"], color=GREY, italic=True)
     ws.freeze_panes = f"B{top}"
@@ -696,6 +711,8 @@ def verify(path, check, rows, statement):
             want = Decimal(0)
         elif key == "surplus":
             want = -statement["Operating surplus", ""]
+        elif key[0] == "without":
+            want = -statement["Operating surplus", ""] + statement["Revenues", key[1]]
         elif key == "net reserves":
             want = statement["Net reserves", ""]
         elif key[0] == "signed":

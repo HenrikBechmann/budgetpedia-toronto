@@ -101,7 +101,7 @@ To separate these yourself, use the `group_rule_id` column in [2023.normalized-b
 - **Investment income includes a dividend.** The largest row is $246.2 million (row 5787). The budget book shows $152.9 million of interest and investment earnings and $95.4 million of dividend income (PDF p. 103). Those two lines come to about $2.1 million more than the row, and we don't know why. The book doesn't name who pays the dividend. We think it is Toronto Hydro, which paid the City $98 million in 2023 (2023 financial report, PDF p. 80). That is an inference.
 - **$41.0 million of the interest is probably a charge on late taxes.** Row 5786 is labelled only "Interest Income". The budget book has no such line, but its "Tax Penalty Revenue" is almost the same amount, $41.0 million (PDF p. 103). If so, it belongs with fines and penalties. Both are in all other revenue, so no line of the statement would change.
 - **Some government money may be in the wrong group.** All other revenue includes $28.7 million that the Toronto Police Service lists as "Grants & Subsidies" (row 15957) and "Government Grants" (row 15956). The City doesn't say which government it comes from.
-- **One grant may be the City's own money.** See [Exhibition Place's "municipal" grant](#weak-points).
+- **Two revenues at Exhibition Place may be counted twice.** One is a "municipal" grant of $969,110 (row 3630). The other is $3,773,111 of "Sundry Revenue" (row 3625). Each has an expense of exactly the same amount. See [weak points](#weak-points).
 
 ### A judgement: $932.8 million of expected COVID-19 support
 
@@ -571,9 +571,13 @@ We left all of this in the transfers. If some of it is from outside, revenues an
 
 **Some reserves work like ordinary costs.** Of the money going into reserves, $156.0 million is for insurance, vehicles and sick leave. We treat it as a transfer and flag it in the data. If you count it as an expense, the surplus falls to $1,967.2 million.
 
-**Exhibition Place's "municipal" grant may be counted twice.** Row 3630 is $969,110 of revenue, labelled "Municipal Grants & Subsidies". The program's [budget notes](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf) list a category named "Other Subsidies (City Fundings)" (PDF p. 11), and the detailed budget files this row under "Other Subsidies". So the money may be the City's own. But the notes show amounts in that category only for 2020 and 2021, not for 2023. The same program has an expense of exactly the same amount, labelled only "Miscellaneous" (row 3616). We count the grant as revenue for now. If it is the City's own money, revenues and expenses are both $969,110 too high, and the surplus doesn't change.
+**Exhibition Place's "municipal" grant may be counted twice.** Row 3630 is $969,110 of revenue, labelled "Municipal Grants & Subsidies". The same service, Exhibitions & Events, has an expense of exactly the same amount, labelled only "Miscellaneous" (row 3616).
 
-**A larger revenue at Exhibition Place may be counted twice too.** Row 3625 is $3,773,111 of revenue, labelled only "Sundry Revenue". Row 3597 is an expense of exactly the same amount, labelled only "Miscellaneous". Both are in the service "Exhibition Place Asset Management". We think that they are linked, because the same two labels also match in the detailed budgets for 2022, 2024 and 2025, with a different amount each year. They don't match in 2026. That is an inference. The files don't say whether one part of the City pays another, or whether outside money is passed on. The evidence is weaker than for the grant, because nothing that we found calls this City money. We count both rows as the City lists them. If the money is internal, revenues and expenses are both $3,773,111 too high, and the surplus doesn't change.
+- **It may be the City's own money, but we found nothing that shows it.** Only the label and the matching expense suggest it.
+- **The City's notes don't count it as City funding.** The program's [2023 budget notes](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf) have a category named "Other Subsidies (City Fundings)", which is blank for the 2022 and 2023 budgets. They count this grant under "Sundry and Other Revenues" instead (PDF p. 11). For 2023 that line is $18,224.7 thousand. The program's "Other Recoveries" and "Sundry Revenue" rows and this grant add up to the same amount, $18,224,747. Without the grant they would fall short. The same sum works for 2022: $17,772,458 in the rows, and $17,772.5 thousand in the notes.
+- **What it would change:** we count the grant as revenue, as the City lists it. If it is the City's own money, revenues and expenses are both $969,110 too high. The surplus doesn't change.
+
+**A larger revenue at Exhibition Place may be counted twice too.** Row 3625 is $3,773,111 of revenue, labelled only "Sundry Revenue". Row 3597 is an expense of exactly the same amount, labelled only "Miscellaneous". Both are in the service "Exhibition Place Asset Management". We think that they are linked, because the same two labels also match in the detailed budgets for 2022, 2024 and 2025, with a different amount each year. They don't match in 2026. That is an inference. The files don't say whether one part of the City pays another, or whether outside money is passed on. The evidence that this is City money is weaker than for the grant, because the label doesn't suggest who pays. The budget notes count this row under "Sundry and Other Revenues" too. We count both rows as the City lists them. If the money is internal, revenues and expenses are both $3,773,111 too high, and the surplus doesn't change.
 
 **Some internal payments may remain.** We still count $32.1 million from City boards and the Parking Authority as revenue (27 rows), because we couldn't tell how much of it is internal. CreateTO's $11.7 million is the largest amount in it. Removing the internal part would lower revenues and expenses equally.
 
@@ -613,12 +617,16 @@ These aren't a review. The same assistant did the work and the checking, so it c
 - It compared figures and row numbers on this page with its own results, and they matched. It found the quotes and figures from City documents on the PDF pages cited. It tested the script with 13 wrong inputs. The script rejected all of them.
 - It didn't check whether our copy of the detailed budget still matches the City's website, whether the linked PDFs are the same as our copies, or the PDF pages that only the mapping files cite. It couldn't test the link to agenda item 2023.MPB4.1, because that site refuses automated checks. Henrik Bechmann opened it the same day, and it works.
 
-**Not reviewed yet:** that review led to additions on this page, but not to any figure in the statement. They were made later the same day:
+**That review led to additions on this page, but not to any figure in the statement.** They were made later the same day, and another Claude session checked them against the City's documents and detailed budgets:
 
 - Toronto Community Housing's share of the [interest paid in 2023](#2-debt-payments-split-in-two)
 - a payment that may match one row of [Planning Act money](#6-planning-act-money-counted-as-revenue)
 - the budget book's own note on the Atmospheric Fund, and the 2022 figures for the land transfer tax, under [the budget book](#how-it-compares-with-the-citys-budget-book)
-- the larger pair of matching amounts at Exhibition Place, and what the budget notes don't show about the smaller one, under [weak points](#weak-points)
+- the larger pair of matching amounts at Exhibition Place, and a correction about the smaller one, under [weak points](#weak-points)
+
+It found no wrong figure. It did find that the City's budget notes count the smaller Exhibition Place amount as sundry revenue, which this page didn't say.
+
+**Not reviewed yet:** after that check, we corrected what this page says about [the two revenues at Exhibition Place](#weak-points). No figure changed.
 
 ## Check it yourself
 
@@ -656,7 +664,7 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
 - City of Toronto, [2023 budget notes for Shelter, Support and Housing Administration](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231127.pdf): `2023.Shelter, Support and Housing Administration.backgroundfile-231127.pdf`
 - City of Toronto, [2023 budget notes for Toronto Public Health](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231188.pdf), on the nurses in schools: `2023.Toronto Public Health.backgroundfile-231188.pdf`
 - City of Toronto, [2023 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231146.pdf): `2023.Toronto and Region Conservation Authority.backgroundfile-231146.pdf`
-- City of Toronto, [2023 budget notes for Exhibition Place](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf): `2023.Exhibition Place.backgroundfile-231185.pdf`
+- City of Toronto, [2023 budget notes for Exhibition Place](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf), on how the City counts the "municipal" grant: `2023.Exhibition Place.backgroundfile-231185.pdf`
 - City of Toronto, [2023 budget notes for Transportation Services](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231092.pdf), on street furniture revenue: `2023.Transportation Services.backgroundfile-231092.pdf`
 - City of Toronto, [2024 Budget Summary](https://www.toronto.ca/wp-content/uploads/2024/05/9569-2024-City-of-Toronto-Budget-Summary.pdf), on the Parking Authority's surplus: `2024.9569-2024-City-of-Toronto-Budget-Summary.pdf`
 - City of Toronto, [2024 Briefing Note 4, Parking Tags Enforcement and Operations](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242417.pdf), on the Legal Services support: `2024.Briefing Note 4 Parking Tags Enforcement and Operations.backgroundfile-242417.pdf`

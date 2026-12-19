@@ -1,6 +1,6 @@
 ---
 title: Correct what the pages say about the Exhibition Place grant, then build the 2023 spreadsheet
-status: queued
+status: done
 written: 2026-12-19
 written_at: cc9a73a
 depends_on: cbrief-019, with its Review
@@ -87,6 +87,96 @@ Add a 2023 block to `scripts/product_notes.py`, then build `data/products/2023.p
 **Done when:** both parts are in, every check is reported with its numbers, and the Report gives the draft's sha256. Then it needs a review in a fresh session, of that exact file.
 
 ## Report
+
+_(2026-12-19)_
+
+Both parts are done, and every check passes except one part of the break tests: the script still can't tell when a draft's *words* were edited. Only the checksum protects those. The draft is ready for its review. It isn't listed as published.
+
+- **Model and usage:** Claude Opus 5.5 (`claude-opus-5-5`). I took no reading at the start, so these figures are for the whole session, read just before this Report was written. `session_usage.py`: 18:41 to 18:58, working time 18 min, 34 replies, new input 5,140, cache written 611,855, cache read 2,990,413, output 56,277.
+
+- **Built:**
+  - `data/products/2023.pro-forma-normalized-statement.revision-1.ods`, made 2026-12-19 at 18:58. **Review this exact file, and don't rebuild it:**
+
+    `sha256 e4dc7e3049ed312322b3a906acf418908147af400bb3dce84da8f8aaf2211d67`
+  - **Part 1:** all six items, in the four pages, D01's reason, `notes/known-data-problems.md` and step 4 of the skill.
+  - **`scripts/product_notes.py`:** the 2023 block. The other years' text is the same. The figure for vacancy rows moved from the shared list to the three years that use it, because 2023 has no such rows.
+  - **`scripts/export_products.py`:**
+    - A year can have a revenue line that the others don't, and a line under the operating surplus that leaves one revenue line out. 2023 uses both for the COVID-19 support.
+    - The script also stops when *one* label in a list of several matches nothing, when a row count is zero, and when a note is for a line that isn't on that year's statement. The old check missed all three.
+    - Rows on the Open items sheet are a little taller, because one note lost its last word in a trial build. This will show in the next revisions of the other years too.
+
+- **Check results:**
+  - **Part 1: pass.** A script recomputed the four sums from `working/`: 17,772,458, 18,224,747, 17,150,153 and 33,448,673. All match the notes. `normalize_year.py 2023` left every file in `output/` unchanged. D01's reason is the only change in `mappings/`. No sentence still says that the notes call the grant City funding.
+  - **Figures: pass.** The script matched 20,137 rows and 102 totals with `output/`. A throwaway script, which reads the file's XML and the City's workbook and shares no code with ours, gives:
+
+    | | Result | Expected |
+    |---|---:|---:|
+    | Rows | 20,137 (20,127 + 10) | 20,137 (20,127 + 10) |
+    | Revenues | 15,009,835,734.93 | 15,009,835,734.93 |
+    | Expenses | 12,886,607,251.91 | 12,886,607,251.91 |
+    | Operating surplus | 2,123,228,483.02 | 2,123,228,483.02 |
+    | Net internal transfers | 2,123,228,482.99 | 3 cents less than the surplus |
+
+    It compared the row number, program, commitment item and amount of all 20,127 City rows with the workbook: 0 differ and none is missing. Without the expected COVID-19 support, the surplus is $1,190.5M.
+  - **Amounts in the notes: pass.** Every other amount is worked out from `output/` when the file is built. These are typed, because they come from a document. I read each page in full:
+
+    | Amount | Source |
+    |---|---|
+    | $109.9M of COVID-19 support received | variance report for 2023, PDF p. 2 |
+    | $495M of debt principal | 2023 financial report, PDF p. 73 |
+    | $333M of the City's own interest | 2023 financial report, PDF p. 83 |
+    | $0.3M of development charges in row 5754 | Appendix 3 to the staff budget report, PDF p. 1 |
+    | $34.9M of casino money | budget book, PDF p. 103 |
+    | $272.8M, Toronto Community Housing's yearly subsidy | budget book, PDF p. 100 |
+    | $23.027M and $10.754M, its one-time payments | agenda item 2023.MPB4.1, PDF p. 7 |
+
+  - **Formulas: pass.** No cell shows an error. The only typed number outside Rows is the zero for transfers on the line "The City's detailed budget", as in the other years.
+  - **Images: pass, with one exception in print.** I looked at pages 1 to 9 and 204, which are every sheet and the first and last pages of Rows. Most were trial builds. Apart from the time, the last trial's contents are identical to the real file's, and I looked at page 1 of the real file. Page 1 shows nominal figures, the statement base, revision 1, the date and time, and the credit. The exception: in print, the longest labels on the Rows sheet are cut short by the next column. The cells hold the full text. This session didn't change that layout, which all the years share, so I left it.
+  - **Other years: pass.** Built in scratch copies only, with the final scripts. 2024's trial needed a made-up list of changes, which isn't in the real script.
+
+    | Trial | Rows | Figures on the other sheets | Moved |
+    |---|---:|---:|---:|
+    | 2024 revision 2 against revision 1 | 18,595 | 302 | 0 |
+    | 2025 revision 2 against revision 1 | 20,562 | 294 | 0 |
+    | 2026 revision 3 against revision 2 | 18,044 | 283 | 0 |
+
+  - **Published files: pass.** All four match `revisions.csv`, and all 146 files in `data/MANIFEST.sha256` match.
+  - **Break tests,** in scratch copies:
+
+    | Test | Stopped? |
+    |---|---|
+    | A figure's filter matches nothing | Yes |
+    | An open item's filter matches nothing | Yes |
+    | One label of several matches nothing | Yes |
+    | An amount typed into a note | Yes |
+    | A typed figure without a PDF page | Yes |
+    | A note for a line that doesn't exist | Yes |
+    | A row named with the wrong label | Yes |
+    | `--published` with a wrong checksum | Yes |
+    | Edited words, with the reviewed file's checksum | Yes |
+    | An edited amount, with the edited file's own checksum | Yes, by the figure check |
+    | **Edited words, with the edited file's own checksum** | **No. It was listed as published** |
+
+    The unedited draft with its own checksum was listed, as it should be. The test that failed is the known limit from cbrief-017. It's why the checksum must come from the review, and never from the file.
+
+- **What the brief got wrong:**
+  - **"The City hadn't secured it" is too strong for part of the money.** The Public Health budget notes say of some of that program's COVID-19 costs: "100% funding for eligible expenses has been committed by the Ministry of Health" (PDF p. 18, footnote 1). Public Health is $87.4M of the $932.8M, and received $68.5M. So the spreadsheet says that the support "wasn't certain", not that it "hadn't been committed". The 2023 page and the mappings still say the latter. See question 1.
+  - **Development charges are 7 rows, not 6.** One is zero, and the page leaves it out. The amount is right. The sheet "Inside each group" shows 7.
+
+- **Also found:** the 2026 notes for Exhibition Place give the 2025 budget's total revenue as $69,913 thousand. Our 2025 rows give $67,412,517, about $2.5M less. The difference isn't in the sundry line, so part 1 still holds. I didn't look into it further.
+
+- **Left out, and why:**
+  - **The link on the 2023 page, listing and uploading.** Out of scope.
+  - **`CLAUDE.md`.** Not in this brief's output, but it still says that 2023 "has no spreadsheet yet". I suggest "Its spreadsheet is a draft, not published yet."
+
+- **Decisions still needed from Henrik:**
+  1. **The words "had not been committed" on the 2023 page** (two places), and "not committed" in the notes for rule C23 and group rule R22. I recommend "wasn't certain" in all of them, plus a sentence on the page about the Public Health money. Changing C23's note also changes the text in `output/`, but no figure. The spreadsheet doesn't show that note.
+  2. **Publishing the 2023 file,** after its review.
+
+- **What the skill should learn:**
+  - Before saying that expected money was or wasn't committed, read the budget notes of the programs that would get it. The total can be uncertain while part of it is promised.
+  - When a filter lists several labels, check that each one matches something. A total can look reasonable with one label missing. The script now does this.
+  - After changing a note, look at the page image again. A row's height is only an estimate, and the last word can disappear.
 
 ## Review
 

@@ -15,18 +15,18 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2026 | Reviewed | Revisions 1 and 2 published |
 | 2025 | Reviewed | Revision 1 published |
 | 2024 | Reviewed | Revision 1 published |
-| 2023 | Built and reviewed 2026-12-19 (cbrief-018). The figures are sound. Its follow-ups are done in cbrief-019, not reviewed yet | Not built |
+| 2023 | Built and reviewed 2026-12-19 (cbrief-018). The figures are sound. Its follow-ups are done and reviewed (cbrief-019) | To build in cbrief-020 |
 | 2019–2022 | Not planned yet. The table of label pairs from 2023 also serves 2022 | – |
 
 **Waiting for Henrik:** nothing.
 
 **Next to run,** in this order:
 
-1. [cbrief-019](cbrief-019-review-fixes-2023.md): the 2023 review's follow-ups, the Exhibition Place pairs on all four pages, links to the spreadsheets, and five lessons for the skill. Finished 2026-12-19, with rule D01's reason corrected afterwards. It needs a short review in a fresh session.
-2. A brief for the 2023 spreadsheet, to write after that review. Ask Henrik before uploading or publishing it.
+1. [cbrief-020](cbrief-020-spreadsheet-2023.md): correct what the pages say about the Exhibition Place grant, then build the 2023 spreadsheet. Approved 2026-12-19. Then a review.
+2. Ask Henrik before uploading or publishing that spreadsheet. Then add its links to the 2023 page.
 3. A planning brief for 2022, then 2021, 2020 and 2019.
 
-**To decide later, for all years together:** how to treat the two pairs of matching rows at Exhibition Place (2023: $969,110 and $3,773,111). They may be City money counted twice. Both stay as they are for now, and the pages disclose them. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md). The evidence that the smaller one is City money is thin: the 2023 notes have a category for City funding, but no amount in it for 2023.
+**To decide later, for all years together:** how to treat the two pairs of matching rows at Exhibition Place (2023: $969,110 and $3,773,111). The same money may be counted on both sides. Both stay as they are for now, and the pages disclose them. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md). The City's notes count the smaller one as sundry revenue, not City funding.
 
 **Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. All are in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
 

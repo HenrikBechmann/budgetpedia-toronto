@@ -48,7 +48,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| – | Nothing queued | – |
+| [cbrief-020](cbrief-020-spreadsheet-2023.md) | Correct what the pages say about the Exhibition Place grant, then build the 2023 spreadsheet | queued |
 
 ## Done
 

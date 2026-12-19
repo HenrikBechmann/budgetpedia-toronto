@@ -383,7 +383,7 @@ Henrik asked for the four documents named under the questions. This section was 
 
 The planner session was downloading the same files at the same time. It also saved the Mayor's report on the proposed budget (`backgroundfile-242895`) and the forecast of reserve balances (`backgroundfile-242897`). The forecast turned out to be the most useful.
 
-Two other City documents helped. They aren't in `data/`:
+Two other City documents helped. Appendix 3 is now in `data/budget notes/`. The variance report isn't in `data/`:
 
 - **The nine-month 2024 operating variance report:** [backgroundfile-251139](https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-251139.pdf)
 - **Appendix 3 to the January 2024 staff budget report,** the corporate accounts' reserve draws in dollars: [backgroundfile-242118](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242118.pdf)

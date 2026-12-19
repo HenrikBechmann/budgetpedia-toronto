@@ -4,11 +4,18 @@ What the daily planner session works from: open questions, what comes next, and 
 
 Last updated: 2026-12-18
 
+## Scope for now
+
+Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget goes in, and a statement that reconciles to it by category comes out. Widen it in steps later. Henrik agreed that three things wait: the full budgets of organizations such as TCHC, the note 21 reconciliation, and the view by function. The book tables are used only as a check.
+
 ## Questions for Henrik
 
 1. **Two corporate items left over.** The other corporate offsets are built, in [cbrief-003](cbrief-003-corporate-offsets-2026.md).
 
-   - **$25.0M transfer to local boards and agencies** (workbook row 6069, listed under Dividend Income). Henrik suggested the arena boards. The figures don't fit: the eight arena boards cost $12.1M in total and $1.5M net (budget book PDF pp. 265 and 263). Their costs and the community centres' have their own lines. The same $25.0M is in 2025 (row 7067). The 2025 and 2026 books and agenda items don't explain it. Until someone can, it stays an expense.
+   - **Toronto Hydro: settled, no mapping change.** Henrik treats Toronto Hydro as an external organization (2026-12-18), so money each way crosses the circle. The current output already does this, in $ millions:
+     - **Paid to Hydro: 25.0, an expense** (row 6069). It is almost certainly the City's yearly investment, "ongoing annual investments of $25 million from 2025 through 2034" (2025 financial report, PDF p. 52). The row doesn't name Hydro.
+     - **Received from Hydro: 40.0, revenue.** The book's Dividend Income line (PDF p. 267) has no row of its own. Added to the book's Interest/Investment Earnings (210.0) it makes exactly 250.0, the amount of row 6079, `Investment Income`. The book doesn't name Hydro as the payer. The 2025 figures fit: the book budgeted 60.0, and Hydro paid the City 60 (2025 financial report, PDF p. 81).
+     - **To do:** the explanation page says the 25.0 recipient is unknown. Correct that, and say that investment income includes the 40.0 dividend.
    - **$41.3M of tax increment grants (TIEGs)** (row 6047). Are they an expense, or an offset against property tax? Henrik's 2021 model counts them as grants, an expense. Henrik's rule in question 2 points the same way. Claude suggests keeping that. The budget book lists $49.8M of tax rebates in all (PDF p. 265), but only the TIEGs have a workbook row.
 
 2. **Second level of the statement.** Henrik wants a design discussion before anything is built. Claude's proposal is to start from the resource allocation layout in [Henrik's 2021 budget model](../notes/2026-12-18-integrated-budget-model.md), with gross, offset and net side by side, and to add the functional and organizational groupings as separate columns later. To settle:
@@ -40,11 +47,20 @@ Last updated: 2026-12-18
 5. **Ask the City, in one request?** Claude suggests yes. Henrik would send it; Claude can draft it.
    - The 2026 interest and sinking fund amounts behind Figure 1a in the budget book (PDF p. 88). They would replace the 42% interest estimate. Read by eye, the chart suggests about 44%.
    - Who pays Transportation's $39.1M (row 17663) and FIFA's $32.2M (row 683).
-   - Who receives the $25.0M in question 1.
 
-6. **CreateTO's $16.3M** (row 1981). Offset it as a recovery, or leave it as revenue? The surplus is the same either way. Claude suggests leaving it and saying so, as the page does now, because the City's notes don't separate City clients from outside ones.
+6. **CreateTO's $16.3M** (row 1981). Offset it as a recovery, or leave it as revenue? The surplus is the same either way. Claude suggests leaving it and saying so, as the page does now, because the City's notes don't separate City clients from outside ones. The row is labelled `Cont - Local Boards`. In 2019, CreateTO was funded by Build Toronto and the Toronto Port Lands Company (2019 book, PDF p. 410). The City owns both, but neither is a program in the workbook.
 
 7. **Keep the five 2026 budget notes in `data/`?** The explanation page cites them by web address, and addresses can change. Claude suggests yes, in their own folder with checksums.
+
+8. **Terms.** Henrik wants these agreed soon, and has agreed "detailed budget" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. Claude suggests that the script publish that table as a file in `output/`.
+
+9. **Where the circle around the City goes: Toronto Community Housing (TCHC).** Henrik raised it (2026-12-18), recalling that the spreadsheets show only the City's grant. The files support that, in $ millions:
+   - TCHC's full 2026 budget is 672.1: 329.9 from its own revenues and 342.2 from the City (book PDF p. 151).
+   - No row in any year's detailed budget names TCHC. The City's money is probably in the Housing Secretariat's row 5155 (509.6, `Subsidies-Nonprofits`), which would also cover other housing providers.
+   - The audited statements consolidate TCHC in full, as Henrik expected, along with Toronto Seniors Housing (2025 financial report, PDF p. 44). Seniors Housing's 2026 budget is 145.2 (book PDF p. 153), and it isn't named in the rows either.
+   - Including TCHC in full would replace the grant with its actual costs. Revenues and expenses would each rise by about 329.9 (1.9% of revenues). The surplus would stay about the same.
+
+   For now, TCHC stays a grant. This follows from the scope above. The circle goes around the programs in the detailed budget, so the statement still reconciles to it. The explanation page says so and gives its full budget. A wider circle that matches the audited statements can come with the note 21 reconciliation; see Ideas.
 
 ## Next up
 

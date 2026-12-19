@@ -123,9 +123,66 @@ Update the README (status, start here, and the sentence saying for which years t
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
 
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
-- **Problems and follow-ups:**
+**Result:** the work is sound, and everything in the brief was done. The 2024 figures match the City's file to the cent, and the mappings were applied as approved. I found no wrong figure, quote or citation on the page. There are three follow-ups, all on wording. None changes a figure in `output/`. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match, to the cent.
+  - I read the 2024 workbook with my own code and applied the rules, entries and groups without the project's scripts. All 24 lines match `output/2024.statement.csv` and `mappings/2024.expected-totals.csv`, in amounts and row counts:
+
+    | Line | Amount | Rows |
+    |---|---:|---:|
+    | Revenues | −15,427,022,302.04 | 721 |
+    | Expenses | 13,788,120,875.50 | 17,483 |
+    | Operating surplus | −1,638,901,426.54 | 18,204 |
+    | Net internal transfers | 1,638,901,426.13 | 391 |
+    | Balance | −0.41 | 18,595 |
+
+  - The 24 lines of expected classifications, the table by category and the reconciliation match too.
+  - A scratch copy rebuilt `output/` for 2024, 2025 and 2026 byte for byte, with the old files in place and again from an empty folder.
+  - All the files in the checksum list are unchanged.
+- **Dropped rows, double counting, unexplained jumps:** no dropped rows and no large double counting.
+  - All 18,585 City rows are in the output once, in order, with the City's labels and amounts. The other 10 rows are the journal lines. The workbook's 1,372 blank rows are the only ones skipped.
+  - I looked for revenue that we count as outside money and that equals a City expense. It raised only follow-up 2.
+  - I compared large labels with 2023 and 2025. The jump that needs a judgement is row 5218, which the page covers (see follow-up 1).
+- **Mappings applied as approved:** yes. Nothing in `mappings/` or `scripts/` has changed since the approval commit (1fe7da4). Every rule matches the rows and dollars that it lists.
+- **The page:**
+  - Every disclosure that the brief lists is there.
+  - The figures and row numbers match my own recomputation, and what it says about other years matches those years' files.
+  - The quotes and figures from City documents are on the PDF pages cited. The reserve fund tables agree with the City's forecast, including the debt servicing lines that the 2025 page missed at first.
+  - The links within the project work. The toronto.ca PDFs and the workbook links open, and the files are the same size as our copies.
+- **Break tests:** 15 bad inputs, each in its own scratch copy, all stopped the script with nothing written. They cover dropped, repeated, swapped, relabelled and changed rows, wrong or missing rules, an unapproved rule, a changed debt split, and changed labels and totals. An untouched copy passes.
+- **The Report:** its results agree with mine wherever I checked the same thing.
+- **Not checked:**
+  - the two `secure.toronto.ca` council links, which refuse automated checks (I used our printed copies). Someone should click them.
+  - whether the 2024 workbook still matches the City's website
+  - the PDF pages cited only in the mapping files
+
+**Problems and follow-ups**
+
+**1. The page leaves out its best evidence on row 5218, the $250.3M "Other Recoveries".** The page rests on the budget book and the nine-month variance report. The year-end report (`2024.Operating Variance Report Year Ended December 31.backgroundfile-257057.pdf`) shows the $250M leaving the corporate accounts. In thousands of dollars:
+
+| Net budget | As approved | In the year-end report | Change |
+|---|---:|---:|---:|
+| Other Corporate Revenues | −589,794 (book, PDF p. 105) | −339,794 (PDF p. 13) | 250,000 exactly |
+| Toronto Shelter and Support Services | 488,956 (detailed budget) | 241,178 (PDF p. 12) | −247,778 |
+
+- The shelter division's revenue budget rises from 299,944 to 605,135 (PDF p. 16). That is 305,191, so other changes are mixed in.
+- **INFERENCE:** during the year, the City moved the $250M from the corporate line to the shelter division. That explains why the nine-month report says that the division has this budget, although the approved budget doesn't show it there. The year-end report doesn't state the move, and I didn't find a document that does.
+- The City's 2024 financial report also says that it recognized $262M from the federal Interim Housing Assistance Program in 2024, and $192M in 2023 (`2024.9515-2024-City-of-Toronto-Financial-Report.pdf`, PDF p. 77). That is what was received, not what was budgeted.
+- This supports counting the row as federal support. It doesn't explain the other $300,000.
+- *Suggested fix:* add the table and the financial report's figure to the page's evidence, with the inference marked. Cite the same pages in the source of rule C21.
+
+**2. A small payment between City programs is counted on both sides.** Three revenue rows, $1,296,019 in all, are labelled "Cont From Current", which suggests money from the City's own operating budget. They are row 1911 (Customer Experience, $480,133) and rows 4518 and 4607 (Legal Services, $575,700 and $240,186).
+
+- The Toronto Police Services Board has an expense of $575,000 labelled "Cont To Current" (row 14243). It is probably the other side of row 4518, though the amounts differ by $700.
+- The surplus doesn't change. Revenues and expenses may each be about $0.6M to $1.3M too high.
+- The page says that $32.1M of internal payments may remain, but doesn't include these rows in that figure. The 2025 and 2026 budgets have the Legal Services and Police rows too. The plans for those years noted them, but their pages don't.
+- *Suggested fix:* one sentence under "Some internal payments may remain", on all three pages. The treatment stays the same.
+
+**3. Places that still say 2024 hasn't been reviewed:** the page (at the top and under "Who has checked it"), `README.md` and `CLAUDE.md`.
+
+**Questions for Henrik**
+
+1. **Make follow-ups 1 to 3?** *Recommendation:* yes, in one short brief. The source of C21 is in a mapping file, so that change needs approval.
+2. **Correct R13's reason to say that 2024 row 5214, and 2025 row 7079, are probably interest on late taxes?** This is the Report's question. *Recommendation:* yes, in the same brief. For 2024, the row is $45,297,000, and the budget book lists "Tax Penalty Revenue" of 45,272 thousand (PDF p. 109). It changes words only.

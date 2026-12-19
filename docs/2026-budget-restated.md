@@ -425,13 +425,15 @@ These checks catch accidental changes. They can't tell you whether an approved r
 
 ## Sources
 
-- City of Toronto, approved operating budget summary, 2026 (the detailed budget)
-- City of Toronto, 2026 Budget Summary (the budget book): `2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf`
-- City of Toronto, 2025 Budget Summary, for the 2025 dividend: `2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf`
-- City of Toronto, 2025 Annual Financial Report, for the debt split, the City's accounting rules and the latest shelter contracts: `2025.8df0-2025-CoT-Annual-Financial-Report.pdf`
-- City of Toronto, 2024 Annual Financial Report, for the shelter contracts: `2024.9515-2024-City-of-Toronto-Financial-Report.pdf`
-- City of Toronto, 2023 Annual Financial Report, for the shelter contracts and hotel rooms: `2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`
-- City Council agenda item 2026.MPB38.1, on the special levies (PDF p. 25): `2026.Budget.Agenda Item History - 2026.MPB38.1.pdf`
+The detailed budget is in this repository. The PDFs aren't, so the links go to the City's website, and the file names are the ones we use. Page numbers on this page are PDF page numbers, which can differ from the numbers printed on the pages. On 2026-12-19, the City's copies of the two budget books and three financial reports were identical to the ones we used.
+
+- City of Toronto, approved operating budget summary, 2026 (the detailed budget): [2026.approved-operating-budget-summary-2026.xlsx](<../data/summary by category/source/2026.approved-operating-budget-summary-2026.xlsx>)
+- City of Toronto, [2026 Budget Summary](https://www.toronto.ca/wp-content/uploads/2026/05/8f04-2026-City-of-Toronto-Budget-Summary.pdf) (the budget book): `2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf`
+- City of Toronto, [2025 Budget Summary](https://www.toronto.ca/wp-content/uploads/2025/05/96a6-2025-City-of-Toronto-Budget-Summary.pdf), for the 2025 dividend: `2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf`
+- City of Toronto, [2025 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2026/08/8df0-2025-CoT-Annual-Financial-Report.pdf), for the debt split, the City's accounting rules and the latest shelter contracts: `2025.8df0-2025-CoT-Annual-Financial-Report.pdf`
+- City of Toronto, [2024 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2025/08/9515-2024-City-of-Toronto-Financial-Report.pdf), for the shelter contracts: `2024.9515-2024-City-of-Toronto-Financial-Report.pdf`
+- City of Toronto, [2023 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2024/09/95d9-2023-City-of-Toronto-Financial-Report.pdf), for the shelter contracts and hotel rooms: `2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`
+- City Council agenda item [2026.MPB38.1](https://secure.toronto.ca/council/agenda-item.do?item=2026.MPB38.1), on the special levies (p. 25 of our copy): `2026.Budget.Agenda Item History - 2026.MPB38.1.pdf`. The link opens a web page. Our copy is a PDF that we printed from it on 2026-12-18, so the page number applies only to our copy.
 - City of Toronto, 2026 budget notes, linked from that agenda item:
   - [Transportation Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf): `2026.Transportation Services.backgroundfile-261731.pdf`
   - [City Manager Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261682.pdf): `2026.City Manager Services.backgroundfile-261682.pdf`

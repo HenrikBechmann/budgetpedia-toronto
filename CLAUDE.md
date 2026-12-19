@@ -6,7 +6,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026, 2025 and 2024 are normalized in `output/`, each with a page in `docs/`. 2024 was built by cbrief-011 and reviewed (2026-12-19). It has no formatted spreadsheet. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-011. The spreadsheets published so far are 2026 revisions 1 and 2, and 2025 revision 1. The `prepare-budget-year` skill was written from 2026, then tested on 2025 and corrected.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026, 2025 and 2024 are normalized in `output/`, each with a page in `docs/`. 2024 was built by cbrief-011 and reviewed (2026-12-19). Its spreadsheet is a draft, not published yet. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-011. The spreadsheets published so far are 2026 revisions 1 and 2, and 2025 revision 1. The `prepare-budget-year` skill was written from 2026, then tested on 2025 and corrected.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 
@@ -152,7 +152,8 @@ python3 -m venv .venv
 .venv/bin/python scripts/export_products.py 2026
 
 # After the file has been reviewed and shared, list it as published. Don't rebuild in between.
-.venv/bin/python scripts/export_products.py 2026 --published
+# Take the sha256 from the review. Any other file is refused.
+.venv/bin/python scripts/export_products.py 2026 --published SHA256
 ```
 
 ## Git

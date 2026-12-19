@@ -10,10 +10,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. They are fixed in cbrief-007 (2026-12-19), with no change to a figure or a group. A fresh session reviewed cbrief-007 the same day and found it sound, with three small follow-ups. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
-**Waiting for Henrik:** two questions from cbrief-016 (2026-12-19).
-
-- **One sentence on the 2024 page differs from the approved wording,** because the approved one was wrong. The year-end report does explain part of the $188.2M drop in Other Corporate Expenditures: $63.6M went to the police budgets for a collective agreement (PDF p. 18). Recommended: keep the new wording.
-- **Two updates to `CLAUDE.md`:** the `--published` command now needs the reviewed file's checksum, and the 2024 spreadsheet exists as a draft. Recommended: yes.
+**Waiting for Henrik:** nothing at the moment. On 2026-12-19 Henrik approved the corrected sentence on the 2024 page about the $188.2M drop, and the two updates to `CLAUDE.md`, which are made.
 
 **For the next coding brief:** the four wording changes to the notes on staff positions, in the Review of [cbrief-015](cbrief-015-staff-position-notes.md). Henrik approved all four on 2026-12-19. They change `scripts/export_staff_positions.py` and the tables it writes, and no figure. Add anything that the cbrief-016 review finds. Make the changes before anyone uses the tables for a cost per position.
 

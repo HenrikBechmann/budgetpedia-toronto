@@ -2,7 +2,7 @@
 
 The second level sorts the statement's expenses and revenues into a few groups that readers will recognize. This page records what was decided, why, and what is still weak.
 
-**Status:** approved by Henrik on 2026-12-18, subject to refinement later. The rules are in `mappings/2026.groups.csv`. They were built in [cbrief-005](../sessions/cbrief-005-statement-second-level-2026.md) and changed in [cbrief-006](../sessions/cbrief-006-review-fixes-2026.md), both on 2026-12-19.
+**Status:** approved by Henrik on 2026-12-18, subject to refinement later. The rules are in `mappings/2026.groups.csv`. They were built in [cbrief-005](../sessions/cbrief-005-statement-second-level-2026.md) and changed in [cbrief-006](../sessions/cbrief-006-review-fixes-2026.md), both on 2026-12-19. [cbrief-007](../sessions/cbrief-007-review-fixes-2026.md) added evidence, but changed no group or figure.
 
 **Figures:** 2026 approved budget, $ millions. They match `output/` as built in cbrief-006, including the decisions of 2026-12-19. Figures quoted inside a dated decision are the ones it was made with.
 
@@ -62,10 +62,12 @@ The groups are estimates. The City's categories weren't designed for this purpos
 | Offsets | Recoveries 118.0, including Toronto Water's payment to the conservation authority 6.0; corporate fees 3.1; discounts 0.7 | −121.8 |
 | **Total** | | **15,732.3** |
 
-Two of these groups are after amounts that the City has already subtracted:
+Three of these groups are after negative amounts in the City's file:
 
 - **Capital recoveries** (`Contra-Cap`, 337.5) lower direct service costs by 327.1 and outsourcing by 10.4.
+- **`Vacancy Adjustments`** (195 rows in 32 programs) lower direct service costs by 169.8. They look like savings expected from unfilled jobs. The budget book's policy is to adjust salary budgets for turnover and vacant positions (PDF p. 94).
 - **`Income Credits`** (row 12900) lowers grants and transfers by 29.4.
+- **`Full Time Reg Py Sap`** (row 6029, corporate accounts) lowers direct service costs by 13.8. Neither the file nor the budget book explains it.
 
 Internal charges (322.6) and internal recoveries cancel, so they aren't shown.
 
@@ -113,8 +115,10 @@ Motel and hotel rent (2 rows, 89.2) stays in outsourcing, where the City's categ
 
 - **"Services" is the largest uncertainty.** $616.4M of it is labelled only "Other Expenses": TTC 348.9, Police 84.9, Parking Authority 57.7, Exhibition Place 27.6 and others. The workbook doesn't say what it buys. Readers need to be told.
 - **Hotel rent and per diems (324.0, or 8.8% of outsourcing) are a judgement.** They support people directly, and the per diem label doesn't say who is paid. The test used: what does the City's money buy? Paying a supplier for a service to people is outsourcing. Giving money to people or organizations is a grant or transfer.
+  - **Per diems:** the City's financial reports list contracts with non-profit organizations for shelter services: $91M in 2023 (PDF p. 70), $104M in 2024 (p. 73) and $133M in 2025 (p. 71), of which $106M is due in 2026. None mentions per diems, so the link is an inference.
+  - **Hotel rooms:** listed in 2023 ($47M), but not in 2024 or 2025. Those lists don't say why. They cover only the "most significant" obligations, and their smallest items are $60M and $50M, so the contract may have been too small to list.
 - **Card, bank and collection fees** (about 9) also sit in grants and transfers.
-- **Rentals are a judgement.** Some rented space is used for programs, not staff.
+- **Rentals are a judgement.** Some rented space is used for programs, not staff. `Rental-Oper. Costs` (8.0, 52 rows) is in outsourcing, because the City files it under Contracted Services.
 - **Outsourcing here is larger than in the 2021 article** for reasons of method as well as growth. The article counted 1,252.1 for 2021, and kept 728.6 of service and rent and 71.3 of contracted services in direct service delivery. Don't compare the two as a trend.
 
 ## Revenues

@@ -6,7 +6,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026 is normalized in `output/`. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-005. The changes in cbrief-006 haven't been reviewed yet. The `prepare-budget-year` skill is a draft, not yet tested on another year.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026 is normalized in `output/`. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-006. The changes in cbrief-007 haven't been reviewed yet. The `prepare-budget-year` skill is a draft, not yet tested on another year.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 
@@ -63,7 +63,7 @@ Each restated year gets a page in `docs/`, such as `docs/2026-budget-restated.md
 | `data/summaries/` | Summary tables copied from the budget books (2026 so far): net, expenditures and revenues, in thousands of dollars | `scripts/export_summaries.py` only |
 | `data/products/` | Formatted spreadsheets for people to read (2026 so far), in OpenDocument format (.ods). Totals are formulas over the rows, checked against `output/` | `scripts/export_products.py` only |
 | `working/` | One CSV per year: rows and labels exactly as published, plus year, source file, sheet and row number | `scripts/export_working.py` only |
-| `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source. `{year}.groups.csv` holds the rules that sort revenues and expenses into the statement's groups. Also `{year}.expected-totals.csv` and `{year}.expected-classification.csv`, the totals that the approved mappings should give: by statement line, and by type, category, offset and flag. `{year}.added-labels.csv` lists the approved `(added)` labels, by journal entry, line and column | Henrik, or Claude with Henrik's approval |
+| `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source. `{year}.groups.csv` holds the rules that sort revenues and expenses into the statement's groups. Also `{year}.expected-totals.csv` and `{year}.expected-classification.csv`, the totals that the approved mappings should give: by statement line, and by type, category, offset and flag. `{year}.added-labels.csv` lists approved labels by journal entry, line and column: every `(added)` label, and every service, activity, category, sub-category and commitment item on a balancing line | Henrik, or Claude with Henrik's approval |
 | `output/` | Normalized budgets by year, original and adjusted values side by side, with the statement and its reconciliation. `{year}.by-category.csv` shows how each of the City's categories was treated. Later, the combined dataset | Scripts only |
 
 Every file in `output/` ends with a `produced_on` column, the date that version was produced. It changes only when the contents change.

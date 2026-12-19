@@ -29,9 +29,15 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 
 - Keep the City's signs: expenses positive, revenues negative. A balanced budget sums to zero.
 - Never change a published row. Amounts change only through journal entries; meaning changes only through the added `adj_` columns.
-- Every entry and rule carries a reason, a source and a status. Mark estimates `ESTIMATE` in the reason. An approved status names Henrik and the date, such as `approved by Henrik 2026-12-18`.
+- Every entry and rule carries a reason, a source and a status. Mark estimates `ESTIMATE` in the reason. An approved status has one of these forms, or the script stops:
+  - `approved by Henrik 2026-12-18`
+  - `approved mappings, Henrik 2026-12-18`
+  - `approved grouping rules, Henrik 2026-12-18`
+  - `approved as a subtotal of the two lines above, Henrik 2026-12-18`
+
+  A second date may follow (`and 2026-12-19`), then a rule number (`(C19)`), then the brief that worked out the figures (`; figures from cbrief-005`). Nothing else may. Dates must be real and not in the future.
 - Leave `source_row` blank on a balancing entry. It adds an amount that the file leaves out, so there is no row to name.
-- Start labels that the City doesn't use with `(added)`. If a service name comes from another year's file, start it with that year, such as `(2021)`. The script checks that the program used it then, with that activity. List every `(added)` label in `mappings/{year}.added-labels.csv`, by entry, line and column.
+- Start labels that the City doesn't use with `(added)`. If a service name comes from another year's file, start it with that year, such as `(2021)`. The script checks that the program used it then, with that activity. List every `(added)` label in `mappings/{year}.added-labels.csv`, by entry, line and column. For a balancing line, also list its service, activity, category, sub-category and commitment item, marked or not, because the line has no City row to be compared with.
 - Use scripts to process rows, and read summaries rather than the rows themselves.
 
 ## Steps
@@ -89,6 +95,8 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 
 If the file doesn't name who pays a large contribution or recovery, read that program's budget notes, which are linked from the budget's council agenda item. Search them for the exact amount in thousands. Record what they say and what they leave out. A likely payer is not a confirmed one.
 
+When you cite a financial report as evidence, check the later reports for the same item, and lead with the one that covers the budget year. If the item has disappeared from them, say so. Check whether the list has a size cut-off before reading anything into that.
+
 Check the labels on both sides. The City may already post an offset correctly, and it may change a label or a side between years.
 
 ### 5. Group revenues and expenses
@@ -101,6 +109,7 @@ Sort every row that isn't a transfer into the statement's groups, using 2026's a
 - **Look for the same kind of cost filed in two categories,** and put both in one group. In 2026 the City filed realty taxes under Service And Rent and payments in lieu of taxes under Other Expenditures.
 - **Don't add a catch-all rule.** A row that matches nothing should stop the script, so that someone looks at it.
 - **Publish the share of each group whose purpose isn't known.** Do it for revenue groups as well as expense groups. In 2026, $616.4M of outsourcing (16.7%) was labelled only "Other Expenses", and $190.2M of all other revenue (16.6%) only "Sundry Revenue" or "Contrib - Other" and the like. Say when a group's total is after negative rows, and give the amount.
+- **List every negative label among the expenses,** with its rows and dollars, leaving out offsets and internal recoveries. Disclose the large ones together on the page, and say which ones the files don't explain. Don't wait to come across them one at a time. In 2026, five labels came to −$550.4M, and two of them went unnoticed until the fifth review or later.
 - **Offsets stay with their revenue** when the file shows which one they reduce. Otherwise, give them a line of their own.
 - **Leave out lines that come to zero,** such as internal charges, when you explain the statement, but say that they do.
 
@@ -132,7 +141,7 @@ Report the numbers, not just "passed".
 
 Show the short statement, what differs from the previous year, and each open question with a recommendation. Wait for approval before any code applies the entries.
 
-After approval, write `mappings/{year}.expected-totals.csv` from the approved figures, with 2026's file as the model. Write `mappings/{year}.expected-classification.csv` too, with rows and amounts by type, category, offset and flag. It catches a wrong category or offset that leaves the totals unchanged. Write `mappings/{year}.added-labels.csv` from the approved entries, because no total shows that two labels were swapped. The script stops if the result differs from any of the three. Never fill them in by copying the totals from a run that failed.
+After approval, write `mappings/{year}.expected-totals.csv` from the approved figures, with 2026's file as the model. Write `mappings/{year}.expected-classification.csv` too, with rows and amounts by type, category, offset and flag. It catches a wrong category or offset that leaves the totals unchanged. Write `mappings/{year}.added-labels.csv` from the approved entries, because no total shows that a label is wrong or that two were swapped. The script stops if the result differs from any of the three. Never fill them in by copying the totals from a run that failed.
 
 ### 8. Explain it
 

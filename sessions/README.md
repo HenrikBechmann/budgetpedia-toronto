@@ -47,7 +47,6 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-007](cbrief-007-review-fixes-2026.md) | Apply the cbrief-006 review's fixes, 2026 | queued |
 
 ## Done
 
@@ -60,3 +59,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-004](cbrief-004-review-fixes-2026.md) | Apply the second review's fixes, 2026 | 2026-12-18, reviewed 2026-12-18 with follow-ups |
 | [cbrief-005](cbrief-005-statement-second-level-2026.md) | Add the second level to the 2026 statement, and publish the category reconciliation | 2026-12-19, reviewed 2026-12-19 with follow-ups |
 | [cbrief-006](cbrief-006-review-fixes-2026.md) | Apply the cbrief-005 review's fixes, 2026 | 2026-12-19, reviewed 2026-12-19 with follow-ups |
+| [cbrief-007](cbrief-007-review-fixes-2026.md) | Apply the cbrief-006 review's fixes, 2026 | 2026-12-19, not yet reviewed |

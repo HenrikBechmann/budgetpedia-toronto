@@ -1,6 +1,6 @@
 ---
 title: Apply the cbrief-006 review's fixes, 2026
-status: queued
+status: done
 written: 2026-12-19
 written_at: 00cd39b
 depends_on: cbrief-006 and its Review
@@ -102,13 +102,33 @@ Add the newer evidence to `notes/2026-12-18-statement-second-level.md`.
 
 ## Report
 
-- **Model and usage:** model used, `/usage` at start and end if taken
+- **Model and usage:** Claude Opus 5.5, 2026-12-19. No `/usage` reading was taken.
 - **Built:**
-- **Check results:** the actual numbers
-- **What the brief got wrong:**
-- **Left out, and why:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+  - **Page:** a new section, "Negative amounts among the expenses", lists the five large labels together. The 2024 and 2025 shelter evidence, the missing hotel line, the note on rent in two groups, the sources, the review status and the list of what stops the script are updated.
+  - **Script:** three checks. Every journal line is `split` or `balancing`, and an entry doesn't mix them. Every label on a balancing line matches the approved list, in both directions. Every status has one of the approved forms, with real dates that aren't in the future.
+  - **Mappings:** `2026.added-labels.csv` goes from 6 rows to 23. E07 has new reason and source text only.
+  - **`CLAUDE.md`, the skill and the notes** are updated to match.
+- **Check results:**
+  - The script passes all 76 checks on the final mappings. All four files in `output/` are identical to before, byte for byte.
+  - Every file in `data/` still matches its checksum.
+  - **Break tests:** 31 bad inputs, each in its own scratch copy, all stopped the script with nothing written. They are the Review's five, two entries that mix kinds, a blank kind, four more bad statuses, a wrong service label, a listed label that isn't used, and each of the 17 new rows missing in turn. An untouched copy ran normally.
+  - **The old script accepted all five of the Review's inputs,** so those tests show a real change.
+  - The negative rows, recomputed from `output/`: 391 rows, 7 labels, −$550,581,715.72. The five on the page come to −$550,442,691.77. Salaries go from $6,390,570,238.33 to $6,220,796,894.17 (−2.7%). `Rental-Oper. Costs` is $7,991,192.40 in 52 rows, and the other rentals $77,317,732.45.
+  - I read the PDF pages cited: 2023 report p. 70, 2024 report p. 73, 2025 report p. 71, and budget book pp. 94 and 265. The shelter and hotel figures match the brief.
+  - The links within the page work. I didn't open the web links.
+- **What the brief got wrong:** nothing that changes a result. Three things the files add:
+  - **The hotel line may be missing because of its size.** The reports say that the lists cover the City's "most significant" obligations. Their smallest items are $60M in 2024 and $50M in 2025, and the hotel line was $47M. The page says that this is possible, not that it is the reason.
+  - **The budget book supports the reading of vacancy adjustments.** It says that "Salary budgets should be adjusted for staff turnover and positions that may be vacant during the year" (PDF p. 94). It doesn't mention these rows, and I found no total for them, so the link is still our reading.
+  - **The book doesn't explain row 6029.** Its closest line is "Other Corporate Expenditures", −$21,977 thousand (PDF p. 265). The row may be part of it, but the book doesn't say what the line contains.
+- **Choices I made:**
+  - After an approved status, only a rule number and "figures from cbrief-NNN" may follow, as in the current files. Any other words stop the script, such as "approved by Henrik 2026-12-18, withdrawn later".
+- **Left out, and why:** the formatted spreadsheet and its Drive copy, the 2025 test and other years, all out of scope.
+- **Decisions still needed from Henrik:** none.
+- **What the skill should learn** (added):
+  - List every negative label among the expenses, with its dollars, and disclose the large ones together.
+  - When citing a financial report, check the later ones too, and say if the item has disappeared. Check whether the list has a size cut-off before reading anything into that.
+  - The forms that an approved status may take.
+  - List every label on a balancing line, because there is no City row to compare it with.
 
 ## Review
 

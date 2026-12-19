@@ -7,7 +7,7 @@ Reads   working/{year}.operating-budget.csv      the City's rows, unchanged
         mappings/{year}.journal-entries.csv      approved rows to add
         mappings/{year}.classification.csv       approved rules, first match wins
         mappings/{year}.groups.csv               approved rules for the second level, first match wins
-        mappings/{year}.added-labels.csv         approved labels of our own, marked "(added)"
+        mappings/{year}.added-labels.csv         approved labels: "(added)" ones, and all on balancing lines
         mappings/{year}.expected-totals.csv      the statement those mappings should produce
         mappings/{year}.expected-classification.csv  rows and amounts by type, category and offset
 Writes  output/{year}.normalized-budget.csv      City rows, then added rows, with adjusted columns
@@ -20,9 +20,10 @@ positive and revenues negative, as in the City's files. If a check fails, the
 script stops and writes nothing.
 
 The balance can't show that a row is in the wrong place, so the results must also match
-both expected files in every line. Swapped labels can't show there either, so the labels
-we added must match their approved list. When approved mappings change, work out the new
-totals separately and update those files. Don't copy them from a failed run.
+both expected files in every line. Swapped labels can't show there either, so labels with
+no City row to compare them with must match their approved list. When approved mappings
+change, work out the new totals separately and update those files. Don't copy them from a
+failed run.
 
 In the statement, a line with a group is part of the line above it, and "Net reserves"
 is a subtotal. Don't add either one in again.
@@ -51,6 +52,13 @@ RESERVES = ("Contributions to reserves", "Contributions from reserves")
 ZERO = Decimal(0)
 LABELS = ["program", "service", "activity", "expense_revenue", "category", "sub_category",
           "commitment_item"]
+# The labels of a balancing line that nothing in the City's file can confirm
+LISTED = ("service", "activity", "category", "sub_category", "commitment_item")
+KINDS = ("split", "balancing")
+# The only forms a status may take. A rule number and the brief that worked out the figures may follow.
+STATUS = re.compile(r"approved (?:by|mappings,|grouping rules,|as a subtotal of the two lines above,) "
+                    r"Henrik ([0-9]{4}-[0-9]{2}-[0-9]{2})(?: and ([0-9]{4}-[0-9]{2}-[0-9]{2}))?"
+                    r"(?: \([A-Z][0-9]+\))?(?:; figures from cbrief-[0-9]{3})?")
 TOLERANCE = Decimal(1)  # dollars; the City's own file has a few cents of rounding
 
 
@@ -81,10 +89,10 @@ def production_date(files):
 
 
 def approved(status):
-    """Whether a status says "approved" and names Henrik and a real date."""
-    found = re.match(r"approved\b.*\bHenrik (\d{4}-\d{2}-\d{2})\b", status)
+    """Whether a status has one of the approved forms, with real dates that aren't in the future."""
+    found = STATUS.fullmatch(status)
     try:
-        return bool(found and date.fromisoformat(found[1]))
+        return bool(found) and all(date.fromisoformat(d) <= date.today() for d in found.groups() if d)
     except ValueError:
         return False
 
@@ -127,6 +135,14 @@ def in_group(rule, row):
     return all(rule[f"match_{c}"] == "" or row[c] in rule[f"match_{c}"].split(";")
                for c in ("adj_type", "is_offset", "category", "sub_category",
                          "commitment_item", "source_row"))
+
+
+def kind_problems(entries):
+    """Journal lines of an unknown kind, and entries whose lines aren't all of one kind."""
+    found = [f"{entry_id}.{x['line']} has an unknown kind, '{x['kind']}'"
+             for entry_id, lines in entries.items() for x in lines if x["kind"] not in KINDS]
+    return found + [f"{entry_id} mixes kinds" for entry_id, lines in entries.items()
+                    if len({x["kind"] for x in lines}) != 1]
 
 
 def split_problems(entries, source):
@@ -201,9 +217,13 @@ def label_problems(journal, published):
 
 
 def added_label_problems(journal, expected):
-    """Differences between the "(added)" labels in the journal and the approved list."""
+    """Differences between the labels in the journal and the approved list, in either direction.
+
+    The list covers every "(added)" label. A balancing line has no City row to be compared
+    with, so the list covers all of its labels, marked or not.
+    """
     actual = [(x["entry_id"], x["line"], c, x[c]) for x in journal for c in LABELS
-              if x[c].startswith("(added)")]
+              if x[c].startswith("(added)") or (x["kind"] == "balancing" and c in LISTED)]
     wanted = [(x["entry_id"], x["line"], x["column"], x["label"]) for x in expected]
     found = [f"{entry}.{line} {column} '{label}' is " + (
                  "not on the approved list" if (entry, line, column, label) in actual
@@ -266,7 +286,8 @@ def main(year):
                             "Nothing was written."]))
     check(all(approved(x["status"])
               for x in journal + rules + group_rules + added_labels + expected + expected_classes),
-          "every journal line, rule, added label and expected total is approved by Henrik, with a date")
+          "every journal line, rule, listed label and expected total is approved by Henrik, "
+          "with a date that isn't in the future")
     check(all(x[c].strip() for x in journal + rules for c in ("adj_category", "reason", "source")),
           "every journal line and rule has a category, a reason and a source")
     check(all(x[c].strip() for x in group_rules for c in ("group", "reason", "source"))
@@ -313,12 +334,14 @@ def main(year):
                              "entry_line": line["line"], "rule_id": "",
                              "adj_type": line["adj_type"], "adj_category": line["adj_category"],
                              "is_offset": "no", "flag": ""})
+    found = kind_problems(entries)
+    check(not found, "; ".join(["every journal entry is all split or all balancing", *found]))
     found = split_problems(entries, source)
     check(not found, "; ".join(["every split matches the one City row it replaces", *found]))
     found = label_problems(journal, published)
     check(not found, "; ".join(["every journal line uses the City's labels and side, or is marked", *found]))
     found = added_label_problems(journal, added_labels)
-    check(not found, "; ".join(["every label we added is on the approved list", *found]))
+    check(not found, "; ".join(["every added label, and every label on a balancing line, is as approved", *found]))
     for entry_id, lines in entries.items():
         kind = lines[0]["kind"]
         if kind == "split":
@@ -329,8 +352,6 @@ def main(year):
             program = lines[0]["program"]
             left = total(r for r in output if r["program"] == program)
             check(left == 0, f"{entry_id}: adds {total(lines):,.2f}; {program} now sums to {left}")
-        else:
-            check(False, f"{entry_id}: unknown kind of entry '{kind}'")
 
     balance = total(output)
     check(abs(balance) <= TOLERANCE, f"final balance {balance:,.2f} is within ${TOLERANCE} of zero")

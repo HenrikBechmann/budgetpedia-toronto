@@ -84,7 +84,7 @@ The Transportation and World Cup amounts are also discussed under [estimates and
 
 | Expenses | $ millions | Share | What's in it |
 |---|---:|---:|---|
-| Direct service costs | 9,511.4 | 60.5% | Salaries 6,220.8; benefits 2,040.4; materials and supplies 894.7; equipment 56.1; 282.0 of insurance, rentals, phones, realty taxes, postage, training and travel; and 17.5 of payments in lieu of property tax |
+| Direct service costs | 9,511.4 | 60.5% | Salaries 6,220.8; benefits 2,040.4; materials and supplies 894.7; equipment 56.1; 282.0 of insurance, rentals, phones, realty taxes, postage, training and travel; and 17.5 of payments in lieu of property tax. The total is after three large [negative amounts](#negative-amounts-among-the-expenses), 510.7 in all. |
 | Outsourcing | 3,684.1 | 23.4% | Contracted services 2,607.3, of which child care is 1,455.0; other services 933.5, of which hotel rent is 89.2; property assessment 51.1; professional fees 48.1; consulting 24.0; repairs 20.1, of which 9.1 looks like transit fares for clients |
 | Grants and transfers | 2,231.0 | 14.2% | Payments to people and organizations. The largest are subsidies to nonprofits 686.7, shelter supplements 465.3, basic needs 430.6 and grants 321.5. The total is after a negative row of 29.4, labelled "Income Credits" (row 12900). |
 | Debt interest | 427.6 | 2.7% | An estimate. See [debt payments](#2-debt-payments-split-in-two). |
@@ -99,6 +99,7 @@ Charges between City divisions aren't shown, because they come to zero: $322.6 m
 
 - **Hotel rent and shelter per diems** count as outsourcing, but they support people directly. See [below](#a-judgement-hotel-rent-and-per-diems-for-people-who-need-housing).
 - **Rentals** ($77.3 million) count as direct service costs, but some rented space is used for programs, not staff. The clearest example is one row of $27.1 million for the FIFA World Cup (row 675).
+- **Some rent is in outsourcing instead.** The City files `Rental-Oper. Costs` ($8.0 million, 52 rows) under `Contracted Services`, so it stays there with the rest of that category.
 - **Repairs** ($20.1 million, in outsourcing) includes $9.1 million labelled "Pub Transit- Clients" (13 rows). The label suggests transit fares for clients, not repairs. The City files it under `Repair & Maintenance`.
 - **Property tax the City pays** is in direct service costs: $35.3 million of realty taxes and $17.5 million of payments in lieu of tax. The City files the second with its grants, but it is a tax on property that the City uses, and nobody receives a grant.
 - **Grants and transfers** includes about $9 million of card, bank and collection fees.
@@ -107,6 +108,23 @@ Charges between City divisions aren't shown, because they come to zero: $322.6 m
 - **Outsourcing** can't be compared with earlier Budgetpedia figures, such as those for 2021. They were worked out differently.
 
 The groups don't affect the totals. Each row is in exactly one group.
+
+### Negative amounts among the expenses
+
+Some of the City's expense rows are negative, so they lower the totals above. We left them where the City put them. Five labels hold almost all of the money, $550.4 million:
+
+| Label in the detailed budget | Group | Rows | $ | What it seems to be |
+|---|---|---:|---:|---|
+| `Contra-Cap-S&B` | Direct service costs | 142 | −327,095,062.89 | Staff costs [charged to capital projects](#what-we-left-as-the-city-shows-it-staff-costs-charged-to-capital-projects) |
+| `Vacancy Adjustments` | Direct service costs | 195 | −169,773,344.16 | Savings expected from unfilled jobs |
+| `Income Credits` | Grants and transfers | 1 | −29,365,018.63 | Not explained in the file (row 12900) |
+| `Full Time Reg Py Sap` | Direct service costs | 1 | −13,783,800.00 | Not explained in the file (row 6029) |
+| `Contra-Cap-Othr` | Outsourcing | 25 | −10,425,466.09 | Other costs charged to capital projects |
+
+- **Vacancy adjustments** are in 32 programs, and every one of the 195 rows is negative. The City files them under `Salaries`. They lower salaries from $6,390.6 million to $6,220.8 million, or by 2.7%. The budget book's policy is that "Salary budgets should be adjusted for staff turnover and positions that may be vacant during the year" (PDF p. 94). We found no total for these adjustments in the book, so linking them to that policy is our reading of the label.
+- **Row 6029** is in the City's corporate accounts, under Non-Program Expenditures. Its label is an ordinary one for regular pay, and doesn't explain a negative amount. The budget book's table of corporate spending has no line for this amount. It does have a negative line, "Other Corporate Expenditures", of −$22.0 million (PDF p. 265). Row 6029 may be part of it, but the book doesn't say what that line contains.
+
+Two other labels have negative rows that are too small to matter here: `Misc Materials` (one row, −$139,023.00) and `Benefits To Be Dist` (26 rows, −$0.95 in all). This list leaves out recoveries between divisions and the offsets line, which are negative by design.
 
 ### A judgement: hotel rent and per diems for people who need housing
 
@@ -125,13 +143,14 @@ We asked what the City's money buys. Paying a supplier for a service to people i
 
 - The City files both under `Service And Rent`, and the per diems under `Contracted Services` within it.
 - The hotel rent buys rooms. The City's 2023 financial report lists "Short term hotel accommodations for meeting the increased demand of shelter beds" among its contractual commitments, at $47 million (PDF p. 70). That is evidence for 2023, not for 2026.
-- The per diems look like payments to operators for each person housed, much as child care is paid for. The same 2023 list includes "Contracts with non-profit organizations for additional shelter services", at $91 million. It doesn't mention per diems, so the link is our inference.
+- The per diems look like payments to operators for each person housed, much as child care is paid for. The City's 2025 financial report lists "Contracts with non-profit organizations for additional shelter services" among its commitments, at $133 million, of which $106 million is due in 2026 (PDF p. 71). The same line was $104 million in the 2024 report (PDF p. 73) and $91 million in the 2023 report (PDF p. 70). None of these lists mentions per diems, so the link is our inference.
 
 **The case against:**
 
 - Both support people directly, as grants and transfers do.
 - The per diem label doesn't say who is paid.
 - The files we have found don't say who runs the hotel sites from day to day.
+- The hotel line is missing from the lists of commitments in the 2024 and 2025 reports. They don't say why. The lists cover only the City's "most significant" obligations, and their smallest items are $60 million in 2024 and $50 million in 2025, so a $47 million contract may have been too small to list. Either way, we have no later evidence of this kind for the hotel rent, although the 2026 budget still has $89.2 million for it.
 
 If you disagree about both, outsourcing falls to $3,360.1 million and grants and transfers rises to $2,555.0 million. Total expenses don't change.
 
@@ -360,21 +379,23 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the changes.
 
-**Separate Claude sessions have reviewed it four times** against the City's original detailed budget. Each matched the totals to the cent.
+**Separate Claude sessions have reviewed it five times** against the City's original detailed budget. Each matched the totals to the cent.
 
 - The first found the gas tax problem.
 - The second found the double-counted conservation authority payment, the development charges, and errors and gaps on this page.
 - The third found the Planning Act money, gaps in the script's checks and four errors on this page.
 - The fourth checked the Planning Act change, the groups of revenues and expenses, and the table by category. It found two kinds of property tax in different groups, large or unclear items that this page left out, and more gaps in the script's checks.
 
-**The changes made after the fourth review haven't been reviewed yet.** They are:
+- The fifth checked the two changes that followed: payments in lieu of tax moved to direct service costs, and hotel rent moved to outsourcing. It found no error in the figures. It found newer evidence on shelter contracts, vacancy adjustments ($169.8 million) that this page didn't mention, rent in two groups, and five wrong inputs that the script still accepted.
 
-- moving payments in lieu of tax ($17.5 million) to direct service costs
-- moving hotel rent ($89.2 million) to outsourcing
+**The changes made after the fifth review haven't been reviewed yet.** They are:
+
+- the list of [negative amounts among the expenses](#negative-amounts-among-the-expenses)
+- the newer evidence on shelter contracts and hotel rooms
+- the note on rent in outsourcing
 - the newest checks in the script
-- what this page says about those changes and about the items that the fourth review found missing
 
-None of them changes total revenues, total expenses or the surplus.
+None of them changes a figure in the data files.
 
 ## Check it yourself
 
@@ -395,10 +416,11 @@ To rebuild everything, run `.venv/bin/python scripts/normalize_year.py 2026`. It
 - a rule matches a different number of rows, or a different total, than the one approved
 - a rule or an added row has no category, reason or source
 - a revenue or expense row has no group
-- a rule, an added row, an added name or an expected total isn't marked as approved by Henrik, with a date
+- a rule, an added row, a listed label or an expected total isn't marked as approved by Henrik in one of the agreed forms, or its date is impossible or in the future
 - an added row has the wrong year or is on the wrong side
 - an added row uses a program, service, activity or label that the City doesn't use in 2026 and that isn't marked
-- a name that we added differs from the approved list, [2026.added-labels.csv](../mappings/2026.added-labels.csv), or is on a different row
+- a name that we added, or any label on a balancing row, differs from the approved list, [2026.added-labels.csv](../mappings/2026.added-labels.csv), or is on a different row
+- an added row isn't marked as either a balancing row or part of a split, or one entry mixes the two
 - a balancing row, which adds an amount that the City left out, claims to come from one of the City's rows
 - a line that we split doesn't match the City's row, or is split twice
 - the result doesn't balance, or one of the City's categories doesn't add up
@@ -413,8 +435,9 @@ These checks catch accidental changes. They can't tell you whether an approved r
 - City of Toronto, approved operating budget summary, 2026 (the detailed budget)
 - City of Toronto, 2026 Budget Summary (the budget book): `2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf`
 - City of Toronto, 2025 Budget Summary, for the 2025 dividend: `2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf`
-- City of Toronto, 2025 Annual Financial Report: `2025.8df0-2025-CoT-Annual-Financial-Report.pdf`
-- City of Toronto, 2023 Annual Financial Report, for the shelter contracts: `2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`
+- City of Toronto, 2025 Annual Financial Report, for the debt split, the City's accounting rules and the latest shelter contracts: `2025.8df0-2025-CoT-Annual-Financial-Report.pdf`
+- City of Toronto, 2024 Annual Financial Report, for the shelter contracts: `2024.9515-2024-City-of-Toronto-Financial-Report.pdf`
+- City of Toronto, 2023 Annual Financial Report, for the shelter contracts and hotel rooms: `2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`
 - City Council agenda item 2026.MPB38.1, on the special levies (PDF p. 25): `2026.Budget.Agenda Item History - 2026.MPB38.1.pdf`
 - City of Toronto, 2026 budget notes, linked from that agenda item:
   - [Transportation Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf): `2026.Transportation Services.backgroundfile-261731.pdf`

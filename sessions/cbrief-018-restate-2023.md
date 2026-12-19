@@ -1,6 +1,6 @@
 ---
 title: Build the 2023 normalized budget and its page
-status: queued
+status: done
 written: 2026-12-19
 written_at: 6eb2718
 depends_on: pbrief-004, approved 2026-12-19. Can run at the same time as cbrief-017, except for Part 4
@@ -97,7 +97,102 @@ Correct any sentence in the skill that 2023 shows to be wrong. Don't add a lesso
 
 ## Report
 
-_(added by the session that runs it)_
+_(session "Cbrief 018", Claude Opus 5.5, 2026-12-19)_
+
+**In short:** everything in the brief is done, and every check passed. 2023 has the same four output files as 2024 to 2026, and its own page. No mapping, expected file or other year's figure changed. Nobody has reviewed it yet.
+
+- **Built:**
+  - **Output:** `output/2023.normalized-budget.csv`, `2023.statement.csv`, `2023.reconciliation.csv` and `2023.by-category.csv`, with the same columns as 2024.
+  - **Page:** `docs/2023-budget-restated.md`, with everything the brief lists.
+  - **Pointers:** `README.md` (status, start here, using the figures) and the status line in `CLAUDE.md`.
+  - **Skill:** the nine lessons, the brief's four changes, and corrections to sentences that 2023 shows to be wrong or incomplete. These are the years covered, the gas tax comparison, the special levies, and the labels of the unexplained corporate rows.
+
+### Checks: the output
+
+| Check | Result |
+|---|---|
+| `normalize_year.py 2023` | Exit 0. It matches the expected totals, the expected classification and the added labels |
+| Rows | All 20,127 City rows, once, then 10 journal rows. `ai-scripts/check_rows.py 2023` matched `working/` and `output/` to the workbook |
+| Published total | −1,036,817,808.94. After the entries, −0.03 |
+| Statement | Revenues 15,009,835,734.93 (810 rows), expenses 12,886,607,251.91 (18,877), surplus 2,123,228,483.02. Net internal transfers 2,123,228,482.99 (450). All match `2023.expected-totals.csv` to the cent |
+| Entries | J01 to J03 add 999,369,969.32, 12,004,002.04 and 25,443,837.55. Each program then comes to 0.00. J04 and J05 net to 0.00. The other programs together come to −0.03 |
+| Internal charges | 319,734,333.75 charged and the same recovered |
+| Offsets | 732,710,506.95 moves from revenue to lower expenses, and 156,987,240.16 from expenses to lower revenue. Whole rows move, so the surplus doesn't change |
+| Groups | Every revenue and expense row has one group, and no transfer has any |
+| Categories | All 16 reconcile to the cent |
+| `compare_rules.py 2023 2024 --pairs …` | No problems |
+| Workbook against the City's current download | Identical (sha256 `cbf8a9cd…14e1`). The City's copy is dated 2023-04-04 |
+| A second run | Identical files |
+| Other years | All 12 output files for 2024 to 2026 unchanged |
+| Source files | All 146 match `data/MANIFEST.sha256` |
+
+### Checks: against the budget book
+
+Thousands of dollars. All of these match to the nearest thousand.
+
+| What | Amounts | PDF page |
+|---|---|---:|
+| Total | 16,467,962 = 16,166,079 + 292,483 of special levies + 9,400 for the Toronto Atmospheric Fund | 106, 99 |
+| Surpluses | Water 999,370; Solid Waste 12,004; Parking 25,444 | 99 |
+| Capital from current | 344,720 gross, 150,000 revenue, 194,720 net. The gross is rows 217 and 218 together | 99, 101, 103 |
+| Debt charges and technology upkeep, net | 725,483 (704,186 + 21,297) | 99 |
+| Capital & Corporate Financing | Gross 1,204,853; revenue 284,650 | 101, 103 |
+| Non-Program Expenditures | Gross 673,065; revenue 220,675 | 101, 103 |
+| Non-Program Revenues | Gross 316,193; revenue 2,728,115 | 101, 103 |
+| Categories, without the rate programs, the levies and the Atmospheric Fund | Every line of the table | 106 |
+
+**Lines that differ inside programs whose totals match.** The page covers the first three.
+- **Debt charges:** the book has 838,836, and row 220 is 833,246. The other 5.6 million is probably in row 219.
+- **Land transfer tax:** the book is 3.7 million higher than the row.
+- **Tax write-offs:** 31.3 million in the rows, 30.5 million in the book.
+- **Row 5786, `Interest Income`:** $25 thousand more than the book's Tax Penalty Revenue, as in 2024 to 2026.
+
+### Checks: the page
+
+- **Figures:** a script works the figures out again from `output/` and the workbook, and compares them with the finished page. All 299 statements passed.
+- **PDF figures:** a second script looked for 99 of them on their cited pages, and found 98. The other was a wrong citation, below. I worked out the reserve fund table again from the forecast.
+- **Quotes and labels:** every quote is on its cited PDF page, and every label quoted as the City's is in the file.
+- **Numbers no script tested:** it lists them. They are mostly page numbers, headings and the PDF figures above. I read them by eye.
+- **Mistakes this caught, now fixed:**
+  - capital from current, where the page's parts didn't add up to the net because row 217 was left out
+  - two wrong page citations: debt interest paid, and the development charge draws for debt
+  - a claim that no note explains the Legal Services part of the parking tags table. The 2024 note does
+- **Links:** all open, except the page for agenda item 2023.MPB4.1. `secure.toronto.ca` refuses scripts (error 403), so someone should click it.
+
+### Findings for the planner
+
+I changed no mapping, and none looks wrong.
+
+1. **Corporate contributions.** The City's list (Appendix 3) has exactly $1,000,000 more going into reserves than rows 217, 219 and 5719 together. The likeliest reading is that its $1,994,000 for the police is in row 5719. It changes no figure.
+2. **Row 5796, `Sundry Revenue`, $41.4M.** The files don't say what it is. The budget book's casino revenue line is a lead, and the page says so. It stays revenue.
+3. **`CLAUDE.md`, Known problems, is out of date.** It says that the special levies explain the total for 2024 to 2026 and that the other years haven't been checked. 2023 is now explained too, by the levies and the Atmospheric Fund. `notes/known-data-problems.md` already says so. The brief covers only the status line, so I left it.
+
+**Decisions needed from Henrik:** none.
+
+**What the brief got wrong:** nothing that changes a result.
+
+**Departure:** the conversation was summarized when it grew too long, partway through checking the page. I ran the page checks again afterwards, on the finished page.
+
+### What the skill should learn
+
+These came up while writing the page. They aren't in the skill yet, because the brief limits what to add.
+
+- **Step 4:** compare the City's list of corporate *contributions* to reserves with the file too, not only its draws.
+- **Step 6:** when the book shows gross, revenue and net for a line, rebuild all three. A net that doesn't follow from the rows shows that a row is missing from the explanation.
+- **Step 8:** when a note leaves something open, read the next year's note on the same subject. It may say what the earlier one covered.
+- **Step 8:** check a PDF figure on the exact page cited, not just somewhere in the document. Two figures here were right and their page numbers were wrong.
+- **Step 8:** after a long session is summarized, run the page checks again on the finished page. Don't rely on the earlier result.
+
+### Model and usage
+
+Claude Opus 5.5 (`claude-opus-5-5`), from `ai-scripts/session_usage.py this`. No `/usage` percentage was taken.
+
+| Reading | Replies | New input | Cache written | Cache read | Output | Working time |
+|---|---:|---:|---:|---:|---:|---:|
+| Start, after reading the brief | 4 | 471 | 67,577 | 171,339 | 2,408 | 0 min |
+| End | 43 | 6,234 | 1,026,891 | 3,945,769 | 104,989 | 28 min |
+
+The last reading leaves out this Report's final edits, the commit and the message to the planner.
 
 ## Review
 

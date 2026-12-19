@@ -5,7 +5,7 @@ description: Turn one year of the City of Toronto's operating budget (working/{y
 
 # Prepare a budget year
 
-Method: Henrik Bechmann. Status: written from 2026, then tested on 2025 and 2024, and corrected after each (2026-12-19). The latest corrections haven't been tested on another year.
+Method: Henrik Bechmann. Status: written from 2026, then tested on 2025, 2024 and 2023, and corrected after each (2026-12-19). The latest corrections haven't been tested on another year.
 
 ## What this produces
 
@@ -28,7 +28,7 @@ It writes three proposals for Henrik to approve, and no code that applies them:
 - `mappings/{year}.classification.proposed.csv`: rules that give every published row an adjusted type
 - `mappings/{year}.groups.proposed.csv`: rules that sort revenues and expenses into the statement's groups
 
-Once Henrik approves, rename them without `.proposed` and record the approval in the brief. Use an approved year's files in `mappings/` (2024 to 2026) as the model for columns and wording. Their rules are a starting point, not an answer: test each one against the new year's rows before reusing it.
+Once Henrik approves, rename them without `.proposed` and record the approval in the brief. Use an approved year's files in `mappings/` (2023 to 2026) as the model for columns and wording. Their rules are a starting point, not an answer: test each one against the new year's rows before reusing it.
 
 ## Ground rules
 
@@ -57,17 +57,20 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 **Make sure they are the right ones.**
 - Compare the workbook's checksum with the City's current download ([the dataset page](https://open.toronto.ca/dataset/budget-operating-budget-program-summary-by-expenditure-category/)). If they differ, compare the rows and their order, and stop and ask which one to use.
 - Confirm from its first page that each PDF is the year you think it is.
-- List the year's documents that are missing, such as budget notes, and say which judgements depend on them. Ask before downloading any.
+- List the year's documents that are missing, such as budget notes, and say which judgements depend on them. Ask before downloading any. Before saying that a document doesn't exist, look on the agenda pages of other committees and meetings. In 2023 the reserve draws appendix, the reserve forecast and the parking tags note were on the Budget Committee's pages, not Council's.
 - Read council's decision on the budget for amendments made after the proposed budget. They often appear as round amounts in the corporate accounts. In 2024 they explained a $30.0M dividend.
 - Look for three more kinds of document in the council agenda items. In 2024 they explained most of the unnamed corporate rows:
   - The appendix to the staff budget report that lists corporate reserve draws by fund, in dollars.
   - The reserve forecast, which lists draws by fund and program, in thousands.
   - The operating variance report for the year ended December 31. Earlier reports in the year are partial, so cite one only for something that the year-end report doesn't say. Compare the year-end report's Budget column with the budget book, line by line. Where a corporate line fell and a program's line rose by about the same amount, the City probably moved that budget during the year, which can show what an unnamed row was for. In 2024, $250.0M left Other Corporate Revenues this way. Compare the revenue table too, to see whether other changes are mixed in. Put the comparison on the page, and mark the move as an inference unless the report states it. Say how many other budgets changed, and show the largest changes that don't fit the explanation. Two matching changes look like strong evidence until the reader learns that most budgets moved. Before saying that the report doesn't explain a change, read its appendix of budget adjustments.
 - Check whether a document describes the proposed budget or the approved one. A budget note can say that money isn't in the budget, and council can add it later.
+- Read the budget notes of each program that has a large unexplained row. In 2023 they explained a fall in recoveries and who pays the conservation authority. Say whether the notes describe the budget that staff recommended or the one that council approved, and never cite recommended figures for an approved total.
 
 Compare the working file with the City's workbook row by row: all seven labels, the amount, the row number, and no missing or extra rows. `ai-scripts/check_rows.py {year}` does this. Matching totals aren't enough, because two errors can cancel out.
 
 Confirm the row count and total. The year in the amount column's heading is not an amount. Check `notes/known-data-problems.md` for that year's defects, such as 2021's filler rows.
+
+**Compare the labels with an approved year's before reusing its rules.** Run `ai-scripts/compare_rules.py {year} {approved year}`, which also lists rules that match nothing. 2022 and 2023 write most commitment items differently: 495 of 2023's 688 aren't in 2024. `mappings/label-pairs.2022-2023.csv` pairs them, and `--pairs` takes that file. If another year needs pairs, match amounts to the cent in the same program, service and activity, and record how sure each pair is. Don't pair by spelling alone, because the closest spelling can be a different item (see `notes/known-data-problems.md`).
 
 ### 2. Balance it
 
@@ -86,7 +89,7 @@ Interest is an expense. Principal is an internal transfer. Back out the publishe
 
 For the ratio, use the best source there is, and round to a whole percent:
 
-1. **The budget year's own annual financial report, if it is out.** It converts the approved budget to the City's accounting basis, and lists the debt principal it takes out. Divide that by the published debt line. Check the result against the interest and principal the City actually paid that year. For 2025: 57% principal, 43% interest (2025 report, PDF pp. 12 and 58). For 2024: 58% and 42% (2024 report, PDF pp. 12 and 60).
+1. **The budget year's own annual financial report, if it is out.** It converts the approved budget to the City's accounting basis, and lists the debt principal it takes out. Divide that by the published debt line. Check the result against the interest and principal the City actually paid that year. For 2025: 57% principal, 43% interest (2025 report, PDF pp. 12 and 58). For 2024: 58% and 42% (2024 report, PDF pp. 12 and 60). For 2023: 59% and 41% (2023 report, PDF p. 73).
 2. **Otherwise, the long-term debt note in the previous year's report,** which schedules principal and interest for the coming year. For 2026: 58% principal, 42% interest. Use only the ratio, because the schedule's total doesn't match the budget line. Say that it may understate interest: for 2025 the schedule gave 40%, and the later report 43%.
    Check that the schedule lists interest. The 2023 report's lists principal only, so it gives no ratio.
 3. **If there is neither,** use 50/50 and say so.
@@ -99,6 +102,8 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 
 **Before any recovery rule, list the rows with an unexpected sign on both sides:** negative expenses and positive revenues. Give each large one its own rule, ahead of the general ones. In 2025, a general recovery rule would have turned a positive revenue row of $34.0M into an expense.
 
+**After applying the rules, list every row in the corporate programs that only a default rule caught.** Look above all at expenses in Non-Program Revenues and revenue in Non-Program Expenditures. No check fails when a row that needs its own rule falls into a default. In 2023 a $768,000 cost of collecting revenue did, because its label was new.
+
 **Look separately at the large rows that a general recovery rule catches,** above all in the corporate accounts. Stop and ask about one that has no match in the budget book. In 2024, for example, one corporate row labelled "Other Recoveries" is −$250.3M. To find out what such a row is:
 
 - **Compare it with its usual amount in other years.** If it is the usual amount plus a round number, look for the round number in the budget book's text, not only in its tables.
@@ -106,17 +111,20 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - **When a budget book line changes sharply, list the rows behind it in both years,** and explain the change row by row.
 - **Look for evidence the other way too,** and record it in the rule's reason.
 
+**Look for money that was expected, not confirmed.** Search the budget book and the staff report for "expect" and "confirm". The 2023 and 2024 budgets both balanced on money that the City only expected from other governments. Flag it as expected, and never say that a government approved it. If the label names one government and the text names two, give the amount its own line. In 2023, $932.8M labelled as provincial was COVID-19 support expected from both. Compare it with the year-end variance report, and tell the reader how much arrived.
+
 **Look for equal amounts with opposite signs inside a program.** Report the totals with and without them. In 2025, a positive Planning Act draw cancelled a negative grant and hid most of the draws.
 
 **Transfers**
 - Contributions to and from reserves, and contributions to capital.
 - The Parking dividend row. A dividend from any other City body is a transfer only if the revenue that pays it is in the file. Otherwise it is revenue. Find out which body declares it, because the row may name a different one, and say which.
-- Some reserve draws are outside money that only passes through a reserve fund, such as provincial gas tax. Compare provincial subsidies and reserve draws with the budget book's table. If one is short by what the other is over, look for that amount in the book, then split the row with a journal entry so that the outside money is revenue. If no row shows it separately, mark the choice of row as an inference.
+- Some reserve draws are outside money that only passes through a reserve fund, such as provincial gas tax. Look first at the staff report's appendix of corporate reserve draws (step 1). In 2023 its draws from the gas tax, sick leave and police sick pay funds equal one row to the dollar, so the split isn't an inference. Then compare provincial subsidies and reserve draws with the budget book's table. If one is short by what the other is over, look for that amount in the book, then split the row with a journal entry so that the outside money is revenue. If no row shows it separately and no list confirms it, mark the choice of row as an inference. The comparison shows nothing when the book itself counts the gas tax as a reserve draw (2023). Then look for a provincial line in the book's corporate revenue table, and compare the program's total.
 - Check every restricted reserve for outside money, not only the ones the book flags. Development charges are an example: the book itself counts them as reserve draws, so the comparison won't reveal them. Look at the labels of all reserve draws. Where a label names an outside source, ask whether to count it as revenue, however small it is, so that like amounts are treated alike. Say on the page what is left: draws whose labels don't name a source may also include outside money.
 - Read the budget book's reserve fund tables. Read their debt servicing lines as well as their operating withdrawals, and compare both with the draws in the file, starting with the ones whose labels name a source. Combinations of the book's lines may add up to a single row. In 2025, $45.6M of debt costs paid by the State of Good Repair fund and the book's corporate debt draw together equal one unnamed $199.5M draw. Publish a list of the restricted funds that no row names. They stay transfers. If the book has no table of withdrawals (2024), use the reserve forecast and the corporate appendix (step 1). If neither exists, say that the draws weren't checked.
-- Name the special levies (2025: $424.5M, 2026: $458.8M) in the reason of the rule that catches them. The City posts them beside the property tax, as contributions to reserves. They explain the whole difference between the file's revenues and the book's total.
+- A list of draws can include money that the approved file has already moved to the programs. Read the staff report's recommendations for such transfers before calling a difference unexplained. In 2023, $14.1M listed for the corporate accounts isn't in their rows, because the report moved it to the programs that use it.
+- Name the special levies (2023: $292.5M, 2024: $354.8M, 2025: $424.5M, 2026: $458.8M) in the reason of the rule that catches them. The City posts them beside the property tax, as contributions to reserves. They explain the difference between the file's revenues and the book's total, except for any program that the book leaves out (step 6).
 - Flag contributions for insurance, vehicles and sick leave as `operating set-aside`. They are transfers on paper but pay for running costs.
-- Don't rely on the City's label to find money for capital. Since 2024, capital from current has been labelled as a contribution to reserve funds.
+- Don't rely on the City's label to find money for capital. Since 2024, capital from current has been labelled as a contribution to reserve funds. Before that it was labelled `Contribution To Capital` (2023: $343.7M). So compare the two lines together across years, not each one.
 
 **Offsets.** Foreseeable recoveries and discounts reduce the related expense or revenue. The amount and sign stay the same; only the type changes.
 - Inter-divisional recoveries become negative expenses. They must net to zero city-wide against the charges. They don't net to zero within a program, so keep them visible there.
@@ -124,10 +132,11 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - Other recoveries and supplier discounts become negative expenses.
 - Fee rebates and refunds become negative revenue. So do tax write-offs, because that tax is never collected.
 - Look for equal amounts paid by one program and received by another, allowing a few cents' difference. An outside body that the City funds can be a program in the file, so a payment to it is counted twice. Confirm the payer in a City document, then offset the receipt against expenses. If the two amounts are close but not equal, trace the difference as described below. Offset it only if it is the same pair each year, and state the difference.
+- Look for City money inside a category of outside money. Check Other Subsidies for grants from the City to its own agencies, and read the agency's budget notes. In 2023 Exhibition Place's "municipal" grant of $969,110 is City funding in its notes, and the program has an expense of the same amount. List such rows on the page, and ask before treating them differently.
 - Look for `Cont From Current` and `Cont To Current` (`Contribution …` in 2022 and 2023). They suggest payments between City programs, so the same money may be counted as revenue and as an expense. Look for the other side, list the rows and their total on the page, and ask before treating them differently.
 - In the corporate accounts, some costs are listed among revenues and some revenue among expenditures. For each block, compare the budget book's gross and revenue tables (2026: PDF pp. 265 and 267), and look at every amount on the unexpected side:
   - **The test (Henrik, 2026-12-19):** offset an item only if it is a cost of raising that revenue, or a recovery of that expense. The heading the City lists it under doesn't decide this. Rebates, refunds, write-offs and supplier discounts follow the rules above. Say in each rule's reason how it passes.
-  - **Unexplained revenue inside Non-Program Expenditures lowers expenses** (Henrik, 2026-12-19). Two rows come up: `Fees, Svc Charges` (7.5M in 2024 and 2025, 3.1M in 2026) and `Sundry Revenue` (10.0M in 2022, 5.9M in 2023 to 2025). The files don't show what they recover, so this is a decision, not a finding. Disclose them as unexplained. The Tax Levy there stays revenue. Ask about any other row, or a much larger amount.
+  - **Unexplained revenue inside Non-Program Expenditures lowers expenses** (Henrik, 2026-12-19). Two rows come up: `Fees, Svc Charges` (`Fees, Service Charges` in 2022 and 2023; 7.5M in 2023 to 2025, 3.1M in 2026) and `Sundry Revenue` (10.0M in 2022, 5.9M in 2023 to 2025). The files don't show what they recover, so this is a decision, not a finding. Disclose them as unexplained. The Tax Levy there stays revenue. Ask about any other row, or a much larger amount.
   - Reserve movements stay transfers. Offsetting the draws would hide the use of reserves. Offsetting the contributions would look as if the tax had never been collected.
   - Money from outside stays revenue, even if it helps pay for a particular cost. In 2026, development charges listed beside debt charges are an example.
   - Leave inter-divisional charges alone. They already cancel city-wide, and offsetting them again would break that.
@@ -160,7 +169,7 @@ Sort every row that isn't a transfer into the statement's groups, using 2026's a
 - **Ask what the City's money buys.** Paying a supplier for a service to people is outsourcing. Giving money to people or organizations is a grant or transfer. If the label doesn't say who is paid, call it a judgement and say how the groups change if the reader disagrees.
 - **Look for the same kind of cost filed in two categories,** and put both in one group. In 2026 the City filed realty taxes under Service And Rent and payments in lieu of taxes under Other Expenditures.
 - **Use the same group in every year** when one year nets a recovery against a cost and another lists it as revenue. Put that rule ahead of the one for Offsets, and say how much it moves.
-- **Look for costs that were only relabelled.** For each group, list the labels that moved by more than 25% and $5 million from an approved year. Then look in the same program for a label that moved the other way. If the cost is the same, keep it in one group. In 2024, shelter hotel rent was probably filed under rentals.
+- **Look for costs that were only relabelled.** If the years spell their labels differently, pair the labels first (step 1). Otherwise nearly every label looks new. Then, for each group, list the labels that moved by more than 25% and $5 million from an approved year. Look in the same program for a label that moved the other way. If the cost is the same, keep it in one group. In 2024, shelter hotel rent was probably filed under rentals.
 - **Don't add a catch-all rule.** A row that matches nothing should stop the script, so that someone looks at it.
 - **Publish the share of each group whose purpose isn't known.** Do it for revenue groups as well as expense groups. In 2026, $616.4M of outsourcing (16.7%) was labelled only "Other Expenses", and $190.2M of all other revenue (16.6%) only "Sundry Revenue" or "Contrib - Other" and the like. Say when a group's total is after negative rows, and give the amount.
 - **List every negative label among the expenses,** with its rows and dollars, leaving out offsets and internal recoveries. Disclose the large ones together on the page, and say which ones the files don't explain. Don't wait to come across them one at a time. In 2026, five labels came to −$550.4M, and two of them went unnoticed until the fifth review or later.
@@ -191,9 +200,11 @@ Report the numbers, not just "passed".
 
 **Report category differences above rounding even when the total matches,** with the amount and the two categories. In 2024, about $10 thousand sat in a different category from the book's.
 
-**Compare large single rows with the budget book's lines, not only category totals.** A near match can show what a vague label means. In 2024 to 2026, the corporate `Interest Income` row is $25 thousand more than the book's Tax Penalty Revenue, so it is probably a charge on late taxes, not investment income.
+**If total revenues are over by more than the special levies,** look for a program that the book leaves out. In 2023 it was the Toronto Atmospheric Fund, $9.4M.
 
-**Before saying that the files don't show where an amount is,** compare the program's total with the book's total for the same group. If they match, every line in the book's group is inside that program, even when no row names it. In 2024 to 2026 this puts the cost of parking tags inside Non-Program Expenditures.
+**Compare large single rows with the budget book's lines, not only category totals.** A near match can show what a vague label means. In 2023 to 2026, the corporate `Interest Income` row is $25 thousand more than the book's Tax Penalty Revenue, so it is probably a charge on late taxes, not investment income.
+
+**Before saying that the files don't show where an amount is,** compare the program's total with the book's total for the same group. If they match, every line in the book's group is inside that program, even when no row names it. In 2023 to 2026 this puts the cost of parking tags inside Non-Program Expenditures.
 
 **Matching total revenues doesn't prove it either.** It can't reveal outside money labelled as a reserve draw. Only the category comparison can.
 

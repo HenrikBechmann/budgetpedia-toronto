@@ -145,7 +145,23 @@ See "Then, in order" in the carryforward section at the top.
 
 Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for diagnosis (drilling down), comparisons and timelines. Henrik isn't sure we'll get there, but it's something to aspire to, and it might inspire the City to provide the service itself. Henrik's very rough prototype from years ago is on [Data Studio](https://datastudio.google.com/u/0/reporting/9ab99198-d006-4ee3-b56a-352c3d9905cd/page/p_mtiztjgsoc). Nobody has looked at it for this project yet.
 
-The order: yearly statements in nominal dollars, then comparisons, then the dashboard.
+**The order** (Henrik, 2026-12-19):
+
+1. Yearly statements back to 2020, and to 2019 if the last source document for it turns up.
+2. A combined table of all the years, in nominal dollars.
+3. The same table adjusted for inflation, in 2026 dollars. The base year moves forward every year.
+4. A chart of table 3.
+5. Measures: a combined table per 100,000 population.
+6. Average direct cost per staff position.
+7. Then consider the dashboard: drilling down, comparisons and trend lines that the user chooses, each shown as graphs and numbers.
+
+After that, something similar for the audited statements. The `statement_base` column is there to keep the two apart.
+
+**What each step needs** (Claude's notes, 2026-12-19):
+
+- **Steps 2 to 5 work for the whole City without matching program names.** Step 6 by program, and most of step 7, need the names matched across years. Only 32 of the 88 names appear in all eight years.
+- **Step 2 needs notes where years aren't comparable,** such as between 2021 and 2022.
+- **Steps 3 and 5 need the 2026 price index and population,** which should come out in January 2027.
 
 ## Ideas, not ready for a brief
 
@@ -160,7 +176,7 @@ The order: yearly statements in nominal dollars, then comparisons, then the dash
 - **Comparisons across years, after the baseline** (Henrik, 2026-12-18). Adjust for inflation with Statistics Canada figures for Toronto, and show amounts per 100,000 population. Both need updating every year. Keep the nominal figures beside the adjusted ones. The Statistics Canada figures are saved (2026-12-19) in `data/summaries/toronto.price-index.csv` and `toronto.population.csv`.
   - **Population is for the City itself,** every July 1 from 2001 to 2025. Earlier years, from 1976, come from two archived tables for the same area. The tables don't join exactly: the newer one is 5% higher in 1986 and 0.3% lower in 2001. The 2022 to 2025 figures can still be revised.
   - **Prices are for the Toronto metropolitan area,** because Statistics Canada publishes no price index for the City alone. Say so wherever it's used.
-  - **Still to settle:** the base year, and what to use for 2026. Its population and yearly price index should come out in January 2027. The price index measures household costs, not the City's own costs, so the pages should say that too.
+  - **The base year is 2026** (Henrik, 2026-12-19). **Still to settle:** what to use until the 2026 figures are out. The 2026 population and yearly price index should come out in January 2027. The price index measures household costs, not the City's own costs, so the pages should say that too.
 - **Staffing measures for direct service costs** (Henrik, 2026-12-18). Source: Henrik's article, [A general performance metric for tracking City of Toronto staff operations](https://medium.com/@henrikbechmann/a-general-performance-metric-for-tracking-city-of-toronto-staff-operations-734f54922fb5), November 2021, read 2026-12-19 from the PDF in `data/articles/`. The council agenda items in `data/budget agendas/` give full-time equivalent staff, which could support measures such as direct service cost per position. [cbrief-013](cbrief-013-staff-positions.md) puts them in tables, finished 2026-12-19. Compare yearly totals, not the operating or capital columns, because the number of programs with a split changes every year. Next: match the 58 program rows whose names differ in their words from the detailed budget's, which needs Henrik's approval, and decide whether a measure counts capital positions. The City puts their cost in the operating budget and recovers it from capital projects (2023 budget book, PDF p. 150).
   - **The article's metric** is the support weighting: the direct costs that support staff, divided by the salaries and benefits of those staff. It was 27.87% for the whole City in 2021. It leaves out outsourced services, grants, financing, internal charges and corporate accounts. It needs dollars only. The article's table also shows positions, and salaries and benefits per position, which do need the name matches.
   - **Trial, 2026-12-19, not approved or published.** Direct service costs other than salaries and benefits, divided by salaries and benefits before recoveries from capital: 16.7% in 2024, 16.0% in 2025, 14.6% in 2026. These aren't comparable with 27.87%, because the article counts minor contracted services as support and our statement counts all of them as outsourcing. Fleet Services went from 144% to 97% in 2026, when its positions went from 211 to 410.2.

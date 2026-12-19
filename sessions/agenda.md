@@ -8,24 +8,25 @@ Last updated: 2026-12-19
 
 For the next daily planner session. Henrik plans to call it "Budgetpedia daily planner for Saturday December 19". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below.
 
-**Where things stand.** The 2026 statement's ten lines are built and reviewed (cbrief-001 to cbrief-004). The second level has approved rules but isn't in `output/` yet; that is cbrief-005, now queued. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
+**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished 2026-12-19). It hasn't been reviewed yet; cbrief-001 to cbrief-004 have. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
 **Waiting for Henrik**
 
 1. **Layout comments on the spreadsheet**, if Henrik has any after using it in Google Sheets.
+2. **Update the spreadsheet next?** It still shows cbrief-004's figures. The planner and the cbrief-005 session both suggest yes, after the review, so that it is rebuilt only once.
 
 **Settled since (Henrik)**
 
-- **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). It is in cbrief-005 as rule C19, and the brief is queued.
+- **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
-- **To do at the next rebuild:** put the name and both credits on the spreadsheet, and change "pro forma" to "pro forma normalized" in its title and file name, and to "normalized" in its sheet names, which need to be short. Do the same on the explanation page, through cbrief-005. Keep the notes that say which figures are estimates and that the work is a draft prepared with an AI assistant.
+- **To do at the next rebuild:** put the name and both credits on the spreadsheet, and change "pro forma" to "pro forma normalized" in its title and file name, and to "normalized" in its sheet names, which need to be short. The explanation page already has both (cbrief-005). Keep the notes that say which figures are estimates and that the work is a draft prepared with an AI assistant.
 - **Baseline first.** Get the yearly statements reasonably good in nominal dollars, before any comparisons.
 
 **Then, in order**
 
-1. Henrik says "run the next cbrief" in a new session, then has it reviewed in another.
-2. Point `scripts/export_products.py` at the groups in `mappings/`, rebuild the spreadsheet, and replace the Drive copy. Add a Google Sheets version; see Ideas.
+1. Henrik says "review the current cbrief" in a new session.
+2. Update `scripts/export_products.py`: read the groups from `mappings/`, add rule R20 and use the new reserve line names. The cbrief-005 session reports that it stops until then. Then rebuild the spreadsheet, and replace the Drive copy. Add a Google Sheets version; see Ideas.
 3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
 
 **Worth remembering**
@@ -46,7 +47,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
    - **Toronto Hydro: settled, no mapping change.** Henrik treats Toronto Hydro as an external organization (2026-12-18), so money each way crosses the circle. The current output already does this, in $ millions:
      - **Paid to Hydro: 25.0, an expense** (row 6069). It is almost certainly the City's yearly investment, "ongoing annual investments of $25 million from 2025 through 2034" (2025 financial report, PDF p. 52). The row doesn't name Hydro.
      - **Received from Hydro: 40.0, revenue.** The book's Dividend Income line (PDF p. 267) has no row of its own. Added to the book's Interest/Investment Earnings (210.0) it makes exactly 250.0, the amount of row 6079, `Investment Income`. The book doesn't name Hydro as the payer. The 2025 figures fit: the book budgeted 60.0, and Hydro paid the City 60 (2025 financial report, PDF p. 81).
-     - **To do:** the explanation page says the 25.0 recipient is unknown. Correct that, and say that investment income includes the 40.0 dividend.
+     - The explanation page now says this (cbrief-005).
    - **$41.3M of tax increment grants (TIEGs)** (row 6047). Are they an expense, or an offset against property tax? Henrik's 2021 model counts them as grants, an expense. Henrik's rule in question 2 points the same way. Claude suggests keeping that. The budget book lists $49.8M of tax rebates in all (PDF p. 265), but only the TIEGs have a workbook row.
 
 2. **Second level of the statement.** Henrik wants a design discussion before anything is built. Claude's proposal is to start from the resource allocation layout in [Henrik's 2021 budget model](../notes/2026-12-18-integrated-budget-model.md), with gross, offset and net side by side, and to add the functional and organizational groupings as separate columns later. To settle:
@@ -80,7 +81,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 7. **Budget notes: settled.** Copies of the five are in `data/budget notes/`, with checksums (Henrik, 2026-12-18).
 
-8. **Terms.** Henrik wants these agreed soon, and has agreed "detailed budget" and "operating surplus" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. Claude suggests that the script publish that table as a file in `output/`.
+8. **Terms.** Henrik wants these agreed soon, and has agreed "detailed budget" and "operating surplus" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. The table is published as `output/2026.by-category.csv` (cbrief-005).
 
 9. **Where the circle around the City goes: Toronto Community Housing (TCHC).** Henrik raised it (2026-12-18), recalling that the spreadsheets show only the City's grant. The files support that, in $ millions:
    - TCHC's full 2026 budget is 672.1: 329.9 from its own revenues and 342.2 from the City (book PDF p. 151).
@@ -90,17 +91,15 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
    For now, TCHC stays a grant. This follows from the scope above. The circle goes around the programs in the detailed budget, so the statement still reconciles to it. The explanation page says so and gives its full budget. A wider circle that matches the audited statements can come with the note 21 reconciliation; see Ideas.
 
-10. **From the cbrief-004 review** (2026-12-18). The figures are sound: all ten statement lines were recomputed from the City's file and match to the cent.
-   - **Planning Act money: settled.** It counts as revenue (Henrik, 2026-12-19).
-   - **Gap in the script's checks.** Wrong categories, offsets and a few other mapping errors get through without a warning. None is in the current files. The reviewer suggests a short brief before cbrief-005. The planner has put it first in cbrief-005 instead, because both change the same script, expected totals and page, and one review can cover them.
-   - **Page corrections:** four, listed in the Review. They are also in cbrief-005.
+10. **From the cbrief-004 review: settled.** The Planning Act money, the script's checks and the page corrections are all in cbrief-005, which is waiting for its own review.
 
 ## Next up
 
 Suggested order, not yet agreed:
 
-1. Run [cbrief-005](cbrief-005-statement-second-level-2026.md), then review it in a fresh session: the review fixes, the Planning Act rule, the second level, the category table and the explanation page. Everything in it is approved.
-2. Test the `prepare-budget-year` skill on 2025 in a fresh session.
+1. Review [cbrief-005](cbrief-005-statement-second-level-2026.md) in a fresh session.
+2. Update the formatted spreadsheet, if Henrik agrees.
+3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
 
 ## Where this is heading
 
@@ -117,6 +116,7 @@ The order: yearly statements in nominal dollars, then comparisons, then the dash
 - **Reconcile to the City's own converted budget.** Henrik pointed out that a note in the financial statements turns the approved budgets into a budget comparable with the actuals (2026-12-18, for another day). It is note 21 in the 2025 report (PDF p. 73; also pp. 10 to 12). It starts from the operating (17,034), capital (6,149) and non-levy (2,240) budgets and the consolidated entities (4,075), in $ millions, then adjusts expenses down by 11,319 to 18,179. Henrik's reading is that much of the capital budget ends up in operating. The note doesn't show how much: its capital adjustment (3,163) combines capitalized spending and amortization. Two figures already help:
   - **Debt interest estimate.** The note removes 552 of debt principal for 2025 (p. 12). That is 57% of the 2025 workbook's debt charges (968.5), which leaves 43% for interest. Our 2026 estimate is 42%. The 552 may not cover exactly the same debt.
   - **The 2025 gap.** Operating plus non-levy is 19,274 for both revenues and expenses. The 2025 workbook has the same revenues (19,273.6) but expenses of only 18,131.3. That supports the view that the workbook leaves out about 1,142 of expenses, as in 2026.
+- **Statements based on the audited accounts** (Henrik, 2026-12-19, reported by the cbrief-005 session). Henrik expects a later skill to start from the audited statements instead of the budgets. Every line of `output/2026.statement.csv` now has a `statement_base` column, "City of Toronto budgets", so the two can't be confused. Related to the note 21 item above.
 - **2025 and 2026 capital recoveries.** The City shows them as revenue in 2025 and as negative expenses in 2026. Henrik's view is that they should offset expenses in every year.
 - **Comparisons across years, after the baseline** (Henrik, 2026-12-18). Adjust for inflation with Statistics Canada figures for Toronto, and show amounts per 100,000 population. Both need updating every year. To settle then: which price index, which population series, and the base year. Keep the nominal figures beside the adjusted ones.
 - **Staffing measures for direct service costs** (Henrik, 2026-12-18). The council agenda items in `data/budget agendas/` give full-time equivalent staff, which could support measures such as direct service cost per position. Not yet checked: whether every year has them, and whether their programs match the detailed budget's.

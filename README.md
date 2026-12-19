@@ -45,7 +45,7 @@ The budget books, annual financial reports and council agenda items are PDFs, ab
 
 ## Using the figures
 
-These are approved budgets, not actual spending. Before comparing years or quoting totals, read "Known problems" in [CLAUDE.md](CLAUDE.md). In particular, the spreadsheet totals don't match the totals in the City's budget books. The reason is known for 2026, but the other years haven't been checked.
+These are approved budgets, not actual spending. Before comparing years or quoting totals, read "Known problems" in [CLAUDE.md](CLAUDE.md). In particular, the spreadsheet totals don't match the totals in the City's budget books. The reason is known for 2025 and 2026, but the other years haven't been checked.
 
 ## Licences and credit
 

@@ -97,9 +97,4 @@ Before writing anything, compare every row of `working/` with the City's workboo
 
 ## Review
 
-_(added by a fresh session)_
-
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
-- **Problems and follow-ups:**
+Reviewed together with cbrief-003 on 2026-12-18: see the [Review in cbrief-003](cbrief-003-corporate-offsets-2026.md#review).

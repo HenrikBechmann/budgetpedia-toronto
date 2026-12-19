@@ -99,9 +99,134 @@ Reasons and sources to record:
 
 ## Review
 
-_(added by a fresh session)_
+Covers cbrief-002 and cbrief-003. Added 2026-12-18 by a fresh Claude session, not a separate person. Nothing was fixed. Parking tags and the statement's second level are left out, as known future work.
 
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
-- **Problems and follow-ups:**
+### Verdict: the figures are sound, but not ready to publish yet
+
+There are no arithmetic or tracing errors. Every output row and total was reproduced from the City's workbook to the cent. What needs to change is mostly on the explanation page.
+
+**Before publishing:**
+
+1. **Correct a false statement on the page.** It says the $1,194.2M is assigned to debt, infrastructure "and adding to reserves". The page's own table shows reserves falling by $517.2M: $1,214.3M in and $1,731.5M out.
+2. **Disclose the $337.5M of capital recoveries** that lower expenses (item 1 below).
+3. **Fix or disclose the $6.0M counted twice** between Toronto Water and the Toronto and Region Conservation Authority (item 9).
+4. **Apply Henrik's two answers** on development charges (item 2) and the debt split (item 3). See below.
+
+### Henrik's answers, 2026-12-18
+
+Given in the review session, after the Review was written. None is applied yet.
+
+- **Conservation authority (item 9): approved.** "yes, approve the $6.0M offset and write the first brief". The figures for this and the development charges together are in [cbrief-004](cbrief-004-review-fixes-2026.md).
+- **Development charges (item 2): "yes".** Count the $53.7M as outside revenue. This needs a new rule placed before C01, matching revenue rows labelled `Cont Frm Dev Chg Rf`. Expected results, with nothing else changed:
+
+| | Now | After |
+|---|---:|---:|
+| New rule | – | 7 rows, −53,705,991.35 |
+| C01 | 110 rows, −1,823,093,700.57 | 103 rows, −1,769,387,709.22 |
+| Revenues | −16,932,525,831.44 | −16,986,231,822.79 |
+| Operating surplus | −1,194,159,798.38 | −1,247,865,789.73 |
+| From reserves | −1,731,493,700.57 | −1,677,787,709.22 |
+| Net internal transfers | 1,194,159,798.14 | 1,247,865,789.49 |
+
+  Expenses and the balance don't change. The budget book counts these charges as reserve draws, so the page's comparison with the book needs a line for them, as it has for the gas tax.
+- **Debt split (item 3): "agree".** Keep 42% interest for now, cite the budget book's chart (PDF p. 88) as a cross-check, and ask the City for the exact figures.
+- **The final product should be "legible".** This belongs with the formatted spreadsheet under "Problems and follow-ups".
+
+### Totals recomputed from the original files
+
+Own code, written before reading the script, the briefs or their reports.
+
+- **City rows:** 18,034, totalling −1,179,002,313.35. All match `output/` on row number, seven labels, amount and classification. No differences.
+- **Added rows:** all 10 journal lines match.
+- **Statement:** revenues −16,932,525,831.44; expenses 15,738,366,033.06; surplus −1,194,159,798.38; net transfers 1,194,159,798.14; balance −0.24. Every line matches.
+- **Reconciliation:** all 26 steps match, in amounts and row counts.
+- **Budget book:** program totals agree within $1 thousand. So do federal, provincial, reserve draw and debt totals. Every 2026 figure in `data/summaries/` is on the PDF page it cites.
+- **Checksums:** every file in `data/MANIFEST.sha256` passes.
+
+### Dropped rows, double counting, unexplained jumps
+
+No rows are dropped or repeated. One double count is confirmed by the City's budget notes (item 9) and another is likely (item 8).
+
+**Judgement items of 1% or more.** "Size" compares the amount with the $1,194.2M surplus, even where the surplus wouldn't change.
+
+| # | Item | $M | % of line | Size, % of surplus | Change in surplus |
+|---|---|---:|---|---:|---|
+| 1 | Capital recoveries netted from expenses | 337.5 | 2.1% of expenses | 28.3% | −337.5 if shown as a transfer |
+| 2 | Development charges treated as internal | 53.7 | 3.1% of reserve draws | 4.5% | +53.7 if counted as revenue |
+| 3 | Debt split uses a less direct source | about 23 | about 5% of interest | about 2% | about −23 |
+| 4 | Transportation contribution that matches a reserve deposit | 39.1 | 0.2% of revenues | 3.3% | −39.1 if internal |
+| 5 | FIFA contribution, payer not named | 32.2 | 0.2% of revenues | 2.7% | −32.2 if internal |
+| 6 | Transfer to boards listed under Dividend Income | 25.0 | 0.2% of expenses | 2.1% | None if offset |
+| 7 | Tax rebates to developers (TIEGs) kept as an expense | 41.3 | 0.3% of expenses | 3.5% | None if offset |
+| 8 | Property tax the City may pay itself | 52.9 | 0.3% of both sides | 4.4% | None if offset |
+
+1. **Capital recoveries.**
+   - *Files show:* `Contra-Cap-S&B` (142 rows, −$327.1M) and `Contra-Cap-Othr` (25 rows, −$10.4M) are negative expenses under D02. The book says capital positions are in the operating budget "with full recovery from capital projects" (PDF p. 250).
+   - *For netting:* the statement is meant to show the cost of operations. Staff time spent on capital projects isn't an operating cost, so removing it gives a truer figure.
+   - *Against:* money sent *to* capital is shown as a transfer, so a reader may expect money *from* capital to be shown the same way. The files also don't show that every recovery pays for capital work.
+   - *Recommendation:* keep netting, and disclose the amount and the reason on the page. Henrik's 2024 budget catalogue did the same, but Henrik says not to treat it as settled, so this rests on the reasons above.
+2. **Development charges.**
+   - *Files show:* seven rows labelled `Cont Frm Dev Chg Rf` (108, 3986, 4050, 6050, 6188, 14657, 15261) are reserve draws under C01. Developers pay these charges. The City's 2025 financial report records them as deferred revenue until used (PDF pp. 46 and 49).
+   - *Inference:* this is the same situation as the gas tax, which J05 moved to revenue.
+   - *Recommendation:* count them as revenue too. If not, the page should say why the gas tax is different.
+3. **Debt split.**
+   - *Files show:* J04's 42% interest share comes from a financial report schedule that includes Toronto Community Housing's debt. The 2026 budget book has a chart of the City's own debt charges (PDF p. 88, Figure 1a). Read by eye, 2026 is about $425M interest and $535M sinking fund, or about 44% interest.
+   - *Limits:* chart readings are approximate, and the chart covers only debt existing at the end of 2025.
+   - *Recommendation:* ask the City for the figures behind the chart and use that ratio. Until then, cite the chart as a cross-check. It supports the estimate to within about 2% of the surplus.
+4. **Transportation, row 17663 (`Contrib - Other`, −$39,084,220).**
+   - *Files show:* row 17632, in the same service, is a deposit to reserves of exactly the same amount.
+   - *Inference:* the money comes in and goes straight to a reserve. The payer isn't named.
+   - *Recommendation:* ask the City who pays. Add the match to the page, which now gives only the amount.
+5. **FIFA, row 683.** Already disclosed. Ask the City who pays.
+6. **Row 6069.** Left as an expense, as approved, and disclosed. The page could add that the book nets it against dividends: $40M less $25M is $15M (PDF pp. 263, 265 and 267).
+7. **TIEGs, row 6047.** cbrief-003 says "Not decided", but the page doesn't mention it. Waste rebates are offset against revenue and these aren't. Tax Increment Funding ($7.2M) and the heritage rebate ($1.25M) raise the same question. *Recommendation:* Henrik decides; disclose it until then.
+8. **Property tax and payments in lieu.**
+   - *Files show:* 27 expense rows across City programs. The largest are 14005 (Parking, $23.3M), 1616 (Corporate Real Estate, $11.0M), 16032 and 17083 (Water, $6.2M and $4.9M).
+   - *Inference:* much of this probably returns to the City as tax revenue. Some may go to landlords or the province.
+   - *Recommendation:* add it to the weak points.
+
+**Smaller items**
+
+9. **Conservation authority, counted twice: $6.0M** (0.04% of each side, no effect on the surplus). Water pays $6,033,616.74 (row 15253) and the authority records $6,033,616.76 (row 12110). Near-identical pairs appear in 2021, 2024 and 2025. The page wrongly includes this in the $80.0M whose payer "we can't see". *Recommendation:* offset it, with Henrik's approval.
+   - *Confirmed after the Review was written, when Henrik asked:* the authority's [2026 budget notes](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261780.pdf) (PDF p. 9) give "a total water revenue contribution of $6.034 million or 49.1%" of its operating budget, and attribute this year's increase to "contributions from Toronto Water". The notes are linked from agenda item 2026.MPB38.1 (PDF p. 21, item 62). They aren't in `data/`.
+   - The agenda links notes like these for other programs too. They may name other payers that the workbook doesn't, as in items 4 and 5.
+10. **Payments from boards and Parking:** $34.4M by my count (`Cont - Local Boards` $28.7M, `Trans Fr Parking` $5.7M without the dividend). The page says "about $35 million".
+11. **City programs' water bills:** $16.4M, probably also in water sales. No effect on the surplus.
+12. **Legal Services, row 5449:** $1.6M recovered from the province is offset by C08, though it is provincial money. No effect on the surplus.
+13. **Economic Development, rows 2894 and 2827:** $4,681,000 comes in as a contribution and goes to a reserve, the same pattern as item 4.
+
+### Mappings applied as approved
+
+**Yes, exactly.** J05, the wider C09, the J01 and J02 reasons, and C14 to C16 match the approvals, including Henrik's later answer on `Tax Levy` (row 6054). Rows 6061, 6069 and 6047 and the reserve movements were left alone as instructed.
+
+**Break tests**, each in its own scratch copy:
+
+- A clean copy reproduced all three files in `output/` byte for byte. A second run changed nothing.
+- **14 tests stopped the script with nothing written:** a changed program or activity label; two amounts that cancel; a dropped, repeated or swapped row; J01 or J05 off by a cent; an unapproved entry or rule; a wrong row count; an unknown type; a missing rule; and rules in the wrong order.
+- **9 tests got through.** None of these errors is in the current files.
+
+| Bad input the script accepted | Surplus, $M (correct: 1,194.2) |
+|---|---:|
+| J05 entered a second time as J06 | 1,285.8 |
+| $10M moved between two lines of J05 | 1,204.2 |
+| Debt principal (J04 line 3) marked as an expense | 603.7 |
+| Rule C01 marked as an expense | 3,017.3 |
+| Misspelled category, wrong year, wrong program, wrong category label, or invalid `is_offset` | Unchanged |
+
+*Recommendation:* store each year's approved statement totals and stop if the result differs. Also stop if two splits use the same source row, or if a journal line's year and labels don't match its source row. The zero balance can't catch any of these.
+
+### The explanation page
+
+The figures I compared with `output/` all match. So do the cited 2019 row and the cited pages of the budget book, the financial report and agenda item 2026.MPB38.1.
+
+- **Wrong:** the "adding to reserves" sentence. On the page's figures, the surplus plus a $517.2M net draw on reserves pays for $1,120.9M of capital and $590.4M of debt principal.
+- **Missing:** items 1, 2, 7, 8 and 9, the match in item 4, and the chart in item 3.
+- **Unclear:** the page shows the surplus as +1,194.2, but `2026.statement.csv` shows −1,194,159,798.38. Signs are explained only under "Check it yourself". Explain them beside the main table.
+- **Overstated:** the page says the script stops if an amount or label differs or the result doesn't balance. That is true for the City's rows, but not for mistakes in the added entries.
+
+### Problems and follow-ups
+
+- **Status notes to update:** the explanation page, `CLAUDE.md` and `sessions/README.md` still say these changes haven't been reviewed.
+- **What the skill should learn:** look for equal amounts paid by one program and received by another, and for outside money in every restricted reserve, not only the gas tax. Check that a plain-language sentence about a total agrees with the signs of its parts.
+- **Raised by Henrik during the review:** the `produced_on` column is noisy. Henrik wants a formatted spreadsheet with indented lines and underlined totals, and pointed to the 2024 budget catalogue for layout ideas. This needs its own brief, because it changes a `CLAUDE.md` rule and the script.
+- **Limits of this review:** it can't say who pays the unnamed contributions. Earlier years were checked only for the rows and patterns mentioned here. The 2024 catalogue was read in part, after the findings were formed. No finding or recommendation depends on it.

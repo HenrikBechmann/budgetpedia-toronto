@@ -65,6 +65,7 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - Contributions to and from reserves, and contributions to capital.
 - The Parking dividend row.
 - Some reserve draws are outside money that only passes through a reserve fund, such as provincial gas tax. Compare provincial subsidies and reserve draws with the budget book's table. If one is short by what the other is over, look for that amount in the book, then split the row with a journal entry so that the outside money is revenue. If no row shows it separately, mark the choice of row as an inference.
+- Check every restricted reserve for outside money, not only the ones the book flags. Development charges are an example: the book itself counts them as reserve draws, so the comparison won't reveal them. Look at the labels of all reserve draws.
 - Flag contributions for insurance, vehicles and sick leave as `operating set-aside`. They are transfers on paper but pay for running costs.
 - Don't rely on the City's label to find money for capital. Since 2024, capital from current has been labelled as a contribution to reserve funds.
 
@@ -73,11 +74,14 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - Recoveries from capital become negative expenses. The City does this itself in 2026 (`Contra-Cap` items). Earlier files show them as revenue under `Transfers From Capital` or `xTransfers From Capital`, so they need a rule.
 - Other recoveries and supplier discounts become negative expenses.
 - Fee rebates and refunds become negative revenue. So do tax write-offs, because that tax is never collected.
+- Look for equal amounts paid by one program and received by another, allowing a few cents' difference. An outside body that the City funds can be a program in the file, so a payment to it is counted twice. Confirm the payer in a City document, then offset the receipt against expenses.
 - In the corporate accounts, some costs are listed among revenues and some revenue among expenditures. For each block, compare the budget book's gross and revenue tables (2026: PDF pp. 265 and 267), and look at every amount on the unexpected side:
   - Reserve movements stay transfers. Offsetting the draws would hide the use of reserves.
   - Leave inter-divisional charges alone. They already cancel city-wide, and offsetting them again would break that.
   - Ask about the rest, with a recommendation. Costs of earning a revenue usually lower that revenue.
   - Look for pairs of rows whose cents match. One may pay for the other, so they may belong on the same side. Mark the link as an inference.
+
+If the file doesn't name who pays a large contribution or recovery, read that program's budget notes, which are linked from the budget's council agenda item. Search them for the exact amount in thousands. Record what they say and what they leave out. A likely payer is not a confirmed one.
 
 Check the labels on both sides. The City may already post an offset correctly, and it may change a label or a side between years.
 
@@ -106,9 +110,13 @@ Report the numbers, not just "passed".
 
 Show the short statement, what differs from the previous year, and each open question with a recommendation. Wait for approval before any code applies the entries.
 
+After approval, write `mappings/{year}.expected-totals.csv` from the approved figures, with 2026's file as the model. The script stops if the result differs from it. Never fill it in by copying the totals from a run that failed.
+
 ### 7. Explain it
 
 Once the approved entries are applied with `scripts/normalize_year.py`, write `docs/{year}-budget-restated.md` for outside readers, some of them skeptical. Use the 2026 page as the model. Take every figure from `output/`, and say plainly what is estimated, what is uncertain and what hasn't been reviewed.
+
+Check every sentence about the totals against the signs of their parts. For example, don't say that money is "added to reserves" if more is drawn out than put in. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
 
 ## Stop and ask when
 

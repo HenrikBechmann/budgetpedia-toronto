@@ -6,7 +6,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026 is normalized in `output/`. A separate Claude session, not a separate person, reviewed the version from cbrief-001. The changes in cbrief-002 and cbrief-003 haven't been reviewed yet. The `prepare-budget-year` skill is a draft, not yet tested on another year.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026 is normalized in `output/`. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-003. The changes in cbrief-004 haven't been reviewed yet. The `prepare-budget-year` skill is a draft, not yet tested on another year.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 
@@ -54,7 +54,7 @@ Each restated year gets a page in `docs/`, such as `docs/2026-budget-restated.md
 | `data/` | The City's original files | Nobody |
 | `data/summaries/` | Summary tables copied from the budget books (2026 so far): net, expenditures and revenues, in thousands of dollars | `scripts/export_summaries.py` only |
 | `working/` | One CSV per year: rows and labels exactly as published, plus year, source file, sheet and row number | `scripts/export_working.py` only |
-| `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source | Henrik, or Claude with Henrik's approval |
+| `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source. Also `{year}.expected-totals.csv`, the statement totals that the approved mappings should give | Henrik, or Claude with Henrik's approval |
 | `output/` | Normalized budgets by year, original and adjusted values side by side. Later, the combined dataset | Scripts only |
 
 Every file in `output/` ends with a `produced_on` column, the date that version was produced. It changes only when the contents change.
@@ -114,6 +114,10 @@ The books give these tax and rate supported totals, in $ billions: 13.47 (2019),
 The workbooks show provincial gas tax as a draw from a reserve fund. The budget books count it as provincial money. Only 2026 has been checked against its book: $91.6M (PDF p. 267, and p. 269, note 1), which entry J05 moves to revenue. No 2026 row shows it separately.
 
 In 2019–2024, Non-Program Revenues has a separate reserve fund draw of $91.6M to $92.5M, which is probably the gas tax. In 2025, as in 2026, no row of that size exists. None of those years has been checked against its book.
+
+### Development charges appear as a reserve fund draw
+
+The 2026 workbook shows $53.7M of development charges as a draw from a reserve fund (`Cont Frm Dev Chg Rf`, 7 rows). Rule C17 counts them as outside revenue. The budget book counts them as reserve draws, so add them back when comparing with it. The other years haven't been checked.
 
 ### Categories change
 

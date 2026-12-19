@@ -4,11 +4,20 @@ The second level sorts the statement's expenses and revenues into a few groups t
 
 **Status:** design notes, not an approved mapping. Nothing here has been built.
 
-**Figures:** 2026 approved budget, $ millions. They match `output/` as built by cbrief-002 and cbrief-003, which haven't been reviewed yet.
+**Figures:** 2026 approved budget, $ millions. They match `output/` as built by cbrief-004, which hasn't been reviewed yet.
 
 ## Guiding idea
 
 Henrik, 2026-12-18: the normalized budget is more an analytic exercise than an accounting one. People should have relatable concepts in mind.
+
+Henrik, 2026-12-18, on what the notes should achieve: readers of the detailed notes should be able to confirm for themselves that the result is reasonable. It is approximate, but it should be a fair and relatable expression of the budget, and closer to what the budget intends than the City's layout, which Henrik considers distorted.
+
+Henrik, 2026-12-18, on what to count: for an organization this large, the line that matters is a circle around the organization itself. Cash that crosses the circle is real revenue or cost. Tracking transfers between accounts inside it may suit a small internal project, but it doesn't represent the real world.
+
+- **The City's audited statements use the same idea.** They say that "All intercompany assets and liabilities and sources of financing and expenses have been eliminated" (2025 financial report, PDF p. 44). Their circle isn't identical to the workbook's list of programs.
+- **The City converts its own budget in much the same way.** For the financial statements, it restates the approved budget so that it "Does not recognize contributions to or withdrawals from reserves and discretionary reserve funds, receipt of proceeds from the issuance and principal repayments of long-term debt, and recovery of costs from internal programs" (2025 financial report, PDF p. 10). Those are the main changes made here. The City goes further: it also consolidates other agencies and corporations, and replaces capital spending with amortization.
+- **The circle isn't the only test** (Claude's note). Debt principal does cross it when lenders are repaid, but it reduces what the City owes, so it isn't a cost.
+- **Where the circle is still unsettled:** staff costs charged to capital projects (337.5), property tax that the City may pay itself (up to 52.9), and CreateTO's revenue from City clients (part of 16.3). The explanation page discloses all three.
 
 In practice (Claude's reading):
 - **The groups are judgements.** Choose the one a reader would expect, and say where the fit is loose.
@@ -28,6 +37,7 @@ In practice (Claude's reading):
 | 2026-12-18 | The remaining revenue lines are approved as listed below. |
 | 2026-12-18 | The vacant home tax is too small for its own line (about 0.6% of revenue). |
 | 2026-12-18 | Row 6087, which the City labels "Tax Levy", counts under other City taxes, not property tax. |
+| 2026-12-18 | Development charges ($53.7M) go in "Other" revenue, with a note, not on a line of their own. The line would be small, and it could mislead: it covers only the charges used in the operating budget, not those that pay for capital projects. |
 | 2026-12-18 | Row 6054, also labelled "Tax Levy", stays in revenue beside the tax write-offs. |
 | 2026-12-18 | The name "Grants and transfers" stays. People are used to it. |
 | 2026-12-18 | The default view is by inputs: where the money comes from and what it pays for. Functions such as mobility, utilities and health are outputs. They can be a separate view later. |
@@ -42,8 +52,8 @@ The groups are estimates. The City's categories weren't designed for this purpos
 | Outsourcing | The rest of Service And Rent 3,543.9, plus property assessment 51.1 | 3,594.9 |
 | Grants and transfers | Other Expenditures, without debt interest and property assessment, 2,217.9; motel and hotel rent 89.2; household stabilization 30.6 | 2,337.7 |
 | Debt interest | Estimated and added by this project | 427.6 |
-| Offsets | Recoveries 111.9, corporate fees 3.1, discounts 0.7 | −115.7 |
-| **Total** | | **15,738.4** |
+| Offsets | Recoveries 118.0, including Toronto Water's payment to the conservation authority 6.0; corporate fees 3.1; discounts 0.7 | −121.8 |
+| **Total** | | **15,732.3** |
 
 Internal charges (322.6) and internal recoveries cancel, so they aren't shown.
 
@@ -109,8 +119,8 @@ Shown as positive amounts.
 | Investment income | | 309.3 |
 | Fines and penalties | Includes penalties on late property tax | 192.7 |
 | Payments in lieu of tax | Paid by governments on tax-exempt property | 111.0 |
-| Other | | 256.7 |
-| **Total** | | **16,932.5** |
+| Other | Miscellaneous revenue 234.6; development charges 53.7; other subsidies 27.3; donations 5.8; less the costs of collecting taxes and earning investment income 17.0 | 304.4 |
+| **Total** | | **16,980.2** |
 
 Henrik set the first three lines and gave the land transfer tax its own. Claude drafted the rest, and Henrik approved them on 2026-12-18.
 
@@ -118,6 +128,7 @@ Henrik set the first three lines and gave the land transfer tax its own. Claude 
 
 - **Workbook row 6087 is labelled "Tax Levy" (105.1) but isn't the property tax levy.** It matches the budget book's Vacant Home Tax (95.0) plus Other Tax Revenues (10.1), PDF p. 267. It is counted under other City taxes (approved by Henrik, 2026-12-18).
 - **"Other" includes 25.5 of Police "Grants & Subsidies"** whose source the workbook doesn't name. It may be provincial or federal.
+- **"Other" also includes amounts whose payer isn't confirmed:** Transportation 39.1 (row 17663), FIFA World Cup 32.2 (row 683) and CreateTO 16.3 (row 1981). The [explanation page](../docs/2026-budget-restated.md) says what the City's budget notes show about each.
 
 ## Still open
 

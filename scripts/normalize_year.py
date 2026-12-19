@@ -6,6 +6,7 @@ Reads   working/{year}.operating-budget.csv      the City's rows, unchanged
         the City's workbook in data/             to confirm that those rows are unchanged
         mappings/{year}.journal-entries.csv      approved rows to add
         mappings/{year}.classification.csv       approved rules, first match wins
+        mappings/{year}.expected-totals.csv      the statement those mappings should produce
 Writes  output/{year}.normalized-budget.csv      City rows, then added rows, with adjusted columns
         output/{year}.statement.csv              revenues, expenses, transfers, balance
         output/{year}.reconciliation.csv         each step from the City's totals to the adjusted ones
@@ -13,6 +14,10 @@ Writes  output/{year}.normalized-budget.csv      City rows, then added rows, wit
 Decisions about a year belong in mappings/, never in this file. Expenses are
 positive and revenues negative, as in the City's files. If a check fails, the
 script stops and writes nothing.
+
+The balance can't show that a row is in the wrong place, so the statement must also
+match expected-totals.csv in every line. When approved mappings change, work out the
+new totals separately and update that file. Don't copy them from a failed run.
 
 Every output row ends with produced_on, the date this version of the figures was
 produced. Running the script again without changing the results keeps the date.
@@ -33,6 +38,8 @@ PUBLISHED_TYPE = {"Revenues": "revenue", "Expenses": "expense"}
 ADDED_COLUMNS = ["row_kind", "entry_id", "entry_line", "rule_id",
                  "adj_type", "adj_category", "is_offset", "flag"]
 ZERO = Decimal(0)
+LABELS = ["program", "service", "activity", "expense_revenue", "category", "sub_category",
+          "commitment_item"]
 TOLERANCE = Decimal(1)  # dollars; the City's own file has a few cents of rounding
 
 
@@ -95,10 +102,55 @@ def matches(rule, row):
                  or row["commitment_item"] in rule["match_commitment_item"].split(";")))
 
 
+def split_problems(entries, source):
+    """Split entries that don't agree with the City's row they replace, or share one."""
+    found, used = [], {}
+    for entry_id, lines in entries.items():
+        if all(x["kind"] != "split" for x in lines):
+            continue
+        numbers = {x["source_row"] for x in lines}
+        if len(numbers) != 1 or not numbers <= source.keys():
+            found.append(f"{entry_id} must name one source row, not {sorted(numbers)}")
+            continue
+        number = numbers.pop()
+        if number in used:
+            found.append(f"{entry_id} and {used[number]} both split row {number}")
+        used[number] = entry_id
+        for line in lines:
+            for label in LABELS:
+                added = label == "commitment_item" and line[label].startswith("(added)")
+                if line[label] != source[number][label] and not added:
+                    found.append(f"{entry_id}.{line['line']} {label} differs from row {number}")
+    return found
+
+
+def unknown_labels(journal, published):
+    """Journal lines whose category labels the City doesn't use together that year."""
+    labels = LABELS[3:]  # Expense/Revenue, category, sub-category, commitment item
+    used = {tuple(r[c] for c in labels) for r in published}
+    return [f"{x['entry_id']}.{x['line']} labels aren't used together in the City's file"
+            for x in journal if tuple(x[c] for c in labels) not in used
+            and not any(x[c].startswith("(added)") for c in labels)]
+
+
+def statement_problems(statement, expected):
+    """Lines of the statement that differ from the expected totals, in either direction."""
+    def lines(rows):
+        return {(r["section"], r["item"]): (Decimal(r["amount"]), int(r["rows"])) for r in rows}
+    actual, wanted = lines(statement), lines(expected)
+    found = [f"{key[1]}: {actual.get(key, 'missing')}, expected {wanted.get(key, 'no such line')}"
+             for key in dict.fromkeys([*actual, *wanted]) if actual.get(key) != wanted.get(key)]
+    return found + (["a line is repeated"] if len(expected) != len(wanted) else [])
+
+
 def main(year):
     published, columns = read(ROOT / "working" / f"{year}.operating-budget.csv")
     journal, _ = read(ROOT / "mappings" / f"{year}.journal-entries.csv")
     rules, _ = read(ROOT / "mappings" / f"{year}.classification.csv")
+    totals_file = ROOT / "mappings" / f"{year}.expected-totals.csv"
+    if not totals_file.exists():
+        sys.exit(f"Stopped: {totals_file.name} is missing from mappings/. Nothing was written.")
+    expected, _ = read(totals_file)
 
     failures = []
 
@@ -113,9 +165,11 @@ def main(year):
     if found:
         sys.exit("\n".join(["", *found[:10], f"Stopped: {len(found):,} difference(s) from the workbook. "
                             "Nothing was written."]))
-    check(all(x["status"].startswith("approved") for x in journal + rules),
-          "every journal line and rule is approved")
+    check(all(x["status"].startswith("approved") for x in journal + rules + expected),
+          "every journal line, rule and expected total is approved")
     check(all(x["adj_type"] in TYPES for x in journal + rules), "every adjusted type is known")
+    check(all(x["is_offset"] in ("yes", "no") for x in rules), "every is_offset is yes or no")
+    check(all(x["year"] == year for x in journal), f"every journal line is for {year}")
     check(all(r["expense_revenue"] in PUBLISHED_TYPE for r in published),
           "every published row is Revenues or Expenses")
 
@@ -152,6 +206,10 @@ def main(year):
                              "entry_line": line["line"], "rule_id": "",
                              "adj_type": line["adj_type"], "adj_category": line["adj_category"],
                              "is_offset": "no", "flag": ""})
+    found = split_problems(entries, source)
+    check(not found, "; ".join(["every split matches the one City row it replaces", *found]))
+    found = unknown_labels(journal, published)
+    check(not found, "; ".join(["every journal line uses the City's labels, or is marked (added)", *found]))
     for entry_id, lines in entries.items():
         kind = lines[0]["kind"]
         if kind == "split":
@@ -167,8 +225,6 @@ def main(year):
 
     balance = total(output)
     check(abs(balance) <= TOLERANCE, f"final balance {balance:,.2f} is within ${TOLERANCE} of zero")
-    if failures:
-        sys.exit(f"\nStopped: {len(failures)} check(s) failed. Nothing was written.")
 
     # Statement
     of_type = {t: [r for r in output if r["adj_type"] == t] for t in TYPES}
@@ -185,6 +241,10 @@ def main(year):
         add("Internal transfers", name, (r for r in of_type["transfer"] if r["adj_category"] == name))
     add("Internal transfers", "Net internal transfers", of_type["transfer"])
     add("Balance", "Balance", output)
+    found = statement_problems(statement, expected)
+    check(not found, "; ".join(["every line of the statement matches the expected totals", *found]))
+    if failures:
+        sys.exit(f"\nStopped: {len(failures)} check(s) failed. Nothing was written.")
 
     # Reconciliation: how each rule and entry moves the City's totals to the adjusted ones
     steps = []

@@ -48,6 +48,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [pbrief-002](pbrief-002-test-skill-on-2025.md) | Test the prepare-budget-year skill on 2025 | queued. Better after the cbrief-007 review |
 
 ## Done
 

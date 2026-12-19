@@ -8,11 +8,11 @@ Last updated: 2026-12-19
 
 For the next daily planner session. Henrik plans to call it "Budgetpedia daily planner for Saturday December 19". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below.
 
-**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. None changes a figure or a group. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
+**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. They are fixed in cbrief-007 (2026-12-19), with no change to a figure or a group. The planner checked cbrief-007 against its brief and the files, but no fresh session has reviewed it yet. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
 **Waiting for Henrik**
 
-Nothing.
+- Remove the old Google Sheets version, `2026.pro-forma-statement`, from the Products folder. Drive won't let Claude remove it.
 
 **Settled since (Henrik)**
 
@@ -23,7 +23,7 @@ Nothing.
 - **Hotel rent ($89.2M) moves from Grants and transfers to Outsourcing** (2026-12-19), beside the per diems. This replaces the decision of 2026-12-18. The City buys the rooms. Household stabilization stays in Grants and transfers. Added to cbrief-006, and tested in a scratch copy.
 - **The $41.3M of developer tax grants (TIEGs) stay an expense** (2026-12-19). No mapping change. See question 1 below.
 - **The test for corporate offsets** (2026-12-19): offset an item only if it is a cost of raising that revenue, or a recovery of that expense. The heading the City lists it under doesn't decide this. Henrik asked about the revenue lines on the budget book's expenditure page (PDF p. 265, $261.3M) and the expenditure lines on its revenue page (p. 267, $550.6M). By this test, $53.3M and $3.4M are offsets, as the mappings already have them, so nothing changes. Added to the skill.
-- **The formatted spreadsheet is rebuilt from cbrief-006** (2026-12-19): `data/products/2026.pro-forma-normalized-statement.ods`. It replaces `2026.pro-forma-statement.ods` and has the new name, both credits and wider headings. The copy on Drive is still the old one. Henrik sees the new file before it is replaced.
+- **The formatted spreadsheet is rebuilt from cbrief-006** (2026-12-19): `data/products/2026.pro-forma-normalized-statement.ods`. It replaces `2026.pro-forma-statement.ods` and has the new name, both credits and wider headings. Rebuilt again after cbrief-007, and the copy in the public Products folder was replaced the same day: [the `.ods`](https://drive.google.com/file/d/1FzHYTILxFjcfmqXqICOndkHLvjC2yCGl/view) and [a Google Sheets version](https://docs.google.com/spreadsheets/d/1CvnvrBMT0LudzFfX0aMjro1syvYeobH4uMFk_nEd9gY/edit). Both have new links. The Google version matches the original in every cell, apart from 47 that Google rounds to 10 digits. The old `.ods` is in Drive's trash for 30 days.
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
@@ -33,9 +33,17 @@ Nothing.
 
 **Then, in order**
 
-1. Run [cbrief-007](cbrief-007-review-fixes-2026.md), which is approved and queued (Henrik, 2026-12-19). It makes the cbrief-006 review's five fixes. No figure changes.
-2. Update the review wording in the spreadsheet, rebuild it, and replace the Drive copy. Henrik approved the replacement on 2026-12-19, for after the review. Upload the `.ods` and a Google Sheets version, check both, then move the old `.ods` to the trash. Drive won't let Claude remove the old Google Sheets version, so Henrik does that. The new files will have new links.
-3. Write a planning brief for testing the `prepare-budget-year` skill on 2025, and queue it without running it. Henrik approved this on 2026-12-19, for after the review is settled. The test produces proposed mappings and questions, not a finished statement. It runs in a fresh session.
+1. Review [cbrief-007](cbrief-007-review-fixes-2026.md) in a fresh session. It changed the skill, the script's checks and the explanation page.
+2. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in another fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. Ask Henrik for a usage reading first.
+3. Compare its proposals with the list below, bring Henrik the questions, then correct the skill.
+
+**For the planner: what we already knew about 2025.** pbrief-002 tells its session not to read this page until its proposals are written. Check whether it found these:
+
+- `xTransfers From Capital` ($308.6M) is posted as revenue. It should offset expenses, as in 2026.
+- The provincial gas tax has no row of its own.
+- We have no 2025 budget notes. The only copies are for 2026.
+- The debt and gap figures under "Reconcile to the City's own converted budget", in Ideas.
+- The 2025 budgeted dividend from Toronto Hydro ($60.0M), in question 1.
 
 **Worth remembering**
 
@@ -113,10 +121,10 @@ The order: yearly statements in nominal dollars, then comparisons, then the dash
 
 ## Ideas, not ready for a brief
 
-- **A formatted spreadsheet of the restated budget.** Henrik wants plain names, indented groups, underlined totals, a notes column, and the title, sources and date at the top, and to drop the `produced_on` column because it's noisy (2026-12-18). Henrik pointed to the 2024 budget catalogue for layout ideas. A first version for 2026 is built: `scripts/export_products.py` writes `data/products/2026.pro-forma-statement.ods`, and Henrik has a copy in the Budgetpedia Products folder on Google Drive (2026-12-18). Henrik is happy with the layout (2026-12-19). After cbrief-006, change the script to read the groups from `mappings/` instead of the brief, rebuild, and replace the Drive copy. Henrik will mostly read it in Google Sheets, so also upload a Google Sheets version with each rebuild, without overwriting a copy that Henrik has edited or commented on.
+- **A formatted spreadsheet of the restated budget.** Henrik wants plain names, indented groups, underlined totals, a notes column, and the title, sources and date at the top, and to drop the `produced_on` column because it's noisy (2026-12-18). Henrik pointed to the 2024 budget catalogue for layout ideas. Built for 2026: `scripts/export_products.py` writes `data/products/2026.pro-forma-normalized-statement.ods`, and Henrik is happy with the layout (2026-12-19). The copies on Drive are current; their links are in the carryforward section. Henrik will mostly read it in Google Sheets, so upload a Google Sheets version with each rebuild, without overwriting a copy that Henrik has edited or commented on. Two things for later: the script works only for 2026, and the heading row on the Rows sheet could be frozen so that it stays in view.
 - **A view by function (outputs).** Mobility, utilities, health and so on, as a second way to see the same totals. May the row assignments in Henrik's 2021 spreadsheet be the starting point? They are later than the original Budgetpedia site and Henrik's own, but would need approval for 2026.
 - **Parking tags.** Show the full cost and revenue together. Start with item 67 of 2026.MPB38.1 (PDF p. 23) and Parking Tag Operations (p. 25). Both list 394 positions, so they probably overlap.
-- **Other years against their budget books.** Only 2026 is reconciled. The 2026 summary tables are in `data/summaries/`; the other years' aren't extracted yet. Henrik may be able to find the City's original spreadsheets for them.
+- **Other years against their budget books.** Only 2026 is reconciled. The 2026 summary tables are in `data/summaries/`; the other years' aren't extracted yet. `scripts/export_summaries.py` stops on 2025, because some printed totals don't match the lines that it reads, mostly the corporate accounts' expenditures. Find out whether the book or the script is at fault. Henrik may be able to find the City's original spreadsheets for them.
 - **Reconcile to the City's own converted budget.** Henrik pointed out that a note in the financial statements turns the approved budgets into a budget comparable with the actuals (2026-12-18, for another day). It is note 21 in the 2025 report (PDF p. 73; also pp. 10 to 12). It starts from the operating (17,034), capital (6,149) and non-levy (2,240) budgets and the consolidated entities (4,075), in $ millions, then adjusts expenses down by 11,319 to 18,179. Henrik's reading is that much of the capital budget ends up in operating. The note doesn't show how much: its capital adjustment (3,163) combines capitalized spending and amortization. Two figures already help:
   - **Debt interest estimate.** The note removes 552 of debt principal for 2025 (p. 12). That is 57% of the 2025 workbook's debt charges (968.5), which leaves 43% for interest. Our 2026 estimate is 42%. The 552 may not cover exactly the same debt.
   - **The 2025 gap.** Operating plus non-levy is 19,274 for both revenues and expenses. The 2025 workbook has the same revenues (19,273.6) but expenses of only 18,131.3. That supports the view that the workbook leaves out about 1,142 of expenses, as in 2026.

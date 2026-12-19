@@ -154,4 +154,59 @@ Run on 2026-12-19. All six parts are in the files. Only words changed: no figure
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
+
+**Result:** the work is sound. Nothing in the statements changed, and every figure, row number and page citation that I checked is right. One sentence about row 5218 on the 2024 page is misleading (follow-up 1). Follow-up 2 is optional, and would make the parking tags section stronger. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match. I read the rows from the City's workbooks with my own code, and the other figures from the cited PDF pages. I read the tables in Briefing Note 9 as pictures.
+
+  | Parking tags, 2024 | $ thousands |
+  |---|---:|
+  | Unit (agenda item, PDF p. 21) | 52,839.3 |
+  | Payments to the Province (row 5183) | 10,500.6 |
+  | Costs | 63,339.9 (the book: 63,340) |
+  | Revenue (Briefing Note 4, PDF p. 4) | 122,705.7 (the book: 122,706) |
+  | Revenue less costs | 59,365.8 |
+  | Support (5,093.5 + 1,659.4 + 4,880.4, less 0.1 of rounding) | 11,633.2 |
+  | Revenue less costs and support | 47,732.6 |
+
+  - The evidence for row 5218 matches its sources: both net budgets before and after, the shelter division's revenue budget, and the $262 million and $192 million in the financial report.
+  - The "From Current" and "To Current" rows match in all eight years, in number, row and amount.
+- **Dropped rows, double counting, unexplained jumps:** none. The table keeps the support costs out of the total, and warns against subtracting its figures from the statement.
+- **Mappings applied as approved:** the commit (5243fb2) changes three mapping fields: C21 `source` (2024), and R13 `reason` (2024 and 2025). I rebuilt 2024, 2025 and 2026 in scratch copies, with the old output in place and from an empty `output/`. Every file is identical to the current one.
+- **Files that mustn't change:** all 140 files in the checksum list match (four were added after the Report's count of 136). The three published spreadsheets match `revisions.csv`.
+- **The pages:**
+  - No figure that was there before is lost. No internal or project link is broken. Four of the toronto.ca PDFs download, and are identical to our copies.
+  - "We found no row" for some of the unit's amounts holds. I searched the 2024 workbook for them again.
+  - No page still says that nothing in the files shows where the salaries are, or that nobody has reviewed the 2024 work.
+- **The skill:** all the lessons from part 6 are there, as general rules.
+- **The Report:** its results agree with mine wherever I checked the same thing. Its question, about penalties for late property tax in 2026, was settled after the brief (a5921ef). I read that change too: its figures are right.
+- **Not checked:** the two `secure.toronto.ca` links, and the figures for City boards that the cbrief-011 review had already covered.
+
+**Problems and follow-ups**
+
+**1. The 2024 page says of the year-end report: "Two of those budgets aren't the approved ones." Most of them aren't.** I compared the net budgets of 38 tax-supported programs, all the large ones, with the detailed budget (PDF pp. 12 and 13). 35 differ by more than $1 thousand. The total, $5,303.9 million, is the same in both. The largest changes are:
+
+| Net budget, $ thousands | As approved | In the year-end report | Change |
+|---|---:|---:|---:|
+| Other Corporate Revenues (a line of Non-Program Revenues) | −589,794 | −339,794 | 250,000 |
+| Toronto Shelter and Support Services | 488,956 | 241,178 | −247,778 |
+| Other Corporate Expenditures (a line of Non-Program Expenditures) | 148,289 | −39,959 | −188,248 |
+| TTC Conventional | 1,075,600 | 1,143,319 | 67,719 |
+| Toronto Police Service | 1,173,915 | 1,235,315 | 61,400 |
+| Fire Services | 518,031 | 539,305 | 21,274 |
+
+- A skeptical reader who opens the report will see the other changes, and may think that we picked two.
+- The inference still stands. Other Corporate Revenues is the only Non-Program Revenues line whose net budget changed, and it changed by exactly $250 million. The shelter division is the only program outside the corporate accounts with a drop of that size.
+- *Suggested fix:* replace the sentence with: "Most programs' budgets changed during the year, while the total stayed the same. Two of the largest changes nearly match." After the table, add: "The other large drop, $188.2 million, is in Other Corporate Expenditures. The report doesn't link it to any other change."
+- C21's `source` doesn't make the claim, so no mapping needs to change.
+
+**2. Optional: the City published the 2024 parking tags result itself, and the page doesn't say so.** Table 4 of Briefing Note 9 (PDF p. 3, a picture) has a column for the 2024 budget: costs with support of 74,973.1, revenue of 122,705.7, and a result of 47,732.5. That is our table's last line, within rounding.
+- It is also the best evidence for leaving out Briefing Note 4's support figure: a year later, the City's own total for 2024 no longer used it.
+- *Suggested fix:* add to the first bullet under the table: "That note's own result for 2024 is $47.7 million, the same as ours (PDF p. 3)."
+
+**Question for Henrik**
+
+1. **Make both changes on the 2024 page?** *Recommendation:* yes, in the next brief that edits the page. Only words change: no figure or mapping.
+
+**What the skill should learn:** step 1 already says to compare the year-end report's budgets line by line. Add that the page must say how many other budgets changed, and show the largest ones that don't fit.

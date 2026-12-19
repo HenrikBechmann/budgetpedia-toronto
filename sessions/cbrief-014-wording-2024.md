@@ -1,20 +1,20 @@
 ---
-title: Wording fixes from the cbrief-011 review, and the parking tags table for 2024
+title: Wording fixes from the cbrief-011 and cbrief-012 reviews, and the parking tags table for 2024
 status: queued
 written: 2026-12-19
 written_at: 73f002e
 depends_on: none
 ---
 
-# cbrief-014: Wording fixes from the cbrief-011 review, and the parking tags table for 2024
+# cbrief-014: Wording fixes from the cbrief-011 and cbrief-012 reviews, and the parking tags table for 2024
 
 ## Brief
 
-**Goal:** the 2024 page has its best evidence for row 5218, a parking tags table and the right review status. All three pages mention the small payments between City programs. Two mapping reasons and the skill are up to date. **No figure in the statements changes.**
+**Goal:** the 2024 page has its best evidence for row 5218, a parking tags table and the right review status. All three pages mention the small payments between City programs, and the parking sections for 2025 and 2026 are corrected. Two mapping reasons and the skill are up to date. **No figure in the statements changes.**
 
-**Approval:** Henrik approved all of this on 2026-12-19, in the planner session, including the new wording for rules C21 and R13. Only the `reason` and `source` text of those rules may change.
+**Approval:** Henrik approved all of this on 2026-12-19, in the planner session, including the new wording for rules C21 and R13, and the three fixes from the cbrief-012 review. Only the `reason` and `source` text of those rules may change.
 
-**Inputs:** the Review in [cbrief-011](cbrief-011-restate-2024.md), the Report in [cbrief-012](cbrief-012-parking-tags-table.md), the three pages in `docs/`, and the City documents cited below. Check every figure here against its source. Amounts are in thousands of dollars unless marked.
+**Inputs:** the Review in [cbrief-011](cbrief-011-restate-2024.md), the Report and Review in [cbrief-012](cbrief-012-parking-tags-table.md), the three pages in `docs/`, and the City documents cited below. Check every figure here against its source. Amounts are in thousands of dollars unless marked.
 
 ### 1. Parking tags on the 2024 page
 
@@ -35,6 +35,21 @@ Add "Parking tags as a whole" in the same place and style as on the 2025 page, w
 - **The unit's own revenue** is 1,498.4, so tags bring in about 121,207.3. Check this against the 2025 note's 2024 column.
 - **The `Fines` row** in the corporate accounts is row 5213, $102,458,897.26. For 2024 it is smaller than the parking revenue. The 2026 and 2025 pages say that the files don't explain the difference; check whether that holds here.
 - **Rows that can be matched.** We found no row for the capital contribution of 2,268.4 in a quick search. Look again, and say what you find. The Office of the Controller has a service named `RS-Parking Ticket` (rows 6068 to 6119), and a second one that combines parking tickets with property tax and utility accounts. The support figure already covers ticket processing, so don't add them.
+
+**Where the unit's salaries are (all three pages).** The 2025 and 2026 pages say that nothing in the files shows this, which is wrong. Don't copy that sentence to the 2024 page, and correct it on the other two. The budget book lists "Parking Tag Enforcement & Operations Exp" as one line of its Non-Program Expenditures total, and that total equals the gross expenses of the same program in the detailed budget:
+
+| Year | Book's total | Of which parking | Detailed budget |
+|---|---:|---:|---:|
+| 2024 | 836,503 (PDF p. 107) | 63,340 | 836,502.7 |
+| 2025 | 740,516 (PDF p. 105) | 70,359 | 740,516.3 |
+| 2026 | 541,240 (PDF p. 265) | 76,594 | 541,240.0 |
+
+Suggested wording, for the end of "Why this is only a table": "The budget book's total for Non-Program Expenditures includes the cost of parking tags, and it matches the detailed budget's total for that program. So the salaries are in that program, but the file doesn't show which rows hold them."
+
+**Two more corrections on the 2026 page:**
+
+- It says that the revenue in the table includes $1.4 million drawn from reserves. No 2026 document says that the $155.6 million includes the unit's own revenue. Say that it probably includes the unit's own $2.3 million, as it did in 2025, and that $1.4 million of that is drawn from reserves.
+- It gives the 2025 support figure, $14.4 million, without its main caveat. Add a sentence: the figure is too high for parking alone, because the Legal Services part also covers disputes over red light and speed camera penalties (Briefing Note 9, PDF p. 3).
 
 ### 2. Row 5218 ($250.3 million) on the 2024 page and in rule C21
 
@@ -85,6 +100,7 @@ Add these to `.claude/skills/prepare-budget-year/SKILL.md`, as general rules. Me
 6. Compare the budget in the year-end variance report with the approved one. A change can show what an unexplained corporate row was for. (The skill already mentions this; check that it's enough.)
 7. Look for "Cont From Current" and "Cont To Current", which suggest payments between City programs.
 8. When an activity's money is spread over several programs, a small table beside the statement can show it without changing a mapping. Use the City's own totals, say what they include that the statement treats differently, and list the rows that can and can't be matched. Check whether "revenue" includes draws from reserves.
+9. Before saying that the files don't show where an amount is, compare the program's total with the budget book's total for the same group. If they match, every line in the book's group is inside that program, even when no row names it.
 
 **Checks**
 

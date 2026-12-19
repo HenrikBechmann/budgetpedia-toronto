@@ -61,8 +61,8 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 **Then, in order**
 
 1. [cbrief-011](cbrief-011-restate-2024.md), the 2024 output and its page, is reviewed (2026-12-19). The work is sound and no figure is wrong. [cbrief-014](cbrief-014-wording-2024.md) has its wording fixes and is ready to run.
-   [cbrief-013](cbrief-013-staff-positions.md), the staff positions tables, is ready to run.
-   [cbrief-012](cbrief-012-parking-tags-table.md), the parking tags table for the 2026 and 2025 pages, is finished (2026-12-19). The planner checked its rows, totals and the published files, and found no problem. It still needs a review in a fresh session.
+   [cbrief-013](cbrief-013-staff-positions.md), the staff positions tables, is running.
+   [cbrief-012](cbrief-012-parking-tags-table.md), the parking tags table for the 2026 and 2025 pages, is finished and reviewed (2026-12-19). Every figure is right. Henrik approved its three wording fixes and its skill lesson the same day, and they are now in cbrief-014.
 2. [cbrief-010](cbrief-010-spreadsheet-checks.md) is finished and reviewed (2026-12-19). The work is sound, and no figure changed. Its new wording waits for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
 3. After cbrief-014, write a brief for the 2024 spreadsheet. State the two principles in the spreadsheets' notes at the same time. Include the three follow-ups from the cbrief-010 review: the checksum of the reviewed file, listing a revision before editing the wording for the next one, and the gaps in the typed-amount check.
 4. Before 2023, write a small kept tool in `ai-scripts/` that compares each rule's rows and dollars with an approved year's, and lists labels that moved. Both planning sessions wrote a throwaway version.

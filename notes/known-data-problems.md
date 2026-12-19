@@ -10,17 +10,19 @@ What we have found in the detailed budgets for 2019 to 2026, with the amounts, r
 | Revenues | 13,553.6 | 13,672.5 | 14,205.1 | 15,228.4 | 16,468.0 | 17,474.3 | 19,273.6 | 19,322.5 |
 | Revenues minus expenses | 0.0 | 0.0 | 0.0 | 1,003.4 | 1,036.8 | 1,087.8 | 1,142.2 | 1,179.0 |
 
-From 2022 on, the whole gap sits in three rate-supported programs: Toronto Water (94–97% of it), Solid Waste Management Services and Toronto Parking Authority. All other programs together still balance. Toronto Water's contributions to reserves fall from $957M in 2021 to $12M in 2022, which suggests that those contributions were left out of the later files. The budget books confirm it for 2024 (PDF p. 105), 2025 (PDF p. 103) and 2026 (PDF p. 263): the same three amounts are listed as capital contributions and, for Parking, partly a dividend to the City. The other years haven't been checked.
+From 2022 on, the whole gap sits in three rate-supported programs: Toronto Water (94–97% of it), Solid Waste Management Services and Toronto Parking Authority. All other programs together still balance. Toronto Water's contributions to reserves fall from $957M in 2021 to $12M in 2022, which suggests that those contributions were left out of the later files. The budget books confirm it for 2024 (PDF p. 105), 2025 (PDF p. 103) and 2026 (PDF p. 263): the same three amounts are listed as capital contributions and, for Parking, partly a dividend to the City. The 2023 book lists the same three amounts too, as the net budgets of the three programs (PDF p. 99). 2022 hasn't been checked.
 
 ## Workbook totals don't match the budget books
 
-The books give these tax and rate supported totals, in $ billions: 13.47 (2019), 13.5 (2020), 14.02, 14.99, 16.17, 17.12, 18.8, 18.9 (2026). Workbook revenues are higher every year, by about 0.6% in 2019 and 2–2.5% in 2024–2026. The reason is known for three years: the book's gross total leaves out the special levies. Together they equal the workbook's revenues to the thousand. For 2026 that is 18,863,701 (PDF p. 269) plus 458,754 (p. 263). For 2025 it is 18,849,103 (PDF p. 110) plus 424,456 (p. 103). For 2024 it is 17,119,552 (PDF p. 9) plus 354,795 (p. 105). The other years haven't been checked. Resolve or disclose them before publishing totals.
+The books give these tax and rate supported totals, in $ billions: 13.47 (2019), 13.5 (2020), 14.02, 14.99, 16.17, 17.12, 18.8, 18.9 (2026). Workbook revenues are higher every year, by about 0.6% in 2019 and 2–2.5% in 2024–2026. The reason is known for 2023 to 2026: the book's gross total leaves out the special levies. Together they equal the workbook's revenues to the thousand. For 2026 that is 18,863,701 (PDF p. 269) plus 458,754 (p. 263). For 2025 it is 18,849,103 (PDF p. 110) plus 424,456 (p. 103). For 2024 it is 17,119,552 (PDF p. 9) plus 354,795 (p. 105). For 2023 one program has to be added: 16,166,079 plus 292,483 of special levies plus 9,400 for the Toronto Atmospheric Fund (rows 14473 to 14476), which the book leaves out, equals the workbook's 16,467,962. The other years haven't been checked. Resolve or disclose them before publishing totals.
 
 ## Provincial gas tax appears as a reserve fund draw
 
 The workbooks show provincial gas tax as a draw from a reserve fund. The budget books count it as provincial money. 2024 to 2026 have been checked against their books. It is $91.6M in each (2024: PDF p. 109, and p. 112, note 1; 2025: PDF p. 107, and p. 110, note 1; 2026: PDF p. 267, and p. 269, note 1), and entry J05 moves it to revenue. No row shows it separately in any of the three. In 2024 it is inside row 5209, with $878,400 of sick leave reserve draws that stay a transfer.
 
-In 2019–2023, Non-Program Revenues has a separate reserve fund draw of $91.6M to $92.5M, which is probably the gas tax. Those years haven't been checked against their books.
+In 2023 it is inside row 5780, $92.5M. The City's list of corporate reserve draws confirms it to the dollar: $91,600,000 of gas tax, and $878,400 of sick leave draws that stay a transfer (staff report's Appendix 3, PDF p. 1). The 2023 book counts the gas tax as a reserve draw (PDF p. 106), so the comparison of categories doesn't show it.
+
+In 2019–2022, Non-Program Revenues has a similar reserve fund draw of $91.6M to $92.3M, which is probably the gas tax. Those years haven't been checked against their books.
 
 ## Development charges appear as a reserve fund draw
 
@@ -32,6 +34,8 @@ In 2025 the amounts are $47.9M of development charges (8 rows) and $0.5M of Plan
 
 In 2024 they are $73.9M (6 rows) and $2.2M (14 rows). The City's reserve forecast confirms the first. For the second, it shows $1.78M as coming from the Land Acquisition fund instead (PDF p. 26).
 
+In 2023 they are $80.3M (7 rows) and $2.2M (14 rows). The forecast matches the first except row 221, which is $0.8M less. Again it shows $1.78M of the second as coming from the Land Acquisition fund (PDF p. 22).
+
 The other years haven't been checked for either.
 
 ## Corporate rows that the files don't explain
@@ -39,6 +43,7 @@ The other years haven't been checked for either.
 Found while testing 2025. Give each one its own look in any year, instead of letting a general rule catch it.
 
 - **Other Recoveries in Non-Program Revenues:** +$34.0M in 2025 (row 7082) and −$250.3M in 2024 (row 5218), counted as federal shelter money by inference (rule C21). The 2024 year-end variance report supports it: the budget for Other Corporate Revenues is exactly $250.0M lower there than in the budget book (PDF p. 13; book, PDF p. 105), and the shelter program's net budget is $247.8M lower (PDF p. 12). Nothing explains the other $0.3M. The row is −$0.3M in 2022, 2023 and 2026.
+- **`Provincial Grants & Subsidies` in Non-Program Revenues, 2023:** −$932.8M (row 5794). It is the COVID-19 support that the City expected from the provincial and federal governments (2023 book, PDF p. 87). The City received $109.9M (year-end variance report, PDF p. 2). It has its own line, "Expected COVID-19 support" (rule C23).
 - **Revenue inside Non-Program Expenditures:** `Fees, Svc Charges` (7.5M in 2024 and 2025, 3.1M in 2026) and `Sundry Revenue` (10.0M in 2022, 5.9M in 2023 to 2025). Henrik decided that they lower expenses (2026-12-19).
 - **`Interest Income` in Non-Program Revenues is probably a charge on late taxes.** The row is $25 thousand more, to the nearest dollar, than the budget book's "Tax Penalty Revenue" in each year checked: 2024 (row 5214, $45.297M; book, PDF p. 109), 2025 (row 7079, $49.525M; PDF p. 107) and 2026 (row 6078, $59.280M; PDF p. 267). This is an inference.
 - **Parking tags** have one line for costs and one for revenue in the budget book, but no program in the detailed budget. The book's totals for Non-Program Expenditures and Non-Program Revenues include those lines, and match the detailed budget in 2024 to 2026, so the money is inside those two programs. Most of the rows can't be identified. In 2024 the `Fines` row (5213, $102.5M) is less than tags bring in ($121.2M), so part of that revenue is in other rows.
@@ -81,3 +86,4 @@ Only 32 of the 88 program names appear in all eight years. Some changes are spel
 - 2024: row 19958 is blank except for spaces in column I. 2025 also has stray spaces in column I on row 19958, but that row holds real data.
 - 2022–2026: about 1,100–1,300 rows a year repeat another row's seven labels. Sum them; don't deduplicate.
 - 2019–2023: about 170 rows a year have leading or trailing spaces in a label.
+- 2022 and 2023 write most commitment item labels differently from the other years, such as `Fees, Service Charges` for `Fees, Svc Charges`. `mappings/label-pairs.2022-2023.csv` pairs 496 of them. Don't pair by spelling alone: `Late Payment Charges` in these two years is `Late Pymnt Charges` elsewhere.

@@ -119,6 +119,46 @@ So 2022 and 2023 are the odd years, and 2019 to 2021 are written like 2024. Prop
 
 _(Henrik's decisions, with the date)_
 
+## Approval
+
+**Approved by Henrik, 2026-12-19**, in the Budgetpedia Agenda session: all ten as recommended in the Report, including finding and downloading the missing documents.
+
+The documents were read after the approval. They changed no figure, but they changed some of the reasons, as noted here.
+
+| # | Question | Decision | What the City's other documents added |
+|---|---|---|---|
+| 1 | Row 5794, $932.8M (C23, R22) | Its own line, "Expected COVID-19 support", with no split | – |
+| 2 | The label pairs | All 496, with the confidence column kept. Keep the City's label beside the paired one | – |
+| 3 | Row 5775, $768,000 (C15) | A collection cost | – |
+| 4 | Rows 5756, 5759 and 5760 (C16, C07, C22) | They lower expenses, disclosed as unexplained. Row 5761 stays revenue | Nothing. Still unexplained |
+| 5 | Debt (J04) | 59% principal, 41% interest, an estimate | – |
+| 6 | Shelter property rent, $113.1M (E12) | Outsourcing | – |
+| 7 | General financial expenses, $18.2M (E13) | Direct service costs | – |
+| 8 | Public Health row 16719, $5.95M (C08) | An offset, as labelled | – |
+| 9 | Exhibition Place row 3630, $969,110 | Revenue for now, disclosed. Decide for all years together | – |
+| 10 | The missing documents | Find and download them | **Found,** and listed below |
+
+**What the documents show**
+
+- **The gas tax is confirmed (J05).** The City's list of corporate reserve draws has $91,600,000 from the gas tax fund, $544,600 from the sick leave fund and $333,800 from the police sick pay fund. Together they equal row 5780 to the dollar. It's no longer an inference.
+- **Row 5754 ($173.5M) is explained, and the Report was wrong about part of it.** The row equals six draws on that list: insurance, employee and retiree benefits, sick leave, workers compensation, innovation, and $300,000 of development charges. It doesn't include the $14.1M for planning applications under Bill 109. The staff report says that this money moves from the corporate accounts to the programs once the budget is approved (PDF pp. 4 and 10). City Planning's row 1296 ($6,686,900) equals its $6.487M share plus $200,000 from a technology fund, within rounding.
+- **The development charges (C17) match the reserve forecast,** except row 221, which is $0.8M less than the forecast's debt servicing draws.
+- **Rows 221, 223 and 224 aren't fully explained.** They come to $134.7M. The list names nine funds for debt servicing, $155.8M in all, which is $21.1M more. No document found says why.
+- **The doubt about Planning Act row 2990 is confirmed (C19).** The forecast shows $1.78M of it as coming from the Land Acquisition fund, as in 2024. The detailed budget's label is followed.
+- **The $300,000 of development charges inside row 5754 stays a transfer,** as $0.8M did in 2024, because the row's label names no source. Disclose it on the page.
+
+**The documents,** in `data/budget notes/` with checksums. They came with the proposed budget, so the approved amounts may differ.
+
+- the staff report's Appendix 3, on corporate reserve contributions and draws, and the version that came with the Mayor's proposed budget. The draws are the same in both
+- Briefing Note 14 on reserves, and its appendix with the reserve forecast
+- Briefing Note 2 on parking tags
+
+**The approved files** are `mappings/2023.*.csv` and `mappings/label-pairs.2022-2023.csv`, without `.proposed`. No amount differs from the proposals in the Report.
+
+**How they were checked:** the planner worked out the expected totals with its own code, which also reproduces the approved files for 2024, 2025 and 2026. `scripts/normalize_year.py 2023`, run in a scratch copy, passed every check and matched every line. The balance is −$0.03.
+
+The output is built by [cbrief-018](cbrief-018-restate-2023.md), which also adds the Report's nine lessons to the skill.
+
 ## Report
 
 **Status:** finished 2026-12-19. Everything below is **proposed**. Henrik has approved none of it.

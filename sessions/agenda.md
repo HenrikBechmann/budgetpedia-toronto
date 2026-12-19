@@ -12,21 +12,25 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik** (2026-12-19):
 
-- **The 2023 mappings.** [pbrief-004](pbrief-004-plan-2023.md) proposes them and has ten questions, under "Questions for Henrik". The planner checked the main figures against the City's files and recommends yes to all ten. The largest is row 5794, $932.8M: the COVID-19 support that the City expected from both governments. Once approved, write the brief that builds 2023.
-- **Part 4 of [cbrief-017](cbrief-017-correct-2024-notes.md):** two more sentences for the 2024 page, a small addition to the script's check, and one lesson for the skill. Recommended: yes. If Henrik approves, change the Approval line in the brief.
+- **Uploading the five new 2023 documents to Drive,** into the budget notes folder. They are listed in the Approval section of [pbrief-004](pbrief-004-plan-2023.md).
 
-**Next to run:** [cbrief-017](cbrief-017-correct-2024-notes.md). Henrik agreed on 2026-12-19 to correct the 2024 spreadsheet before publishing it. The brief also has the four approved changes to the notes on staff positions. After it, a short review in a fresh session. Then ask Henrik about uploading the file and listing it as published.
+**Next to run,** in this order:
+
+1. [cbrief-017](cbrief-017-correct-2024-notes.md): correct the notes of the 2024 spreadsheet before publishing it. All of it is approved (2026-12-19). After it, a short review in a fresh session. Then ask Henrik about uploading the file and listing it as published.
+2. [cbrief-018](cbrief-018-restate-2023.md): build the 2023 normalized budget and its page, and add the 2023 lessons to the skill. It can start while cbrief-017 is running, but its part on the skill has to wait for cbrief-017. After it, a review in a fresh session, then a brief for the 2023 spreadsheet.
 
 Three briefs were started on 2026-12-19:
 
 - [cbrief-016](cbrief-016-spreadsheet-2024.md): the 2024 spreadsheet, the script's last checks, and the wording changes on the 2024 page. Finished and reviewed 2026-12-19: the figures are sound, with one note to fix. Not published. Ask Henrik before uploading the final file and listing it as published. Then add its links to the 2024 page, `README.md` and `CLAUDE.md`.
 - [cbrief-015](cbrief-015-staff-position-notes.md): the six fixes to the notes on staff positions. Finished and reviewed 2026-12-19. The work is sound: 11 notes changed, in 2020 to 2026, and no figure. Its Report has three lessons and its Review has two, to add when the skill covers staff positions.
-- [pbrief-004](pbrief-004-plan-2023.md): the comparison tool, then the 2023 plan. Finished 2026-12-19, waiting for Henrik's approval.
+- [pbrief-004](pbrief-004-plan-2023.md): the comparison tool, then the 2023 plan. Finished and approved 2026-12-19.
 
 **Settled 2026-12-19:** the question from cbrief-014 on late property tax penalties. The 2026 page and the reasons for rules R13 and R14 now say that penalties for late property tax are probably in the interest row (row 6078, $59.3M), not in fines. Only words changed. The cbrief-014 review checked this too.
 
 **Settled since (Henrik)**
 
+- **The 2023 mappings are approved** (2026-12-19), all ten questions as recommended. The decisions and the newer evidence are in [pbrief-004](pbrief-004-plan-2023.md). The 2023 statement will show revenues of $15,009.8M, expenses of $12,886.6M and an operating surplus of $2,123.2M. Of that surplus, $932.8M is COVID-19 support that the City expected, and it received $109.9M. The missing reserve and parking tags documents are found. They confirm the gas tax to the dollar, and explain the $173.5M reserve draw in row 5754. The table of label pairs will serve 2022 too.
+- **All of [cbrief-017](cbrief-017-correct-2024-notes.md) is approved** (2026-12-19), including its part 4.
 - **The four questions from 2026-12-19: yes to all.**
   - **59 more source files are saved, with copies on Drive:** 56 for 2023 (the program budget notes, the staff report and two appendices), the City's 2024 parking tags note and the Parking Enforcement Unit's 2024 budget notes, and the 2026 staff report on the budget. The public copies have the same checksums as ours. Two files linked from the 2023 agenda were left out, because they cover capital work only.
   - **The 2024 page gets a parking tags table,** and **all three pages get a sentence on the "Cont From Current" rows.** Both are in [cbrief-014](cbrief-014-wording-2024.md), with the other wording from the cbrief-011 review.
@@ -78,12 +82,12 @@ Three briefs were started on 2026-12-19:
    [cbrief-012](cbrief-012-parking-tags-table.md), the parking tags table for the 2026 and 2025 pages, is finished and reviewed (2026-12-19). Every figure is right. Henrik approved its three wording fixes and its skill lesson the same day, and they are now in cbrief-014.
 2. [cbrief-010](cbrief-010-spreadsheet-checks.md) is finished and reviewed (2026-12-19). The work is sound, and no figure changed. Its new wording waits for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
 3. [cbrief-016](cbrief-016-spreadsheet-2024.md), the 2024 spreadsheet, and [cbrief-015](cbrief-015-staff-position-notes.md), the staff position notes.
-4. [pbrief-004](pbrief-004-plan-2023.md), the comparison tool and the 2023 plan. The City wrote most commitment item labels differently in 2022 and 2023, so the plan includes a table that pairs them, for Henrik to approve.
+4. [pbrief-004](pbrief-004-plan-2023.md), the comparison tool and the 2023 plan. The City wrote most commitment item labels differently in 2022 and 2023, so the plan includes a table that pairs them. Approved 2026-12-19. [cbrief-018](cbrief-018-restate-2023.md) builds the 2023 output.
 5. Then the earlier years. Henrik's post says the plan is to go back to 2020, or maybe 2019.
 
 **Worth remembering**
 
-- **The City's file not balancing.** The files show the gap in every year from 2022 to 2026, and none in 2019 to 2021. The cause is confirmed for 2025 and 2026 only. State the gap as a fact, without judging it.
+- **The City's file not balancing.** The files show the gap in every year from 2022 to 2026, and none in 2019 to 2021. The budget books confirm the cause for 2024 to 2026, and the amounts for 2023. State the gap as a fact, without judging it.
 - **The budget book's total.** It includes transfers inside the City and debt principal, and it leaves out the special levies. Showing what the total looks like without the transfers and principal is the reason for this project. The spreadsheet's "From City to normalized" sheet shows each step.
 - **The Products folder is public.** Anyone with the link can read it.
 - **Usage.** The 20% limit was for the week of 2026-12-18 only. On 2026-12-19 Henrik said not to worry about it that day: the quota resets at midnight, and Workboxes has nothing more planned. After that, ask before larger work.

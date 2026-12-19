@@ -1,7 +1,7 @@
 """Compare one year's classification and grouping rules with another, approved year's.
 
     .venv/bin/python ai-scripts/compare_rules.py 2025 2024
-    .venv/bin/python ai-scripts/compare_rules.py 2023 2024 --pairs mappings/label-pairs.2022-2023.proposed.csv
+    .venv/bin/python ai-scripts/compare_rules.py 2023 2024 --pairs mappings/label-pairs.2022-2023.csv
     .venv/bin/python ai-scripts/compare_rules.py 2023 2024 --borrow [--pairs FILE]
     .venv/bin/python ai-scripts/compare_rules.py 2024                    one year against its own expected figures
 

@@ -1,0 +1,104 @@
+---
+title: Build the 2023 normalized budget and its page
+status: queued
+written: 2026-12-19
+written_at: 6eb2718
+depends_on: pbrief-004, approved 2026-12-19. Can run at the same time as cbrief-017, except for Part 4
+---
+
+# cbrief-018: Build the 2023 normalized budget and its page
+
+## Brief
+
+**Goal:** 2023 has the same files in `output/` as 2024 to 2026, and its own page for outside readers. No figure for another year changes.
+
+**Inputs**
+- `mappings/2023.*.csv`, all six approved files, and `mappings/label-pairs.2022-2023.csv`. Their reasons and sources are newer than the pbrief-004 Report.
+- [pbrief-004](pbrief-004-plan-2023.md): the Approval section for the decisions and the newer evidence, then the Report. Where they differ, follow the Approval section.
+- `.claude/skills/prepare-budget-year/SKILL.md`, steps 6 and 8
+- `docs/2024-budget-restated.md`, as the model for the page
+- `scripts/normalize_year.py`
+- `notes/known-data-problems.md`
+- The 2023 PDFs in `data/`, including the 61 for 2023 in `data/budget notes/`
+
+**Approval:** Henrik approved the 2023 mappings on 2026-12-19, in the planner session, as recorded in pbrief-004. The detailed budget is the base: where another City document differs, it is evidence only.
+
+### 1. The 2023 output
+
+Run `.venv/bin/python scripts/normalize_year.py 2023`. It must match the three files that the planner worked out separately: `2023.expected-totals.csv`, `2023.expected-classification.csv` and `2023.added-labels.csv`. If it doesn't, stop and tell Henrik. Don't change the expected files or the mappings to make it pass.
+
+### 2. The 2023 page
+
+Write `docs/2023-budget-restated.md`, following step 8 of the skill. Take the 2024 page's structure, not its wording: check every sentence against 2023. State both principles under "The idea behind it".
+
+It must disclose all of these:
+
+- **Expected COVID-19 support, $932.8M** (row 5794, C23). Put this near the top, with the result, because it is 44% of the operating surplus. Say what the surplus would be without it. The City's label says provincial, but the budget book says it was expected from both governments, and no document gives shares. Say that the City received $109.9M, and what covered the rest (year-end variance report, PDF p. 2). Say "expected", never "approved by the governments".
+- **Debt interest is an estimate** of 41% (J04), from the City's 2023 report. Show what one point changes.
+- **Capital recoveries,** $229.8M (C20), listed by the City as revenue. Show both totals without this change.
+- **Three unexplained corporate amounts:** $24.8M (row 5759, C07), $7.5M (row 5756, C16) and $5.9M (row 5760, C22). We lower expenses with them. Show what changes if they are revenue. The tax levy in the same program ($6.8M, row 5761) stays revenue.
+- **Shelter rentals,** $113.1M (row 10701, E12). We count them as outsourcing, with hotel rent. The label says only rentals.
+- **General financial expenses,** $18.2M (E13), almost all the TTC's.
+- **The Public Health recovery from the province,** $5.95M (row 16719). We follow the City's label and lower expenses. Give the other view.
+- **Exhibition Place's "municipal" grant,** $969,110 (row 3630). The program's budget notes call it City funding, so the same money may be counted as revenue and as an expense. It stays revenue for now.
+- **The provincial gas tax,** $91.6M (J05). This year the City's list of reserve draws confirms the whole row to the dollar, including the $878,400 of sick leave and police sick pay draws. Don't call it an inference.
+- **Development charges,** $80.3M (C17). The reserve forecast matches every row except row 221, which is $0.8M less than the forecast's debt servicing draws. Another $0.3M is inside row 5754, and stays a transfer.
+- **Planning Act money,** $2.2M (C19), including the $1.78M that the reserve forecast puts in the Land Acquisition fund.
+- **The conservation authority,** $5.6M (C18), and the $74.16 difference.
+- **Draws on reserves that name no source.** Row 5754 ($173.5M) equals six named funds. Rows 221, 223 and 224 ($134.7M together) are $21.1M less than the nine funds on the City's list, and no document found says why. List the restricted funds that no row names, with their operating draws, from the reserve forecast. The list and the forecast came with the proposed budget, so say that the approved amounts may differ.
+- **Capital and reserves together.** In 2023, $343.7M of capital from current is labelled as a contribution to capital (row 218). From 2024 the City labels it as a contribution to a reserve fund. Tell the reader to add the two lines before comparing years.
+- **Amounts whose purpose isn't known:** "Other Expenses" in outsourcing, the sundry items in all other revenue, and row 5725 ($135.6M of corporate salaries).
+- **Negative labels among the expenses,** in one table, with the ones the files don't explain. Include row 15158, Income Credits, −$44.0M.
+- **The "Contribution From Current" rows,** as on the other pages.
+- **How the detailed budget differs from the budget book:** the special levies ($292.5M), and the Toronto Atmospheric Fund ($9.4M, rows 14473 to 14476), which the book leaves out.
+- **Parking tags as a whole,** in a table like the other pages', from the City's 2023 briefing note 2 and the budget book. Say what can and can't be found in the detailed budget.
+- **The City's 2023 labels.** The page quotes them as the City wrote them that year. They are spelled differently from the ones in 2024 to 2026.
+- **Who has checked it:** no separate person. Say that this page hasn't been reviewed, until it has.
+
+Don't compare 2023 with other years line by line. The page may say where the years' methods or the City's labels differ.
+
+**Sources:** link each PDF to the City's copy, and check that each link works. The number in a budget note's file name is the one in its address. The detailed budget's link must download the file, as on the other pages.
+
+### 3. Pointers
+
+Update the README (status, start here, and the sentence saying for which years the budget book's total is explained) and the status line in `CLAUDE.md`.
+
+### 4. The skill
+
+If cbrief-017 is still running, wait until its change to the skill is committed. Then add these to `.claude/skills/prepare-budget-year/SKILL.md`, each in the step it belongs to, in the skill's own style:
+
+- The nine lessons under "What the skill should learn" in the pbrief-004 Report, with the changes below.
+- **Lesson 3, the gas tax:** look first at the staff report's appendix of corporate reserve draws. In 2023 its figures equal the row to the dollar.
+- **Step 3, debt:** add 2023's ratio (59% principal, 41% interest; 2023 report, PDF p. 73) to the list of years.
+- **Step 1, missing documents:** a year's budget notes can be on the agenda page of another committee or meeting. In 2023 the reserve appendix, the reserve forecast and the parking tags note were on the Budget Committee's pages, not Council's. Try them before saying that a document doesn't exist.
+- **Step 4, reserve draws:** a list of draws can include money that the approved file has already moved to the programs. In 2023, $14.1M listed for the corporate accounts isn't in the corporate rows, because the staff report moved it to the programs. Read the report's recommendations for such transfers.
+
+Correct any sentence in the skill that 2023 shows to be wrong. Don't add a lesson that the skill already has.
+
+**Output:** `output/2023.normalized-budget.csv`, `2023.statement.csv`, `2023.reconciliation.csv` and `2023.by-category.csv`, with the same columns as 2024. Also the page, the README, `CLAUDE.md` and the skill.
+
+**Checks**
+- All 20,127 City rows are in the output once, with 10 journal rows after them.
+- The published total is −1,036,817,808.94, and the balance is within $1 of zero.
+- Revenues, expenses and net internal transfers match `2023.expected-totals.csv` to the cent.
+- All 16 of the City's categories reconcile to the cent.
+- Every check in step 6 of the skill is reported with its numbers.
+- The 2023 workbook is compared with the City's current download. pbrief-004 didn't do this.
+- Every figure and quote on the page is checked by script, after the page is written, against `output/`, the workbook or the cited PDF page.
+- The output files for 2024 to 2026 are unchanged.
+
+**Out of scope**
+- The formatted spreadsheets, for any year, and anything on Google Drive. The 2023 spreadsheet gets its own brief after this one is reviewed.
+- Changes to any mapping. If one looks wrong, say so in the Report and ask.
+- `scripts/export_summaries.py`, which can't read the 2023 book's tables yet. Use the PDF.
+- Other years, and comparisons between years.
+
+**Done when:** the four output files, the page and the skill changes exist, every check above is reported, and the queue and Report are updated.
+
+## Report
+
+_(added by the session that runs it)_
+
+## Review
+
+_(added by a fresh session)_

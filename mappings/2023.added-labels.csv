@@ -1,0 +1,24 @@
+entry_id,line,column,label,status
+J01,1,service,(2021) TW-Program Admin Contribution for Surplus / Deficit,approved by Henrik 2026-12-19
+J01,1,activity,Not assigned,approved by Henrik 2026-12-19
+J01,1,category,Contribution To Capital,approved by Henrik 2026-12-19
+J01,1,sub_category,Contribution To Capital,approved by Henrik 2026-12-19
+J01,1,commitment_item,Contribution To Capital,approved by Henrik 2026-12-19
+J02,1,service,(2021) SW-Program Admin Contribution for Surplus / Deficit,approved by Henrik 2026-12-19
+J02,1,activity,Not assigned,approved by Henrik 2026-12-19
+J02,1,category,Contribution To Capital,approved by Henrik 2026-12-19
+J02,1,sub_category,Contribution To Capital,approved by Henrik 2026-12-19
+J02,1,commitment_item,Contribution To Capital,approved by Henrik 2026-12-19
+J03,1,service,(2021) PK-Program Admin Contribution for Surplus / Deficit,approved by Henrik 2026-12-19
+J03,1,activity,Not assigned,approved by Henrik 2026-12-19
+J03,1,category,(added) Dividend To City,approved by Henrik 2026-12-19
+J03,1,sub_category,(added) Dividend To City,approved by Henrik 2026-12-19
+J03,1,commitment_item,(added) Dividend To City,approved by Henrik 2026-12-19
+J03,2,service,(2021) PK-Program Admin Contribution for Surplus / Deficit,approved by Henrik 2026-12-19
+J03,2,activity,Not assigned,approved by Henrik 2026-12-19
+J03,2,category,Contribution To Capital,approved by Henrik 2026-12-19
+J03,2,sub_category,Contribution To Capital,approved by Henrik 2026-12-19
+J03,2,commitment_item,Contribution To Capital,approved by Henrik 2026-12-19
+J04,2,commitment_item,(added) Debt Interest,approved by Henrik 2026-12-19
+J04,3,commitment_item,(added) Debt Principal,approved by Henrik 2026-12-19
+J05,2,commitment_item,(added) Provincial Gas Tax,approved by Henrik 2026-12-19

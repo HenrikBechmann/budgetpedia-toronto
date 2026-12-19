@@ -170,4 +170,4 @@ python3 -m venv .venv
 - The main branch is `main`.
 - PDFs are ignored, so a fresh clone won't have them. They need their own backup.
 - Everything stays in this one repository.
-- Don't commit or push without Henrik's OK. "Dev update" from Henrik means commit and push everything waiting.
+- "Dev update" means commit and push everything waiting. Henrik has given a standing OK to do one when it makes sense (2026-12-18), such as when a piece of work is finished or the day closes. Leave out unfinished work and anything belonging to a session that's still running, and tell Henrik what went out. Mappings still need Henrik's approval first.

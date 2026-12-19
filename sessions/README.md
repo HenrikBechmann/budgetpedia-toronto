@@ -20,7 +20,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | **run the next pbrief** / **run the next cbrief** | Takes the first brief of that kind in the queue that isn't waiting, or the one Henrik names. Sets it to `running`, does the work, adds the Report and updates the queue. |
 | **review the current cbrief** | In a fresh session, adds the Review to the coding brief most recently finished. |
 | **open the agenda** | Starts a daily planner session. Reads `agenda.md`, brings Henrik the open questions with recommendations, turns settled items into briefs, and trims the list. |
-| **dev update** | Henrik's OK to commit and push everything waiting. First look at what's there: leave out, and mention, anything unfinished or belonging to a session that's still running. |
+| **dev update** | Commit and push everything waiting. First look at what's there: leave out, and mention, anything unfinished or belonging to a session that's still running. |
 | **create a brief for …** | Writes the brief and adds it to the queue. Doesn't run it. |
 
 ## Rules
@@ -31,7 +31,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 4. **Feed the skill.** Each Report says what the skill should learn. Write it as a general rule, not a fix for one year.
 5. **Reviews start fresh.** The reviewer uses only the original files, the approved mappings, the output and the brief. They recompute the totals and look for dropped rows, double counting and unexplained jumps.
 6. **Watch usage.** Workboxes shares the weekly allowance and has priority. For larger sessions, ask Henrik for a `/usage` reading at the start and end, and note both in the Report. Let scripts process the rows and print summaries.
-7. **Commit or push only with Henrik's OK.**
+7. **Commit and push finished work when it makes sense.** Henrik has given a standing OK (2026-12-18). See "dev update" above for what to leave out, and tell Henrik what went out.
 
 ## Working alongside other sessions
 

@@ -62,6 +62,7 @@ Each restated year gets a page in `docs/`, such as `docs/2026-budget-restated.md
 | `data/` | The City's original files | Nobody |
 | `data/summaries/` | Summary tables copied from the budget books (2026 so far): net, expenditures and revenues, in thousands of dollars | `scripts/export_summaries.py` only |
 | `data/products/` | Formatted spreadsheets for people to read (2025 and 2026 so far), in OpenDocument format (.ods). Totals are formulas over the rows, checked against `output/`. Each published revision keeps its own file, and `revisions.csv` lists them with their checksums. Never change, move or rename a listed file. The words are in `scripts/product_notes.py`, one block per year | `scripts/export_products.py` only |
+| `data/summaries/toronto.*.csv` | Toronto's yearly price index (1971–2025) and population (1976–2025), taken from Statistics Canada's tables in `data/statscan/`. The price index is for the metropolitan area, because there is none for the City alone. The population is the City's own | `scripts/export_statscan.py` only |
 | `working/` | One CSV per year: rows and labels exactly as published, plus year, source file, sheet and row number | `scripts/export_working.py` only |
 | `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source. `{year}.groups.csv` holds the rules that sort revenues and expenses into the statement's groups. Also `{year}.expected-totals.csv` and `{year}.expected-classification.csv`, the totals that the approved mappings should give: by statement line, and by type, category, offset and flag. `{year}.added-labels.csv` lists approved labels by journal entry, line and column: every `(added)` label, and every service, activity, category, sub-category and commitment item on a balancing line | Henrik, or Claude with Henrik's approval |
 | `output/` | Normalized budgets by year, original and adjusted values side by side, with the statement and its reconciliation. `{year}.by-category.csv` shows how each of the City's categories was treated. Later, the combined dataset | Scripts only |
@@ -82,18 +83,19 @@ Changes to dollar amounts, or added rows, go in a separate adjustments file so t
 | `budget agendas/` | 27 council agenda item PDFs, 2019–2026 | No |
 | `budget notes/` | 75 budget notes and related reports: 56 for 2023 (one for each program, plus the staff report and two appendices, saved for their staff positions), 9 for 2024 (programs, parking tags, reserve forecast, corporate reserve draws), 3 for 2025 and 7 for 2026. The explanation pages cite the ones for 2024 to 2026. The number in each file name is the one in its toronto.ca address. | No |
 | `operating budget variances/` | 11 PDFs: the operating variance report for each year from 2019 to 2025, for the year ended December 31. For 2025, the net, gross and revenue tables (appendices A to C) are separate files. Also a nine-month report for 2024, which is partial. It's kept because the 2024 page quotes it on the $250 million of federal refugee shelter funding. The number in the file name is the one in its toronto.ca address. | No |
+| `statscan/` | 4 Statistics Canada tables, as downloaded: the yearly price index, the current population table, and two archived population tables for the years before 2001. Each file name has the table's release date and number. New releases come out in January | Yes |
 | `capital budget variances/`, `reserve reports/` | Empty so far | – |
 
 File names start with the year. All the PDFs have extractable text, so they don't need OCR.
 
-`data/MANIFEST.sha256` has a checksum for every workbook and PDF. Run these from the project root:
+`data/MANIFEST.sha256` has a checksum for every workbook, PDF and Statistics Canada table. Run these from the project root:
 
 ```sh
 # Check the files
 shasum -a 256 -c data/MANIFEST.sha256
 
 # Rebuild after adding files
-find data -type f \( -name '*.pdf' -o -name '*.xlsx' \) -print0 | sort -z | xargs -0 shasum -a 256 > data/MANIFEST.sha256
+find data -type f \( -name '*.pdf' -o -name '*.xlsx' -o -path 'data/statscan/*.zip' \) -print0 | sort -z | xargs -0 shasum -a 256 > data/MANIFEST.sha256
 ```
 
 ## Workbook layout
@@ -133,6 +135,9 @@ python3 -m venv .venv
 
 # Copy a year's summary tables from its budget book into data/summaries/
 .venv/bin/python scripts/export_summaries.py 2026
+
+# Copy Toronto's price index and population from the Statistics Canada tables into data/summaries/
+.venv/bin/python scripts/export_statscan.py
 
 # Apply a year's approved mappings and rebuild its files in output/
 .venv/bin/python scripts/normalize_year.py 2026

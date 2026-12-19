@@ -26,8 +26,8 @@ The proposed approach is to leave the City's original figures untouched and reco
 
 | Path | Contents |
 |---|---|
-| `data/` | Source files from the City of Toronto |
-| `data/summaries/` | Summary tables copied from the City's budget books, in thousands of dollars |
+| `data/` | Source files from the City of Toronto, and population and price tables from Statistics Canada |
+| `data/summaries/` | Summary tables copied from the City's budget books, in thousands of dollars, and Toronto's yearly population and price index |
 | `data/MANIFEST.sha256` | Checksums for all source files |
 | `working/` | One CSV per year, with rows and labels exactly as published and the source row number added |
 | `mappings/` | Every approved change, with its reason and source |
@@ -52,6 +52,11 @@ These are approved budgets, not actual spending. Before comparing years or quoti
 ## Licences and credit
 
 **The City's data.** Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/). This covers the City's detailed budget spreadsheets in `data/`, and the rows copied from them into `working/`, `output/` and `data/products/`. The summary tables in `data/summaries/` are copied from the City's published budget books. This project is independent. The City has not reviewed or endorsed it.
+
+**Statistics Canada's data.** The tables in `data/statscan/` are used under the [Statistics Canada Open Licence](https://www.statcan.gc.ca/en/terms-conditions/open-licence).
+
+- Source: Statistics Canada, [Table 18-10-0005-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501), Consumer Price Index, annual average, released January 19, 2026; [Table 17-10-0155-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710015501), Population estimates, July 1, by census subdivision, released January 14, 2026; and the archived population tables [17-10-0037-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710003701) and [17-10-0033-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710003301). Reproduced and distributed on an "as is" basis with the permission of Statistics Canada.
+- `toronto.price-index.csv` and `toronto.population.csv` in `data/summaries/` are adapted from those tables. This does not constitute an endorsement by Statistics Canada of this product.
 
 **Our work.** Copyright 2026 Henrik Bechmann, Budgetpedia.
 

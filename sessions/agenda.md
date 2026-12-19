@@ -34,7 +34,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 **Then, in order**
 
 1. Review [cbrief-007](cbrief-007-review-fixes-2026.md) in a fresh session. It changed the skill, the script's checks and the explanation page.
-2. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in another fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. Ask Henrik for a usage reading first.
+2. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in another fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. No usage reading is needed if it runs on 2026-12-19.
 3. Compare its proposals with the list below, bring Henrik the questions, then correct the skill.
 
 **For the planner: what we already knew about 2025.** pbrief-002 tells its session not to read this page until its proposals are written. Check whether it found these:
@@ -50,7 +50,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 - **The City's file not balancing.** Henrik calls it a rookie mistake the City has been making for years. The files show the gap in every year from 2022 to 2026, and none in 2019 to 2021. The cause is confirmed only for 2026. On public pages, state the gap and leave out the judgement.
 - **The budget book's total.** Henrik considers it misleading, and correcting that impression is the reason for this project. The spreadsheet's "From City to pro forma" sheet is the evidence.
 - **The Products folder is public.** Anyone with the link can read it, and about 47 people have access by name. Henrik has been told.
-- **Usage.** The 20% limit was for this week only. Ask for the current one before larger work.
+- **Usage.** The 20% limit was for the week of 2026-12-18 only. On 2026-12-19 Henrik said not to worry about it that day: the quota resets at midnight, and Workboxes has nothing more planned. After that, ask before larger work.
 
 ## Scope for now
 

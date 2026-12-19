@@ -28,7 +28,7 @@ Henrik approved writing this brief on 2026-12-19. The 2025 mappings have not bee
 - `scripts/export_summaries.py` stops on the 2025 budget book, because some printed totals don't match the lines that it reads (tried in a scratch copy, 2026-12-19). It hasn't been worked out whether the book or the script is at fault. Read the tables from the PDF instead (Appendix 1.1, PDF pp. 102–107), and don't fix the script here.
 - `scripts/normalize_year.py` needs approved files, so it can't run yet. Use throwaway scripts in the scratch folder to apply the proposals and get totals. Don't add them to the repository.
 
-**Questions for Henrik:** none before starting, apart from a `/usage` reading. Collect the questions that come up and bring them together at step 7, each with a recommendation. Send them to the Budgetpedia Agenda session if it's open. Ask earlier only if the answer changes everything after it.
+**Questions for Henrik:** none before starting. Henrik said on 2026-12-19 not to worry about usage that day, so no `/usage` reading is needed if it runs then. Collect the questions that come up and bring them together at step 7, each with a recommendation. Send them to the Budgetpedia Agenda session if it's open. Ask earlier only if the answer changes everything after it.
 
 **Deliverable**
 - `mappings/2025.journal-entries.proposed.csv`

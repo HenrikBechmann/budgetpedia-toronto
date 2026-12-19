@@ -91,7 +91,10 @@ BREAK = re.compile(r"\.\s+(?=[A-Z0-9])|\s-\s(?=[Tt]he \d{4} )|\d\s+(?=The )")
 END = re.compile(r"\.(?=\s|$)|(?<=positions)(?=\s+(?:and a further|-\s|toronto\.ca|\d|[A-Z])|;|, and a further)")
 
 PARKING = ("Repeat of the Parking Tags positions in this table: the budget book lists {n} positions of "
-           "this kind once, under Parking Tags. Our reading; the City doesn't say so.")
+           "this kind once, under {line}. The City's 2024 Briefing Note 4 (PDF pp. 1–2) describes parking "
+           "tags enforcement and operations as two parts, the Parking Enforcement Unit and the parking tags "
+           "revenue, and lists the 394 positions with the unit's budget.")
+PARKING_2020 = " The files don't explain the other 3 positions (397 against 394)."
 
 
 def change(page, program, start, end, total, operating=None, capital=None, note="", on_top=True, kind="change"):
@@ -239,9 +242,32 @@ DECIDED_2023 = {
 }
 # What an agenda item says about a difference that it doesn't put in positions.
 HINTS = {
-    (2021, "paramedic services"): (8, "four strategies in 2021, resulting in an increase of $10.1 million gross"),
     (2024, "municipal licensing and standards"): (8, "by $0.75 million to hire By-law Officers"),
 }
+# Differences with a probable explanation, which is our inference: the difference and the note.
+PROBABLE = {
+    (2021, "paramedic services"): (-87, "Difference from the budget book: -87, with a probable explanation. The "
+        "program's own pages in the book print both figures: 1,638.3, up 32.0 (PDF p. 266), and 1,725.3, up 119.0 "
+        "(p. 265; also pp. 260 and 268). The lower one is probably from before Council added $10.1 million for four "
+        "strategies (agenda item, p. 8). The City doesn't say so."),
+}
+# The evidence that notes cite without quoting it: year, file, PDF page, words that must be there.
+BRIEFING = "budget notes/2024.Briefing Note 4 *.pdf"
+CITED = [
+    *((year, BRIEFING, page, text) for year in range(2020, 2027) for page, text in (
+        (1, "Parking Tags Enforcement and Operations consists of two main program areas: Toronto Police Services "
+            'Parking Enforcement Unit Budget ("TPSPEU") and Parking Tags Revenue.'),
+        (2, "Positions 377.0 338.0 394.0 394.0 394.0 394.0"))),
+    (2021, "budget books/2021*.pdf", 260, "Approved Positions 1,725.3"),
+    (2021, "budget books/2021*.pdf", 265, "Approved Positions 1,520.3 1,606.3 1,606.3 1,725.3 1,725.3 119.0"),
+    (2021, "budget books/2021*.pdf", 266, "Approved Positions 1,520.3 1,606.3 1,606.3 1,638.3 32.0"),
+    (2021, "budget books/2021*.pdf", 268, "Approved Positions 1,725.3"),
+    (2021, "budget agendas/2021.Budget.*", 8, "four strategies in 2021, resulting in an increase of $10.1 million gross"),
+    (2023, "budget agendas/2023.Budget.*", 21, "City Planning $6.487 74"),
+    (2023, "budget agendas/2023.Budget.*", 22, "Engineering and Construction Services $0.755 5 Transportation Services "
+        "$1.729 19 Toronto Building $0.694 9 Parks, Forestry and Recreation $2.069 24 Legal Services $0.740 4 "
+        "Toronto Water $1.674 15 Total $14.148 150"),
+]
 
 
 def tight(text):
@@ -504,13 +530,15 @@ def tidy(year, rows):
             if year == 2019:
                 row["notes"].append("Repeat: these 394 are part of the 407 in the Non-Program row, with 13 for the Chief Transformation Office.")
             else:
-                row["notes"].append(PARKING.format(n=show(main["total"])))
+                line = "Corporate Accounts" if year == 2020 else "Parking Tags"
+                row["notes"].append(PARKING.format(n=show(main["total"]), line=line)
+                                    + (PARKING_2020 if year == 2020 else ""))
     if year == 2023:
         tag = main
         rows.insert(rows.index(tag) + 1, dict(tag, program="Implementation of Bill 109 (several programs)", kind="change",
                     total=150.0, op=150.0, cap=0.0, on_top=False, notes=[
-                        "The same sentence as the row above. Council moved these 150 to eight programs (2023.MPB4.1, "
-                        "p. 21), and the budget book counts them there."]))
+                        "The same sentence as the row above. Council moved these 150 to seven programs (2023.MPB4.1, "
+                        "pp. 21–22), and the budget book counts them there."]))
 
 
 def splits(every):
@@ -519,20 +547,14 @@ def splits(every):
     for year, rows in every.items():
         for r in rows:
             if r["kind"] == "total" and r["split"] != "not stated":
-                k = key(r["program"])
-                for name in {k, "transit commission"} if k == "transit commission conventional" else {k}:
-                    found.setdefault(name, {})[year] = (r["cap"] or 0, r["total"])
+                found.setdefault(key(r["program"]), {})[year] = (r["cap"] or 0, r["total"])
     return found
-
-
-def base(k):
-    return "transit commission" if k.startswith("transit commission") else k
 
 
 def capital_note(year, k, known):
     """What a reader should know about capital positions in a total with no split."""
     opening = "May include capital positions."
-    years = known.get(k) or known.get(base(k))
+    years = known.get(k)
     if not years:
         if k in ("city council", "mayor"):
             who = "the councillors" if k == "city council" else "the Mayor"
@@ -541,10 +563,19 @@ def capital_note(year, k, known):
     near = min(years, key=lambda y: (abs(y - year), y))
     capital, total = years[near]
     share = capital / total
+    # The cut-offs are ours: "few or none" is under 1% capital positions, "some" is from 1% to under 5%,
+    # and "many" is 5% or more. The note gives the figures, so a reader can judge for themselves.
     odds = ("Probably few or none" if share < 0.01 else "Probably some" if share < 0.05
             else "Probably many, so this overstates operating positions")
-    both = " (Conventional and Wheel-Trans together)" if k == "transit commission conventional" and near != 2019 else ""
-    return f"{opening} {odds}: the nearest year with a split, {near}, has {capital:,g} capital positions out of {total:,g}{both}."
+    if k.startswith("transit commission "):
+        # One of the TTC's two lines. Later years give a split only for the two together, so give both.
+        # If two years are equally near, take the later one.
+        whole = known["transit commission"]
+        close = min(whole, key=lambda y: (abs(y - year), -y))
+        return (f"{opening} {odds}: {near}, the last year with a split for each TTC line, has {capital:,g} capital "
+                f"positions out of {total:,g} for this one. For the TTC as a whole, {close} has "
+                f"{whole[close][0]:,g} out of {whole[close][1]:,g}.")
+    return f"{opening} {odds}: the nearest year with a split, {near}, has {capital:,g} capital positions out of {total:,g}."
 
 
 def main(year):
@@ -598,15 +629,22 @@ def main(year):
         if added:
             row["notes"].append(f"The budget book has {row['book_value']:,g}. Adding {source}, {added:+g}, "
                                 + ("gives the same figure." if abs(left) < 0.05 else f"leaves a difference of {left:+.2f}."))
-        if abs(left) > 0.5:
+        probable = PROBABLE.get((year, k))
+        if probable:
+            if abs(left - probable[0]) > 0.05:
+                problems.append(f"{row['program']}: the note explains {probable[0]}, but the difference is {left:+.1f}")
+            row["notes"].append(probable[1])
+        elif abs(left) > 0.5:
             text = f"Unexplained difference from the budget book: {left:+.1f}."
             if (year, k) in HINTS:
                 page, words_ = HINTS[year, k]
                 text += f" The item raises this budget without saying how many positions (p. {page}: \"{words_}\"), which may be the reason."
             row["notes"].append(text)
         if abs(gap) > 0.5:
-            gaps.append((row["program"], row["total"], row["book_value"], "explained" if abs(left) <= 0.5 else f"{left:+.1f} unexplained"))
+            gaps.append((row["program"], row["total"], row["book_value"], "explained" if abs(left) <= 0.5
+                         else f"{left:+.1f} {'probably explained' if probable else 'unexplained'}"))
     check_quotes_2023_and_hints(year, problems)
+    check_cited(year, problems)
 
     for row in rows:
         if row["split"] == "not stated":
@@ -662,6 +700,17 @@ def check_quotes_2023_and_hints(year, problems):
             problems.append(f"{agenda.path.name} p. {page}: '{text}' not found")
 
 
+def check_cited(year, problems):
+    """The evidence that notes cite is on the page given."""
+    for _, pattern, page, text in (c for c in CITED if c[0] == year):
+        paths = list(DATA.glob(pattern))
+        if len(paths) != 1:
+            problems.append(f"Expected one file for {pattern}, found {len(paths)}")
+            continue
+        if tight(text) not in tight(pdfium.PdfDocument(paths[0])[page - 1].get_textpage().get_text_range()):
+            problems.append(f"{paths[0].name} p. {page}: '{text[:60]}' not found")
+
+
 def report(year, rows, skipped, gaps, lines, out):
     main_ = [r for r in rows if r["kind"] in ("total", "book only")]
     print(f"{out.relative_to(ROOT)}: {len(rows)} rows, {dict(Counter(r['kind'] for r in rows))}")
@@ -671,7 +720,9 @@ def report(year, rows, skipped, gaps, lines, out):
     print(f"  operating {sum(r['op'] or 0 for r in split):,.1f} | capital {sum(r['cap'] or 0 for r in split):,.1f} | "
           f"not stated {sum(r['total'] for r in rest):,.1f} ({len(rest)} programs) | "
           f"book estimates {sum(r['total'] for r in only):,.1f} ({len(only)}: {', '.join(r['program'] for r in only)})")
-    print(f"  all {sum(r['total'] for r in main_):,.1f} | changes on top {sum(r['total'] for r in rows if r.get('on_top')):+,.1f} | "
+    # For 2023 the changes come from Council's decision. Staff's notes were written before it.
+    on_top = sum(n for n, _, _ in DECIDED_2023.values()) if year == 2023 else sum(r["total"] for r in rows if r.get("on_top"))
+    print(f"  all {sum(r['total'] for r in main_):,.1f} | changes on top {on_top:+,.1f} | "
           f"book {sum(l['value'] for l in lines):,.1f}")
     for r in rows:
         if any(n.startswith("FLAG") for n in r["notes"]):

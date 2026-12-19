@@ -96,6 +96,8 @@ Read at least 10 rows a year against the page by eye, including every flagged ro
 
 ## Report
 
+_2026-12-19: four points in this Report are corrected in the Report of [cbrief-015](cbrief-015-staff-position-notes.md). The text below is as first written._
+
 Run on 2026-12-19. The eight tables exist and the checks pass. Four differences from the budget books are still unexplained: three programs, and a fund that the books leave out.
 
 - **Model and usage:** Claude Opus 5.5. No `/usage` reading was taken.

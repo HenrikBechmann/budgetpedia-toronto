@@ -62,7 +62,7 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 - Look for three more kinds of document in the council agenda items. In 2024 they explained most of the unnamed corporate rows:
   - The appendix to the staff budget report that lists corporate reserve draws by fund, in dollars.
   - The reserve forecast, which lists draws by fund and program, in thousands.
-  - The operating variance report for the year ended December 31. Earlier reports in the year are partial, so cite one only for something that the year-end report doesn't say. Compare the year-end report's Budget column with the budget book, line by line. Where a corporate line fell and a program's line rose by about the same amount, the City probably moved that budget during the year, which can show what an unnamed row was for. In 2024, $250.0M left Other Corporate Revenues this way.
+  - The operating variance report for the year ended December 31. Earlier reports in the year are partial, so cite one only for something that the year-end report doesn't say. Compare the year-end report's Budget column with the budget book, line by line. Where a corporate line fell and a program's line rose by about the same amount, the City probably moved that budget during the year, which can show what an unnamed row was for. In 2024, $250.0M left Other Corporate Revenues this way. Compare the revenue table too, to see whether other changes are mixed in. Put the comparison on the page, and mark the move as an inference unless the report states it.
 - Check whether a document describes the proposed budget or the approved one. A budget note can say that money isn't in the budget, and council can add it later.
 
 Compare the working file with the City's workbook row by row: all seven labels, the amount, the row number, and no missing or extra rows. `ai-scripts/check_rows.py {year}` does this. Matching totals aren't enough, because two errors can cancel out.
@@ -124,6 +124,7 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - Other recoveries and supplier discounts become negative expenses.
 - Fee rebates and refunds become negative revenue. So do tax write-offs, because that tax is never collected.
 - Look for equal amounts paid by one program and received by another, allowing a few cents' difference. An outside body that the City funds can be a program in the file, so a payment to it is counted twice. Confirm the payer in a City document, then offset the receipt against expenses. If the two amounts are close but not equal, trace the difference as described below. Offset it only if it is the same pair each year, and state the difference.
+- Look for `Cont From Current` and `Cont To Current` (`Contribution …` in 2022 and 2023). They suggest payments between City programs, so the same money may be counted as revenue and as an expense. Look for the other side, list the rows and their total on the page, and ask before treating them differently.
 - In the corporate accounts, some costs are listed among revenues and some revenue among expenditures. For each block, compare the budget book's gross and revenue tables (2026: PDF pp. 265 and 267), and look at every amount on the unexpected side:
   - **The test (Henrik, 2026-12-19):** offset an item only if it is a cost of raising that revenue, or a recovery of that expense. The heading the City lists it under doesn't decide this. Rebates, refunds, write-offs and supplier discounts follow the rules above. Say in each rule's reason how it passes.
   - **Unexplained revenue inside Non-Program Expenditures lowers expenses** (Henrik, 2026-12-19). Two rows come up: `Fees, Svc Charges` (7.5M in 2024 and 2025, 3.1M in 2026) and `Sundry Revenue` (10.0M in 2022, 5.9M in 2023 to 2025). The files don't show what they recover, so this is a decision, not a finding. Disclose them as unexplained. The Tax Levy there stays revenue. Ask about any other row, or a much larger amount.
@@ -190,6 +191,10 @@ Report the numbers, not just "passed".
 
 **Report category differences above rounding even when the total matches,** with the amount and the two categories. In 2024, about $10 thousand sat in a different category from the book's.
 
+**Compare large single rows with the budget book's lines, not only category totals.** A near match can show what a vague label means. In 2024 to 2026, the corporate `Interest Income` row is $25 thousand more than the book's Tax Penalty Revenue, so it is probably a charge on late taxes, not investment income.
+
+**Before saying that the files don't show where an amount is,** compare the program's total with the book's total for the same group. If they match, every line in the book's group is inside that program, even when no row names it. In 2024 to 2026 this puts the cost of parking tags inside Non-Program Expenditures.
+
 **Matching total revenues doesn't prove it either.** It can't reveal outside money labelled as a reserve draw. Only the category comparison can.
 
 **A zero balance doesn't prove the classifications are right.** A misclassified row still sums to zero. Compare with the budget book wherever it has a matching figure.
@@ -212,8 +217,16 @@ Check every sentence about the totals against the signs of their parts. For exam
 - Read a row's category before saying what it is. The budget book may show a revenue where the row is a recovery between divisions.
 - When giving a total for an organization with several programs, such as the TTC and Wheel-Trans, include them all or say which.
 - Work out the amounts quoted in notes from the data each time. Then a sentence copied from another year can't keep that year's figure.
+- When a sentence says what other years show, check every year, and name the ones that don't fit.
+- Say "zero" or "no rows", whichever is true. "Empty" could mean either.
 
-After writing the page, check every figure and quote on it by script against `output/`, the workbook and the cited PDF pages. Checking only the figures collected beforehand misses mistakes made while writing. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
+**When an activity's money is spread over several programs,** put a small table beside the statement instead of changing a mapping. The 2025 page's "Parking tags as a whole" is the model:
+
+- Use the City's own totals, and say which rows can be matched and which can't.
+- Say what the totals include that the statement treats differently, such as reserve and capital contributions. Check whether "revenue" includes draws from reserves.
+- Compare each document's parts with each other. The same amount on two lines may be counted twice, as in the 2024 briefing note on parking tags. Mark that as an inference.
+
+After writing the page, check every figure and quote on it by script against `output/`, the workbook and the cited PDF pages. Checking only the figures collected beforehand misses mistakes made while writing. Check the City's labels word for word against the file too. Have the script list every number that it didn't test, and check those by eye. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
 
 **Before a step that can't be undone,** such as listing a spreadsheet as published, check the file itself against the current `output/`, not its name or an earlier result. A check on wording should cover all the text, and list what it leaves out.
 
@@ -228,6 +241,6 @@ After writing the page, check every figure and quote on it by script against `ou
 
 ## Not covered yet
 
-- Parking tag enforcement as its own program. The budget book gives its total revenue and expense, but the rows haven't been identified.
+- Parking tag enforcement as its own program. Step 8 shows it as a separate table, because most of its rows can't be identified.
 - Matching program names between years.
 - Payments between the City and its boards, other than the Parking dividend.

@@ -1,6 +1,6 @@
 ---
 title: Wording fixes from the cbrief-011 and cbrief-012 reviews, and the parking tags table for 2024
-status: queued
+status: done
 written: 2026-12-19
 written_at: 73f002e
 depends_on: none
@@ -117,7 +117,40 @@ Add these to `.claude/skills/prepare-budget-year/SKILL.md`, as general rules. Me
 
 ## Report
 
-_(added by the session that runs it)_
+Run on 2026-12-19. All six parts are in the files. Only words changed: no figure in the statements, the mappings or the spreadsheets is different.
+
+- **Model and usage:** Claude Opus 5.5. No `/usage` reading was taken.
+- **Done:**
+  1. The 2024 page has the section "Parking tags as a whole", linked from the fines figure, with its sources.
+  2. Row 5218 on the 2024 page now has the year-end report's budgets and the financial report's results as evidence. That the City moved the $250 million is marked as an inference. C21's `source` text matches.
+  3. R13's `reason` text is corrected for 2024 and 2025.
+  4. All three pages explain the "From Current" and "To Current" rows. `notes/known-data-problems.md` covers them for 2019 to 2026.
+  5. The 2024 page gives its review's results. Each page lists what hasn't been reviewed since. The 2026 page names the saved staff report.
+  6. The lessons are in the skill, in steps 1, 4, 6 and 8 and in "Not covered yet".
+- **Check results:**
+  - **Rebuild:** 2024 and 2025 were rebuilt in scratch copies after the mapping edits, with the old output files present and again from an empty `output/` folder. All four files for each year are byte-identical to the current ones.
+  - **Mappings:** a field-by-field comparison shows three changed fields: C21 `source` (2024), and R13 `reason` (2024 and 2025).
+  - **Figures already on the pages:** none was changed or lost. The sentence on row 7015 of the 2025 page was rewritten, and keeps its row and amount.
+  - **Links:** no internal link is broken (37 on the 2024 page, 30 each on 2025 and 2026). The three toronto.ca PDFs that are new to the pages download, and are identical to our copies.
+  - **Files that mustn't change:** all 136 files in `data/MANIFEST.sha256` match. `working/` and `output/` are unchanged. The three published spreadsheets match `revisions.csv`.
+  - **New figures and quotes, by script:** those tested were found on the cited PDF page or row, apart from the ones below.
+  - **Read by eye:** the tables in Briefing Note 9, PDF p. 3, which are images: 5,093.5, 1,659.4, 4,880.4 and 11,633.2 for 2024 support, and 14,378.5 for 2025.
+  - **Not tested by script:** worked-out figures (the arithmetic was checked separately), row ranges, dates, and the file numbers in links. The review results on the 2024 page were compared with cbrief-011's Review by reading.
+  - **Not tested at all:** the two council web links on the 2024 page, which the cbrief-011 review said a person needs to click.
+- **What the brief got wrong, or didn't have:** nothing that changes a figure in the statements.
+  - The `RS-Parking Ticket` range, rows 6068 to 6119, includes three revenue rows. The costs are rows 6068 to 6116.
+  - The corporate `Interest Income` row is $25 thousand above the book's Tax Penalty Revenue in 2026 too, not only in 2024 and 2025 (row 6078, $59,279,999.69; 59,255 in the book, PDF p. 267).
+  - The caution about support costs applies to 2024 as well. Briefing Note 9's Legal Services amount includes red light and speed camera disputes (PDF p. 3).
+  - Two rows of zero also have the Current labels in 2025: 1633 and 2112.
+  - Briefing Note 4 says that tag revenue is recorded in the Non-Program Revenue corporate account (PDF p. 1). So part of it must be in rows other than `Fines`.
+- **Inferences about the Parking Enforcement Unit's 2024 amounts ($ thousands):**
+  - Its capital contribution (2,268.4) has no row of its own. Row 5154, `Cont To Reserves`, is exactly 50.0 more. In 2025 (row 7008) and 2026 (row 6023) the row equals the contribution.
+  - Its 878.4 from reserves equals what is left of row 5209 after the gas tax.
+  - No row was found for its 724.7.
+- **Added beyond the brief:** the fines label on the 2025 page. It said that fines include penalties for late property tax, which would contradict the new bullet on row 7079.
+- **Left out, and why:** the same correction for 2026, because the approval doesn't cover it. See the question below.
+- **Decisions still needed from Henrik:** whether to correct the 2026 wording on late property tax penalties. The fines label on the 2026 page and the reason for R14 in `mappings/2026.groups.csv` say that fines include them, but they are probably in the interest row (6078). Recommended: correct both, and add the point to 2026's R13, in the next brief. Only words would change.
+- **What the skill should learn:** already in the skill, from part 6. One more came up in this run and isn't there: when a finding corrects one year's wording, search the other years' pages and mapping reasons for the same claim before closing.
 
 ## Review
 

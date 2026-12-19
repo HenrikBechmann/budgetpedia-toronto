@@ -76,7 +76,7 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 | In all other revenue | $ millions |
 |---|---:|
 | Investment income | 267.5 |
-| Fines and penalties, including those for late property tax. For parking tickets, see [parking tags as a whole](#parking-tags-as-a-whole). | 247.8 |
+| Fines and penalties. Those for late property tax are probably in investment income instead, as explained below. For parking tickets, see [parking tags as a whole](#parking-tags-as-a-whole). | 247.8 |
 | Other City taxes: hotel, vacant home, third-party signs and others | 232.1 |
 | Payments in lieu of tax, made by governments on property that is exempt from tax | 105.6 |
 | Everything else, including $47.9 million of development charges and $0.5 million of Planning Act money. This is after subtracting two items that the City lists as negative revenue: $34.0 million of ["Other Recoveries"](#an-unexplained-340-million-taken-off-revenue) and $20.7 million for the [cost of collecting taxes and earning investment income](#7-recoveries-rebates-and-other-offsets). | 206.2 |
@@ -97,6 +97,7 @@ To separate these yourself, use the `group_rule_id` column in [2025.normalized-b
 
 - **One "Tax Levy" row isn't property tax.** Row 7087, $115.1 million, has the same label as the property tax levy. It matches the budget book's vacant home tax ($105.0 million) plus its other tax revenues ($10.1 million), so we count it with other City taxes (PDF p. 107).
 - **Investment income includes a dividend.** The largest row is $218.0 million (row 7080). The budget book shows $160.1 million of interest and investment earnings and $60.0 million of dividend income (PDF p. 107). Those two lines come to about $2.1 million more than the row, and we don't know why. The book doesn't name who pays the dividend. We think it is Toronto Hydro, because Hydro's "Distribution to City" for 2025 was also $60 million (2025 financial report, PDF p. 81). That is an inference.
+- **$49.5 million of the investment income is probably a charge on late taxes.** Row 7079 is labelled only "Interest Income". The budget book has no such line, but its "Tax Penalty Revenue" is almost the same amount, $49.500 million (PDF p. 107). That is an inference. If it's right, the money belongs with fines and penalties. Both are in all other revenue, so no line of the statement would change.
 - **Some government money may be in the wrong group.** All other revenue includes $23.9 million that the Toronto Police Service lists as "Grants & Subsidies" (row 15944). The City doesn't say which government it comes from.
 
 ### An unexplained $34.0 million taken off revenue
@@ -203,7 +204,7 @@ The amounts were added before rounding, so the last line looks $0.1 million off.
 - **The revenue isn't the `Fines` row.** That row, in the City's corporate accounts, is $219.5 million (row 7073). The files don't explain the difference.
 - **The City's 2026 budget book gives a higher cost for 2025,** $72.2 million (PDF p. 265). That is a later restatement. We use the figure in the 2025 book.
 
-**Why this is only a table:** the detailed budget doesn't list the unit as a program, so we can't pick out all of its rows. Two amounts can be matched: its capital contribution (row 7008, $3,268,400) and the payments to the Province. Its salaries and benefits, $47.9 million before the collective agreement money, have no row of their own. They may be inside larger corporate rows, such as row 7015 ($150.1 million of regular pay), but nothing in the files shows that.
+**Why this is only a table:** the detailed budget doesn't list the unit as a program, so we can't pick out all of its rows. Two amounts can be matched: its capital contribution (row 7008, $3,268,400) and the payments to the Province. Its salaries and benefits, $47.9 million before the collective agreement money, have no row of their own. The budget book's total for Non-Program Expenditures includes the cost of parking tags, and it matches the detailed budget's total for that program ($740.5 million, PDF p. 105). So the salaries are in that program, but the file doesn't show which rows hold them. Some may be in row 7015, $150.1 million of regular pay.
 
 **Some ticket processing can be seen in another program.** Financial Operations and Control has a service named `RS-Parking Ticket`, with $3.0 million of costs (rows 4315 to 4367). Don't add it to the table: the support figure already covers ticket processing. The service's costs are less than the $6.0 million that the briefing note gives for Revenue Services, and we don't know why.
 
@@ -457,6 +458,8 @@ No row in the detailed budget names any of these funds, so we left the money in 
 
 **Some internal payments may remain.** We still count $33.0 million from City boards and the Parking Authority as revenue (26 rows), because we couldn't tell how much of it is internal. CreateTO's $14.4 million is the largest amount in it. Removing the internal part would lower revenues and expenses equally.
 
+Two more revenue rows aren't in that figure. They are labelled "Cont From Current", which suggests money from the City's own operating budget: $575,700 and $255,380.45, both in Legal Services (rows 6280 and 6375). Together they are $831,080.45. The Toronto Police Services Board has an expense of $575,000 labelled "Cont To Current" (row 15956). It is probably the other side of the $575,700, although they differ by $700. That is an inference. We count all three rows as the City lists them, as revenue and as an expense. If the money is internal, revenues and expenses are both a little too high, and the surplus doesn't change.
+
 **The City may be paying some property tax to itself.** City programs budget $54.4 million for property tax and payments in lieu of it, in 29 rows. Some of that probably comes back to the City as tax revenue, which would count it twice. Some may go to landlords or the province. Removing it would lower revenues and expenses equally.
 
 **One $25.0 million expense may be an investment.** The detailed budget labels it as a transfer to local boards and agencies (row 7067). The budget book lists $25.0 million of spending under Dividend Income (PDF p. 105). Neither names the recipient. The City's 2025 financial report describes "ongoing annual investments of $25 million from 2025 through 2034" in Toronto Hydro (PDF p. 52), so we think that this is the first of them. That is an inference. We treat Hydro as an outside organization, so the money crosses the circle and we count it as an expense. An accountant could call it an investment instead, and the surplus would then be $25.0 million higher.
@@ -487,7 +490,7 @@ No row in the detailed budget names any of these funds, so we left the money in 
 
 **A second Claude session then checked those changes, and the 2025 spreadsheet.** It worked out the totals again from the City's detailed budget, and every row and total matched to the cent. It found the figures added to this page right.
 
-**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement.
+**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries, and added two notes: on the interest row that is probably a charge on late taxes, and on [small payments between City programs](#weak-points).
 
 ## Check it yourself
 

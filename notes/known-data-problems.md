@@ -38,8 +38,29 @@ The other years haven't been checked for either.
 
 Found while testing 2025. Give each one its own look in any year, instead of letting a general rule catch it.
 
-- **Other Recoveries in Non-Program Revenues:** +$34.0M in 2025 (row 7082) and −$250.3M in 2024 (row 5218), counted as federal shelter money by inference (rule C21). It is −$0.3M in 2022, 2023 and 2026.
+- **Other Recoveries in Non-Program Revenues:** +$34.0M in 2025 (row 7082) and −$250.3M in 2024 (row 5218), counted as federal shelter money by inference (rule C21). The 2024 year-end variance report supports it: the budget for Other Corporate Revenues is exactly $250.0M lower there than in the budget book (PDF p. 13; book, PDF p. 105), and the shelter program's net budget is $247.8M lower (PDF p. 12). Nothing explains the other $0.3M. The row is −$0.3M in 2022, 2023 and 2026.
 - **Revenue inside Non-Program Expenditures:** `Fees, Svc Charges` (7.5M in 2024 and 2025, 3.1M in 2026) and `Sundry Revenue` (10.0M in 2022, 5.9M in 2023 to 2025). Henrik decided that they lower expenses (2026-12-19).
+- **`Interest Income` in Non-Program Revenues is probably a charge on late taxes.** The row is $25 thousand more, to the nearest dollar, than the budget book's "Tax Penalty Revenue" in each year checked: 2024 (row 5214, $45.297M; book, PDF p. 109), 2025 (row 7079, $49.525M; PDF p. 107) and 2026 (row 6078, $59.280M; PDF p. 267). This is an inference.
+- **Parking tags** have one line for costs and one for revenue in the budget book, but no program in the detailed budget. The book's totals for Non-Program Expenditures and Non-Program Revenues include those lines, and match the detailed budget in 2024 to 2026, so the money is inside those two programs. Most of the rows can't be identified. In 2024 the `Fines` row (5213, $102.5M) is less than tags bring in ($121.2M), so part of that revenue is in other rows.
+
+## Payments between City programs labelled "From Current" and "To Current"
+
+These labels suggest money from the City's own operating budget. The yearly statements for 2024 to 2026 count them as revenue and as an expense, like any other row. The pages disclose them. All eight years were searched for the labels. Only 2024 to 2026 have been looked at closely.
+
+| Year | Revenue rows (`Cont From Current`) | Expense rows (`Cont To Current`) |
+|---|---|---|
+| 2019 | None | None |
+| 2020 | 217 ($4,510,048), 4362 ($575,700), 4405 ($2,045,604.55), 14780 (Police, $7,249,800) | 10 rows. The largest is 4380 (Legal Services, $7,249,800) |
+| 2021 | 217 ($10,341,934.86), 4292 ($575,700), 4329 ($2,045,604.55), 14281 (Police, $7,249,800) | 7 rows, including 4327 (Legal Services, $7,249,800) and 14287 (Police Services Board, $575,000) |
+| 2022 | 5 rows, including 18255 ($1,477,508.20), 18636 ($575,700) and 18646 ($168,200.15) | 7 rows, including 1370 ($1,397,305.87) and 14341 (Police Services Board, $575,000) |
+| 2023 | 3 rows, including 5057 ($575,700) and 5067 ($168,200.15) | 6 rows. Only 15967 (Police Services Board, $575,000) isn't zero |
+| 2024 | 1911 (Customer Experience, $480,133), 4518 ($575,700), 4607 ($240,186) | 14243 (Police Services Board, $575,000) |
+| 2025 | 6280 ($575,700), 6375 ($255,380.45), and 2112, which is zero | 15956 (Police Services Board, $575,000), and 1633, which is zero |
+| 2026 | 5345 ($575,700), 5436 ($255,380.45) | 14046 (Police Services Board, $575,000) |
+
+- 2022 and 2023 spell the labels `Contribution From Current` and `Contribution To Current`.
+- In 2020 and 2021, Legal Services and the Police have the same amount on opposite sides, $7,249,800. That supports reading the labels as payments between City programs.
+- The Police Services Board's $575,000 is probably the other side of the $575,700 in Legal Services. The $700 difference isn't explained.
 
 ## Categories change
 

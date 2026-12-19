@@ -4,7 +4,7 @@ This page takes the budget that the City of Toronto approved for 2024 and sets i
 
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
-- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Nobody has reviewed it yet. See [who has checked it](#who-has-checked-it).
+- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed it, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2024 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
@@ -76,7 +76,7 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 | In all other revenue | $ millions |
 |---|---:|
 | Interest and investment income | 276.8 |
-| Fines and penalties | 200.0 |
+| Fines and penalties. For parking tickets, see [parking tags as a whole](#parking-tags-as-a-whole). | 200.0 |
 | Other City taxes: hotel, vacant home, third-party signs and others. This is after subtracting $31.7 million of [hotel tax passed on](#7-recoveries-rebates-and-other-offsets). | 126.4 |
 | Payments in lieu of tax, made by governments on property that is exempt from tax | 98.6 |
 | Everything else, including $73.9 million of development charges, a $30.0 million [dividend from CreateTO](#a-judgement-the-300-million-createto-dividend) and $2.2 million of Planning Act money. This is after subtracting $13.8 million for the [cost of collecting taxes and earning investment income](#7-recoveries-rebates-and-other-offsets). | 289.2 |
@@ -110,6 +110,15 @@ Row 5218, in the City's corporate revenues, is $250,300,000. It is labelled only
 - **The book names the program.** It expects "An ongoing commitment of Interim Housing Assistance Program (IHAP) federal funding to address the estimated $250 million in annual costs of shelters support for refugees and asylum seekers in 2024" (PDF p. 103).
 - **A City report says that it is in the approved budget.** "Included in the 2024 Operating Budget, Toronto Shelter and Support Services has a budgeted recovery of $250 million in the Interim Housing Assistance Program (IHAP) funding" ([variance report for the first nine months of 2024](https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-251139.pdf), PDF p. 2). No row in the shelter division shows it.
 - **The row is usually small.** The same label in the same accounts is $300,000 in the City's 2022, 2023 and 2026 detailed budgets, and $500,000 in 2020 and 2021. So 2024 looks like the usual amount plus exactly $250 million. The exception is 2025, when the row is an [unexplained $34.0 million that lowers revenue](2025-budget-restated.md#an-unexplained-340-million-taken-off-revenue).
+- **The money seems to have moved to the shelter division during the year.** The City's year-end report compares each program's results with its budget ([variance report for 2024](https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-257057.pdf)). Two of those budgets aren't the approved ones. The corporate line that holds this row is exactly $250 million lower, and the shelter division's net budget is lower by almost as much:
+
+  | Net budget, $ thousands | As approved | In the year-end report | Change |
+  |---|---:|---:|---:|
+  | Other Corporate Revenues | −589,794 (budget book, PDF p. 105) | −339,794 (PDF p. 13) | 250,000 |
+  | Toronto Shelter and Support Services | 488,956 (detailed budget) | 241,178 (PDF p. 12) | −247,778 |
+
+  That the City moved the $250 million is an inference. The report doesn't say so. The division's revenue budget rose by more, from $299.9 million to $605.1 million (PDF p. 16), so other changes are mixed in.
+- **The City did receive about that much from the program.** Its 2024 financial report says that it recognized $262 million from the program in 2024, and $192 million in 2023 (PDF p. 77). Those are results, not budgets.
 
 **The case against:**
 
@@ -214,6 +223,42 @@ Neither document names the row. By the 2025 figure, about $7 million of it may b
 - The files we have found don't say who runs the hotel sites from day to day.
 
 If you think that all of them are grants or transfers, outsourcing falls to $2,650.3 million and grants and transfers rises to $2,646.1 million. Total expenses don't change.
+
+### Parking tags as a whole
+
+Parking tickets bring in money and cost money, but the statement spreads both over several lines. This table puts them together. The figures are the City's own, and nothing in the statement changes.
+
+| Parking tags, 2024 approved budget | $ millions |
+|---|---:|
+| Toronto Police Service Parking Enforcement Unit | 52.8 |
+| Payments to the Province | 10.5 |
+| **Costs** | **63.3** |
+| **Revenue** | **122.7** |
+| **Revenue less costs** | **59.4** |
+| Support from other City programs, not included above | 11.6 |
+| Revenue less costs and support | 47.7 |
+
+The amounts were added before rounding, so the last line looks $0.1 million off.
+
+**Sources:** the costs and the revenue are in the budget book (PDF pp. 107 and 109). We worked out the difference. Council approved the unit's budget (agenda item 2024.MPB15.1, PDF p. 21), and "the 2024 operating budget for Parking Tag Operations as set out in Briefing Note 4" (p. 23). [Briefing Note 4](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242417.pdf) gives the same revenue (PDF p. 4). The payments to the Province are row 5183 of the detailed budget. The support is from the next year's note, [Briefing Note 9](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252539.pdf) for 2025, in its column for the 2024 budget (PDF p. 3).
+
+**Before you use these figures:**
+
+- **The support figure isn't the one in the 2024 note.** Briefing Note 4 gives $16.8 million, and a result of $42.5 million after support. Its amount for Revenue Services, $10.5 million, is the same as the payments to the Province, which are already in the costs (PDF p. 3). We think that the note counts those payments twice by mistake, but no document says so. The 2025 note gives $5.1 million for Revenue Services, so we use that note for all three programs.
+- **It is also too high for parking alone.** It is $5.1 million for Revenue Services, $4.9 million for Legal Services and $1.7 million for Court Services. The 2024 note says that its Legal Services amount also covers disputes over red light and speed camera penalties (PDF p. 3). All three amounts are in those programs' own budgets.
+- **Not all of the revenue is from parking tags.** Tags bring in $121.2 million (Briefing Note 4, PDF p. 3). The other $1.5 million is in the unit's own budget, and includes the $0.9 million from reserves mentioned below.
+- **Don't subtract these figures from the statement's lines.** The unit's costs include $2.3 million for its capital contribution and $0.7 million for other reserves, and its revenue includes $0.9 million drawn from reserves ([budget notes](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242384.pdf), PDF p. 12). The statement treats money like that as transfers inside the City, not as costs or revenue.
+- **The revenue isn't just the `Fines` row.** That row, in the City's corporate accounts, is $102.5 million (row 5213), which is less than tags bring in. Briefing Note 4 says that the money from tags is recorded in the corporate account for Non-Program Revenue (PDF p. 1). The budget book's total for those revenues includes it, and matches the detailed budget's ($2,367.4 million, PDF p. 109). So the rest must be in other rows of the same program, but the files don't show which.
+
+**Why this is only a table:** the detailed budget doesn't list the unit as a program, so we can't pick out all of its rows.
+
+- **One amount matches a row exactly:** the payments to the Province.
+- **Two more are probably inside rows:** both links are inferences.
+  - The capital contribution is $2,268,400. Row 5154, "Cont To Reserves", is exactly $50,000 more. In 2025 and 2026, the rows with the same labels equal the unit's capital contribution.
+  - The unit's draw on reserves, $878,400, equals what is left of row 5209 after the [gas tax](#4-provincial-gas-tax-counted-as-provincial-money).
+- **We found no row for the rest.** That includes the $0.7 million for other reserves, and the unit's salaries and benefits, $44.6 million. The budget book's total for Non-Program Expenditures includes the cost of parking tags, and it matches the detailed budget's total for that program ($836.5 million, PDF p. 107). So the salaries are in that program, but the file doesn't show which rows hold them.
+
+**Some ticket processing can be seen in another program.** The Office of the Controller has a service named `RS-Parking Ticket`, with $4.8 million of costs (rows 6068 to 6116). Don't add it to the table: the support figure already covers ticket processing. A second service there combines parking tickets with property tax and utility accounts, and the file doesn't split them.
 
 ## Money moved between the City's own accounts
 
@@ -513,6 +558,8 @@ We left all of this in the transfers. If some of it is from outside, revenues an
 
 **Some internal payments may remain.** We still count $32.1 million from City boards and the Parking Authority as revenue (23 rows), because we couldn't tell how much of it is internal. CreateTO's $12.7 million is the largest amount in it. Removing the internal part would lower revenues and expenses equally.
 
+Three more revenue rows aren't in that figure. They are labelled "Cont From Current", which suggests money from the City's own operating budget: $480,133 in Customer Experience (row 1911), and $575,700 and $240,186 in Legal Services (rows 4518 and 4607). Together they are $1,296,019. The Toronto Police Services Board has an expense of $575,000 labelled "Cont To Current" (row 14243). It is probably the other side of the $575,700, although they differ by $700. That is an inference. We count all four rows as the City lists them, as revenue and as an expense. If the money is internal, revenues and expenses are both a little too high, and the surplus doesn't change.
+
 **The City may be paying some property tax to itself.** City programs budget $52.2 million for property tax and payments in lieu of it, in 26 rows. Some of that probably comes back to the City as tax revenue, which would count it twice. The 2024 financial report says that the Parking Authority paid the City $22 million of property tax in 2024 (PDF p. 55). Some may go to landlords or the province instead. Removing the internal part would lower revenues and expenses equally.
 
 **Toronto Community Housing is only partly here.** The City owns the corporation, but we treat it as an outside organization, because its own accounts aren't in the detailed budget. The budget book gives a 2024 operating budget of $750 million for it and the Toronto Seniors Housing Corporation together (PDF p. 129). The book says that this is included in the Housing Secretariat's budget. The detailed budget's total for the Secretariat matches the book's, but none of its rows names either corporation.
@@ -529,14 +576,26 @@ We left all of this in the transfers. If some of it is from outside, revenues an
 
 ## Who has checked it
 
-**No separate person has checked it, and this page hasn't been reviewed.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2024. The method is the one used for the [2026](2026-budget-restated.md) and [2025](2025-budget-restated.md) statements.
+**No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2024. The method is the one used for the [2026](2026-budget-restated.md) and [2025](2025-budget-restated.md) statements.
 
 **Claude's own checks, on 2026-12-19:**
 
 - The totals on this page match ones that another Claude session worked out with separate code, before this version was built.
 - A script compared the figures and quotes on this page with our data files, the City's detailed budget and the PDF pages cited.
 
-These aren't a review. The same assistant did the work and the checking, so it could have made the same mistake in both. We will say here when a review has been done, and what it found.
+These aren't a review. The same assistant did the work and the checking, so it could have made the same mistake in both.
+
+**A separate Claude session then reviewed the 2024 figures and this page, also on 2026-12-19.**
+
+- It worked out the statement again from the City's original detailed budget, with its own code. Every line matched to the cent.
+- It found each of the City's 18,585 rows in our file once, and nothing dropped.
+- It found that the rules had been applied as approved.
+- It checked this page's quotes and figures against the PDF pages cited, and found none wrong. It tested the script with 15 wrong inputs. The script rejected all of them.
+- It didn't compare our copy of the detailed budget with the City's website again, open the City's web pages for the two agenda items in the sources, or check the PDF pages that only the mapping files cite.
+
+**It found three things missing from this page:** better evidence on [row 5218](#a-judgement-2503-million-for-sheltering-refugee-claimants), a small payment between City programs that is probably counted on both sides, and the fact that a review had been done.
+
+**Not reviewed yet:** we made those three changes later the same day, and added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table. No figure in the statement changed.
 
 ## Check it yourself
 
@@ -563,14 +622,18 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
 
 - City of Toronto, approved operating budget summary, 2024 (the detailed budget): [2024.approved-operating-budget-summary-2024.xlsx](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2024.approved-operating-budget-summary-2024.xlsx). The link downloads the file, about 3 MB.
 - City of Toronto, [2024 Budget Summary](https://www.toronto.ca/wp-content/uploads/2024/05/9569-2024-City-of-Toronto-Budget-Summary.pdf) (the budget book): `2024.9569-2024-City-of-Toronto-Budget-Summary.pdf`
-- City of Toronto, [2024 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2025/08/9515-2024-City-of-Toronto-Financial-Report.pdf), for the debt split, the City's accounting rules and Toronto Hydro: `2024.9515-2024-City-of-Toronto-Financial-Report.pdf`
+- City of Toronto, [2024 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2025/08/9515-2024-City-of-Toronto-Financial-Report.pdf), for the debt split, the City's accounting rules, Toronto Hydro and the federal shelter money: `2024.9515-2024-City-of-Toronto-Financial-Report.pdf`
 - City of Toronto, [2023 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2024/09/95d9-2023-City-of-Toronto-Financial-Report.pdf), for the hotel rooms and the debt schedule: `2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`
 - City of Toronto, [Operating Variance Report for the first nine months of 2024](https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-251139.pdf), on refugee shelter funding: `2024.Operating Variance Report Nine Months.backgroundfile-251139.pdf`
-- City Council agenda item [2024.MPB15.1](https://secure.toronto.ca/council/agenda-item.do?item=2024.MPB15.1), the 2024 budget decision (pp. 23 and 24 of our copy): `2024.Budget.Agenda Item History - 2024.MPB15.1.pdf`
+- City of Toronto, [Operating Variance Report for the year ended December 31, 2024](https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-257057.pdf), on budgets moved during the year: `2024.Operating Variance Report Year Ended December 31.backgroundfile-257057.pdf`
+- City Council agenda item [2024.MPB15.1](https://secure.toronto.ca/council/agenda-item.do?item=2024.MPB15.1), the 2024 budget decision (pp. 21, 23 and 24 of our copy): `2024.Budget.Agenda Item History - 2024.MPB15.1.pdf`
 - City Council agenda item [2024.CC15.1](https://secure.toronto.ca/council/agenda-item.do?item=2024.CC15.1), on the CreateTO dividend (p. 8 of our copy): `2024.Implementation.Agenda Item History - 2024.CC15.1.pdf`. This link and the one above open web pages. Our copies are PDFs printed from them, so the page numbers apply only to our copies.
 - City of Toronto, [Reserves and Reserve Funds Balance Forecast](https://www.toronto.ca/legdocs/mmis/2024/mpb/bgrd/backgroundfile-242897.pdf), published with the Mayor's proposed 2024 budget: `2024.Reserves and Reserve Funds Balance Forecast.backgroundfile-242897.pdf`
 - City of Toronto, [Appendix 3: contributions to and withdrawals from reserves in corporate accounts](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242118.pdf), from the 2024 staff-prepared budget: `2024.Appendix 3 Corporate Accounts Reserve Contributions and Withdrawals.backgroundfile-242118.pdf`
 - City of Toronto, [2024 budget notes for Toronto Shelter and Support Services](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242343.pdf), on hotels and refugee claimants: `2024.Toronto Shelter and Support Services.backgroundfile-242343.pdf`
+- City of Toronto, [2024 budget notes for the Toronto Police Service Parking Enforcement Unit](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242384.pdf): `2024.Toronto Police Service Parking Enforcement Unit.backgroundfile-242384.pdf`
+- City of Toronto, [2024 Briefing Note 4, Parking Tags Enforcement and Operations](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242417.pdf): `2024.Briefing Note 4 Parking Tags Enforcement and Operations.backgroundfile-242417.pdf`
+- City of Toronto, [2025 Briefing Note 9, Parking Tags Enforcement and Operations](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252539.pdf), for the 2024 support costs: `2025.Briefing Note 9 Parking Tags Enforcement and Operations.backgroundfile-252539.pdf`
 - City of Toronto, [2024 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242320.pdf): `2024.Toronto and Region Conservation Authority.backgroundfile-242320.pdf`
 - City of Toronto, [2026 budget notes for Transportation Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf), on street furniture revenue: `2026.Transportation Services.backgroundfile-261731.pdf`
 - City of Toronto, [2026 budget notes for Exhibition Place](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261777.pdf), on how the City now lists capital recoveries: `2026.Exhibition Place.backgroundfile-261777.pdf`

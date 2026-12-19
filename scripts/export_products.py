@@ -149,6 +149,15 @@ OPEN_ITEMS = [
     ("Transfer to local boards and agencies", ("row", "6069", 1),
      "Almost certainly the City's yearly investment in Toronto Hydro, an outside organization, so it stays an expense. The row doesn't name Hydro.",
      "If it is an investment and not a cost, expenses would be lower and the surplus higher by this amount."),
+    ("Savings from unfilled jobs", ("item", "Vacancy Adjustments", -1),
+     "The City subtracts these from salaries, in 195 rows labelled \"Vacancy Adjustments\". We left them that way. That they are expected savings is our reading of the label.",
+     "They are part of the budget either way. If the savings don't happen, actual costs would be higher."),
+    ("Income credits", ("row", "12900", -1),
+     "One negative row that lowers grants and transfers. The file doesn't explain it. We left it where the City put it.",
+     "If it belongs elsewhere, grants and transfers would be higher by this amount."),
+    ("Negative pay in the corporate accounts", ("row", "6029", -1),
+     "One negative row, labelled as regular pay, that lowers direct service costs. Neither the file nor the budget book explains it.",
+     "If it belongs elsewhere, direct service costs would be higher by this amount."),
     ("Judgements about the circle around the City", None, None, None),
     ("Staff costs charged to capital projects", ("contra", None, -1),
      "The City already subtracts these from expenses. We left them that way.",
@@ -279,8 +288,8 @@ def build(rows, rules, year, produced_on, agreed):
         f"$ millions. Draft, figures of {produced_on}. Source: the City's {year} detailed budget (its approved operating budget spreadsheet), "
         f"{sum(x['row_kind'] == 'published' for x in rows):,} rows, plus {sum(x['row_kind'] == 'journal' for x in rows)} added by us. "
         "These are budgeted amounts, not actual spending.",
-        f"Made by {CREDIT}, with an AI assistant (Claude). Separate AI reviews checked the totals and our changes against the City's file, "
-        "but not the latest changes to the expense groups. No separate person has checked it.",
+        f"Made by {CREDIT}, with an AI assistant (Claude). Separate AI reviews checked the figures and our changes against the City's file, "
+        "but not the notes in this spreadsheet. No separate person has checked it.",
     ], widths, landscape=False)
     header(ws, r, ["", "$ millions", "Share", "What's in it"], {2, 3})
     r += 1

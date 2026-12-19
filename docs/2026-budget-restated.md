@@ -391,7 +391,9 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 **Both of the sixth review's suggestions have since been acted on.** This page now says that row 6029 can't be the whole explanation for the City's negative line of −$22.0 million. And the script now rejects added entries with missing, repeated or out-of-order line numbers, and approval dates that are out of order. No 2026 figure changed: the script gives exactly the same files as before.
 
-**The session that reviewed the [2025 page](2025-budget-restated.md#who-has-checked-it) confirmed both changes.** It also worked out the 2026 figures again, and they matched. It tested the script's new checks with 2025 files only, not 2026 ones. Since then, we have reworded the weak point on tax rebates, so that the detailed budget's figure comes first. That rewording hasn't been reviewed.
+**The session that reviewed the [2025 page](2025-budget-restated.md#who-has-checked-it) confirmed both changes.** It also worked out the 2026 figures again, and they matched. It tested the script's new checks with 2025 files only, not 2026 ones. Since then, we have reworded the weak point on tax rebates, so that the detailed budget's figure comes first.
+
+**Another session then checked that rewording, and revision 2 of the 2026 spreadsheet.** It worked out the totals again from the City's detailed budget, and every row and total matched to the cent. No figure differs from revision 1.
 
 ## Check it yourself
 

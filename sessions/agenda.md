@@ -12,10 +12,13 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-1. Publish the two new spreadsheets as they are (2026 revision 2 and 2025 revision 1)? Their opening lines say that the review didn't cover the spreadsheet, or its notes. Since the cbrief-009 review, it has. Recommendation: publish them as they are, and update the line in the next revision.
+Nothing.
 
 **Settled since (Henrik)**
 
+- **The two new spreadsheets are published** (2026-12-19), as they were reviewed, in the Products folder on Drive. The public copies have the same checksums as ours. From now on these files stay put, like 2026 revision 1.
+  - 2026 revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit), [.ods](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view)
+  - 2025 revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/10h03hHhVZl51fX--7oDlmFw1CDQVM4oSb1yda4VMpsE/edit), [.ods](https://drive.google.com/file/d/1-A9wpiPJ6qgUHykaFf5E7W6sAiUGO8Hc/view)
 - **The three questions from cbrief-009: yes to all** (2026-12-19). `CLAUDE.md` has the new wording for `data/products/`, the 2025 page gives the TTC's "Other Expenses" as $267.9M with Wheel-Trans, and the skill has the two lessons. Done before the review, so that it covers them.
 - **The cbrief-005 review's three questions: yes to all** (2026-12-19, given in the review session and recorded in [cbrief-006](cbrief-006-review-fixes-2026.md)).
   - Payments in lieu of taxes ($17.5M) move to Direct service costs.
@@ -41,10 +44,8 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Then, in order**
 
-1. With Henrik's OK, upload the two new spreadsheets beside the published 2026 one. The [cbrief-009](cbrief-009-spreadsheet-revisions.md) review found both sound (2026-12-19). Compare their checksums with the table in that Review before running `--published`, because the script doesn't check the file that it lists. Don't rebuild them first.
-2. After publishing, update the status lines on both pages, `README.md` and `CLAUDE.md`.
-3. Write a brief for the review's other follow-ups: a check before `--published` lists a file, typed amounts that still get past the script, and two small layout and wording points.
-4. Choose the next year. 2024 is the natural one. It will also test the corrected skill, and its −$250.3M "Other Recoveries" row needs a look first.
+1. Write a brief for the [cbrief-009](cbrief-009-spreadsheet-revisions.md) review's other follow-ups: a check before `--published` lists a file, typed amounts that still get past the script, and two small layout and wording points. Also update the line about reviews at the top of each spreadsheet, for the next revision.
+2. Choose the next year. 2024 is the natural one. It will also test the corrected skill, and its −$250.3M "Other Recoveries" row needs a look first.
 
 **Worth remembering**
 

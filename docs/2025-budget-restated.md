@@ -4,7 +4,7 @@ This page takes the budget that the City of Toronto approved for 2025 and sets i
 
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
-- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed it, but not the latest changes to its wording. See [who has checked it](#who-has-checked-it).
+- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Separate Claude sessions have reviewed it, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2025 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
@@ -437,7 +437,9 @@ No row in the detailed budget names any of these funds, so we left the money in 
 - It checked this page's quotes and figures against the PDF pages cited, and tested the script with 22 wrong inputs. The script rejected all of them.
 - It didn't compare our copy of the detailed budget with the City's website again, or check the City's web page for the agenda item in the sources.
 
-**The review led to changes on this page, but not to any figure in the statement.** They are the part of row 118 that can be traced to a repair fund, the lead on row 20173, and a file name in the sources. At the same time we changed the wording on tax rebates and Planning Act money, so that the detailed budget's figures come first. Later the same day we added Wheel-Trans to the TTC's "Other Expenses" in the note on outsourcing, which had left it out. These changes haven't been reviewed yet.
+**The review led to changes on this page, but not to any figure in the statement.** They are the part of row 118 that can be traced to a repair fund, the lead on row 20173, and a file name in the sources. At the same time we changed the wording on tax rebates and Planning Act money, so that the detailed budget's figures come first. Later the same day we added Wheel-Trans to the TTC's "Other Expenses" in the note on outsourcing, which had left it out.
+
+**A second Claude session then checked those changes, and the 2025 spreadsheet.** It worked out the totals again from the City's detailed budget, and every row and total matched to the cent. It found the figures added to this page right.
 
 ## Check it yourself
 

@@ -21,6 +21,7 @@ Nothing.
   - Shelter and housing per diems ($234.8M) stay in Outsourcing, with a note on the page.
   - The fixes go in one short brief, before the spreadsheet is rebuilt.
 - **Hotel rent ($89.2M) moves from Grants and transfers to Outsourcing** (2026-12-19), beside the per diems. This replaces the decision of 2026-12-18. The City buys the rooms. Household stabilization stays in Grants and transfers. Added to cbrief-006, and tested in a scratch copy.
+- **The $41.3M of developer tax grants (TIEGs) stay an expense** (2026-12-19). No mapping change. See question 1 below.
 - **Update the formatted spreadsheet after cbrief-006** (2026-12-19), so that it is rebuilt only once. The planner session does it. Until then it shows cbrief-004's figures.
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
@@ -48,13 +49,13 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 ## Questions for Henrik
 
-1. **Two corporate items left over.** The other corporate offsets are built, in [cbrief-003](cbrief-003-corporate-offsets-2026.md).
+1. **Two corporate items left over: both settled**, with no mapping change. The other corporate offsets are built, in [cbrief-003](cbrief-003-corporate-offsets-2026.md).
 
    - **Toronto Hydro: settled, no mapping change.** Henrik treats Toronto Hydro as an external organization (2026-12-18), so money each way crosses the circle. The current output already does this, in $ millions:
      - **Paid to Hydro: 25.0, an expense** (row 6069). It is almost certainly the City's yearly investment, "ongoing annual investments of $25 million from 2025 through 2034" (2025 financial report, PDF p. 52). The row doesn't name Hydro.
      - **Received from Hydro: 40.0, revenue.** The book's Dividend Income line (PDF p. 267) has no row of its own. Added to the book's Interest/Investment Earnings (210.0) it makes exactly 250.0, the amount of row 6079, `Investment Income`. The book doesn't name Hydro as the payer. The 2025 figures fit: the book budgeted 60.0, and Hydro paid the City 60 (2025 financial report, PDF p. 81).
      - The explanation page now says this (cbrief-005).
-   - **$41.3M of tax increment grants (TIEGs)** (row 6047). Are they an expense, or an offset against property tax? Henrik's 2021 model counts them as grants, an expense. Henrik's rule in question 2 points the same way. Claude suggests keeping that. The budget book lists $49.8M of tax rebates in all (PDF p. 265), but only the TIEGs have a workbook row.
+   - **$41.3M of tax increment grants (TIEGs): settled, they stay an expense** (row 6047; Henrik, 2026-12-19). They are grants to outside parties, and the City budgets them as a cost. Henrik's 2021 model does the same. The budget book lists $49.8M of tax rebates in all (PDF p. 265), but only the TIEGs have a row in the detailed budget. The explanation page already lists this as a weak point.
 
 2. **Second level of the statement.** Henrik wants a design discussion before anything is built. Claude's proposal is to start from the resource allocation layout in [Henrik's 2021 budget model](../notes/2026-12-18-integrated-budget-model.md), with gross, offset and net side by side, and to add the functional and organizational groupings as separate columns later. To settle:
    - Investment income: Henrik leans towards keeping it in revenue (2026-12-18), with debt interest as its own expense line. Claude agrees. Confirm when the layout is approved.

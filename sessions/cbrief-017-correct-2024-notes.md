@@ -148,4 +148,66 @@ _(2026-12-19)_
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
+
+**Result:** the corrections are right, and no figure moved. I found nothing that should hold up publishing the 2024 spreadsheet. The follow-ups are small, and none of them needs a new build. I fixed nothing.
+
+- **sha256 of the file reviewed:** `237664e32ae81d6c663cf42693cf33e5c9db48eab7dbc6b29f855f23096e312b`. It is the one in the Report, and the file in `data/products/` still has it. I reviewed the commits `f61e266` and `d64889a`.
+
+- **The spreadsheet's figures, recomputed:** pass. I read the file's XML with my own script.
+  - *Against the draft that cbrief-016's review checked:* 4 cells differ, and all are notes: the time and review status on the Statement sheet, the $0.3M sentence, and two cells about Toronto Community Housing. All 301 formulas are there, and no cell shows an error.
+  - *Against the City's workbook:* all 18,585 City rows are there with the same labels and amounts. They add up to −$1,087,830,164.08. The other 10 rows are the approved added ones.
+  - *Against `output/`:* all 18,595 rows agree.
+  - *Totals, added up from the rows:* revenues $15,427,022,302.04, expenses $13,788,120,875.50, operating surplus $1,638,901,426.54. Net internal transfers are 41 cents less than the surplus, as the sheet says.
+  - *Rebuilt in a scratch copy:* the committed scripts give the same file, except for the time.
+  - *Images:* I looked at pages 1, 5, 6 and 7 of 189. No text is cut off, including on the two pages with changed notes (1 and 6).
+
+- **The new sentences, read against their sources:** pass.
+  - *Toronto Community Housing:* the 2024 budget book gives the two housing corporations $750M, and says it is in the Housing Secretariat's budget (PDF p. 129). The Secretariat's whole revenue budget is $539M in the book (PDF p. 128) and $538,963,973.75 in the rows. No row names either corporation. The notes say this correctly.
+  - *The TTC:* its conventional service is $1,075.6M in the detailed budget and $1,143.3M in the year-end report (PDF p. 13). I compared every program and corporate line with that report. The $67.7M rise is the largest after the $250M, and PDF pp. 2–13 and 18 don't explain it.
+  - *The transfer to the police budgets:* the report's first recommendation asks Council to approve it (PDF p. 2), and Appendix D gives $63.55M (PDF p. 18).
+
+- **The notes on staff positions:** pass.
+  - Only the `note` column changed, in 16 rows across the eight years. The number of rows and the total positions are the same for every year, and match the Report's table. Rebuilding all eight years in a scratch copy gave identical files.
+  - Every row number that a note points to is the right one.
+  - *The 2021 Paramedic Services note,* including the sentence Henrik approved: right. Part 50 of the council item adds $10.1M gross and nothing net. Part 51 says it is "as amended by Part 50", and Part 52, for staff positions, doesn't. The book's gross and revenue figures are each $10.131M higher than Council's.
+  - *The emergency management figures* (377, 338 and 394) match Briefing Note 4 of 2024 (PDF p. 2).
+
+- **The script's checks:** pass. I ran these in scratch copies.
+
+  | Test | Result |
+  |---|---|
+  | `--published` with a wrong checksum, or the old draft's | Refused |
+  | Words edited by hand, with the reviewed checksum | Refused |
+  | One amount edited by hand, with the edited file's own checksum | Refused |
+  | Words edited by hand, with the edited file's own checksum | Accepted. As the Report says, only the checksum protects the words |
+  | The unchanged draft, with the reviewed checksum | Accepted |
+  | The remainder of "Other Recoveries" set below zero | Stopped, file unchanged |
+  | False citation in the 2021 Paramedic evidence | Stopped, table unchanged |
+  | Amounts typed as "fifty cents", "one dollar", "41 cents", "$0.3M" | Refused |
+  | Ordinary wording such as "the dollars are nominal" and "percentage" | Allowed |
+  | 2025 revision 2 and 2026 revision 3 | Both build, and no figure, label or rule moves |
+
+  Where a test was refused or stopped, the list of published files didn't change.
+
+- **Everything else:** `output/`, `mappings/` and `working/` didn't change in this work. The three published files match `revisions.csv`, and all 146 files in `data/MANIFEST.sha256` match.
+
+**Problems and follow-ups**
+
+**1. "Not reviewed yet" on the 2024 page is now out of date.** This review covered all three additions named there.
+
+- *Suggested fix:* when the page gets its links to the spreadsheet, move them to the part that says what was reviewed. The spreadsheet says that the changed notes "hadn't been reviewed when this file was made". That stays true, so it needs no new build.
+
+**2. Optional: "The report doesn't explain that either" goes a little further than our copy.** This is the sentence about the TTC on the 2024 page. Our copy of the year-end report stops at Appendix D. The report also has Appendices E to H (PDF p. 11), and Appendix F covers each program and agency, so it may say more about the TTC.
+
+- *Suggested fix:* "The parts of the report that we have don't explain that either."
+
+**3. Minor: "zero cents" isn't caught as a typed amount.** Nothing uses it, so I wouldn't change the script for it alone.
+
+**Not checked:** why the TTC's budget rose. Pages 2, 3, 4, 8 and 9 of the spreadsheet weren't looked at again, because nothing on them changed since cbrief-016's review.
+
+**Question for Henrik**
+
+- Should the 2024 spreadsheet be published? *Recommendation:* yes, with exactly this file. Upload it, then run `export_products.py 2024 --published` with the sha256 above, with no build in between. Then add the links to the page, with follow-up 1.
+
+**What the skill should learn:** I agree with the Report's suggestion. Test a refusal with the changed file's own checksum too, because that shows what the other checks catch by themselves.

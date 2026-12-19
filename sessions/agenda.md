@@ -12,7 +12,8 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-Nothing.
+- **The 2024 mappings:** eight questions in [pbrief-003](pbrief-003-plan-2024.md), under "Decisions still needed from Henrik". The planner recomputed the proposed statement with separate code (2026-12-19): every figure and every rule's count matches. The planner agrees with all eight recommendations, with one reason to correct. Question 7 says that CreateTO's own revenue isn't in the file. It is (rows 1890 to 1892, $18.5M, which exactly covers its costs). The dividend is revenue for another reason: it was to be declared by Build Toronto Inc. (2024.CC15.1, p. 8 of our copy), a City corporation with no rows in the file.
+- **Whether to download the 2024 budget notes** for shelter, housing and the corporate accounts. They might settle questions 1, 2, 3 and 6.
 
 **Settled since (Henrik)**
 
@@ -47,7 +48,7 @@ Nothing.
 Both briefs were written on 2026-12-19, at Henrik's request. They edit different files, so they can run at the same time.
 
 1. Run [cbrief-010](cbrief-010-spreadsheet-checks.md), which fixes the follow-ups from the cbrief-009 review. It builds only in a scratch copy. Its wording changes wait for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
-2. Run [pbrief-003](pbrief-003-plan-2024.md), which proposes the 2024 mappings. It starts with the −$250.3M "Other Recoveries" row (5218). That may be federal money that the City expected for refugee shelter costs, but no document found so far says so.
+2. Settle the 2024 questions above. Then correct the skill from the pbrief-003 Report and write the coding brief for 2024.
 3. Then the earlier years. Henrik's post says the plan is to go back to 2020, or maybe 2019.
 
 **Worth remembering**

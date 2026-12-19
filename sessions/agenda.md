@@ -10,7 +10,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. They are fixed in cbrief-007 (2026-12-19), with no change to a figure or a group. A fresh session reviewed cbrief-007 the same day and found it sound, with three small follow-ups. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
-**Waiting for Henrik:** one question from cbrief-014. The 2026 page's fines label and the reason for rule R14 say that fines include penalties for late property tax. Those penalties are probably in the interest row instead (row 6078, $59.3M), as in 2025 and 2024. Recommended: correct both, and add the point to R13's reason. Only words would change.
+**Waiting for Henrik:** nothing now. The question from cbrief-014 is settled (2026-12-19): the 2026 page and the reasons for rules R13 and R14 now say that penalties for late property tax are probably in the interest row (row 6078, $59.3M), not in fines. Only words changed. This came after cbrief-014, so its review may not cover it.
 
 **Settled since (Henrik)**
 

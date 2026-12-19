@@ -73,7 +73,7 @@ The City's detailed budget is a cash plan. It lists money moving between the Cit
 |---|---:|
 | Investment income | 309.3 |
 | Other City taxes: hotel, vacant home, third-party signs and others | 224.4 |
-| Fines and penalties, including those for late property tax. For parking tickets, see [parking tags as a whole](#parking-tags-as-a-whole). | 192.7 |
+| Fines and penalties. Those for late property tax are probably in investment income instead, as explained below. For parking tickets, see [parking tags as a whole](#parking-tags-as-a-whole). | 192.7 |
 | Payments in lieu of tax, made by governments on property that is exempt from tax | 111.0 |
 | Everything else, including $53.7 million of development charges and $1.3 million of Planning Act money. This is after subtracting the $17.0 million [cost of collecting taxes and earning investment income](#7-recoveries-rebates-and-other-offsets). | 305.7 |
 
@@ -94,6 +94,7 @@ The Transportation and World Cup amounts are also discussed under [estimates and
 
 - **One "Tax Levy" row isn't property tax.** Row 6087, $105.1 million, has the same label as the property tax levy. It matches the budget book's vacant home tax ($95.0 million) plus its other tax revenues ($10.1 million), so we count it with other City taxes (PDF p. 267).
 - **Investment income includes a dividend.** One row, $250.0 million (row 6079), equals two lines in the budget book: $210.0 million of interest and investment earnings, and $40.0 million of dividend income (PDF p. 267). The book doesn't name who pays the dividend. The 2025 figures point to Toronto Hydro: the City budgeted $60.0 million of dividend income (2025 budget book, PDF p. 107), and Hydro's "Distribution to City" was $60 million (2025 financial report, PDF p. 81).
+- **$59.3 million of the investment income is probably a charge on late taxes.** Row 6078 is labelled only "Interest Income". The budget book has no such line, but its "Tax Penalty Revenue" is almost the same amount, $59.255 million (PDF p. 267). That is an inference. If it's right, the money belongs with fines and penalties. Both are in all other revenue, so no line of the statement would change.
 - **Some government money may be in the wrong group.** All other revenue includes $25.5 million that the Toronto Police Service lists as "Grants & Subsidies" (row 14034). The City doesn't say which government it comes from.
 
 ## Where the money goes
@@ -438,7 +439,7 @@ Two more revenue rows aren't in that figure. They are labelled "Cont From Curren
 
 **Another session then checked that rewording, and revision 2 of the 2026 spreadsheet.** It worked out the totals again from the City's detailed budget, and every row and total matched to the cent. No figure differs from revision 1.
 
-**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries and its own revenue, added a caution about the 2025 support figure, and added a note on [small payments between City programs](#weak-points).
+**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries and its own revenue, added a caution about the 2025 support figure, and added a note on [small payments between City programs](#weak-points). We also corrected the description of [fines and penalties](#where-the-money-comes-from): this page used to say that they include penalties for late property tax.
 
 ## Check it yourself
 

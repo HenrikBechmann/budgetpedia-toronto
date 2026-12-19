@@ -61,11 +61,11 @@ Add rule C19 to `mappings/2026.classification.csv`, between C17 and C01. The ord
 - Say that it is the last reserve draw whose label names an outside source. The other labels say only "Reserves" or "Res Fund", so they may also include outside money.
 - Where the page compares our figures with the budget book, add this money back to the reserve draws, as for development charges.
 
-### Call the result normalized
+### Call the result pro forma normalized
 
-Henrik, 2026-12-18: the City is unlikely to answer questions, so do our best with the unclear items and add notes. The name is "normalized" budgets, the word Henrik uses in public. It replaces "pro forma".
+Henrik, 2026-12-18: the City is unlikely to answer questions, so do our best with the unclear items and add notes. The name is "pro forma normalized" (Henrik, 2026-12-19). "Normalized" is the word Henrik uses in public.
 
-- Call it a **normalized statement** in the title of the explanation page. Say at once what that means, for example: "This is our best estimate of what the City's budget would look like as an ordinary income statement. The City didn't produce it."
+- Call it a **pro forma normalized statement** in the title of the explanation page. Say at once what both words mean, for example: "Normalized means that we rearranged the City's approved budget into an ordinary income statement. Pro forma means that this is our version, and some of it is estimated. The City didn't produce it." After that, "normalized" alone is fine.
 - Credit Budgetpedia and Henrik Bechmann by name on the page. Keep the notes that say which figures are estimates, and that the work is a draft prepared with an AI assistant.
 - Add one table of the estimates and open items: the amount, what we assumed, why, and how the result changes if we're wrong. Include:
   - the 42% interest share of debt charges, and the budget book's chart, which suggests about 44% (PDF p. 88)

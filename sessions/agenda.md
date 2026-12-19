@@ -17,9 +17,9 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 **Settled since (Henrik)**
 
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). It is in cbrief-005 as rule C19, and the brief is queued.
-- **The name is "normalized" budgets.** It's the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
+- **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
-- **To do at the next rebuild:** put the name and both credits on the spreadsheet, and change "pro forma" to "normalized" in its title, sheet names and file name. Do the same on the explanation page, through cbrief-005. Keep the notes that say which figures are estimates and that the work is a draft prepared with an AI assistant.
+- **To do at the next rebuild:** put the name and both credits on the spreadsheet, and change "pro forma" to "pro forma normalized" in its title and file name, and to "normalized" in its sheet names, which need to be short. Do the same on the explanation page, through cbrief-005. Keep the notes that say which figures are estimates and that the work is a draft prepared with an AI assistant.
 - **Baseline first.** Get the yearly statements reasonably good in nominal dollars, before any comparisons.
 
 **Then, in order**
@@ -74,7 +74,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
    Draft stopping rule: settle or disclose anything that could move a main line or the surplus by 1% or more. Note smaller items and move on. Stop when a review finds nothing above that.
 
-5. **Unclear items: settled.** No request to the City. Henrik has spent years trying to get information from it (2026-12-18). We make our best estimate, call the output normalized, and add notes. The list is in [cbrief-005](cbrief-005-statement-second-level-2026.md).
+5. **Unclear items: settled.** No request to the City. Henrik has spent years trying to get information from it (2026-12-18). We make our best estimate, call the output pro forma normalized, and add notes. The list is in [cbrief-005](cbrief-005-statement-second-level-2026.md).
 
 6. **CreateTO's $16.3M: settled.** It stays in revenue, with a note (Henrik, 2026-12-18).
 

@@ -13,10 +13,10 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 **Waiting for Henrik**
 
 1. **Layout comments on the spreadsheet**, if Henrik has any after using it in Google Sheets.
-2. **Update the spreadsheet next?** It still shows cbrief-004's figures. The planner and the cbrief-005 session both suggest yes, after the review, so that it is rebuilt only once.
 
 **Settled since (Henrik)**
 
+- **Update the formatted spreadsheet after the cbrief-005 review** (2026-12-19), so that it is rebuilt only once. The planner session does it. Until then it shows cbrief-004's figures.
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
@@ -98,7 +98,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 Suggested order, not yet agreed:
 
 1. Review [cbrief-005](cbrief-005-statement-second-level-2026.md) in a fresh session.
-2. Update the formatted spreadsheet, if Henrik agrees.
+2. Update the formatted spreadsheet, once the review is done (Henrik agreed, 2026-12-19).
 3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
 
 ## Where this is heading

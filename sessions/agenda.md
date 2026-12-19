@@ -10,10 +10,10 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. They are fixed in cbrief-007 (2026-12-19), with no change to a figure or a group. A fresh session reviewed cbrief-007 the same day and found it sound, with three small follow-ups. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
-**Waiting for Henrik:** nothing at the moment. Three briefs are queued, all approved 2026-12-19, and can run at the same time:
+**Waiting for Henrik:** nothing at the moment. Three briefs were started on 2026-12-19:
 
 - [cbrief-016](cbrief-016-spreadsheet-2024.md): the 2024 spreadsheet, the script's last checks, and the two wording changes on the 2024 page. Once it's reviewed, ask Henrik before uploading the file and listing it as published. Then add its links to the 2024 page, `README.md` and `CLAUDE.md`.
-- [cbrief-015](cbrief-015-staff-position-notes.md): the six fixes to the notes on staff positions.
+- [cbrief-015](cbrief-015-staff-position-notes.md): the six fixes to the notes on staff positions. Finished 2026-12-19, not reviewed yet. The planner compared every cell with the earlier tables: 11 notes changed, in 2020 to 2026, and no figure. Its Report has three lessons to add when the skill covers staff positions.
 - [pbrief-004](pbrief-004-plan-2023.md): the comparison tool, then the 2023 plan.
 
 **Settled 2026-12-19:** the question from cbrief-014 on late property tax penalties. The 2026 page and the reasons for rules R13 and R14 now say that penalties for late property tax are probably in the interest row (row 6078, $59.3M), not in fines. Only words changed. The cbrief-014 review checked this too.

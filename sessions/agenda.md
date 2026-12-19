@@ -12,7 +12,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-1. **Layout comments on the spreadsheet**, if Henrik has any after using it in Google Sheets.
+Nothing.
 
 **Settled since (Henrik)**
 
@@ -24,6 +24,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
+- **Layout of the formatted spreadsheet:** "looks good" (2026-12-19). Henrik's one comment was that some headings on the Rows sheet were cut off in Google Sheets. `scripts/export_products.py` now makes those columns wider and the heading row taller. It takes effect at the next rebuild.
 - **To do at the next rebuild:** put the name and both credits on the spreadsheet, and change "pro forma" to "pro forma normalized" in its title and file name, and to "normalized" in its sheet names, which need to be short. The explanation page already has both (cbrief-005). Keep the notes that say which figures are estimates and that the work is a draft prepared with an AI assistant.
 - **Baseline first.** Get the yearly statements reasonably good in nominal dollars, before any comparisons.
 
@@ -113,7 +114,7 @@ The order: yearly statements in nominal dollars, then comparisons, then the dash
 
 ## Ideas, not ready for a brief
 
-- **A formatted spreadsheet of the restated budget.** Henrik wants plain names, indented groups, underlined totals, a notes column, and the title, sources and date at the top, and to drop the `produced_on` column because it's noisy (2026-12-18). Henrik pointed to the 2024 budget catalogue for layout ideas. A first version for 2026 is built: `scripts/export_products.py` writes `data/products/2026.pro-forma-statement.ods`, and Henrik has a copy in the Budgetpedia Products folder on Google Drive (2026-12-18). Next: Henrik's comments on the layout. After cbrief-005, change the script to read the groups from `mappings/` instead of the brief, rebuild, and replace the Drive copy. Henrik will mostly read it in Google Sheets, so also upload a Google Sheets version with each rebuild, without overwriting a copy that Henrik has edited or commented on.
+- **A formatted spreadsheet of the restated budget.** Henrik wants plain names, indented groups, underlined totals, a notes column, and the title, sources and date at the top, and to drop the `produced_on` column because it's noisy (2026-12-18). Henrik pointed to the 2024 budget catalogue for layout ideas. A first version for 2026 is built: `scripts/export_products.py` writes `data/products/2026.pro-forma-statement.ods`, and Henrik has a copy in the Budgetpedia Products folder on Google Drive (2026-12-18). Henrik is happy with the layout (2026-12-19). After cbrief-006, change the script to read the groups from `mappings/` instead of the brief, rebuild, and replace the Drive copy. Henrik will mostly read it in Google Sheets, so also upload a Google Sheets version with each rebuild, without overwriting a copy that Henrik has edited or commented on.
 - **A view by function (outputs).** Mobility, utilities, health and so on, as a second way to see the same totals. May the row assignments in Henrik's 2021 spreadsheet be the starting point? They are later than the original Budgetpedia site and Henrik's own, but would need approval for 2026.
 - **Parking tags.** Show the full cost and revenue together. Start with item 67 of 2026.MPB38.1 (PDF p. 23) and Parking Tag Operations (p. 25). Both list 394 positions, so they probably overlap.
 - **Other years against their budget books.** Only 2026 is reconciled. The 2026 summary tables are in `data/summaries/`; the other years' aren't extracted yet. Henrik may be able to find the City's original spreadsheets for them.

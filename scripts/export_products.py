@@ -513,8 +513,9 @@ def build(rows, rules, year, produced_on):
     names = ["City row", "Program", "Service", "Activity", "City side", "City category", "City sub-category", "Commitment item", "Amount, $",
              "Counted as", "Statement line", "Group rule", "Change rule", "Source"]
     header(ws, 1, names, {1, 9})
-    ws.row_dimensions[1].height = 20
-    for i, w in enumerate([9, 46, 46, 34, 11, 40, 40, 26, 19, 16, 27, 13, 15, 10], 1):
+    ws.row_dimensions[1].height = 32  # two lines, in case a heading wraps
+    # Short headings need about 5 units more than their text, for the filter button in Google Sheets
+    for i, w in enumerate([14, 46, 46, 34, 15, 40, 40, 26, 19, 17, 27, 17, 18, 14], 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     font, added = Font(name="Arial", size=9), PatternFill("solid", fgColor="FFF6DD")
     for r, x in enumerate(rows, 2):

@@ -10,10 +10,11 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. They are fixed in cbrief-007 (2026-12-19), with no change to a figure or a group. A fresh session reviewed cbrief-007 the same day and found it sound, with three small follow-ups. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
-**Waiting for Henrik:** two questions from the reviews of cbrief-013 and cbrief-014 (2026-12-19). Both reviews found the work sound, with no wrong figure.
+**Waiting for Henrik:** nothing at the moment. Three briefs are queued, all approved 2026-12-19, and can run at the same time:
 
-- **Two wording changes on the 2024 page.** Say that most programs' budgets changed during 2024, not only the two that the page names, and show the other large drop. Add the City's own 2024 parking tags result, $47.7M, which matches ours. Recommended: yes, in the 2024 spreadsheet brief.
-- **Six fixes to the notes on staff positions.** They are in the Review of [cbrief-013](cbrief-013-staff-positions.md). No position figure changes. Recommended: yes, in a small brief of its own, before anyone uses the tables.
+- [cbrief-016](cbrief-016-spreadsheet-2024.md): the 2024 spreadsheet, the script's last checks, and the two wording changes on the 2024 page. Once it's reviewed, ask Henrik before uploading the file and listing it as published. Then add its links to the 2024 page, `README.md` and `CLAUDE.md`.
+- [cbrief-015](cbrief-015-staff-position-notes.md): the six fixes to the notes on staff positions.
+- [pbrief-004](pbrief-004-plan-2023.md): the comparison tool, then the 2023 plan.
 
 **Settled 2026-12-19:** the question from cbrief-014 on late property tax penalties. The 2026 page and the reasons for rules R13 and R14 now say that penalties for late property tax are probably in the interest row (row 6078, $59.3M), not in fines. Only words changed. The cbrief-014 review checked this too.
 
@@ -69,8 +70,8 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
    [cbrief-013](cbrief-013-staff-positions.md), the staff positions tables, is finished and reviewed (2026-12-19). Every position figure is right, with six fixes to make in the notes and the Report.
    [cbrief-012](cbrief-012-parking-tags-table.md), the parking tags table for the 2026 and 2025 pages, is finished and reviewed (2026-12-19). Every figure is right. Henrik approved its three wording fixes and its skill lesson the same day, and they are now in cbrief-014.
 2. [cbrief-010](cbrief-010-spreadsheet-checks.md) is finished and reviewed (2026-12-19). The work is sound, and no figure changed. Its new wording waits for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
-3. After cbrief-014, write a brief for the 2024 spreadsheet. State the two principles in the spreadsheets' notes at the same time. Include the three follow-ups from the cbrief-010 review: the checksum of the reviewed file, listing a revision before editing the wording for the next one, and the gaps in the typed-amount check.
-4. Before 2023, write a small kept tool in `ai-scripts/` that compares each rule's rows and dollars with an approved year's, and lists labels that moved. Both planning sessions wrote a throwaway version.
+3. [cbrief-016](cbrief-016-spreadsheet-2024.md), the 2024 spreadsheet, and [cbrief-015](cbrief-015-staff-position-notes.md), the staff position notes.
+4. [pbrief-004](pbrief-004-plan-2023.md), the comparison tool and the 2023 plan. The City wrote most commitment item labels differently in 2022 and 2023, so the plan includes a table that pairs them, for Henrik to approve.
 5. Then the earlier years. Henrik's post says the plan is to go back to 2020, or maybe 2019.
 
 **Worth remembering**
@@ -184,5 +185,5 @@ After that, something similar for the audited statements. The `statement_base` c
   - **Decided (Henrik, 2026-12-19):**
     - No contracted services count as support.
     - Salaries are taken after recoveries from capital.
-    - The refined products leave out the corporate accounts, unless the point is to compare budget totals. Henrik wrote "capital accounts", in answer to a question about corporate accounts. Confirm.
+    - The refined products leave out the corporate accounts, unless the point is to compare budget totals.
 - **A normalized capital budget** (Henrik, 2026-12-18, lower priority). The operating budget comes first. What "normalized" means for capital is still to be worked out. Starting points: we have no detailed capital files yet, only what the budget books and council agenda items say. The operating statement already shows the link between the two, $1,120.9M going to capital in 2026. That money should be counted once if the two are ever shown together.

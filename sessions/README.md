@@ -48,6 +48,9 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [cbrief-016](cbrief-016-spreadsheet-2024.md) | Build the 2024 spreadsheet, and close the last gaps in the script's checks | queued |
+| [cbrief-015](cbrief-015-staff-position-notes.md) | Correct the notes on staff positions, 2020 to 2024 | queued |
+| [pbrief-004](pbrief-004-plan-2023.md) | Build the rule comparison tool, then propose the 2023 mappings | queued |
 
 ## Done
 

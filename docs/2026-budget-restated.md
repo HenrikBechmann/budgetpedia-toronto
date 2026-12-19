@@ -6,6 +6,7 @@ This page explains every change, gives the evidence for it, and lists the weak p
 
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures come from the City's approved budget, not from its audited financial statements. They are plans, not actual results.
+- **The dollars are nominal.** They are 2026 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Every row of the City's detailed budget is in our data file, unchanged, beside our version. "Detailed budget" on this page means the spreadsheet that the City publishes with its approved operating budget.
 
 ## The result
@@ -122,7 +123,7 @@ Some of the City's expense rows are negative, so they lower the totals above. We
 | `Contra-Cap-Othr` | Outsourcing | 25 | −10,425,466.09 | Other costs charged to capital projects |
 
 - **Vacancy adjustments** are in 32 programs, and every one of the 195 rows is negative. The City files them under `Salaries`. They lower salaries from $6,390.6 million to $6,220.8 million, or by 2.7%. The budget book's policy is that "Salary budgets should be adjusted for staff turnover and positions that may be vacant during the year" (PDF p. 94). We found no total for these adjustments in the book, so linking them to that policy is our reading of the label.
-- **Row 6029** is in the City's corporate accounts, under Non-Program Expenditures. Its label is an ordinary one for regular pay, and doesn't explain a negative amount. The budget book's table of corporate spending has no line for this amount. It does have a negative line, "Other Corporate Expenditures", of −$22.0 million (PDF p. 265). Row 6029 may be part of it, but the book doesn't say what that line contains.
+- **Row 6029** is in the City's corporate accounts, under Non-Program Expenditures. Its label is an ordinary one for regular pay, and doesn't explain a negative amount. The budget book's table of corporate spending has no line for this amount. It does have a negative line, "Other Corporate Expenditures", of −$22.0 million (PDF p. 265). Row 6029 may be part of it, but the book doesn't say what that line contains. It can't be all of it: row 6029 is the only negative expense row in Non-Program Expenditures, so at least $8.2 million of the −$22.0 million must be netted inside rows that are positive overall.
 
 Two other labels have negative rows that are too small to matter here: `Misc Materials` (one row, −$139,023.00) and `Benefits To Be Dist` (26 rows, −$0.95 in all). This list leaves out recoveries between divisions and the offsets line, which are negative by design.
 
@@ -388,7 +389,7 @@ The City's files leave some questions open. This table lists what we assumed, an
 - The fifth checked the two changes that followed: payments in lieu of tax moved to direct service costs, and hotel rent moved to outsourcing. It found no error in the figures. It found newer evidence on shelter contracts, vacancy adjustments ($169.8 million) that this page didn't mention, rent in two groups, and five wrong inputs that the script still accepted.
 - The sixth checked the changes made after the fifth: the list of [negative amounts among the expenses](#negative-amounts-among-the-expenses), the newer evidence on shelter contracts and hotel rooms, the note on rent in outsourcing, and the newest checks in the script. It found no error in the figures.
 
-**The sixth review's two suggestions haven't been acted on yet.** Neither changes a figure. This page should say that row 6029 can't be the whole explanation for the City's negative line of −$22.0 million. And the script should reject missing or repeated line numbers within an added entry, and approval dates that are out of order. The current files have neither error.
+**Both of the sixth review's suggestions have since been acted on.** This page now says that row 6029 can't be the whole explanation for the City's negative line of −$22.0 million. And the script now rejects added entries with missing, repeated or out-of-order line numbers, and approval dates that are out of order. No 2026 figure changed: the script gives exactly the same files as before. These two changes haven't been reviewed yet.
 
 ## Check it yourself
 
@@ -409,7 +410,8 @@ To rebuild everything, run `.venv/bin/python scripts/normalize_year.py 2026`. It
 - a rule matches a different number of rows, or a different total, than the one approved
 - a rule or an added row has no category, reason or source
 - a revenue or expense row has no group
-- a rule, an added row, a listed label or an expected total isn't marked as approved by Henrik in one of the agreed forms, or its date is impossible or in the future
+- a rule, an added row, a listed label or an expected total isn't marked as approved by Henrik in one of the agreed forms, or its dates are impossible, in the future or out of order
+- the lines of an added entry aren't numbered 1, 2, 3 and so on
 - an added row has the wrong year or is on the wrong side
 - an added row uses a program, service, activity or label that the City doesn't use in 2026 and that isn't marked
 - a name that we added, or any label on a balancing row, differs from the approved list, [2026.added-labels.csv](../mappings/2026.added-labels.csv), or is on a different row

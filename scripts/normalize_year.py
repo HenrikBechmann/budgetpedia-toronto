@@ -89,12 +89,13 @@ def production_date(files):
 
 
 def approved(status):
-    """Whether a status has one of the approved forms, with real dates that aren't in the future."""
+    """Whether a status has one of the approved forms, with real dates, in order, not in the future."""
     found = STATUS.fullmatch(status)
     try:
-        return bool(found) and all(date.fromisoformat(d) <= date.today() for d in found.groups() if d)
+        dates = [date.fromisoformat(d) for d in found.groups() if d] if found else []
     except ValueError:
         return False
+    return bool(dates) and dates == sorted(dates) and dates[-1] <= date.today()
 
 
 def differences(published, columns, year):
@@ -143,6 +144,13 @@ def kind_problems(entries):
              for entry_id, lines in entries.items() for x in lines if x["kind"] not in KINDS]
     return found + [f"{entry_id} mixes kinds" for entry_id, lines in entries.items()
                     if len({x["kind"] for x in lines}) != 1]
+
+
+def line_number_problems(entries):
+    """Entries whose lines aren't numbered 1, 2, 3 and so on, in order, each once."""
+    return [f"{entry_id} has lines numbered {', '.join(x['line'] or 'blank' for x in lines)}"
+            for entry_id, lines in entries.items()
+            if [x["line"] for x in lines] != [str(n + 1) for n in range(len(lines))]]
 
 
 def split_problems(entries, source):
@@ -287,7 +295,7 @@ def main(year):
     check(all(approved(x["status"])
               for x in journal + rules + group_rules + added_labels + expected + expected_classes),
           "every journal line, rule, listed label and expected total is approved by Henrik, "
-          "with a date that isn't in the future")
+          "with dates that are in order and not in the future")
     check(all(x[c].strip() for x in journal + rules for c in ("adj_category", "reason", "source")),
           "every journal line and rule has a category, a reason and a source")
     check(all(x[c].strip() for x in group_rules for c in ("group", "reason", "source"))
@@ -336,6 +344,8 @@ def main(year):
                              "is_offset": "no", "flag": ""})
     found = kind_problems(entries)
     check(not found, "; ".join(["every journal entry is all split or all balancing", *found]))
+    found = line_number_problems(entries)
+    check(not found, "; ".join(["the lines of every journal entry are numbered 1, 2, 3 and so on", *found]))
     found = split_problems(entries, source)
     check(not found, "; ".join(["every split matches the one City row it replaces", *found]))
     found = label_problems(journal, published)

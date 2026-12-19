@@ -1,6 +1,6 @@
 ---
 title: Build the 2025 normalized budget and its page
-status: queued
+status: done
 written: 2026-12-19
 written_at: 0e2dd9a
 depends_on: pbrief-002, approved 2026-12-19
@@ -90,7 +90,36 @@ Update the README (status, start here) and `CLAUDE.md` (status) to include the 2
 
 ## Report
 
-_(added by the session that runs it)_
+- **Model and usage:** Claude Opus 5.5, 2026-12-19, in the session that ran pbrief-002. No `/usage` reading was taken. From `ai-scripts/session_usage.py`, shortly before this Report: 24 replies, 3,587 new input tokens, 310,666 written to cache, 2,685,775 read from cache, 54,224 output, 11 minutes of working time. The session's context was summarized once along the way.
+- **Built:**
+  - **Script:** two checks in `normalize_year.py`. The lines of every journal entry are numbered 1, 2, 3 and so on, in that order. The dates in a status are in order.
+  - **Output:** the four `output/2025.*` files.
+  - **Page:** `docs/2025-budget-restated.md`.
+  - **2026 page:** the row 6029 sentence, the nominal dollars, the paragraph on the sixth review, and the two checks in the list of what stops the script.
+  - **Pointers:** `README.md` and the status line in `CLAUDE.md`.
+- **Check results:**
+  - **Rows:** all 20,552 City rows, once each, with 10 journal rows after them. My own comparison with the workbook found no difference in labels or amounts, and `ai-scripts/check_rows.py` agrees.
+  - **Totals:** published −1,142,211,259.53; balance 0.13. Revenues 16,973,556,236.75, expenses 15,156,337,886.99 and net internal transfers 1,817,218,349.89 match the expected totals to the cent.
+  - **Script:** all 82 checks pass for 2025. J01 to J03 bring Water, Solid Waste and Parking to 0.00. J04 and J05 net to 0.00. Internal charges net to 0.03. All 16 City categories reconcile to the cent.
+  - **Budget book, to the nearest thousand:** the total, the three surpluses, net debt charges, federal, provincial and reserve draws, as in the page's table. Also gross spending and revenue for Capital & Corporate Financing, Non-Program Expenditures, Non-Program Revenues, the community centres, the arenas and the three rate programs (PDF pp. 105 and 107). Also equipment, materials, service and rent, contributions to capital, transfers from capital and the rate programs' total (p. 110).
+  - **Categories that differ from the book's p. 110, and why:** contributions to reserves (1,292,502 against 868,046) by the special levies, 424,456. Provincial subsidies and reserve draws by the gas tax, 91,600. User fees by the licences and permits that the book lists separately, 162,109.
+  - **2026:** the script passes all 77 checks, and the four output files are identical to before, byte for byte. Every file in `data/` matches its checksum.
+  - **Break tests, each in a scratch copy, for both years:** rejected with nothing written were line numbers repeated, blank, skipped, starting at 0 or 2, written "02" or "x", or out of order; a second date earlier than the first in a journal entry, a rule and an expected total; a second date in the future; an impossible date; and "proposed". Accepted were an untouched copy, two dates in order and the same date twice. The old script accepted the blank line number and the reversed dates.
+  - **Page figures:** a script recomputed the figures from `output/` and the workbook, and looked up 55 figures and quotes on the PDF pages cited. The numbers it couldn't match by itself I traced by hand. This caught three mistakes, now fixed: what row 119 is, a transit total without Wheel-Trans, and salaries before vacancy adjustments. The links within the repository work. I opened only one web link, the 2024 notes.
+- **What the brief got wrong:** nothing that changes a result. The files add two things:
+  - **A fourth piece of evidence on interest.** The budget book's chart (PDF p. 64) reads by eye as about 42%.
+  - **The conservation authority difference has a likely origin.** The planner session found it, and I checked it. In 2024 the authority's revenue rose by 2.5% and Toronto Water's payment by 2.2%, from the same 2023 figure. Both rates are in the authority's 2024 budget notes (PDF p. 9). The page gives the arithmetic as fact and the cause as an inference.
+- **Choices I made:**
+  - The 2025 page sends readers to the 2026 page for the full list of what stops the script, so that there is one list to keep up to date.
+  - It includes the conservation authority's 2024 notes as a source, although the PDF isn't in `data/`. I read a copy in the scratch folder.
+- **Left out, and why:** the formatted spreadsheets and Google Drive (cbrief-009), changes to mappings, and comparisons between years.
+- **Decisions still needed from Henrik:** none from this brief. The reason text of rule C18 says that the files don't explain the difference. The planner is asking Henrik about that wording and about adding the 2024 notes to `data/`. No mapping looks wrong.
+- **What the skill should learn** (not added yet):
+  - When two rows for the same money differ, compare both with earlier years. A gap that grows at a steady rate has a starting year, and that year's budget notes may show why.
+  - Don't reuse a sentence about direction from another year's page. Reserves go up in 2025 and down in 2026.
+  - Read a row's category before saying what it is. The book shows a revenue, but the row may be a recovery between divisions (row 119).
+  - When a total is quoted for an organization with several programs, such as the TTC and Wheel-Trans, include them all or say which.
+  - Check the page's figures by script after writing it, not only the figures collected beforehand.
 
 ## Review
 

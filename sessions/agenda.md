@@ -34,7 +34,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 **Then, in order**
 
 1. Review [cbrief-007](cbrief-007-review-fixes-2026.md) in a fresh session. It changed the skill, the script's checks and the explanation page.
-2. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in another fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. No usage reading is needed if it runs on 2026-12-19.
+2. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in another fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. It measures its own token use and time by step, so that the other years can be planned (Henrik, 2026-12-19).
 3. Compare its proposals with the list below, bring Henrik the questions, then correct the skill.
 
 **For the planner: what we already knew about 2025.** pbrief-002 tells its session not to read this page until its proposals are written. Check whether it found these:

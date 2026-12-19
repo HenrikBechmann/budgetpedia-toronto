@@ -28,7 +28,12 @@ Henrik approved writing this brief on 2026-12-19. The 2025 mappings have not bee
 - `scripts/export_summaries.py` stops on the 2025 budget book, because some printed totals don't match the lines that it reads (tried in a scratch copy, 2026-12-19). It hasn't been worked out whether the book or the script is at fault. Read the tables from the PDF instead (Appendix 1.1, PDF pp. 102–107), and don't fix the script here.
 - `scripts/normalize_year.py` needs approved files, so it can't run yet. Use throwaway scripts in the scratch folder to apply the proposals and get totals. Don't add them to the repository.
 
-**Questions for Henrik:** none before starting. Henrik said on 2026-12-19 not to worry about usage that day, so no `/usage` reading is needed if it runs then. Collect the questions that come up and bring them together at step 7, each with a recommendation. Send them to the Budgetpedia Agenda session if it's open. Ask earlier only if the answer changes everything after it.
+**Questions for Henrik:** none before starting. Collect the questions that come up and bring them together at step 7, each with a recommendation. Send them to the Budgetpedia Agenda session if it's open. Ask earlier only if the answer changes everything after it.
+
+**Measure the usage.** Henrik wants the figures for planning the other years (2026-12-19). It's a measurement, not a limit, so don't cut the work short to save tokens.
+- Run `.venv/bin/python ai-scripts/session_usage.py this` at the start, after steps 2, 4 and 5, and at the end. Each reading is a running total, so subtract the one before it to get the cost of those steps.
+- Henrik can also give a `/usage` percentage at the start and end, which is the only way to see the share of the allowance. Ask for it once, and don't wait for it. If the quota resets during the run, say so, because the two percentages can't then be compared.
+- In the Report, give a table by group of steps: replies, the four token counts and working time. Say what used the most, and what a second year run with the same skill could skip.
 
 **Deliverable**
 - `mappings/2025.journal-entries.proposed.csv`
@@ -52,6 +57,7 @@ Henrik approved writing this brief on 2026-12-19. The 2025 mappings have not bee
 - Every proposed entry and rule has a reason and a source, and estimates are marked.
 - Every check in step 6 is reported with its numbers. A check that fails or can't be done is reported as such, not worked around.
 - Every departure from the skill is in the Report.
+- The usage table is in the Report.
 - Nothing is marked approved.
 
 **Afterwards:** the planner compares the proposals with what the project had already noticed about 2025, and brings Henrik the questions. Once Henrik decides, the skill is corrected and a coding brief applies the 2025 mappings.
@@ -62,7 +68,7 @@ _(Henrik's decision on each proposal, with the date)_
 
 ## Report
 
-- **Model and usage:** model used, `/usage` at start and end if taken
+- **Model and usage:** model used, the table by group of steps, and `/usage` at start and end if taken
 - **Produced:**
 - **Decisions still needed from Henrik:**
 - **What the skill should learn:**

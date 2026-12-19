@@ -6,6 +6,7 @@ Small tools Claude uses for looking things up and checking work. They only read 
 |---|---|
 | `pdf_text.js` | Shows or searches the text of a PDF, by PDF page number. Needs macOS, but not poppler. |
 | `check_rows.py` | Compares every row in `working/` and `output/` with the City's workbooks. |
+| `session_usage.py` | Shows the tokens and working time of Claude sessions on this project, from the logs on this computer. |
 
 How to run each one is at the top of its file.
 

@@ -116,7 +116,7 @@ The check in `fill()` covers only the notes, and only amounts with a dollar sign
   - **Some amounts in words still get through:** whole numbers with no unit, such as "300 jobs", and fractions, such as "about three quarters". A pattern can't tell "300" from a page or row number.
   - **Two typed numbers rest on their notes:** 342.2 (2026) and 327.5 (2025), the City's support for Toronto Community Housing. They are numbers in their own column, not text, so `check_words()` doesn't cover them. They come from the budget books, and `output/` has nothing to check them against.
 - **Decisions still needed from Henrik:**
-  - **Should listing also stop if the wording differs from `product_notes.py`?** *Recommendation:* no. It would block a reviewed file whenever the wording for a later revision had already been edited. The review covers the wording.
+  - **Should listing also stop if the wording differs from `product_notes.py`?** *Recommendation:* no. It would block a reviewed file whenever the wording for a later revision had already been edited. The review covers the wording. **Henrik: no (2026-12-19).**
 - **What the skill should learn** (not added, because the skill is out of scope here):
   - Before a step that can't be undone, check the thing itself, not its name. Compare it again with the current source, even if it passed when it was built.
   - A check on wording should cover all the text by default, and list what it leaves out. A check that lists what it covers misses the next thing added.

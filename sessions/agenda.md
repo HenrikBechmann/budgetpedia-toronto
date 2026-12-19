@@ -12,12 +12,11 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-- **cbrief-010's question:** should listing a spreadsheet as published also stop if its wording differs from `product_notes.py`? The session that built it recommends no, and the planner agrees. It would block a reviewed file whenever the wording for a later revision had already been edited.
 - **Whether to save the two 2024 operating variance reports** in `data/operating budget variances/`. They say that the approved budget includes the $250 million of federal shelter money. The session that ran pbrief-003 is asking.
-- **`CLAUDE.md`:** it still counts 7 budget notes, and there are 13. Some 2024 facts are also settled now: the gas tax, the budget book's total and the development charges.
 
 **Settled since (Henrik)**
 
+- **cbrief-010's question: no** (2026-12-19). Listing a spreadsheet as published doesn't compare its wording with `product_notes.py`. `CLAUDE.md` now has the 2024 facts.
 - **The 2024 mappings are approved** (2026-12-19), all eight questions as recommended, with the detailed budget as the base. The decisions and the newer evidence are in [pbrief-003](pbrief-003-plan-2024.md). The 2024 statement will show revenues of $15,427.0M, expenses of $13,788.1M and an operating surplus of $1,638.9M. The 2024 budget notes and reserve appendices are saved, and they explain most of the corporate rows that had no source.
 - **Both principles are on the explanation pages** (2026-12-19). Henrik asked whether the pages explain the two organizing principles: separate the internal transfers, and offset recoveries and discounts. They explained the first, and only listed the second as a change. "The idea behind it" now states both, with the test for offsets. No figure changed.
 - **The spreadsheet links under Sources now download the files** (2026-12-19). They opened a GitHub page that said it couldn't show files that big.

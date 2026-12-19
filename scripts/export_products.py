@@ -13,11 +13,15 @@ Revisions: the number is one more than the year's last published revision, so th
 be rebuilt until it is published. Every run first checks that each listed file is there and
 unchanged. A listed file is never written over. Run --published only for a file that has
 been reviewed and shared. Don't rebuild between the review and that, because each build
-shows a new time.
+shows a new time. Before listing a file, --published checks the year and revision number
+shown inside it, and compares every figure and row with output/. It doesn't compare the words.
 
 Totals in the file are formulas over its Rows sheet. Before writing, the script
-reads the calculated values back and compares them with output/. If anything
-differs, it stops and writes nothing. Needs LibreOffice.
+reads the calculated values and the rows back and compares them with output/. If
+anything differs, it stops and writes nothing. Needs LibreOffice.
+
+No amount may be typed into the words in product_notes.py, for any year. check_words()
+says what counts as an amount.
 
 The Changes sheet comes from comparing each revision's file with the one before it.
 
@@ -118,6 +122,38 @@ def add_up(rows, filters):
     return total
 
 
+AMOUNT = re.compile("|".join((
+    r"\$\s*[-−–]?\s*\d(?:[\d,.]*\d)?",                                                                    # $5, $ 5.2
+    r"\d(?:[\d,.]*\d)?[\s-]*(?:%|per\s?cent|(?:millions?|billions?|thousands?|dollars?|cents?|rows)\b)",  # 5%, 5.2 million, 12 rows
+    r"\d(?:[\d,.]*\d)?\s*(?:M|B|K|bn|mn)\b",                                                              # 5.2M, 5 B
+    r"\b(?:million|billion|thousand)\b",                                                                  # five million
+    r"\d{1,3}(?:,\d{3})+|\d+\.\d+",                                                                       # 1,234 and 342.2
+)), re.IGNORECASE)
+
+
+def check_words():
+    """Stop if an amount is typed anywhere in product_notes.py. Only the figures can hold one, marked "typed", with its PDF page."""
+    def look(value, place):
+        if isinstance(value, str):
+            found = AMOUNT.search(value)
+            if found:
+                stop(f"an amount is typed into product_notes.py ({place}), so it can't be checked: {found[0]} in \"{value}\"")
+        elif isinstance(value, dict):
+            for k, v in value.items():
+                look(k, place)
+                look(v, f"{place}, {k}")
+        elif isinstance(value, (list, tuple, set)):
+            for v in value:
+                look(v, place)
+
+    blocks = {"shared": {k: v for k, v in vars(shared).items() if not k.startswith("_") and k != "YEARS"}, **shared.YEARS}
+    for place, block in blocks.items():
+        look({k: v for k, v in block.items() if k not in ("FIGURES", "figures")}, place)
+        for name, (kind, *how) in block["FIGURES" if place == "shared" else "figures"].items():
+            if kind == "typed" and not re.search(r"PDF pp?\. \d", how[1]):
+                stop(f"the typed figure {name} ({place}) needs its source, with a PDF page")
+
+
 def year_notes(rows, rules, year):
     """This year's words from product_notes.py, with every amount worked out from the rows."""
     block = shared.YEARS[year]
@@ -140,9 +176,6 @@ def year_notes(rows, rules, year):
             stop(f"the notes name row {number} as \"{label}\", but it is \"{by_row.get(number)}\"")
 
     def fill(text):
-        typed = re.search(r"\$\d[\d,.]*|\d%|\b\d[\d,]* rows", text)
-        if typed:
-            stop(f"an amount is typed into a note, so it can't be checked: {typed[0]} in \"{text}\"")
         for number in re.findall(r"\brows? (\d+)", text):
             if number not in block["named_rows"]:
                 stop(f"a note names row {number}, which isn't in named_rows")
@@ -170,7 +203,7 @@ def year_notes(rows, rules, year):
         "levies": fill("Money set aside. Includes {levies} from special property tax levies for transit and housing."),
         "divisions": fill(shared.DIVISIONS + (f" The {abs(left):.0f} cents left over, from rounding in the City's file, are in total expenses." if left else "")),
         "steps": steps, "steps_footnote": fill(block["steps_footnote"]), "rule_names": names, "open_items": items,
-        "reviewed": block["reviewed"], "typed_note": block["typed_note"], "changes": block["changes"],
+        "reviewed": fill(block["reviewed"]), "typed_note": fill(block["typed_note"]), "changes": block["changes"],
     }
 
 
@@ -248,6 +281,13 @@ def header(ws, row, names, numeric):
         put(ws, ref, name, bold=True, color="FFFFFF", fill=NAVY, wrap=True, align="right" if i in numeric else "left",
             indent=1 if i - 1 in numeric and i not in numeric else 0)
     height(ws, row, *((name, ws.column_dimensions[get_column_letter(i)].width * 0.85) for i, name in enumerate(names, 1)))
+
+
+def cells(x):
+    """One line of the Rows sheet."""
+    return [int(x["source_row"]) if x["source_row"] else None, x["program"], x["service"], x["activity"], x["expense_revenue"],
+            x["category"], x["sub_category"], x["commitment_item"], float(x["amount"]), x["adj_type"], x["line"], x["group_rule"],
+            x["change"], "Added" if x["row_kind"] == "journal" else "City"]
 
 
 def build(rows, rules, statement, notes, year, revision, history, agreed, made):
@@ -350,7 +390,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     ws.page_setup.fitToHeight = 1
 
     # Bridge
-    widths = [50, 13, 13, 14, 15, 72, 19]
+    widths = [50, 13, 13, 14, 15, 72, 22]
     ws, r = sheet(wb, "From City to normalized", "From the City's totals to ours", [
         "Each step moves amounts between columns, or adds an amount that is missing from the City's file. $ millions. "
         "To see the rows behind a step, filter the Rows sheet on its change rules. Rules D01 and D02 mark rows left as the City has them.",
@@ -358,6 +398,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
         "The first step explains why.",
     ], widths)
     header(ws, r, ["Step", "Revenues", "Expenses", "Internal transfers", "Left to explain", "Why", "Change rules"], {2, 3, 4, 5})
+    ws[f"G{r}"].alignment = Alignment(horizontal="left", vertical="top", indent=2)
     r += 1
     start = r
     city = lambda side, *more: total(("side", q(side)), ("kind", q("City")), *more)
@@ -370,7 +411,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
             put(ws, f"{c}{r}", v, MILLIONS, **o)
         put(ws, f"E{r}", f"=ROUND(B{r}-C{r}-D{r},3)" if style == "total" else None, MILLIONS, **o)
         put(ws, f"F{r}", why, color=GREY, wrap=True, indent=1, **{**o, "bold": False})
-        put(ws, f"G{r}", rules_used, color=GREY, **{**o, "bold": False})
+        put(ws, f"G{r}", rules_used, color=GREY, indent=2, **{**o, "bold": False})
         height(ws, r, (why, widths[5]), (label, widths[0]))
         r += 1
 
@@ -556,10 +597,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     font, added = Font(name="Arial", size=9), PatternFill("solid", fgColor="FFF6DD")
     for r, x in enumerate(rows, 2):
         journal = x["row_kind"] == "journal"
-        values = [int(x["source_row"]) if x["source_row"] else None, x["program"], x["service"], x["activity"], x["expense_revenue"],
-                   x["category"], x["sub_category"], x["commitment_item"], float(x["amount"]), x["adj_type"], x["line"], x["group_rule"],
-                   x["change"], "Added" if journal else "City"]
-        for i, value in enumerate(values, 1):
+        for i, value in enumerate(cells(x), 1):
             c = ws.cell(r, i, value)
             c.font = font
             if i in (2, 10):
@@ -654,6 +692,15 @@ def verify(path, check, rows, statement):
         got = book[title][ref].value
         if got is None or abs(Decimal(str(got)) * scale - want * sign) > Decimal("0.01"):
             stop(f"{title}!{ref} shows {got}, but output/ gives {want * sign / scale}")
+    found = [line for line in book["Rows"].iter_rows(min_row=2, max_col=14, values_only=True) if any(v is not None for v in line)]
+    names = [c.value for c in book["Rows"][1]]  # looked up once, because each lookup reads the whole sheet
+    for n, (line, x) in enumerate(zip(found, rows), 2):
+        for name, got, want in zip(names, line, cells(x)):
+            same = isinstance(got, (int, float)) and abs(got - want) <= 0.005 if isinstance(want, float) else (got or "") == (want or "")
+            if not same:
+                stop(f"Rows, line {n}, {name}: the file has {got}, but output/ gives {want}")
+    if len(found) != len(rows):
+        stop(f"the Rows sheet has {len(found):,} rows, but output/ has {len(rows):,}")
     return len(check)
 
 
@@ -728,25 +775,98 @@ def made_on(path):
     return found[1]
 
 
+def check_label(path, year, number):
+    """Stop unless the year and revision number shown inside a spreadsheet are the ones expected."""
+    book = load_workbook(path, data_only=True)
+    opening = [str(c.value) for line in book["Statement"].iter_rows(max_row=8) for c in line if c.value]
+    title = re.match(r"City of Toronto: (\d{4}) operating budget", opening[0])
+    shown = next((m for m in (re.match(r"Revision (\d+), a draft made on", x) for x in opening) if m), None)
+    if not title or title[1] != year:
+        stop(f"the file should be for {year}, but its title is \"{opening[0]}\"")
+    if not shown or shown[1] != str(number):
+        stop(f"the file should be revision {number}, but it says {'revision ' + shown[1] if shown else 'no revision number'}")
+    if "Changes" in book.sheetnames:
+        newest = next((m[1] for line in book["Changes"].iter_rows(values_only=True) if (m := re.match(r"Revision (\d+), made on", str(line[0])))), None)
+        if newest != str(number):
+            stop(f"the file should be revision {number}, but the newest on its Changes sheet is {newest}")
+
+
+def prepare(year, revision, made, folder):
+    """Read a year's figures and words. Returns the number of rows, and two functions: one makes a file, one checks a file."""
+    read = lambda name: list(csv.DictReader((ROOT / "output" / f"{year}.{name}.csv").open(encoding="utf-8-sig", newline="")))
+    rows = read("normalized-budget")
+    statement = {(x["item"], x["group"]): Decimal(x["amount"]) for x in read("statement")}
+    rules = group_rows(rows, year)
+    notes = year_notes(rows, rules, year)
+    if set(notes["changes"]) != set(range(1, revision + 1)):
+        stop(f"product_notes.py needs a list of changes for each {year} revision from 1 to {revision}, and no others")
+    agreed = max(re.findall(r"\d{4}-\d\d-\d\d", (ROOT / f"mappings/{year}.groups.csv").read_text(encoding="utf-8")))
+    layout = {}
+
+    def make(history):
+        book, check = build(rows, rules, statement, notes, year, revision, history, agreed, made)
+        layout.update(check)
+        draft = folder / "new.xlsx"
+        book.save(draft)
+        ods = convert(draft, "ods", folder)
+        add_view_settings(ods, book)
+        # Read the values back from the finished .ods, not from the draft
+        back = convert(ods, "xlsx", folder)
+        return ods, back, verify(back, check, rows, statement)
+
+    return len(rows), make, lambda path: verify(path, layout, rows, statement)
+
+
+def check_draft(path, year, number, folder):
+    """Stop unless a file is this revision, with the figures and rows that output/ gives now."""
+    try:
+        with zipfile.ZipFile(path) as parts:
+            kind = parts.read("mimetype")
+    except (zipfile.BadZipFile, KeyError):
+        kind = None
+    if kind != b"application/vnd.oasis.opendocument.spreadsheet":
+        stop("the file isn't an .ods spreadsheet")
+    _, make, check = prepare(year, number, datetime.now(TORONTO), folder)
+    fresh = figures_in(make([])[1])
+    try:
+        back = convert(path, "xlsx", folder)
+        check_label(back, year, number)
+        check(back)
+        difference = compare(fresh, figures_in(back), number)
+    except (KeyError, IndexError, TypeError, ValueError, ArithmeticError) as problem:
+        stop(f"the file isn't laid out like one that this script builds ({type(problem).__name__}: {problem})")
+    if difference["moved"]:
+        key, want, got = difference["moved"][0]
+        stop(f"the file's figures aren't the ones output/ gives. Number that differ: {len(difference['moved']):,}. The first is {key}: {got}, not {want}")
+
+
 def publish(year, listed):
-    """Add the latest draft to the table of published revisions."""
+    """Check the latest draft, then add it to the table of published revisions."""
     number = sum(x["year"] == year for x in listed) + 1
     path = PRODUCTS / f"{year}.pro-forma-normalized-statement.revision-{number}.ods"
     if not path.exists():
         stop(f"{path.name} hasn't been built")
-    row = {"year": year, "revision": number, "file": path.name, "sha256": checksum(path), "published_on": f"{datetime.now(TORONTO):%Y-%m-%d}"}
+    with tempfile.TemporaryDirectory() as folder:
+        copy = Path(folder) / "listed.ods"
+        shutil.copyfile(path, copy)
+        sha256 = checksum(copy)
+        check_draft(copy, year, number, Path(folder))
+    if checksum(path) != sha256 or read_revisions() != listed:
+        stop("the file or the list of revisions changed while it was being checked")
+    row = {"year": year, "revision": number, "file": path.name, "sha256": sha256, "published_on": f"{datetime.now(TORONTO):%Y-%m-%d}"}
     rows = sorted([*listed, row], key=lambda x: (x["year"], int(x["revision"])))
     with REVISIONS.open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file, REVISION_COLUMNS, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    print(f"{path.name} is now listed as published, sha256 {row['sha256']}")
+    print(f"{path.name} matches output/, and is now listed as published, sha256 {sha256}")
 
 
 def main():
     year, *more = sys.argv[1:] or [""]
     if year not in shared.YEARS or more not in ([], ["--published"]):
         sys.exit(f"Usage: export_products.py YEAR [--published]. Years with notes: {', '.join(sorted(shared.YEARS))}.")
+    check_words()
     listed = read_revisions()
     if more:
         return publish(year, listed)
@@ -756,29 +876,10 @@ def main():
     if target.name in {x["file"] for x in listed}:
         stop(f"{target.name} was published, so it can't be written over")
 
-    read = lambda name: list(csv.DictReader((ROOT / "output" / f"{year}.{name}.csv").open(encoding="utf-8-sig", newline="")))
-    rows = read("normalized-budget")
-    statement = {(x["item"], x["group"]): Decimal(x["amount"]) for x in read("statement")}
-    rules = group_rows(rows, year)
-    notes = year_notes(rows, rules, year)
-    if set(notes["changes"]) != set(range(1, revision + 1)):
-        stop(f"product_notes.py needs a list of changes for each {year} revision from 1 to {revision}, and no others")
-
-    agreed = max(re.findall(r"\d{4}-\d\d-\d\d", (ROOT / f"mappings/{year}.groups.csv").read_text(encoding="utf-8")))
     made = datetime.now(TORONTO)
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
-
-        def make(history):
-            book, check = build(rows, rules, statement, notes, year, revision, history, agreed, made)
-            draft = folder / f"{target.stem}.xlsx"
-            book.save(draft)
-            ods = convert(draft, "ods", folder)
-            add_view_settings(ods, book)
-            # Read the values back from the finished .ods, not from the draft
-            back = convert(ods, "xlsx", folder)
-            return ods, back, verify(back, check, rows, statement)
-
+        count, make, _ = prepare(year, revision, made, folder)
         history, before = [], None
         for x in earlier:
             copy = folder / f"published-{x['revision']}.ods"
@@ -794,7 +895,7 @@ def main():
             stop("the finished file's figures aren't the ones on its Changes sheet")
         read_revisions()
         shutil.copyfile(ods, target)
-    print(f"{target.relative_to(ROOT)}, made {made:%Y-%m-%d %H:%M}: {len(rows):,} rows; {checked} totals match output/")
+    print(f"{target.relative_to(ROOT)}, made {made:%Y-%m-%d %H:%M}: {count:,} rows and {checked} totals match output/")
     if difference:
         print(difference["summary"])
 

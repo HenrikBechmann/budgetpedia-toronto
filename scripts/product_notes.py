@@ -2,9 +2,11 @@
 
 Amounts are never typed into a note. A note says {name}, and FIGURES (shared) or the year's
 "figures" says how to work that amount out from output/. An amount that isn't in output/ is
-listed as "typed", with its source. export_products.py stops if:
+listed as "typed", with its source and PDF page. export_products.py stops if:
 
-- a note contains a typed amount, percentage or number of rows
+- any text here, for any year, contains a typed amount, percentage or number of rows
+  (check_words() has the patterns. They can't catch a plain number such as "300 jobs")
+- a typed figure's source has no PDF page
 - a figure matches no rows
 - a note names a row that isn't in the year's "named_rows", or whose label has changed
 - a typed figure that has a check no longer agrees with output/
@@ -129,8 +131,16 @@ HOTEL_RENT = (
     "Counted as grants and transfers, it would move between expense groups. Total expenses wouldn't change.")
 LABELLED_OTHER = (
     "Outsourcing labelled only \"Other Expenses\"", (OTHER_EXPENSES, 1),
-    "We count it as outsourcing. TTC ({other_expenses_ttc}) and Police ({other_expenses_police}) are the largest amounts.",
+    "We count it as outsourcing. The TTC ({other_expenses_ttc}) and the Toronto Police Service ({other_expenses_police}) have the largest amounts.",
     "Some could belong in another expense group. Total expenses wouldn't change.")
+
+
+# The same corrections, in 2026 revision 3 and 2025 revision 2
+WORDING_ONLY = [
+    "The top of the Statement sheet says which revision the latest review covered.",
+    "The note on outsourcing labelled only \"Other Expenses\" names the Toronto Police Service, instead of \"Police\". The amount leaves out the Police Service Board, as before.",
+    "The sheet From City to normalized has more space before the change rules.",
+]
 
 
 def tax_grants(row):
@@ -142,8 +152,8 @@ def tax_grants(row):
 YEARS = {
     # ------------------------------------------------------------------------------ 2026
     "2026": {
-        "reviewed": "Separate AI reviews checked the figures and our changes against the City's file, but not the notes in this spreadsheet. "
-                    "No separate person has checked it.",
+        "reviewed": "Separate AI reviews checked the figures and our changes against the City's file. The latest one covered revision 2, "
+                    "and recalculated the amounts in its notes from the rows. This revision was made later. No separate person has checked it.",
         "figures": {
             "lower_surplus": ("debt_at", 44, 0),
             "share_44": ("typed", "44%", "read by eye from the chart in the budget book, PDF p. 88"),
@@ -225,12 +235,13 @@ YEARS = {
             2: ["This file has a revision number, and this sheet says what changed.",
                 "The top of the Statement sheet says that the dollars are nominal, and gives the City's licence notice.",
                 "The note on federal support gives the amount for child care, instead of \"about three quarters\"."],
+            3: WORDING_ONLY,
         },
     },
     # ------------------------------------------------------------------------------ 2025
     "2025": {
-        "reviewed": "A separate AI review checked the figures and our changes against the City's file, but not this spreadsheet. "
-                    "No separate person has checked it.",
+        "reviewed": "Separate AI reviews checked the figures and our changes against the City's file. The latest one covered revision 1, "
+                    "and recalculated the amounts in its notes from the rows. This revision was made later. No separate person has checked it.",
         "figures": {
             "capital_costs": ("millions", {"rule": "C20"}, -1),
             "other_recoveries": ("millions", {"row": "7082", "item": "Other Recoveries"}, 1),
@@ -319,6 +330,6 @@ YEARS = {
              "Including the whole corporation would raise both revenues and expenses."),
         ],
         "typed_note": "The figure in blue was typed in from the budget book. The others are calculated from the Rows sheet.",
-        "changes": {1: ["The first version for this year."]},
+        "changes": {1: ["The first version for this year."], 2: WORDING_ONLY},
     },
 }

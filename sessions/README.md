@@ -66,4 +66,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-008](cbrief-008-restate-2025.md) | Build the 2025 normalized budget and its page | 2026-12-19, reviewed 2026-12-19 with follow-ups |
 | [cbrief-009](cbrief-009-spreadsheet-revisions.md) | Fix the 2025 page's wording, give the spreadsheets revision numbers, and add 2025 | 2026-12-19, reviewed 2026-12-19 with follow-ups |
 | [pbrief-003](pbrief-003-plan-2024.md) | Propose the 2024 mappings, starting with row 5218 | 2026-12-19, approved by Henrik 2026-12-19 |
-| [cbrief-010](cbrief-010-spreadsheet-checks.md) | Close the gaps in the spreadsheet script's checks, and correct its wording | 2026-12-19, not reviewed yet |
+| [cbrief-010](cbrief-010-spreadsheet-checks.md) | Close the gaps in the spreadsheet script's checks, and correct its wording | 2026-12-19, reviewed 2026-12-19 with follow-ups |

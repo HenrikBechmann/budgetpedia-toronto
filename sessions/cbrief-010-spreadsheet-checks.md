@@ -123,9 +123,68 @@ The check in `fill()` covers only the notes, and only amounts with a dollar sign
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
 
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
-- **Problems and follow-ups:**
+**Result:** the work is sound, and everything in the brief was done. All seven bad inputs that the brief lists now stop the script with nothing written. No figure changed in either year. There are three follow-ups. None changes a figure, and the first is worth doing before the next spreadsheet is published. I fixed nothing.
+
+The review covers commit 54cc4b1. All building and listing was done in scratch copies.
+
+- **Totals recomputed from the original files:** they match. I read the new builds and the City's workbooks with my own code.
+
+  | | 2025 revision 2 | 2026 revision 3 |
+  |---|---:|---:|
+  | City rows, all matching the workbook's labels and amounts | 20,552 | 18,034 |
+  | Rows added by journal entries | 10 | 10 |
+  | Revenues | 16,973,556,236.75 | 16,981,453,275.24 |
+  | Expenses | 15,156,337,886.99 | 15,732,332,416.30 |
+  | Operating surplus | 1,817,218,349.76 | 1,249,120,858.94 |
+
+- **Dropped rows, double counting, unexplained jumps:** none. Every City row appears once. No number or formula differs from the published revision on any sheet.
+- **Mappings applied as approved:** the brief changes none. `mappings/` and `output/` for 2025 and 2026 have no changes in git.
+- **Text:** besides the Changes sheet, only two pieces differ in each year, the ones that the Report lists. Both are right:
+  - The line about reviews matches what the cbrief-009 review says that it did.
+  - The TTC and the Toronto Police Service do have the largest amounts of "Other Expenses". The police figure leaves out the board ($43,500 in 2025, $37,100 in 2026).
+- **Images:** I looked at the Statement, the bridge, Open items and Changes for both years. The change rules stand clear of the reasons, and no text is cut off.
+- **Typed figures:** I checked eight against the PDF pages they cite, and all are right. They include the two that the Report says rest only on their notes: 342.2 (2026 book, PDF p. 151) and 327.5 (2025 book, PDF p. 172). I didn't check the 44% read from a chart (2026 book, PDF p. 88).
+- **Break tests:** 26, each in its own copy.
+
+  | What I tried | Tests | Result |
+  |---|---:|---|
+  | Bad inputs: stale drafts, wrong or damaged files, wrong year or revision, typed amounts | 16 | All stopped, nothing written |
+  | Good drafts, one for each year | 2 | Both listed |
+  | Drafts changed by hand after they were built | 6 | All listed (follow-up 1) |
+  | Good drafts, after the wording for a later revision was started | 2 | Both refused (follow-up 2) |
+
+  I also put "about 5.2 million" into every piece of text in `product_notes.py`, one at a time. It was caught everywhere outside the lists of figures.
+- **Unchanged files:** the three published files match the checksums in `revisions.csv`, and that file is unchanged. The commit touched only the two scripts, this brief and the queue.
+- **The Report:** its results agree with mine. One phrase could mislead: "a wrong number on the Changes sheet" was stopped, but that means the revision number. A wrong amount there is accepted.
+- **Not checked:** how the files open in Excel or Google Sheets, and most of the printed pages of Rows.
+
+**Problems and follow-ups**
+
+**1. Listing can't tell whether the file is the one that was reviewed.** It checks that the figures and rows are right, then records the checksum of whatever file is there. So a draft that was rebuilt after its review, or after it was shared, would be listed without a warning. The public copy would then have a different checksum from the one in our list.
+
+- It also accepted six drafts that I had edited by hand, and reported that each "matches output/":
+  - an amount inside a note changed to $999.9M
+  - an amount changed on the Changes sheet
+  - the Changes sheet removed
+  - a heading renamed on the Rows sheet
+  - a total replaced by a typed number
+  - a total's formula replaced, with the old result still stored
+- All six need someone to edit the file, so they are unlikely. The rebuild is the likelier mistake, and today only the instructions guard against it.
+- *Suggested fix:* give `--published` the checksum from the review, and stop if the file's is different. That one check covers all of these, wording included, and doesn't compare the wording with `product_notes.py`. Have each build print the file's checksum, so that a review can quote it.
+
+**2. Starting the wording for a later revision can block listing the current one.** The Report's question to Henrik says that comparing the wording would cause this. It already happens in two cases: when the list of changes has an entry for the next revision, and when the label of an open item has changed.
+
+- Nothing wrong gets listed. But in the second case the message says that the figures don't match `output/`, when only a label differs.
+- *Suggested fix:* say in the script's instructions to list a revision before editing the wording for the next one.
+
+**3. The typed-amount check has a few gaps and false alarms left.** None of the missed phrases is in the file now.
+
+- *Missed:* "five per cent", "five dollars", "hundreds of thousands" and "12 row". The Report lists the other gaps, plain numbers and fractions.
+- *Stopped, but right:* "the 2025 rows", and council item numbers such as "2026.MPB38.1". The notes for 2024 may well need one of these.
+- *Suggested fix:* allow a year before "rows", and allow council item numbers by their pattern. Catch "per cent", "dollars", "millions", "billions" and "thousands" with no digit in front.
+
+**Question for Henrik**
+
+- **Should listing a spreadsheet require the checksum of the reviewed file (follow-up 1)?** *Recommendation:* yes. It's a small change, and a listed file is permanent. It can go into the brief for the 2024 spreadsheet, with follow-ups 2 and 3, because nothing will be published before then.

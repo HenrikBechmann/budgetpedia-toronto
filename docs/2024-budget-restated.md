@@ -117,7 +117,9 @@ Row 5218, in the City's corporate revenues, is $250,300,000. It is labelled only
   | Other Corporate Revenues | −589,794 (budget book, PDF p. 105) | −339,794 (PDF p. 13) | 250,000 |
   | Toronto Shelter and Support Services | 488,956 (detailed budget) | 241,178 (PDF p. 12) | −247,778 |
 
-  The other large drop, $188.2 million, is in Other Corporate Expenditures. The report lists a transfer of $63.6 million from there to the police budgets, because of a collective agreement (PDF p. 18). It doesn't link the rest to any other change.
+  The other large drop, $188.2 million, is in Other Corporate Expenditures. The report lists a transfer of $63.6 million from there to the police budgets, because of a collective agreement (PDF p. 18), and asks Council to approve it (PDF p. 2). It doesn't link the rest to any other change.
+
+  The largest rise after that $250 million is the TTC's, $67.7 million. The net budget of its conventional service is $1,075.6 million in the detailed budget and $1,143.3 million in the year-end report (PDF p. 13). The report doesn't explain that either.
 
   That the City moved the $250 million is an inference. The report doesn't say so. The division's revenue budget rose by more, from $299.9 million to $605.1 million (PDF p. 16), so other changes are mixed in.
 - **The City did receive about that much from the program.** Its 2024 financial report says that it recognized $262 million from the program in 2024, and $192 million in 2023 (PDF p. 77). Those are results, not budgets.
@@ -564,7 +566,7 @@ Three more revenue rows aren't in that figure. They are labelled "Cont From Curr
 
 **The City may be paying some property tax to itself.** City programs budget $52.2 million for property tax and payments in lieu of it, in 26 rows. Some of that probably comes back to the City as tax revenue, which would count it twice. The 2024 financial report says that the Parking Authority paid the City $22 million of property tax in 2024 (PDF p. 55). Some may go to landlords or the province instead. Removing the internal part would lower revenues and expenses equally.
 
-**Toronto Community Housing is only partly here.** The City owns the corporation, but we treat it as an outside organization, because its own accounts aren't in the detailed budget. The budget book gives a 2024 operating budget of $750 million for it and the Toronto Seniors Housing Corporation together (PDF p. 129). The book says that this is included in the Housing Secretariat's budget. The detailed budget's total for the Secretariat matches the book's, but none of its rows names either corporation.
+**Toronto Community Housing is only partly here.** The City owns the corporation, but we treat it as an outside organization, because its own accounts aren't in the detailed budget. The budget book gives a 2024 operating budget of $750 million for it and the Toronto Seniors Housing Corporation together (PDF p. 129). The book says that this is included in the Housing Secretariat's budget. The detailed budget's total for the Secretariat matches the book's, but none of its rows names either corporation. The full $750 million can't be in it, because the Secretariat's whole revenue budget is $539.0 million.
 
 - **One payment can be traced.** Row 5161 is $33,580,000, labelled only as a transfer to local boards and agencies. Council's budget decision includes "one-time funding of $33.580 million in 2024 to fund one-time costs in Toronto Community Housing Corporation" (agenda item 2024.MPB15.1, p. 23 of our copy). The amounts match, so we think that they are the same. We count it as an expense.
 
@@ -599,7 +601,9 @@ These aren't a review. The same assistant did the work and the checking, so it c
 
 **We made those three changes later the same day, and added [parking tags as a whole](#parking-tags-as-a-whole).** It is a separate table. Another Claude session then reviewed the changes and the table, also on 2026-12-19. No figure in the statement changed.
 
-**Not reviewed yet:** two additions made after that. One says [how many other budgets changed during the year](#a-judgement-2503-million-for-sheltering-refugee-claimants). The other says that the City's own result for [parking tags](#parking-tags-as-a-whole) is the same as ours. No figure in the statement changed.
+**We then made two additions, and a separate Claude session checked both.** One says [how many other budgets changed during the year](#a-judgement-2503-million-for-sheltering-refugee-claimants). The other says that the City's own result for [parking tags](#parking-tags-as-a-whole) is the same as ours.
+
+**Not reviewed yet:** three additions made after that. Two are under [row 5218](#a-judgement-2503-million-for-sheltering-refugee-claimants): the TTC's budget also rose during the year, and the report asks Council to approve the transfer to the police budgets. The third, under [weak points](#weak-points), says why Toronto Community Housing's full budget can't be in the Housing Secretariat's. No figure in the statement changed.
 
 ## Check it yourself
 

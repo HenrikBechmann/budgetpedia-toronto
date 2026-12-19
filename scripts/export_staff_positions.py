@@ -90,10 +90,14 @@ START = re.compile(r"City Council (?:approve|increase|decrease|amend|fund)|The a
 BREAK = re.compile(r"\.\s+(?=[A-Z0-9])|\s-\s(?=[Tt]he \d{4} )|\d\s+(?=The )")
 END = re.compile(r"\.(?=\s|$)|(?<=positions)(?=\s+(?:and a further|-\s|toronto\.ca|\d|[A-Z])|;|, and a further)")
 
-PARKING = ("Repeat of the Parking Tags positions in this table: the budget book lists {n} positions of "
-           "this kind once, under {line}. The City's 2024 Briefing Note 4 (PDF pp. 1–2) describes parking "
+PARKING_START = "Repeat of the {row} {of} this table: the budget book lists {n} positions of this kind once, under Parking Tags."
+PARKING_START_2020 = ("Repeat of 394 of the 397 positions in the Non-Program row of this table, which the budget book "
+                      "lists once, under Corporate Accounts.")
+PARKING = (" The City's 2024 Briefing Note 4 (PDF pp. 1–2) describes parking "
            "tags enforcement and operations as two parts, the Parking Enforcement Unit and the parking tags "
-           "revenue, and lists the 394 positions with the unit's budget.")
+           "revenue, and lists the 394 positions with the unit's budget for 2023 and 2024.")
+PARKING_READING = " That the same is true for {year} is our reading."
+PARKING_ACTUALS = " The note's 377 (2021) and 338 (2022) are actuals, not budgets."
 PARKING_2020 = " The files don't explain the other 3 positions (397 against 394)."
 
 
@@ -249,7 +253,9 @@ PROBABLE = {
     (2021, "paramedic services"): (-87, "Difference from the budget book: -87, with a probable explanation. The "
         "program's own pages in the book print both figures: 1,638.3, up 32.0 (PDF p. 266), and 1,725.3, up 119.0 "
         "(p. 265; also pp. 260 and 268). The lower one is probably from before Council added $10.1 million for four "
-        "strategies (agenda item, p. 8). The City doesn't say so."),
+        "strategies (agenda item, p. 8). The City doesn't say so. The book's gross budget and revenue are each $10.1 "
+        "million higher than the agenda item's, so the item's figures are probably from before the addition. The item "
+        "also calls them \"as amended\" by the addition, which points the other way."),
 }
 # The evidence that notes cite without quoting it: year, file, PDF page, words that must be there.
 BRIEFING = "budget notes/2024.Briefing Note 4 *.pdf"
@@ -262,7 +268,11 @@ CITED = [
     (2021, "budget books/2021*.pdf", 265, "Approved Positions 1,520.3 1,606.3 1,606.3 1,725.3 1,725.3 119.0"),
     (2021, "budget books/2021*.pdf", 266, "Approved Positions 1,520.3 1,606.3 1,606.3 1,638.3 32.0"),
     (2021, "budget books/2021*.pdf", 268, "Approved Positions 1,725.3"),
+    (2021, "budget books/2021*.pdf", 265, "Total Revenues 149,711.2 162,812.4 161,989.2 176,505.2"),
+    (2021, "budget books/2021*.pdf", 265, "Total Gross Expenditures 232,718.5 251,745.8 252,068.2 272,862.9"),
     (2021, "budget agendas/2021.Budget.*", 8, "four strategies in 2021, resulting in an increase of $10.1 million gross"),
+    (2021, "budget agendas/2021.Budget.*", 8, "as amended by Part 50 above, the 2021 Operating Budget for Toronto Paramedic "
+        "Services of $262.732 million gross, $166.374 million revenue"),
     (2023, "budget agendas/2023.Budget.*", 21, "City Planning $6.487 74"),
     (2023, "budget agendas/2023.Budget.*", 22, "Engineering and Construction Services $0.755 5 Transportation Services "
         "$1.729 19 Toronto Building $0.694 9 Parks, Forestry and Recreation $2.069 24 Legal Services $0.740 4 "
@@ -530,8 +540,17 @@ def tidy(year, rows):
             if year == 2019:
                 row["notes"].append("Repeat: these 394 are part of the 407 in the Non-Program row, with 13 for the Chief Transformation Office.")
             else:
-                line = "Corporate Accounts" if year == 2020 else "Parking Tags"
-                row["notes"].append(PARKING.format(n=show(main["total"]), line=line)
+                if year == 2020:
+                    if main["total"] != 397 or main["program"] != "Non-Program":
+                        sys.exit("The 2020 parking note needs a Non-Program row of 397 positions")
+                    start = PARKING_START_2020
+                else:
+                    # In 2021 the row is called only "Non-Program", so name it.
+                    name = "positions in the Non-Program row" if main["program"] == "Non-Program" else "Parking Tags positions"
+                    start = PARKING_START.format(row=name, of="of" if main["program"] == "Non-Program" else "in", n=show(main["total"]))
+                row["notes"].append(start + PARKING
+                                    + (PARKING_READING.format(year=year) if year not in (2023, 2024) else "")
+                                    + (PARKING_ACTUALS if year in (2021, 2022) else "")
                                     + (PARKING_2020 if year == 2020 else ""))
     if year == 2023:
         tag = main
@@ -549,6 +568,11 @@ def splits(every):
             if r["kind"] == "total" and r["split"] != "not stated":
                 found.setdefault(key(r["program"]), {})[year] = (r["cap"] or 0, r["total"])
     return found
+
+
+def named(year):
+    """A year whose figures a note cites. 2023's are staff's, not Council's."""
+    return f"{year} (staff's recommended figures)" if year == 2023 else str(year)
 
 
 def capital_note(year, k, known):
@@ -572,10 +596,10 @@ def capital_note(year, k, known):
         # If two years are equally near, take the later one.
         whole = known["transit commission"]
         close = min(whole, key=lambda y: (abs(y - year), -y))
-        return (f"{opening} {odds}: {near}, the last year with a split for each TTC line, has {capital:,g} capital "
-                f"positions out of {total:,g} for this one. For the TTC as a whole, {close} has "
+        return (f"{opening} {odds}: {named(near)}, the last year with a split for each TTC line, has {capital:,g} capital "
+                f"positions out of {total:,g} for this one. For the TTC as a whole, {named(close)} has "
                 f"{whole[close][0]:,g} out of {whole[close][1]:,g}.")
-    return f"{opening} {odds}: the nearest year with a split, {near}, has {capital:,g} capital positions out of {total:,g}."
+    return f"{opening} {odds}: the nearest year with a split, {named(near)}, has {capital:,g} capital positions out of {total:,g}."
 
 
 def main(year):

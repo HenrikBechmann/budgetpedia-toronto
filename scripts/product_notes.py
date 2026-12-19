@@ -8,12 +8,14 @@ listed as "typed", with its source and PDF page. export_products.py stops if:
   (check_words() has the patterns. They can't catch a plain number such as "300 jobs", a number
   of rows written as a word, or one that looks like a year, such as "2024 rows")
 - a typed figure's source has no PDF page
+- a "less" figure, which is rows less a typed figure, isn't more than zero
 - a figure matches no rows
 - a note names a row that isn't in the year's "named_rows", or whose label has changed
 - a typed figure that has a check no longer agrees with output/
 
 A filter is a dict of columns and the value, or tuple of values, that each must have.
-"rule" is the change rule or added entry, as on the Rows sheet.
+"rule" is the change rule or added entry, as on the Rows sheet. "city_side" is the City's own
+Expenses or Revenues, before our changes.
 
 List a revision as published before you edit its year for the next one.
 
@@ -350,8 +352,8 @@ YEARS = {
     },
     # ------------------------------------------------------------------------------ 2024
     "2024": {
-        "reviewed": "A separate AI review checked the figures and our changes against the City's file, but not this spreadsheet. "
-                    "No separate person has checked it.",
+        "reviewed": "Separate AI reviews checked the figures and our changes against the City's file, and then an earlier draft of this spreadsheet. "
+                    "A few notes were corrected after that. Those corrections hadn't been reviewed when this file was made. No separate person has checked it.",
         "figures": {
             "capital_costs": ("millions", {"rule": "C20"}, -1),
             "refugees": ("millions", {"row": "5218", "item": "Other Recoveries"}, -1),
@@ -366,8 +368,10 @@ YEARS = {
             "one_point": ("debt_at", 41, 1),
             "principal_report": ("typed", "$522M", "2024 financial report, PDF p. 12"),
             "refugees_book": ("typed", "$250M", "budget book, PDF p. 103"),
+            "refugees_rest": ("less", {"row": "5218", "item": "Other Recoveries"}, -1, "refugees_book"),
             "studies": ("typed", "$0.8M", "Appendix 3 to the staff budget report, on corporate reserve draws, PDF p. 1"),
             "tchc_budget": ("typed", "$750M", "budget book, PDF p. 129"),
+            "housing_secretariat": ("millions", {"program": "Housing Secretariat", "city_side": "Revenues"}, -1),
         },
         "named_rows": {"5209": "Cont From Res Fund", "5189": "Cont From Res Fund", "18149": "Cont To Res Fnds", "2099": "Cont Frm Plan Act Rf"},
         "revenue": {
@@ -406,7 +410,7 @@ YEARS = {
              "If it is in another reserve draw, the totals would be the same."),
             ("Who pays, or what it's for", None, None, None),
             ("Federal money for refugee claimants", ({"row": "5218", "item": "Other Recoveries"}, -1),
-             "The label is only \"Other Recoveries\", and no document that we found names the row. That it is federal support is our inference: the City expected {refugees_book} of federal money for sheltering refugee claimants (budget book, PDF p. 103).",
+             "The label is only \"Other Recoveries\", and no document that we found names the row. That it is federal support is our inference: the City expected {refugees_book} of federal money for sheltering refugee claimants (budget book, PDF p. 103). The other {refugees_rest} may come from somewhere else.",
              "As other revenue, it would only move between revenue groups. As a recovery that lowers expenses, revenues and expenses would both be lower by this amount. The surplus wouldn't change."),
             LABELLED_OTHER,
             ("Revenue with no named payer", ({"item": ("Sundry Revenue", "Contrib - Other", "Cont-Others", "Others"), "type": "revenue"}, -1),
@@ -432,8 +436,8 @@ YEARS = {
              "The part paid by City programs would come out of both revenues and expenses."),
             ("Transfer to local boards and agencies", ({"row": "5161", "item": "Trns-Local Bds & Agc"}, 1),
              "We think it is the one-time money for Toronto Community Housing in Council's budget decision, which is the same amount (agenda item 2024.MPB15.1, PDF p. 23 of our copy). "
-             "We treat the housing corporation as an outside organization, because the City's file doesn't include its accounts.",
-             "Including the whole corporation would raise both revenues and expenses. It and the Toronto Seniors Housing Corporation have a budget of {tchc_budget} together (budget book, PDF p. 129)."),
+             "We treat the housing corporation as an outside organization, because no row in the City's file shows its accounts.",
+             "Including the whole corporation would raise both revenues and expenses. It and the Toronto Seniors Housing Corporation have a budget of {tchc_budget} together. The budget book says that this is in the Housing Secretariat's budget (PDF p. 129), but that budget has only {housing_secretariat} of revenue."),
             ("Savings from unfilled jobs", ({"item": "Vacancy Adjustments"}, -1),
              "The City subtracts these from salaries, in {vacancy_rows} labelled \"Vacancy Adjustments\". Nearly all are negative. We left them that way. That they are expected savings is our reading of the label.",
              "They are part of the budget either way. If the savings don't happen, actual costs would be higher."),

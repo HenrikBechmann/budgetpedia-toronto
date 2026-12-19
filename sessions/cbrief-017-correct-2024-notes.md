@@ -1,6 +1,6 @@
 ---
 title: Correct the 2024 spreadsheet's notes before publishing, and the notes on staff positions
-status: queued
+status: done
 written: 2026-12-19
 written_at: 30717e9
 depends_on: cbrief-015 and cbrief-016, with their Reviews
@@ -81,7 +81,68 @@ In `scripts/export_staff_positions.py`, then run it for the years affected:
 
 ## Report
 
-_(added by the session that runs it)_
+_(2026-12-19)_
+
+- **Model and usage:** Claude Opus 5.5 (`claude-opus-5-5`). I took no reading at the start, so this is for the whole session, read just before the Report was written. `session_usage.py`: 17:44 to 17:52, working time 8 min, 18 replies, new input 2,502, cache written 257,301, cache read 1,444,862, output 28,941.
+
+- **Built:**
+  - `data/products/2024.pro-forma-normalized-statement.revision-1.ods`, a draft made 2026-12-19 at 17:48. It isn't listed as published. **Review this exact file, and don't rebuild it:**
+
+    `sha256 237664e32ae81d6c663cf42693cf33e5c9db48eab7dbc6b29f855f23096e312b`
+  - `scripts/product_notes.py`: the three changes in Part 1, all in the 2024 block. The $539.0M and the $0.3M are worked out, not typed.
+  - `scripts/export_products.py`: filters can now use the City's own side of a row (`city_side`), which gives the $539.0M. A new kind of figure, `less`, is rows less a typed figure, which gives the $0.3M. It stops if the result isn't more than zero. The check on typed amounts catches number words before "cents", and "one dollar".
+  - `scripts/export_staff_positions.py`, and the eight tables for 2019 to 2026.
+  - `docs/2024-budget-restated.md` and `.claude/skills/prepare-budget-year/SKILL.md`.
+
+- **Check results:**
+  - **Spreadsheet: pass.** I compared the value, formula and text of 261,031 cells with the draft from `68ff910` (sha256 `1e97f392…`, confirmed). 4 differ: the line under the title on the Statement sheet (time and review status), the refugee item (`Open items`, row 9), and both notes on the transfer item (row 18).
+  - **Totals: pass.** A throwaway script that reads the file's XML added up the Rows sheet: 18,595 rows, revenues $15,427,022,302.04, expenses $13,788,120,875.50, operating surplus $1,638,901,426.54.
+  - **Published files: pass.** All three match `revisions.csv`, which is unchanged. All 146 files in `data/MANIFEST.sha256` match.
+  - **Staff tables: pass.** Only `note` differs, in 16 rows. Row counts and position totals are the same.
+
+    | Year | Rows | Positions, `total` and `book only` rows | Rows with a new note |
+    |---|---:|---:|---|
+    | 2019 | 62 | 57,354.1 | 39 |
+    | 2020 | 75 | 57,269.7 | 63, 64 |
+    | 2021 | 60 | 57,802.45 | 11, 49, 50 |
+    | 2022 | 62 | 59,797.24 | 47, 48, 58, 59, 60, 62 |
+    | 2023 | 56 | 61,018.0 | 44 |
+    | 2024 | 59 | 62,845.69 | 48 |
+    | 2025 | 64 | 65,541.2 | 52 |
+    | 2026 | 59 | 67,073.8 | 48 |
+
+    No note cites 2023 as a split year outside the eight rows that the brief lists.
+  - **Nothing else moved: pass.** `mappings/` and `working/` are unchanged. The only changes in `output/` are the new 2023 files, which belong to cbrief-018.
+  - **Break tests, in scratch copies:**
+
+    | Test | Result |
+    |---|---|
+    | "$0.3M", "fifty cents" or "one dollar" typed into a note | All 3 refused |
+    | A `less` figure below zero | Refused |
+    | Wrong checksum | Refused |
+    | Words edited by hand, with the reviewed file's checksum | Refused |
+    | One amount edited by hand, with the edited file's own checksum | Refused |
+    | Words edited by hand, with the edited file's own checksum | **Accepted** |
+    | The unchanged draft, with its checksum | Accepted, as it should be |
+
+    The accepted edit isn't new, and no reviewed file can be swapped this way. The script compares figures with `output/`, not words, so only the checksum protects the words. It has to come from the review, never from the file.
+  - **2025 and 2026 still build: pass.** In scratch copies, 2025 revision 2 and 2026 revision 3 move no figure (20,562 and 18,044 rows).
+  - **Images: pass.** I looked at pages 1 to 6 of 189. Every changed note is on page 1 or 6. No text is cut off.
+
+- **Sources read for the new sentences:**
+  - *Housing Secretariat:* the City's revenue rows add up to $538,963,973.75. The budget book has $539M (PDF p. 128).
+  - *TTC:* $67.7M is the second-largest rise in the report's Budget column, after the $250.0M. A few renamed programs had to be checked by eye. The report's text and Appendices A to D don't explain it. Our copy has 18 pages and ends at Appendix D. The report lists Appendices E to H as spending authority requests, a dashboard, donations and sponsorships.
+  - *When the TTC's budget changed:* the nine-month report already has the higher figure (PDF p. 15), so an earlier 2024 report may explain it. We don't have the four-month or six-month reports.
+
+- **Different from the brief:**
+  - **Toronto Paramedic Services, 2021 (row 11): I added a sentence that Henrik hasn't approved.** The agenda item page that gives the lower figures also says that Council approved them "as amended by Part 50", and Part 50 is the $10.1 million addition. That points against "probably from before the addition". The amounts still favour it. The lesson in Part 4 says to report a contradiction on the cited page, so the note now ends: "The item also calls them "as amended" by the addition, which points the other way."
+  - The TTC sentence on the page also gives the two budgets and the PDF page, so that a reader can check the $67.7 million.
+
+- **Left out:** nothing from the brief. The new check on words also refuses harmless wording such as "a dollar-for-dollar match". No current note has that.
+
+- **Decision needed:** keep or remove the added Paramedic sentence. I recommend keeping it.
+
+- **For the skill:** the approved lesson is in, with the 2024 housing example. One more to consider: when testing that a script refuses a changed file, try the changed file's own checksum too. That shows what the checksum protects and what the other checks do.
 
 ## Review
 

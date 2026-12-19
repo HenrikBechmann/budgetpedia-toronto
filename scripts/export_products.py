@@ -115,7 +115,7 @@ def match(row, want):
 
 
 FIELDS = {"row": "source_row", "program": "program", "category": "category", "item": "commitment_item", "type": "adj_type",
-          "line": "line", "group_rule": "group_rule", "rule": "change"}
+          "line": "line", "group_rule": "group_rule", "rule": "change", "city_side": "expense_revenue"}
 
 
 def add_up(rows, filters):
@@ -129,6 +129,8 @@ def add_up(rows, filters):
     return total
 
 
+NUMBER_WORD = (r"\b(?:an?|half|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|(?:thir|four|fif|six|seven|eigh|nine)teen|"
+               r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|few|several)")
 AMOUNT = re.compile("|".join((
     r"\$\s*[-−–]?\s*\d(?:[\d,.]*\d)?",                                                      # $5, $ 5.2
     r"\d(?:[\d,.]*\d)?[\s-]*(?:%|(?:dollars?|cents?)\b)",                                   # 5%, 5 dollars
@@ -136,6 +138,7 @@ AMOUNT = re.compile("|".join((
     r"\d(?:[\d,.]*\d)?\s*(?:M|B|K|bn|mn)\b",                                                # 5.2M, 5 B
     r"\b(?:millions?|billions?|thousands?)\b|\bper[\s-]?cent\b|\d\s*per[\s-]?cent",         # five million, millions of, forty per cent
     r"\bdollars\b(?!\s+are\s+nominal\b)",                                                  # fifty dollars, but not "the dollars are nominal"
+    NUMBER_WORD + r"[\s-]+cents?\b|\b(?:one|a|single)[\s-]+dollar\b",                           # fifty cents, one dollar
     r"\d{1,3}(?:,\d{3})+|\d+\.\d+",                                                         # 1,234 and 342.2
 )), re.IGNORECASE)
 COUNCIL_ITEM = re.compile(r"(?<![\w.,$])20\d\d\.[A-Z]{2,3}\d{1,3}\.\d{1,3}(?!\w|%|[.,]\d)")  # 2026.MPB38.1 isn't an amount
@@ -171,6 +174,11 @@ def year_notes(rows, rules, year):
     for name, (kind, *how) in {**shared.FIGURES, **block["figures"]}.items():
         if kind == "millions":
             values[name] = f"${add_up(rows, how[0]) * how[1] / 1000000:,.1f}M"
+        elif kind == "less":  # rows less a typed figure in millions, such as "$250M"
+            left = add_up(rows, how[0]) * how[1] / 1000000 - Decimal(block["figures"][how[2]][1].strip("$M"))
+            if left <= 0:
+                stop(f"the figure {name} ({year}) should be more than zero, but it is {left}")
+            values[name] = f"${left:,.1f}M"
         elif kind == "percent":
             values[name] = f"{add_up(rows, how[0]) / add_up(rows, how[1]):.0%}"
         elif kind == "rows":

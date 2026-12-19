@@ -229,6 +229,8 @@ Check every sentence about the totals against the signs of their parts. For exam
 
 After writing the page, check every figure and quote on it by script against `output/`, the workbook and the cited PDF pages. Checking only the figures collected beforehand misses mistakes made while writing. Check the City's labels word for word against the file too. Have the script list every number that it didn't test, and check those by eye. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
 
+When a note cites a page for an amount, read the rest of that page for anything that contradicts the note. If something does, say so and give the evidence. In 2024, the budget book said that the housing corporations' $750M was included in a division's budget, but that budget has only $539.0M of revenue.
+
 **Before a step that can't be undone,** such as listing a spreadsheet as published, check the file itself against the current `output/`, not its name or an earlier result. A review of a spreadsheet names the sha256 of the file it read, and `export_products.py {year} --published` takes that sha256 and refuses any other file. So don't rebuild between the review and the listing, and list a revision before editing `scripts/product_notes.py` for the next one. A check on wording should cover all the text, and list what it leaves out.
 
 ## Stop and ask when

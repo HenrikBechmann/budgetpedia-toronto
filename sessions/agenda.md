@@ -16,7 +16,7 @@ Nothing.
 
 **Settled since (Henrik)**
 
-- **The two new spreadsheets are published** (2026-12-19), as they were reviewed, in the Products folder on Drive. The public copies have the same checksums as ours. Henrik linked the 2025 one [on Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527nmzr7s2r) the same day, under the 2026 post, so that link has to keep working. From now on these files stay put, like 2026 revision 1.
+- **The two new spreadsheets are published** (2026-12-19), as they were reviewed, in the Products folder on Drive. The public copies have the same checksums as ours. Henrik linked both on Bluesky the same day, in the thread that starts with the first 2026 post: [2025](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527nmzr7s2r) and [2026 revision 2](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527qtzbbk2r). Those links have to keep working. From now on these files stay put, like 2026 revision 1.
   - 2026 revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit), [.ods](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view)
   - 2025 revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/10h03hHhVZl51fX--7oDlmFw1CDQVM4oSb1yda4VMpsE/edit), [.ods](https://drive.google.com/file/d/1-A9wpiPJ6qgUHykaFf5E7W6sAiUGO8Hc/view)
 - **The three questions from cbrief-009: yes to all** (2026-12-19). `CLAUDE.md` has the new wording for `data/products/`, the 2025 page gives the TTC's "Other Expenses" as $267.9M with Wheel-Trans, and the skill has the two lessons. Done before the review, so that it covers them.

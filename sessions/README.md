@@ -48,7 +48,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| – | Nothing queued | – |
+| [cbrief-017](cbrief-017-correct-2024-notes.md) | Correct the 2024 spreadsheet's notes before publishing, and the notes on staff positions | queued |
 
 ## Done
 

@@ -10,17 +10,18 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. They are fixed in cbrief-007 (2026-12-19), with no change to a figure or a group. A fresh session reviewed cbrief-007 the same day and found it sound, with three small follow-ups. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
-**Waiting for Henrik:** one question, from the cbrief-016 review (2026-12-19).
+**Waiting for Henrik** (2026-12-19):
 
-- **Correct the 2024 spreadsheet before publishing it?** The figures are sound. One note, on Toronto Community Housing, cites a budget book page (PDF p. 129) that says the opposite of the note. The evidence still supports our treatment, and the note should give it. Recommended: yes. Fix the notes, rebuild, give the new file a short check, then publish. No figure changes. The review's wording is in [cbrief-016](cbrief-016-spreadsheet-2024.md).
+- **The 2023 mappings.** [pbrief-004](pbrief-004-plan-2023.md) proposes them and has ten questions, under "Questions for Henrik". The planner checked the main figures against the City's files and recommends yes to all ten. The largest is row 5794, $932.8M: the COVID-19 support that the City expected from both governments. Once approved, write the brief that builds 2023.
+- **Part 4 of [cbrief-017](cbrief-017-correct-2024-notes.md):** two more sentences for the 2024 page, a small addition to the script's check, and one lesson for the skill. Recommended: yes. If Henrik approves, change the Approval line in the brief.
 
-**For the next coding brief:** the four wording changes to the notes on staff positions, in the Review of [cbrief-015](cbrief-015-staff-position-notes.md). Henrik approved all four on 2026-12-19. They change `scripts/export_staff_positions.py` and the tables it writes, and no figure. Add anything that the cbrief-016 review finds. Make the changes before anyone uses the tables for a cost per position.
+**Next to run:** [cbrief-017](cbrief-017-correct-2024-notes.md). Henrik agreed on 2026-12-19 to correct the 2024 spreadsheet before publishing it. The brief also has the four approved changes to the notes on staff positions. After it, a short review in a fresh session. Then ask Henrik about uploading the file and listing it as published.
 
 Three briefs were started on 2026-12-19:
 
 - [cbrief-016](cbrief-016-spreadsheet-2024.md): the 2024 spreadsheet, the script's last checks, and the wording changes on the 2024 page. Finished and reviewed 2026-12-19: the figures are sound, with one note to fix. Not published. Ask Henrik before uploading the final file and listing it as published. Then add its links to the 2024 page, `README.md` and `CLAUDE.md`.
 - [cbrief-015](cbrief-015-staff-position-notes.md): the six fixes to the notes on staff positions. Finished and reviewed 2026-12-19. The work is sound: 11 notes changed, in 2020 to 2026, and no figure. Its Report has three lessons and its Review has two, to add when the skill covers staff positions.
-- [pbrief-004](pbrief-004-plan-2023.md): the comparison tool, then the 2023 plan.
+- [pbrief-004](pbrief-004-plan-2023.md): the comparison tool, then the 2023 plan. Finished 2026-12-19, waiting for Henrik's approval.
 
 **Settled 2026-12-19:** the question from cbrief-014 on late property tax penalties. The 2026 page and the reasons for rules R13 and R14 now say that penalties for late property tax are probably in the interest row (row 6078, $59.3M), not in fines. Only words changed. The cbrief-014 review checked this too.
 

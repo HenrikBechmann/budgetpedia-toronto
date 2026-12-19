@@ -38,6 +38,7 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
   A second date may follow (`and 2026-12-19`), then a rule number (`(C19)`), then the brief that worked out the figures (`; figures from cbrief-005`). Nothing else may. Dates must be real and not in the future.
 - Leave `source_row` blank on a balancing entry. It adds an amount that the file leaves out, so there is no row to name.
 - Start labels that the City doesn't use with `(added)`. If a service name comes from another year's file, start it with that year, such as `(2021)`. The script checks that the program used it then, with that activity. List every `(added)` label in `mappings/{year}.added-labels.csv`, by entry, line and column. For a balancing line, also list its service, activity, category, sub-category and commitment item, marked or not, because the line has no City row to be compared with.
+- **Prefer the detailed budget's figure** (Henrik, 2026-12-19). Where it and another City document give different figures for the same thing, use the detailed budget's. Use the other one as evidence, and say how far apart they are. Use a budget book figure by itself only when no row shows the amount, and say that it comes from the book.
 - Use scripts to process rows, and read summaries rather than the rows themselves.
 - A rule that names a row number must also say how to find the row: its program, its label and the budget book line it matches. Row numbers change every year.
 - Name a budget book table by its title. Page numbers in this skill are examples, because they change every year.
@@ -93,7 +94,7 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - The Parking dividend row.
 - Some reserve draws are outside money that only passes through a reserve fund, such as provincial gas tax. Compare provincial subsidies and reserve draws with the budget book's table. If one is short by what the other is over, look for that amount in the book, then split the row with a journal entry so that the outside money is revenue. If no row shows it separately, mark the choice of row as an inference.
 - Check every restricted reserve for outside money, not only the ones the book flags. Development charges are an example: the book itself counts them as reserve draws, so the comparison won't reveal them. Look at the labels of all reserve draws. Where a label names an outside source, ask whether to count it as revenue, however small it is, so that like amounts are treated alike. Say on the page what is left: draws whose labels don't name a source may also include outside money.
-- Read the budget book's reserve fund tables. Compare their operating withdrawals with the draws whose labels name a source. Publish a list of the restricted funds that no row names. They stay transfers.
+- Read the budget book's reserve fund tables. Read their debt servicing lines as well as their operating withdrawals, and compare both with the draws in the file, starting with the ones whose labels name a source. Combinations of the book's lines may add up to a single row. In 2025, $45.6M of debt costs paid by the State of Good Repair fund and the book's corporate debt draw together equal one unnamed $199.5M draw. Publish a list of the restricted funds that no row names. They stay transfers.
 - Name the special levies (2025: $424.5M, 2026: $458.8M) in the reason of the rule that catches them. The City posts them beside the property tax, as contributions to reserves. They explain the whole difference between the file's revenues and the book's total.
 - Flag contributions for insurance, vehicles and sick leave as `operating set-aside`. They are transfers on paper but pay for running costs.
 - Don't rely on the City's label to find money for capital. Since 2024, capital from current has been labelled as a contribution to reserve funds.
@@ -182,7 +183,13 @@ Once the approved entries are applied with `scripts/normalize_year.py`, write `d
 
 Put the estimates and open items in one table: the amount, what was assumed, why, and how the result changes if that is wrong. For each judgement, give the best case against it.
 
-Check every sentence about the totals against the signs of their parts. For example, don't say that money is "added to reserves" if more is drawn out than put in. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
+Check every sentence about the totals against the signs of their parts. For example, don't say that money is "added to reserves" if more is drawn out than put in. Write each sentence from this year's rows, not from another year's page:
+
+- Don't reuse a sentence about direction. Reserves go up in 2025 and down in 2026.
+- Read a row's category before saying what it is. The budget book may show a revenue where the row is a recovery between divisions.
+- When giving a total for an organization with several programs, such as the TTC and Wheel-Trans, include them all or say which.
+
+After writing the page, check every figure and quote on it by script against `output/`, the workbook and the cited PDF pages. Checking only the figures collected beforehand misses mistakes made while writing. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
 
 ## Stop and ask when
 

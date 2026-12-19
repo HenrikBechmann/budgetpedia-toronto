@@ -48,7 +48,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-009](cbrief-009-spreadsheet-revisions.md) | Give the formatted spreadsheets revision numbers, and add 2025 | queued |
+| [cbrief-009](cbrief-009-spreadsheet-revisions.md) | Fix the 2025 page's wording, give the spreadsheets revision numbers, and add 2025 | queued |
 
 ## Done
 

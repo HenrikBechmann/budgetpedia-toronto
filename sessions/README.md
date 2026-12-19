@@ -47,7 +47,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| – | Nothing queued | – |
+| [cbrief-007](cbrief-007-review-fixes-2026.md) | Apply the cbrief-006 review's fixes, 2026 | queued |
 
 ## Done
 

@@ -12,7 +12,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-- **Put the cbrief-006 review's five follow-ups in one short brief, before the 2025 test?** The reviewer and the planner both recommend yes. They are listed in the Review section of [cbrief-006](cbrief-006-review-fixes-2026.md). The planner checked items 1, 2 and 4 against the files, and they hold.
+Nothing.
 
 **Settled since (Henrik)**
 
@@ -33,7 +33,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Then, in order**
 
-1. Make the cbrief-006 review's fixes, once Henrik answers the question above.
+1. Run [cbrief-007](cbrief-007-review-fixes-2026.md), which is approved and queued (Henrik, 2026-12-19). It makes the cbrief-006 review's five fixes. No figure changes.
 2. Update the review wording in the spreadsheet, rebuild it, and replace the Drive copy. Henrik approved the replacement on 2026-12-19, for after the review. Upload the `.ods` and a Google Sheets version, check both, then move the old `.ods` to the trash. Drive won't let Claude remove the old Google Sheets version, so Henrik does that. The new files will have new links.
 3. Write a planning brief for testing the `prepare-budget-year` skill on 2025, and queue it without running it. Henrik approved this on 2026-12-19, for after the review is settled. The test produces proposed mappings and questions, not a finished statement. It runs in a fresh session.
 

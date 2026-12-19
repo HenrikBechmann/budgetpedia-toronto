@@ -1,6 +1,6 @@
 # Terms: draft for Henrik
 
-**Status:** Henrik has agreed "detailed budget" (2026-12-18). The other terms are proposed by Claude, not yet agreed. Once agreed, the terms go in `CLAUDE.md`, the skill and the explanation page.
+**Status:** Henrik has agreed "detailed budget" and "operating surplus" (2026-12-18). The other terms are proposed by Claude, not yet agreed. Once agreed, the terms go in `CLAUDE.md`, the skill and the explanation page.
 
 ## The documents
 
@@ -33,9 +33,9 @@
 
 | Term | What it means | Instead of |
 |---|---|---|
-| **Surplus before internal transfers** | Revenues less expenses. "Surplus" alone sounds like spare cash. | operating surplus, surplus |
+| **Operating surplus** | Outside revenue less outside expenses. Henrik chose it to reinforce that this is what "operating" means here. The City's own "operating budget" also includes transfers to reserves and capital, so define the term at first use. | surplus before internal transfers, surplus |
 | **Reconciles** | Adds up to the detailed budget exactly, with every difference listed | balances, ties |
-| **Balances** | The surplus before internal transfers equals the net internal transfers | reconciles |
+| **Balances** | The operating surplus equals the net internal transfers | reconciles |
 
 ## How the pieces reconcile for 2026
 

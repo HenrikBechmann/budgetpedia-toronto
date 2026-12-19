@@ -2,7 +2,7 @@
 
 The second level sorts the statement's expenses and revenues into a few groups that readers will recognize. This page records what was decided, why, and what is still weak.
 
-**Status:** design notes, not an approved mapping. Nothing here has been built.
+**Status:** approved by Henrik on 2026-12-18, subject to refinement later. The rules are in [cbrief-005](../sessions/cbrief-005-statement-second-level-2026.md), which hasn't been built yet.
 
 **Figures:** 2026 approved budget, $ millions. They match `output/` as built by cbrief-004, which hasn't been reviewed yet.
 
@@ -41,6 +41,9 @@ In practice (Claude's reading):
 | 2026-12-18 | Row 6054, also labelled "Tax Levy", stays in revenue beside the tax write-offs. |
 | 2026-12-18 | The name "Grants and transfers" stays. People are used to it. |
 | 2026-12-18 | The default view is by inputs: where the money comes from and what it pays for. Functions such as mobility, utilities and health are outputs. They can be a separate view later. |
+| 2026-12-18 | The grouping rules in cbrief-005 are approved, subject to refinement later. They include the $28,000 Food & Beverage move. |
+| 2026-12-18 | Fewer revenue lines: investment income, other City taxes, fines and penalties, payments in lieu of tax and other become one line, "All other revenue" (1,141.8, or 6.7% of revenues). This replaces the earlier decisions about separate lines for them. |
+| 2026-12-18 | The $616.4M labelled only "Other Expenses" stays in outsourcing, and readers are told. |
 
 The groups are estimates. The City's categories weren't designed for this purpose and aren't pure.
 
@@ -73,7 +76,7 @@ These are the City's sub-categories within Service And Rent, spelled as publishe
 | Conference | 1.8 | Cost of staff |
 | Business Travel | 1.0 | Cost of staff |
 | Meetings | 0.8 | Cost of staff |
-| Food & Beverage | 0.03 | Added by Claude to match Meetings; Henrik hasn't confirmed it |
+| Food & Beverage | 0.03 | Added by Claude to match Meetings; approved with the rules |
 | **Total** | **282.0** | |
 
 ### What moves between outsourcing and grants
@@ -122,6 +125,8 @@ Shown as positive amounts.
 | Other | Miscellaneous revenue 234.6; development charges 53.7; other subsidies 27.3; donations 5.8; less the costs of collecting taxes and earning investment income 17.0 | 304.4 |
 | **Total** | | **16,980.2** |
 
+**Shown as seven lines** (Henrik, 2026-12-18). The last five lines in this table become "All other revenue", 1,141.8. The table keeps the detail so the explanation page can list it.
+
 Henrik set the first three lines and gave the land transfer tax its own. Claude drafted the rest, and Henrik approved them on 2026-12-18.
 
 ### Weak points
@@ -129,8 +134,3 @@ Henrik set the first three lines and gave the land transfer tax its own. Claude 
 - **Workbook row 6087 is labelled "Tax Levy" (105.1) but isn't the property tax levy.** It matches the budget book's Vacant Home Tax (95.0) plus Other Tax Revenues (10.1), PDF p. 267. It is counted under other City taxes (approved by Henrik, 2026-12-18).
 - **"Other" includes 25.5 of Police "Grants & Subsidies"** whose source the workbook doesn't name. It may be provincial or federal.
 - **"Other" also includes amounts whose payer isn't confirmed:** Transportation 39.1 (row 17663), FIFA World Cup 32.2 (row 683) and CreateTO 16.3 (row 1981). The [explanation page](../docs/2026-budget-restated.md) says what the City's budget notes show about each.
-
-## Still open
-
-1. How should the $616.4M of "Other Expenses" be shown? Claude suggests leaving it in outsourcing and telling readers.
-2. The move of Food & Beverage ($28,000) needs Henrik's confirmation.

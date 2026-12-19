@@ -20,8 +20,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 2. **Second level of the statement.** Henrik wants a design discussion before anything is built. Claude's proposal is to start from the resource allocation layout in [Henrik's 2021 budget model](../notes/2026-12-18-integrated-budget-model.md), with gross, offset and net side by side, and to add the functional and organizational groupings as separate columns later. To settle:
    - Investment income: Henrik leans towards keeping it in revenue (2026-12-18), with debt interest as its own expense line. Claude agrees. Confirm when the layout is approved.
-   - Kinds of expense and revenue: Henrik has set the main groups. The decisions, 2026 amounts, reasons and weak points are in [the second-level notes](../notes/2026-12-18-statement-second-level.md). Still open:
-     - $616M of outsourcing is labelled only "Other Expenses". Claude suggests leaving it there and telling readers.
+   - Kinds of expense and revenue: Henrik has set the groups. The decisions, reasons and weak points are in [the second-level notes](../notes/2026-12-18-statement-second-level.md). The rules that apply them are in [cbrief-005](cbrief-005-statement-second-level-2026.md) and Henrik has approved them, subject to refinement later (2026-12-18). Revenue has seven lines.
    - The default view is by inputs (Henrik, 2026-12-18). A view by function, such as mobility or health, comes later; see Ideas.
 
 3. **Category names.** Use the names in the 2021 model, with the City's names beside them? Claude suggests yes. Henrik would approve the mapping first.
@@ -52,7 +51,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 7. **Keep the five 2026 budget notes in `data/`?** The explanation page cites them by web address, and addresses can change. Claude suggests yes, in their own folder with checksums.
 
-8. **Terms.** Henrik wants these agreed soon, and has agreed "detailed budget" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. Claude suggests that the script publish that table as a file in `output/`.
+8. **Terms.** Henrik wants these agreed soon, and has agreed "detailed budget" and "operating surplus" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. Claude suggests that the script publish that table as a file in `output/`.
 
 9. **Where the circle around the City goes: Toronto Community Housing (TCHC).** Henrik raised it (2026-12-18), recalling that the spreadsheets show only the City's grant. The files support that, in $ millions:
    - TCHC's full 2026 budget is 672.1: 329.9 from its own revenues and 342.2 from the City (book PDF p. 151).
@@ -67,7 +66,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 Suggested order, not yet agreed:
 
 1. Fresh review of [cbrief-004](cbrief-004-review-fixes-2026.md), which is built. The planner session checked its totals, changed rows and rebuild; all match the brief.
-2. Planning brief: second level of the statement, once questions 2 and 3 are answered. Development charges ($53.7M) go in "Other", with a note (Henrik, 2026-12-18).
+2. Run [cbrief-005](cbrief-005-statement-second-level-2026.md): the second level, the category table and the explanation page. Its rules are approved. It waits for the review.
 3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
 
 ## Ideas, not ready for a brief

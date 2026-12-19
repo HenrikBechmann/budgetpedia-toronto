@@ -1,0 +1,150 @@
+---
+title: Add the second level to the 2026 statement, and publish the category reconciliation
+status: waiting (the review of cbrief-004)
+written: 2026-12-18
+written_at: d8b0168
+depends_on: cbrief-004 and its Review
+---
+
+# cbrief-005: Add the second level to the 2026 statement, and publish the category reconciliation
+
+## Brief
+
+**Goal:** the 2026 statement breaks revenues and expenses into groups that readers recognize. A published table shows how it reconciles to the City's detailed budget by category. The explanation page covers both, along with the decisions made since cbrief-004.
+
+**Inputs**
+- `notes/2026-12-18-statement-second-level.md`: decisions, reasons and weak points
+- `mappings/`, `output/` and `scripts/normalize_year.py`, as left by cbrief-004
+- `docs/2026-budget-restated.md`, `CLAUDE.md` and `.claude/skills/prepare-budget-year/SKILL.md`
+- The Review section of cbrief-004. If it changes any figure below, stop and ask.
+
+**Approval:** Henrik, 2026-12-18, in the daily planner session: "yes to the grouping rules (subject to refinement later)", with one change: fewer revenue groups, combining investment income and the smaller lines into one, named "All other revenue" (Henrik, 2026-12-18). The rules below include that change. They also move Service And Rent's Food & Beverage ($28,000) to direct service costs, which was part of what Henrik was asked to approve.
+
+### Group rules
+
+Create `mappings/2026.groups.csv` from this table, with a reason and source for each rule taken from the notes, and a status. The rules apply after classification and journal entries, to every output row that isn't a transfer. The first match wins. "Any" means blank in the file. Labels are spelled as the City publishes them.
+
+| Rule | adj_type | is_offset | Category | Sub-category | Commitment item | Source row | Group | Rows | Amount |
+|---|---|---|---|---|---|---|---|---:|---:|
+| E01 | expense | any | Inter-Divisional Charges; Inter-Divisional Recoveries | any | any | any | Internal charges | 1,313 | 0.00 |
+| E02 | expense | yes | any | any | any | any | Offsets | 126 | -121,753,609.10 |
+| E03 | expense | any | Other Expenditures | Debt Charges | any | any | Debt interest | 3 | 427,565,572.98 |
+| E04 | expense | any | Other Expenditures | any | Prop Assessment Serv | any | Outsourcing | 1 | 51,074,376.69 |
+| E05 | expense | any | Service And Rent | any | Motel/Hotel Rent Chg; Household Stabilizat | any | Grants and transfers | 4 | 119,733,926.99 |
+| E06 | expense | any | Service And Rent | Insurance; Rentals; Telecommnuncation; Taxes Realty; Postage; Training; General Travel; Conference; Business Travel; Meetings; Food & Beverage | any | any | Direct service costs | 3,455 | 281,979,592.10 |
+| E07 | expense | any | Service And Rent | any | any | any | Outsourcing | 3,754 | 3,543,853,583.07 |
+| E08 | expense | any | Other Expenditures | any | any | any | Grants and transfers | 258 | 2,217,947,952.80 |
+| E09 | expense | any | Salaries; Benefits; Materials & Supplies; Equipment | any | any | any | Direct service costs | 8,075 | 9,211,931,020.77 |
+| R01 | revenue | any | Other Revenue | Taxation | any | 6087 | All other revenue | 1 | -105,095,991.00 |
+| R02 | revenue | any | Other Revenue | Taxation | Mun Land Transfer Ta | any | Land transfer tax | 1 | -849,938,024.00 |
+| R03 | revenue | any | Other Revenue | Taxation | Hotel and Lodging Ta; Third Party Sign Tax | any | All other revenue | 2 | -153,837,161.00 |
+| R04 | revenue | yes | any | any | Muncp Accom Tax Trsf | any | All other revenue | 1 | 34,531,210.00 |
+| R05 | revenue | any | Other Revenue | Taxation | Tax Levy; Supp Taxes | any | Property tax | 3 | -6,314,005,623.19 |
+| R06 | revenue | yes | any | Tax Write Offs | any | any | Property tax | 2 | 33,263,954.36 |
+| R07 | revenue | any | Provincial Subsidies | any | any | any | Provincial support | 82 | -3,133,152,973.05 |
+| R08 | revenue | any | any | any | (added) Provincial Gas Tax | any | Provincial support | 1 | -91,600,000.00 |
+| R09 | revenue | any | Federal Subsidies | any | any | any | Federal support | 26 | -1,261,811,470.02 |
+| R10 | revenue | any | any | any | Sale Of Water | any | Sale of water | 11 | -1,575,414,945.35 |
+| R11 | revenue | yes | any | any | Waste Collect Rebate; Refund Of Fees | any | User fees and licences | 3 | 75,850,047.65 |
+| R12 | revenue | any | User Fees & Donations | User Fees; Licences & Permits Revenue | any | any | User fees and licences | 324 | -2,721,562,590.06 |
+| R13 | revenue | any | Other Revenue | Interest & Investment Income | any | any | All other revenue | 4 | -309,286,626.09 |
+| R14 | revenue | any | Other Revenue | Fines & Penalty | any | any | All other revenue | 6 | -192,689,746.71 |
+| R15 | revenue | any | Other Revenue | Pymt In Lieu Of Tax | any | any | All other revenue | 1 | -111,040,050.52 |
+| R16 | revenue | any | any | any | Cont Frm Dev Chg Rf | any | All other revenue | 7 | -53,705,991.35 |
+| R17 | revenue | yes | any | any | any | any | All other revenue | 9 | 17,025,963.78 |
+| R18 | revenue | any | Other Revenue | Miscellaneous Revenues; Other Subsidies | any | any | All other revenue | 191 | -261,971,690.15 |
+| R19 | revenue | any | User Fees & Donations | Donations | any | any | All other revenue | 11 | -5,756,499.33 |
+
+- **Order matters.** The City files water sales under "Taxation", so R05 names its items instead of taking the whole sub-category.
+- **No catch-all.** A row that matches no rule stops the script.
+- **E03** takes the published debt row, the entry that backs it out and the interest estimate. Together they come to the interest.
+
+### Internal transfers
+
+Henrik, 2026-12-18: list contributions from reserves and contributions to reserves separately, with a net reserve figure. The statement and the explanation page show:
+
+| Item | Rows | Amount |
+|---|---:|---:|
+| Contributions to reserves | 256 | 1,214,318,096.54 |
+| Contributions from reserves | 105 | -1,677,787,709.22 |
+| *Net reserves* | *361* | *-463,469,612.68* |
+| To capital | 5 | 1,120,887,706.16 |
+| Parking Authority dividend | 2 | 0.00 |
+| Debt principal | 1 | 590,447,696.01 |
+| **Net internal transfers** | **369** | **1,247,865,789.49** |
+
+- Rename the `adj_category` values "To reserves" and "From reserves" to match, in the classification rules, the journal entries and the expected totals. Only the names change, not which rows they cover.
+- Net reserves is a subtotal. Don't add it into the net internal transfers a second time.
+- On the page, say what the negative net means: the budget draws more from reserves than it puts in. Development charges and the provincial gas tax aren't in the draws, because they count as revenue.
+
+### Script
+
+1. Add a `group` column to the normalized budget, after `adj_category`, and a `group_rule_id` column after `rule_id`. Both are blank for transfers.
+2. Add the groups to the statement under Revenues and Expenses, with a new `group` column. Keep every existing line, with the two reserve lines renamed and a net reserves line added. Add the groups to `mappings/2026.expected-totals.csv`, from the table below.
+3. Write `output/{year}.by-category.csv`: one line for each of the City's 15 categories and each side (Expenses, Revenues). Show the City's total and row count, then how much is treated as revenue, expense and transfer. Put added rows on their own lines. The City's columns must add up to the detailed budget.
+4. Stop if a rule's row count or amount differs from the table, a row matches no rule, a group total differs from the expected totals, or a category doesn't reconcile to the cent.
+
+### Explanation page
+
+- **Open with Henrik's principle.** Draw a circle around the City, and count the money that crosses it. Say that the City makes much the same changes to its own budget for its financial statements (2025 financial report, PDF pp. 10 and 44).
+- **Use the agreed terms.** "Detailed budget" replaces "workbook" and "spreadsheet". "Operating surplus" means outside revenue less outside expenses; define it at first use. Point out that the City's "operating budget" also includes transfers to reserves and capital. Debt principal does go to lenders, but it repays borrowing, so it isn't counted as an expense.
+- **Show the second level**, with what is in each group, and the weak points from the notes. Say plainly that $616.4M of outsourcing is labelled only "Other Expenses", so its purpose isn't known (Henrik agreed, 2026-12-18). Leave out the Internal charges line, and say that it comes to zero.
+- **Say what is in All other revenue**, in $ millions: investment income 309.3; other City taxes 224.4; fines and penalties 192.7; payments in lieu of tax 111.0; everything else 304.4, of which development charges are 53.7. That is 6.7% of revenues. The `group_rule_id` column lets a reader separate them. Warn readers that the City has a category with a similar name, `Other Revenue`, which is much broader: it also holds property tax, the land transfer tax and water sales.
+- **Correct the $25.0M paragraph** (row 6069). It is almost certainly the City's yearly investment in Toronto Hydro (2025 financial report, PDF p. 52), though the row doesn't name Hydro. Henrik treats Hydro as an outside organization, so it stays an expense.
+- **Explain the dividend.** Investment income (row 6079, $250.0M) equals the budget book's $210.0M of interest and investment earnings plus its $40.0M of dividend income (PDF p. 267). The book doesn't name the payer. The 2025 figures point to Hydro: $60.0M budgeted, and $60M paid by Hydro (2025 financial report, PDF p. 81).
+- **Explain Toronto Community Housing.** The detailed budget covers only the City's grant. Its full 2026 budget is $672.1M, including $342.2M from the City (budget book, PDF p. 151). No row names it.
+- **Link the category table**, and explain how a reader can use it.
+
+### Other notes
+
+- **`CLAUDE.md`:** add the groups file and the category table to the data layers, the agreed terms and the new review status.
+- **Skill:** add grouping as a step. Its general rules: test grouping rules for labels filed in unexpected places, name items instead of relying on a broad category, and publish the share of each group whose purpose isn't known.
+
+**Output:** the groups file; changed expected totals; the script; the three rebuilt files and the new category table in `output/`; the page and notes.
+
+**Checks.** The rules were tried in a scratch copy, with these results:
+
+| Side | Group | Rows | Amount |
+|---|---|---:|---:|
+| Revenue | Property tax | 5 | -6,280,741,668.83 |
+| Revenue | Provincial support | 83 | -3,224,752,973.05 |
+| Revenue | Federal support | 26 | -1,261,811,470.02 |
+| Revenue | User fees and licences | 327 | -2,645,712,542.41 |
+| Revenue | Sale of water | 11 | -1,575,414,945.35 |
+| Revenue | Land transfer tax | 1 | -849,938,024.00 |
+| Revenue | All other revenue | 233 | -1,141,826,582.37 |
+| | **Revenues** | **686** | **-16,980,198,206.03** |
+| Expense | Direct service costs | 11,530 | 9,493,910,612.87 |
+| Expense | Outsourcing | 3,755 | 3,594,927,959.76 |
+| Expense | Grants and transfers | 262 | 2,337,681,879.79 |
+| Expense | Debt interest | 3 | 427,565,572.98 |
+| Expense | Offsets | 126 | -121,753,609.10 |
+| Expense | Internal charges | 1,313 | 0.00 |
+| | **Expenses** | **16,989** | **15,732,332,416.30** |
+
+- No existing statement amount changes, and no row's amount or classification changes, apart from the two renamed labels.
+- A second run gives identical files.
+- **Break tests**, in a scratch copy only. Each must stop the script with nothing written: a group rule removed; R05 moved above R02 with its items blanked; a misspelled group; an unapproved rule; an expected group total off by a cent; the groups file missing.
+
+**Out of scope:** a view by function, parking tags, other years, the formatted spreadsheet, and any change to the classification rules or journal entries beyond the two renamed labels.
+
+**Done when:** the figures above are in `output/`, every break test stops the script, and every point under "Explanation page" is done.
+
+## Report
+
+- **Model and usage:** model used, `/usage` at start and end if taken
+- **Built:**
+- **Check results:** the actual numbers
+- **What the brief got wrong:**
+- **Left out, and why:**
+- **Decisions still needed from Henrik:**
+- **What the skill should learn:**
+
+## Review
+
+_(added by a fresh session)_
+
+- **Totals recomputed from the original files:**
+- **Dropped rows, double counting, unexplained jumps:**
+- **Mappings applied as approved:**
+- **Problems and follow-ups:**

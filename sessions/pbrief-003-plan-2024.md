@@ -155,10 +155,10 @@ _(Henrik's decision on each proposal, with the date)_
 4. **General financial expenses ($40.9M, 97% the TTC's):** count them as Direct service costs instead of Grants and transfers (new rule E13)? In 2025 the label is zero and the TTC has $33.5M of new insurance rows. **Recommended.**
 5. **Debt interest at 42%:** the 2024 financial report's $522M of principal is 57.6% of the debt line. The City paid 43.4% interest that year. **Recommended:** 42%, following the skill's rule. Each point is $9.1M.
 6. **Development charges ($73.9M):** keep counting them as outside revenue, as in 2025? They are 54% above 2025's, which triggers "stop and ask". Nearly all of the change is one Housing row of $31.6M. The 2024 book has no table of withdrawals by reserve fund to confirm it. **Recommended:** the same rule.
-7. **The CreateTO dividend ($30.0M, row 5216):** count it as outside revenue? Council added it as a one-time amount. Unlike Parking's, CreateTO's own revenue isn't in the file, so nothing is counted twice. But CreateTO is a City agency, so it could also be seen as money inside the circle. **Recommended:** revenue, disclosed.
+7. **The CreateTO dividend ($30.0M, row 5216):** count it as outside revenue? Council added it as a one-time amount. Unlike Parking's, CreateTO's own revenue isn't in the file, so nothing is counted twice. But CreateTO is a City agency, so it could also be seen as money inside the circle. **Recommended:** revenue, disclosed. *(The reason is corrected in the follow-up below: CreateTO's revenue is in the file.)*
 8. **The $878,400 left in row 5209 after the gas tax:** leave it as a reserve draw, unexplained? **Recommended.**
 
-No more documents are needed to finish. The shelter, housing and corporate accounts budget notes for 2024, and Briefing Note #35 on reserves (named on the book's PDF p. 52), aren't in `data/`. They might settle 1, 2, 3 and 6. Downloading them is a choice for Henrik.
+No more documents are needed to finish. The shelter, housing and corporate accounts budget notes for 2024, and Briefing Note #35 on reserves (named on the book's PDF p. 52), aren't in `data/`. They might settle 1, 2, 3 and 6. Downloading them is a choice for Henrik. *(Done on 2026-12-19. See the follow-up below.)*
 
 ### The other leads
 
@@ -295,7 +295,7 @@ Two passed the skill's limit of 25% and $5 million. C17 is question 6. C04 is do
 4. **Step 1, files.** Council's late changes explained the CreateTO dividend and $52.2M of reserve draws. *Suggested:* "Read council's budget decision for amendments made after the proposed budget. They often appear as round amounts in the corporate accounts."
 5. **Step 5, groups.** Two labels changed between 2024 and 2025 without the cost changing (E12 and E13). *Suggested:* "For each group, list the labels that moved by more than 25% and $5 million from an approved year, and look in the same program for a label that moved the other way. If the cost was only relabelled, keep it in one group."
 6. **Step 4, reserve funds.** *Suggested:* "Some budget books have no table of reserve fund withdrawals (2024). Say so, list the funds the book describes, and don't claim that the draws were checked."
-7. **Step 4, dividends.** Parking's dividend is a transfer, and CreateTO's isn't. *Suggested:* "Treat a dividend from a City body as a transfer only if that body's revenue is in the file. Otherwise it is revenue. Say which."
+7. **Step 4, dividends.** Parking's dividend is a transfer, and CreateTO's isn't. *Suggested:* "Treat a dividend from a City body as a transfer only if that body's revenue is in the file. Otherwise it is revenue. Say which." *(Reworded in the follow-up below.)*
 8. **Step 4, rules from another year.** *Suggested:* "Check how the year spells a category before reusing a rule. Capital recoveries are `Transfers From Capital` in some years and `xTransfers From Capital` in 2025. A rule that matches no rows is a spelling until shown otherwise."
 9. **Step 3, debt.** *Suggested:* "A schedule in an earlier report may list principal only, as the 2023 report does. It then gives no ratio." Also add 2024 to the examples: 58% principal, 42% interest.
 10. **Step 6, checks.** *Suggested:* "Report category differences above rounding even when the total matches, with the amount and the two categories."
@@ -337,6 +337,51 @@ Claude Opus 5.5 (`claude-opus-5-5`), from `ai-scripts/session_usage.py this`. Ea
 - `mappings/2024.classification.proposed.csv`: 24 rules
 - `mappings/2024.groups.proposed.csv`: 34 rules
 - This Report, and the brief's lines in `sessions/README.md`
+
+### Follow-up: what the extra documents show (2026-12-19)
+
+Henrik asked for the four documents named under the questions. This section was added after the Report was finished. **No rule, amount or statement figure changes.**
+
+**The files**
+
+| Document | Where the link was | Result |
+|---|---|---|
+| Shelter budget notes, `backgroundfile-242343` | Council item 2024.MPB15.1 (PDF p. 7 of our copy) | Saved in `data/budget notes/` |
+| Housing budget notes, `backgroundfile-242345` | Same item (PDF p. 11) | Saved |
+| Briefing Note #35 on reserves, `backgroundfile-242546` | Link inside the 2024 budget book (PDF p. 52) | Saved |
+| Corporate accounts budget notes | Same item (PDF p. 23) links none | **Not found.** There seems to be none for 2024 |
+
+The planner session was downloading the same files at the same time. It also saved the Mayor's report on the proposed budget (`backgroundfile-242895`) and the forecast of reserve balances (`backgroundfile-242897`). The forecast turned out to be the most useful.
+
+Two other City documents helped. They aren't in `data/`:
+
+- **The nine-month 2024 operating variance report:** [backgroundfile-251139](https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-251139.pdf)
+- **Appendix 3 to the January 2024 staff budget report,** the corporate accounts' reserve draws in dollars: [backgroundfile-242118](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242118.pdf)
+
+**What they say about the questions**
+
+| Question | Result |
+|---|---|
+| 1. Row 5218, $250.3M | **Stronger, still an inference.** The variance report says: "Included in the 2024 Operating Budget, Toronto Shelter and Support Services has a budgeted recovery of $250 million in the Interim Housing Assistance Program (IHAP) funding" (PDF p. 2). So the money is in the approved budget. The shelter program's rows don't show it, and its notes, written before the budget was final, say that no such revenue is included (PDF pp. 11 and 14). No page says that row 5218 holds it |
+| 2. Row 5191, $27.4M | **Still unexplained** |
+| 3. Shelter rentals, $101.3M | **Supported, still an inference.** The program's notes put temporary hotels at $274.0M, room rents, food and security included (PDF pp. 11 and 23). The Motel/Hotel label holds only $31.0M. The notes don't name row 15210 |
+| 6. Development charges, $73.9M | **Confirmed by fund,** within rounding, for all six rows. In thousands: debt servicing 37,149, Housing 31,566, Library 4,406, Controller 604, Toronto Water 195 (forecast, PDF pp. 1 and 2) |
+| 7. CreateTO dividend, $30.0M | **Still revenue, but my reason was wrong.** CreateTO's revenue is in the file (rows 1890 to 1892, $18.5M) and exactly covers its own costs. The planner found this. Nothing is counted twice because council asked for the dividend from Build Toronto Inc., a City corporation with no rows in the file (2024.CC15.1, PDF p. 8 of our copy) |
+| 8. The $878,400 in row 5209 | **Explained.** Sick Leave Reserve Fund 544,600 plus Police Central Sick Pay 333,800. Appendix 3 gives the dollars. The forecast gives the part of the sick leave draw that is in this program (PDF p. 21). Both are the City's own reserves, so it stays a transfer |
+
+Questions 4 and 5 aren't affected.
+
+**Other leads**
+
+- **Gas tax:** the forecast shows $91.6M drawn from the gas tax fund by Non-Program Revenues (PDF p. 7), and row 5209 is that program's only reserve fund draw.
+- **Row 5210, $321.4M:** it equals 305,409 thousand from the Tax Rate Stabilization Reserve (PDF p. 17) plus 15,997 thousand from the Capital Financing Reserve (PDF p. 12). Both are the City's own reserves, so it stays a transfer.
+- **Restricted reserve funds that no row names:** the forecast does list withdrawals by fund, so this check is possible after all. One case so far: Non-Program Expenditures draws $800,000 from a development charge fund (XR2120). It is in row 5189, whose label names no source, so it stays a transfer.
+
+**Changes to what the skill should learn**
+
+- **Lesson 6, replace with:** "If the budget book has no table of reserve fund withdrawals, look for the City's forecast of reserve balances, published with the proposed budget. It gives them by fund and program. An appendix to the staff budget report may give the corporate accounts' draws in dollars, but for the staff version of the budget, so compare it with the final rows."
+- **Lesson 7, replace with:** "For a dividend from a City body, find which body pays it and look for that body's rows. If the money it pays from is in the file, the dividend is a transfer. If not, it is revenue. Say which."
+- **New, step 4:** "The year's operating variance reports describe what the approved budget includes. They can explain a corporate row that the budget book doesn't."
 
 ## Review
 

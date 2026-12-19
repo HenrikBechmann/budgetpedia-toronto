@@ -130,4 +130,67 @@ In the setup commands, replace the last block:
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
+
+**Result:** the work is sound, and everything in the brief was done. Every figure in both spreadsheets matches the City's files, to the cent. Both files can be published exactly as they are. There are four follow-ups. None changes a figure, and none needs fixing before publishing. I fixed nothing, and I didn't rebuild the files in `data/products/`.
+
+The review covers commits d7e9f4f and 101cc0c. The second one applied the `CLAUDE.md` wording, the TTC figure and two lessons for the skill after the Report was written. These are the files reviewed:
+
+| File in `data/products/` | sha256 |
+|---|---|
+| `2025.pro-forma-normalized-statement.revision-1.ods` | `3d320c3bec21a993557e1f69c3d8be6c1ab0bc0cc57ce3b6ba2c2c458ac8a525` |
+| `2026.pro-forma-normalized-statement.revision-2.ods` | `8c8822dd9b372c4796cb7a90e98321d5cb16e7d460e792e553d29392c189b10d` |
+
+- **Totals recomputed from the original files:** they match. I read both spreadsheets and the City's workbooks with my own code.
+
+  | | 2025 | 2026 |
+  |---|---:|---:|
+  | City rows | 20,552 | 18,034 |
+  | Rows added by journal entries | 10 | 10 |
+  | Rows that differ from the City's file or `output/` | 0 | 0 |
+  | Revenues | 16,973,556,236.75 | 16,981,453,275.24 |
+  | Expenses | 15,156,337,886.99 | 15,732,332,416.30 |
+  | Operating surplus | 1,817,218,349.76 | 1,249,120,858.94 |
+
+  - Every statement line matches `output/`. So does every line of the bridge (13 in 2025, 12 in 2026) and of the revenue and expense groups (32 and 30).
+  - The totals in the files are formulas over the rows. The 3 cents of internal charges in 2025 are in total expenses, and a note says so.
+- **Dropped rows, double counting, unexplained jumps:** none found.
+- **Revision 2 against revision 1:** every number on every sheet and all 18,044 rows are the same. The text differs only in the opening lines and the note on federal support. The Changes sheet lists both.
+- **Unchanged files:** revision 1 still has its checksum, and it is the only file in `revisions.csv`. `output/`, `mappings/`, `working/` and `data/summaries/` have no changes in git. The City's files match `data/MANIFEST.sha256`.
+- **Rebuild:** building both files in a scratch copy gave the same contents, apart from the build time.
+- **The notes and pages:** I recomputed the amounts in the notes from the rows, and checked the figures added to the pages against the PDF pages cited. All are right. Two results to keep:
+  - The $45.6M of debt servicing from the repair fund (2025 book, PDF p. 60) plus the $153.8M of corporate debt servicing (p. 59) equals row 118 to the thousand. Adding development charges' $41.6M (p. 59) gives the book's debt charges revenue (p. 107).
+  - The spreadsheets' "Exhibition Place recoveries" is one named row in each year, the same one that the pages name. Other small recoveries there come to $1.0M in 2025 (rows 3835 and 3843) and under $0.1M in 2026 (row 3648).
+- **Images:** I looked at every sheet of both files, but only the first page or two of Rows. No text is cut off.
+- **Break tests, in scratch copies:** 15 bad inputs stopped the script with nothing written. They include a changed or missing published file, a dropped or regrouped row in `output/`, and a statement total that was off by 2 cents. After I listed revision 2 in a copy, the next run left revisions 1 and 2 alone, and its Changes sheet listed the figures that I had moved on purpose. Five other bad inputs were accepted. They are in follow-ups 1 and 2.
+- **The Report:** its results agree with mine, except for one claim that is too strong (follow-up 2).
+- **Not checked:**
+  - how the files open in Excel or Google Sheets
+  - the remaining printed pages of Rows (I compared the rows themselves instead)
+  - the live Google Sheet, the City's website, and whether the web links open
+
+**Problems and follow-ups**
+
+**1. `--published` doesn't check the file that it lists.** It checks only that a file with the right name exists. In a scratch copy it listed a draft built before `output/` had changed, and a file that wasn't a spreadsheet at all. Once listed, a file can't be replaced, so a mistake here would be permanent.
+
+- The two files reviewed here are fine. Until this is fixed, compare their checksums with the table above before running `--published`.
+- *Suggested fix:* before listing, run the same read-back of totals and rows that a build runs, and stop if anything differs from `output/`.
+
+**2. Some typed amounts still get through.** The Report says that the script refuses typed amounts. It refuses them in the notes, and only if they have a dollar sign, a percent sign or the word "rows".
+
+- It accepted "about 5.2 million" in an open item, and "$999M" both in the list of changes and in the line about reviews.
+- I found no wrong amount in either file.
+- *Suggested fix:* check every block of text in `product_notes.py`, and also catch a number followed by "million", "billion" or "M". Amounts that come from a PDF should stay in their own list, with their page.
+
+**3. Some status lines are now out of date.** Both pages, `README.md` and `CLAUDE.md` say that the latest wording changes haven't been reviewed. `CLAUDE.md` says the same of the spreadsheets.
+
+- *Suggested fix:* update them when the files are published. Each of these is a text file, so no spreadsheet has to be rebuilt.
+
+**4. Small points for the next revision**
+
+- On the 2025 bridge, the reason given for "Costs charged to capital projects" runs right up against the rule number beside it. A little space between the columns would fix it.
+- The 2025 page and spreadsheet give $67.9M of "Other Expenses" for the police. That is the Toronto Police Service without its board, which has $43,500 more. The page names the Service. The spreadsheet says only "Police".
+
+**Question for Henrik**
+
+- **Publish these files as they are, or update one line first?** The opening lines say that the review didn't cover the spreadsheet (2025), or its notes (2026). After this review, that is no longer true. *Recommendation:* publish them as they are, and update the line in the next revision. The line claims less checking than was done, so it misleads nobody. A rebuild would make new files that nobody has reviewed.

@@ -6,6 +6,7 @@ This page explains every change, gives the evidence for it, and lists the weak p
 
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures come from the City's approved budget, not from its audited financial statements. They are plans, not actual results.
+- **There is a formatted spreadsheet of this statement,** revision 2, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit) or download as an [.ods file](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view). It has the statement, every change and every row. Revision 1 is an earlier version, still available as a [Google Sheet](https://docs.google.com/spreadsheets/d/1tBd6UUBmIOFo7Ui4v-d4vGST8gjNMdQRDwWPCZ2MXw8/edit) or an [.ods file](https://drive.google.com/file/d/1SnTaCukySKlpVRH-LiOSqgZquWk-E0UJ/view).
 - **The dollars are nominal.** They are 2026 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Every row of the City's detailed budget is in our data file, unchanged, beside our version. "Detailed budget" on this page means the spreadsheet that the City publishes with its approved operating budget.
 
@@ -408,6 +409,15 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 Two more revenue rows aren't in that figure. They are labelled "Cont From Current", which suggests money from the City's own operating budget: $575,700 and $255,380.45, both in Legal Services (rows 5345 and 5436). Together they are $831,080.45. The Toronto Police Services Board has an expense of $575,000 labelled "Cont To Current" (row 14046). It is probably the other side of the $575,700, although they differ by $700. That is an inference. We count all three rows as the City lists them, as revenue and as an expense. If the money is internal, revenues and expenses are both a little too high, and the surplus doesn't change.
 
+**One grant at Exhibition Place may be counted twice.** Row 3664 is $969,110 of revenue, labelled "Grants & Subsidies". The same service, Exhibitions & Events, has an expense of exactly the same amount, labelled only "Misc" (row 3658).
+
+- **What the files show:** only that the amounts match. They have matched, at the same amount, in every year from 2019 to 2026.
+- **What we think:** the two rows are linked. That is an inference. The files don't say whether one part of the City pays another, or whether outside money is passed on.
+- **It may be City money.** The detailed budget files the grant under "Other Subsidies", and Exhibition Place's budget notes for 2023 call that category "Other Subsidies (City Fundings)" ([2023 notes](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf), PDF p. 11). But they show amounts in it only for 2020 and 2021, and the [2026 notes](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261777.pdf) have no such category in their table (PDF p. 17).
+- **What it would change:** we count both rows as the City lists them. If the money is internal, revenues and expenses are each $969,110 too high. The surplus is the same either way.
+
+From 2022 to 2025, a larger pair of rows at Exhibition Place matched in the same way. In 2026 those rows no longer match: $3,731,327 of "Sundry Revenue" (row 3641) and $4,407,928 of "Misc" expense (row 3634). So nothing in the 2026 file suggests that they are the same money.
+
 **The City may be paying some property tax to itself.** City programs budget $52.9 million for property tax and payments in lieu of it, in 27 rows. Both kinds are in direct service costs. Much of that probably comes back to the City as tax revenue, which would count it twice. Some may go to landlords or the province. Removing it would lower revenues and expenses equally.
 
 **One $25.0 million expense is almost certainly an investment.** The detailed budget labels it as a transfer to local boards and agencies (row 6069), and the budget book lists it under Dividend Income (PDF p. 265). Neither names the recipient. The City's 2025 financial report describes "ongoing annual investments of $25 million from 2025 through 2034" in Toronto Hydro (PDF p. 52), and the amount is the same. We treat Hydro as an outside organization, so the money crosses the circle and we count it as an expense. An accountant could call it an investment instead. The surplus would then be $25.0 million higher.
@@ -439,7 +449,7 @@ Two more revenue rows aren't in that figure. They are labelled "Cont From Curren
 
 **Another session then checked that rewording, and revision 2 of the 2026 spreadsheet.** It worked out the totals again from the City's detailed budget, and every row and total matched to the cent. No figure differs from revision 1.
 
-**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries and its own revenue, added a caution about the 2025 support figure, and added a note on [small payments between City programs](#weak-points). We also corrected the description of [fines and penalties](#where-the-money-comes-from): this page used to say that they include penalties for late property tax.
+**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries and its own revenue, added a caution about the 2025 support figure, and added a note on [small payments between City programs](#weak-points). We also corrected the description of [fines and penalties](#where-the-money-comes-from): this page used to say that they include penalties for late property tax. Last, we added a note on [a grant at Exhibition Place](#weak-points) that may be counted twice, and the links to the spreadsheet at the top of this page. No figure changed.
 
 ## Check it yourself
 
@@ -491,6 +501,7 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
   - [City Manager Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261682.pdf): `2026.City Manager Services.backgroundfile-261682.pdf`
   - [CreateTO](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261791.pdf): `2026.CreateTO.backgroundfile-261791.pdf`
   - [Exhibition Place](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261777.pdf): `2026.Exhibition Place.backgroundfile-261777.pdf`
+  - [Exhibition Place, 2023](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf), on the category for City funding: `2023.Exhibition Place.backgroundfile-231185.pdf`
   - [Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261780.pdf): `2026.Toronto and Region Conservation Authority.backgroundfile-261780.pdf`
   - [Toronto Police Service Parking Enforcement Unit](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261633.pdf): `2026.Toronto Police Service Parking Enforcement Unit.backgroundfile-261633.pdf`
 - City of Toronto, [2025 Briefing Note 9, Parking Tags Enforcement and Operations](https://www.toronto.ca/legdocs/mmis/2025/bu/bgrd/backgroundfile-252539.pdf), for the support costs: `2025.Briefing Note 9 Parking Tags Enforcement and Operations.backgroundfile-252539.pdf`

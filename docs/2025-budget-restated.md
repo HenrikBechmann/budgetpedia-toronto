@@ -6,6 +6,7 @@ Every change is listed here with its evidence, and so are the weak points, so th
 
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Separate Claude sessions have reviewed it, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
+- **There is a formatted spreadsheet of this statement,** revision 1, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/10h03hHhVZl51fX--7oDlmFw1CDQVM4oSb1yda4VMpsE/edit) or download as an [.ods file](https://drive.google.com/file/d/1-A9wpiPJ6qgUHykaFf5E7W6sAiUGO8Hc/view). It has the statement, every change and every row.
 - **The dollars are nominal.** They are 2025 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
 
@@ -460,6 +461,18 @@ No row in the detailed budget names any of these funds, so we left the money in 
 
 Two more revenue rows aren't in that figure. They are labelled "Cont From Current", which suggests money from the City's own operating budget: $575,700 and $255,380.45, both in Legal Services (rows 6280 and 6375). Together they are $831,080.45. The Toronto Police Services Board has an expense of $575,000 labelled "Cont To Current" (row 15956). It is probably the other side of the $575,700, although they differ by $700. That is an inference. We count all three rows as the City lists them, as revenue and as an expense. If the money is internal, revenues and expenses are both a little too high, and the surplus doesn't change.
 
+**Two revenues at Exhibition Place may be counted twice.** Each has an expense of exactly the same amount in the same service:
+
+| Service | Amount | Revenue | Expense |
+|---|---:|---|---|
+| Exhibition Place Asset Management | $3,662,811 | Row 3836, "Sundry Revenue" | Row 3829, "Misc" |
+| Exhibitions & Events | $969,110 | Row 3860, "Grants & Subsidies" | Row 3853, "Misc" |
+
+- **What the files show:** only that the amounts match. The larger pair also matches in 2022, 2023 and 2024, with a different amount each year, but not in 2026. The smaller pair has the same amount in every year from 2019 to 2026.
+- **What we think:** the two rows in each pair are linked. That is an inference. The files don't say whether one part of the City pays another, or whether outside money is passed on.
+- **The smaller one is more likely to be City money.** The detailed budget files it under "Other Subsidies", and Exhibition Place's budget notes for 2023 call that category "Other Subsidies (City Fundings)" ([2023 notes](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf), PDF p. 11). Those notes don't cover 2025, and they show amounts in that category only for 2020 and 2021. We have no 2025 notes for this program.
+- **What it would change:** we count all four rows as the City lists them. If the money is internal, revenues and expenses are each too high by that amount. The surplus is the same either way.
+
 **The City may be paying some property tax to itself.** City programs budget $54.4 million for property tax and payments in lieu of it, in 29 rows. Some of that probably comes back to the City as tax revenue, which would count it twice. Some may go to landlords or the province. Removing it would lower revenues and expenses equally.
 
 **One $25.0 million expense may be an investment.** The detailed budget labels it as a transfer to local boards and agencies (row 7067). The budget book lists $25.0 million of spending under Dividend Income (PDF p. 105). Neither names the recipient. The City's 2025 financial report describes "ongoing annual investments of $25 million from 2025 through 2034" in Toronto Hydro (PDF p. 52), so we think that this is the first of them. That is an inference. We treat Hydro as an outside organization, so the money crosses the circle and we count it as an expense. An accountant could call it an investment instead, and the surplus would then be $25.0 million higher.
@@ -490,7 +503,7 @@ Two more revenue rows aren't in that figure. They are labelled "Cont From Curren
 
 **A second Claude session then checked those changes, and the 2025 spreadsheet.** It worked out the totals again from the City's detailed budget, and every row and total matched to the cent. It found the figures added to this page right.
 
-**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries, and added two notes: on the interest row that is probably a charge on late taxes, and on [small payments between City programs](#weak-points).
+**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries, and added two notes: on the interest row that is probably a charge on late taxes, and on [small payments between City programs](#weak-points). Last, we added a note on [two revenues at Exhibition Place](#weak-points) that may be counted twice, and the links to the spreadsheet at the top of this page. No figure changed.
 
 ## Check it yourself
 
@@ -528,4 +541,5 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
 - City of Toronto, [2024 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242320.pdf), for the two rates of increase: `2024.Toronto and Region Conservation Authority.backgroundfile-242320.pdf`
 - City of Toronto, [2026 budget notes for Transportation Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf), on street furniture revenue: `2026.Transportation Services.backgroundfile-261731.pdf`
 - City of Toronto, [2026 budget notes for Exhibition Place](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261777.pdf), on how the City now lists capital recoveries: `2026.Exhibition Place.backgroundfile-261777.pdf`
+- City of Toronto, [2023 budget notes for Exhibition Place](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf), on the category for City funding: `2023.Exhibition Place.backgroundfile-231185.pdf`
 - City of Toronto, approved operating budget summaries for [2019](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2019.OperatingBudget.xlsx), for the separate gas tax line, and for [2023](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2023.approved-operating-budget-summary-2023.xlsx) and [2024](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2024.approved-operating-budget-summary-2024.xlsx), for the conservation authority's payments. These links download the files, 3 to 4 MB each.

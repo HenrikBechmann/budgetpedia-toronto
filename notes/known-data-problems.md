@@ -67,6 +67,34 @@ These labels suggest money from the City's own operating budget. The yearly stat
 - In 2020 and 2021, Legal Services and the Police have the same amount on opposite sides, $7,249,800. That supports reading the labels as payments between City programs.
 - The Police Services Board's $575,000 is probably the other side of the $575,700 in Legal Services. The $700 difference isn't explained.
 
+## Revenue rows that equal an expense row at Exhibition Place
+
+Two revenue rows at Exhibition Place have an expense row of exactly the same amount, in the same service. The same money may be counted on both sides. All eight years were searched for both pairs.
+
+| Year | `Sundry Revenue` and `Miscellaneous`, in Exhibition Place Asset Management | Grant and `Miscellaneous`, in Exhibitions & Events |
+|---|---|---|
+| 2019 | None | $969,110 (rows 14702 and 14698) |
+| 2020 | None | $969,110 (rows 3507 and 3501) |
+| 2021 | None | $969,110 (rows 3434 and 3431) |
+| 2022 | $3,801,300 (rows 18543 and 3313) | $969,110 (rows 18548 and 3331) |
+| 2023 | $3,773,111 (rows 3625 and 3597) | $969,110 (rows 3630 and 3616) |
+| 2024 | $3,575,943 (rows 3395 and 3391) | $969,110 (rows 3419 and 3415) |
+| 2025 | $3,662,811 (rows 3836 and 3829) | $969,110 (rows 3860 and 3853) |
+| 2026 | No match: $3,731,327 of revenue (row 3641), $4,407,928 of expense (row 3634) | $969,110 (rows 3664 and 3658) |
+
+- The revenue row comes first in each pair. `Miscellaneous` is spelled `Misc` except in 2022 and 2023. The grant is `Munic Grants/Subs` in 2019 to 2021 and 2024, `Municipal Grants & Subsidies` in 2022 and 2023, and `Grants & Subsidies` in 2025 and 2026.
+- That the rows are linked is an inference. The files don't say whether one part of the City pays another, or whether outside money is passed on.
+- The grant is more likely to be City money. The 2023 budget notes have a category named "Other Subsidies (City Fundings)" (PDF p. 11), but with amounts only for 2020 and 2021. The 2026 notes have no such category (PDF p. 17). We have no notes for the other years.
+- The statements for 2023 to 2026 count all of these rows as revenue and as an expense, and the pages disclose them. If the money is internal, revenues and expenses are each too high by that amount. The surplus doesn't change. Henrik will decide the treatment later, for all years together.
+
+## Corporate contributions to reserves, 2023
+
+The City's list of corporate contributions to reserves (staff report's Appendix 3, PDF p. 1) comes to $298,958,588, without the special levies. It is $1,000,000 more than the rows, to the dollar.
+
+- The difference is in rows 217, 219 and 5719, which come to $32,892,182.36. The list's lines that aren't matched by other rows come to $33,892,182: debt servicing stabilization, vehicle reserve for IT, child care capital, corporate conference, and police vehicles and equipment.
+- The likeliest reading is that the list's $1,994,000 for the police is in row 5719, $5,005,419. No row names it.
+- Nothing that we found explains the $1,000,000. The list is headed "2023 Tabled", so the approved amounts may differ. It changes no figure.
+
 ## Categories change
 
 - `Salaries And Benefits` (2019–2020) becomes `Salaries` and `Benefits` from 2021.

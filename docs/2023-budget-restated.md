@@ -4,7 +4,7 @@ This page takes the budget that the City of Toronto approved for 2023 and sets i
 
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
-- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Nobody has reviewed it yet. See [who has checked it](#who-has-checked-it).
+- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed it, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2023 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
@@ -302,6 +302,8 @@ The detailed budget has one row for debt charges, $833.2 million (row 220). Inte
 
 We rounded the first to 41%. It is the closer match, because it is about the approved budget. The second also includes the debt of organizations such as Toronto Community Housing.
 
+**The City's own interest was close to our estimate.** Of the $421 million, $80 million is Toronto Community Housing's. The City's own interest on long-term debt was $333 million (2023 financial report, PDF p. 83). Our estimate is $341.6 million. The report's figures are actual results and ours is part of a budget, so this supports the estimate but doesn't prove it.
+
 **The case against:** the report doesn't say that its $495 million comes from this row. It may include principal that the budget holds elsewhere.
 
 **Each percentage point moves $8.3 million** between interest and principal. At 40%, interest would be $333.3 million and principal $499.9 million. The surplus would be $8.3 million higher, at $2,131.6 million.
@@ -361,6 +363,8 @@ Without it, revenues and the surplus would each be $80.3 million lower.
 Developers also pay the City for community improvements, under agreements made through Ontario's Planning Act. The detailed budget lists $2,191,653.90 of this money as drawn from reserves, in 14 rows labelled `Contribution From Planning Act Rf`. We count it as revenue, like development charges. It is restricted money, which the City can't spend freely.
 
 **Most of it may have the wrong label.** One row is $1,784,757.00, in Economic Development and Culture (row 2990). The City's reserve forecast shows that program drawing $1.780 million from the Land Acquisition fund instead (PDF p. 22). From the Planning Act funds, it shows the program drawing only $5,000 (p. 6). We follow the detailed budget's label. If the forecast is right, $1.8 million goes back to the transfers, and revenues and the surplus fall by that much.
+
+**One row may be money that is passed on.** Row 5753 is $150,000.05, in the corporate accounts. The same program has an expense of $150,000, labelled "Section 37/45 Payments To 3rd Parties" (row 5747). Sections 37 and 45 are parts of the Planning Act. Our reading is that developers' money comes in and is paid out to someone outside the City, which supports counting it as outside revenue. The files don't link the two rows.
 
 **Evidence:** the budget book describes one of these funds as "Section 37 Contributions from property owners as set out in a development agreement under Section 37 of the Provincial Planning Act" (PDF p. 47). The 2023 financial report says that money in such funds is "recorded as deferred revenues" (PDF p. 44).
 
@@ -473,14 +477,14 @@ The last five lines leave out the three fee-funded programs, as the book does. T
 **The whole difference between the two totals is explained:**
 
 - **Special levies, $292.5 million.** The book's total leaves out this property tax for transit and housing. The detailed budget includes it.
-- **The Toronto Atmospheric Fund, $9.4 million.** The detailed budget lists it as a program, with equal revenue and expenses (rows 14473 to 14476). The book's tables don't have it.
+- **The Toronto Atmospheric Fund, $9.4 million.** The detailed budget lists it as a program, with equal revenue and expenses (rows 14473 to 14476). The book leaves it out of the agencies' totals, with the note "*Budget figures don't include Toronto Atmospheric Fund" (PDF p. 134). It gives the fund's own 2023 budget separately: $9.4 million of revenue, and the same of gross expenditures (PDF p. 136). That matches the rows.
 
 With those two left out, every line of the book's summary by type of revenue and expense (PDF p. 106) agrees with the detailed budget, to the nearest thousand dollars.
 
 **The book divides its corporate accounts a little differently.** The programs' totals match, but some lines inside them don't:
 
 - **Debt charges.** The book's line is $838.8 million (PDF p. 101). Row 220 is $833.2 million. The other $5.6 million seems to be in row 219, which the detailed budget labels as a contribution to reserves. So we treat that part as a transfer, not as debt.
-- **Land transfer tax.** The book's line is $3.7 million higher than the row (PDF p. 103). We can't place the difference.
+- **Land transfer tax.** The book's line is $3.7 million higher than the row (PDF p. 103). The same difference was there in 2022: the row is $944,020,547.41 in both years' detailed budgets (row 5790 in 2023), and the book has $947,691 thousand for both years. We still can't explain it.
 - **Tax write-offs.** The detailed budget has $38.1 million (row 5750) and a $6.8 million levy beside it (row 5761). That leaves $31.3 million. The book has $30.5 million (PDF p. 99). We don't know why they differ by $0.8 million.
 
 The first line of the table matters most. The book's total matches the detailed budget's revenues, not its expenses. That supports the view that the detailed budget leaves out $1,036.8 million on the expense side.
@@ -505,6 +509,7 @@ The City's files leave some questions open. This table lists what we assumed, an
 | Exhibition Place, "Other Recoveries" (row 3631) | 12.6 | A recovery that lowers expenses | The label calls it a recovery | If it is ordinary income, revenues and expenses both rise by 12.6 |
 | Toronto Public Health, "Recoveries From Province" (row 16719) | 5.95 | A recovery that lowers expenses | The label calls it a recovery | As a subsidy, revenues and expenses both rise by 5.95 |
 | Exhibition Place, "Municipal Grants & Subsidies" (row 3630) | 0.97 | Outside revenue | The City lists it as revenue | If the City pays it, revenues and expenses both fall by 0.97 |
+| Exhibition Place, "Sundry Revenue" (row 3625), also part of the 128.8 above | 3.8 | Outside revenue | The City lists it as revenue | If the City pays it, revenues and expenses both fall by 3.8 |
 | CreateTO, "Contributions-Local Boards" (row 2111) | 11.7 | Outside revenue | We can't tell how much is paid by the City itself | Revenues and expenses fall equally by the internal part |
 | Shelter rentals (row 10701) | 113.1 | Mostly hotel rooms, so services bought from others | The division's hotel program is much larger than its hotel rent rows | As ordinary rent, 113.1 moves from outsourcing to direct service costs. The totals don't change. |
 | Hotel rent and per diems (5 rows) | 186.4 | Services bought from others | The City files them under `Service And Rent` | Up to 186.4 moves from outsourcing to grants and transfers. The totals don't change. |
@@ -566,7 +571,9 @@ We left all of this in the transfers. If some of it is from outside, revenues an
 
 **Some reserves work like ordinary costs.** Of the money going into reserves, $156.0 million is for insurance, vehicles and sick leave. We treat it as a transfer and flag it in the data. If you count it as an expense, the surplus falls to $1,967.2 million.
 
-**Exhibition Place's "municipal" grant may be counted twice.** Row 3630 is $969,110 of revenue, labelled "Municipal Grants & Subsidies". The program's [budget notes](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf) list a category named "Other Subsidies (City Fundings)" (PDF p. 11). So the money may be the City's own. The same program has an expense of exactly the same amount, labelled only "Miscellaneous" (row 3616). We count the grant as revenue for now. If it is the City's own money, revenues and expenses are both $969,110 too high, and the surplus doesn't change.
+**Exhibition Place's "municipal" grant may be counted twice.** Row 3630 is $969,110 of revenue, labelled "Municipal Grants & Subsidies". The program's [budget notes](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf) list a category named "Other Subsidies (City Fundings)" (PDF p. 11), and the detailed budget files this row under "Other Subsidies". So the money may be the City's own. But the notes show amounts in that category only for 2020 and 2021, not for 2023. The same program has an expense of exactly the same amount, labelled only "Miscellaneous" (row 3616). We count the grant as revenue for now. If it is the City's own money, revenues and expenses are both $969,110 too high, and the surplus doesn't change.
+
+**A larger revenue at Exhibition Place may be counted twice too.** Row 3625 is $3,773,111 of revenue, labelled only "Sundry Revenue". Row 3597 is an expense of exactly the same amount, labelled only "Miscellaneous". Both are in the service "Exhibition Place Asset Management". We think that they are linked, because the same two labels also match in the detailed budgets for 2022, 2024 and 2025, with a different amount each year. They don't match in 2026. That is an inference. The files don't say whether one part of the City pays another, or whether outside money is passed on. The evidence is weaker than for the grant, because nothing that we found calls this City money. We count both rows as the City lists them. If the money is internal, revenues and expenses are both $3,773,111 too high, and the surplus doesn't change.
 
 **Some internal payments may remain.** We still count $32.1 million from City boards and the Parking Authority as revenue (27 rows), because we couldn't tell how much of it is internal. CreateTO's $11.7 million is the largest amount in it. Removing the internal part would lower revenues and expenses equally.
 
@@ -589,7 +596,7 @@ Two more revenue rows aren't in that figure. They are labelled "Contribution Fro
 
 ## Who has checked it
 
-**Nobody has reviewed this page or the 2023 figures yet.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2023. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md) and [2024](2024-budget-restated.md) statements.
+**No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2023. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md) and [2024](2024-budget-restated.md) statements.
 
 **Claude's own checks, on 2026-12-19:**
 
@@ -597,6 +604,21 @@ Two more revenue rows aren't in that figure. They are labelled "Contribution Fro
 - A script compared the figures and quotes on this page with our data files, the City's detailed budget and the PDF pages cited.
 
 These aren't a review. The same assistant did the work and the checking, so it could have made the same mistake in both.
+
+**A separate Claude session then reviewed the 2023 figures and this page, also on 2026-12-19.**
+
+- It worked out the statement again from the City's original detailed budget, with its own code. Every line matched to the cent.
+- It found each of the City's 20,127 rows in our file once, and nothing dropped. It found no large double counting.
+- It found that the rules had been applied as approved.
+- It compared figures and row numbers on this page with its own results, and they matched. It found the quotes and figures from City documents on the PDF pages cited. It tested the script with 13 wrong inputs. The script rejected all of them.
+- It didn't check whether our copy of the detailed budget still matches the City's website, whether the linked PDFs are the same as our copies, or the PDF pages that only the mapping files cite. It couldn't test the link to agenda item 2023.MPB4.1, because that site refuses automated checks. Henrik Bechmann opened it the same day, and it works.
+
+**Not reviewed yet:** that review led to additions on this page, but not to any figure in the statement. They were made later the same day:
+
+- Toronto Community Housing's share of the [interest paid in 2023](#2-debt-payments-split-in-two)
+- a payment that may match one row of [Planning Act money](#6-planning-act-money-counted-as-revenue)
+- the budget book's own note on the Atmospheric Fund, and the 2022 figures for the land transfer tax, under [the budget book](#how-it-compares-with-the-citys-budget-book)
+- the larger pair of matching amounts at Exhibition Place, and what the budget notes don't show about the smaller one, under [weak points](#weak-points)
 
 ## Check it yourself
 

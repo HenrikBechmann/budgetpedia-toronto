@@ -6,7 +6,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026, 2025, 2024 and 2023 are normalized in `output/`, each with a page in `docs/`. 2024 was built by cbrief-011 and reviewed (2026-12-19). Its spreadsheet is published. 2023 was built by cbrief-018, and hasn't been reviewed. It has no spreadsheet yet. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-011. The spreadsheets published so far are 2026 revisions 1 and 2, 2025 revision 1 and 2024 revision 1. The `prepare-budget-year` skill was written from 2026, then tested on 2025 and corrected.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026, 2025, 2024 and 2023 are normalized in `output/`, each with a page in `docs/`. 2024 was built by cbrief-011 and reviewed (2026-12-19). Its spreadsheet is published. 2023 was built by cbrief-018 and reviewed (2026-12-19). It has no spreadsheet yet. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-018. The spreadsheets published so far are 2026 revisions 1 and 2, 2025 revision 1 and 2024 revision 1. The `prepare-budget-year` skill was written from 2026, then used on 2025, 2024 and 2023, and corrected after each.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 
@@ -112,7 +112,7 @@ Amounts are in dollars. Expenses are positive and revenues negative, so a balanc
 These are warnings only. The amounts, row numbers, page references and years checked are in `notes/known-data-problems.md`. Read it before working on a year, comparing years or quoting a total. Add new findings there, and change this list only when there is a new kind of problem.
 
 - **Totals aren't comparable across 2021/2022.** From 2022 on, revenues exceed expenses by $1.0 to $1.2 billion, all of it in Toronto Water, Solid Waste Management Services and Toronto Parking Authority.
-- **Workbook totals are higher than the budget books' totals.** For 2024 to 2026 the special levies explain the difference. The other years haven't been checked. Resolve or disclose this before publishing totals.
+- **Workbook totals are higher than the budget books' totals.** For 2024 to 2026 the special levies explain the difference. For 2023 the levies and the Toronto Atmospheric Fund do. 2019 to 2022 haven't been checked. Resolve or disclose this before publishing totals.
 - **Some outside money is labelled as a reserve fund draw:** provincial gas tax, development charges and Planning Act money.
 - **Some corporate rows are unexplained,** such as `Other Recoveries` in Non-Program Revenues and the revenue inside Non-Program Expenditures. Look at each one by itself, in every year.
 - **Categories change between years,** most of all salaries and benefits, inter-divisional charges and capital transfers. Published totals for 2025 and 2026 aren't comparable, because capital recoveries moved from revenues to negative expenses.

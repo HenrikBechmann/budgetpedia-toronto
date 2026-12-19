@@ -1,6 +1,6 @@
 ---
 title: Apply the 2023 review's follow-ups, and disclose the Exhibition Place pairs on all four pages
-status: queued
+status: done
 written: 2026-12-19
 written_at: fc582db
 depends_on: cbrief-018, with its Review
@@ -95,6 +95,69 @@ Add a line at the top of the 2025 and 2026 pages that links to the published spr
 **Done when:** all four parts are in, the checks pass, and the Report lists any sentence left out and why. Then it needs a short review in a fresh session.
 
 ## Report
+
+_(session "Cbrief 019", Claude Opus 5.5, 2026-12-19)_
+
+**In short:** all four parts are in, and every check passed. Only words changed. No sentence that the brief asked for was left out, but one is qualified: the evidence that the $969,110 grant is City money is thinner than the brief says. There is one question for Henrik. The new wording needs a short review in a fresh session.
+
+### What changed
+
+- **2023 page:**
+  - the larger Exhibition Place pair, under "Weak points" and in the table of judgement calls
+  - the City's own debt interest, the Atmospheric Fund, the land transfer tax, and Planning Act row 5753
+  - who has checked it, with a list of what hasn't been reviewed yet
+- **2024 and 2025 pages:** both pairs, under "Weak points".
+- **2026 page:** the grant, and a note that the other two rows no longer match.
+- **2025 and 2026 pages:** links to the spreadsheets at the top. 2026 links to revision 2, and names revision 1 as an earlier version.
+- **Project files:** D02's reason, `CLAUDE.md`, `README.md`, `notes/known-data-problems.md` and the skill, as the brief lists.
+
+### The qualified sentence
+
+The brief says that the evidence is stronger for the grant, because the 2023 budget notes list "Other Subsidies (City Fundings)" (PDF p. 11). The category is there, but the table has amounts in it only for 2020 ($14,597.8 thousand) and 2021 ($14,416.5 thousand). It is blank for the 2022 budget and projection, and for the 2023 budget. The 2026 notes have no such category (PDF p. 17). We have no Exhibition Place notes for 2024 or 2025. All four pages say what applies to them.
+
+### Beyond the brief
+
+- **The skill, step 4:** an existing sentence said that the grant "is City funding in its notes". I corrected it, for the same reason.
+- **"Not reviewed yet":** the 2024, 2025 and 2026 pages now list what this brief added.
+- **Sources:** the 2023 Exhibition Place notes are added to the lists on the 2024, 2025 and 2026 pages.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `normalize_year.py 2023` | Exit 0. Every file in `output/` has the same checksum before and after |
+| `mappings/2023.classification.csv` | Differs from the last commit in one row (D02) and one column (the reason) |
+| D02's new count, from `output/` | 21 negative rows, −44,270,001.93. Row 14444 (−0.23) is under C02 |
+| Published spreadsheets | All four `.ods` files match `revisions.csv` |
+| `data/MANIFEST.sha256` | All 146 files match |
+| Exhibition Place pairs | Every amount, row number, label and service matches, 2019 to 2026. There is no larger pair in 2019 to 2021 |
+| Land transfer tax, Planning Act and Atmospheric Fund rows | Match |
+| PDF figures and quotes | Each is on the exact page cited |
+| Appendix 3 | The list's unmatched lines come to $33,892,182, and rows 217, 219 and 5719 to $32,892,182.36. The difference is $1,000,000, to the dollar |
+| Links added | All open. The Google ones have the right year and revision in their titles |
+| Links within the pages | All go to a heading that exists |
+| "2023 is unreviewed" | No sentence left, except in finished briefs and this one |
+| Files changed | Nothing in `output/`, `data/` or `working/` |
+
+The conversation was summarized partway. Afterwards I ran `normalize_year.py`, the manifest check and the script that tests the pages again, on the finished files, with no failures. I also read the new passages again. The links were opened only once, before the summary.
+
+### Decision needed from Henrik
+
+- **Correct D01's reason for 2023 too?** It says that the program's budget notes "call" row 3630 City funding. They name a category, but show no amount in it for 2023. The brief allowed a change only to D02, so I left it. *Recommendation:* yes, change "which the program's budget notes call City funding" to "which may belong to the category that the program's budget notes call City funding, though they show no amount in it for 2023". It changes no figure.
+
+### What the skill should learn
+
+- Before relying on a category's name in a table, check which years have amounts in it. This is already in step 4, in the corrected sentence.
+
+### Model and usage
+
+Claude Opus 5.5 (`claude-opus-5-5`), from `ai-scripts/session_usage.py this`. No `/usage` percentage was taken.
+
+| Reading | Replies | New input | Cache written | Cache read | Output | Working time |
+|---|---:|---:|---:|---:|---:|---:|
+| End | 21 | 3,117 | 318,921 | 1,926,286 | 35,286 | 6 min |
+
+The reading leaves out this Report's final edits, the commit and the message to the planner.
 
 ## Review
 

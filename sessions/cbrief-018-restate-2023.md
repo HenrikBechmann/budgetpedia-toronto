@@ -196,4 +196,70 @@ The last reading leaves out this Report's final edits, the commit and the messag
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
+
+**Result:** the work is sound, and everything in the brief was done. The 2023 figures match the City's file to the cent, and the mappings were applied as approved. I found no wrong figure, quote or citation on the page. There are four follow-ups: one more pair of rows to disclose, two pieces of better evidence, and wording that is out of date. None changes a figure in `output/`. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match, to the cent.
+  - I read the 2023 workbook with my own code and applied the rules, entries and groups without the project's scripts. All 25 lines match `output/2023.statement.csv` and `mappings/2023.expected-totals.csv`, in amounts and row counts:
+
+    | Line | Amount | Rows |
+    |---|---:|---:|
+    | Revenues | −15,009,835,734.93 | 810 |
+    | Expenses | 12,886,607,251.91 | 18,877 |
+    | Operating surplus | −2,123,228,483.02 | 19,687 |
+    | Net internal transfers | 2,123,228,482.99 | 450 |
+    | Balance | −0.03 | 20,137 |
+
+  - The 24 lines of expected classifications, the groups and all 16 categories match too.
+  - A scratch copy rebuilt `output/` for 2023 to 2026 byte for byte. 2023 and 2024 also came out the same from an empty folder.
+  - All 146 files in the checksum list are unchanged.
+- **Dropped rows, double counting, unexplained jumps:** no dropped rows and no large double counting.
+  - All 20,127 City rows are in the output once, in order, with the City's labels and amounts. The other 10 rows are the journal lines. The workbook has no blank rows.
+  - I looked for revenue that we count as outside money and that equals a City expense. It raised only follow-up 1.
+  - I compared large labels with 2022 and 2024. I found no jump that needs a note the page lacks.
+- **Mappings applied as approved:** yes. The 2023 mappings haven't changed since the approval commit (4f49a7a), and cbrief-018 didn't touch `scripts/`. All 24 classification rules match the rows and dollars that they list.
+- **The page:**
+  - Every disclosure that the brief lists is there.
+  - The figures and row numbers that I compared match my own recomputation, and what it says about other years matches those years' files.
+  - The quotes and figures from City documents are on the PDF pages cited. The reserve fund table agrees with my own sums from the City's forecast.
+  - The 17 toronto.ca PDFs and the 4 workbook links open.
+- **The skill:** the nine lessons and the brief's four changes are there.
+- **Break tests:** 13 bad inputs, each in its own scratch copy, all stopped the script with nothing written. They cover dropped, repeated, swapped, relabelled and changed rows, wrong, missing or unapproved rules, a changed debt split, and changed labels and totals. An untouched copy passes.
+- **The Report:** its results agree with mine wherever I checked the same thing.
+- **Not checked:**
+  - the `secure.toronto.ca` link for agenda item 2023.MPB4.1, which refuses automated checks (I used our printed copy). Someone should click it.
+  - whether the 2023 workbook still matches the City's website, and whether the linked PDFs are the same size as our copies
+  - the PDF pages cited only in the mapping files
+
+**Problems and follow-ups**
+
+**1. Exhibition Place has a second, larger pair of matching rows, and the page mentions only the smaller one.** The page says that the $969,110 "municipal" grant (row 3630) equals an expense in the same program (row 3616), so it may be counted twice. These two rows, both in the service "Exhibition Place Asset Management", match in the same way:
+
+| Row | City's label | Amount |
+|---|---|---:|
+| 3625 | Revenue, `Sundry Revenue` | −3,773,111 |
+| 3597 | Expense, `Miscellaneous` | 3,773,111 |
+
+- The same two labels match exactly in 2022 (3,801,300), 2024 (3,575,943) and 2025 (3,662,811). In 2026 they don't. The 2024 plan (pbrief-003) listed the 2024 pair, but the 2024 page doesn't mention it.
+- **INFERENCE:** the two rows are linked, because the amount changes each year and still matches. The files don't say what it is. It could be one part of the City paying another, or outside money that is passed on. So this is weaker evidence than for the grant, which the program's notes call City funding.
+- The surplus doesn't change. If the money is internal, revenues and expenses are each $3.8M too high.
+- *Suggested fix:* one sentence beside the $969,110 paragraph, with the inference marked. Leave the treatment as it is, and decide it with the grant, for all years together. The 2024 and 2025 pages mention neither pair, so add both there at the same time. The 2026 page could add the $969,110 one, which is still there (rows 3658 and 3664).
+
+**2. The page leaves out its best support for the debt estimate.** It gives what the City paid in 2023, $421M of interest, which is a 44.6% share against our 41%. The approved reason for J04 adds that $80M of that interest is Toronto Community Housing's, and that the City's own is $333M, close to our $341.6M. The financial report confirms it (`2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`, PDF p. 83). Without this, a reader sees a gap that is mostly explained.
+- *Suggested fix:* add one sentence under the evidence table in change 2.
+
+**3. The budget book says something about the Atmospheric Fund that the page only infers.** The page says "The book's tables don't have it." In its agency section, the book has the note "*Budget figures don't include Toronto Atmospheric Fund" (PDF p. 134).
+- *Suggested fix:* quote and cite it where the page explains the $9.4M.
+
+**4. Wording that is out of date, and small points.**
+- **Places that still say 2023 hasn't been reviewed:** the page (at the top and under "Who has checked it"), `README.md` and `CLAUDE.md`.
+- **`CLAUDE.md`, Known problems:** it says that the levies explain 2024 to 2026 and that the other years haven't been checked. 2023 is explained too, by the levies and the Atmospheric Fund. This is the Report's finding 3. The status line also says that the skill was tested only on 2025.
+- **Land transfer tax (optional).** The page says that we can't place the $3.7M between the row and the book. One lead: the row is 944,020,547.41 in both 2022 and 2023, and the book has 947,691 thousand for both years (2023 book, PDF p. 103). So the gap was already there in 2022.
+- **Planning Act row 5753, $150,000.05 (optional).** It is the one Planning Act row, besides row 2990, with no matching draw in the City's forecast. But the same program has an expense of $150,000 labelled "Section 37/45 Payments To 3rd Parties" (row 5747). **INFERENCE:** it is Planning Act money passed on to someone outside, which supports counting it as outside revenue.
+- **D02's reason (mapping wording, needs approval).** It says that the rule includes 22 negative rows, −44,270,002.16 in all. It has 21, −44,270,001.93. The other is row 14444, −0.23, which rule C02 catches. The page has it right.
+
+**Questions for Henrik**
+
+1. **Make follow-ups 1 to 4?** *Recommendation:* yes, in one short brief, before the 2023 spreadsheet is built, because its notes will repeat the page's. It includes the 2024 to 2026 pages for follow-up 1, and D02's wording, which needs your approval.
+2. **How should the two Exhibition Place pairs be treated?** *Recommendation:* keep both as they are and disclose them. Decide for all years together, as you already chose for the grant.

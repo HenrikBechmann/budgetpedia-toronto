@@ -75,4 +75,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-016](cbrief-016-spreadsheet-2024.md) | Build the 2024 spreadsheet, and close the last gaps in the script's checks | 2026-12-19, reviewed 2026-12-19 with follow-ups |
 | [pbrief-004](pbrief-004-plan-2023.md) | Build the rule comparison tool, then propose the 2023 mappings | 2026-12-19, approved by Henrik 2026-12-19 |
 | [cbrief-017](cbrief-017-correct-2024-notes.md) | Correct the 2024 spreadsheet's notes before publishing, and the notes on staff positions | 2026-12-19, reviewed 2026-12-19 with follow-ups |
-| [cbrief-018](cbrief-018-restate-2023.md) | Build the 2023 normalized budget and its page | 2026-12-19, not reviewed yet |
+| [cbrief-018](cbrief-018-restate-2023.md) | Build the 2023 normalized budget and its page | 2026-12-19, reviewed 2026-12-19 with follow-ups |

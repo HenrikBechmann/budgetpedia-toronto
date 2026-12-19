@@ -12,7 +12,12 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-Nothing at the moment. The last four questions were all answered yes on 2026-12-19, and are listed below.
+- **Save three more source files, with copies on Drive?** The planner recommends yes.
+  - The 2026 staff budget report ([261659](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261659.pdf)). The 2026 page cites it and says that we didn't keep a copy, so that line changes too.
+  - The City's 2024 briefing note on parking tags ([242417](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242417.pdf)) and the Parking Enforcement Unit's 2024 budget notes ([242384](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242384.pdf)). Council's 2024 budget decision links to both (2024.MPB15.1, PDF pp. 21 and 23).
+- **Add the parking tags table to the 2024 page?** The planner recommends yes, after the cbrief-011 review. In thousands of dollars:
+  - Costs are 63,339.9: 52,839.3 for the unit and 10,500.6 paid to the Province (row 5183). Revenue is 122,705.7, and the difference is 59,365.8. The 2024 budget book has the same costs and revenue (PDF pp. 107 and 109).
+  - For support from other programs, use 11,633.2, from the 2025 briefing note (PDF p. 3). The 2024 note says 16,845.3, but its Revenue Services line (10,500.6) is the same as the payments to the Province, for 2022 and 2023 as well. The 2025 note gives 5,093.5 for that line. The 2024 note probably repeats the payments by mistake, which is an inference.
 
 **Settled since (Henrik)**
 
@@ -57,7 +62,7 @@ Nothing at the moment. The last four questions were all answered yes on 2026-12-
 **Then, in order**
 
 1. The review of [cbrief-011](cbrief-011-restate-2024.md) is running in a fresh session (2026-12-19). The brief built the 2024 output and its page. Its five lessons for the skill go in after the review.
-   [cbrief-012](cbrief-012-parking-tags-table.md), the parking tags table for the 2026 and 2025 pages, is running too.
+   [cbrief-012](cbrief-012-parking-tags-table.md), the parking tags table for the 2026 and 2025 pages, is finished (2026-12-19). The planner checked its rows, totals and the published files, and found no problem. It still needs a review in a fresh session.
 2. [cbrief-010](cbrief-010-spreadsheet-checks.md) is finished and reviewed (2026-12-19). The work is sound, and no figure changed. Its new wording waits for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
 3. After cbrief-011 is reviewed, write a brief for the 2024 spreadsheet. State the two principles in the spreadsheets' notes at the same time. Include the three follow-ups from the cbrief-010 review: the checksum of the reviewed file, listing a revision before editing the wording for the next one, and the gaps in the typed-amount check.
 4. Before 2023, write a small kept tool in `ai-scripts/` that compares each rule's rows and dollars with an approved year's, and lists labels that moved. Both planning sessions wrote a throwaway version.

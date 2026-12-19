@@ -144,9 +144,69 @@ _(2026-12-19)_
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
 
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
-- **Problems and follow-ups:**
+**Result:** the figures are sound, and the mappings were applied as approved. No row is missing, repeated or counted twice that I could find. Every bad input that the brief lists now stops the script. No finding below changes a figure. The follow-ups are newer evidence for the page, one large item it leaves out, and a few wrong inputs that the script still accepts. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match, to the cent.
+  - I read the 2026 workbook with my own code and applied the rules, entries and groups without the project's scripts. All 24 lines match `output/2026.statement.csv` and `mappings/2026.expected-totals.csv`, in amounts and row counts:
+
+    | Line | Amount | Rows |
+    |---|---:|---:|
+    | Revenues | −16,981,453,275.24 | 699 |
+    | Expenses | 15,732,332,416.30 | 16,989 |
+    | – Direct service costs | 9,511,443,410.67 | 11,543 |
+    | – Outsourcing | 3,684,106,494.23 | 3,757 |
+    | – Grants and transfers | 2,230,970,547.52 | 247 |
+    | Operating surplus | −1,249,120,858.94 | 17,688 |
+    | Balance | −0.24 | 18,044 |
+
+  - The City's 15 categories and the 22 lines of expected classifications match too.
+  - Every file in `data/` matches its checksum. A clean copy rebuilt `output/` byte for byte, twice, and again from an empty folder.
+- **Dropped rows, double counting, unexplained jumps:** none found.
+  - All 18,034 City rows are in the output once, with the same labels and amounts. The other 10 rows are the journal lines.
+  - Compared with cbrief-005's output, exactly 15 rows changed, in `group` and `group_rule_id` only: 13 from E08 to E10, and 2 from E05 to E07. The reconciliation and the table by category didn't change.
+- **Mappings applied as approved:** yes.
+  - E10 comes between E07 and E08. E05, E07, E08 and the three expected totals have the brief's counts, amounts and dates. The six added labels are the ones listed in the brief.
+  - Assigning every row again gave no differences in rule, type, category, group, offset or flag.
+- **The page:** every point in section 4 is there. The figures that this brief added or changed are correct, the links within the project work, and the 2023 passage is on PDF p. 70 as cited.
+- **Break tests:** I tried 41 bad inputs in scratch copies. 36 stopped the script with nothing written, including every case in the brief. The other five are in item 3.
+- **Not checked:** the formatted spreadsheet (out of scope), the web links, and the PDF citations that this brief didn't change.
+
+**Problems and follow-ups**
+
+**1. There is newer evidence on shelter contracts, and it cuts both ways.** The page and rule E07 cite the list of commitments in the 2023 financial report. The 2024 and 2025 reports have the same kind of list:
+
+| Report | Non-profit shelter contracts | Short-term hotel rooms |
+|---|---|---|
+| 2023 (PDF p. 70) | $91M | $47M |
+| 2024 (PDF p. 73) | $104M | not listed |
+| 2025 (PDF p. 71) | $133M, of which $106M is due in 2026 | not listed |
+
+- The 2025 figure is better support for treating the per diems as payments to operators, because it covers 2026. It still doesn't mention per diems, so the link stays an inference.
+- The hotel line is gone from the two later lists. The page says that the hotel evidence is for 2023 only, but not that later reports drop it. A skeptical reader could find that. The lists don't say why, and it doesn't show that the hotel rent stopped: the 2026 budget has $89.2M for it.
+- The grouping still looks right to me, because it rests mainly on the label and the City's own category.
+- Files: `data/financial reports/2024.9515-2024-City-of-Toronto-Financial-Report.pdf` and `2025.8df0-2025-CoT-Annual-Financial-Report.pdf`.
+
+**2. The page doesn't mention vacancy adjustments, −$169.8M.** These are 195 negative rows (`Vacancy Adjustments`) in Salaries. They look like the savings the City expects from unfilled jobs. They lower direct service costs by 1.8%. The page already discloses two smaller negative amounts of this kind, $29.4M of income credits and $10.4M of capital recoveries in outsourcing, so this one belongs there too.
+
+**3. The script still accepts a few wrong inputs.** The totals stay the same in each case, and the current files contain none of these errors.
+
+| Bad input | What happens |
+|---|---|
+| J03.2 with an unknown `kind` and source row 99999 | Passes, and the false source row is written to the output. Only the first line of an entry has its `kind` checked, and the source row check covers only lines marked `balancing`. |
+| J04.3 with an unknown `kind` | Passes. The output doesn't change. |
+| J01 given the City's own labels for salaries | Passes. Water's $1,111.7M capital contribution is then filed under `Salaries` in the normalized budget and in the table by category. |
+| Status "approved, but not by Henrik 2026-12-18" | Passes |
+| Status "approved by Henrik 2099-01-01" | Passes |
+
+- The first contradicts the page, which says that the script stops if a balancing row claims to come from one of the City's rows.
+- *Suggested fix:* check `kind` on every line, and require the lines of an entry to share it. Check the labels of balancing lines against an approved list, as `(added)` labels are now. Require the exact words "approved by Henrik" or "approved …, Henrik" that the files use, and reject dates in the future.
+
+**4. Smaller point: rent is in two groups.** `Rental-Oper. Costs`, $8.0M (52 rows), is in Outsourcing because the City files it under `Contracted Services`. The other rentals, $77.3M, are in Direct service costs. It is 0.2% of Outsourcing, so a note on the page is enough.
+
+**5. After the follow-ups:** the page ("Who has checked it") and `CLAUDE.md` (Status) still say that this brief's changes haven't been reviewed.
+
+**Question for Henrik**
+
+- **How to make the fixes?** *Recommendation:* one short brief covering items 1 to 5, run before the skill is tested on 2025, because that test will use the same script. None of them changes a figure, so the rebuilt spreadsheet doesn't have to wait. No group needs to change.

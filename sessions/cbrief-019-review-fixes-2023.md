@@ -144,6 +144,7 @@ The conversation was summarized partway. Afterwards I ran `normalize_year.py`, t
 ### Decision needed from Henrik
 
 - **Correct D01's reason for 2023 too?** It says that the program's budget notes "call" row 3630 City funding. They name a category, but show no amount in it for 2023. The brief allowed a change only to D02, so I left it. *Recommendation:* yes, change "which the program's budget notes call City funding" to "which may belong to the category that the program's budget notes call City funding, though they show no amount in it for 2023". It changes no figure.
+  - **Approved (Henrik, 2026-12-19)**, in the planner session, with the recommended wording. The planner made the change before the review.
 
 ### What the skill should learn
 

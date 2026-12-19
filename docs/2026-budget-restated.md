@@ -59,11 +59,20 @@ Draw a circle around the City, and count the money that crosses it. Money that c
 | Other City taxes: hotel, vacant home, third-party signs and others | 224.4 |
 | Fines and penalties, including those for late property tax | 192.7 |
 | Payments in lieu of tax, made by governments on property that is exempt from tax | 111.0 |
-| Everything else, including $53.7 million of development charges and $1.3 million of Planning Act money | 305.7 |
+| Everything else, including $53.7 million of development charges and $1.3 million of Planning Act money. This is after subtracting the $17.0 million [cost of collecting taxes and earning investment income](#7-recoveries-rebates-and-other-offsets). | 305.7 |
 
 You can separate these yourself with the `group_rule_id` column in [2026.normalized-budget.csv](../output/2026.normalized-budget.csv). Each rule is explained in [2026.groups.csv](../mappings/2026.groups.csv).
 
-**Don't confuse it with the City's category called `Other Revenue`.** That one is much broader. It also holds property tax, the land transfer tax and water sales.
+**The source of $190.2 million of this revenue isn't known.** The City labels it only "Sundry Revenue" ($110.3 million), "Contrib - Other" ($74.0 million) or "Cont-Others" ($5.8 million), in 109 rows. That is 16.6% of the group and 1.1% of all revenues. The largest amounts are:
+
+- $39.1 million in Transportation Services (row 17663)
+- $33.5 million in the City's corporate accounts (row 6085)
+- $32.2 million for the FIFA World Cup (row 683)
+- $13.4 million at Exhibition Place (row 3666)
+
+The Transportation and World Cup amounts are also discussed under [estimates and open items](#estimates-and-open-items). They are part of the $190.2 million, not extra.
+
+**Don't confuse this group with the City's category called `Other Revenue`.** That one is much broader. It also holds property tax, the land transfer tax and water sales.
 
 **About these groups:**
 
@@ -75,25 +84,56 @@ You can separate these yourself with the `group_rule_id` column in [2026.normali
 
 | Expenses | $ millions | Share | What's in it |
 |---|---:|---:|---|
-| Direct service costs | 9,493.9 | 60.3% | Salaries 6,220.8; benefits 2,040.4; materials and supplies 894.7; equipment 56.1; and 282.0 of insurance, rentals, phones, realty taxes, postage, training and travel |
-| Outsourcing | 3,594.9 | 22.9% | Contracted services 2,607.3, of which child care is 1,455.0; other services 844.3; property assessment 51.1; professional fees 48.1; consulting 24.0; repairs 20.1 |
-| Grants and transfers | 2,337.7 | 14.9% | Payments to people and organizations. The largest are subsidies to nonprofits 686.7, shelter supplements 465.3, basic needs 430.6 and grants 321.5. |
+| Direct service costs | 9,511.4 | 60.5% | Salaries 6,220.8; benefits 2,040.4; materials and supplies 894.7; equipment 56.1; 282.0 of insurance, rentals, phones, realty taxes, postage, training and travel; and 17.5 of payments in lieu of property tax |
+| Outsourcing | 3,684.1 | 23.4% | Contracted services 2,607.3, of which child care is 1,455.0; other services 933.5, of which hotel rent is 89.2; property assessment 51.1; professional fees 48.1; consulting 24.0; repairs 20.1, of which 9.1 looks like transit fares for clients |
+| Grants and transfers | 2,231.0 | 14.2% | Payments to people and organizations. The largest are subsidies to nonprofits 686.7, shelter supplements 465.3, basic needs 430.6 and grants 321.5. The total is after a negative row of 29.4, labelled "Income Credits" (row 12900). |
 | Debt interest | 427.6 | 2.7% | An estimate. See [debt payments](#2-debt-payments-split-in-two). |
 | Offsets | −121.8 | −0.8% | Recoveries 118.0; corporate fees 3.1; supplier discounts 0.7. They lower expenses. |
 | **Total** | **15,732.3** | | |
 
 Charges between City divisions aren't shown, because they come to zero: $322.6 million charged, and the same amount recovered. The data files show them as "Internal charges".
 
-**The purpose of $616.4 million of outsourcing isn't known.** The City labels it only "Other Expenses" (177 rows). That is 17.1% of the group and 3.9% of all expenses. The largest amounts are at the TTC ($348.9 million), the Toronto Police Service ($84.9 million), the Toronto Parking Authority ($57.7 million) and Exhibition Place ($27.6 million).
+**The purpose of $616.4 million of outsourcing isn't known.** The City labels it only "Other Expenses" (177 rows). That is 16.7% of the group and 3.9% of all expenses. The largest amounts are at the TTC ($348.9 million), the Toronto Police Service ($84.9 million), the Toronto Parking Authority ($57.7 million) and Exhibition Place ($27.6 million).
 
 **The groups are judgements.** The City's categories weren't designed for this, so the fit is loose in places:
 
-- **Rentals** count as direct service costs, but some rented space is used for programs, not staff.
+- **Hotel rent and shelter per diems** count as outsourcing, but they support people directly. See [below](#a-judgement-hotel-rent-and-per-diems-for-people-who-need-housing).
+- **Rentals** ($77.3 million) count as direct service costs, but some rented space is used for programs, not staff. The clearest example is one row of $27.1 million for the FIFA World Cup (row 675).
+- **Repairs** ($20.1 million, in outsourcing) includes $9.1 million labelled "Pub Transit- Clients" (13 rows). The label suggests transit fares for clients, not repairs. The City files it under `Repair & Maintenance`.
+- **Property tax the City pays** is in direct service costs: $35.3 million of realty taxes and $17.5 million of payments in lieu of tax. The City files the second with its grants, but it is a tax on property that the City uses, and nobody receives a grant.
 - **Grants and transfers** includes about $9 million of card, bank and collection fees.
 - **Offsets** are kept apart because the detailed budget doesn't link each one to the cost it reduces.
+- **Staff costs charged to capital projects** aren't in the offsets line. The City has already subtracted them, so they lower direct service costs by $327.1 million and outsourcing by $10.4 million. See [what we left as the City shows it](#what-we-left-as-the-city-shows-it-staff-costs-charged-to-capital-projects).
 - **Outsourcing** can't be compared with earlier Budgetpedia figures, such as those for 2021. They were worked out differently.
 
 The groups don't affect the totals. Each row is in exactly one group.
+
+### A judgement: hotel rent and per diems for people who need housing
+
+Two costs of sheltering and housing people are in outsourcing. Together they are $324.0 million, or 8.8% of the group.
+
+| Label in the detailed budget | Where | Row | $ |
+|---|---|---:|---:|
+| `Motel/Hotel Rent Chg` | Toronto Shelter and Support Services | 14803 | 89,170,243.64 |
+| `Motel/Hotel Rent Chg` | Toronto Public Health | 14369 | 8,290.83 |
+| `Welfar Per Diem Cost` | Toronto Shelter and Support Services | 14874 | 217,256,533.64 |
+| `Welfar Per Diem Cost` | Housing Secretariat | 4872 | 17,547,681.78 |
+
+We asked what the City's money buys. Paying a supplier for a service to people is outsourcing. Giving money to people or organizations is a grant or transfer.
+
+**Evidence:**
+
+- The City files both under `Service And Rent`, and the per diems under `Contracted Services` within it.
+- The hotel rent buys rooms. The City's 2023 financial report lists "Short term hotel accommodations for meeting the increased demand of shelter beds" among its contractual commitments, at $47 million (PDF p. 70). That is evidence for 2023, not for 2026.
+- The per diems look like payments to operators for each person housed, much as child care is paid for. The same 2023 list includes "Contracts with non-profit organizations for additional shelter services", at $91 million. It doesn't mention per diems, so the link is our inference.
+
+**The case against:**
+
+- Both support people directly, as grants and transfers do.
+- The per diem label doesn't say who is paid.
+- The files we have found don't say who runs the hotel sites from day to day.
+
+If you disagree about both, outsourcing falls to $3,360.1 million and grants and transfers rises to $2,555.0 million. Total expenses don't change.
 
 ## Money moved between the City's own accounts
 
@@ -210,7 +250,7 @@ These now reduce the related cost or revenue instead of being counted separately
 The last three lines of the table come from the City's corporate accounts, where some costs are listed among revenues and some fees among expenses. The budget book's tables show the same pattern (PDF pp. 265 and 267).
 
 - **Hotel tax passed on.** The City budgets $143.1 million in hotel tax and transfers $34.5 million of it. We count only what is left as revenue. The files don't say who receives the transfer.
-- **Costs of collecting taxes and earning investment income.** These are items such as online service fees, audit and legal costs. The book sets them against investment income, the land transfer tax and similar revenue, so they lower revenue here.
+- **Costs of collecting taxes and earning investment income.** Most of this, $12.7 million of the $17.0 million, is labelled only "Other Expenses" (row 6065), so we don't know what it pays for. It is separate from the $616.4 million of outsourcing with the same label. Online service fees are $3.5 million, and the rest is small items such as legal, audit and bank charges. The book sets these costs against investment income, the land transfer tax and similar revenue, so they lower revenue here.
 - **Fees listed among corporate expenses.** These lower expenses here. The files don't say what they are for.
 
 One corporate item stays in revenue: $6.3 million labelled "Tax Levy" that the City lists beside its tax write-offs (row 6054). The write-offs there are $31,532,841.62. Subtract the levy, $6,257,841.62, and exactly $25,275,000.00 is left. The matching cents suggest that the levy pays for part of the write-offs, so we keep both with property tax. That is our inference; the files don't say so.
@@ -284,6 +324,8 @@ The City's files leave some questions open. This table lists what we assumed, an
 | FIFA World Cup, "Sundry Revenue" (row 686) | 7.5 | Outside revenue | The label doesn't name a payer | The same, for 7.5 |
 | Exhibition Place, "Other Recoveries" (row 3665) | 14.6 | A recovery that lowers expenses | The label calls it a recovery | If it is ordinary income, revenues and expenses rise by 14.6 each. The surplus doesn't change. |
 | CreateTO, the City's real estate agency (row 1981) | 16.3 | Outside revenue | We can't tell how much is paid by the City itself | Revenues and expenses fall equally by the internal part. The surplus doesn't change. |
+| Revenue labelled only "Sundry Revenue", "Contrib - Other" or "Cont-Others" (109 rows, including rows 17663, 683 and 686) | 190.2 | Outside revenue | The City lists it as revenue, and the labels don't name a payer | The surplus falls by any part that came from City reserves. For any part paid by another City program, revenues and expenses fall equally. |
+| Hotel rent and per diems (4 rows) | 324.0 | Services bought from others | The City files them under `Service And Rent` | Up to 324.0 moves from outsourcing to grants and transfers. The totals don't change. |
 | Outsourcing labelled only "Other Expenses" (177 rows) | 616.4 | Bought from others | The City files it under `Service And Rent` | Money moves between expense groups. The totals don't change. |
 | Withdrawals from reserves | 1,676.5 | The City's own money | Their labels say only "Reserves" or "Res Fund" | Any outside money in them would raise revenues and the surplus. |
 
@@ -298,17 +340,17 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 **Some reserves work like ordinary costs.** Of the money going into reserves, $209.7 million is for insurance, vehicles and sick leave. We treat it as a transfer and flag it in the data. If you count it as an expense, the surplus falls to $1,039.5 million.
 
-**We can't see who pays some recoveries and contributions.** The detailed budget labels $92.0 million as "Other Recoveries" and $74.0 million as "Contrib - Other" without naming the payers. (The second figure leaves out the conservation authority's $6.0 million.) The recoveries lower expenses, and the contributions count as revenue. The largest amounts are in the table above.
+**We can't see who pays some recoveries and contributions.** The detailed budget labels $92.0 million as "Other Recoveries" and $74.0 million as "Contrib - Other" without naming the payers. (The second figure leaves out the conservation authority's $6.0 million.) The recoveries lower expenses. The contributions count as revenue, and are part of the $190.2 million whose [source isn't known](#where-the-money-comes-from). The largest amounts are in the table above.
 
 **Some internal payments may remain.** We still count $34.4 million from City boards and the Parking Authority as revenue, because we couldn't tell how much of it is internal. CreateTO's $16.3 million is the largest amount in it.
 
-**The City may be paying some property tax to itself.** City programs budget $52.9 million for property tax and payments in lieu of it, in 27 rows. Much of that probably comes back to the City as tax revenue, which would count it twice. Some may go to landlords or the province. Removing it would lower revenues and expenses equally.
+**The City may be paying some property tax to itself.** City programs budget $52.9 million for property tax and payments in lieu of it, in 27 rows. Both kinds are in direct service costs. Much of that probably comes back to the City as tax revenue, which would count it twice. Some may go to landlords or the province. Removing it would lower revenues and expenses equally.
 
 **One $25.0 million expense is almost certainly an investment.** The detailed budget labels it as a transfer to local boards and agencies (row 6069), and the budget book lists it under Dividend Income (PDF p. 265). Neither names the recipient. The City's 2025 financial report describes "ongoing annual investments of $25 million from 2025 through 2034" in Toronto Hydro (PDF p. 52), and the amount is the same. We treat Hydro as an outside organization, so the money crosses the circle and we count it as an expense. An accountant could call it an investment instead. The surplus would then be $25.0 million higher.
 
 **Toronto Community Housing is only partly here.** The detailed budget covers only the City's payments toward it. The corporation's full 2026 budget is $672.1 million, of which $342.2 million comes from the City (budget book, PDF p. 151). No row in the detailed budget names it, so we can't point to the City's share.
 
-**Some tax rebates are counted as expenses.** The budget book lists $49.8 million of them (PDF p. 265): $41.3 million in grants to developers based on the added property tax from their projects (TIEGs), $7.2 million in tax increment funding and $1.3 million in heritage property rebates. The detailed budget has a row only for the TIEGs (row 6047). We couldn't find rows that match the other two. We subtract waste fee rebates from revenue, so you could argue for treating these the same way. That would lower revenues and expenses equally. It hasn't been decided.
+**Some tax rebates are counted as expenses.** The budget book lists $49.8 million of them (PDF p. 265): $41.3 million in grants to developers based on the added property tax from their projects (TIEGs), $7.2 million in tax increment funding and $1.3 million in heritage property rebates. The detailed budget has a row only for the TIEGs (row 6047). We couldn't find rows that match the other two. We subtract waste fee rebates from revenue, so you could argue for treating these the same way. That would lower revenues and expenses equally. We keep the developer grants as an expense, because they go to outside parties and the City budgets them as a cost.
 
 **A zero balance is not proof.** If we put a row in the wrong category, the total would still be zero. That is why the rules are published and why we compare with the budget book.
 
@@ -318,13 +360,21 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the changes.
 
-**Separate Claude sessions have reviewed it three times** against the City's original detailed budget. Each matched the totals to the cent.
+**Separate Claude sessions have reviewed it four times** against the City's original detailed budget. Each matched the totals to the cent.
 
 - The first found the gas tax problem.
 - The second found the double-counted conservation authority payment, the development charges, and errors and gaps on this page.
 - The third found the Planning Act money, gaps in the script's checks and four errors on this page.
+- The fourth checked the Planning Act change, the groups of revenues and expenses, and the table by category. It found two kinds of property tax in different groups, large or unclear items that this page left out, and more gaps in the script's checks.
 
-**The changes made after the third review haven't been reviewed yet.** They are the Planning Act money, the groups of revenues and expenses, the table by category, the new checks in the script, and this version of the page.
+**The changes made after the fourth review haven't been reviewed yet.** They are:
+
+- moving payments in lieu of tax ($17.5 million) to direct service costs
+- moving hotel rent ($89.2 million) to outsourcing
+- the newest checks in the script
+- what this page says about those changes and about the items that the fourth review found missing
+
+None of them changes total revenues, total expenses or the surplus.
 
 ## Check it yourself
 
@@ -345,12 +395,16 @@ To rebuild everything, run `.venv/bin/python scripts/normalize_year.py 2026`. It
 - a rule matches a different number of rows, or a different total, than the one approved
 - a rule or an added row has no category, reason or source
 - a revenue or expense row has no group
-- an added row has the wrong year, is on the wrong side, or uses a name that the City doesn't use in 2026 and that isn't marked
+- a rule, an added row, an added name or an expected total isn't marked as approved by Henrik, with a date
+- an added row has the wrong year or is on the wrong side
+- an added row uses a program, service, activity or label that the City doesn't use in 2026 and that isn't marked
+- a name that we added differs from the approved list, [2026.added-labels.csv](../mappings/2026.added-labels.csv), or is on a different row
+- a balancing row, which adds an amount that the City left out, claims to come from one of the City's rows
 - a line that we split doesn't match the City's row, or is split twice
 - the result doesn't balance, or one of the City's categories doesn't add up
 - any total differs from those expected from the approved rules, in [2026.expected-totals.csv](../mappings/2026.expected-totals.csv) and [2026.expected-classification.csv](../mappings/2026.expected-classification.csv)
 
-**Names we added are marked.** `(added)` means that the name is ours. `(2021)` means that the City last used the name for that program in its 2021 detailed budget. The entries for Water, Solid Waste and Parking use three such service names.
+**Names we added are marked.** `(added)` means that the name is ours. `(2021)` means that the City last used the name for that program in its 2021 detailed budget. The script looks those up in the 2021 file, along with the activity. The entries for Water, Solid Waste and Parking use three such service names.
 
 These checks catch accidental changes. They can't tell you whether an approved rule was a good decision.
 
@@ -360,6 +414,7 @@ These checks catch accidental changes. They can't tell you whether an approved r
 - City of Toronto, 2026 Budget Summary (the budget book): `2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf`
 - City of Toronto, 2025 Budget Summary, for the 2025 dividend: `2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf`
 - City of Toronto, 2025 Annual Financial Report: `2025.8df0-2025-CoT-Annual-Financial-Report.pdf`
+- City of Toronto, 2023 Annual Financial Report, for the shelter contracts: `2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`
 - City Council agenda item 2026.MPB38.1, on the special levies (PDF p. 25): `2026.Budget.Agenda Item History - 2026.MPB38.1.pdf`
 - City of Toronto, 2026 budget notes, linked from that agenda item:
   - [Transportation Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf): `2026.Transportation Services.backgroundfile-261731.pdf`

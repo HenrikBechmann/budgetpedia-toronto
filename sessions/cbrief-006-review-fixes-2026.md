@@ -1,6 +1,6 @@
 ---
 title: Apply the cbrief-005 review's fixes, 2026
-status: queued
+status: done
 written: 2026-12-19
 written_at: 43e6d84
 depends_on: cbrief-005 and its Review
@@ -115,13 +115,32 @@ Recompute each figure from `output/` before using it.
 
 ## Report
 
-- **Model and usage:** model used, `/usage` at start and end if taken
+_(2026-12-19)_
+
+- **Model and usage:** Opus 5.5. No `/usage` reading taken.
 - **Built:**
-- **Check results:** the actual numbers
-- **What the brief got wrong:**
-- **Left out, and why:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+  - **Mappings:** rule E10, the changes to E05, E07 and E08, the three changed lines of the expected totals, and the new `mappings/2026.added-labels.csv` with the six approved labels.
+  - **Script:** `scripts/normalize_year.py` now checks each journal line's activity, requires a blank source row on balancing lines, compares the `(added)` labels with the approved list, and requires every status to say "approved" and name Henrik and a real date.
+  - **Explanation page:** every point in section 4, and a new section on hotel rent and per diems.
+  - **Notes, skill and `CLAUDE.md`:** updated as section 5 asks. The notes' figures now match the current output.
+- **Check results:**
+  - **Every figure in the brief matches the files to the cent.** Direct service costs 9,511,443,410.67 (11,543 rows), Outsourcing 3,684,106,494.23 (3,757), Grants and transfers 2,230,970,547.52 (247), total expenses 15,732,332,416.30 (16,989), surplus −1,249,120,858.94, balance −0.24 (18,044).
+  - **Only 15 rows changed,** in group and grouping rule only: 13 from E08 to E10, and 2 from E05 to E07. Three lines of the statement changed. The reconciliation and the table by category are the same as before, including their date, because cbrief-005 was produced on the same day.
+  - **A second run** gives identical files. `check_rows.py 2026` finds 18,034 of 18,034 rows in both files. Every file in `data/` matches its checksum.
+  - **Break tests:** 32 bad inputs each stopped the script with nothing written, and an unchanged copy passed. They cover every case that the brief lists. The rest are variations, such as a balancing line that names a real row, an approved label that isn't used, and "approved by nobody" in each of the six files.
+  - **The page:** I recomputed the changed figures from `output/`, checked the links, and looked up the 2023 financial report passage.
+- **What the brief got wrong:** nothing that changes a result.
+- **Differences from the brief:**
+  - **More evidence on the per diems.** The table that lists the hotel rooms (2023 financial report, PDF p. 70) also lists "Contracts with non-profit organizations for additional shelter services", $91M. The page cites it, and says that the link to the per diems is our inference.
+  - **Developer tax grants (TIEGs).** The page said that their treatment hadn't been decided. The Agenda session reported that Henrik decided on 2026-12-19 to keep them as an expense, and recorded it in `agenda.md` (commit 1f7a942). At its request, the page now says so. No mapping changed.
+  - **An added service needs an added activity.** If a future entry marks its service `(added)`, its activity must be marked too, because there is nothing in the City's file to compare it with.
+- **Left out, and why:** the formatted spreadsheet, which is out of scope. It still shows cbrief-004's figures.
+- **Decisions still needed from Henrik:** none.
+- **What the skill should learn** (added to the skill):
+  - Ask what the City's money buys, and call it a judgement if the label doesn't say who is paid.
+  - Look for the same kind of cost filed in two categories.
+  - Report the unknown share of revenue groups as well as expense groups, and say when a total is after negative rows.
+  - Keep an approved list of the labels we add. No total shows that two labels were swapped.
 
 ## Review
 

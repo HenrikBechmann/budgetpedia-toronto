@@ -29,8 +29,9 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 
 - Keep the City's signs: expenses positive, revenues negative. A balanced budget sums to zero.
 - Never change a published row. Amounts change only through journal entries; meaning changes only through the added `adj_` columns.
-- Every entry and rule carries a reason, a source and a status. Mark estimates `ESTIMATE` in the reason.
-- Start labels that the City doesn't use with `(added)`. If a service name comes from another year's file, start it with that year, such as `(2021)`. The script checks that the program used it then.
+- Every entry and rule carries a reason, a source and a status. Mark estimates `ESTIMATE` in the reason. An approved status names Henrik and the date, such as `approved by Henrik 2026-12-18`.
+- Leave `source_row` blank on a balancing entry. It adds an amount that the file leaves out, so there is no row to name.
+- Start labels that the City doesn't use with `(added)`. If a service name comes from another year's file, start it with that year, such as `(2021)`. The script checks that the program used it then, with that activity. List every `(added)` label in `mappings/{year}.added-labels.csv`, by entry, line and column.
 - Use scripts to process rows, and read summaries rather than the rows themselves.
 
 ## Steps
@@ -94,8 +95,10 @@ Sort every row that isn't a transfer into the statement's groups, using 2026's a
 
 - **Test each rule for labels filed in unexpected places.** List the commitment items it catches, with their dollars, and look for ones that don't belong. In 2026 the City filed water sales under Taxation, and a "Tax Levy" row that isn't property tax.
 - **Name the items instead of relying on a broad category** when a category mixes different things. Put the specific rules first, because the first match wins.
+- **Ask what the City's money buys.** Paying a supplier for a service to people is outsourcing. Giving money to people or organizations is a grant or transfer. If the label doesn't say who is paid, call it a judgement and say how the groups change if the reader disagrees.
+- **Look for the same kind of cost filed in two categories,** and put both in one group. In 2026 the City filed realty taxes under Service And Rent and payments in lieu of taxes under Other Expenditures.
 - **Don't add a catch-all rule.** A row that matches nothing should stop the script, so that someone looks at it.
-- **Publish the share of each group whose purpose isn't known.** In 2026, $616.4M of outsourcing (17.1%) was labelled only "Other Expenses".
+- **Publish the share of each group whose purpose isn't known.** Do it for revenue groups as well as expense groups. In 2026, $616.4M of outsourcing (16.7%) was labelled only "Other Expenses", and $190.2M of all other revenue (16.6%) only "Sundry Revenue" or "Contrib - Other" and the like. Say when a group's total is after negative rows, and give the amount.
 - **Offsets stay with their revenue** when the file shows which one they reduce. Otherwise, give them a line of their own.
 - **Leave out lines that come to zero,** such as internal charges, when you explain the statement, but say that they do.
 
@@ -127,7 +130,7 @@ Report the numbers, not just "passed".
 
 Show the short statement, what differs from the previous year, and each open question with a recommendation. Wait for approval before any code applies the entries.
 
-After approval, write `mappings/{year}.expected-totals.csv` from the approved figures, with 2026's file as the model. Write `mappings/{year}.expected-classification.csv` too, with rows and amounts by type, category, offset and flag. It catches a wrong category or offset that leaves the totals unchanged. The script stops if the result differs from either. Never fill them in by copying the totals from a run that failed.
+After approval, write `mappings/{year}.expected-totals.csv` from the approved figures, with 2026's file as the model. Write `mappings/{year}.expected-classification.csv` too, with rows and amounts by type, category, offset and flag. It catches a wrong category or offset that leaves the totals unchanged. Write `mappings/{year}.added-labels.csv` from the approved entries, because no total shows that two labels were swapped. The script stops if the result differs from any of the three. Never fill them in by copying the totals from a run that failed.
 
 ### 8. Explain it
 

@@ -7,6 +7,7 @@ Reads   working/{year}.operating-budget.csv      the City's rows, unchanged
         mappings/{year}.journal-entries.csv      approved rows to add
         mappings/{year}.classification.csv       approved rules, first match wins
         mappings/{year}.groups.csv               approved rules for the second level, first match wins
+        mappings/{year}.added-labels.csv         approved labels of our own, marked "(added)"
         mappings/{year}.expected-totals.csv      the statement those mappings should produce
         mappings/{year}.expected-classification.csv  rows and amounts by type, category and offset
 Writes  output/{year}.normalized-budget.csv      City rows, then added rows, with adjusted columns
@@ -19,7 +20,8 @@ positive and revenues negative, as in the City's files. If a check fails, the
 script stops and writes nothing.
 
 The balance can't show that a row is in the wrong place, so the results must also match
-both expected files in every line. When approved mappings change, work out the new
+both expected files in every line. Swapped labels can't show there either, so the labels
+we added must match their approved list. When approved mappings change, work out the new
 totals separately and update those files. Don't copy them from a failed run.
 
 In the statement, a line with a group is part of the line above it, and "Net reserves"
@@ -76,6 +78,15 @@ def production_date(files):
             return date.today().isoformat()
         dates |= {r.get("produced_on") for r in old}
     return dates.pop() if len(dates) == 1 and None not in dates else date.today().isoformat()
+
+
+def approved(status):
+    """Whether a status says "approved" and names Henrik and a real date."""
+    found = re.match(r"approved\b.*\bHenrik (\d{4}-\d{2}-\d{2})\b", status)
+    try:
+        return bool(found and date.fromisoformat(found[1]))
+    except ValueError:
+        return False
 
 
 def differences(published, columns, year):
@@ -141,42 +152,64 @@ def split_problems(entries, source):
 
 
 def label_problems(journal, published):
-    """Journal lines with labels or a side that the City doesn't use that year and that aren't marked.
+    """Journal lines with labels, a side or a source row that they shouldn't have.
 
     "(added)" marks a label of our own. "(2021)" marks a service name that the City
-    last used for that program in 2021, and it must be in that year's working file.
+    last used for that program in 2021, and it must be in that year's working file,
+    with the line's activity.
     """
     labels = LABELS[3:]  # Expense/Revenue, category, sub-category, commitment item
-    found, services = [], {}
+    found, files = [], {}
+    programs = {r["program"] for r in published}
 
-    def used_services(year):
-        if year not in services:
+    def used(year, *columns):
+        """The combinations of labels in these columns of a year's file, or this year's if None."""
+        if year not in files:
             path = ROOT / "working" / f"{year}.operating-budget.csv"
-            rows = read(path)[0] if path.exists() else []
-            services[year] = {(r["program"], r["service"]) for r in rows}
-        return services[year]
+            files[year] = published if year is None else read(path)[0] if path.exists() else []
+        if (year, columns) not in files:
+            files[year, columns] = {tuple(r[c] for c in columns) for r in files[year]}
+        return files[year, columns]
 
     for line in journal:
         name = f"{line['entry_id']}.{line['line']}"
         ours = [c for c in labels if line[c].startswith("(added)")]
         known = [c for c in labels if c not in ours]
-        if tuple(line[c] for c in known) not in {tuple(r[c] for c in known) for r in published}:
+        if tuple(line[c] for c in known) not in used(None, *known):
             found.append(f"{name} labels aren't used together in the City's file")
         earlier = re.fullmatch(r"\((\d{4})\) (.+)", line["service"])
-        if line["service"].startswith("(added)"):
-            if line["program"] not in {r["program"] for r in published}:
+        year, service = (earlier[1], earlier[2]) if earlier else (None, line["service"])
+        file = f"the City's {year} file" if earlier else "the City's file"
+        if service.startswith("(added)"):
+            if line["program"] not in programs:
                 found.append(f"{name} program isn't in the City's file")
-        elif earlier and (line["program"], earlier[2]) not in used_services(earlier[1]):
-            found.append(f"{name} service isn't in the City's {earlier[1]} file for that program")
-        elif not earlier and (line["program"], line["service"]) not in {
-                (r["program"], r["service"]) for r in published}:
-            found.append(f"{name} service isn't in the City's file for that program, and isn't marked")
+        elif (line["program"], service) not in used(year, "program", "service"):
+            found.append(f"{name} service isn't in {file} for that program"
+                         + ("" if earlier else ", and isn't marked"))
+        if not line["activity"].startswith("(added)") and (
+                line["program"], service, line["activity"]) not in used(year, "program", "service", "activity"):
+            found.append(f"{name} activity isn't in {file} for that program and service, and isn't marked")
+        if line["kind"] == "balancing" and line["source_row"]:
+            found.append(f"{name} adds an amount that the City's file leaves out, "
+                         f"so it can't have a source row ({line['source_row']})")
         # A split is compared with its source row. A balancing line has no source row, so its
         # side must agree with its sign: money going out is a positive expense.
         side = "Expenses" if Decimal(line["amount"]) > 0 else "Revenues"
         if line["kind"] == "balancing" and line["expense_revenue"] != side:
             found.append(f"{name} is on the {line['expense_revenue']} side, but its sign says {side}")
     return found
+
+
+def added_label_problems(journal, expected):
+    """Differences between the "(added)" labels in the journal and the approved list."""
+    actual = [(x["entry_id"], x["line"], c, x[c]) for x in journal for c in LABELS
+              if x[c].startswith("(added)")]
+    wanted = [(x["entry_id"], x["line"], x["column"], x["label"]) for x in expected]
+    found = [f"{entry}.{line} {column} '{label}' is " + (
+                 "not on the approved list" if (entry, line, column, label) in actual
+                 else "approved but not used")
+             for entry, line, column, label in sorted(set(actual) ^ set(wanted))]
+    return found + (["a label is repeated"] if len(wanted) != len(set(wanted)) else [])
 
 
 def classification_problems(output, expected):
@@ -214,6 +247,7 @@ def main(year):
         return read(path)[0]
 
     group_rules = required("groups")
+    added_labels = required("added-labels")
     expected = required("expected-totals")
     expected_classes = required("expected-classification")
 
@@ -230,9 +264,9 @@ def main(year):
     if found:
         sys.exit("\n".join(["", *found[:10], f"Stopped: {len(found):,} difference(s) from the workbook. "
                             "Nothing was written."]))
-    check(all(x["status"].startswith("approved") 
-              for x in journal + rules + group_rules + expected + expected_classes),
-          "every journal line, rule and expected total is approved")
+    check(all(approved(x["status"])
+              for x in journal + rules + group_rules + added_labels + expected + expected_classes),
+          "every journal line, rule, added label and expected total is approved by Henrik, with a date")
     check(all(x[c].strip() for x in journal + rules for c in ("adj_category", "reason", "source")),
           "every journal line and rule has a category, a reason and a source")
     check(all(x[c].strip() for x in group_rules for c in ("group", "reason", "source"))
@@ -283,6 +317,8 @@ def main(year):
     check(not found, "; ".join(["every split matches the one City row it replaces", *found]))
     found = label_problems(journal, published)
     check(not found, "; ".join(["every journal line uses the City's labels and side, or is marked", *found]))
+    found = added_label_problems(journal, added_labels)
+    check(not found, "; ".join(["every label we added is on the approved list", *found]))
     for entry_id, lines in entries.items():
         kind = lines[0]["kind"]
         if kind == "split":

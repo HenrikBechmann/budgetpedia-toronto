@@ -12,16 +12,16 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik** (2026-12-19):
 
-- Nothing now. cbrief-017 is finished (2026-12-19) and needs a short review in a fresh session. The next question comes after it: uploading the 2024 spreadsheet and listing it as published.
+- Nothing now.
 
 **Next to run,** in this order:
 
-1. [cbrief-017](cbrief-017-correct-2024-notes.md): correct the notes of the 2024 spreadsheet before publishing it. All of it is approved (2026-12-19). After it, a short review in a fresh session. Then ask Henrik about uploading the file and listing it as published.
+1. [cbrief-017](cbrief-017-correct-2024-notes.md): finished and reviewed 2026-12-19. The 2024 spreadsheet is published.
 2. [cbrief-018](cbrief-018-restate-2023.md): build the 2023 normalized budget and its page, and add the 2023 lessons to the skill. It can start while cbrief-017 is running, but its part on the skill has to wait for cbrief-017. After it, a review in a fresh session, then a brief for the 2023 spreadsheet.
 
 Three briefs were started on 2026-12-19:
 
-- [cbrief-016](cbrief-016-spreadsheet-2024.md): the 2024 spreadsheet, the script's last checks, and the wording changes on the 2024 page. Finished and reviewed 2026-12-19: the figures are sound, with one note to fix. Not published. Ask Henrik before uploading the final file and listing it as published. Then add its links to the 2024 page, `README.md` and `CLAUDE.md`.
+- [cbrief-016](cbrief-016-spreadsheet-2024.md): the 2024 spreadsheet, the script's last checks, and the wording changes on the 2024 page. Finished and reviewed 2026-12-19. Its notes were corrected in cbrief-017, then it was published.
 - [cbrief-015](cbrief-015-staff-position-notes.md): the six fixes to the notes on staff positions. Finished and reviewed 2026-12-19. The work is sound: 11 notes changed, in 2020 to 2026, and no figure. Its Report has three lessons and its Review has two, to add when the skill covers staff positions.
 - [pbrief-004](pbrief-004-plan-2023.md): the comparison tool, then the 2023 plan. Finished and approved 2026-12-19.
 
@@ -29,6 +29,8 @@ Three briefs were started on 2026-12-19:
 
 **Settled since (Henrik)**
 
+- **The 2024 spreadsheet is published** (2026-12-19), as it was reviewed, in the Products folder on Drive. The public .ods has the same checksum as ours, and the Google version matches it in every cell. From now on these files stay put, like the ones for 2025 and 2026. The README now links to the spreadsheets for all three years.
+  - 2024 revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit), [.ods](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view)
 - **The 2023 mappings are approved** (2026-12-19), all ten questions as recommended. The decisions and the newer evidence are in [pbrief-004](pbrief-004-plan-2023.md). The 2023 statement will show revenues of $15,009.8M, expenses of $12,886.6M and an operating surplus of $2,123.2M. Of that surplus, $932.8M is COVID-19 support that the City expected, and it received $109.9M. The missing reserve and parking tags documents are found. They confirm the gas tax to the dollar, and explain the $173.5M reserve draw in row 5754. The table of label pairs will serve 2022 too.
 - **All of [cbrief-017](cbrief-017-correct-2024-notes.md) is approved** (2026-12-19), including its part 4.
 - **The four questions from 2026-12-19: yes to all.**

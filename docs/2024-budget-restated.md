@@ -6,6 +6,7 @@ Every change is listed here with its evidence, and so are the weak points, so th
 
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed it, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
+- **There is a formatted spreadsheet of this statement,** revision 1, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) or download as an [.ods file](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view). It has the statement, every change and every row.
 - **The dollars are nominal.** They are 2024 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
 
@@ -119,7 +120,7 @@ Row 5218, in the City's corporate revenues, is $250,300,000. It is labelled only
 
   The other large drop, $188.2 million, is in Other Corporate Expenditures. The report lists a transfer of $63.6 million from there to the police budgets, because of a collective agreement (PDF p. 18), and asks Council to approve it (PDF p. 2). It doesn't link the rest to any other change.
 
-  The largest rise after that $250 million is the TTC's, $67.7 million. The net budget of its conventional service is $1,075.6 million in the detailed budget and $1,143.3 million in the year-end report (PDF p. 13). The report doesn't explain that either.
+  The largest rise after that $250 million is the TTC's, $67.7 million. The net budget of its conventional service is $1,075.6 million in the detailed budget and $1,143.3 million in the year-end report (PDF p. 13). The parts of the report that we have don't explain that either.
 
   That the City moved the $250 million is an inference. The report doesn't say so. The division's revenue budget rose by more, from $299.9 million to $605.1 million (PDF p. 16), so other changes are mixed in.
 - **The City did receive about that much from the program.** Its 2024 financial report says that it recognized $262 million from the program in 2024, and $192 million in 2023 (PDF p. 77). Those are results, not budgets.
@@ -603,7 +604,7 @@ These aren't a review. The same assistant did the work and the checking, so it c
 
 **We then made two additions, and a separate Claude session checked both.** One says [how many other budgets changed during the year](#a-judgement-2503-million-for-sheltering-refugee-claimants). The other says that the City's own result for [parking tags](#parking-tags-as-a-whole) is the same as ours.
 
-**Not reviewed yet:** three additions made after that. Two are under [row 5218](#a-judgement-2503-million-for-sheltering-refugee-claimants): the TTC's budget also rose during the year, and the report asks Council to approve the transfer to the police budgets. The third, under [weak points](#weak-points), says why Toronto Community Housing's full budget can't be in the Housing Secretariat's. No figure in the statement changed.
+**We then made three more additions, and a separate Claude session checked them and the 2024 spreadsheet,** also on 2026-12-19. It worked out the spreadsheet's totals again from its rows, and all 18,585 City rows matched the detailed budget. It found the additions right. Two are under [row 5218](#a-judgement-2503-million-for-sheltering-refugee-claimants): the TTC's budget also rose during the year, and the report asks Council to approve the transfer to the police budgets. The third, under [weak points](#weak-points), says why Toronto Community Housing's full budget can't be in the Housing Secretariat's. No figure in the statement changed.
 
 ## Check it yourself
 

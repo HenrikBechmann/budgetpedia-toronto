@@ -2,9 +2,15 @@
 
 Budgetpedia Toronto is building a consistent, traceable dataset of the City of Toronto's approved operating budgets, so that journalists, advocates and residents can compare them from year to year.
 
-**Status:** early. The City's spreadsheets have been exported to one CSV per year, and the 2026, 2025 and 2024 budgets have been restated. Separate AI sessions have reviewed all three, and the spreadsheets for 2026 and 2025. 2024 has no formatted spreadsheet yet. No separate person has reviewed any of them. There is no combined dataset, and the restated years shouldn't be compared line by line.
+**Status:** early. The City's spreadsheets have been exported to one CSV per year, and the 2026, 2025 and 2024 budgets have been restated. Separate AI sessions have reviewed all three, and their formatted spreadsheets. No separate person has reviewed any of them. There is no combined dataset, and the restated years shouldn't be compared line by line.
 
 **Start here:** [Toronto's 2026 operating budget, restated](docs/2026-budget-restated.md) explains what was changed, the evidence and the weak points. There are pages like it for [2025](docs/2025-budget-restated.md) and [2024](docs/2024-budget-restated.md).
+
+**Formatted spreadsheets,** with the statement, every change and every row:
+
+- 2026, revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit) or [.ods file](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view)
+- 2025, revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/10h03hHhVZl51fX--7oDlmFw1CDQVM4oSb1yda4VMpsE/edit) or [.ods file](https://drive.google.com/file/d/1-A9wpiPJ6qgUHykaFf5E7W6sAiUGO8Hc/view)
+- 2024, revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) or [.ods file](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view)
 
 ## Why this is needed
 

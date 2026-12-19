@@ -99,9 +99,59 @@ Run on 2026-12-19. Both pages have the section "Parking tags as a whole", at the
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
 
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
-- **Problems and follow-ups:**
+**Result:** the work is sound. Every figure, row number and page citation in the two new sections is right, and nothing in the statements changed. One sentence, on both pages, is wrong: the detailed budget does show which program holds the unit's costs (follow-up 1). Two more follow-ups are about wording on the 2026 page. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match. Amounts are in thousands of dollars.
+  - I read the rows from the City's 2026 and 2025 workbooks, and the other figures from the cited PDF pages. I read the tables in Briefing Note 9 as pictures.
+
+    | | 2026 | 2025 |
+    |---|---:|---:|
+    | Unit | 66,199.3 | 57,509.8 + 2,167 = 59,676.8 |
+    | Payments to the Province | 10,395.0 | 10,682.5 |
+    | Costs | 76,594.3 (Council and the book: 76,594) | 70,359.3 (the book: 70,359) |
+    | Revenue | 155,580 | 144,994 |
+    | Revenue less costs | 78,986 | 74,635 |
+    | Support | not found | 14,378.5 |
+    | Revenue less costs and support | – | 60,256.5 |
+
+  - The `RS-Parking Ticket` rows are 17 for 2026 (3970 to 3986, costs of 2,835.7) and 53 for 2025 (4315 to 4367, costs of 3,039.1), as the pages say.
+- **Dropped rows, double counting, unexplained jumps:** none. The support costs are kept apart from the total, and the pages warn against adding the `RS-Parking Ticket` service or subtracting the table from the statement.
+- **Mappings applied as approved:** no mapping is involved. The commit (d0ae5aa) touches only the two pages, the queue and this brief. The three published spreadsheets match `revisions.csv`, and every file in the checksum list is unchanged.
+- **The pages:**
+  - The only existing lines that changed are the fines label, the "Not reviewed yet" note and the agenda item's source line. No existing figure changed.
+  - The links inside both pages work. The five toronto.ca PDFs open, and are the same size as our copies.
+  - The 72,207 for 2025 is a restatement, as the page says. The unit's 2026 budget notes give its 2025 budget as 61,524.8 (PDF p. 12), and adding the 10,682.5 gives 72,207.3.
+  - "The files don't explain the difference" on the `Fines` row holds. I also searched both budget books, both agenda items, and the 2024 and 2025 variance reports, and found no breakdown of that row.
+- **The Report:** its results agree with mine wherever I checked the same thing.
+- **Not checked:** the two `secure.toronto.ca` links, which refuse automated checks. I didn't look again for the 2026 briefing note.
+
+**Problems and follow-ups**
+
+**1. Both pages say that nothing in the files shows where the unit's salaries are. The files show the program, but not the row.** The budget book lists "Parking Tag Enforcement & Operations Exp" as one line of its Non-Program Expenditures total. That total equals the gross expenses of the `Non-Program Expenditures` program in the detailed budget:
+
+| Year | Book's total | Of which parking | Detailed budget |
+|---|---:|---:|---:|
+| 2026 | 541,240 (PDF p. 265) | 76,594 | 541,240.0 |
+| 2025 | 740,516 (PDF p. 105) | 70,359 | 740,516.3 |
+| 2024 | 836,503 (PDF p. 107) | 63,340 | 836,502.7 |
+
+- So the unit's costs, salaries included, are inside that program. Which rows hold the salaries is still an inference.
+- For 2026, all the salary rows there add up to only 3,216.2, less than the unit's 55,166.5 of salaries and benefits. Large negative amounts must be offsetting them.
+- The brief made the same mistake, so the session followed it faithfully.
+- *Suggested fix:* replace the last sentences of "Why this is only a table" with: "The budget book's total for Non-Program Expenditures includes the cost of parking tags, and it matches the detailed budget's total for that program. So the salaries are in that program, but the file doesn't show which rows hold them." The 2024 page needs the same wording, so this fits in cbrief-014.
+
+**2. The 2026 page treats an inference as a fact.** It says that "its revenue includes $1.4 million drawn from reserves", as a reason not to subtract the table from the statement. That is true of the unit's own revenue (2,289.9). No document says that the table's $155.6 million includes the unit's revenue, which is why the Report left the split out. It very likely does, because the 2025 line was built that way.
+- *Suggested fix:* say that the table's revenue probably includes the unit's own $2.3 million, as it did in 2025, and that $1.4 million of that is drawn from reserves.
+
+**3. The 2026 page gives the 2025 support figure without its main caveat.** A reader may subtract the $14.4 million from the 2026 result. The 2025 page says that the figure is too high for parking alone, because the Legal Services part also covers red light and speed camera disputes. The 2026 page doesn't.
+- *Suggested fix:* add that caveat in one sentence.
+
+The 2026 page also still says that we didn't keep a copy of the staff report. cbrief-014 already covers that.
+
+**Question for Henrik**
+
+1. **Add follow-ups 1 to 3 to cbrief-014?** *Recommendation:* yes. It is queued and not started, it already edits all three pages, and it would otherwise copy the wrong sentence onto the 2024 page. No figure or mapping changes.
+
+**What the skill should learn:** before saying that the files don't show where an amount is, compare the program's total with the budget book's total for the same group. If they match, every line in the book's group is inside that program, even when no row names it.

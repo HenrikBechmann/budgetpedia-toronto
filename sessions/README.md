@@ -48,7 +48,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| – | Nothing queued | – |
+| [cbrief-019](cbrief-019-review-fixes-2023.md) | Apply the 2023 review's follow-ups, and disclose the Exhibition Place pairs on all four pages | queued |
 
 ## Done
 

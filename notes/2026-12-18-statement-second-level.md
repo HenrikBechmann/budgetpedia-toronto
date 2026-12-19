@@ -4,7 +4,7 @@ The second level sorts the statement's expenses and revenues into a few groups t
 
 **Status:** approved by Henrik on 2026-12-18, subject to refinement later. The rules are in [cbrief-005](../sessions/cbrief-005-statement-second-level-2026.md), which hasn't been built yet.
 
-**Figures:** 2026 approved budget, $ millions. They match `output/` as built by cbrief-004, which hasn't been reviewed yet.
+**Figures:** 2026 approved budget, $ millions. They match `output/` as built and reviewed in cbrief-004, before the Planning Act decision of 2026-12-19. That decision adds 1.3 to "Other" revenue, so "All other revenue" becomes 1,143.1 and total revenues 16,981.5.
 
 ## Guiding idea
 
@@ -44,6 +44,7 @@ In practice (Claude's reading):
 | 2026-12-18 | The grouping rules in cbrief-005 are approved, subject to refinement later. They include the $28,000 Food & Beverage move. |
 | 2026-12-18 | Fewer revenue lines: investment income, other City taxes, fines and penalties, payments in lieu of tax and other become one line, "All other revenue" (1,141.8, or 6.7% of revenues). This replaces the earlier decisions about separate lines for them. |
 | 2026-12-18 | The $616.4M labelled only "Other Expenses" stays in outsourcing, and readers are told. |
+| 2026-12-19 | Planning Act money ($1.3M, 13 rows) counts as revenue, in "All other revenue", with a note. Developers pay it, as they do development charges. |
 
 The groups are estimates. The City's categories weren't designed for this purpose and aren't pure.
 

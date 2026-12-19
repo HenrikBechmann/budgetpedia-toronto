@@ -47,7 +47,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-005](cbrief-005-statement-second-level-2026.md) | Add the second level to the 2026 statement, and publish the category reconciliation | waiting: Henrik's answer on the Planning Act money |
+| [cbrief-005](cbrief-005-statement-second-level-2026.md) | Add the second level to the 2026 statement, and publish the category reconciliation | queued |
 
 ## Done
 

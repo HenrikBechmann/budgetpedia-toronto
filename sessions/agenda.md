@@ -2,21 +2,21 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill.
 
-Last updated: 2026-12-18
+Last updated: 2026-12-19
 
 ## Carryforward from Friday, December 18, 2026
 
 For the next daily planner session. Henrik plans to call it "Budgetpedia daily planner for Saturday December 19". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below.
 
-**Where things stand.** The 2026 statement's ten lines are built and reviewed (cbrief-001 to cbrief-004). The second level has approved rules but isn't in `output/` yet; that is cbrief-005. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
+**Where things stand.** The 2026 statement's ten lines are built and reviewed (cbrief-001 to cbrief-004). The second level has approved rules but isn't in `output/` yet; that is cbrief-005, now queued. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
 **Waiting for Henrik**
 
-1. **Planning Act money as revenue? Raise this first.** Henrik asked to be alerted to it, and will try to figure it out. $1,255,069.21, 13 rows. The planner and the cbrief-004 reviewer both suggest yes. It is the only thing holding up cbrief-005. See question 10.
-2. **Layout comments on the spreadsheet**, if Henrik has any after using it in Google Sheets.
+1. **Layout comments on the spreadsheet**, if Henrik has any after using it in Google Sheets.
 
-**Settled at the close of the day (Henrik, 2026-12-18)**
+**Settled since (Henrik)**
 
+- **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). It is in cbrief-005 as rule C19, and the brief is queued.
 - **The name is "normalized" budgets.** It's the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
 - **To do at the next rebuild:** put the name and both credits on the spreadsheet, and change "pro forma" to "normalized" in its title, sheet names and file name. Do the same on the explanation page, through cbrief-005. Keep the notes that say which figures are estimates and that the work is a draft prepared with an AI assistant.
@@ -24,21 +24,9 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Then, in order**
 
-1. If Henrik says yes to the Planning Act money, put it in cbrief-005 and recompute the figures from `output/`. Expected, to confirm:
-
-   | Line | Rows | Amount |
-   |---|---|---|
-   | All other revenue | 246 | −1,143,081,651.58 |
-   | Total revenues | 699 | −16,981,453,275.24 |
-   | Operating surplus | | −1,249,120,858.94 |
-   | Contributions from reserves | 92 | −1,676,532,640.01 |
-   | Net reserves | 348 | −462,214,543.47 |
-   | Net internal transfers | 356 | 1,249,120,858.70 |
-
-   It needs a new rule, C19, placed before C01, which then covers 90 rows. Set the brief to `queued`.
-2. Henrik says "run the next cbrief" in a new session, then has it reviewed in another.
-3. Point `scripts/export_products.py` at the groups in `mappings/`, rebuild the spreadsheet, and replace the Drive copy. Add a Google Sheets version; see Ideas.
-4. Test the `prepare-budget-year` skill on 2025 in a fresh session.
+1. Henrik says "run the next cbrief" in a new session, then has it reviewed in another.
+2. Point `scripts/export_products.py` at the groups in `mappings/`, rebuild the spreadsheet, and replace the Drive copy. Add a Google Sheets version; see Ideas.
+3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
 
 **Worth remembering**
 
@@ -86,7 +74,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
    Draft stopping rule: settle or disclose anything that could move a main line or the surplus by 1% or more. Note smaller items and move on. Stop when a review finds nothing above that.
 
-5. **Unclear items: settled.** No request to the City. Henrik has spent years trying to get information from it (2026-12-18). We make our best estimate, call the output pro forma, and add notes. The list is in [cbrief-005](cbrief-005-statement-second-level-2026.md).
+5. **Unclear items: settled.** No request to the City. Henrik has spent years trying to get information from it (2026-12-18). We make our best estimate, call the output normalized, and add notes. The list is in [cbrief-005](cbrief-005-statement-second-level-2026.md).
 
 6. **CreateTO's $16.3M: settled.** It stays in revenue, with a note (Henrik, 2026-12-18).
 
@@ -103,7 +91,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
    For now, TCHC stays a grant. This follows from the scope above. The circle goes around the programs in the detailed budget, so the statement still reconciles to it. The explanation page says so and gives its full budget. A wider circle that matches the audited statements can come with the note 21 reconciliation; see Ideas.
 
 10. **From the cbrief-004 review** (2026-12-18). The figures are sound: all ten statement lines were recomputed from the City's file and match to the cent.
-   - **Planning Act money, $1,255,069.21** (13 rows, `Cont Frm Plan Act Rf`). Count it as revenue, like development charges? The budget book gives its source as "Contributions from Property Developers" (PDF p. 80). Revenues and the operating surplus would rise by $1.3M. The reviewer and the planner both suggest yes. It is the only remaining reserve draw whose label names an outside source. The others say only "Reserves" or "Res Fund", so outside money in those can't be ruled out, and the page should say so.
+   - **Planning Act money: settled.** It counts as revenue (Henrik, 2026-12-19).
    - **Gap in the script's checks.** Wrong categories, offsets and a few other mapping errors get through without a warning. None is in the current files. The reviewer suggests a short brief before cbrief-005. The planner has put it first in cbrief-005 instead, because both change the same script, expected totals and page, and one review can cover them.
    - **Page corrections:** four, listed in the Review. They are also in cbrief-005.
 
@@ -111,9 +99,8 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 Suggested order, not yet agreed:
 
-1. Settle the Planning Act money (question 10).
-2. Run [cbrief-005](cbrief-005-statement-second-level-2026.md): the second level, the category table and the explanation page. Its rules are approved. It waits for Henrik's answer on the Planning Act money (question 10).
-3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
+1. Run [cbrief-005](cbrief-005-statement-second-level-2026.md), then review it in a fresh session: the review fixes, the Planning Act rule, the second level, the category table and the explanation page. Everything in it is approved.
+2. Test the `prepare-budget-year` skill on 2025 in a fresh session.
 
 ## Where this is heading
 

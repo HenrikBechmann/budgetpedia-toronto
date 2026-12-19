@@ -1,7 +1,7 @@
 ---
 title: Add the second level to the 2026 statement, and publish the category reconciliation
-status: waiting (Henrik's answer on the Planning Act money)
-written: 2026-12-18
+status: queued
+written: 2026-12-18, updated 2026-12-19
 written_at: d8b0168
 depends_on: cbrief-004 and its Review
 ---
@@ -20,19 +20,53 @@ depends_on: cbrief-004 and its Review
 
 **Approval:** Henrik, 2026-12-18, in the daily planner session: "yes to the grouping rules (subject to refinement later)", with one change: fewer revenue groups, combining investment income and the smaller lines into one, named "All other revenue" (Henrik, 2026-12-18). The rules below include that change. They also move Service And Rent's Food & Beverage ($28,000) to direct service costs, which was part of what Henrik was asked to approve.
 
+Henrik, 2026-12-19, in the daily planner session: yes to counting the Planning Act money as revenue, with a note on the page. The figures below include it.
+
 ### First: the cbrief-004 review's fixes
 
-Do these before the groups, and confirm that the statement still matches `mappings/2026.expected-totals.csv`.
+Do the script checks and the page corrections first, and confirm that the statement still matches `mappings/2026.expected-totals.csv` as cbrief-004 left it. Then add the Planning Act rule, and then the groups.
 
 - **Script checks** (Review, item 2). Add expected totals by type, category and offset. Require a category, reason and source on every rule and journal line. Check the service name and the side on every journal line, including those with an `(added)` label. Service names on J01 to J03 come from 2021, so mark them in a way the check accepts.
 - **Page corrections** (items 3 and 5), and the additions in item 4.
-- **Planning Act money** (item 1): **not approved yet.** If Henrik approves, 13 rows labelled `Cont Frm Plan Act Rf` (-1,255,069.21) move from reserve draws to "All other revenue", and the figures below are updated before this brief runs.
 
-### Label the result as pro forma
+### Planning Act money becomes revenue
 
-Henrik, 2026-12-18: the City is unlikely to answer questions, so do our best with the unclear items, call the output "pro forma or some such", and add notes.
+This is item 1 of the cbrief-004 review. Henrik approved it on 2026-12-19.
 
-- Call it a **pro forma statement** in the title of the explanation page. Say at once what that means, for example: "This is our best estimate of what the City's budget would look like as an ordinary income statement. The City didn't produce it."
+Add rule C19 to `mappings/2026.classification.csv`, between C17 and C01. The order matters, because the first match wins.
+
+| Field | Value |
+|---|---|
+| Match | Revenues, commitment item `Cont Frm Plan Act Rf` |
+| adj_type, adj_category, is_offset | revenue, Planning Act contributions, no |
+| Status | approved by Henrik 2026-12-19 |
+| Expected | 13 rows, -1,255,069.21 |
+| Rows covered | 1180, 1239, 2504, 5089, 6268, 6303, 6343, 6378, 7670, 7850, 8030, 8271, 14924 |
+
+- **Reason to record:** developers pay this money to the City under the Planning Act, so it crosses the circle around the City. JUDGEMENT: it is outside money passing through a reserve fund, like development charges (C17) and the gas tax (J05). The budget book counts it as reserve draws.
+- **Sources:** the 2026 budget book gives the source as "Contributions from Property Developers" (PDF p. 80). The 2025 financial report classes obligatory reserve funds as deferred revenue (PDF p. 9), and shows $92M "recognized to income" for Sections 37 and 45 of the Planning Act in 2025 (PDF p. 56).
+- **C01** then covers 90 rows, -1,768,132,640.01, instead of 103 rows, -1,769,387,709.22.
+- **Expected totals:** these lines change, and no others.
+
+| Line | Rows before | Amount before | Rows after | Amount after |
+|---|---:|---:|---:|---:|
+| Revenues | 686 | -16,980,198,206.03 | 699 | -16,981,453,275.24 |
+| Operating surplus | 17,675 | -1,247,865,789.73 | 17,688 | -1,249,120,858.94 |
+| From reserves | 105 | -1,677,787,709.22 | 92 | -1,676,532,640.01 |
+| Net internal transfers | 369 | 1,247,865,789.49 | 356 | 1,249,120,858.70 |
+
+**On the page:**
+- Say that this is restricted developer money, counted as revenue in the year the City plans to use it, and that the City can't spend it freely.
+- Give the best objection: some of it was probably collected in earlier years, so it isn't all new money in 2026. The same is true of development charges, so say it for both. Without the Planning Act money, revenues and the surplus would each be $1.3M lower (0.1% of the surplus).
+- Say that it is the last reserve draw whose label names an outside source. The other labels say only "Reserves" or "Res Fund", so they may also include outside money.
+- Where the page compares our figures with the budget book, add this money back to the reserve draws, as for development charges.
+
+### Call the result normalized
+
+Henrik, 2026-12-18: the City is unlikely to answer questions, so do our best with the unclear items and add notes. The name is "normalized" budgets, the word Henrik uses in public. It replaces "pro forma".
+
+- Call it a **normalized statement** in the title of the explanation page. Say at once what that means, for example: "This is our best estimate of what the City's budget would look like as an ordinary income statement. The City didn't produce it."
+- Credit Budgetpedia and Henrik Bechmann by name on the page. Keep the notes that say which figures are estimates, and that the work is a draft prepared with an AI assistant.
 - Add one table of the estimates and open items: the amount, what we assumed, why, and how the result changes if we're wrong. Include:
   - the 42% interest share of debt charges, and the budget book's chart, which suggests about 44% (PDF p. 88)
   - the unnamed payers: Transportation $39.1M (row 17663), FIFA $32.2M and $7.5M (rows 683 and 686), and Exhibition Place $14.6M (row 3665)
@@ -74,6 +108,7 @@ Create `mappings/2026.groups.csv` from this table, with a reason and source for 
 | R14 | revenue | any | Other Revenue | Fines & Penalty | any | any | All other revenue | 6 | -192,689,746.71 |
 | R15 | revenue | any | Other Revenue | Pymt In Lieu Of Tax | any | any | All other revenue | 1 | -111,040,050.52 |
 | R16 | revenue | any | any | any | Cont Frm Dev Chg Rf | any | All other revenue | 7 | -53,705,991.35 |
+| R20 | revenue | any | any | any | Cont Frm Plan Act Rf | any | All other revenue | 13 | -1,255,069.21 |
 | R17 | revenue | yes | any | any | any | any | All other revenue | 9 | 17,025,963.78 |
 | R18 | revenue | any | Other Revenue | Miscellaneous Revenues; Other Subsidies | any | any | All other revenue | 191 | -261,971,690.15 |
 | R19 | revenue | any | User Fees & Donations | Donations | any | any | All other revenue | 11 | -5,756,499.33 |
@@ -89,16 +124,16 @@ Henrik, 2026-12-18: list contributions from reserves and contributions to reserv
 | Item | Rows | Amount |
 |---|---:|---:|
 | Contributions to reserves | 256 | 1,214,318,096.54 |
-| Contributions from reserves | 105 | -1,677,787,709.22 |
-| *Net reserves* | *361* | *-463,469,612.68* |
+| Contributions from reserves | 92 | -1,676,532,640.01 |
+| *Net reserves* | *348* | *-462,214,543.47* |
 | To capital | 5 | 1,120,887,706.16 |
 | Parking Authority dividend | 2 | 0.00 |
 | Debt principal | 1 | 590,447,696.01 |
-| **Net internal transfers** | **369** | **1,247,865,789.49** |
+| **Net internal transfers** | **356** | **1,249,120,858.70** |
 
 - Rename the `adj_category` values "To reserves" and "From reserves" to match, in the classification rules, the journal entries and the expected totals. Only the names change, not which rows they cover.
 - Net reserves is a subtotal. Don't add it into the net internal transfers a second time.
-- On the page, say what the negative net means: the budget draws more from reserves than it puts in. Development charges and the provincial gas tax aren't in the draws, because they count as revenue.
+- On the page, say what the negative net means: the budget draws more from reserves than it puts in. Development charges, Planning Act money and the provincial gas tax aren't in the draws, because they count as revenue.
 
 ### Script
 
@@ -112,7 +147,7 @@ Henrik, 2026-12-18: list contributions from reserves and contributions to reserv
 - **Open with Henrik's principle.** Draw a circle around the City, and count the money that crosses it. Say that the City makes much the same changes to its own budget for its financial statements (2025 financial report, PDF pp. 10 and 44).
 - **Use the agreed terms.** "Detailed budget" replaces "workbook" and "spreadsheet". "Operating surplus" means outside revenue less outside expenses; define it at first use. Point out that the City's "operating budget" also includes transfers to reserves and capital. Debt principal does go to lenders, but it repays borrowing, so it isn't counted as an expense.
 - **Show the second level**, with what is in each group, and the weak points from the notes. Say plainly that $616.4M of outsourcing is labelled only "Other Expenses", so its purpose isn't known (Henrik agreed, 2026-12-18). Leave out the Internal charges line, and say that it comes to zero.
-- **Say what is in All other revenue**, in $ millions: investment income 309.3; other City taxes 224.4; fines and penalties 192.7; payments in lieu of tax 111.0; everything else 304.4, of which development charges are 53.7. That is 6.7% of revenues. The `group_rule_id` column lets a reader separate them. Warn readers that the City has a category with a similar name, `Other Revenue`, which is much broader: it also holds property tax, the land transfer tax and water sales.
+- **Say what is in All other revenue**, in $ millions: investment income 309.3; other City taxes 224.4; fines and penalties 192.7; payments in lieu of tax 111.0; everything else 305.7, of which development charges are 53.7 and Planning Act money 1.3. That is 6.7% of revenues. The `group_rule_id` column lets a reader separate them. Warn readers that the City has a category with a similar name, `Other Revenue`, which is much broader: it also holds property tax, the land transfer tax and water sales.
 - **Correct the $25.0M paragraph** (row 6069). It is almost certainly the City's yearly investment in Toronto Hydro (2025 financial report, PDF p. 52), though the row doesn't name Hydro. Henrik treats Hydro as an outside organization, so it stays an expense.
 - **Explain the dividend.** Investment income (row 6079, $250.0M) equals the budget book's $210.0M of interest and investment earnings plus its $40.0M of dividend income (PDF p. 267). The book doesn't name the payer. The 2025 figures point to Hydro: $60.0M budgeted, and $60M paid by Hydro (2025 financial report, PDF p. 81).
 - **Explain Toronto Community Housing.** The detailed budget covers only the City's grant. Its full 2026 budget is $672.1M, including $342.2M from the City (budget book, PDF p. 151). No row names it.
@@ -120,12 +155,12 @@ Henrik, 2026-12-18: list contributions from reserves and contributions to reserv
 
 ### Other notes
 
-- **`CLAUDE.md`:** add the groups file and the category table to the data layers, the agreed terms and the new review status.
-- **Skill:** add grouping as a step. Its general rules: test grouping rules for labels filed in unexpected places, name items instead of relying on a broad category, and publish the share of each group whose purpose isn't known.
+- **`CLAUDE.md`:** add the groups file and the category table to the data layers, the agreed terms and the new review status. Under "Development charges appear as a reserve fund draw", add the Planning Act money (C19).
+- **Skill:** add grouping as a step. Its general rules: test grouping rules for labels filed in unexpected places, name items instead of relying on a broad category, and publish the share of each group whose purpose isn't known. Also add the rule behind C17, C19 and J05: look for reserve draws whose labels name an outside source, and ask whether to count them as revenue.
 
-**Output:** the groups file; changed expected totals; the script; the three rebuilt files and the new category table in `output/`; the page and notes.
+**Output:** the groups file; rule C19 and the changed count for C01; changed expected totals; the script; the three rebuilt files and the new category table in `output/`; the page and notes.
 
-**Checks.** The rules were tried in a scratch copy, with these results:
+**Checks.** The group rules were tried in a scratch copy on 2026-12-18. C19 was tried with `scripts/normalize_year.py` in another on 2026-12-19, and the statement matched the figures above. Together they give:
 
 | Side | Group | Rows | Amount |
 |---|---|---:|---:|
@@ -135,8 +170,8 @@ Henrik, 2026-12-18: list contributions from reserves and contributions to reserv
 | Revenue | User fees and licences | 327 | -2,645,712,542.41 |
 | Revenue | Sale of water | 11 | -1,575,414,945.35 |
 | Revenue | Land transfer tax | 1 | -849,938,024.00 |
-| Revenue | All other revenue | 233 | -1,141,826,582.37 |
-| | **Revenues** | **686** | **-16,980,198,206.03** |
+| Revenue | All other revenue | 246 | -1,143,081,651.58 |
+| | **Revenues** | **699** | **-16,981,453,275.24** |
 | Expense | Direct service costs | 11,530 | 9,493,910,612.87 |
 | Expense | Outsourcing | 3,755 | 3,594,927,959.76 |
 | Expense | Grants and transfers | 262 | 2,337,681,879.79 |
@@ -145,11 +180,11 @@ Henrik, 2026-12-18: list contributions from reserves and contributions to reserv
 | Expense | Internal charges | 1,313 | 0.00 |
 | | **Expenses** | **16,989** | **15,732,332,416.30** |
 
-- No existing statement amount changes, and no row's amount or classification changes, apart from the two renamed labels.
+- C19 changes the classification of its 13 rows and the four statement lines listed above. The groups change nothing else: no other row's amount or classification changes, apart from the two renamed labels.
 - A second run gives identical files.
 - **Break tests**, in a scratch copy only. Each must stop the script with nothing written: a group rule removed; R05 moved above R02 with its items blanked; a misspelled group; an unapproved rule; an expected group total off by a cent; the groups file missing.
 
-**Out of scope:** a view by function, parking tags, other years, the formatted spreadsheet, and any change to the classification rules or journal entries beyond the two renamed labels.
+**Out of scope:** a view by function, parking tags, other years, the formatted spreadsheet, and any change to the classification rules or journal entries beyond C19, C01's new count and the two renamed labels.
 
 **Done when:** the figures above are in `output/`, every break test stops the script, and every point under "Explanation page" is done.
 

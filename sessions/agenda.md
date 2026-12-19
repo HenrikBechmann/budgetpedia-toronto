@@ -12,7 +12,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-Nothing.
+- **The 2022 workbook.** See question 11 below.
 
 **Settled since (Henrik)**
 
@@ -25,6 +25,9 @@ Nothing.
 - **The test for corporate offsets** (2026-12-19): offset an item only if it is a cost of raising that revenue, or a recovery of that expense. The heading the City lists it under doesn't decide this. Henrik asked about the revenue lines on the budget book's expenditure page (PDF p. 265, $261.3M) and the expenditure lines on its revenue page (p. 267, $550.6M). By this test, $53.3M and $3.4M are offsets, as the mappings already have them, so nothing changes. Added to the skill.
 - **The formatted spreadsheet is rebuilt from cbrief-006** (2026-12-19): `data/products/2026.pro-forma-normalized-statement.ods`. It replaces `2026.pro-forma-statement.ods` and has the new name, both credits and wider headings. Rebuilt again after cbrief-007, and the copy in the public Products folder was replaced the same day: [the `.ods`](https://drive.google.com/file/d/1SnTaCukySKlpVRH-LiOSqgZquWk-E0UJ/view) and [a Google Sheets version](https://docs.google.com/spreadsheets/d/1tBd6UUBmIOFo7Ui4v-d4vGST8gjNMdQRDwWPCZ2MXw8/edit). Both have new links. The Google version matches the original in every cell, apart from Google's rounding to about 10 digits. The spreadsheet shows the date and time it was made, because there can be several versions in a day (Henrik, 2026-12-19). These copies are the 12:02 version. Earlier versions that Claude uploaded are in Drive's trash for 30 days.
 - **The 2026 spreadsheet and this repository are public** (2026-12-19). Henrik posted [the spreadsheet](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zyvxy5gs2d) and [the repository](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zzfubeqk2d) on Bluesky. Both links have to keep working. [The Google Sheets version](https://docs.google.com/spreadsheets/d/1tBd6UUBmIOFo7Ui4v-d4vGST8gjNMdQRDwWPCZ2MXw8/edit), made at 12:02 that day, has to stay where it is. Don't trash, move, rename or replace it. Mark every later version with a revision number. The published one shows no number, only its date and time, so it counts as revision 1 and the next is revision 2.
+- **The 2025 mappings are approved** (2026-12-19), with the decisions recorded in [pbrief-002](pbrief-002-test-skill-on-2025.md). Two differ from what was proposed. Debt interest is 43%, from the City's own 2025 report. Two unexplained corporate amounts ($7.5M and $5.9M) both lower expenses. The 2025 statement shows revenues of $16,973.6M, expenses of $15,156.3M and an operating surplus of $1,817.2M. It isn't built in `output/` yet.
+- **The skill is corrected from the 2025 test** (2026-12-19). It now also starts by checking that the files are the right ones.
+- **The 2025 sources are the right files** (checked 2026-12-19 at Henrik's request). The workbook is identical to the City's current download, and its totals match the 2025 budget book.
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
@@ -34,31 +37,14 @@ Nothing.
 
 **Then, in order**
 
-1. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in a fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. It measures its own token use and time by step, so that the other years can be planned (Henrik, 2026-12-19).
-2. Compare its proposals with the list below, bring Henrik the questions, then correct the skill.
-3. Write the next coding brief. It covers the cbrief-007 review's two fixes and three changes to the spreadsheet: revision numbers, the City's licence notice, and the word "nominal" (Henrik agreed to all of these, 2026-12-19). The review status on the page and in `CLAUDE.md` is already updated. When the fixes are made, also remove the page's paragraph that says they haven't been. Neither changes a figure, and the planner has confirmed both against the files.
-   - **Page:** one sentence on row 6029. It is the only negative expense row in Non-Program Expenditures, so at least $8.2M of the book's −$22.0M line must be netted inside rows that are positive overall.
-   - **Script:** require each entry's lines to be numbered 1, 2, 3 and so on, and reject a second approval date that is earlier than the first.
-   - **The City's licence notice:** add "Contains information licensed under the Open Government Licence – Toronto" to the spreadsheet, with a link to the licence. The published version names the City as the source but lacks the notice. The README has it (2026-12-19).
-   - **Nominal dollars:** say on every public spreadsheet that the figures are nominal, because later ones may be adjusted for inflation (Henrik, 2026-12-19). Suggested wording for the line under the title: "$ millions, nominal (not adjusted for inflation)". Keep the explanation in brackets, since "nominal" is easy to confuse with "normalized". Say it on the explanation page too.
-   - **Revision numbers:** the published 2026 spreadsheet is revision 1, and the next is revision 2.
-     - Each revision is its own file, with the number in the file name and at the top of the Statement sheet. Earlier ones stay in the Products folder, both the Google Sheets and the `.ods` copies.
-     - Each revision lists what changed since the last one, including every figure that moved, with its old and new amounts.
-     - `scripts/export_products.py` now writes over the same file on every run. It must not write over a published revision. Keep the published 12:02 file as revision 1 (sha256 `73bdec96…`, in git since commit `f92d3ba`).
-     - When revision 2 is out, Henrik can add a line at the top of the published Google Sheets file that points to it.
-     - Update the rebuild instructions in `CLAUDE.md` to match, with Henrik's approval.
-
-**For the planner: what we already knew about 2025.** pbrief-002 tells its session not to read this page until its proposals are written. Check whether it found these:
-
-- `xTransfers From Capital` ($308.6M) is posted as revenue. It should offset expenses, as in 2026.
-- The provincial gas tax has no row of its own.
-- We have no 2025 budget notes. The only copies are for 2026.
-- The debt and gap figures under "Reconcile to the City's own converted budget", in Ideas.
-- The 2025 budgeted dividend from Toronto Hydro ($60.0M), in question 1.
+1. Run [cbrief-008](cbrief-008-restate-2025.md) in a fresh session. It builds the 2025 output and page, and makes the two fixes from the cbrief-007 review.
+2. Review it in another fresh session.
+3. Run [cbrief-009](cbrief-009-spreadsheet-revisions.md): revision numbers, a list of changes, the City's licence notice and the word "nominal" on the spreadsheets, and the first 2025 spreadsheet. Then review it and, with Henrik's OK, upload the new files beside the published one.
+4. Choose the next year. 2024 is the natural one. It will also test the corrected skill, and its −$250.3M "Other Recoveries" row needs a look first.
 
 **Worth remembering**
 
-- **The City's file not balancing.** The files show the gap in every year from 2022 to 2026, and none in 2019 to 2021. The cause is confirmed only for 2026. State the gap as a fact, without judging it.
+- **The City's file not balancing.** The files show the gap in every year from 2022 to 2026, and none in 2019 to 2021. The cause is confirmed for 2025 and 2026 only. State the gap as a fact, without judging it.
 - **The budget book's total.** It includes transfers inside the City and debt principal, and it leaves out the special levies. Showing what the total looks like without the transfers and principal is the reason for this project. The spreadsheet's "From City to normalized" sheet shows each step.
 - **The Products folder is public.** Anyone with the link can read it.
 - **Usage.** The 20% limit was for the week of 2026-12-18 only. On 2026-12-19 Henrik said not to worry about it that day: the quota resets at midnight, and Workboxes has nothing more planned. After that, ask before larger work.
@@ -120,6 +106,8 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 10. **From the cbrief-004 review: settled.** The Planning Act money, the script's checks and the page corrections are all in cbrief-005, which has been reviewed.
 
+11. **The 2022 workbook isn't the City's current copy.** Found on 2026-12-19, when every workbook was compared with the City's download. The other seven are identical. Ours for 2022 has the same 19,714 rows, labels and amounts, but in a different order, so a reader who downloads the City's file would find other rows at our row numbers. Nothing published uses 2022 yet. *Recommendation:* replace our copy with the City's, then rebuild the 2022 working file, before any work on 2022.
+
 ## Next up
 
 See "Then, in order" in the carryforward section at the top.
@@ -136,12 +124,11 @@ The order: yearly statements in nominal dollars, then comparisons, then the dash
 - **A Drive area for the source PDFs** (Henrik, 2026-12-19, for later). Readers could then get the exact files we cite. The explanation page links to the City's own copies for now. The council agenda item matters most: our PDF is a printout of a web page, so nobody else has its page numbers. The PDFs aren't in git, so this would also back them up.
 - **A view by function (outputs).** Mobility, utilities, health and so on, as a second way to see the same totals. May the row assignments in Henrik's 2021 spreadsheet be the starting point? They are later than the original Budgetpedia site and Henrik's own, but would need approval for 2026.
 - **Parking tags.** Show the full cost and revenue together. Start with item 67 of 2026.MPB38.1 (PDF p. 23) and Parking Tag Operations (p. 25). Both list 394 positions, so they probably overlap.
-- **Other years against their budget books.** Only 2026 is reconciled. The 2026 summary tables are in `data/summaries/`; the other years' aren't extracted yet. `scripts/export_summaries.py` stops on 2025, because some printed totals don't match the lines that it reads, mostly the corporate accounts' expenditures. Find out whether the book or the script is at fault. Henrik may be able to find the City's original spreadsheets for them.
+- **Other years against their budget books.** Only 2025 and 2026 are reconciled. The 2026 summary tables are in `data/summaries/`; the other years' aren't extracted yet. `scripts/export_summaries.py` stops on 2025, because some printed totals don't match the lines that it reads, mostly the corporate accounts' expenditures. Find out whether the book or the script is at fault. Henrik may be able to find the City's original spreadsheets for them.
 - **Reconcile to the City's own converted budget.** Henrik pointed out that a note in the financial statements turns the approved budgets into a budget comparable with the actuals (2026-12-18, for another day). It is note 21 in the 2025 report (PDF p. 73; also pp. 10 to 12). It starts from the operating (17,034), capital (6,149) and non-levy (2,240) budgets and the consolidated entities (4,075), in $ millions, then adjusts expenses down by 11,319 to 18,179. Henrik's reading is that much of the capital budget ends up in operating. The note doesn't show how much: its capital adjustment (3,163) combines capitalized spending and amortization. Two figures already help:
-  - **Debt interest estimate.** The note removes 552 of debt principal for 2025 (p. 12). That is 57% of the 2025 workbook's debt charges (968.5), which leaves 43% for interest. Our 2026 estimate is 42%. The 552 may not cover exactly the same debt.
-  - **The 2025 gap.** Operating plus non-levy is 19,274 for both revenues and expenses. The 2025 workbook has the same revenues (19,273.6) but expenses of only 18,131.3. That supports the view that the workbook leaves out about 1,142 of expenses, as in 2026.
+  - **Debt interest estimate.** The note removes 552 of debt principal for 2025 (p. 12). That is 57% of the 2025 workbook's debt charges (968.5), which leaves 43% for interest. It is now the 2025 estimate. Our 2026 estimate is 42%, from the previous year's schedule, until the 2026 report is out.
+  - **The 2025 gap.** Operating plus non-levy is 19,274 for both revenues and expenses. The 2025 workbook has the same revenues (19,273.6) but expenses of only 18,131.3. The 2025 budget book confirms the difference, 1,142.2 (PDF p. 103).
 - **Statements based on the audited accounts** (Henrik, 2026-12-19, reported by the cbrief-005 session). Henrik expects a later skill to start from the audited statements instead of the budgets. Every line of `output/2026.statement.csv` now has a `statement_base` column, "City of Toronto budgets", so the two can't be confused. Related to the note 21 item above.
-- **2025 and 2026 capital recoveries.** The City shows them as revenue in 2025 and as negative expenses in 2026. Henrik's view is that they should offset expenses in every year.
 - **Comparisons across years, after the baseline** (Henrik, 2026-12-18). Adjust for inflation with Statistics Canada figures for Toronto, and show amounts per 100,000 population. Both need updating every year. To settle then: which price index, which population series, and the base year. Keep the nominal figures beside the adjusted ones.
 - **Staffing measures for direct service costs** (Henrik, 2026-12-18). The council agenda items in `data/budget agendas/` give full-time equivalent staff, which could support measures such as direct service cost per position. Not yet checked: whether every year has them, and whether their programs match the detailed budget's.
 - **A normalized capital budget** (Henrik, 2026-12-18, lower priority). The operating budget comes first. What "normalized" means for capital is still to be worked out. Starting points: we have no detailed capital files yet, only what the budget books and council agenda items say. The operating statement already shows the link between the two, $1,120.9M going to capital in 2026. That money should be counted once if the two are ever shown together.

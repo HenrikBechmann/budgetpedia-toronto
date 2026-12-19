@@ -1,6 +1,6 @@
 ---
 title: Offset the corporate accounts' wrong-side amounts, 2026
-status: waiting (cbrief-002)
+status: done
 written: 2026-12-18
 written_at: 55c689a
 depends_on: cbrief-002 done
@@ -74,13 +74,28 @@ Reasons and sources to record:
 
 ## Report
 
-- **Model and usage:**
-- **Built:**
-- **Check results:**
-- **What the brief got wrong:**
-- **Left out, and why:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+- **Model and usage:** Opus 5.5, 2026-12-18. No `/usage` reading taken. Ran in the same session as cbrief-002, after its checks passed.
+- **Built:** rules C14, C15 and C16, the three rebuilt files in `output/`, and the updated explanation page, `CLAUDE.md` and skill. The script didn't need changing.
+- **Check results:** every figure in the brief's table was reached to the cent.
+  - 18,044 rows. Revenues −16,926,267,989.82; expenses 15,732,108,191.44. Each shrank by exactly 60,956,347.40.
+  - Surplus −1,194,159,798.38, net transfers 1,194,159,798.14 and balance −0.24, all unchanged.
+  - C14: 1 row, 34,531,210.00. C15: 9 rows, 17,025,963.78. C16: 2 rows, −9,399,173.62. D01: 663 rows, −16,995,339,165.61. D02: 16,562 rows, 16,767,129,850.59.
+  - Inter-divisional charges and recoveries are still 322,596,129.18 each.
+  - Compared with the output after cbrief-002, only those 12 rows changed.
+  - A second run gave identical files. `ai-scripts/check_rows.py 2026` also passes.
+- **What the brief got wrong:** nothing that stopped the run. One statement may be incomplete: see the question below.
+- **Left out, and why:** rows 6061, 6069 and 6047 and the reserve movements, as instructed.
+- **Question raised for Henrik (answered, see below):** should the $6.3M `Tax Levy` row in C16 (row 6054) go back to revenue?
+  - *What the files show:* the tax write-offs in the same program (row 6046, $31,532,841.62) less this levy ($6,257,841.62) come to exactly $25,275,000.00. The cents match. The budget book's Tax Deficiencies / Write Offs line is $25,000 thousand.
+  - *Inference:* the levy pays for part of the write-offs. Rule C13 already counts those against tax revenue, so the two would belong on the same side.
+  - *Effect:* revenues and expenses would each be $6,257,841.62 higher. The surplus wouldn't change.
+  - *Recommendation:* yes, move it back.
+- **Change after the run:** Henrik answered yes on 2026-12-18, in the daily planner session, which made the change. `Tax Levy` came out of C16, so row 6054 falls to D01. **These figures replace the ones above and in the Brief:**
+  - Revenues −16,932,525,831.44; expenses 15,738,366,033.06. Each is 6,257,841.62 higher than before the change.
+  - C16: 1 row, −3,141,332.00. D01: 664 rows, −17,001,597,007.23. The offsets in this brief now total 54,698,505.78.
+  - Surplus, net transfers, balance and the number of rows are unchanged. Only row 6054 differs from the earlier output.
+  - A second run gave identical files. `ai-scripts/check_rows.py 2026` passes.
+- **What the skill should learn:** added to the skill: compare the book's gross and revenue tables for each corporate block, and look at every amount on the unexpected side. Added after Henrik's answer: look for pairs of rows whose cents match, because they may belong on the same side.
 
 ## Review
 

@@ -46,8 +46,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-002](cbrief-002-review-fixes-2026.md) | Fix what the 2026 review found | queued |
-| [cbrief-003](cbrief-003-corporate-offsets-2026.md) | Offset the corporate accounts' wrong-side amounts, 2026 | waiting (cbrief-002) |
+| _(empty)_ | | |
 
 ## Done
 
@@ -55,3 +54,5 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 |---|---|---|
 | [pbrief-001](pbrief-001-first-skill.md) | First skill: correct and extend one year's spreadsheet | 2026-12-18 |
 | [cbrief-001](cbrief-001-apply-journal-and-classification.md) | Apply the 2026 journal entries and classifications | 2026-12-18, reviewed 2026-12-18 with follow-ups |
+| [cbrief-002](cbrief-002-review-fixes-2026.md) | Fix what the 2026 review found | 2026-12-18, not yet reviewed |
+| [cbrief-003](cbrief-003-corporate-offsets-2026.md) | Offset the corporate accounts' wrong-side amounts, 2026 | 2026-12-18, not yet reviewed |

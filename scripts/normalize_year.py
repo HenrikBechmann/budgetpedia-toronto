@@ -3,6 +3,7 @@
     .venv/bin/python scripts/normalize_year.py 2026
 
 Reads   working/{year}.operating-budget.csv      the City's rows, unchanged
+        the City's workbook in data/             to confirm that those rows are unchanged
         mappings/{year}.journal-entries.csv      approved rows to add
         mappings/{year}.classification.csv       approved rules, first match wins
 Writes  output/{year}.normalized-budget.csv      City rows, then added rows, with adjusted columns
@@ -23,6 +24,8 @@ from collections import defaultdict
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
+
+from export_working import OUTPUT_HEADER, find_workbook, read_rows
 
 ROOT = Path(__file__).resolve().parent.parent
 TYPES = ("revenue", "expense", "transfer")
@@ -59,6 +62,25 @@ def production_date(files):
     return dates.pop() if len(dates) == 1 and None not in dates else date.today().isoformat()
 
 
+def differences(published, columns, year):
+    """How the working rows differ from the City's workbook. Empty if they don't."""
+    if columns != OUTPUT_HEADER:
+        return [f"columns are {columns}"]
+    rows, _ = read_rows(find_workbook(year), year)
+    original = {str(row[3]): [str(value) for value in row] for row in rows}
+    seen, found = set(), []
+    for row in published:
+        number = row["source_row"]
+        if number in seen:
+            found.append(f"row {number} is repeated")
+        elif number not in original:
+            found.append(f"row {number} is not in the workbook")
+        elif list(row.values()) != original[number]:
+            found.append(f"row {number} has changed")
+        seen.add(number)
+    return found + [f"row {number} is missing" for number in original if number not in seen]
+
+
 def total(rows):
     return sum((Decimal(r["amount"]) for r in rows), ZERO)
 
@@ -86,6 +108,11 @@ def main(year):
             failures.append(message)
 
     print(f"Checks for {year}")
+    found = differences(published, columns, int(year))
+    check(not found, f"all {len(published):,} working rows match the City's workbook")
+    if found:
+        sys.exit("\n".join(["", *found[:10], f"Stopped: {len(found):,} difference(s) from the workbook. "
+                            "Nothing was written."]))
     check(all(x["status"].startswith("approved") for x in journal + rules),
           "every journal line and rule is approved")
     check(all(x["adj_type"] in TYPES for x in journal + rules), "every adjusted type is known")

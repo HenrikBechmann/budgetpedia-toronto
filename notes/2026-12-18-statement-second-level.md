@@ -4,7 +4,7 @@ The second level sorts the statement's expenses and revenues into a few groups t
 
 **Status:** design notes, not an approved mapping. Nothing here has been built.
 
-**Figures:** 2026 approved budget, $ millions. They come from a trial run with cbrief-002 and cbrief-003 applied, so they differ from what is in `output/` today. Expect small changes if those briefs change.
+**Figures:** 2026 approved budget, $ millions. They match `output/` as built by cbrief-002 and cbrief-003, which haven't been reviewed yet.
 
 ## Guiding idea
 
@@ -25,6 +25,12 @@ In practice (Claude's reading):
 | 2026-12-18 | Motel and hotel rent and household stabilization move from outsourcing to grants and transfers. They support people directly, and the 2021 model treated them that way. |
 | 2026-12-18 | Revenue shows property tax first, then provincial and federal support, then the rest. |
 | 2026-12-18 | The land transfer tax has its own line. |
+| 2026-12-18 | The remaining revenue lines are approved as listed below. |
+| 2026-12-18 | The vacant home tax is too small for its own line (about 0.6% of revenue). |
+| 2026-12-18 | Row 6087, which the City labels "Tax Levy", counts under other City taxes, not property tax. |
+| 2026-12-18 | Row 6054, also labelled "Tax Levy", stays in revenue beside the tax write-offs. |
+| 2026-12-18 | The name "Grants and transfers" stays. People are used to it. |
+| 2026-12-18 | The default view is by inputs: where the money comes from and what it pays for. Functions such as mobility, utilities and health are outputs. They can be a separate view later. |
 
 The groups are estimates. The City's categories weren't designed for this purpose and aren't pure.
 
@@ -36,8 +42,8 @@ The groups are estimates. The City's categories weren't designed for this purpos
 | Outsourcing | The rest of Service And Rent 3,543.9, plus property assessment 51.1 | 3,594.9 |
 | Grants and transfers | Other Expenditures, without debt interest and property assessment, 2,217.9; motel and hotel rent 89.2; household stabilization 30.6 | 2,337.7 |
 | Debt interest | Estimated and added by this project | 427.6 |
-| Offsets | Recoveries, corporate expenses, discounts | −122.0 |
-| **Total** | | **15,732.1** |
+| Offsets | Recoveries 111.9, corporate fees 3.1, discounts 0.7 | −115.7 |
+| **Total** | | **15,738.4** |
 
 Internal charges (322.6) and internal recoveries cancel, so they aren't shown.
 
@@ -93,7 +99,7 @@ Shown as positive amounts.
 
 | Line | What's in it | 2026 |
 |---|---|---|
-| Property tax | Levy 6,249.3 and supplementary taxes 58.5, less write-offs 33.3 | 6,274.5 |
+| Property tax | Levy 6,255.5 and supplementary taxes 58.5, less write-offs 33.3 | 6,280.7 |
 | Provincial support | Subsidies 3,133.2; gas tax 91.6 | 3,224.8 |
 | Federal support | Subsidies; 943.0 is for child care | 1,261.8 |
 | User fees and licences | Transit 1,186.1; waste collection after rebates 259.1; licences and permits 173.3; other 1,027.3 | 2,645.8 |
@@ -104,18 +110,16 @@ Shown as positive amounts.
 | Fines and penalties | Includes penalties on late property tax | 192.7 |
 | Payments in lieu of tax | Paid by governments on tax-exempt property | 111.0 |
 | Other | | 256.7 |
-| **Total** | | **16,926.3** |
+| **Total** | | **16,932.5** |
 
-Henrik set the first three lines and gave the land transfer tax its own. The breakdown of the rest is Claude's draft.
+Henrik set the first three lines and gave the land transfer tax its own. Claude drafted the rest, and Henrik approved them on 2026-12-18.
 
 ### Weak points
 
-- **Workbook row 6087 is labelled "Tax Levy" (105.1) but isn't the property tax levy.** It matches the budget book's Vacant Home Tax (95.0) plus Other Tax Revenues (10.1), PDF p. 267. The draft counts it under other City taxes. That needs an approved mapping.
+- **Workbook row 6087 is labelled "Tax Levy" (105.1) but isn't the property tax levy.** It matches the budget book's Vacant Home Tax (95.0) plus Other Tax Revenues (10.1), PDF p. 267. It is counted under other City taxes (approved by Henrik, 2026-12-18).
 - **"Other" includes 25.5 of Police "Grants & Subsidies"** whose source the workbook doesn't name. It may be provincial or federal.
 
 ## Still open
 
 1. How should the $616.4M of "Other Expenses" be shown? Claude suggests leaving it in outsourcing and telling readers.
-2. Row 6087 needs an approved mapping.
-3. Claude's breakdown of the remaining revenue lines, and the move of Food & Beverage, need Henrik's confirmation.
-4. Group names. "Grants and transfers" could become "Grants and support for people".
+2. The move of Food & Beverage ($28,000) needs Henrik's confirmation.

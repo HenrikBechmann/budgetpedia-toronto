@@ -34,6 +34,8 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 
 ### 1. Check the file
 
+Compare the working file with the City's workbook row by row: all seven labels, the amount, the row number, and no missing or extra rows. `ai-scripts/check_rows.py {year}` does this. Matching totals aren't enough, because two errors can cancel out.
+
 Confirm the row count and total. The year in the amount column's heading is not an amount. Check CLAUDE.md for that year's known defects, such as 2021's filler rows.
 
 ### 2. Balance it
@@ -62,6 +64,7 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 **Transfers**
 - Contributions to and from reserves, and contributions to capital.
 - The Parking dividend row.
+- Some reserve draws are outside money that only passes through a reserve fund, such as provincial gas tax. Compare provincial subsidies and reserve draws with the budget book's table. If one is short by what the other is over, look for that amount in the book, then split the row with a journal entry so that the outside money is revenue. If no row shows it separately, mark the choice of row as an inference.
 - Flag contributions for insurance, vehicles and sick leave as `operating set-aside`. They are transfers on paper but pay for running costs.
 - Don't rely on the City's label to find money for capital. Since 2024, capital from current has been labelled as a contribution to reserve funds.
 
@@ -70,6 +73,11 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - Recoveries from capital become negative expenses. The City does this itself in 2026 (`Contra-Cap` items). Earlier files show them as revenue under `Transfers From Capital` or `xTransfers From Capital`, so they need a rule.
 - Other recoveries and supplier discounts become negative expenses.
 - Fee rebates and refunds become negative revenue. So do tax write-offs, because that tax is never collected.
+- In the corporate accounts, some costs are listed among revenues and some revenue among expenditures. For each block, compare the budget book's gross and revenue tables (2026: PDF pp. 265 and 267), and look at every amount on the unexpected side:
+  - Reserve movements stay transfers. Offsetting the draws would hide the use of reserves.
+  - Leave inter-divisional charges alone. They already cancel city-wide, and offsetting them again would break that.
+  - Ask about the rest, with a recommendation. Costs of earning a revenue usually lower that revenue.
+  - Look for pairs of rows whose cents match. One may pay for the other, so they may belong on the same side. Mark the link as an inference.
 
 Check the labels on both sides. The City may already post an offset correctly, and it may change a label or a side between years.
 
@@ -79,6 +87,7 @@ Report the numbers, not just "passed".
 
 | Check | Expected |
 |---|---|
+| Working file against the workbook | Every label, amount and row number identical |
 | Rows classified | Every row, once |
 | Published total plus balancing entries | Zero, within $1 |
 | Each split entry | Exactly zero |
@@ -86,7 +95,10 @@ Report the numbers, not just "passed".
 | Inter-divisional charges plus recoveries | Zero |
 | Surpluses, capital from current and net debt charges | Match the budget book |
 | Total revenues | Match the budget book's gross total plus the special levies it excludes (2026: PDF pp. 269 and 263) |
+| Each category, leaving out the rate-supported programs | Matches the budget book's table by commitment item group (2026: PDF p. 269). Take out the special levies first |
 | Offsets | Change revenues and expenses equally, and leave the surplus alone |
+
+**Matching total revenues doesn't prove it either.** It can't reveal outside money labelled as a reserve draw. Only the category comparison can.
 
 **A zero balance doesn't prove the classifications are right.** A misclassified row still sums to zero. Compare with the budget book wherever it has a matching figure.
 

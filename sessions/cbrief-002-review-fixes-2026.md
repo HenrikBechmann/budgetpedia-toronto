@@ -1,6 +1,6 @@
 ---
 title: Fix what the 2026 review found
-status: queued
+status: done
 written: 2026-12-18
 written_at: 2db6caf
 depends_on: cbrief-001 (its Review section)
@@ -81,13 +81,19 @@ Before writing anything, compare every row of `working/` with the City's workboo
 
 ## Report
 
-- **Model and usage:**
-- **Built:**
-- **Check results:**
-- **What the brief got wrong:**
-- **Left out, and why:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+- **Model and usage:** Opus 5.5, 2026-12-18. No `/usage` reading taken. Ran in the same session as cbrief-003.
+- **Built:** entry J05, the wider C09, the new J01 and J02 reasons, a row-by-row workbook check at the start of `scripts/normalize_year.py`, the three rebuilt files in `output/`, and the updated explanation page, `CLAUDE.md` and skill.
+- **Check results:** every figure in the brief's table was reached to the cent.
+  - 18,034 City rows, still −1,179,002,313.35, plus 10 added lines.
+  - Revenues −16,987,224,337.22; expenses 15,793,064,538.84; surplus −1,194,159,798.38; from reserves −1,731,493,700.57; net transfers 1,194,159,798.14; balance −0.24.
+  - C09: 15 rows, −656,366.14. D01: 665 rows, −17,004,738,339.23. J05 sums to 0.00.
+  - Compared with the previous output, the only differences are row 13881 (now C09) and the three J05 lines.
+  - Break tests, each in a scratch copy with its `output/` removed: a changed program name, two amounts that cancel within D02, a dropped row, a repeated row, two swapped row numbers, and J05 off by a cent. Each stopped the script with nothing written. An unchanged copy ran normally.
+  - A second run gave identical files. `ai-scripts/check_rows.py 2026` also passes.
+- **What the brief got wrong:** nothing that changed the result. The label in 2019 to 2024 has the same meaning as row 6070's, but is spelled out in 2022 and 2023 (`Contributions From Reserve Funds`).
+- **Left out, and why:** nothing.
+- **Decisions still needed from Henrik:** none.
+- **What the skill should learn:** added to the skill: compare the working file with the workbook row by row; compare each category with the budget book's table, leaving out the rate-supported programs; and when subsidies are short by what reserve draws are over, look for outside money passing through a reserve fund.
 
 ## Review
 

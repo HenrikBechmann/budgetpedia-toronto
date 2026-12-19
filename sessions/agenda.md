@@ -36,9 +36,10 @@ Nothing.
 
 1. Run [pbrief-002](pbrief-002-test-skill-on-2025.md), the test of the skill on 2025, in a fresh session. It is written and queued. It produces proposed mappings and questions, not a finished statement. It measures its own token use and time by step, so that the other years can be planned (Henrik, 2026-12-19).
 2. Compare its proposals with the list below, bring Henrik the questions, then correct the skill.
-3. Write the next coding brief. It covers the cbrief-007 review's two fixes and the spreadsheet's revision numbers (Henrik agreed to both, 2026-12-19). The review status on the page and in `CLAUDE.md` is already updated. When the fixes are made, also remove the page's paragraph that says they haven't been. Neither changes a figure, and the planner has confirmed both against the files.
+3. Write the next coding brief. It covers the cbrief-007 review's two fixes, the spreadsheet's revision numbers, and the City's licence notice in the spreadsheet (Henrik agreed to all three, 2026-12-19). The review status on the page and in `CLAUDE.md` is already updated. When the fixes are made, also remove the page's paragraph that says they haven't been. Neither changes a figure, and the planner has confirmed both against the files.
    - **Page:** one sentence on row 6029. It is the only negative expense row in Non-Program Expenditures, so at least $8.2M of the book's −$22.0M line must be netted inside rows that are positive overall.
    - **Script:** require each entry's lines to be numbered 1, 2, 3 and so on, and reject a second approval date that is earlier than the first.
+   - **The City's licence notice:** add "Contains information licensed under the Open Government Licence – Toronto" to the spreadsheet, with a link to the licence. The published version names the City as the source but lacks the notice. The README has it (2026-12-19).
    - **Revision numbers:** the published 2026 spreadsheet is revision 1, and the next is revision 2.
      - Each revision is its own file, with the number in the file name and at the top of the Statement sheet. Earlier ones stay in the Products folder, both the Google Sheets and the `.ods` copies.
      - Each revision lists what changed since the last one, including every figure that moved, with its old and new amounts.
@@ -56,9 +57,9 @@ Nothing.
 
 **Worth remembering**
 
-- **The City's file not balancing.** Henrik calls it a rookie mistake the City has been making for years. The files show the gap in every year from 2022 to 2026, and none in 2019 to 2021. The cause is confirmed only for 2026. On public pages, state the gap and leave out the judgement.
-- **The budget book's total.** Henrik considers it misleading, and correcting that impression is the reason for this project. The spreadsheet's "From City to pro forma" sheet is the evidence.
-- **The Products folder is public.** Anyone with the link can read it, and about 47 people have access by name. Henrik has been told.
+- **The City's file not balancing.** The files show the gap in every year from 2022 to 2026, and none in 2019 to 2021. The cause is confirmed only for 2026. State the gap as a fact, without judging it.
+- **The budget book's total.** It includes transfers inside the City and debt principal, and it leaves out the special levies. Showing what the total looks like without the transfers and principal is the reason for this project. The spreadsheet's "From City to normalized" sheet shows each step.
+- **The Products folder is public.** Anyone with the link can read it.
 - **Usage.** The 20% limit was for the week of 2026-12-18 only. On 2026-12-19 Henrik said not to worry about it that day: the quota resets at midnight, and Workboxes has nothing more planned. After that, ask before larger work.
 
 ## Scope for now
@@ -95,12 +96,12 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
    Claude's suggestions for meeting it, not yet agreed:
    - For each change, the explanation page says what the City shows, why that can mislead, what we show instead, the best objection, and how much the result moves if the reader disagrees.
-   - Open the explanation page with Henrik's principle: draw a circle around the City, and count the money that crosses it. Point out that the City makes much the same changes to its own budget for its financial statements (2025 financial report, PDF p. 10), and removes internal transactions from them (p. 44). Leave the word "distorted" to the reader.
+   - Open the explanation page with Henrik's principle: draw a circle around the City, and count the money that crosses it. Point out that the City makes much the same changes to its own budget for its financial statements (2025 financial report, PDF p. 10), and removes internal transactions from them (p. 44). Leave any judgement to the reader.
    - Before publishing, ask someone outside the project to read the page and say whether they find the result fair.
 
    Draft stopping rule: settle or disclose anything that could move a main line or the surplus by 1% or more. Note smaller items and move on. Stop when a review finds nothing above that.
 
-5. **Unclear items: settled.** No request to the City. Henrik has spent years trying to get information from it (2026-12-18). We make our best estimate, call the output pro forma normalized, and add notes. The list is in [cbrief-005](cbrief-005-statement-second-level-2026.md).
+5. **Unclear items: settled.** No request to the City. Work from what it has published (Henrik, 2026-12-18). We make our best estimate, call the output pro forma normalized, and add notes. The list is in [cbrief-005](cbrief-005-statement-second-level-2026.md).
 
 6. **CreateTO's $16.3M: settled.** It stays in revenue, with a note (Henrik, 2026-12-18).
 

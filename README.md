@@ -46,3 +46,16 @@ The budget books, annual financial reports and council agenda items are PDFs, ab
 ## Using the figures
 
 These are approved budgets, not actual spending. Before comparing years or quoting totals, read "Known problems" in [CLAUDE.md](CLAUDE.md). In particular, the spreadsheet totals don't match the totals in the City's budget books. The reason is known for 2026, but the other years haven't been checked.
+
+## Licences and credit
+
+**The City's data.** Contains information licensed under the [Open Government Licence – Toronto](https://open.toronto.ca/open-data-licence/). This covers the City's detailed budget spreadsheets in `data/`, and the rows copied from them into `working/`, `output/` and `data/products/`. The summary tables in `data/summaries/` are copied from the City's published budget books. This project is independent. The City has not reviewed or endorsed it.
+
+**Our work.** Copyright 2026 Henrik Bechmann, Budgetpedia.
+
+| What | Licence |
+|---|---|
+| The code in `scripts/` and `ai-scripts/` | [MIT](LICENSE) |
+| Everything else that we wrote or added, including the mappings, the notes, the explanations, and our changes to the City's figures | [Creative Commons Attribution 4.0 (CC BY 4.0)](LICENSE-CC-BY-4.0.txt) |
+
+You can reuse and adapt our work, including commercially. For the CC BY material, credit "Budgetpedia (Henrik Bechmann)", link to the licence, and say if you made changes. If you reuse the City's data, include the City's notice above too.

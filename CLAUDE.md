@@ -68,7 +68,7 @@ Each restated year gets a page in `docs/`, such as `docs/2026-budget-restated.md
 
 Every file in `output/` ends with a `produced_on` column, the date that version was produced. It changes only when the contents change.
 
-Never hand-edit `working/`; it is overwritten on every export. It keeps the defects listed below, including the 2021 filler rows. Only completely blank rows are skipped (200 in 2022, 1,372 in 2024).
+Never hand-edit `working/`; it is overwritten on every export. It keeps the defects listed below, including the 2021 filler rows. Only completely blank rows are skipped (1,096 in 2022, 1,372 in 2024).
 
 Changes to dollar amounts, or added rows, go in a separate adjustments file so they can't be mistaken for the City's figures.
 
@@ -80,7 +80,7 @@ Changes to dollar amounts, or added rows, go in a separate adjustments file so t
 | `budget books/` | 8 budget summary PDFs, 2019–2026 | No |
 | `financial reports/` | 6 annual financial report PDFs, 2020–2025 (no 2019) | No |
 | `budget agendas/` | 27 council agenda item PDFs, 2019–2026 | No |
-| `budget notes/` | 6 program budget notes: 5 for 2026, cited by the explanation page, and the conservation authority's for 2025. The number in each file name is the one in its toronto.ca address. | No |
+| `budget notes/` | 7 program budget notes: 5 for 2026, cited by that year's explanation page, and the conservation authority's for 2024 and 2025, cited by the 2025 page. The number in each file name is the one in its toronto.ca address. | No |
 | `operating budget variances/`, `capital budget variances/`, `reserve reports/` | Empty so far | – |
 
 File names start with the year. All the PDFs have extractable text, so they don't need OCR.
@@ -156,7 +156,7 @@ Only 32 of the 88 program names appear in all eight years. Some changes are spel
 
 ### Row-level defects
 
-- 2022: our workbook isn't the City's current download. On 2026-12-19, both had the same 19,714 rows and totals, but in a different order, so the row numbers don't match. The other seven workbooks were identical to the City's.
+- 2022: until 2026-12-19, our workbook was an earlier copy with the same 19,714 rows in a different order. It was replaced that day, so 2022 row numbers in older commits don't match. All eight workbooks are now identical to the City's downloads.
 - 2021: 3,689 filler rows with `0` in every column, starting at row 17129.
 - 2024: row 19958 is blank except for spaces in column I. 2025 also has stray spaces in column I on row 19958, but that row holds real data.
 - 2022–2026: about 1,100–1,300 rows a year repeat another row's seven labels. Sum them; don't deduplicate.

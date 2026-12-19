@@ -103,7 +103,7 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - Recoveries from capital become negative expenses. The City does this itself in 2026 (`Contra-Cap` items). Earlier files show them as revenue under `Transfers From Capital` or `xTransfers From Capital`, so they need a rule. Group them with the costs they repay (Direct service costs), so that the years mean the same thing.
 - Other recoveries and supplier discounts become negative expenses.
 - Fee rebates and refunds become negative revenue. So do tax write-offs, because that tax is never collected.
-- Look for equal amounts paid by one program and received by another, allowing a few cents' difference. An outside body that the City funds can be a program in the file, so a payment to it is counted twice. Confirm the payer in a City document, then offset the receipt against expenses. If the two amounts are close but not equal, compare the same pair in the years around it. Offset it only if it is the same pair each year, and state the difference.
+- Look for equal amounts paid by one program and received by another, allowing a few cents' difference. An outside body that the City funds can be a program in the file, so a payment to it is counted twice. Confirm the payer in a City document, then offset the receipt against expenses. If the two amounts are close but not equal, trace the difference as described below. Offset it only if it is the same pair each year, and state the difference.
 - In the corporate accounts, some costs are listed among revenues and some revenue among expenditures. For each block, compare the budget book's gross and revenue tables (2026: PDF pp. 265 and 267), and look at every amount on the unexpected side:
   - **The test (Henrik, 2026-12-19):** offset an item only if it is a cost of raising that revenue, or a recovery of that expense. The heading the City lists it under doesn't decide this. Rebates, refunds, write-offs and supplier discounts follow the rules above. Say in each rule's reason how it passes.
   - **Unexplained revenue inside Non-Program Expenditures lowers expenses** (Henrik, 2026-12-19). Two rows come up: `Fees, Svc Charges` (7.5M in 2024 and 2025, 3.1M in 2026) and `Sundry Revenue` (10.0M in 2022, 5.9M in 2023 to 2025). The files don't show what they recover, so this is a decision, not a finding. Disclose them as unexplained. The Tax Levy there stays revenue. Ask about any other row, or a much larger amount.
@@ -112,6 +112,15 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
   - Leave inter-divisional charges alone. They already cancel city-wide, and offsetting them again would break that.
   - Ask about anything the test doesn't settle, with a recommendation.
   - Look for pairs of rows whose cents match. One may pay for the other, so they may belong on the same side. Mark the link as an inference.
+
+**Trace a difference through the years.** When two amounts should match but don't, one year alone can make the gap look random:
+
+1. Find the same two rows in every year's working file, and list both amounts and the gap.
+2. Work out each side's growth from the year before, to four decimal places of a percent. A gap that grows at the same rate as both sides was inherited, so go back to the year it began.
+3. In that year, find which side broke its pattern. Test its amount against the other side's earlier figure too, not only its own.
+4. Read that year's budget notes for the program, and look for the rates.
+
+Report the arithmetic as fact, and the cause as an inference unless a file states it. In 2025, the conservation authority's $17,228.65 gap began in 2024, when one side was raised by 2.5% and the other by 2.2% from the same 2023 figure. A gap explained this way supports treating the two rows as the same money.
 
 If the file doesn't name who pays a large contribution or recovery, read that program's budget notes, which are linked from the budget's council agenda item. Search them for the exact amount in thousands. Record what they say and what they leave out. A likely payer is not a confirmed one.
 

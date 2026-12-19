@@ -150,10 +150,73 @@ _(2026-12-19)_
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
 
-- **sha256 of the file reviewed:**
-- **Figures recomputed from `output/` and the original files:**
-- **Words checked against the page and its sources:**
-- **The script's checks:**
-- **Problems and follow-ups:**
+**Result:** the figures are sound, and the new checks work. No figure, label or rule in the file is wrong. One note cites a page that contradicts it (follow-up 1), and I recommend fixing that before the file is published. I fixed nothing.
+
+- **sha256 of the file reviewed:** `1e97f3925e0a1bf6ef3bfd4dd95dff37a1c81b0e949d1a7beb72709843f29fb4`. It is the one in the Report. I worked on a copy, and the file in `data/products/` still has this checksum.
+
+- **Figures recomputed from `output/` and the original files:** pass. I read the file's XML with my own script.
+  - *Against the City's workbook:* all 18,585 City rows are there once, with the same labels and amounts. They add up to −$1,087,830,164.08. The other 10 rows are the approved added ones.
+  - *Against `output/`:* all 18,595 rows have the same amount, type, group rule, change rule and row number.
+  - *Totals, added up from the rows:* revenues $15,427,022,302.04, expenses $13,788,120,875.50, operating surplus $1,638,901,426.54. Net internal transfers are $1,638,901,426.13, so the difference is the 41 cents that the sheet mentions. Every statement line agrees.
+  - *Formulas:* 301, and no cell shows an error.
+  - *Other folders:* `output/`, `mappings/`, `working/` and `data/summaries/` didn't change in this work. The three published files match `revisions.csv`, and all 141 files in `data/MANIFEST.sha256` match.
+  - *Images:* I looked at pages 1 to 9 and 189. No text is cut off. Page 1 shows nominal figures, the statement base, revision 1, the date and time, and the credit.
+
+- **Words checked against the page and its sources:** pass, except for follow-ups 1 and 2.
+  - *Amounts:* I worked out again every amount in the notes that comes from the rows, and all agree. I read the cited page for each amount that comes from a document, and the numbers are all there.
+  - *The two principles:* they have the same meaning as on the 2024, 2025 and 2026 pages, including the test for an offset.
+  - *The $250.3 million section of the page:* I compared the approved net budgets with the year-end report's Budget column. Most programs changed, and both totals are $5,303.9M. The Report is right that the brief's sentence was false. Appendix D (PDF p. 18) moves $63.55M out of Other Corporate Expenditures: $61.40M to the Police Service, $2.06M to Parking Enforcement and $0.09M to the Police Board. The new sentence is true.
+  - *Parking tags:* Table 4 of Briefing Note 9 is a picture. It shows −47,732.5 for the 2024 budget, in thousands of dollars, so $47.7M is right.
+  - *The skill:* both lessons from section 4 and the new `--published` step are in it.
+
+- **The script's checks:** pass. I wrote my own tests and ran them in a scratch copy, comparing checksums of everything in `data/products/` before and after each one.
+
+  | Test | Number | Stopped, nothing changed |
+  |---|---:|---:|
+  | Checksum missing, wrong, too short, in capitals, with an extra argument, without `--published`, or given for another year | 7 | 7 |
+  | Draft edited by hand, with the reviewed checksum | 6 | 6 |
+  | Draft edited by hand, with the edited file's own checksum | 5 | 5 |
+  | Draft rebuilt after the review, or missing | 2 | 2 |
+  | Typed amount in the notes; a list of changes that is missing or has one too many; same file listed twice | 4 | 4 |
+
+  - The third line is the case that the Report says it didn't test. The figure check catches a changed amount, label, total, revision number or year by itself. It can't catch changed words, so there the checksum is the only protection.
+  - The unchanged draft with the right checksum was listed, and only `revisions.csv` changed.
+  - *Typed amounts:* I tried 31, and 29 were caught. "Fifty cents" and "one dollar" get through (follow-up 5). No allowed wording was caught by mistake.
+  - *2025 revision 2 and 2026 revision 3,* built in scratch copies: no figure, label or rule moved from the published files.
+
+**Problems and follow-ups**
+
+**1. The note on Toronto Community Housing cites a page that contradicts it.** This is in the spreadsheet, under "Transfer to local boards and agencies" in Open items. It says that "the City's file doesn't include its accounts", and that including the whole corporation would raise revenues and expenses. Then it cites the 2024 budget book, PDF p. 129, for the $750M budget. That page says: "TCHC & TSHC operating budget numbers are included in the Housing Secretariat operating budget above." A reader who checks the citation will think that we missed it.
+
+Our treatment still looks right, and the files can show it. The two corporations have $750M of revenue (p. 129), but the Housing Secretariat's whole revenue budget is $539.0M, in both the book (p. 128) and the detailed budget. So their full budget can't be in there. The 2024 page reports the book's statement, but doesn't say that it can't be true of the full budget.
+
+- *Suggested fix in the spreadsheet:* "We treat the housing corporation as an outside organization, because no row in the City's file shows its accounts." and "Including the whole corporation would raise both revenues and expenses. It and the Toronto Seniors Housing Corporation have a budget of $750M together. The budget book says that this is in the Housing Secretariat's budget (PDF p. 129), but that budget has only $539.0M of revenue."
+- *Suggested fix on the 2024 page:* after "none of its rows names either corporation", add: "The full $750 million can't be in it, because the Secretariat's whole revenue budget is $539.0 million."
+
+**2. The spreadsheet calls all $250.3M federal money.** The page is more careful: "The other $300,000 in the row may come from somewhere else."
+
+- *Suggested fix in the spreadsheet:* in "Federal money for refugee claimants", add "The other $0.3M may come from somewhere else."
+
+**3. Optional, for the 2024 page: the next largest change isn't mentioned.** The TTC's net budget (conventional service) is $67.7M higher in the year-end report's Budget column than as approved. The report doesn't list a transfer for it. The new skill rule says to show the largest changes that don't fit.
+
+- *Suggested fix:* add "The largest rise after that $250 million is the TTC's, $67.7 million. The report doesn't explain that either."
+
+**4. Optional, for the 2024 page: the transfer to the police was still waiting for approval.** Appendix D is headed "Pending Budget Adjustments", and the report asks Council to approve it (PDF p. 2).
+
+- *Suggested fix:* "The report asks Council to approve a transfer of $63.6 million from there to the police budgets".
+
+**5. Minor: "cents" and "one dollar" aren't caught as typed amounts.** The Report's list of what gets through doesn't include them. The notes have neither.
+
+**6. Once the file is settled, update "Not reviewed yet" on the 2024 page.** This review covered both additions named there. The spreadsheet also says that a review checked the figures "but not this spreadsheet". That was true when it was built. If the file is rebuilt, the sentence can say that an earlier draft of the spreadsheet was checked too.
+
+**Not checked:** why the TTC's budget rose, beyond a search of the year-end report's text.
+
+**Question for Henrik**
+
+- Should the draft be corrected before it is published, or published as it is? *Recommendation:* correct it first (1 and 2, with the sentence in 6). A published file stays public, this would be the first one for 2024, and no figure would change. The new build has a new checksum, so it needs a short check: the figures against this draft, and the changed sentences. If you would rather publish now, this file's figures are safe to publish, and the fixes can go into revision 2.
+
+**What the skill should learn** (not added yet)
+
+- When a note cites a page for an amount, read the rest of that page for anything that contradicts the note. If something does, say so and give the evidence.

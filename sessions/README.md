@@ -72,4 +72,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-013](cbrief-013-staff-positions.md) | Tables of operating and capital staff positions by program, 2019 to 2026 | 2026-12-19, reviewed 2026-12-19 with follow-ups |
 | [cbrief-014](cbrief-014-wording-2024.md) | Wording fixes from the cbrief-011 and cbrief-012 reviews, and the parking tags table for 2024 | 2026-12-19, reviewed 2026-12-19 with follow-ups |
 | [cbrief-015](cbrief-015-staff-position-notes.md) | Correct the notes on staff positions, 2020 to 2024 | 2026-12-19, reviewed 2026-12-19 with follow-ups |
-| [cbrief-016](cbrief-016-spreadsheet-2024.md) | Build the 2024 spreadsheet, and close the last gaps in the script's checks | 2026-12-19 |
+| [cbrief-016](cbrief-016-spreadsheet-2024.md) | Build the 2024 spreadsheet, and close the last gaps in the script's checks | 2026-12-19, reviewed 2026-12-19 with follow-ups |

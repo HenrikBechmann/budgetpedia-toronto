@@ -18,8 +18,9 @@ Nothing.
 
 - **The cbrief-005 review's three questions: yes to all** (2026-12-19, given in the review session and recorded in [cbrief-006](cbrief-006-review-fixes-2026.md)).
   - Payments in lieu of taxes ($17.5M) move to Direct service costs.
-  - Shelter and housing per diems ($234.8M) stay in Outsourcing, with a note on the page. The review session told Henrik after this answer that hotel rent for the same shelter service ($89.2M) is in Grants and transfers. If Henrik changes the answer, update the brief before it runs.
+  - Shelter and housing per diems ($234.8M) stay in Outsourcing, with a note on the page.
   - The fixes go in one short brief, before the spreadsheet is rebuilt.
+- **Hotel rent ($89.2M) moves from Grants and transfers to Outsourcing** (2026-12-19), beside the per diems. This replaces the decision of 2026-12-18. The City buys the rooms. Household stabilization stays in Grants and transfers. Added to cbrief-006, and tested in a scratch copy.
 - **Update the formatted spreadsheet after cbrief-006** (2026-12-19), so that it is rebuilt only once. The planner session does it. Until then it shows cbrief-004's figures.
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".

@@ -10,7 +10,7 @@ depends_on: cbrief-005 and its Review
 
 ## Brief
 
-**Goal:** the explanation page discloses the large and unclear items that the review found, the script rejects the wrong journal lines that got through, and the two kinds of property tax are in the same group. The formatted spreadsheet can then be rebuilt once.
+**Goal:** the explanation page discloses the large and unclear items that the review found, the script rejects the wrong journal lines that got through, the two kinds of property tax are in the same group, and hotel rent for shelters is in the same group as the shelter per diems. The formatted spreadsheet can then be rebuilt once.
 
 **Inputs**
 - The Review section of `cbrief-005-statement-second-level-2026.md`
@@ -21,6 +21,8 @@ depends_on: cbrief-005 and its Review
 1. Move payments in lieu of taxes ($17.5M) to Direct service costs? This approves rule E10 and the new totals in section 1.
 2. Leave the shelter and housing per diems ($234.8M) in Outsourcing, and say on the page that this is a judgement?
 3. Put the fixes in one short brief, run before the formatted spreadsheet is updated?
+
+Henrik, 2026-12-19, later the same day, in the planning session: "yes, move the hotel rent to outsourcing", answering whether to move the two hotel rent rows ($89.2M) from Grants and transfers to Outsourcing and add that to this brief. This approves the change to E05 and the new totals in sections 1 and 2. It replaces Henrik's decision of 2026-12-18 on hotel rent.
 
 Nothing else in the mappings is approved to change. The list of added labels in section 3 only records labels that Henrik approved with the journal entries on 2026-12-18.
 
@@ -34,24 +36,40 @@ Add rule E10 to `mappings/2026.groups.csv`, between E07 and E08. The first match
 |---|---|---|---|---|---|---|---|---:|---:|
 | E10 | expense | any | Other Expenditures | any | Pmt In Lieu Of Taxes | any | Direct service costs | 13 | 17,532,797.80 |
 
-E08 then covers 245 rows, 2,200,415,155.00, instead of 258 rows, 2,217,947,952.80. Two lines of the statement and the expected totals change, and no others:
+E08 then covers 245 rows, 2,200,415,155.00, instead of 258 rows, 2,217,947,952.80.
+
+With section 2, three lines of the statement and the expected totals change, and no others:
 
 | Group | Rows before | Amount before | Rows after | Amount after |
 |---|---:|---:|---:|---:|
 | Direct service costs | 11,530 | 9,493,910,612.87 | 11,543 | 9,511,443,410.67 |
-| Grants and transfers | 262 | 2,337,681,879.79 | 249 | 2,320,149,081.99 |
+| Outsourcing | 3,755 | 3,594,927,959.76 | 3,757 | 3,684,106,494.23 |
+| Grants and transfers | 262 | 2,337,681,879.79 | 247 | 2,230,970,547.52 |
 
-**Status to record:** "approved by Henrik 2026-12-19" for E10. Give E08 and the two changed lines of the expected totals that date too, because their counts and amounts change.
+**Status to record:** "approved by Henrik 2026-12-19" for E10. Give E05, E07, E08 and the three changed lines of the expected totals that date too, because their counts and amounts change.
 
 **Reason to record:** both are taxes on property that the City uses, and nobody receives a grant.
 
-### 2. Shelter and housing per diems (question 2)
+### 2. Hotel rent and per diems (question 2, and Henrik's later decision)
 
-Two rows labelled `Welfar Per Diem Cost` stay in Outsourcing: row 14874 ($217,256,533.64, Toronto Shelter and Support Services) and row 4872 ($17,547,681.78, Housing Secretariat). Together they are $234,804,215.42, or 6.5% of the group. No figure changes. On the page, list this as a judgement:
+**Hotel rent moves to Outsourcing.** Two rows are labelled `Motel/Hotel Rent Chg`: row 14803 ($89,170,243.64, Toronto Shelter and Support Services) and row 14369 ($8,290.83, Toronto Public Health). Together they are $89,178,534.47. Take that label out of rule E05, so that the rows fall to E07:
 
-- **For Outsourcing:** the City files them under `Contracted Services`. They look like payments to operators for each person housed, much as child care is paid for.
-- **Against:** the label doesn't say who is paid. Hotel rent for the same shelter service (row 14803, $89.2M) is in Grants and transfers, as support for people.
-- **If the reader disagrees:** Outsourcing falls to $3,360.1M and Grants and transfers rises to $2,555.0M. Total expenses don't change.
+| Rule | Commitment item | Group | Rows before | Amount before | Rows after | Amount after |
+|---|---|---|---:|---:|---:|---:|
+| E05 | Household Stabilizat | Grants and transfers | 4 | 119,733,926.99 | 2 | 30,555,392.52 |
+| E07 | any | Outsourcing | 3,754 | 3,543,853,583.07 | 3,756 | 3,633,032,117.54 |
+
+Household stabilization stays in Grants and transfers. Rewrite E05's reason so that it no longer mentions hotels, and add the hotel rent to E07's reason.
+
+**Reason to record:** the City buys hotel rooms, and files them under `Service And Rent`. Its 2023 financial report lists "Short term hotel accommodations for meeting the increased demand of shelter beds" ($47M) among its commitments (`2023.95d9-2023-City-of-Toronto-Financial-Report.pdf`, PDF p. 70). That is evidence for 2023, not 2026.
+
+**Per diems stay in Outsourcing.** Two rows are labelled `Welfar Per Diem Cost`: row 14874 ($217,256,533.64, Toronto Shelter and Support Services) and row 4872 ($17,547,681.78, Housing Secretariat). Together they are $234,804,215.42.
+
+On the page, list the two as one judgement. Together they are $323,982,749.89, or 8.8% of Outsourcing.
+
+- **For Outsourcing:** the City files both under `Service And Rent`, the per diems as `Contracted Services`. The hotel rent buys rooms. The per diems look like payments to operators for each person housed, much as child care is paid for.
+- **Against:** both support people directly, and the per diem label doesn't say who is paid. The files found so far don't say who runs the hotel sites from day to day.
+- **If the reader disagrees about both:** Outsourcing falls to $3,360.1M and Grants and transfers rises to $2,555.0M. Total expenses don't change.
 
 ### 3. Script checks (Review, item 3)
 
@@ -79,14 +97,14 @@ Recompute each figure from `output/` before using it.
 
 ### 5. Notes and skill
 
-- Update the figures and decisions in `notes/2026-12-18-statement-second-level.md`.
-- Add to the skill: look for the same kind of cost filed in two categories, and report the unknown share of revenue groups as well as expense groups.
+- Update the figures and decisions in `notes/2026-12-18-statement-second-level.md`. Add the hotel rent decision as a new dated row, and mark the 2026-12-18 row as replaced for hotel rent only. `Services` in Outsourcing becomes $933.5M (1,396 rows), on the page too.
+- Add to the skill: look for the same kind of cost filed in two categories, and report the unknown share of revenue groups as well as expense groups. Also: ask what the City's money buys. Paying a supplier for a service to people is outsourcing; giving money to people or organizations is a grant or transfer.
 
 **Output:** the groups file, expected totals, the list of added labels, the script, the rebuilt files in `output/`, the page, the notes, `CLAUDE.md` and the skill.
 
 **Checks**
-- E10 was tried on 2026-12-19, with the current script in a scratch copy. Every check passed and it gave the figures above. Total expenses stay at 15,732,332,416.30 over 16,989 rows.
-- Only E10's 13 rows change group. No amount, type, category or offset changes. Revenues, the surplus, the transfers and the balance stay the same.
+- E10 and the changes to E05, E07 and E08 were tried together on 2026-12-19, with the current script in a scratch copy. Every check passed and it gave the figures above. Total expenses stay at 15,732,332,416.30 over 16,989 rows.
+- Only 15 rows change group: E10's 13 and the 2 hotel rent rows. No amount, type, category or offset changes. Revenues, the surplus, the transfers and the balance stay the same.
 - `2026.reconciliation.csv` and `2026.by-category.csv` don't change, apart from `produced_on`.
 - A second run gives identical files.
 - **Break tests**, in a scratch copy only: each bad input in the Review's table, the "approved by nobody" status, E10 placed after E08, and the list of added labels missing. Each must stop the script with nothing written.

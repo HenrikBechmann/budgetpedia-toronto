@@ -8,18 +8,19 @@ Last updated: 2026-12-19
 
 For the next daily planner session. Henrik plans to call it "Budgetpedia daily planner for Saturday December 19". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below.
 
-**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, which is waiting for Henrik. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
+**Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, which is approved and queued. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
 **Waiting for Henrik**
 
 1. **Layout comments on the spreadsheet**, if Henrik has any after using it in Google Sheets.
-2. **Payments in lieu of taxes, $17.5M:** move them from Grants and transfers to Direct service costs, next to realty taxes? The reviewer and the planner suggest yes. Total expenses don't change.
-3. **Shelter and housing per diems, $234.8M:** leave them in Outsourcing, and say so on the page? The reviewer and the planner suggest yes. It is a closer call: hotel rent for the same shelter service is in Grants and transfers.
-4. **Fix these in one short brief before the spreadsheet is rebuilt?** The reviewer and the planner suggest yes. It is written as [cbrief-006](cbrief-006-review-fixes-2026.md).
 
 **Settled since (Henrik)**
 
-- **Update the formatted spreadsheet after the cbrief-005 review** (2026-12-19), so that it is rebuilt only once. The review is done, but its fixes may move $17.5M between two groups, so the planner suggests waiting for cbrief-006. The planner session does it. Until then it shows cbrief-004's figures.
+- **The cbrief-005 review's three questions: yes to all** (2026-12-19, given in the review session and recorded in [cbrief-006](cbrief-006-review-fixes-2026.md)).
+  - Payments in lieu of taxes ($17.5M) move to Direct service costs.
+  - Shelter and housing per diems ($234.8M) stay in Outsourcing, with a note on the page. The review session told Henrik after this answer that hotel rent for the same shelter service ($89.2M) is in Grants and transfers. If Henrik changes the answer, update the brief before it runs.
+  - The fixes go in one short brief, before the spreadsheet is rebuilt.
+- **Update the formatted spreadsheet after cbrief-006** (2026-12-19), so that it is rebuilt only once. The planner session does it. Until then it shows cbrief-004's figures.
 - **The Planning Act money counts as revenue**, with a note on the page (2026-12-19). Built in cbrief-005 as rule C19.
 - **The name is "pro forma normalized"** (2026-12-19), which Henrik finds more complete than "normalized" alone. "Normalized" is the word Henrik has been using in public, recently on Bluesky, and people seem to accept it. It replaces the idea of "real budgets".
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, for transparency. An earlier version of the spreadsheet left Henrik's name out because the folder is public; Henrik does want it there.
@@ -28,7 +29,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Then, in order**
 
-1. Henrik answers items 2 to 4 above. The planner records the answers in cbrief-006 and queues it. Then Henrik says "run the next cbrief" in a new session.
+1. Henrik says "run the next cbrief" in a new session.
 2. Update `scripts/export_products.py`: read the groups from `mappings/`, add rule R20 and use the new reserve line names. The cbrief-005 session reports that it stops until then. Then rebuild the spreadsheet, and replace the Drive copy. Add a Google Sheets version; see Ideas.
 3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
 
@@ -100,7 +101,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 Suggested order, not yet agreed:
 
-1. Run [cbrief-006](cbrief-006-review-fixes-2026.md), once Henrik has answered.
+1. Run [cbrief-006](cbrief-006-review-fixes-2026.md), which is approved and queued.
 2. Update the formatted spreadsheet (Henrik agreed, 2026-12-19).
 3. Test the `prepare-budget-year` skill on 2025 in a fresh session.
 

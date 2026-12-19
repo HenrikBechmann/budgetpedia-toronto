@@ -191,4 +191,70 @@ Of 433 program rows, 311 match a name in the same year's detailed budget exactly
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
+
+**Result:** the work is sound. Every position figure matches the City's documents. No row was dropped and nothing is counted twice. The follow-ups are about notes and explanations: two notes in the tables are wrong, and the Report leaves out or calls unexplained some things that the files do show. None of them changes a figure. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match.
+  - I took the text out of the PDFs with a different tool and read the sentences with my own patterns, so that a shared mistake wouldn't repeat. I compared the result with every `total` row. The total, operating and capital figures all agree. I read the sentences that my patterns couldn't match.
+  - The yearly totals in the Report are right, in every column.
+  - Rebuilding all eight tables in a separate copy gave identical files.
+- **Dropped rows, double counting, unexplained jumps:** none beyond the differences in the Report. Each year comes back to the book's table, within rounding:
+
+  | Year | All | Changes not in the totals | Atmospheric Fund (not in the book) | Unexplained | Result | Book |
+  |---|---:|---:|---:|---:|---:|---:|
+  | 2019 | 57,354.1 | 0 | −10 | +1.3 | 57,345.4 | 57,345.2 |
+  | 2020 | 57,269.7 | +65.9 | −13 | 0 | 57,322.6 | 57,322.4 |
+  | 2021 | 57,802.4 | +6 | −15 | +87 | 57,880.4 | 57,880.6 |
+  | 2022 | 59,797.2 | +9 | −16 | 0 | 59,790.2 | 59,790.2 |
+  | 2023 | 61,018.0 | +159 | −33 | 0 | 61,144.0 | 61,144.5 |
+  | 2024 | 62,845.7 | +21 | 0 | +9 | 62,875.7 | 62,876.1 |
+  | 2025 | 65,541.2 | +13 | 0 | 0 | 65,554.2 | 65,554 (printed) |
+  | 2026 | 67,073.8 | +3 | 0 | 0 | 67,076.8 | 67,076.5 |
+
+  The Report has 0 instead of +159 for 2023 (follow-up 3).
+- **Sentences left out, and changes:** I read the motions behind them. The ones left out because they lost or were amended did lose or were amended. Examples are the 2019 tenant hotline motion (lost, 9 to 17) and the 2022 motion on The 519 (lost, 2 to 24).
+- **Mappings applied as approved:** no mapping is involved. The commit (4685a26) touches only the eight tables, the script, `CLAUDE.md`, the main `README.md`, the queue and this brief. Every file in the checksum list is unchanged, and the three published spreadsheets match `revisions.csv`.
+- **The Report's readings:**
+  - The 394 parking positions are one group, and the City comes close to saying so (follow-up 5).
+  - The 150 positions for Bill 109 are rightly left out of the totals, but they went to seven programs, not eight (follow-up 1).
+  - The count of program names is right: 433 rows, 311 exact, 64 nearly the same and 58 different.
+- **Not checked:** I looked at page images of the book's table for 2019, 2022 and 2026, and for one of the two pages in 2020, 2021 and 2025. For the other pages, and for 2023 and 2024, I relied on the script's check that the lines add up to the printed total.
+
+**Problems and follow-ups**
+
+**1. Council moved the 150 positions for Bill 109 to seven programs, not eight.** They are City Planning 74, Parks 24, Transportation 19, Toronto Water 15, Toronto Building 9, Engineering and Construction 5, and Legal 4 (2023.MPB4.1, PDF pp. 21–22). The mistake is in the Report and in the note on row 34 of the 2023 table, which also cites only p. 21.
+
+- *Suggested fix:* say "seven programs" and "pp. 21–22" in `scripts/export_staff_positions.py`, and rebuild 2023.
+
+**2. The 2022 notes for the TTC name the wrong nearest year.** Rows 58 and 59 say that the nearest year with a split is 2019. 2021 has one (2,524 capital of 16,313) and so does 2023 (2,910 of 16,787), for the two TTC lines together. 2019 is only the nearest year that splits each line. I checked every other "nearest year" note, and they are right.
+
+- *Suggested fix:* give the 2023 figures for the TTC as a whole, as the brief did, and say that 2019 is the last year with a split for each line.
+
+**3. The Report should show +159 for 2023 under "Changes not in the totals".** Council's decision adds 150 positions for Bill 109, 8 for RentSafeTO and 1 temporary position. The notes in the table have them, but the Report shows 0. With them, 2023 comes back to the book like the other years. Without them, a reader sees 126.5 positions missing.
+
+- *Suggested fix:* correct the number, and say that for 2023 the changes come from Council's decision and not from the staff notes.
+
+**4. Two of the "unexplained" differences have a likely explanation in the budget books.** Both are inferences.
+
+- **2021, Toronto Paramedic Services (87):** the program's own pages in the 2021 book print both figures. One table has 1,638.3 positions, up 32.0 (PDF p. 266). Three other places have 1,725.3, and one of them shows it as up 119.0 (p. 265; also pp. 260 and 268). The gap is exactly the 87. So the agenda's figure is probably from before Council added the $10.1 million for four strategies, and the book's from after.
+- **2023, the 299 between the book's two totals:** p. 89 says that positions rose by 1,142.1. Adding that to the 60,002.2 in the table on p. 105 gives 61,144.3, which is the table's total. So the 61,443.3 on p. 89 is probably a misprint.
+- I looked in the same way for the others and found nothing. The 2019 book has 4,529.3 for Parks everywhere (pp. 164, 210 and 213), and the 2024 book has Municipal Licensing's 628.5 only in its table (p. 110).
+- *Suggested fix:* add both explanations, marked as probable, to the 2021 Paramedic Services note and to the Report.
+
+**5. The note on the 394 parking positions can cite better evidence.** It says "Our reading; the City doesn't say so". The City's 2024 Briefing Note 4 (PDF p. 1) says that parking tags enforcement and operations has two parts: the Parking Enforcement Unit and the parking tags revenue. It lists the 394 positions with the unit's budget (p. 2). For 2020, the note also compares the 394 with a line of 397 without mentioning the other 3. It says that the line is under "Parking Tags", but that year's book calls it "Corporate Accounts".
+
+- *Suggested fix:* cite the briefing note. For 2020, use the book's name for the line, and say that the files don't explain the other 3.
+
+**6. One wording choice differs from the brief, and the Report doesn't say so.** The brief asked for "probably many, so this overstates operating positions" for Toronto Water and Solid Waste. For 2020 and 2021 the notes say "Probably some", because the script uses "many" only from 5% up. In 2019, the year they cite, the shares were 4.7% and 3.8%. The cut-off is reasonable, but nobody reading the table can see it.
+
+- *Suggested fix:* keep the cut-off, and state it in the Report. The notes already give the figures.
+
+**Question for Henrik**
+
+- May a small coding brief make these six fixes? The notes come from the script, so the 2020 to 2024 tables would be rebuilt, and the new brief would confirm that only notes changed. *Recommendation:* yes, before anyone uses the tables for a cost per position.
+
+**What the skill should learn** (for when it covers staff positions; not added yet)
+
+- Before calling a difference between a decision and a summary table unexplained, look at the program's own pages in the same book. They may print both figures.
+- When two printed totals disagree, test each one against the change printed beside it.

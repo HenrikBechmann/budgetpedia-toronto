@@ -12,7 +12,7 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik** (2026-12-19):
 
-- Nothing now. The next question comes after cbrief-017's review: uploading the 2024 spreadsheet and listing it as published.
+- Nothing now. cbrief-017 is finished (2026-12-19) and needs a short review in a fresh session. The next question comes after it: uploading the 2024 spreadsheet and listing it as published.
 
 **Next to run,** in this order:
 

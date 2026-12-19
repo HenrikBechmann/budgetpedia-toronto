@@ -142,6 +142,8 @@ _(2026-12-19)_
 
 - **Decision needed:** keep or remove the added Paramedic sentence. I recommend keeping it.
 
+  **Decided by Henrik, 2026-12-19:** keep it, reworded by the planner session: "The item also says that Council approved the program's budget "as amended" by the addition, which points the other way." The words are in Part 51, which approves the budget (PDF p. 8). Part 52 approves the positions, without them (p. 9). Only this note changed, after `f61e266`, so the 2024 spreadsheet is the same file.
+
 - **For the skill:** the approved lesson is in, with the 2024 housing example. One more to consider: when testing that a script refuses a changed file, try the changed file's own checksum too. That shows what the checksum protects and what the other checks do.
 
 ## Review

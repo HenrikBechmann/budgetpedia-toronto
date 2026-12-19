@@ -255,7 +255,8 @@ PROBABLE = {
         "(p. 265; also pp. 260 and 268). The lower one is probably from before Council added $10.1 million for four "
         "strategies (agenda item, p. 8). The City doesn't say so. The book's gross budget and revenue are each $10.1 "
         "million higher than the agenda item's, so the item's figures are probably from before the addition. The item "
-        "also calls them \"as amended\" by the addition, which points the other way."),
+        "also says that Council approved the program's budget \"as amended\" by the addition, which points the other "
+        "way."),
 }
 # The evidence that notes cite without quoting it: year, file, PDF page, words that must be there.
 BRIEFING = "budget notes/2024.Briefing Note 4 *.pdf"

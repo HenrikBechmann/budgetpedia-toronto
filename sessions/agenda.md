@@ -12,10 +12,11 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-- **Whether to save the two 2024 operating variance reports** in `data/operating budget variances/`. They say that the approved budget includes the $250 million of federal shelter money. The session that ran pbrief-003 is asking.
+- **`CLAUDE.md`:** its source table still says that `operating budget variances/` is empty. It now holds one file.
 
 **Settled since (Henrik)**
 
+- **The nine-month 2024 operating variance report is saved** in `data/operating budget variances/` (2026-12-19, approved in the pbrief-003 session). It says that the approved budget includes the $250 million of federal shelter money (PDF p. 2). The six-month report says the same, and isn't saved.
 - **cbrief-010's question: no** (2026-12-19). Listing a spreadsheet as published doesn't compare its wording with `product_notes.py`. The 2024 facts and the rest of the known data problems are in [notes/known-data-problems.md](../notes/known-data-problems.md), with one-line warnings in `CLAUDE.md` (Henrik, 2026-12-19).
 - **The 2024 mappings are approved** (2026-12-19), all eight questions as recommended, with the detailed budget as the base. The decisions and the newer evidence are in [pbrief-003](pbrief-003-plan-2024.md). The 2024 statement will show revenues of $15,427.0M, expenses of $13,788.1M and an operating surplus of $1,638.9M. The 2024 budget notes and reserve appendices are saved, and they explain most of the corporate rows that had no source.
 - **Both principles are on the explanation pages** (2026-12-19). Henrik asked whether the pages explain the two organizing principles: separate the internal transfers, and offset recoveries and discounts. They explained the first, and only listed the second as a change. "The idea behind it" now states both, with the test for offsets. No figure changed.

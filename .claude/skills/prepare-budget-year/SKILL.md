@@ -166,6 +166,7 @@ Report the numbers, not just "passed".
 | Rows grouped | Every revenue and expense row, once, and no transfers |
 | Groups | Add up to total revenues and total expenses |
 | Each of the City's categories | Its revenue, expense and transfer parts add up to the City's total, to the cent |
+| Totals on pages and spreadsheets | They match `output/` to the cent, not just as displayed. Include lines that "come to zero", because they can hold a few cents in another year (3 cents in 2025) |
 
 **Matching total revenues doesn't prove it either.** It can't reveal outside money labelled as a reserve draw. Only the category comparison can.
 
@@ -188,6 +189,7 @@ Check every sentence about the totals against the signs of their parts. For exam
 - Don't reuse a sentence about direction. Reserves go up in 2025 and down in 2026.
 - Read a row's category before saying what it is. The budget book may show a revenue where the row is a recovery between divisions.
 - When giving a total for an organization with several programs, such as the TTC and Wheel-Trans, include them all or say which.
+- Work out the amounts quoted in notes from the data each time. Then a sentence copied from another year can't keep that year's figure.
 
 After writing the page, check every figure and quote on it by script against `output/`, the workbook and the cited PDF pages. Checking only the figures collected beforehand misses mistakes made while writing. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
 

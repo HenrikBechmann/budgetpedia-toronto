@@ -61,7 +61,7 @@ Each restated year gets a page in `docs/`, such as `docs/2026-budget-restated.md
 |---|---|---|
 | `data/` | The City's original files | Nobody |
 | `data/summaries/` | Summary tables copied from the budget books (2026 so far): net, expenditures and revenues, in thousands of dollars | `scripts/export_summaries.py` only |
-| `data/products/` | Formatted spreadsheets for people to read (2026 so far), in OpenDocument format (.ods). Totals are formulas over the rows, checked against `output/` | `scripts/export_products.py` only |
+| `data/products/` | Formatted spreadsheets for people to read (2025 and 2026 so far), in OpenDocument format (.ods). Totals are formulas over the rows, checked against `output/`. Each published revision keeps its own file, and `revisions.csv` lists them with their checksums. Never change, move or rename a listed file. The words are in `scripts/product_notes.py`, one block per year | `scripts/export_products.py` only |
 | `working/` | One CSV per year: rows and labels exactly as published, plus year, source file, sheet and row number | `scripts/export_working.py` only |
 | `mappings/` | Small CSVs of corrections and added attributes, each with a reason and source. `{year}.groups.csv` holds the rules that sort revenues and expenses into the statement's groups. Also `{year}.expected-totals.csv` and `{year}.expected-classification.csv`, the totals that the approved mappings should give: by statement line, and by type, category, offset and flag. `{year}.added-labels.csv` lists approved labels by journal entry, line and column: every `(added)` label, and every service, activity, category, sub-category and commitment item on a balancing line | Henrik, or Claude with Henrik's approval |
 | `output/` | Normalized budgets by year, original and adjusted values side by side, with the statement and its reconciliation. `{year}.by-category.csv` shows how each of the City's categories was treated. Later, the combined dataset | Scripts only |
@@ -183,9 +183,13 @@ python3 -m venv .venv
 # Apply a year's approved mappings and rebuild its files in output/
 .venv/bin/python scripts/normalize_year.py 2026
 
-# Build the formatted statement in data/products/ (needs LibreOffice).
-# Run it again whenever the year's files in output/ change.
+# Build the next revision of a year's formatted statement in data/products/ (needs LibreOffice).
+# When the year's files in output/ change, list the change in scripts/product_notes.py and run it again.
+# It never writes over a published revision.
 .venv/bin/python scripts/export_products.py 2026
+
+# After the file has been reviewed and shared, list it as published. Don't rebuild in between.
+.venv/bin/python scripts/export_products.py 2026 --published
 ```
 
 ## Git

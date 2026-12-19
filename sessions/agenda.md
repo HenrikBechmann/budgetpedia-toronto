@@ -12,12 +12,11 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-1. The `CLAUDE.md` wording for `data/products/` and the rebuild commands, proposed in the [cbrief-009](cbrief-009-spreadsheet-revisions.md) Report. Recommendation: approve it.
-2. The TTC's "Other Expenses" on the 2025 page: $253.7M leaves out Wheel-Trans ($14.3M). Recommendation: change it to $267.9M, as on the 2026 page and in the 2025 spreadsheet.
-3. The two skill lessons in the same Report. Recommendation: add them.
+Nothing.
 
 **Settled since (Henrik)**
 
+- **The three questions from cbrief-009: yes to all** (2026-12-19). `CLAUDE.md` has the new wording for `data/products/`, the 2025 page gives the TTC's "Other Expenses" as $267.9M with Wheel-Trans, and the skill has the two lessons. Done before the review, so that it covers them.
 - **The cbrief-005 review's three questions: yes to all** (2026-12-19, given in the review session and recorded in [cbrief-006](cbrief-006-review-fixes-2026.md)).
   - Payments in lieu of taxes ($17.5M) move to Direct service costs.
   - Shelter and housing per diems ($234.8M) stay in Outsourcing, with a note on the page.

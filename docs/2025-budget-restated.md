@@ -103,7 +103,7 @@ We left it where the City put it. The budget book's total for these corporate re
 
 Charges between City divisions aren't shown, because they come to zero: $345.7 million charged, and the same amount recovered. The data files show them as "Internal charges".
 
-**The purpose of $508.6 million of outsourcing isn't known.** The City labels it only "Other Expenses" (204 rows). That is 14.0% of the group and 3.4% of all expenses. The largest amounts are at the TTC ($253.7 million), the Toronto Police Service ($67.9 million), the Toronto Parking Authority ($55.5 million), Exhibition Place ($18.3 million) and Social Development ($18.1 million).
+**The purpose of $508.6 million of outsourcing isn't known.** The City labels it only "Other Expenses" (204 rows). That is 14.0% of the group and 3.4% of all expenses. The largest amounts are at the TTC, including Wheel-Trans ($267.9 million), the Toronto Police Service ($67.9 million), the Toronto Parking Authority ($55.5 million), Exhibition Place ($18.3 million) and Social Development ($18.1 million).
 
 **The groups are judgements.** The City's categories weren't designed for this, so the fit is loose in places:
 
@@ -437,7 +437,7 @@ No row in the detailed budget names any of these funds, so we left the money in 
 - It checked this page's quotes and figures against the PDF pages cited, and tested the script with 22 wrong inputs. The script rejected all of them.
 - It didn't compare our copy of the detailed budget with the City's website again, or check the City's web page for the agenda item in the sources.
 
-**The review led to changes on this page, but not to any figure in the statement.** They are the part of row 118 that can be traced to a repair fund, the lead on row 20173, and a file name in the sources. At the same time we changed the wording on tax rebates and Planning Act money, so that the detailed budget's figures come first. These changes haven't been reviewed yet.
+**The review led to changes on this page, but not to any figure in the statement.** They are the part of row 118 that can be traced to a repair fund, the lead on row 20173, and a file name in the sources. At the same time we changed the wording on tax rebates and Planning Act money, so that the detailed budget's figures come first. Later the same day we added Wheel-Trans to the TTC's "Other Expenses" in the note on outsourcing, which had left it out. These changes haven't been reviewed yet.
 
 ## Check it yourself
 

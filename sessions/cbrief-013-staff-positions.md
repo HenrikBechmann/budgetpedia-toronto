@@ -1,6 +1,6 @@
 ---
 title: Tables of operating and capital staff positions by program, 2019 to 2026
-status: queued
+status: done
 written: 2026-12-19
 written_at: 9d7c265
 depends_on: none
@@ -96,7 +96,98 @@ Read at least 10 rows a year against the page by eye, including every flagged ro
 
 ## Report
 
-_(added by the session that runs it)_
+Run on 2026-12-19. The eight tables exist and the checks pass. Four differences from the budget books are still unexplained: three programs, and a fund that the books leave out.
+
+- **Model and usage:** Claude Opus 5.5. No `/usage` reading was taken.
+- **Done:** `scripts/export_staff_positions.py`, `data/summaries/{year}.staff-positions.csv` for 2019 to 2026 (497 rows), the two `CLAUDE.md` entries, and one line in the main `README.md` that had gone out of date.
+
+**Yearly totals (positions)**
+
+| Year | Operating | Capital | Split not stated | Estimates from the book | All | Changes not in the totals | Budget book |
+|---|---|---|---|---|---|---|---|
+| 2019 | 52,573.3 | 3,874.2 | 67.8 | 838.9 | 57,354.1 | 0 | 57,345.2 |
+| 2020 | 50,103.1 | 3,794.7 | 70.8 | 3,301.1 | 57,269.7 | +65.9 | 57,322.4 |
+| 2021 | 43,032.8 | 3,852.7 | 7,597.8 | 3,319.1 | 57,802.4 | +6.0 | 57,880.6 |
+| 2022 | 30,879.0 | 1,391.2 | 7,684.8 | 19,842.2 | 59,797.2 | +9.0 | 59,790.2 |
+| 2023 | 48,282.1 | 4,612.1 | 8,097.8 | 26.0 | 61,018.0 | 0 | 61,144.5 |
+| 2024 | 49,597.9 | 4,797.2 | 8,424.5 | 26.0 | 62,845.7 | +21.0 | 62,876.1 |
+| 2025 | 51,778.0 | 5,203.7 | 8,533.5 | 26.0 | 65,541.2 | +13.0 | 65,551.0 |
+| 2026 | 53,193.2 | 5,432.6 | 8,419.0 | 29.0 | 67,073.8 | +3.0 | 67,076.5 |
+
+- "All" adds the `total` and `book only` rows. For 2019 it is 0.1 less than the four columns before it, because of the Shelter sum below.
+- "Changes not in the totals" are increases and decreases that the agenda item states, but that the program's stated total leaves out.
+- "Budget book" adds the book's lines. Its printed totals differ by up to 0.4, or by 3 for 2025, which prints whole numbers only.
+- **Don't compare the operating or capital columns between years.** They move with how many programs state a split. For 2022, neither TTC line has one, so capital drops to 1,391.2.
+
+**Estimates, by year**
+
+| Programs with no sentence | Years |
+|---|---|
+| City Council and the Mayor's Office | All |
+| Toronto Water, Solid Waste and the Parking Authority | 2020 to 2022 |
+| TTC, conventional and Wheel-Trans | 2022 |
+| Conservation authority (TRCA) | 2019 (812.9); 2025 (the book lists it as 0) |
+| Integrity Commissioner | 2026 (3) |
+
+**Differences from the books that the agenda item doesn't explain**
+
+- **2021, Toronto Paramedic Services:** 1,638.3 in the agenda, 1,725.3 in the book (87 fewer). The item adds $10.1 million for four strategies and doesn't say how many positions that pays for (PDF p. 8).
+- **2024, Municipal Licensing and Standards:** 610.5 in the agenda, 628.5 in the book. The item explains 9 of the 18. It also adds $0.75 million to hire by-law officers without saying how many (PDF p. 8).
+- **2019, Parks, Forestry and Recreation:** 4,528.0 in the agenda, 4,529.3 in the book (1.3 fewer). Nothing in the item accounts for it.
+- **2019 to 2023, Toronto Atmospheric Fund:** it has 10, 13, 15, 16 and 33 positions in the agenda items and notes, and no line in the books.
+- All other differences of more than 0.5 match changes stated in the same item or, for 2023, in Council's decision (2023.MPB4.1). Each row's `note` gives the arithmetic. A match in the arithmetic is good evidence, but the City doesn't state the link.
+
+**Check results**
+
+- **Reading:** every mention of "staff complement" is a row or on the printed left-out list, with its reason. For the agenda items, the script does the same for every use of "position", "FTE" and "full-time equivalent".
+- **Sums:** one flagged row, 2019 Shelter, Support and Housing Administration: 859.4 + 45 is 904.4, and the agenda prints 904.3 (PDF p. 5).
+- **Quotes:** all are found on their PDF pages and contain the row's numbers, with the exceptions for decreases and sums noted in the rows.
+- **Book:** every line is matched or is `book only`.
+- **Notes:** every estimate, and every row without a split, has a note about capital positions.
+- **Repeat runs:** two runs of all eight years gave identical files.
+- **Read against page images:** 12 rows for 2019, 14 for 2020, 10 for 2021, 15 for 2022, 15 for 2023, 11 for 2024, 12 for 2025 and 10 for 2026, including the flagged row. All match.
+- **Unchanged files:** all files in `data/MANIFEST.sha256` match. Of the files in `output/`, `mappings/`, `working/`, `data/products/` and the existing summaries, only `mappings/2024.classification.csv`, `mappings/2024.groups.csv` and `mappings/2025.groups.csv` changed during the run. cbrief-014 edited those.
+
+**What the brief got wrong, or didn't have**
+
+- The 2023 book's table adds up to 61,144.3 (PDF p. 105), not 61,443.3. The larger figure is only in the text on p. 89. The 299 between them is unexplained.
+- The Integrity Commissioner has no sentence for 2026.
+- The 2021 book's table of positions is headed 2020.
+
+**Our readings, which a reviewer should test**
+
+- The Parking Enforcement Unit's 394 positions are marked as a `repeat` of the parking tags positions, because the books count them once. The City doesn't say they are the same.
+- The 150 positions for Bill 109 in the 2023 staff report are a `change` and are left out of the totals. Council moved them to eight programs (2023.MPB4.1, PDF p. 21), and the book counts them there.
+- The sentences with changes, and the reasons for leaving sentences out, were chosen by reading. They are lists near the top of the script.
+
+**Names that match the detailed budget**
+
+Of 433 program rows, 311 match a name in the same year's detailed budget exactly. Another 64 differ only in "&" or "and", punctuation or the style of apostrophe. These 58 differ in their words, and would need an approved mapping:
+
+| Name in the table | Years |
+|---|---|
+| Toronto Fire Services | 2019–2024 |
+| Office of the Integrity Commissioner | 2019–2024 |
+| Ombudsman Toronto; Toronto Lobbyist Registrar | 2020–2026 |
+| Toronto Transit Commission (one line; the detailed budget has two) | 2020, 2021, 2023–2026 |
+| Toronto Transit Commission - Conventional Service; - Wheel-Trans service | 2019 |
+| Non-Program; Non-Program (Parking Tags); Parking Tag Operations | 2019–2021; 2022; 2023–2026 |
+| Office of the Chief Financial Officer and Treasurer | 2019, 2020 |
+| Policy, Planning, Finance and Administration | 2025, 2026 |
+| Toronto Atmospheric Fund; TO Live | 2019 |
+| Information and Technology; Office of the Auditor General; Transit Expansion Office | 2020 |
+| Environment and Energy; Office of the CISO | 2022 |
+| City Manager's Office; Office of the Chief Information Security Officer; Parks, Forestry and Recreation; Social Development, Finance and Administration | 2025 |
+| Housing Secretariat and the Housing Development Office | 2026 |
+
+**Decisions needed from Henrik:** none now. The names need his approval before anyone works out a cost per position.
+
+**What the skill should learn:** it doesn't cover staff positions yet. General rules for when it does:
+
+- Before using a stated total, check whether the same decision also changes it. Some totals include the changes and some don't, so compare both with the budget book.
+- A missing split isn't zero. Report it as its own column, and don't compare split totals between years without saying how many programs state one.
+- When the same number appears under two headings, check an independent total before counting both.
+- Account for every mention of the term, not only those that a pattern finds. Here, that turned up programs named after the number, or only in a heading.
 
 ## Review
 

@@ -62,7 +62,7 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 - Look for three more kinds of document in the council agenda items. In 2024 they explained most of the unnamed corporate rows:
   - The appendix to the staff budget report that lists corporate reserve draws by fund, in dollars.
   - The reserve forecast, which lists draws by fund and program, in thousands.
-  - The operating variance report for the year ended December 31. Earlier reports in the year are partial, so cite one only for something that the year-end report doesn't say. Compare the year-end report's Budget column with the budget book, line by line. Where a corporate line fell and a program's line rose by about the same amount, the City probably moved that budget during the year, which can show what an unnamed row was for. In 2024, $250.0M left Other Corporate Revenues this way. Compare the revenue table too, to see whether other changes are mixed in. Put the comparison on the page, and mark the move as an inference unless the report states it.
+  - The operating variance report for the year ended December 31. Earlier reports in the year are partial, so cite one only for something that the year-end report doesn't say. Compare the year-end report's Budget column with the budget book, line by line. Where a corporate line fell and a program's line rose by about the same amount, the City probably moved that budget during the year, which can show what an unnamed row was for. In 2024, $250.0M left Other Corporate Revenues this way. Compare the revenue table too, to see whether other changes are mixed in. Put the comparison on the page, and mark the move as an inference unless the report states it. Say how many other budgets changed, and show the largest changes that don't fit the explanation. Two matching changes look like strong evidence until the reader learns that most budgets moved. Before saying that the report doesn't explain a change, read its appendix of budget adjustments.
 - Check whether a document describes the proposed budget or the approved one. A budget note can say that money isn't in the budget, and council can add it later.
 
 Compare the working file with the City's workbook row by row: all seven labels, the amount, the row number, and no missing or extra rows. `ai-scripts/check_rows.py {year}` does this. Matching totals aren't enough, because two errors can cancel out.
@@ -218,6 +218,7 @@ Check every sentence about the totals against the signs of their parts. For exam
 - When giving a total for an organization with several programs, such as the TTC and Wheel-Trans, include them all or say which.
 - Work out the amounts quoted in notes from the data each time. Then a sentence copied from another year can't keep that year's figure.
 - When a sentence says what other years show, check every year, and name the ones that don't fit.
+- When a finding corrects the wording for one year, search the other years' pages and mapping reasons for the same claim. Correct it there too, or say why it holds.
 - Say "zero" or "no rows", whichever is true. "Empty" could mean either.
 
 **When an activity's money is spread over several programs,** put a small table beside the statement instead of changing a mapping. The 2025 page's "Parking tags as a whole" is the model:
@@ -228,7 +229,7 @@ Check every sentence about the totals against the signs of their parts. For exam
 
 After writing the page, check every figure and quote on it by script against `output/`, the workbook and the cited PDF pages. Checking only the figures collected beforehand misses mistakes made while writing. Check the City's labels word for word against the file too. Have the script list every number that it didn't test, and check those by eye. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
 
-**Before a step that can't be undone,** such as listing a spreadsheet as published, check the file itself against the current `output/`, not its name or an earlier result. A check on wording should cover all the text, and list what it leaves out.
+**Before a step that can't be undone,** such as listing a spreadsheet as published, check the file itself against the current `output/`, not its name or an earlier result. A review of a spreadsheet names the sha256 of the file it read, and `export_products.py {year} --published` takes that sha256 and refuses any other file. So don't rebuild between the review and the listing, and list a revision before editing `scripts/product_notes.py` for the next one. A check on wording should cover all the text, and list what it leaves out.
 
 ## Stop and ask when
 

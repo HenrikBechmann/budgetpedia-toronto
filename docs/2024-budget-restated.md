@@ -110,12 +110,14 @@ Row 5218, in the City's corporate revenues, is $250,300,000. It is labelled only
 - **The book names the program.** It expects "An ongoing commitment of Interim Housing Assistance Program (IHAP) federal funding to address the estimated $250 million in annual costs of shelters support for refugees and asylum seekers in 2024" (PDF p. 103).
 - **A City report says that it is in the approved budget.** "Included in the 2024 Operating Budget, Toronto Shelter and Support Services has a budgeted recovery of $250 million in the Interim Housing Assistance Program (IHAP) funding" ([variance report for the first nine months of 2024](https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-251139.pdf), PDF p. 2). No row in the shelter division shows it.
 - **The row is usually small.** The same label in the same accounts is $300,000 in the City's 2022, 2023 and 2026 detailed budgets, and $500,000 in 2020 and 2021. So 2024 looks like the usual amount plus exactly $250 million. The exception is 2025, when the row is an [unexplained $34.0 million that lowers revenue](2025-budget-restated.md#an-unexplained-340-million-taken-off-revenue).
-- **The money seems to have moved to the shelter division during the year.** The City's year-end report compares each program's results with its budget ([variance report for 2024](https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-257057.pdf)). Two of those budgets aren't the approved ones. The corporate line that holds this row is exactly $250 million lower, and the shelter division's net budget is lower by almost as much:
+- **The money seems to have moved to the shelter division during the year.** The City's year-end report compares each program's results with its budget ([variance report for 2024](https://www.toronto.ca/legdocs/mmis/2025/ex/bgrd/backgroundfile-257057.pdf)). Most programs' budgets changed during the year, while the total stayed the same. Two of the largest changes nearly match. The corporate line that holds this row is exactly $250 million lower, and the shelter division's net budget is lower by almost as much:
 
   | Net budget, $ thousands | As approved | In the year-end report | Change |
   |---|---:|---:|---:|
   | Other Corporate Revenues | −589,794 (budget book, PDF p. 105) | −339,794 (PDF p. 13) | 250,000 |
   | Toronto Shelter and Support Services | 488,956 (detailed budget) | 241,178 (PDF p. 12) | −247,778 |
+
+  The other large drop, $188.2 million, is in Other Corporate Expenditures. The report lists a transfer of $63.6 million from there to the police budgets, because of a collective agreement (PDF p. 18). It doesn't link the rest to any other change.
 
   That the City moved the $250 million is an inference. The report doesn't say so. The division's revenue budget rose by more, from $299.9 million to $605.1 million (PDF p. 16), so other changes are mixed in.
 - **The City did receive about that much from the program.** Its 2024 financial report says that it recognized $262 million from the program in 2024, and $192 million in 2023 (PDF p. 77). Those are results, not budgets.
@@ -244,7 +246,7 @@ The amounts were added before rounding, so the last line looks $0.1 million off.
 
 **Before you use these figures:**
 
-- **The support figure isn't the one in the 2024 note.** Briefing Note 4 gives $16.8 million, and a result of $42.5 million after support. Its amount for Revenue Services, $10.5 million, is the same as the payments to the Province, which are already in the costs (PDF p. 3). We think that the note counts those payments twice by mistake, but no document says so. The 2025 note gives $5.1 million for Revenue Services, so we use that note for all three programs.
+- **The support figure isn't the one in the 2024 note.** Briefing Note 4 gives $16.8 million, and a result of $42.5 million after support. Its amount for Revenue Services, $10.5 million, is the same as the payments to the Province, which are already in the costs (PDF p. 3). We think that the note counts those payments twice by mistake, but no document says so. The 2025 note gives $5.1 million for Revenue Services, so we use that note for all three programs. That note's own result for 2024 is $47.7 million, the same as ours (PDF p. 3).
 - **It is also too high for parking alone.** It is $5.1 million for Revenue Services, $4.9 million for Legal Services and $1.7 million for Court Services. The 2024 note says that its Legal Services amount also covers disputes over red light and speed camera penalties (PDF p. 3). All three amounts are in those programs' own budgets.
 - **Not all of the revenue is from parking tags.** Tags bring in $121.2 million (Briefing Note 4, PDF p. 3). The other $1.5 million is in the unit's own budget, and includes the $0.9 million from reserves mentioned below.
 - **Don't subtract these figures from the statement's lines.** The unit's costs include $2.3 million for its capital contribution and $0.7 million for other reserves, and its revenue includes $0.9 million drawn from reserves ([budget notes](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242384.pdf), PDF p. 12). The statement treats money like that as transfers inside the City, not as costs or revenue.
@@ -595,7 +597,9 @@ These aren't a review. The same assistant did the work and the checking, so it c
 
 **It found three things missing from this page:** better evidence on [row 5218](#a-judgement-2503-million-for-sheltering-refugee-claimants), a small payment between City programs that is probably counted on both sides, and the fact that a review had been done.
 
-**Not reviewed yet:** we made those three changes later the same day, and added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table. No figure in the statement changed.
+**We made those three changes later the same day, and added [parking tags as a whole](#parking-tags-as-a-whole).** It is a separate table. Another Claude session then reviewed the changes and the table, also on 2026-12-19. No figure in the statement changed.
+
+**Not reviewed yet:** two additions made after that. One says [how many other budgets changed during the year](#a-judgement-2503-million-for-sheltering-refugee-claimants). The other says that the City's own result for [parking tags](#parking-tags-as-a-whole) is the same as ours. No figure in the statement changed.
 
 ## Check it yourself
 

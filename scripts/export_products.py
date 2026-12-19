@@ -1,7 +1,7 @@
 """Build a formatted spreadsheet (.ods) of one year's pro forma normalized statement.
 
-    .venv/bin/python scripts/export_products.py 2026              build the next revision
-    .venv/bin/python scripts/export_products.py 2026 --published  list that revision as published
+    .venv/bin/python scripts/export_products.py 2026                     build the next revision
+    .venv/bin/python scripts/export_products.py 2026 --published SHA256  list that revision as published
 
 Reads   output/{year}.normalized-budget.csv and output/{year}.statement.csv
         mappings/{year}.groups.csv   the approved grouping rules
@@ -11,10 +11,17 @@ Writes  data/products/{year}.pro-forma-normalized-statement.revision-{number}.od
 
 Revisions: the number is one more than the year's last published revision, so the file can
 be rebuilt until it is published. Every run first checks that each listed file is there and
-unchanged. A listed file is never written over. Run --published only for a file that has
-been reviewed and shared. Don't rebuild between the review and that, because each build
-shows a new time. Before listing a file, --published checks the year and revision number
-shown inside it, and compares every figure and row with output/. It doesn't compare the words.
+unchanged. A listed file is never written over.
+
+Publishing: each build prints the file's sha256. A review should name the sha256 of the file
+it read. Run --published only for a file that has been reviewed and shared, with the sha256
+from the review. It stops if the file isn't exactly that one, so a file that was rebuilt or
+edited after its review can't be listed. It also checks the year and revision number shown
+inside the file, and compares every figure and row with output/. It doesn't read the words,
+so checking those is the review's job.
+
+List a revision as published before you edit product_notes.py for the next one. Once the notes
+have a list of changes for the next revision, --published refuses the one before it.
 
 Totals in the file are formulas over its Rows sheet. Before writing, the script
 reads the calculated values and the rows back and compares them with output/. If
@@ -123,19 +130,22 @@ def add_up(rows, filters):
 
 
 AMOUNT = re.compile("|".join((
-    r"\$\s*[-−–]?\s*\d(?:[\d,.]*\d)?",                                                                    # $5, $ 5.2
-    r"\d(?:[\d,.]*\d)?[\s-]*(?:%|per\s?cent|(?:millions?|billions?|thousands?|dollars?|cents?|rows)\b)",  # 5%, 5.2 million, 12 rows
-    r"\d(?:[\d,.]*\d)?\s*(?:M|B|K|bn|mn)\b",                                                              # 5.2M, 5 B
-    r"\b(?:million|billion|thousand)\b",                                                                  # five million
-    r"\d{1,3}(?:,\d{3})+|\d+\.\d+",                                                                       # 1,234 and 342.2
+    r"\$\s*[-−–]?\s*\d(?:[\d,.]*\d)?",                                                      # $5, $ 5.2
+    r"\d(?:[\d,.]*\d)?[\s-]*(?:%|(?:dollars?|cents?)\b)",                                   # 5%, 5 dollars
+    r"(?<![\d.,])(?!20(?:19|2\d)[\s-]+rows?\b)\d(?:[\d,.]*\d)?[\s-]*rows?\b",              # 12 rows, but not "2024 rows"
+    r"\d(?:[\d,.]*\d)?\s*(?:M|B|K|bn|mn)\b",                                                # 5.2M, 5 B
+    r"\b(?:millions?|billions?|thousands?)\b|\bper[\s-]?cent\b|\d\s*per[\s-]?cent",         # five million, millions of, forty per cent
+    r"\bdollars\b(?!\s+are\s+nominal\b)",                                                  # fifty dollars, but not "the dollars are nominal"
+    r"\d{1,3}(?:,\d{3})+|\d+\.\d+",                                                         # 1,234 and 342.2
 )), re.IGNORECASE)
+COUNCIL_ITEM = re.compile(r"(?<![\w.,$])20\d\d\.[A-Z]{2,3}\d{1,3}\.\d{1,3}(?!\w|%|[.,]\d)")  # 2026.MPB38.1 isn't an amount
 
 
 def check_words():
     """Stop if an amount is typed anywhere in product_notes.py. Only the figures can hold one, marked "typed", with its PDF page."""
     def look(value, place):
         if isinstance(value, str):
-            found = AMOUNT.search(value)
+            found = AMOUNT.search(COUNCIL_ITEM.sub("council item", value))
             if found:
                 stop(f"an amount is typed into product_notes.py ({place}), so it can't be checked: {found[0]} in \"{value}\"")
         elif isinstance(value, dict):
@@ -200,6 +210,7 @@ def year_notes(rows, rules, year):
         "revenue": [(group, fill(block["revenue"].get(group, note))) for group, note in shared.REVENUE],
         "expense": [(group, fill(block["expense"].get(group, note))) for group, note in shared.EXPENSE],
         "transfers": [(line, fill(note)) for line, note in shared.TRANSFERS],
+        "principles": [fill(x) for x in shared.PRINCIPLES],
         "levies": fill("Money set aside. Includes {levies} from special property tax levies for transit and housing."),
         "divisions": fill(shared.DIVISIONS + (f" The {abs(left):.0f} cents left over, from rounding in the City's file, are in total expenses." if left else "")),
         "steps": steps, "steps_footnote": fill(block["steps_footnote"]), "rule_names": names, "open_items": items,
@@ -313,7 +324,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
         "The City didn't produce it. It counts money that comes into or goes out of the City as a whole, and shows money moved between the City's own accounts separately.",
         f"Revision {revision}, a draft made on {made:%Y-%m-%d at %H:%M} (Toronto time), from figures of {produced_on}. The Changes sheet says what changed in each revision. "
         f"Made by {CREDIT}, with an AI assistant (Claude). {notes['reviewed']}",
-        f"Source: the City's {year} detailed budget (its approved operating budget spreadsheet), "
+        f"Statement base: City of Toronto budgets. Source: the City's {year} detailed budget (its approved operating budget spreadsheet), "
         f"{sum(x['row_kind'] == 'published' for x in rows):,} rows, plus {sum(x['row_kind'] == 'journal' for x in rows)} added by us. "
         "These are budgeted amounts, not actual spending.",
         LICENCE,
@@ -396,6 +407,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
         "To see the rows behind a step, filter the Rows sheet on its change rules. Rules D01 and D02 mark rows left as the City has them.",
         f"The City's file doesn't balance: revenues are ${-sum(Decimal(x['amount']) for x in rows if x['row_kind'] == 'published') / 1000000:,.1f}M higher than expenses. "
         "The first step explains why.",
+        *notes["principles"],
     ], widths)
     header(ws, r, ["Step", "Revenues", "Expenses", "Internal transfers", "Left to explain", "Why", "Change rules"], {2, 3, 4, 5})
     ws[f"G{r}"].alignment = Alignment(horizontal="left", vertical="top", indent=2)
@@ -840,8 +852,8 @@ def check_draft(path, year, number, folder):
         stop(f"the file's figures aren't the ones output/ gives. Number that differ: {len(difference['moved']):,}. The first is {key}: {got}, not {want}")
 
 
-def publish(year, listed):
-    """Check the latest draft, then add it to the table of published revisions."""
+def publish(year, listed, reviewed):
+    """Check that the latest draft is the file that was reviewed, then add it to the table of published revisions."""
     number = sum(x["year"] == year for x in listed) + 1
     path = PRODUCTS / f"{year}.pro-forma-normalized-statement.revision-{number}.ods"
     if not path.exists():
@@ -850,6 +862,8 @@ def publish(year, listed):
         copy = Path(folder) / "listed.ods"
         shutil.copyfile(path, copy)
         sha256 = checksum(copy)
+        if sha256 != reviewed:
+            stop(f"{path.name} isn't the file that was reviewed. Its sha256 is {sha256}, not {reviewed}")
         check_draft(copy, year, number, Path(folder))
     if checksum(path) != sha256 or read_revisions() != listed:
         stop("the file or the list of revisions changed while it was being checked")
@@ -864,12 +878,14 @@ def publish(year, listed):
 
 def main():
     year, *more = sys.argv[1:] or [""]
-    if year not in shared.YEARS or more not in ([], ["--published"]):
-        sys.exit(f"Usage: export_products.py YEAR [--published]. Years with notes: {', '.join(sorted(shared.YEARS))}.")
+    if year not in shared.YEARS or more[:1] not in ([], ["--published"]) or len(more) > 2:
+        sys.exit(f"Usage: export_products.py YEAR [--published SHA256]. Years with notes: {', '.join(sorted(shared.YEARS))}.")
+    if more and not re.fullmatch(r"[0-9a-f]{64}", "".join(more[1:])):
+        stop("--published needs the sha256 of the reviewed file, as 64 digits and small letters. Take it from the review, not from the file")
     check_words()
     listed = read_revisions()
     if more:
-        return publish(year, listed)
+        return publish(year, listed, more[1])
     earlier = [x for x in listed if x["year"] == year]
     revision = len(earlier) + 1
     target = PRODUCTS / f"{year}.pro-forma-normalized-statement.revision-{revision}.ods"
@@ -894,8 +910,10 @@ def main():
         if before and compare(before, figures_in(back), revision) != difference:
             stop("the finished file's figures aren't the ones on its Changes sheet")
         read_revisions()
+        sha256 = checksum(ods)
         shutil.copyfile(ods, target)
     print(f"{target.relative_to(ROOT)}, made {made:%Y-%m-%d %H:%M}: {count:,} rows and {checked} totals match output/")
+    print(f"sha256 {sha256}")
     if difference:
         print(difference["summary"])
 

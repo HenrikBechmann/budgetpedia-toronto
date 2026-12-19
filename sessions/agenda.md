@@ -15,11 +15,16 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 - **Save three more source files, with copies on Drive?** The planner recommends yes.
   - The 2026 staff budget report ([261659](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261659.pdf)). The 2026 page cites it and says that we didn't keep a copy, so that line changes too.
   - The City's 2024 briefing note on parking tags ([242417](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242417.pdf)) and the Parking Enforcement Unit's 2024 budget notes ([242384](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242384.pdf)). Council's 2024 budget decision links to both (2024.MPB15.1, PDF pp. 21 and 23).
-- **Add the parking tags table to the 2024 page?** The planner recommends yes, after the cbrief-011 review. In thousands of dollars:
+- **Add the parking tags table to the 2024 page?** The planner recommends yes. In thousands of dollars:
   - Costs are 63,339.9: 52,839.3 for the unit and 10,500.6 paid to the Province (row 5183). Revenue is 122,705.7, and the difference is 59,365.8. The 2024 budget book has the same costs and revenue (PDF pp. 107 and 109).
   - For support from other programs, use 11,633.2, from the 2025 briefing note (PDF p. 3). The 2024 note says 16,845.3, but its Revenue Services line (10,500.6) is the same as the payments to the Province, for 2022 and 2023 as well. The 2025 note gives 5,093.5 for that line. The 2024 note probably repeats the payments by mistake, which is an inference.
 
+- **Mention the "Cont From Current" rows on the pages?** From the [cbrief-011 review](cbrief-011-restate-2024.md). Three 2024 revenue rows, $1.3M in all, look like payments from other City programs, and the page's note on internal payments leaves them out. The 2025 and 2026 budgets have similar rows. The planner recommends yes: one sentence on each of the three pages, with no figure changed.
+- **Save the 2023 program budget notes?** There are about 50. They are the only source found so far that splits 2023 staff into operating and capital positions. The planner recommends yes, with copies on Drive.
+
 **Settled since (Henrik)**
+
+- **Staff positions come from the council agenda items, in tables for later use** (2026-12-19), because those split operating from capital positions. The brief is [cbrief-013](cbrief-013-staff-positions.md).
 
 - **The last four questions: yes to all** (2026-12-19).
   - **Listing a spreadsheet as published will require the checksum of the reviewed file.** Without it, a draft that was rebuilt after its review could be listed without a warning. It goes in the 2024 spreadsheet brief.
@@ -61,10 +66,11 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Then, in order**
 
-1. The review of [cbrief-011](cbrief-011-restate-2024.md) is running in a fresh session (2026-12-19). The brief built the 2024 output and its page. Its five lessons for the skill go in after the review.
+1. [cbrief-011](cbrief-011-restate-2024.md), the 2024 output and its page, is reviewed (2026-12-19). The work is sound and no figure is wrong. Once Henrik has answered the questions above, write one short brief for the wording: the row 5218 evidence, R13's reason, the five lessons for the skill, and the places that still say 2024 isn't reviewed.
+   [cbrief-013](cbrief-013-staff-positions.md), the staff positions tables, is ready to run.
    [cbrief-012](cbrief-012-parking-tags-table.md), the parking tags table for the 2026 and 2025 pages, is finished (2026-12-19). The planner checked its rows, totals and the published files, and found no problem. It still needs a review in a fresh session.
 2. [cbrief-010](cbrief-010-spreadsheet-checks.md) is finished and reviewed (2026-12-19). The work is sound, and no figure changed. Its new wording waits for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
-3. After cbrief-011 is reviewed, write a brief for the 2024 spreadsheet. State the two principles in the spreadsheets' notes at the same time. Include the three follow-ups from the cbrief-010 review: the checksum of the reviewed file, listing a revision before editing the wording for the next one, and the gaps in the typed-amount check.
+3. After the wording brief in step 1, write a brief for the 2024 spreadsheet. State the two principles in the spreadsheets' notes at the same time. Include the three follow-ups from the cbrief-010 review: the checksum of the reviewed file, listing a revision before editing the wording for the next one, and the gaps in the typed-amount check.
 4. Before 2023, write a small kept tool in `ai-scripts/` that compares each rule's rows and dollars with an approved year's, and lists labels that moved. Both planning sessions wrote a throwaway version.
 5. Then the earlier years. Henrik's post says the plan is to go back to 2020, or maybe 2019.
 
@@ -153,5 +159,5 @@ The order: yearly statements in nominal dollars, then comparisons, then the dash
   - **The 2025 gap.** Operating plus non-levy is 19,274 for both revenues and expenses. The 2025 workbook has the same revenues (19,273.6) but expenses of only 18,131.3. The 2025 budget book confirms the difference, 1,142.2 (PDF p. 103).
 - **Statements based on the audited accounts** (Henrik, 2026-12-19, reported by the cbrief-005 session). Henrik expects a later skill to start from the audited statements instead of the budgets. Every line of `output/2026.statement.csv` now has a `statement_base` column, "City of Toronto budgets", so the two can't be confused. Related to the note 21 item above.
 - **Comparisons across years, after the baseline** (Henrik, 2026-12-18). Adjust for inflation with Statistics Canada figures for Toronto, and show amounts per 100,000 population. Both need updating every year. To settle then: which price index, which population series, and the base year. Keep the nominal figures beside the adjusted ones.
-- **Staffing measures for direct service costs** (Henrik, 2026-12-18). The council agenda items in `data/budget agendas/` give full-time equivalent staff, which could support measures such as direct service cost per position. Not yet checked: whether every year has them, and whether their programs match the detailed budget's.
+- **Staffing measures for direct service costs** (Henrik, 2026-12-18). The council agenda items in `data/budget agendas/` give full-time equivalent staff, which could support measures such as direct service cost per position. [cbrief-013](cbrief-013-staff-positions.md) puts them in tables. After that: match the programs to the detailed budget's, which needs Henrik's approval, and decide whether a measure counts capital positions. The City puts their cost in the operating budget and recovers it from capital projects (2023 budget book, PDF p. 150).
 - **A normalized capital budget** (Henrik, 2026-12-18, lower priority). The operating budget comes first. What "normalized" means for capital is still to be worked out. Starting points: we have no detailed capital files yet, only what the budget books and council agenda items say. The operating statement already shows the link between the two, $1,120.9M going to capital in 2026. That money should be counted once if the two are ever shown together.

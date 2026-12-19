@@ -48,7 +48,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| – | Nothing queued | – |
+| [cbrief-013](cbrief-013-staff-positions.md) | Tables of operating and capital staff positions by program, from the council agenda items | queued |
 
 ## Done
 

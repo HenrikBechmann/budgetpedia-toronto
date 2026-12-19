@@ -5,13 +5,18 @@ description: Turn one year of the City of Toronto's operating budget (working/{y
 
 # Prepare a budget year
 
-Method: Henrik Bechmann. Status: written from 2026, then tested on 2025 and corrected (2026-12-19). The corrected version hasn't been tested on another year.
+Method: Henrik Bechmann. Status: written from 2026, then tested on 2025 and 2024, and corrected after each (2026-12-19). The latest corrections haven't been tested on another year.
 
 ## What this produces
 
 The City's file mixes outside money with money moved between the City's own pockets. This skill separates them, so that:
 
 > revenues − expenses − net internal transfers = 0
+
+Two principles decide every change (Henrik):
+
+1. **Separate internal transfers.** Money moved inside the City is neither revenue nor an expense.
+2. **Offset recoveries and discounts.** They reduce the cost or revenue they belong to, instead of being counted separately.
 
 The operating surplus is revenues less expenses. The net internal transfers show where that surplus goes: debt principal, capital and reserves.
 
@@ -23,7 +28,7 @@ It writes three proposals for Henrik to approve, and no code that applies them:
 - `mappings/{year}.classification.proposed.csv`: rules that give every published row an adjusted type
 - `mappings/{year}.groups.proposed.csv`: rules that sort revenues and expenses into the statement's groups
 
-Once Henrik approves, rename them without `.proposed` and record the approval in the brief. Use an approved year's files in `mappings/` (2025 or 2026) as the model for columns and wording. Their rules are a starting point, not an answer: test each one against the new year's rows before reusing it.
+Once Henrik approves, rename them without `.proposed` and record the approval in the brief. Use an approved year's files in `mappings/` (2024 to 2026) as the model for columns and wording. Their rules are a starting point, not an answer: test each one against the new year's rows before reusing it.
 
 ## Ground rules
 
@@ -51,6 +56,12 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 - Compare the workbook's checksum with the City's current download ([the dataset page](https://open.toronto.ca/dataset/budget-operating-budget-program-summary-by-expenditure-category/)). If they differ, compare the rows and their order, and stop and ask which one to use.
 - Confirm from its first page that each PDF is the year you think it is.
 - List the year's documents that are missing, such as budget notes, and say which judgements depend on them. Ask before downloading any.
+- Read council's decision on the budget for amendments made after the proposed budget. They often appear as round amounts in the corporate accounts. In 2024 they explained a $30.0M dividend.
+- Look for three more kinds of document in the council agenda items. In 2024 they explained most of the unnamed corporate rows:
+  - The appendix to the staff budget report that lists corporate reserve draws by fund, in dollars.
+  - The reserve forecast, which lists draws by fund and program, in thousands.
+  - The year's operating variance reports, which say what the approved budget includes.
+- Check whether a document describes the proposed budget or the approved one. A budget note can say that money isn't in the budget, and council can add it later.
 
 Compare the working file with the City's workbook row by row: all seven labels, the amount, the row number, and no missing or extra rows. `ai-scripts/check_rows.py {year}` does this. Matching totals aren't enough, because two errors can cancel out.
 
@@ -73,8 +84,9 @@ Interest is an expense. Principal is an internal transfer. Back out the publishe
 
 For the ratio, use the best source there is, and round to a whole percent:
 
-1. **The budget year's own annual financial report, if it is out.** It converts the approved budget to the City's accounting basis, and lists the debt principal it takes out. Divide that by the published debt line. Check the result against the interest and principal the City actually paid that year. For 2025: 57% principal, 43% interest (2025 report, PDF pp. 12 and 58).
+1. **The budget year's own annual financial report, if it is out.** It converts the approved budget to the City's accounting basis, and lists the debt principal it takes out. Divide that by the published debt line. Check the result against the interest and principal the City actually paid that year. For 2025: 57% principal, 43% interest (2025 report, PDF pp. 12 and 58). For 2024: 58% and 42% (2024 report, PDF pp. 12 and 60).
 2. **Otherwise, the long-term debt note in the previous year's report,** which schedules principal and interest for the coming year. For 2026: 58% principal, 42% interest. Use only the ratio, because the schedule's total doesn't match the budget line. Say that it may understate interest: for 2025 the schedule gave 40%, and the later report 43%.
+   Check that the schedule lists interest. The 2023 report's lists principal only, so it gives no ratio.
 3. **If there is neither,** use 50/50 and say so.
 
 State which source was used. When a better one comes out, tell Henrik instead of changing an approved year.
@@ -85,23 +97,28 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 
 **Before any recovery rule, list the rows with an unexpected sign on both sides:** negative expenses and positive revenues. Give each large one its own rule, ahead of the general ones. In 2025, a general recovery rule would have turned a positive revenue row of $34.0M into an expense.
 
-**Look separately at the large rows that a general recovery rule catches,** above all in the corporate accounts. Stop and ask about one that has no match in the budget book. In 2024, for example, one corporate row labelled "Other Recoveries" is −$250.3M.
+**Look separately at the large rows that a general recovery rule catches,** above all in the corporate accounts. Stop and ask about one that has no match in the budget book. In 2024, for example, one corporate row labelled "Other Recoveries" is −$250.3M. To find out what such a row is:
+
+- **Compare it with its usual amount in other years.** If it is the usual amount plus a round number, look for the round number in the budget book's text, not only in its tables.
+- **Look in the next year's file for the same money in its proper place.** A one-year amount in the corporate accounts often moves to the program it was for.
+- **When a budget book line changes sharply, list the rows behind it in both years,** and explain the change row by row.
+- **Look for evidence the other way too,** and record it in the rule's reason.
 
 **Look for equal amounts with opposite signs inside a program.** Report the totals with and without them. In 2025, a positive Planning Act draw cancelled a negative grant and hid most of the draws.
 
 **Transfers**
 - Contributions to and from reserves, and contributions to capital.
-- The Parking dividend row.
+- The Parking dividend row. A dividend from any other City body is a transfer only if the revenue that pays it is in the file. Otherwise it is revenue. Find out which body declares it, because the row may name a different one, and say which.
 - Some reserve draws are outside money that only passes through a reserve fund, such as provincial gas tax. Compare provincial subsidies and reserve draws with the budget book's table. If one is short by what the other is over, look for that amount in the book, then split the row with a journal entry so that the outside money is revenue. If no row shows it separately, mark the choice of row as an inference.
 - Check every restricted reserve for outside money, not only the ones the book flags. Development charges are an example: the book itself counts them as reserve draws, so the comparison won't reveal them. Look at the labels of all reserve draws. Where a label names an outside source, ask whether to count it as revenue, however small it is, so that like amounts are treated alike. Say on the page what is left: draws whose labels don't name a source may also include outside money.
-- Read the budget book's reserve fund tables. Read their debt servicing lines as well as their operating withdrawals, and compare both with the draws in the file, starting with the ones whose labels name a source. Combinations of the book's lines may add up to a single row. In 2025, $45.6M of debt costs paid by the State of Good Repair fund and the book's corporate debt draw together equal one unnamed $199.5M draw. Publish a list of the restricted funds that no row names. They stay transfers.
+- Read the budget book's reserve fund tables. Read their debt servicing lines as well as their operating withdrawals, and compare both with the draws in the file, starting with the ones whose labels name a source. Combinations of the book's lines may add up to a single row. In 2025, $45.6M of debt costs paid by the State of Good Repair fund and the book's corporate debt draw together equal one unnamed $199.5M draw. Publish a list of the restricted funds that no row names. They stay transfers. If the book has no table of withdrawals (2024), use the reserve forecast and the corporate appendix (step 1). If neither exists, say that the draws weren't checked.
 - Name the special levies (2025: $424.5M, 2026: $458.8M) in the reason of the rule that catches them. The City posts them beside the property tax, as contributions to reserves. They explain the whole difference between the file's revenues and the book's total.
 - Flag contributions for insurance, vehicles and sick leave as `operating set-aside`. They are transfers on paper but pay for running costs.
 - Don't rely on the City's label to find money for capital. Since 2024, capital from current has been labelled as a contribution to reserve funds.
 
 **Offsets.** Foreseeable recoveries and discounts reduce the related expense or revenue. The amount and sign stay the same; only the type changes.
 - Inter-divisional recoveries become negative expenses. They must net to zero city-wide against the charges. They don't net to zero within a program, so keep them visible there.
-- Recoveries from capital become negative expenses. The City does this itself in 2026 (`Contra-Cap` items). Earlier files show them as revenue under `Transfers From Capital` or `xTransfers From Capital`, so they need a rule. Group them with the costs they repay (Direct service costs), so that the years mean the same thing.
+- Recoveries from capital become negative expenses. The City does this itself in 2026 (`Contra-Cap` items). Earlier files show them as revenue under `Transfers From Capital` or `xTransfers From Capital`, so they need a rule. Check how the year spells a category before reusing a rule: a rule that matches no rows may only be misspelled. Group them with the costs they repay (Direct service costs), so that the years mean the same thing.
 - Other recoveries and supplier discounts become negative expenses.
 - Fee rebates and refunds become negative revenue. So do tax write-offs, because that tax is never collected.
 - Look for equal amounts paid by one program and received by another, allowing a few cents' difference. An outside body that the City funds can be a program in the file, so a payment to it is counted twice. Confirm the payer in a City document, then offset the receipt against expenses. If the two amounts are close but not equal, trace the difference as described below. Offset it only if it is the same pair each year, and state the difference.
@@ -140,6 +157,7 @@ Sort every row that isn't a transfer into the statement's groups, using 2026's a
 - **Ask what the City's money buys.** Paying a supplier for a service to people is outsourcing. Giving money to people or organizations is a grant or transfer. If the label doesn't say who is paid, call it a judgement and say how the groups change if the reader disagrees.
 - **Look for the same kind of cost filed in two categories,** and put both in one group. In 2026 the City filed realty taxes under Service And Rent and payments in lieu of taxes under Other Expenditures.
 - **Use the same group in every year** when one year nets a recovery against a cost and another lists it as revenue. Put that rule ahead of the one for Offsets, and say how much it moves.
+- **Look for costs that were only relabelled.** For each group, list the labels that moved by more than 25% and $5 million from an approved year. Then look in the same program for a label that moved the other way. If the cost is the same, keep it in one group. In 2024, shelter hotel rent was probably filed under rentals.
 - **Don't add a catch-all rule.** A row that matches nothing should stop the script, so that someone looks at it.
 - **Publish the share of each group whose purpose isn't known.** Do it for revenue groups as well as expense groups. In 2026, $616.4M of outsourcing (16.7%) was labelled only "Other Expenses", and $190.2M of all other revenue (16.6%) only "Sundry Revenue" or "Contrib - Other" and the like. Say when a group's total is after negative rows, and give the amount.
 - **List every negative label among the expenses,** with its rows and dollars, leaving out offsets and internal recoveries. Disclose the large ones together on the page, and say which ones the files don't explain. Don't wait to come across them one at a time. In 2026, five labels came to −$550.4M, and two of them went unnoticed until the fifth review or later.
@@ -168,6 +186,8 @@ Report the numbers, not just "passed".
 | Each of the City's categories | Its revenue, expense and transfer parts add up to the City's total, to the cent |
 | Totals on pages and spreadsheets | They match `output/` to the cent, not just as displayed. Include lines that "come to zero", because they can hold a few cents in another year (3 cents in 2025) |
 
+**Report category differences above rounding even when the total matches,** with the amount and the two categories. In 2024, about $10 thousand sat in a different category from the book's.
+
 **Matching total revenues doesn't prove it either.** It can't reveal outside money labelled as a reserve draw. Only the category comparison can.
 
 **A zero balance doesn't prove the classifications are right.** A misclassified row still sums to zero. Compare with the budget book wherever it has a matching figure.
@@ -180,7 +200,7 @@ After approval, write `mappings/{year}.expected-totals.csv` from the approved fi
 
 ### 8. Explain it
 
-Once the approved entries are applied with `scripts/normalize_year.py`, write `docs/{year}-budget-restated.md` for outside readers, some of them skeptical. Use the 2026 page as the model. Name the dollars as nominal, not adjusted for inflation. Take every figure from `output/`, and say plainly what is estimated, what is uncertain and what hasn't been reviewed. State the statement base near the top.
+Once the approved entries are applied with `scripts/normalize_year.py`, write `docs/{year}-budget-restated.md` for outside readers, some of them skeptical. Use the 2026 page as the model. Name the dollars as nominal, not adjusted for inflation. Take every figure from `output/`, and say plainly what is estimated, what is uncertain and what hasn't been reviewed. State the statement base near the top. Under "The idea behind it", state both principles side by side, with the test for offsets. Link each source so that it opens or downloads: GitHub can't display the City's spreadsheets, so link to the raw file.
 
 Put the estimates and open items in one table: the amount, what was assumed, why, and how the result changes if that is wrong. For each judgement, give the best case against it.
 
@@ -192,6 +212,8 @@ Check every sentence about the totals against the signs of their parts. For exam
 - Work out the amounts quoted in notes from the data each time. Then a sentence copied from another year can't keep that year's figure.
 
 After writing the page, check every figure and quote on it by script against `output/`, the workbook and the cited PDF pages. Checking only the figures collected beforehand misses mistakes made while writing. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
+
+**Before a step that can't be undone,** such as listing a spreadsheet as published, check the file itself against the current `output/`, not its name or an earlier result. A check on wording should cover all the text, and list what it leaves out.
 
 ## Stop and ask when
 

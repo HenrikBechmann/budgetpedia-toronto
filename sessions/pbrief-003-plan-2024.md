@@ -89,7 +89,37 @@ Check each one. The skill should lead you to most of them by itself. If it doesn
 
 ## Approval
 
-_(Henrik's decision on each proposal, with the date)_
+**Approved by Henrik, 2026-12-19**, in the Budgetpedia Agenda session: all eight as recommended in the Report. Henrik added one instruction: use the detailed budget as the base. Where another City document differs, it is evidence only.
+
+Henrik also approved downloading the 2024 budget notes. They were read after the approval. They changed no figure, but they changed some of the reasons, as noted here.
+
+| # | Question | Decision | What the City's other documents added |
+|---|---|---|---|
+| 1 | Row 5218, $250.3M (C21, R21) | Federal support, marked as an inference | **Stronger, still an inference.** The 2024 variance reports say that the approved budget includes "a budgeted recovery of $250 million" from the federal program, under the shelter program (both PDF p. 2). No page names the row. The shelter program's budget notes, written before Council's decision, say that the money isn't confirmed and isn't in the budget (PDF pp. 11 and 14). |
+| 2 | Row 5191, $27.4M (C07) | An offset, disclosed as unexplained | Nothing. Still unexplained. |
+| 3 | Shelter rentals, $101.3M (E12) | Outsourcing | Supported, not settled. The shelter notes give $274.0M for temporary hotels, including room rents (PDF pp. 11 and 23). They don't name the row. |
+| 4 | General financial expenses, $40.9M (E13) | Direct service costs | – |
+| 5 | Debt interest (J04) | 42%, an estimate | – |
+| 6 | Development charges, $73.9M (C17) | Outside revenue | **Confirmed.** The City's reserve forecast shows every row's amount. Another $0.8M is inside row 5189, whose label names no source, so it stays a transfer. |
+| 7 | CreateTO dividend, $30.0M (D01) | Outside revenue, disclosed | **The Report's reason was wrong.** CreateTO's own revenue is in the file (rows 1890 to 1892, $18.5M, which exactly covers its costs). The dividend is revenue because it was to be declared by Build Toronto Inc. (2024.CC15.1, PDF p. 8 of our copy), a City corporation with no rows in the file. |
+| 8 | The $878,400 left in row 5209 (J05) | A transfer | **Explained,** to the dollar: draws on the sick leave fund and the police sick pay fund. |
+
+**Other rows that are now explained,** to the dollar: 112 and 113 (debt servicing) and 5189 (six corporate draws). Row 5210 is the Tax Rate Stabilization reserve plus the Capital Financing reserve, within rounding.
+
+**One new doubt.** The Planning Act rule (C19) includes $1.78M for Economic Development & Culture that the reserve forecast shows as coming from the Land Acquisition fund instead (PDF p. 26). The detailed budget's label is followed, and the difference is recorded in the rule's reason. Disclose it on the page.
+
+**The documents,** in `data/budget notes/` with checksums:
+
+- the shelter and housing budget notes
+- the Mayor's report, and its appendix with the reserve forecast
+- Briefing Note 35 on reserves
+- the January budget report's appendix on corporate reserve draws
+
+The two variance reports aren't saved. The reason for C21 has their addresses.
+
+**The approved files** are `mappings/2024.*.csv`, without `.proposed`. No amount differs from the proposals in the Report.
+
+**How they were checked:** the planner worked out the expected totals with its own code, which also reproduces the approved totals for 2025 and 2026. `scripts/normalize_year.py 2024`, run in a scratch copy, passed every check and matched every line.
 
 ## Report
 

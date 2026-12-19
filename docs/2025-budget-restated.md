@@ -31,17 +31,32 @@ Every change is listed here with its evidence, and so are the weak points, so th
 
 ## The idea behind it
 
+Two principles explain the changes on this page.
+
+### First principle: money moved inside the City is neither revenue nor an expense
+
 Draw a circle around the City, and count the money that crosses it. Money that comes in from outside is revenue. Money that goes out to pay for something is an expense. Money that moves from one City account to another never crosses the circle, so it is neither.
 
 **One exception is debt.** Repaying principal does send money out, to lenders. But it repays borrowing and lowers what the City owes, so it isn't counted as an expense. Interest is.
 
 **The City does much the same for its own financial statements.** Its 2025 financial report says that the budget shown there "Does not recognize contributions to or withdrawals from reserves and discretionary reserve funds, receipt of proceeds from the issuance and principal repayments of long-term debt, and recovery of costs from internal programs" (PDF p. 10). It also says that "All intercompany assets and liabilities and sources of financing and expenses have been eliminated" (p. 44). The City goes further than we do. It also brings in other agencies and corporations, and replaces capital spending with a yearly charge for wear (amortization).
 
-**Why bother?** The detailed budget is a cash plan that mixes money from outside with money moving between the City's own accounts. That has three effects:
+### Second principle: recoveries and discounts reduce the cost or revenue they belong to
+
+When the City gets part of a cost back, the real cost was lower. When it gives back part of a fee, it really earned less. So a supplier discount lowers expenses, and a rebate on waste fees lowers revenue. We call these **offsets**.
+
+**The test:** we offset an amount only if it recovers part of that expense, or is a cost of raising that revenue. Rebates, refunds and taxes that won't be collected also lower revenue. Other money from outside stays in revenue, even if it helps pay for a particular cost. In a few cases the City's files don't show what an amount recovers, and this page says so.
+
+**An offset never changes the surplus.** It lowers revenues and expenses by the same amount. Offsets are listed under [change 7](#7-recoveries-rebates-and-other-offsets) and [change 8](#8-costs-charged-to-capital-projects).
+
+### Why bother?
+
+The detailed budget is a cash plan that mixes money from outside with money moving between the City's own accounts. That has four effects:
 
 1. **It doesn't balance.** Its revenues are $1,142.2 million more than its expenses, although the City's budget is balanced.
 2. **It counts some money twice.** A charge from one division to another is a cost in the first and a revenue in the second.
 3. **It treats savings as spending and withdrawals as income.** Putting money into a reserve is listed as an expense, and taking it out is listed as revenue.
+4. **It treats some money given back as income or spending.** A supplier discount is listed as revenue, not as a lower cost. A waste fee rebate is listed as an expense, not as a lower fee.
 
 ## Where the money comes from
 
@@ -441,6 +456,8 @@ No row in the detailed budget names any of these funds, so we left the money in 
 
 **A second Claude session then checked those changes, and the 2025 spreadsheet.** It worked out the totals again from the City's detailed budget, and every row and total matched to the cent. It found the figures added to this page right.
 
+**Not reviewed yet:** after these reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed.
+
 ## Check it yourself
 
 1. Open the City's detailed budget, `data/summary by category/source/2025.approved-operating-budget-summary-2025.xlsx`. Our copy was identical to the one on the City's website on 2026-12-19. Add up the amount column on the `Open Data` sheet, without the heading. You should get −1,142,211,259.53. The City lists revenues as negative numbers.
@@ -464,7 +481,7 @@ These checks catch accidental changes. They can't tell you whether an approved r
 
 The detailed budget is in this repository. The PDFs aren't, so the links go to the City's website, and the file names are the ones we use. Page numbers on this page are PDF page numbers, which can differ from the numbers printed on the pages. On 2026-12-19, the City's copies of the 2025 detailed budget, the budget book and the three financial reports were identical to the ones we used.
 
-- City of Toronto, approved operating budget summary, 2025 (the detailed budget): [2025.approved-operating-budget-summary-2025.xlsx](<../data/summary by category/source/2025.approved-operating-budget-summary-2025.xlsx>)
+- City of Toronto, approved operating budget summary, 2025 (the detailed budget): [2025.approved-operating-budget-summary-2025.xlsx](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2025.approved-operating-budget-summary-2025.xlsx). The link downloads the file, about 3 MB.
 - City of Toronto, [2025 Budget Summary](https://www.toronto.ca/wp-content/uploads/2025/05/96a6-2025-City-of-Toronto-Budget-Summary.pdf) (the budget book): `2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf`
 - City of Toronto, [2025 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2026/08/8df0-2025-CoT-Annual-Financial-Report.pdf), for the debt split, the City's accounting rules and Toronto Hydro: `2025.8df0-2025-CoT-Annual-Financial-Report.pdf`
 - City of Toronto, [2024 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2025/08/9515-2024-City-of-Toronto-Financial-Report.pdf), for the debt schedule and the shelter contracts: `2024.9515-2024-City-of-Toronto-Financial-Report.pdf`
@@ -474,4 +491,4 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
 - City of Toronto, [2024 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2024/bu/bgrd/backgroundfile-242320.pdf), for the two rates of increase: `2024.Toronto and Region Conservation Authority.backgroundfile-242320.pdf`
 - City of Toronto, [2026 budget notes for Transportation Services](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261731.pdf), on street furniture revenue: `2026.Transportation Services.backgroundfile-261731.pdf`
 - City of Toronto, [2026 budget notes for Exhibition Place](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261777.pdf), on how the City now lists capital recoveries: `2026.Exhibition Place.backgroundfile-261777.pdf`
-- City of Toronto, approved operating budget summaries for [2019](<../data/summary by category/source/2019.OperatingBudget.xlsx>), for the separate gas tax line, and for [2023](<../data/summary by category/source/2023.approved-operating-budget-summary-2023.xlsx>) and [2024](<../data/summary by category/source/2024.approved-operating-budget-summary-2024.xlsx>), for the conservation authority's payments
+- City of Toronto, approved operating budget summaries for [2019](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2019.OperatingBudget.xlsx), for the separate gas tax line, and for [2023](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2023.approved-operating-budget-summary-2023.xlsx) and [2024](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2024.approved-operating-budget-summary-2024.xlsx), for the conservation authority's payments. These links download the files, 3 to 4 MB each.

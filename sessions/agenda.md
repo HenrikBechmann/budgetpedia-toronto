@@ -12,11 +12,15 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Waiting for Henrik**
 
-- **The 2024 mappings:** eight questions in [pbrief-003](pbrief-003-plan-2024.md), under "Decisions still needed from Henrik". The planner recomputed the proposed statement with separate code (2026-12-19): every figure and every rule's count matches. The planner agrees with all eight recommendations, with one reason to correct. Question 7 says that CreateTO's own revenue isn't in the file. It is (rows 1890 to 1892, $18.5M, which exactly covers its costs). The dividend is revenue for another reason: it was to be declared by Build Toronto Inc. (2024.CC15.1, p. 8 of our copy), a City corporation with no rows in the file.
-- **Whether to download the 2024 budget notes** for shelter, housing and the corporate accounts. They might settle questions 1, 2, 3 and 6.
+- **cbrief-010's question:** should listing a spreadsheet as published also stop if its wording differs from `product_notes.py`? The session that built it recommends no, and the planner agrees. It would block a reviewed file whenever the wording for a later revision had already been edited.
+- **Whether to save the two 2024 operating variance reports** in `data/operating budget variances/`. They say that the approved budget includes the $250 million of federal shelter money. The session that ran pbrief-003 is asking.
+- **`CLAUDE.md`:** it still counts 7 budget notes, and there are 13. Some 2024 facts are also settled now: the gas tax, the budget book's total and the development charges.
 
 **Settled since (Henrik)**
 
+- **The 2024 mappings are approved** (2026-12-19), all eight questions as recommended, with the detailed budget as the base. The decisions and the newer evidence are in [pbrief-003](pbrief-003-plan-2024.md). The 2024 statement will show revenues of $15,427.0M, expenses of $13,788.1M and an operating surplus of $1,638.9M. The 2024 budget notes and reserve appendices are saved, and they explain most of the corporate rows that had no source.
+- **Both principles are on the explanation pages** (2026-12-19). Henrik asked whether the pages explain the two organizing principles: separate the internal transfers, and offset recoveries and discounts. They explained the first, and only listed the second as a change. "The idea behind it" now states both, with the test for offsets. No figure changed.
+- **The spreadsheet links under Sources now download the files** (2026-12-19). They opened a GitHub page that said it couldn't show files that big.
 - **The two new spreadsheets are published** (2026-12-19), as they were reviewed, in the Products folder on Drive. The public copies have the same checksums as ours. Henrik linked both on Bluesky the same day, in the thread that starts with the first 2026 post: [2025](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527nmzr7s2r) and [2026 revision 2](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527qtzbbk2r). Those links have to keep working. From now on these files stay put, like 2026 revision 1.
   - 2026 revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit), [.ods](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view)
   - 2025 revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/10h03hHhVZl51fX--7oDlmFw1CDQVM4oSb1yda4VMpsE/edit), [.ods](https://drive.google.com/file/d/1-A9wpiPJ6qgUHykaFf5E7W6sAiUGO8Hc/view)
@@ -45,11 +49,11 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Then, in order**
 
-Both briefs were written on 2026-12-19, at Henrik's request. They edit different files, so they can run at the same time.
-
-1. Run [cbrief-010](cbrief-010-spreadsheet-checks.md), which fixes the follow-ups from the cbrief-009 review. It builds only in a scratch copy. Its wording changes wait for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
-2. Settle the 2024 questions above. Then correct the skill from the pbrief-003 Report and write the coding brief for 2024.
-3. Then the earlier years. Henrik's post says the plan is to go back to 2020, or maybe 2019.
+1. Run [cbrief-011](cbrief-011-restate-2024.md), which builds the 2024 output and its page.
+2. Review [cbrief-010](cbrief-010-spreadsheet-checks.md) in a fresh session. It is finished. It changed only the spreadsheet script and its wording. The new wording waits for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
+3. After cbrief-011 is reviewed, write a brief for the 2024 spreadsheet. State the two principles in the spreadsheets' notes at the same time.
+4. Before 2023, write a small kept tool in `ai-scripts/` that compares each rule's rows and dollars with an approved year's, and lists labels that moved. Both planning sessions wrote a throwaway version.
+5. Then the earlier years. Henrik's post says the plan is to go back to 2020, or maybe 2019.
 
 **Worth remembering**
 

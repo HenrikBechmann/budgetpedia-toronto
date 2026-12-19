@@ -80,9 +80,11 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - Fee rebates and refunds become negative revenue. So do tax write-offs, because that tax is never collected.
 - Look for equal amounts paid by one program and received by another, allowing a few cents' difference. An outside body that the City funds can be a program in the file, so a payment to it is counted twice. Confirm the payer in a City document, then offset the receipt against expenses.
 - In the corporate accounts, some costs are listed among revenues and some revenue among expenditures. For each block, compare the budget book's gross and revenue tables (2026: PDF pp. 265 and 267), and look at every amount on the unexpected side:
-  - Reserve movements stay transfers. Offsetting the draws would hide the use of reserves.
+  - **The test (Henrik, 2026-12-19):** offset an item only if it is a cost of raising that revenue, or a recovery of that expense. The heading the City lists it under doesn't decide this. Rebates, refunds, write-offs and supplier discounts follow the rules above.
+  - Reserve movements stay transfers. Offsetting the draws would hide the use of reserves. Offsetting the contributions would look as if the tax had never been collected.
+  - Money from outside stays revenue, even if it helps pay for a particular cost. In 2026, development charges listed beside debt charges are an example.
   - Leave inter-divisional charges alone. They already cancel city-wide, and offsetting them again would break that.
-  - Ask about the rest, with a recommendation. Costs of earning a revenue usually lower that revenue.
+  - Ask about anything the test doesn't settle, with a recommendation.
   - Look for pairs of rows whose cents match. One may pay for the other, so they may belong on the same side. Mark the link as an inference.
 
 If the file doesn't name who pays a large contribution or recovery, read that program's budget notes, which are linked from the budget's council agenda item. Search them for the exact amount in thousands. Record what they say and what they leave out. A likely payer is not a confirmed one.

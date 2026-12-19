@@ -1,6 +1,6 @@
 ---
 title: Apply the cbrief-005 review's fixes, 2026
-status: waiting (Henrik's answers on payments in lieu of taxes and per diems)
+status: queued
 written: 2026-12-19
 written_at: 43e6d84
 depends_on: cbrief-005 and its Review
@@ -17,7 +17,12 @@ depends_on: cbrief-005 and its Review
 - `mappings/`, `output/` and `scripts/normalize_year.py`, as left by cbrief-005
 - `docs/2026-budget-restated.md`, `notes/2026-12-18-statement-second-level.md`, `CLAUDE.md` and `.claude/skills/prepare-budget-year/SKILL.md`
 
-**Approval:** **not given yet.** The sections below assume Henrik says yes to both recommendations. The planner updates them if not, and records the answers here, before this brief runs.
+**Approval:** Henrik, 2026-12-19, in the session that reviewed cbrief-005: "yes to all three", answering these questions:
+1. Move payments in lieu of taxes ($17.5M) to Direct service costs? This approves rule E10 and the new totals in section 1.
+2. Leave the shelter and housing per diems ($234.8M) in Outsourcing, and say on the page that this is a judgement?
+3. Put the fixes in one short brief, run before the formatted spreadsheet is updated?
+
+Nothing else in the mappings is approved to change. The list of added labels in section 3 only records labels that Henrik approved with the journal entries on 2026-12-18.
 
 ### 1. Payments in lieu of taxes (question 1)
 
@@ -36,6 +41,8 @@ E08 then covers 245 rows, 2,200,415,155.00, instead of 258 rows, 2,217,947,952.8
 | Direct service costs | 11,530 | 9,493,910,612.87 | 11,543 | 9,511,443,410.67 |
 | Grants and transfers | 262 | 2,337,681,879.79 | 249 | 2,320,149,081.99 |
 
+**Status to record:** "approved by Henrik 2026-12-19" for E10. Give E08 and the two changed lines of the expected totals that date too, because their counts and amounts change.
+
 **Reason to record:** both are taxes on property that the City uses, and nobody receives a grant.
 
 ### 2. Shelter and housing per diems (question 2)
@@ -50,10 +57,12 @@ Two rows labelled `Welfar Per Diem Cost` stay in Outsourcing: row 14874 ($217,25
 
 Make `scripts/normalize_year.py` stop, with nothing written, when:
 
-- a journal line's activity isn't one the City uses for that program and service, and isn't marked
-- a journal line with no source has a source row, or a split names a row that doesn't exist
-- an `(added)` label isn't on an approved list. Keep the list in `mappings/`, by entry and line, so that swapping the labels on J04.2 and J04.3 is caught too.
-- a status doesn't name Henrik and a date. "Approved by nobody" passes now.
+- a journal line's activity isn't one the City uses for that program and service, and isn't marked. For a service marked `(2021)`, look in the 2021 working file, as the service check does.
+- a balancing line has a source row. These lines add an amount that the City's file leaves out, so there is no row to name. The script already stops if a split names a row that doesn't exist; keep that check.
+- the `(added)` labels differ from an approved list, in either direction. Keep the list in `mappings/2026.added-labels.csv`, by entry, line and column, with a status, so that swapping the labels on J04.2 and J04.3 is caught too. Today it has six: category, sub-category and commitment item on J03.1, and commitment item on J04.2, J04.3 and J05.2. Stop if the file is missing.
+- a status doesn't start with "approved" and name Henrik and a date. "Approved by nobody" passes now.
+
+The current mappings already meet the activity, source row and status checks (tested 2026-12-19).
 
 ### 4. Explanation page (Review, items 2 and 4)
 
@@ -76,8 +85,9 @@ Recompute each figure from `output/` before using it.
 **Output:** the groups file, expected totals, the list of added labels, the script, the rebuilt files in `output/`, the page, the notes, `CLAUDE.md` and the skill.
 
 **Checks**
-- E10 was tried on every row of `output/2026.normalized-budget.csv` on 2026-12-19, outside the script, and gave the figures above. Total expenses stay at 15,732,332,416.30 over 16,989 rows.
+- E10 was tried on 2026-12-19, with the current script in a scratch copy. Every check passed and it gave the figures above. Total expenses stay at 15,732,332,416.30 over 16,989 rows.
 - Only E10's 13 rows change group. No amount, type, category or offset changes. Revenues, the surplus, the transfers and the balance stay the same.
+- `2026.reconciliation.csv` and `2026.by-category.csv` don't change, apart from `produced_on`.
 - A second run gives identical files.
 - **Break tests**, in a scratch copy only: each bad input in the Review's table, the "approved by nobody" status, E10 placed after E08, and the list of added labels missing. Each must stop the script with nothing written.
 

@@ -47,7 +47,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-006](cbrief-006-review-fixes-2026.md) | Apply the cbrief-005 review's fixes, 2026 | waiting: Henrik's answers on payments in lieu of taxes and per diems |
+| [cbrief-006](cbrief-006-review-fixes-2026.md) | Apply the cbrief-005 review's fixes, 2026 | queued |
 
 ## Done
 

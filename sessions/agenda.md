@@ -10,9 +10,9 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. They are fixed in cbrief-007 (2026-12-19), with no change to a figure or a group. A fresh session reviewed cbrief-007 the same day and found it sound, with three small follow-ups. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
-**Waiting for Henrik:** one question, from the cbrief-015 review (2026-12-19).
+**Waiting for Henrik:** nothing at the moment.
 
-- **Four small wording changes to the notes on staff positions.** They are in the Review of [cbrief-015](cbrief-015-staff-position-notes.md). No figure changes. The most important: the parking notes cite a City document that covers 2023 and 2024 only, without saying that the other years are our reading. Recommended: yes to all four, in the next coding brief, along with anything that the cbrief-016 review finds.
+**For the next coding brief:** the four wording changes to the notes on staff positions, in the Review of [cbrief-015](cbrief-015-staff-position-notes.md). Henrik approved all four on 2026-12-19. They change `scripts/export_staff_positions.py` and the tables it writes, and no figure. Add anything that the cbrief-016 review finds. Make the changes before anyone uses the tables for a cost per position.
 
 Three briefs were started on 2026-12-19:
 

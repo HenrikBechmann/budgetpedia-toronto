@@ -29,7 +29,7 @@ Three briefs were started on 2026-12-19:
 
 **Settled since (Henrik)**
 
-- **The 2024 spreadsheet is published** (2026-12-19), as it was reviewed, in the Products folder on Drive. The public .ods has the same checksum as ours, and the Google version matches it in every cell. From now on these files stay put, like the ones for 2025 and 2026. The README now links to the spreadsheets for all three years.
+- **The 2024 spreadsheet is published** (2026-12-19), as it was reviewed, in the Products folder on Drive. The public .ods has the same checksum as ours, and the Google version matches it in every cell. From now on these files stay put, like the ones for 2025 and 2026. The README now links to the spreadsheets for all three years. Henrik linked it [on Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n52mphxuxs2h) the same day, so the link has to keep working.
   - 2024 revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit), [.ods](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view)
 - **The 2023 mappings are approved** (2026-12-19), all ten questions as recommended. The decisions and the newer evidence are in [pbrief-004](pbrief-004-plan-2023.md). The 2023 statement will show revenues of $15,009.8M, expenses of $12,886.6M and an operating surplus of $2,123.2M. Of that surplus, $932.8M is COVID-19 support that the City expected, and it received $109.9M. The missing reserve and parking tags documents are found. They confirm the gas tax to the dollar, and explain the $173.5M reserve draw in row 5754. The table of label pairs will serve 2022 too.
 - **All of [cbrief-017](cbrief-017-correct-2024-notes.md) is approved** (2026-12-19), including its part 4.

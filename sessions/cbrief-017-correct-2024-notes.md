@@ -26,7 +26,7 @@ Read the cited pages yourself before writing. If one doesn't support a sentence 
 
 - *Parts 1 and 2:* Henrik agreed on 2026-12-19, in the cbrief-016 review session, to correct the draft before publishing it.
 - *Part 3:* Henrik approved all four changes on 2026-12-19, in the planner session.
-- *Part 4:* **not approved yet.** Do it only if this line has been changed to say that Henrik approved it. Otherwise leave it out and say so in the Report.
+- *Part 4:* Henrik approved all four items on 2026-12-19, in the planner session.
 - *Publishing:* not approved. Don't upload the file or list it as published.
 
 ### Part 1: the 2024 spreadsheet
@@ -56,7 +56,7 @@ In `scripts/export_staff_positions.py`, then run it for the years affected:
 3. **2023 figures.** Add "(staff's recommended figures)" wherever a note cites 2023. The review found 2022 rows 47, 58, 59, 60 and 62, 2021 row 49, 2020 row 63 and 2019 row 39. Look for others.
 4. **Toronto Paramedic Services, 2021:** add "The book's gross budget and revenue are each $10.1 million higher than the agenda item's, so the item's figures are probably from before the addition."
 
-### Part 4: smaller items (only if approved above)
+### Part 4: smaller items
 
 1. **2024 page, after the paragraph on the $188.2 million:** "The largest rise after that $250 million is the TTC's, $67.7 million. The report doesn't explain that either." This compares the conventional service's approved net budget, $1,075.6 million in the detailed budget, with $1,143.3 million in the year-end report (PDF p. 13). Check that no other rise is larger, and that the report really doesn't explain it.
 2. **2024 page, same paragraph:** say that the report asks Council to approve the $63.6 million transfer to the police budgets. Appendix D calls it a pending adjustment (PDF p. 18), and the request is on p. 2.
@@ -72,7 +72,7 @@ In `scripts/export_staff_positions.py`, then run it for the years affected:
 - *Published files:* the three in `data/products/revisions.csv` still match their checksums, and `revisions.csv` is unchanged.
 - *Staff tables:* compare old and new by column. Only `note` (and the produced date, if there is one) may differ. Row counts and all position totals stay the same.
 - *Nothing else moves:* `output/`, `mappings/` and `working/` are unchanged.
-- *The script's checks still work:* in a scratch copy, a typed amount in the notes, a wrong checksum and a draft edited by hand are each refused. If part 4 is done, also "fifty cents" and "one dollar".
+- *The script's checks still work:* in a scratch copy, a typed amount in the notes, a wrong checksum and a draft edited by hand are each refused. Also "fifty cents" and "one dollar".
 - *Images:* look at the first pages and every page with a changed note. No text may be cut off.
 
 **Out of scope:** any figure, mapping or rule. The 2025 and 2026 spreadsheets and pages. Publishing or uploading. Anything from pbrief-004.

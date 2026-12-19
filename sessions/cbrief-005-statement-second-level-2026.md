@@ -225,9 +225,59 @@ _(2026-12-19)_
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-19)_
 
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
+**Result:** the figures are sound and the mappings were applied as approved. No row is missing, repeated or counted twice that I could find. No finding changes revenues, expenses or the surplus. Question 1 could move $17.5M between two expense groups. The explanation page needs some added disclosures, and the script still accepts a few wrong journal lines. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match, to the cent.
+  - I read the 2026 workbook with my own code and applied the rules, journal entries and groups without using the project's scripts. All 24 lines match `output/2026.statement.csv` and `mappings/2026.expected-totals.csv`, in amounts and row counts. The main ones:
+
+    | Line | Amount | Rows |
+    |---|---:|---:|
+    | Revenues | −16,981,453,275.24 | 699 |
+    | Expenses | 15,732,332,416.30 | 16,989 |
+    | Operating surplus | −1,249,120,858.94 | 17,688 |
+    | Net internal transfers | 1,249,120,858.70 | 356 |
+    | Balance | −0.24 | 18,044 |
+
+  - The table by category matches too: 15 City lines and 4 added ones, −1,179,002,313.35 over 18,034 rows.
+  - Every file in `data/` matches its checksum. A clean copy of the project rebuilt `output/` byte for byte, twice, and again from an empty folder.
+  - The figures I recomputed for the explanation page are correct, including the group details, the unknown amounts, the what-if figures and the budget book comparison. So are the PDF citations I checked in the two budget books, the financial report, the council agenda and the five budget notes. I read the text of budget book p. 88, but not its chart.
+- **Dropped rows, double counting, unexplained jumps:** none found.
+  - All 18,034 City rows are in the output once, with the same labels and amounts. The other 10 rows are the journal lines.
+  - I looked again for equal amounts of $0.5M or more received by one program and paid by another. The matches left look like coincidences: the labels don't describe the same payment.
+  - Since cbrief-004, the only statement change is the 13 Planning Act rows, $1,255,069.21, moved from reserve draws to revenue.
+- **Mappings applied as approved:** yes.
+  - `mappings/2026.groups.csv` has the brief's 29 rules, in the same order, with the same counts and amounts. Assigning every row again gave no differences in rule, type, category, group, offset or flag.
+  - The other mapping changes are the ones that the brief asked for: C19, C01's count, the two reserve line names, the `(2021)` marks and the new file of expected totals.
 - **Problems and follow-ups:**
+
+  **1. Two kinds of property tax are in different groups.** `Realty Taxes`, $35.3M (14 rows), is in Direct service costs by rule E06. `Pmt In Lieu Of Taxes`, $17.5M (13 rows), is in Grants and transfers by rule E08, because the City files it under `Contributions And Transfers`. The page discusses the two together as $52.9M of property tax, but doesn't say that they are in different groups. See question 1.
+
+  **2. The page leaves out some large or unclear items**
+  - **Shelter and housing per diems, $234.8M.** Two rows labelled `Welfar Per Diem Cost` (row 14874, $217.3M, and row 4872, $17.5M) are in Outsourcing. That is 6.5% of the group, and the page doesn't mention them. See question 2.
+  - **Repairs, $20.1M.** Of this, $9.1M is `Pub Transit- Clients` (13 rows, mostly row 12953). The label suggests transit fares for clients, not repairs. The City files it under `Repair & Maintenance`.
+  - **Revenue with no clear source, $190.2M.** These are the rows in All other revenue labelled only `Sundry Revenue` (86 rows, $110.3M), `Contrib - Other` (21 rows, $74.0M) or `Cont-Others` (2 rows, $5.8M). They are 16.6% of that group. The page gives this kind of total for Outsourcing, but not for revenue. The largest `Sundry Revenue` row is $33.5M, in Non-Program Revenues (row 6085).
+  - **Costs of collecting taxes and earning investment income, $17.0M.** The page describes these as "items such as online service fees, audit and legal costs". But $12.7M of it (row 6065) is labelled only `Other Expenses`, so most of its purpose isn't known. It is also outside the $616.4M that the page reports as unknown.
+  - **Rentals.** The page says that some rented space is used for programs. It could give the clearest example: $27.1M of the $77.3M is one City Manager's row for the FIFA World Cup (row 675).
+  - **Smaller points.** The $305.7M "everything else" is after subtracting the $17.0M of collection costs. The capital recoveries lower Direct service costs by $327.1M and Outsourcing by $10.4M. Grants and transfers is after a negative row of $29.4M, `Income Credits` (row 12900). The page says none of this.
+
+  **3. The script accepts some wrong journal lines.** All the bad inputs in the brief stopped it, with nothing written. So did the cbrief-004 review's cases, and eight more of my own. The ones below got through and changed the output, with the same totals. The current files contain none of these errors.
+
+  | Bad input | Where I tried it |
+  |---|---|
+  | Misspelled activity | J01 |
+  | Source row that doesn't exist (99999) | J01 |
+  | Principal and interest labels swapped | J04.2 and J04.3 |
+  | Invented label, marked `(added)` | J01, J03.1 and J04.2 |
+
+  - The first contradicts the page, which says that the script stops if an added row uses a name that the City doesn't use in 2026 and that isn't marked. The second breaks the rule that every row must trace to its source.
+  - A status of "approved by nobody" also passes, because the script checks only that the status starts with "approved". The output doesn't change.
+  - *Suggested fix:* check the activity name, require the source row to be blank on lines that have no source, and list the approved `(added)` labels with the expected totals.
+
+  **4. After the follow-ups:** the page ("Who has checked it") and `CLAUDE.md` (Status) still say that these changes haven't been reviewed. As the Report says, `data/products/` still shows cbrief-004's figures, and `scripts/export_products.py` stops without writing anything.
+
+- **Questions for Henrik:**
+  1. **Payments in lieu of taxes, $17.5M:** move them to Direct service costs, next to realty taxes? *Recommendation:* yes. Both are taxes on property that the City uses, and nobody receives a grant. It needs a new group rule and new expected totals. Direct service costs would rise by $17.5M, Grants and transfers would fall by the same amount, and total expenses wouldn't change.
+  2. **Shelter and housing per diems, $234.8M:** leave them in Outsourcing? *Recommendation:* yes, and say so on the page. They look like payments to operators for each person housed, which makes them like child care. But the label doesn't say who is paid, so list them as a judgement. The other choice is Grants and transfers, on the view that the money supports people directly.
+  3. **How to make the fixes?** *Recommendation:* one short brief with your answers to questions 1 and 2, the page additions and the script checks. Run it before updating the formatted spreadsheet, so that the spreadsheet is rebuilt only once.

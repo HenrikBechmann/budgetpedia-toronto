@@ -57,4 +57,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-002](cbrief-002-review-fixes-2026.md) | Fix what the 2026 review found | 2026-12-18, reviewed 2026-12-18 with follow-ups |
 | [cbrief-003](cbrief-003-corporate-offsets-2026.md) | Offset the corporate accounts' wrong-side amounts, 2026 | 2026-12-18, reviewed 2026-12-18 with follow-ups |
 | [cbrief-004](cbrief-004-review-fixes-2026.md) | Apply the second review's fixes, 2026 | 2026-12-18, reviewed 2026-12-18 with follow-ups |
-| [cbrief-005](cbrief-005-statement-second-level-2026.md) | Add the second level to the 2026 statement, and publish the category reconciliation | 2026-12-19, not yet reviewed |
+| [cbrief-005](cbrief-005-statement-second-level-2026.md) | Add the second level to the 2026 statement, and publish the category reconciliation | 2026-12-19, reviewed 2026-12-19 with follow-ups |

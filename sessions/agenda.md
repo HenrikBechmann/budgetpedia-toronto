@@ -10,7 +10,12 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Where things stand.** The 2026 statement now has its second level, the category table and a rewritten explanation page (cbrief-005, finished and reviewed 2026-12-19). The review found the figures sound. Its fixes are in cbrief-006, also finished and reviewed 2026-12-19. That review found the figures sound too, with five follow-ups. They are fixed in cbrief-007 (2026-12-19), with no change to a figure or a group. A fresh session reviewed cbrief-007 the same day and found it sound, with three small follow-ups. Henrik has the first formatted spreadsheet, and the first reaction was "really really good, particularly for the first round".
 
-**Waiting for Henrik:** nothing now. The question from cbrief-014 is settled (2026-12-19): the 2026 page and the reasons for rules R13 and R14 now say that penalties for late property tax are probably in the interest row (row 6078, $59.3M), not in fines. Only words changed. This came after cbrief-014, so its review may not cover it.
+**Waiting for Henrik:** two questions from the reviews of cbrief-013 and cbrief-014 (2026-12-19). Both reviews found the work sound, with no wrong figure.
+
+- **Two wording changes on the 2024 page.** Say that most programs' budgets changed during 2024, not only the two that the page names, and show the other large drop. Add the City's own 2024 parking tags result, $47.7M, which matches ours. Recommended: yes, in the 2024 spreadsheet brief.
+- **Six fixes to the notes on staff positions.** They are in the Review of [cbrief-013](cbrief-013-staff-positions.md). No position figure changes. Recommended: yes, in a small brief of its own, before anyone uses the tables.
+
+**Settled 2026-12-19:** the question from cbrief-014 on late property tax penalties. The 2026 page and the reasons for rules R13 and R14 now say that penalties for late property tax are probably in the interest row (row 6078, $59.3M), not in fines. Only words changed. The cbrief-014 review checked this too.
 
 **Settled since (Henrik)**
 
@@ -60,8 +65,8 @@ For the next daily planner session. Henrik plans to call it "Budgetpedia daily p
 
 **Then, in order**
 
-1. [cbrief-011](cbrief-011-restate-2024.md), the 2024 output and its page, is reviewed (2026-12-19). The work is sound and no figure is wrong. [cbrief-014](cbrief-014-wording-2024.md) has its wording fixes. It is finished (2026-12-19) and needs a review in a fresh session. The planner checked that only the approved mapping words changed, and that the sources and the published spreadsheets didn't.
-   [cbrief-013](cbrief-013-staff-positions.md), the staff positions tables, is finished (2026-12-19) and needs a review in a fresh session. The planner rebuilt all eight tables and got identical files, and the yearly totals in its Report add up.
+1. [cbrief-011](cbrief-011-restate-2024.md), the 2024 output and its page, is reviewed (2026-12-19). The work is sound and no figure is wrong. [cbrief-014](cbrief-014-wording-2024.md) has its wording fixes. It is finished and reviewed (2026-12-19). The work is sound, with two wording changes to make.
+   [cbrief-013](cbrief-013-staff-positions.md), the staff positions tables, is finished and reviewed (2026-12-19). Every position figure is right, with six fixes to make in the notes and the Report.
    [cbrief-012](cbrief-012-parking-tags-table.md), the parking tags table for the 2026 and 2025 pages, is finished and reviewed (2026-12-19). Every figure is right. Henrik approved its three wording fixes and its skill lesson the same day, and they are now in cbrief-014.
 2. [cbrief-010](cbrief-010-spreadsheet-checks.md) is finished and reviewed (2026-12-19). The work is sound, and no figure changed. Its new wording waits for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
 3. After cbrief-014, write a brief for the 2024 spreadsheet. State the two principles in the spreadsheets' notes at the same time. Include the three follow-ups from the cbrief-010 review: the checksum of the reviewed file, listing a revision before editing the wording for the next one, and the gaps in the typed-amount check.

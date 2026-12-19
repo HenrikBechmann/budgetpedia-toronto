@@ -16,7 +16,7 @@ Nothing.
 
 **Settled since (Henrik)**
 
-- **The two new spreadsheets are published** (2026-12-19), as they were reviewed, in the Products folder on Drive. The public copies have the same checksums as ours. Henrik has since published the 2025 one too (2026-12-19). From now on these files stay put, like 2026 revision 1.
+- **The two new spreadsheets are published** (2026-12-19), as they were reviewed, in the Products folder on Drive. The public copies have the same checksums as ours. Henrik linked the 2025 one [on Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527nmzr7s2r) the same day, under the 2026 post, so that link has to keep working. From now on these files stay put, like 2026 revision 1.
   - 2026 revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit), [.ods](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view)
   - 2025 revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/10h03hHhVZl51fX--7oDlmFw1CDQVM4oSb1yda4VMpsE/edit), [.ods](https://drive.google.com/file/d/1-A9wpiPJ6qgUHykaFf5E7W6sAiUGO8Hc/view)
 - **The three questions from cbrief-009: yes to all** (2026-12-19). `CLAUDE.md` has the new wording for `data/products/`, the 2025 page gives the TTC's "Other Expenses" as $267.9M with Wheel-Trans, and the skill has the two lessons. Done before the review, so that it covers them.
@@ -48,6 +48,7 @@ Both briefs were written on 2026-12-19, at Henrik's request. They edit different
 
 1. Run [cbrief-010](cbrief-010-spreadsheet-checks.md), which fixes the follow-ups from the cbrief-009 review. It builds only in a scratch copy. Its wording changes wait for the next revision that also changes figures, so no new spreadsheets are planned for 2025 or 2026 now.
 2. Run [pbrief-003](pbrief-003-plan-2024.md), which proposes the 2024 mappings. It starts with the −$250.3M "Other Recoveries" row (5218). That may be federal money that the City expected for refugee shelter costs, but no document found so far says so.
+3. Then the earlier years. Henrik's post says the plan is to go back to 2020, or maybe 2019.
 
 **Worth remembering**
 

@@ -251,4 +251,100 @@ All of these are now in the skill.
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, 2026-12-20)_
+
+**Result:** the work is sound, and everything in the brief was done. The 2022 figures match the City's file to the cent, and the mappings were applied as approved. I found no wrong figure, quote or citation on the page. There are four follow-ups: one large corporate row that the page doesn't mention, approved versions of five budget notes that the page can now cite, wording that this review puts out of date, and two small points about the script. Follow-up 1 is above the 1% line of rule 8, so it has to be disclosed before the work ends. None changes a figure in `output/`. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match, to the cent.
+  - I read the 2022 workbook with my own code and applied the rules, entries and groups without the project's scripts. The sheet has 19,714 rows with amounts and 1,096 blank rows, and its total is −1,003,351,699.34. All 25 lines match `output/2022.statement.csv` and `mappings/2022.expected-totals.csv`, in amounts and row counts:
+
+    | Line | Amount | Rows |
+    |---|---:|---:|
+    | Revenues | −13,943,526,227.41 | 772 |
+    | Expenses | 11,935,915,395.71 | 18,402 |
+    | Operating surplus | −2,007,610,831.70 | 19,174 |
+    | Net internal transfers | 2,007,610,831.82 | 550 |
+    | Balance | 0.12 | 19,724 |
+
+  - The 25 lines of expected classifications, the groups, the 16 categories and the reconciliation (the start and 31 steps) match too.
+  - `output/2022.normalized-budget.csv` equals my recomputation in every column.
+  - A scratch copy rebuilt `output/` for 2022 to 2026 byte for byte (20 files).
+  - All 329 files in the checksum list are unchanged.
+- **Dropped rows, double counting, unexplained jumps:** no dropped rows and no large double counting. One row needs a note.
+  - All 19,714 City rows are in the output once, in order, with the City's labels and amounts. The other 10 rows are the journal lines.
+  - I looked for revenue that we count as outside money and that equals a City expense. I found only what the page already discloses or a rule already handles: the two Exhibition Place pairs, the Planning Act payment to third parties (rows 18695 and 5177) and the hotel tax passed on (rows 18708 and 5193, rule C14).
+  - I compared the groups and large labels with 2023 and 2024. The big changes are in the City's own rows: federal support (287.6 to 915.5 in 2023, mostly Children's Services and the Housing Secretariat), TTC fares, investment income, and day care in outsourcing. One 2022 row stands out and has no note: follow-up 1.
+- **Mappings applied as approved:** yes.
+  - Since the approval commit (6d84cdf), the only change in `mappings/` is the source of C18, from "PDF pp. 2 and 10" to "PDF pp. 7 and 10" (commit 6e16bf7, settled by the planner). The new pages are right: p. 7 has "$5.466 million revenue", p. 10 has the contribution from Toronto Water, and p. 2 has no figure.
+  - cbrief-021 didn't touch `scripts/`, `working/` or `ai-scripts/`.
+  - All 26 classification rules match the rows and dollars that they list. Where two rules catch the same rows, the first in the file wins, as approved. The 10 journal lines bring the three programs to zero and split the debt and gas tax rows as approved. All 34 group rules match.
+- **The page:**
+  - Every disclosure that the brief lists is there.
+  - Every 2022 figure, row number, row count and percentage that can be recomputed from the detailed budget matches. What the page says about 2019 to 2021 and 2023 to 2026 matches those years' files.
+  - The quotes and figures from City documents are on the PDF pages cited. I checked 186 strings. A script found 164, and I read the pages for the other 22, which differed only in format (thousands against millions, "Jan 28", sums across funds).
+  - The table of eight restricted funds ($101.1M), a departure in the Report, agrees with my own sums from the City's forecast. So do the development charge sums by program.
+  - The 14 toronto.ca PDF links return PDFs, and the 41 links inside the page resolve.
+  - `README.md`, `CLAUDE.md` and `notes/known-data-problems.md` have what the brief asked for. I recomputed the figures in the note.
+- **The skill:** the 11 lessons from pbrief-005 and the brief's other changes are there, each in a fitting step. The figures that it quotes match.
+- **Break tests:** 60 cases, each in a scratch copy.
+  - An untouched copy and a re-saved working file pass.
+  - 50 bad inputs stopped the script with "Stopped … Nothing was written." They cover dropped, repeated, swapped, relabelled and changed rows; wrong, missing, unapproved, reordered and repeated rules; debt and gas tax splits that were changed but still net to zero; a balancing entry off by a cent; changed groups, totals and labels; and four missing mapping files.
+  - 3 harmless changes (group rules that don't overlap, in another order) gave the same output, which is right.
+  - The other 5 are follow-up 4.
+- **The Report:** its results agree with mine wherever I checked the same thing. I didn't rerun its own check of 319 claims.
+- **Not checked:**
+  - the `secure.toronto.ca` link for agenda item 2022.EX30.2, which refuses automated checks (I used our printed copy). Someone should click it.
+  - the eight download links on GitHub. I didn't open them. Each file is at that path on `origin/main`.
+  - whether the 2022 workbook still matches the City's website, and whether the linked PDFs are the same as our copies
+  - the workbook's hidden sheets
+  - whether each approved mapping is the right judgement. I checked only that it was applied as approved.
+  - the PDF pages cited only in the mapping files, except those for C18 and C19
+  - the wording of the reasons in the reconciliation
+
+**Problems and follow-ups**
+
+**1. A $95.1 million corporate expense isn't explained, and the page doesn't mention it.** Neither do the mappings, the plan (pbrief-005) or `notes/known-data-problems.md`.
+
+| Row | Program and service | City's labels | Amount |
+|---|---|---|---:|
+| 5167 | Non-Program Expenditures, Corporate Accounts | `Service And Rent`, `Services`, `Other Services` | 95,100,000 |
+
+- We count it as an expense, as published (rule D02), in Outsourcing (group rule E07). It is the program's second largest expense row. The largest is row 5159, which the page does discuss.
+- The label is rare. It is on four rows in 2022, $100.4M in all. The others are the Toronto Atmospheric Fund's (row 12969, $5,275,000) and two rows under $21,000. In Non-Program Expenditures the label isn't there in 2021, and it is zero in 2023 (row 5736).
+- The budget book's line "Other Corporate Expenditures" is 33,689 in the 2021 budget, 248,624 in 2022 and 108,318 in the 2023 plan, in thousands (PDF p. 101). It gives no breakdown.
+- The year-end variance report says: "Other Corporate Expenditures: Favourable net expenditure variance of $16.1 million is primarily attributable to provision for COVID-19 funding held in Non-Program which is offset by impacts experienced in City Divisions and Agencies." (`2022.Operating Variance Report Year Ended December 31.backgroundfile-237914.pdf`, PDF p. 53)
+- **INFERENCE:** the row may be that provision: a round amount, held centrally for one year, for COVID-19 costs that would turn up in the programs. I found no document that gives the figure. The staff report, Briefing Note 18, the agenda item and the variance report don't have "95.1".
+- **Size:** 4.0% of Outsourcing and 0.8% of expenses. In another expense group, expenses and the surplus stay the same. If it isn't an outside expense at all, the surplus is 4.7% higher. Both are over the 1% of rule 8.
+- The page already discloses items of this kind: row 5159 ($177.3M of corporate salaries) and the shelter rentals ($89.7M).
+- *Suggested fix:* a paragraph beside the one on row 5159, and a line in the table under "Estimates and open items", with the variance report's sentence and the inference marked. Add the row to the unexplained corporate rows in `notes/known-data-problems.md`. Leave the rule and the group as they are unless Henrik decides otherwise (question 2).
+
+**2. The page cites the staff versions of five budget notes, and the approved versions are now in `data/`.** The planner asked this review whether the page can cite the approved ones. It can. They have the same words and figures on the same pages:
+
+| Program | What the page takes from the note | PDF page, both versions |
+|---|---|---|
+| Toronto Public Health | the "100% funding" quote, $76.6M, $17.0M of savings, $59.6M | 21 |
+| Toronto and Region Conservation Authority | $5.466 million from Toronto Water | 7 and 10 |
+| Exhibition Place | 17,772.5 of "Sundry and Other Revenues" | 10 |
+| Transportation Services | "fully funded by advertising revenues from the Street Furniture Program", 32,134.6 and 10.0 | 11 and 41 |
+| Toronto Employment and Social Services | no mention of income credits | whole note |
+
+- The approved files are the ones named `2022.{program}.{code}-…-Budget-Note.pdf` (`…-Budget-Notes.pdf` for Toronto Employment and Social Services).
+- Under "Weak points" the page says: "The reserve forecast and the budget notes also came with the proposed budget. The approved amounts may differ." For these five notes that is now wider than it needs to be. It still holds for the reserve forecast, the list of corporate reserve draws and the briefing notes, which we have only as proposed.
+- *Suggested fix:* cite the approved versions in the text and in Sources, and narrow the sentence. The file names don't give the toronto.ca addresses, so the brief needs them from the planner, who collected the files. C18's source in the mappings names the staff version. It can stay, since the pages agree. Changing it needs Henrik's approval.
+
+**3. Wording that is out of date after this review.** These places still say that 2022 hasn't been reviewed: the page (at the top and under "Who has checked it"), `README.md` (Status) and `CLAUDE.md` (Status).
+- *Suggested fix:* change them in the same brief as follow-ups 1 and 2, in the words used for 2023.
+
+**4. Two small points about `scripts/normalize_year.py` (optional).** Both apply to every year, and neither can give a wrong figure.
+- **Rows out of order in `working/` aren't caught.** With rows 100 and 101 swapped, or row 100 moved to the end, the script builds, and `normalized-budget.csv` comes out in the changed order. The totals are the same. The risk is low, because only `scripts/export_working.py` writes `working/`.
+- **Three missing files end in a Python error, not a "Stopped" message:** `2022.classification.csv`, `2022.journal-entries.csv` and the working CSV. Nothing is written. The other four mapping files give the usual message when missing.
+- *Suggested fix:* check that the row numbers rise, and give the same "Stopped" message for every missing file.
+
+**Questions for Henrik**
+
+1. **Make follow-ups 1 to 3?** *Recommendation:* yes, in one short brief, before the 2022 spreadsheet is built, because its notes will repeat the page's. Follow-up 1 is the one that rule 8 requires.
+2. **How should row 5167 be treated?** *Recommendation:* keep it as an expense in Outsourcing, as the City labels it, and disclose it with the inference. The files give no grounds for another group. Moving it would be a mapping change that needs your approval.
+3. **Cite the approved budget notes?** *Recommendation:* yes, where we have both versions, and keep the staff versions in `data/`. The same choice will come up for the 2022 spreadsheet's notes.
+4. **Fix the two script points?** *Recommendation:* with the next brief that changes `scripts/normalize_year.py`. They don't need one of their own.
+
+**Usage:** at the start, 3 replies and 1,290 output tokens. When I began writing this, 80 replies, 87,607 output tokens and 24 minutes of working time (`ai-scripts/session_usage.py this`). No subagents were used. Scripts processed the rows and the PDF text.

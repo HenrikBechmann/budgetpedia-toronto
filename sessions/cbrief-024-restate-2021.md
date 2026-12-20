@@ -192,4 +192,71 @@ _(2026-12-20. Finished: the scripts, the four output files, the page, the pointe
 
 ## Review
 
-_(Added by a fresh session)_
+_(fresh session, 2026-12-20)_
+
+**Result:** the work is sound, and everything in the brief was done. The 2021 figures match the City's file to the cent, and the mappings were applied as approved. I found one wrong statement on the page, about the Parking Authority's dividend. It changes no figure. There are three follow-ups, all in wording. Nothing undisclosed reaches the 1% line of rule 8, so this review ends the work once the wording is fixed. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match, to the cent.
+  - I read the 2021 workbook with my own code and applied the rules, entries and groups without the project's scripts. The sheet has 17,127 rows with labels and 3,689 filler rows, each with an amount of zero. The total is zero within a cent.
+
+    | Line | Amount | Rows |
+    |---|---:|---:|
+    | Revenues | −13,134,524,109.30 | 666 |
+    | Expenses | 11,181,067,467.74 | 16,001 |
+    | Operating surplus | −1,953,456,641.56 | 16,667 |
+    | Net internal transfers | 1,953,456,641.56 | 466 |
+    | Balance | 0.00 | 17,133 |
+
+  - All the groups and transfer lines in `output/2021.statement.csv` match. So do all the rows of `2021.by-category.csv`, and the 23 rule steps in `2021.reconciliation.csv`.
+  - `output/2021.normalized-budget.csv` equals my version in every label, type, category, flag, group, rule and amount.
+  - A scratch copy rebuilt `output/` for 2021 to 2026, and every file is identical.
+  - Every file in `data/MANIFEST.sha256` is unchanged.
+- **Dropped rows, double counting, unexplained jumps:** none that the page doesn't disclose.
+  - All 17,127 rows are in the output once. The other 6 are the journal lines.
+  - I looked for revenue that equals an expense in the same program. The only meaningful pair is Exhibition Place's $969,110 grant (rows 3434 and 3431), which the page discloses.
+  - I looked at the large or vaguely labelled rows, and compared the corporate programs' labels with 2019, 2020, 2022 and 2023. I found no unexplained corporate row above the 1% line that the page leaves out.
+- **Mappings applied as approved:** yes. Nothing in `mappings/` has changed since the approval (commit def9507). All 29 classification rules and 35 group rules match the rows and dollars that they list.
+- **The page:**
+  - I found every disclosure that the brief lists.
+  - The 2021 figures, row numbers and row counts that I compared match my own, and so does the arithmetic in the "if we're wrong" tables. The figures for the shelter label in 2019 and 2020, the two 2019 police and legal rows, and the 2025 insurance rows match those years' files.
+  - I looked for the quotes and main figures on the PDF pages cited. All are there, apart from follow-up 1. The ones that a script missed differ only in format.
+  - The eight restricted funds ($77.2M) match the reserve forecast.
+  - `check_page.py 2021 --web`: 547 passed, 0 failed, 443 not checked. `compare_rules.py` has no problems against any of 2022 to 2026.
+- **The skill, and the other files:** the ten lessons from pbrief-006 are there, each in a fitting step. The skill says that internal charges cancel within $34 in 2019 and from 2022 on, and gives the gaps for 2020 and 2021. Those figures match the files. `README.md`, `CLAUDE.md` and `notes/known-data-problems.md` have the pointers that the brief asked for.
+- **Break tests:** 23 cases, each in a scratch copy.
+  - An untouched copy passes.
+  - 21 bad inputs stopped the script with a "Stopped" message, and nothing was written. They cover filler rows with money, dropped or moved; real rows dropped, doubled, swapped or changed; wrong, unapproved and reordered rules; a changed debt split; and each of the seven input files missing.
+  - The comparison with the workbook catches a filler row with money before the filler check runs. So I switched that comparison off for one more case, with two fillers that cancel out. The filler check stopped it.
+  - This settles the two small script points from the 2022 review: rows out of order, and missing files.
+- **The Report:** its results agree with mine wherever I checked the same thing. Its first two corrections to the brief are right: Exhibition Place has one matching pair, and row 13545 is the one negative expense row. The false failure in `check_rows.py` has since been fixed (commit 6446c20), and the tool passes.
+- **Not checked:**
+  - the link to agenda item 2021.EX21.2, which refuses automated requests. Someone should click it.
+  - the download links on GitHub. I didn't open them.
+  - whether the 2021 workbook and the PDFs still match the City's website
+  - the workbook's hidden sheets
+  - whether each approved mapping is the right judgement. I checked only that it was applied as approved.
+  - most of the reasons and sources written in the mapping files
+  - the skill's new statement that the 2020 financial report lists debt principal only
+
+**Problems and follow-ups**
+
+**1. The page is wrong about where $8 million of the Parking Authority's dividend came from.** In change 4, it says: "The staff's budget had $8 million, and a motion added $4 million (PDF p. 49)." The staff's budget had none of it.
+
+- The staff's revenue table has nothing for "Parking Authority Revenues" in 2021. The change from the 2020 budget is −54,739.1 thousand, or −100% (`2021.Staff Report Appendices.backgroundfile-163792.pdf`, PDF p. 4).
+- The staff report says the same: it lists Parking Authority revenues of $54.7 million among the reductions (`2021.Staff Report Tax Supported Budget.backgroundfile-163794.pdf`, PDF p. 6).
+- Council's decision increases the "2021 Staff Recommended Operating Budget" by the whole $12 million (agenda item 2021.EX21.2, PDF p. 26). The motion on p. 49 adds $4 million "to the $8 million special dividend", which was in the recommendation that it amends.
+- **INFERENCE:** the $8 million was added at the Budget Committee or Executive Committee stage. I didn't find the document that shows which.
+- The reason for rule C12 in the mappings says that Council added the dividend, "8 million and then 4 million". That isn't the same mistake, and can stay.
+- *Suggested fix:* "The staff's budget had no dividend (staff report's appendices, PDF p. 4). The budget that reached Council had $8 million, and a motion there added $4 million (agenda item, PDF p. 49)."
+
+**2. The gap in the variance report's COVID-19 table can be placed (optional).** The page says that the last column adds up to $19.0 million less than its total, and that the report doesn't explain it. The gap is in one row. For "Municipal", 459.7 plus 18.2 is 477.9, but the report prints 458.9, exactly 19.0 less. The other rows and the total add up (variance report, PDF p. 2). It looks like a misprint, which is an inference.
+- *Suggested fix:* add one sentence saying so.
+
+**3. Wording that is out of date after this review.** These places still say that 2021 hasn't been reviewed: the page (at the top and under "Who has checked it"), `README.md` (Status) and `CLAUDE.md` (Status).
+- *Suggested fix:* use the words used for 2022.
+
+**Questions for Henrik**
+
+1. **Make the three follow-ups at the start of the 2021 spreadsheet's brief?** *Recommendation:* yes, as was done for 2022. The spreadsheet's notes will repeat the page's words, so the page should be right first.
+
+**Usage:** the session was summarized once partway through, and the usage tool shows only the part after that: 13 replies and 27,606 output tokens just before writing this. No subagents were used. Scripts processed the rows and the PDF text.

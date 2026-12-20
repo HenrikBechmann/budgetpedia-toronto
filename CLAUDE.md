@@ -5,6 +5,7 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **Main objective:** develop reusable skills for processing the City's budget spreadsheets. The first one corrects and extends a single year's spreadsheet.
 - **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
+- **Web site:** a first page with links to the published statements is in `web/`, on Firebase Hosting (project `budgetpedia-ca`). Deploy from `web/` with `firebase deploy --only hosting --project budgetpedia-ca`, after Henrik has approved the change.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
 - **Status:** the workbooks are exported to yearly CSVs in `working/`. 2026, 2025, 2024 and 2023 are normalized in `output/`, each with a page in `docs/`. 2024 was built by cbrief-011 and reviewed (2026-12-19). Its spreadsheet is published. 2023 was built by cbrief-018 and reviewed (2026-12-19). Its spreadsheet is published. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-020. The spreadsheets published so far are 2026 revisions 1 and 2, 2025 revision 1, 2024 revision 1 and 2023 revision 1. The `prepare-budget-year` skill was written from 2026, then used on 2025, 2024 and 2023, and corrected after each.
 
@@ -80,9 +81,9 @@ Changes to dollar amounts, or added rows, go in a separate adjustments file so t
 |---|---|---|
 | `summary by category/source/` | 8 operating budget workbooks, 2019–2026 | Yes |
 | `budget books/` | 8 budget summary PDFs, 2019–2026 | No |
-| `financial reports/` | 6 annual financial report PDFs, 2020–2025 (no 2019) | No |
+| `financial reports/` | 8 annual financial report PDFs, 2018–2025 | No |
 | `budget agendas/` | 27 council agenda item PDFs, 2019–2026 | No |
-| `budget notes/` | 80 budget notes and related reports: 61 for 2023 (one for each program, the staff report and three appendices, the reserve forecast, corporate reserve draws, parking tags), 9 for 2024 (programs, parking tags, reserve forecast, corporate reserve draws), 3 for 2025 and 7 for 2026. The explanation pages cite the ones for 2024 to 2026. The number in each file name is the one in its toronto.ca address. | No |
+| `budget notes/` | 124 budget notes and related reports: 32 for 2019 (programs, staff and committee reports, reserve forecast, notes to Council), 12 for 2022 (programs, staff report, reserve forecast, corporate reserve draws, three briefing notes), 61 for 2023 (one for each program, the staff report and three appendices, the reserve forecast, corporate reserve draws, parking tags), 9 for 2024 (programs, parking tags, reserve forecast, corporate reserve draws), 3 for 2025 and 7 for 2026. Most of the 2019 and 2022 ones show what staff recommended, not what Council approved. The explanation pages cite the ones for 2024 to 2026. The number in each file name is the one in its toronto.ca address. | No |
 | `operating budget variances/` | 11 PDFs: the operating variance report for each year from 2019 to 2025, for the year ended December 31. For 2025, the net, gross and revenue tables (appendices A to C) are separate files. Also a nine-month report for 2024, which is partial. It's kept because the 2024 page quotes it on the $250 million of federal refugee shelter funding. The number in the file name is the one in its toronto.ca address. | No |
 | `statscan/` | 4 Statistics Canada tables, as downloaded: the yearly price index, the current population table, and two archived population tables for the years before 2001. Each file name has the table's release date and number. New releases come out in January | Yes |
 | `capital budget variances/`, `reserve reports/` | Empty so far | – |

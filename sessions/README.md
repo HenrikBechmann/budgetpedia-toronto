@@ -32,6 +32,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 5. **Reviews start fresh.** The reviewer uses only the original files, the approved mappings, the output and the brief. They recompute the totals and look for dropped rows, double counting and unexplained jumps.
 6. **Watch usage.** Workboxes shares the weekly allowance and has priority. For larger sessions, ask Henrik for a `/usage` reading at the start and end, and note both in the Report. Let scripts process the rows and print summaries.
 7. **Commit and push finished work when it makes sense.** Henrik has given a standing OK (2026-12-18). See "dev update" above for what to leave out, and tell Henrik what went out.
+8. **Know when to stop** (Henrik, 2026-12-20). Settle or disclose anything that could move a main line of the statement, or the surplus, by 1% or more. Note smaller items. A review that finds nothing above that ends the work. Always fix wrong labels, quotes and row counts, whatever their size.
 
 ## Working alongside other sessions
 

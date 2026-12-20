@@ -220,6 +220,13 @@ Report the numbers, not just "passed".
 
 **A zero balance doesn't prove the classifications are right.** A misclassified row still sums to zero. Compare with the budget book wherever it has a matching figure.
 
+**When to stop** (agreed with Henrik, 2026-12-20):
+
+- Settle or disclose anything that could move a main line of the statement, or the operating surplus, by 1% or more.
+- Note smaller items and move on. Don't start another round of work for them alone.
+- Stop when a review finds nothing above that.
+- Always fix wrong labels, quotes and row counts, whatever their size. Nothing here loosens the exact checks either: every row traces back, and the balance is within $1.
+
 ### 7. Bring it to Henrik
 
 Show the short statement, what differs from the previous year, and each open question with a recommendation. Wait for approval before any code applies the entries. Collect the questions and bring them together, unless an answer changes everything after it.

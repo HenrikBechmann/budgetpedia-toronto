@@ -1,4 +1,4 @@
-# Source PDFs are kept out of git (about 250 MB). data/MANIFEST.sha256 lists them.
+# Source PDFs are kept out of git (about 460 MB). data/MANIFEST.sha256 lists them.
 data/**/*.pdf
 
 # macOS

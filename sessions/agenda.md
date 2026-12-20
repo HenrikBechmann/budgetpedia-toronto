@@ -16,15 +16,15 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2025 | Reviewed | Revision 1 published |
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
-| 2022 | [pbrief-005](pbrief-005-plan-2022.md) is running | – |
+| 2022 | [pbrief-005](pbrief-005-plan-2022.md) is finished, and its mappings wait for Henrik | – |
 | 2020 and 2021 | Not planned yet | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Waiting for Henrik:** nothing. Henrik agreed on 2026-12-20 that the 2022 session may download the missing 2022 documents. Afterwards, upload them to Drive with the 34 PDFs collected for 2019, and update the file counts in `CLAUDE.md`.
+**Waiting for Henrik:** the 11 questions in the [pbrief-005 Report](pbrief-005-plan-2022.md). The planner recomputed the proposals from the City's file with separate code on 2026-12-20. All 60 rules, every statement line and the $0.12 balance agree. On question 11, the City's list of corporate reserve draws (Appendix 3, PDF p. 1) has $20,200,856 and $9,595,322 of development charges, which add up to row 18254. So the reserve forecast's $32,341 thousand was out of date.
 
-**Next to run:** [pbrief-005](pbrief-005-plan-2022.md), the 2022 plan. It also adds the four skill lessons from cbrief-020, and checks what the planner changed after that review. Then 2021, 2020 and 2019.
+**Next to run:** the coding brief for 2022, once Henrik approves the mappings. Include the Rules sheet when the spreadsheet is built. Then 2021, 2020 and 2019.
 
-**Documents for 2019** (collected 2026-12-20). 32 budget documents are in `data/budget notes/`, and the 2019 and 2018 annual financial reports are in `data/financial reports/`. They aren't in `data/MANIFEST.sha256` yet, because the 2022 session is using that file. For whoever plans 2019:
+**Documents for 2019** (collected 2026-12-20). 32 budget documents are in `data/budget notes/`, and the 2019 and 2018 annual financial reports are in `data/financial reports/`. They are in `data/MANIFEST.sha256`. For whoever plans 2019:
 
 - The 2019 report's file name says "Final Draft", but it has the auditor's signed report of December 16, 2020 (PDF p. 43), and the word "draft" isn't in its text.
 - Debt principal: the 2018 report lists $462 million due in 2019 (PDF p. 76). The 2019 report says $351 million was repaid (PDF p. 64). Find out why they differ before choosing one.
@@ -88,7 +88,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
    - Before publishing, ask someone outside the project to read the page and say whether they find the result fair.
 
    **Stopping rule, agreed (Henrik, 2026-12-20):** settle or disclose anything that could move a main line or the surplus by 1% or more. Note smaller items and move on. Stop when a review finds nothing above that.
-   - Still to do, once pbrief-005 is finished with those files: add the rule to the skill and to the rules in [README.md](README.md).
+   - It's in the skill (step 6) and in the rules in [README.md](README.md).
    - Always fix wrong labels, quotes and row counts, whatever their size (agreed, Henrik, 2026-12-20).
 
 4. **Terms.** To be settled before the combined table of all years (Henrik, 2026-12-20). Henrik wants these agreed soon, and has agreed "detailed budget" and "operating surplus" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. The table is published as `output/2026.by-category.csv` (cbrief-005).
@@ -130,7 +130,8 @@ After that, something similar for the audited statements. The `statement_base` c
 - Trend charts (agreed, Henrik, 2026-12-20; to be revisited for the dashboard): use Altair, a Python chart package. It saves each chart as a Vega-Lite file, which a React page can also show. Install it when the combined table is ready. A trial install on 2026-12-20 found no conflict with the project's Python.
 - Dashboard (Claude's suggestion, not agreed yet): React and TypeScript, as a static site on Firebase Hosting. The scripts write small summary files for it, so it needs no database to start. Choose its chart package after the trend analysis shows which charts are useful.
 - The old site (Henrik, 2026-12-20): budgetpedia.ca is broken. Henrik wants to download what's on DigitalOcean, then start over on Firebase. Checked the same day: the server still works, and its public files for the main site (105) and `pubs` (22) match Henrik's archived copy. The archived `prototype` is older than the live one, but GitHub (`rafic20/budgetpedia-html`) has the live version: 142 files match, and its 11 PHP pages load but their code can't be compared from outside. So nothing on the three public sites seems to exist only on the server. Anything private on it, such as a database or other sites, hasn't been checked. The page text was in an older Firebase database, which now refuses all access. Check the Firebase console first, and don't delete the server until Henrik has looked for anything private on it and the new site works. The `pubs` and `prototype` sites are on the same server and still load.
-- The new site (Henrik, 2026-12-20): start completely fresh. Claude created an empty Firebase project, `budgetpedia-ca`, on Henrik's account that day. The old Firebase project isn't on that account. The newer prototype is saved beside the old one in Henrik's archive folder. Suggested next step, not agreed yet: a simple page with links to the published statements. Henrik sees a draft before anything goes public. `pubs` and `prototype` won't move to the new site: Henrik wants a clean Toronto dashboard for now, and may review that later. A draft of the page is in `web/public/`. It isn't committed, because this repository is public, and waits for Henrik's approval.
+- The new site (Henrik, 2026-12-20): start completely fresh. Claude created an empty Firebase project, `budgetpedia-ca`, on Henrik's account that day. The old Firebase project isn't on that account. The newer prototype is saved beside the old one in Henrik's archive folder. `pubs` and `prototype` won't move to the new site: Henrik wants a clean Toronto dashboard for now, and may review that later. **The first page is live** at [budgetpedia-ca.web.app](https://budgetpedia-ca.web.app) (approved, Henrik, 2026-12-20), and its files are in `web/`. Next: Henrik points budgetpedia.ca at it, with the planner's steps. At easyDNS, the A record changes from 159.203.37.115 to Firebase's address, and a `hosting-site` TXT record is added. The mail records stay. Once it works, delete the `pubs` and `prototype` records before deleting the DigitalOcean server, and take the server's address out of the mail (SPF) record.
+- Phones (Henrik, 2026-12-20): for a simple start, the dashboard is a one-page app with a small desktop-size area that phone users scroll around on. The first page doesn't need this, because it fits a phone as it is.
 
 **Views for the dashboard** (Henrik, 2026-12-20). The inputs statement stays as it is. Two other versions come with the dashboard, and need two or more levels:
 

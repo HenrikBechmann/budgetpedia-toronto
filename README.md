@@ -48,7 +48,7 @@ The proposed approach is to leave the City's original figures untouched and reco
 
 The spreadsheets are in `data/summary by category/source/`.
 
-The budget books, annual financial reports, council agenda items, budget notes and variance reports are PDFs, about 350 MB in total. They are not stored in git, so a fresh clone won't include them.
+The budget books, annual financial reports, council agenda items, budget notes and variance reports are PDFs, about 460 MB in total. They are not stored in git, so a fresh clone won't include them.
 
 **Copies of the source files**, PDFs and spreadsheets, are in a [public folder on Google Drive](https://drive.google.com/drive/folders/1OHfr1esAZWI0ttugJ6hy3Cy3EGcFRRI4), with the same folder names as `data/`. It is updated by hand, so the newest files may not be there yet. To check that a copy is the one we used, compare its checksum with the one in `data/MANIFEST.sha256`.
 

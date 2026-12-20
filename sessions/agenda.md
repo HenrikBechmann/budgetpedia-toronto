@@ -19,9 +19,11 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
 | 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups made and reviewed in [cbrief-027](cbrief-027-spreadsheet-2020.md) | Revision 1 published |
-| 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). Output and page built and reviewed the same day ([cbrief-028](cbrief-028-restate-2019.md)). The two sentences that the review found were corrected (Henrik's approval) | Draft built ([cbrief-029](cbrief-029-spreadsheet-2019.md), sha256 638e84d7…), waiting for review |
+| 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). Output and page built and reviewed the same day ([cbrief-028](cbrief-028-restate-2019.md)). The two sentences that the review found were corrected (Henrik's approval) | Revision 1 published ([cbrief-029](cbrief-029-spreadsheet-2019.md)), after the review's three corrections |
 
-**Running since 2026-12-20:** the review of [cbrief-029](cbrief-029-spreadsheet-2019.md), in a fresh session, of the exact draft (made 2026-12-20 at 17:05, sha256 638e84d7d6013e1149cc5ed25270ace21558b1738597238c905c6d60a946cf4d). The review should also check the two sentences corrected on the 2019 page after cbrief-028. The review should also check the two sentences corrected on the 2019 page.
+**Running:** nothing. All eight years have a reviewed statement and a published spreadsheet. Next is the update of all years.
+
+**Decided (cbrief-029 review)** (Henrik, 2026-12-20). The list of restricted reserve funds has ten, with Kids @ Computers ($1.5M) and Social Housing Federal at $2.8M, $85.9M in all, and uses the 2019 name National Child Benefit Support. The C01 reason in `mappings/2019.classification.csv` says the same. The internal-charges note no longer cites p. 136 for more than it says, and the Green Lane note gives the $1.9M effect if the pair comes out. A cell comparison with the reviewed draft showed only those notes and the time changed. Published as 2019 revision 1, sha256 a91ab695…
 
 **Decided (cbrief-028, question 1):** the C01 reason now says "Parks 1,950", not "Parks 1,458" (Henrik, 2026-12-20). Only the text changed, in `mappings/2019.classification.csv` and `output/2019.reconciliation.csv`.
 
@@ -84,6 +86,10 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **A tool to render PDF pages as images without poppler** (suggested by cbrief-029). Small, for `ai-scripts/`, when a brief next needs page images.
 
+**"Developers" for Planning Act money** (cbrief-029 review, follow-up 4). The budget book says "Contributions from property owners" (2019 book, PDF p. 54). The shared words for C19 and R20 in `scripts/product_notes.py` and the 2019 page say "from developers". In the update of all years, say "Planning Act money from property owners (mostly developers)", or just "Planning Act money", in every year.
+
+**The 2019 page's 72% what-if** (cbrief-029 review, follow-up 5). "With 72%, the surplus is $1,787.5 million" works from the rounded share. When the page is next changed, work it out from the typed $462 million: $98.7 million lower, not $95.6 million.
+
 **Amounts with a fraction of a billionth in `output/`** (cbrief-028 review, follow-up 2). The City's workbook stores 2019 row 9107 as 21,525,851.509999998, so the 2019 balance is written as `-2E-9`. 2020 has the same kind of thing (`4E-9`). In the update of all years, round the amounts in `output/` to the cent, or say in `notes/known-data-problems.md` why they aren't.
 
 **Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. All are in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
@@ -98,6 +104,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2022 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1fejxFtVKPNUqYuPnnZbsPfTBYz0f1fLZxDFnApUB5ps/edit) | [.ods](https://drive.google.com/file/d/1zB1UXEDO_YaG6UMlXCARLYNdmamLoz8a/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54e46d46c2g) |
 | 2021 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1um2TisKeVjcoTNUE5NEfuUIlGs54utF1qa44w78jXic/edit) | [.ods](https://drive.google.com/file/d/1uZiv-Vrt9cO7TZ0zLYHy0ynjH0y-siyp/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54pc3g5vk2b) |
 | 2020 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1c9-mdBgI0EcMXdwZaIeiLbhXbCnIdfZHxhWnjreIZK0/edit) | [.ods](https://drive.google.com/file/d/18SLXZsFV550hvQh9eTohD_UWdrO2jMoF/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54snp7cgc2y) |
+| 2019 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1Qn6X_vjKb1RttSkGzWPsw_rAzjb-3RfGNgBn5IDM4ek/edit) | [.ods](https://drive.google.com/file/d/1_TjkTSMbQEYlb_Nu3Of9g1tvvAMudKqw/view) | – |
 
 This repository is public too, and [linked from Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zzfubeqk2d).
 

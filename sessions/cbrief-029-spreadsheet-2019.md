@@ -322,3 +322,24 @@ _(fresh session "Cbrief-029 (budgetpedia)", Claude Opus 5.5, 2026-12-20)_
 - **In "If that's wrong", give the effect against our statement, for each alternative.** "The surplus is the same either way" can be true of one alternative and not of the other.
 
 **Usage:** `session_usage.py` just before writing this: 17:22 to 17:37, working time 16 min, 111 replies, new input 224, cache written 363,600, cache read 10,009,671, output 77,550. At the start: 3 replies, new input 6, cache written 31,194, cache read 109,653, output 626. The script counts only this session. One helper session (general-purpose) checked the PDF citations, and its usage isn't included. The session's context was summarized along the way, which may be why the working time looks short.
+
+## After the Review
+
+Recorded by the planner session, 2026-12-20.
+
+- **Question 1:** Henrik approved adding Kids @ Computers. The list of restricted reserve funds has ten funds, $85.9M, with Social Housing Federal at $2.8M (Shelter) and the 2019 name National Child Benefit Support. The C01 reason in `mappings/2019.classification.csv` was corrected to match, with Henrik's approval, and `output/2019.reconciliation.csv` was rebuilt. Only C01's words changed there.
+- **Question 2:** yes. Follow-ups 1 to 3 were made in `scripts/product_notes.py`, with the review's wording:
+  - The internal-charges note now says that the 2020 budget book shows the 2019 figures adjusted to remove charges between divisions (PDF p. 136, and many other programs' pages).
+  - The Green Lane note now gives the effect if the pair comes out. Its $1.9M is worked out from rows 16452 and 16457, not typed.
+  - Follow-up 1 was also made in the 2019 page's table and estimates line.
+- **Rebuild and check:**
+  - `check_page.py 2019`: 460 passed, 0 failed.
+  - The new draft has 19,434 rows, and all 233 totals match `output/`.
+  - A comparison of all 272,635 cells with the reviewed draft (638e84d7…) found only five differences: the three notes, the 83.1 that became 85.9, and the time it was made.
+  - Pages 1, 7 and 8 were rendered as images, and none of the notes is cut off.
+- **Published:** 2019 revision 1, sha256 a91ab695e9edfdcdb25eceb6b92155e64b9fe64cba173e5faea2d3cf96d5dc16.
+  - It is on Drive as a Google Sheet in the Products folder, and as an .ods in its Data folder. The .ods downloaded from Drive has the same sha256.
+  - It is listed in `data/products/revisions.csv`.
+- **Follow-up 6:** made. The 2019 page links the spreadsheet and describes this review. README, CLAUDE.md and the agenda were updated.
+- **Follow-ups 4 and 5** are in the agenda: the first for the update of all years, the second for the page's next change.
+- **The four lessons** are in the skill, under step 8.

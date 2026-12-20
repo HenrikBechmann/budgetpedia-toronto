@@ -5,6 +5,7 @@ This page takes the budget that the City of Toronto approved for 2019 and sets i
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
 - **The figures are in data files.** The statement is [2019.statement.csv](../output/2019.statement.csv), and every row behind it is in [2019.normalized-budget.csv](../output/2019.normalized-budget.csv).
+- **There is a formatted spreadsheet of this statement,** revision 1, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1Qn6X_vjKb1RttSkGzWPsw_rAzjb-3RfGNgBn5IDM4ek/edit) or download as an [.ods file](https://drive.google.com/file/d/1_TjkTSMbQEYlb_Nu3Of9g1tvvAMudKqw/view). It has the statement, every change and every row, and a list of the rules we applied.
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2019 dollars, not adjusted for inflation.
@@ -437,7 +438,7 @@ Several large amounts agree too:
 | Share of debt charges that is interest (row 15841) | 274.1 | Estimated at 43%, from the City's financial report | Each percentage point moves the surplus by 6.4. With the levies alone as principal, the surplus is 47.8 lower |
 | Corporate pay and benefits (rows 15852, 15853 and 15863) | 145.8 | Counted as direct service costs | Expenses may be too high, by up to this amount |
 | Dividend, probably from Toronto Hydro (in row 15957) | 97.8 | Counted as outside revenue | If internal, revenues would be 12,076.4 and the surplus 1,594.1 |
-| Restricted reserve funds that may hold outside money | 83.1 | Left in transfers. See [weak points](#weak-points) | Revenues and the surplus may be too low, by up to this amount |
+| Restricted reserve funds that may hold outside money | 85.9 | Left in transfers. See [weak points](#weak-points) | Revenues and the surplus may be too low, by up to this amount |
 | Refugee money requested (in row 3849) | 45.4 | Counted as federal support | Surplus 45.4 too high if the money didn't come and the costs stayed |
 | The Green Lane pair (rows 16452 and 16457) | 40.2 | Set the recovery against the cost | Revenues and expenses both too low or too high. Same surplus |
 | `Income Credits` (row 5024) | 33.8 | Left as a negative grant | Revenues and expenses both too low. Same surplus |
@@ -471,17 +472,18 @@ These rows stay transfers. By their names, the funds hold the City's own money. 
 | Reserve fund in the forecast | Operating withdrawals in 2019, $ millions | PDF page |
 |---|---:|---|
 | Public Realm | 29.8 | 20 |
-| National Child Benefit Supplement | 11.4 | 14 |
+| National Child Benefit Support | 11.4 | 14 |
 | Building Code Act | 10.8 | 19 |
 | Tree Canopy | 9.2 | 19 |
 | Child Care Expansion | 7.8 | 14 |
 | Capital Revolving Fund for Affordable Housing | 7.8 | 14 |
 | Development Application Review | 3.5 | 19 |
-| Social Housing Federal | 1.5 | 14 |
+| Social Housing Federal | 2.8 | 14 |
+| Kids @ Computers Scholarship Project | 1.5 | 14 |
 | Gardiner West Public Realm | 1.4 | 21 |
-| **Total** | **83.1** | |
+| **Total** | **85.9** | |
 
-Figures may not add exactly because of rounding. The Public Realm draws are $27.9 million by Transportation Services and $2.0 million by Parks, Forestry & Recreation. We left all of this in the transfers. If all of it came from outside, revenues and the surplus would be $83.1 million higher. These are the ones we noticed, not a complete list.
+Figures may not add exactly because of rounding. The Public Realm draws are $27.9 million by Transportation Services and $2.0 million by Parks, Forestry & Recreation. We left all of this in the transfers. If all of it came from outside, revenues and the surplus would be $85.9 million higher. These are the ones we noticed, not a complete list.
 
 **Some documents came before the approved budget.** The reserve forecast shows what City staff recommended, and so do most of the 2019 budget notes that we quote, including those for the Parking Authority, parking tags and Solid Waste. The approved amounts may differ. The budget book, the detailed budget, Council's decision and the variance report show what Council approved.
 
@@ -533,12 +535,18 @@ These aren't a review. The same assistant did the work and the checking, so it c
 - It tested the script with 28 wrong inputs, and the script stopped each time without writing anything.
 - It didn't judge whether each rule was the right choice. It also didn't check whether our copies of the City's files still match its website, the links to the Council agenda items, or most of the reasons and sources that only the mapping files give.
 
-**That review led to two changes on this page, but not to any figure in the statement.** They were made later the same day, with the wording that the review suggested, and haven't been reviewed separately:
+**That review led to two changes on this page, but not to any figure in the statement.** They were made later the same day, with the wording that the review suggested. A second Claude session reviewed them the same day, and found that they agree with their sources:
 
 - In [comparing with the budget book](#how-it-compares-with-the-citys-budget-book), the sentence about the City's categories now says that they agree only once the property tax and `Other Subsidies` are counted as the book counts them.
 - The sentence about the Budget Committee's schedules now says that it compares revenues.
 
-**There is no published spreadsheet for 2019 yet.**
+**The second session also reviewed the [2019 spreadsheet](https://docs.google.com/spreadsheets/d/1Qn6X_vjKb1RttSkGzWPsw_rAzjb-3RfGNgBn5IDM4ek/edit).** It worked out the totals again from the spreadsheet's rows, and all 19,428 City rows matched the detailed budget. It found no wrong figure. Three notes were then corrected before the spreadsheet was published, and the first correction was also made on this page:
+
+- The list of [restricted reserve funds](#estimates-and-open-items) had a wrong amount for Social Housing Federal, which is $2.8 million, and the wrong name for the National Child Benefit Support fund. It also left out the Kids @ Computers Scholarship Project, $1.5 million. The list now has ten funds, $85.9 million in all.
+- The note on internal charges cited a page for more than the page says. It now says only that the 2020 budget book shows the 2019 figures adjusted to remove charges between divisions.
+- The note on the Green Lane pair now gives the effect on the statement if the pair is internal and comes out: expenses would be $1.9 million lower, and the surplus $1.9 million higher.
+
+A comparison of every cell showed that nothing else in the spreadsheet had changed, apart from the time it was made.
 
 ## Check it yourself
 

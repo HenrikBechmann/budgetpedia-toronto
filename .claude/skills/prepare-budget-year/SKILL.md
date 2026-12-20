@@ -332,6 +332,14 @@ Quote the City's words exactly, capital letters included. Don't give a capital l
 
 Check a PDF figure on the exact page cited, not just somewhere in the document. In 2023, two figures were right but had the wrong page number. Read the pages that a mapping's source cites too, before repeating them. In 2022 one named a page that doesn't have the figure.
 
+When a total is made of items taken from a PDF table, check each item against an image of the page, not only the extracted text. Extracted text can put a block of figures under the wrong heading. In 2019 a list of reserve fund draws gave one fund's $1.5M to the fund beside it, Social Housing Federal, and missed that fund's own $2.8M.
+
+Use the name that a source gives in the year cited. Names change between years: a 2019 fund was "National Child Benefit Support" in the 2019 forecast and "Supplement" in 2020's.
+
+A citation for a general statement has to be on a page that makes it. A footnote repeated on many program pages supports only a narrower sentence: quote it, and say that it appears on many pages.
+
+In "If that's wrong", give the effect on our statement for each alternative. "The surplus is the same either way" can be true of one alternative and not of the other. In 2019, offsetting the Green Lane pair or counting the recovery as revenue left the surplus the same, but taking the pair out would raise it by $1.9M.
+
 When a long session is summarized partway, run the page checks again on the finished page. Don't rely on the earlier result.
 
 When a note leaves something open, read the next year's note on the same subject. It may say what the earlier one covered. In 2023, the parking tags note didn't explain the Legal Services costs, and the 2024 note did.

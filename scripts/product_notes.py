@@ -1646,6 +1646,7 @@ YEARS = {
             "financial": ("millions", {"group_rule": "E13"}, 1),
             "financial_ttc": ("millions", {"row": "15739", "item": "Finance Exp General"}, 1),
             "green_lane": ("millions", {"rule": "C32"}, -1),
+            "green_lane_gap": ("millions", {"row": ("16452", "16457")}, 1),
             "income_credits": ("millions", {"row": "5024", "item": "Income Credits"}, -1),
             "other_expenses_conventional": ("millions", {**OTHER_EXPENSES, "program": "Toronto Transit Commission - Conventional"}, 1),
             "other_expenses_parking": ("millions", {**OTHER_EXPENSES, "program": "Toronto Parking Authority"}, 1),
@@ -1696,7 +1697,7 @@ YEARS = {
         },
         "internal_charges": "What City divisions charge each other ({charged}), less what they recover ({recovered}). The two sides should cancel, but the divisions plan to recover slightly more than they are charged. "
                             "The gap is too small to show here. It is in the City's budget, and we didn't adjust it. "
-                            "Both sides are about twice as large as in our 2020 statement, because in 2020 the City stopped charging between most of its tax-supported divisions (2020 budget book, PDF p. 136).",
+                            "Both sides are about twice as large as in our 2020 statement. The 2020 budget book shows the 2019 figures adjusted to remove charges between divisions (PDF p. 136, and many other programs' pages).",
         "transfers": {
             "Contributions to reserves": "Money set aside. Includes {water_waste} for the capital projects of Toronto Water and Solid Waste, and {levies} from special property tax levies for the City Building Fund and the Scarborough subway. "
                                          "From 2022 on, the City's files leave the Water and Waste money out, and our statements show it on the line To capital. To compare, use {reserves_comparable} here and {capital_comparable} there.",
@@ -1860,7 +1861,7 @@ YEARS = {
             ("The Green Lane pair", ({"rule": "C32"}, -1),
              "A cost (row 16452) and a recovery (row 16457) in the activity for the Green Lane landfill. Neither is in the 2020 file, and the two went away together. "
              "We think that they are two sides of one movement inside the City. The files don't explain them. The recovery lowers expenses because of its label, and we set it against the cost, in grants and transfers.",
-             "Left as the City lists it, the recovery would be revenue, and revenues and expenses would both be higher by this amount. If the pair is internal, both would be about this much lower. The surplus is the same either way."),
+             "Left as the City lists it, the recovery would be revenue, and revenues and expenses would both be higher by this amount. If the pair is internal and comes out, revenues wouldn't change, expenses would be {green_lane_gap} lower, and the surplus {green_lane_gap} higher."),
             HOTEL_RENT,
             ("Shelter rent", ({"row": "3802", "item": "Rental Of Prop."}, 1),
              "Counted as direct service costs, because its label is for ordinary rent (row 3802).",
@@ -1900,8 +1901,8 @@ YEARS = {
             ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
              "We count it as the City's own savings. The labels name no fund. Includes the largest draw, above. We haven't matched {draws_unmatched} of it to any fund.",
              "Any outside money in it would raise revenues and the surplus."),
-            ("Draws on restricted reserve funds", (83.1, None),
-             "Nine funds, including Public Realm, National Child Benefit Supplement, Building Code Act and Tree Canopy, whose names suggest outside or restricted money. "
+            ("Draws on restricted reserve funds", (85.9, None),
+             "Ten funds, including Public Realm, National Child Benefit Support, Building Code Act and Tree Canopy, whose names suggest outside or restricted money. "
              "The City's reserve forecast shows these draws (PDF pp. 14, 19, 20 and 21). We can't match them to rows, because no label names a fund. "
              "They should be in the money drawn from reserves, above. The list isn't complete, and the forecast came with the recommended budget.",
              "Any outside money in them would raise revenues and the surplus, unless it is counted already."),

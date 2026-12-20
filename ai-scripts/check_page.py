@@ -2,7 +2,8 @@
 
     .venv/bin/python ai-scripts/check_page.py 2022
     .venv/bin/python ai-scripts/check_page.py 2022 --page /tmp/copy.md   (a changed copy of the page)
-    .venv/bin/python ai-scripts/check_page.py 2022 --web                 (also request the web addresses)
+    .venv/bin/python ai-scripts/check_page.py 2022 --web                 (also request the web addresses,
+                                                                          except those on secure.toronto.ca)
 
 Reads docs/{year}-budget-restated.md and compares it with working/, output/, mappings/ and the City's PDFs.
 Every claim passes, fails or isn't checked. Failures and unchecked claims are listed with their line numbers.
@@ -37,6 +38,7 @@ from pathlib import Path
 import pypdfium2
 
 ROOT = Path(__file__).resolve().parent.parent
+LEFT_ALONE = "secure.toronto.ca"  # never requested, even with --web
 CACHE = Path(tempfile.gettempdir()) / "budgetpedia-pdf-text"
 
 # The budget book's file name. 2019 to 2021 have "Budget-Public-Book", and the programs' notes have only "Public-Book".
@@ -244,11 +246,22 @@ class Page:
                         self.anchors[path.name] = self.headings(path.read_text(encoding="utf-8").split("\n"))
                     good = not anchor or anchor in self.anchors[path.name]
                     self.add(i, "link", target, "passed" if good else "failed", "no such heading")
+        if web:
+            # The project leaves secure.toronto.ca alone (Henrik, 2026-12-20): it's never requested.
+            for i, address in addresses:
+                if self.left_alone(address):
+                    self.add(i, "web address", address, "not checked", f"{LEFT_ALONE} is left alone")
+            addresses = [(i, a) for i, a in addresses if not self.left_alone(a)]
         with ThreadPoolExecutor(8) as pool:
             replies = list(pool.map(self.request, [a for _, a in addresses])) if web else [None] * len(addresses)
         for (i, address), reply in zip(addresses, replies):
             result = {None: "not checked", 200: "passed", 206: "passed", 403: "not checked"}.get(reply, "failed")
             self.add(i, "web address", address, result, "not requested" if reply is None else f"reply {reply}" if reply else "no reply")
+
+    @staticmethod
+    def left_alone(address):
+        """True for any address on secure.toronto.ca, by host name only, whatever the path or query."""
+        return (urllib.parse.urlsplit(address).hostname or "").lower() == LEFT_ALONE
 
     @staticmethod
     def request(address):

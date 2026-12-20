@@ -1,6 +1,6 @@
 ---
 title: Build the 2019 normalized budget and its page
-status: queued
+status: done
 written: 2026-12-20
 written_at: 2791ccb
 depends_on: pbrief-008, approved 2026-12-20; cbrief-027, done and committed (ce70478)
@@ -126,7 +126,94 @@ Correct any sentence in the skill that 2019 shows to be wrong. Don't add a lesso
 
 ## Report
 
-_(filled in by the session that runs this)_
+_(session "Cbrief-028 budgetpedia", 2026-12-20)_
+
+All parts are done. 2019 has its four files in `output/` and its page, `docs/2019-budget-restated.md`. Nothing has reviewed this work yet. No mapping or expected file was changed. There are two questions for Henrik at the end, and neither blocks the review.
+
+- **Model and usage:** Claude Opus 5.5 (`claude-opus-5-5`), from `session_usage.py`. The session's context was summarized five times along the way, so every check below was run again at the end.
+
+  | | Working time | Replies | New input | Cache written | Cache read | Output |
+  |---|---|---:|---:|---:|---:|---:|
+  | This session | 24 min, as the script counts it | 105 | 16,053 | 804,165 | 10,369,854 | 99,855 |
+
+**Files produced or changed**
+
+- New: `output/2019.normalized-budget.csv`, `output/2019.statement.csv`, `output/2019.reconciliation.csv`, `output/2019.by-category.csv`, made by `scripts/normalize_year.py 2019`, unchanged.
+- New: `docs/2019-budget-restated.md`, which follows the 2020 page's sections. Every sentence was written from 2019's rows.
+- Changed: `README.md` (status, the 2019 link, the totals sentence), `CLAUDE.md` (status line and the known problem on budget book totals), `notes/known-data-problems.md` (eight places, listed below), `.claude/skills/prepare-budget-year/SKILL.md` (the ten lessons and 2019's facts), and this brief and the queue.
+- The status lines in `README.md` and `CLAUDE.md` also say now that the 2020 spreadsheet is published. They still called it a draft, though `data/products/revisions.csv` lists it (commit 7ac2ece).
+
+**The statement** ($ millions): revenues 12,174.2 (647 rows), expenses 10,482.3, operating surplus 1,691.9. Net reserves 970.3 (1,374.3 in, 404.0 out), capital 358.3, debt principal 363.3, Parking Authority dividend 0.00. Balance −0.00 over 19,434 rows.
+
+**Checks, final run**
+
+- `normalize_year.py 2019`: every check ok. 19,428 City rows match the working file and each is classified once. There are 6 journal rows: J03 and J04 each net to zero. The published total is −0.00 and the final balance is −0.00. Every revenue and expense row is grouped once, with no transfers. The rule rows and amounts are as expected, and so are all three expected files and the added labels. All 17 of the City's categories reconcile to the cent. There are no filler rows in 2019.
+- Outputs of 2020 to 2026: the checksums of all 28 files are the same as before the session. A second run of 2019 left its own four files unchanged too.
+- Step 6 of the skill, with numbers:
+  - Inter-divisional charges plus recoveries: −$33.21, within $34.
+  - Total revenues: the book's 13,468,974 thousand (PDF p. 161) plus the special levies 43,887 and 40,699 (row 15967, $84,586,103.60) equals the file's 13,553,560. The Toronto Atmospheric Fund has no 2019 rows.
+  - Categories: without Toronto Water, Solid Waste, the Parking Authority and the levies, all of them agree with the book's table (PDF p. 166) to the nearest thousand.
+  - Large rows that agree with the book: Water's capital contribution 867,521 (p. 298), Solid Waste's 20,000 (p. 277), dividend 51,712, gas tax 91,600, hotel tax 56,800, payments in lieu 93,453 (p. 163), waste fee rebate 109,680 (p. 161).
+  - Rows that don't agree, all disclosed: debt charges +671 and capital from current +816 in the book, together the administration charge in row 15840; land transfer tax 3.7M lower in the file; investment income 1.4M higher; tax write-offs 1.4M higher.
+  - Offsets change revenues and expenses equally: 685.968M moves from revenue to expense and 237.643M the other way. Neither changes the surplus.
+  - Large corporate rows: each is explained, sourced or disclosed as unexplained on the page.
+- `compare_rules.py 2019 2020`: "Problems: none". 60 rules in 2019 and 63 in 2020, none differing from its own expected rows and amounts. Five rules moved by more than 25% and $5M, and each is explained on the page or in the mappings:
+  - C06, inter-divisional, 316.1 to 157.3: the 2020 book restated 2019 to remove those charges (2020 book, PDF p. 136).
+  - C20, capital recoveries, 207.0 to 278.8.
+  - C10, waste fee rebate, 109.7 to 85.4.
+  - C31, refugee money, 45.8 to 83.6.
+  - R11, the group of fee rebates and refunds, 110.4 to 86.0, mostly the same rebate as C10.
+
+  Rules only in 2019: C32 and E16 (the Green Lane recovery, and the group it lowers) and C33 (gas tax, a row of its own). Rules only in 2020: C22, C27, C28 and C29, for rows that 2019 doesn't have, and the groups E14 and E15. C09, C31 and R08 changed between the years, as approved. 41 commitment items in 2019 aren't in 2020 (279 rows, $93.1M), and 13 the other way.
+- `check_page.py 2019 --web`, final run: 477 passed, 0 failed, 363 not checked.
+  - The first run had 2 failures, and both were the page's errors. "$51.4 million" sat beside the row numbers of the fees, so the sentence now gives them separately. The quote "current and future retained earnings" was cited to p. 32 and read as the variance report. It is on p. 29 of the Parking Authority's notes, and is now linked and cited there.
+  - The links: 46 links in the repository passed. 22 web addresses passed, and the size of each City PDF matches our copy. The detailed budget's GitHub and open data addresses both give 4,122,524 bytes.
+  - **The four `secure.toronto.ca` agenda item links weren't checked by me.** But `check_page.py --web` did request them, and each replied 403. The brief said not to send automated requests there. The script doesn't skip that site, so it should, or the brief should say to run it without `--web` and test the other links by hand. The page says that these links couldn't be tested.
+- The figures that the script didn't check: 309, and I checked them in two ways.
+  - **By script against `output/`:** 208 equal a statement line, a rule, a group, a row or a sum by label. 101 didn't, and I checked those one by one, with scripts over the rows (labels, programs, sub-categories, rows across 2019 and 2020) and arithmetic for the "what if" figures. That found three errors, now fixed:
+    - The vague outsourcing labels were $458.4 million; the exact sum is $458.45 million, so it is now $458.5 million.
+    - "Three rows hold" the corporate pay: true for the $145.8 million, but nine smaller benefit rows add $1.0 million. The page now says so.
+    - Two citations: the levies are now cited to the book's p. 161, which has 43,887 and 40,699, instead of pp. 95 and 96, which round them. The parking tag totals are now cited to pp. 6 and 17 of their notes, because the revenue figure isn't on p. 6.
+  - **By eye, against the PDF texts:** the 18 page references and 12 quotes that nothing was tested against. I searched each cited page, and found each quote and figure there. Two exceptions: Solid Waste's notes (pp. 9 and 17) were checked earlier in the session and not again, and the three grants on agenda item 2019.EX2.5, p. 25, add up to $180,000 ($30,000 + $100,000 + $50,000).
+  - The 18 rows that weren't checked: each one's amount and label in the file matches the sentence.
+
+**Figures in the brief or mappings that are wrong**
+
+- **Public Realm is $29.8M, not $29.3M** (brief and pbrief-008). The forecast's Parks draw is 1,950 (forecast, PDF p. 20; Parks notes, backgroundfile-129698, PDF p. 152), with Transportation's 27,861. The C01 reason in `mappings/2019.classification.csv` says "Parks 1,458". 1,458 is Transportation's capital draw. The page uses 27.9 + 2.0 = 29.8, and the restricted funds table totals $83.1M. **I didn't change the mapping.** Henrik: may the C01 reason be corrected to "Parks 1,950"? It changes no amount.
+- **Parking tag fees:** the brief says about $23.9M of row 15942 is probably fees for unpaid tickets. The gap is $23.9M (113,072 of tag revenue less the $89.2M `Fines` row), but by the notes' own figures the fee brings in only about $11M to $17M ($10, then $12 from April 1, on about 1.4 million searches; PDF pp. 19 and 20). The page says so, and says the fee probably doesn't explain the whole gap.
+- The development charge total is $45.6M in nine rows, and Planning Act money $0.46M in nine rows. The two largest development charge rows match the forecast by fund (PDF pp. 10 and 11).
+
+**`notes/known-data-problems.md`:**
+
+- budget book totals: 2019 is explained by the levies
+- gas tax: row 15951, a row of its own
+- 2019 development charges and Planning Act money
+- a list of 2019 corporate rows
+- `Interest Income`, $24 thousand over the tax penalty line
+- the 2019 fee row, with the parking tag fee as a lead for other years
+- the 2020 drop in internal charges, now explained
+- new sections on the Green Lane pair and on `Cont - Local Boards` by year
+
+**What the skill learned.** The ten lessons are in their steps:
+
+- (a) every mention of a figure, in step 3
+- (b) and (c) near matches and pairs that disappear together, in step 4
+- (d) the forecast fund by fund, in the transfers of step 4
+- (e) a rule, not an entry, for a row that is all one thing, in the gas tax bullet
+- (f) "adjusted retroactively", in the offsets
+- (g) revenue from City boards, in the offsets
+- (h) gross one year and net the next, in step 6
+- (i) small administration charges, in step 6
+- (j) unrounded expected amounts, in step 7
+
+Also added: 2019's debt ratio, 57/43 (2019 report, PDF p. 79), with its weak point (the "including sinking fund earnings" label, PDF p. 15). The sinking fund levies, 49.5%. The 2019 special levies, $84.6M. The $45.4M requested. The fact that the Atmospheric Fund isn't in 2019. The 2019 `Interest Income` difference. I found no sentence in the skill that 2019 shows to be wrong.
+
+**Departures from the brief:** none in what was built. The only change outside the brief's list was correcting the 2020 spreadsheet's status in `README.md` and `CLAUDE.md`, described above.
+
+**Questions for Henrik**
+
+1. May the C01 reason in `mappings/2019.classification.csv` say "Parks 1,950" instead of "Parks 1,458"? Only the text changes.
+2. `Cont - Local Boards` and the `Trans Fr Parking` rows in programs: $34.3M in 2019, and $26.7M to $30.1M of the first label in each other year checked. Should they stay outside revenue for all years, or come out as internal? The page and the known-problems note say that you will decide this for all years together.
 
 ## Review
 

@@ -1,6 +1,6 @@
 ---
 title: Apply the 2020 review's follow-ups, then build the 2020 spreadsheet
-status: queued
+status: done
 written: 2026-12-20
 written_at: 335a25a
 depends_on: cbrief-026, with its Review
@@ -109,7 +109,111 @@ Add a 2020 block to `scripts/product_notes.py`, then build `data/products/2020.p
 
 ## Report
 
-_(filled in by the session that runs this)_
+_(session "Cbrief 027 budgetpedia", 2026-12-20)_
+
+All three parts are done. The draft is ready for its review. It isn't listed as published, and nothing has reviewed this brief's work yet. There is nothing for Henrik to decide before the review.
+
+**Review this exact file, and don't rebuild it:** `data/products/2020.pro-forma-normalized-statement.revision-1.ods`, made 2026-12-20 at 14:30.
+
+`sha256 f0a5b6c6954288a1e114f712caab1f77e1022fd6e91d5e6d1a79d04b677e9ea0`
+
+- **Model and usage:** Claude Opus 5.5 (`claude-opus-5-5`), from `session_usage.py`. The session's context was summarized along the way.
+
+  | | Working time | Replies | New input | Cache written | Cache read | Output |
+  |---|---:|---:|---:|---:|---:|---:|
+  | Start, 14:11 | 0 min | 2 | 158 | 27,448 | 64,114 | 541 |
+  | Just before this Report, 14:36 | 25 min | 44 | 6,695 | 713,954 | 3,958,934 | 69,848 |
+
+- **Built:**
+  - **Part 1:** follow-ups 1 to 4 are on the 2020 page, and follow-up 5 is in `notes/known-data-problems.md`. The page, `README.md` and `CLAUDE.md` say that 2020 has been reviewed and that its spreadsheet is a draft. The page lists this brief's changes as not reviewed. It leaves out the dividend's shortfall, and cites the variance report only for the name Toronto Hydro. The sources supported every sentence that the brief asked for.
+  - **Part 2, `scripts/export_products.py`:**
+    - A year can now leave out part of a shared step or of a shared line for added rows, if its own block has a step and a line (`added`) for the rest. If not, the script stops.
+    - The note on By City category now takes the category's name from the rows. The script stops if property tax, the land transfer tax and water sales aren't all in one category.
+  - **Part 3:** the 2020 block in `scripts/product_notes.py`, and the draft. The words for `TRANSFERS`, internal charges and J03 are 2020's own. The shared ones didn't change.
+
+- **Check results:**
+  - **Part 1: pass.** `check_page.py 2020`: 413 passed, 0 failed, 395 not checked. I didn't use `--web`, so 12 web addresses are among those not checked. `normalize_year.py 2020`, run in a scratch copy, gave four files identical to the ones in `output/`. No sentence in the three files still says that 2020 hasn't been reviewed.
+  - **Figures: pass.** The script matched 17,788 rows and 249 totals with `output/`. A separate throwaway script read the finished file. All 17,788 rows have the same amount, to the cent, and the same labels and codes as `output/`.
+
+    | | Result | Expected |
+    |---|---:|---:|
+    | Rows | 17,788 (17,779 + 9) | 17,788 (17,779 + 9) |
+    | Revenues | 12,446,981,011.64 | 12,446,981,011.64 |
+    | Expenses | 10,625,704,968.95 | 10,625,704,968.95 |
+    | Operating surplus | 1,821,276,042.69 | 1,821,276,042.69 |
+    | Net internal transfers | 1,821,276,042.69 | 1,821,276,042.69 |
+    | Balance | 0.00 | 0.00 |
+
+  - **Rules sheet: pass.** Added up from the Rows sheet. Every code's row count and dollars match its line on the Rules sheet:
+
+    | Block | Codes | Rows | Dollars |
+    |---|---:|---:|---:|
+    | Change rule | 32 | 17,788 | 0.00 |
+    | Group rule | 34 | 17,292 | −1,821,276,042.69 |
+    | Transfers, with no group rule | – | 496 | 1,821,276,042.69 |
+
+  - **Amounts in the notes: pass.** The others are worked out from `output/`. These are typed, because they come from a document. I found each one on its page, except where the table says otherwise:
+
+    | Amount | Source |
+    |---|---|
+    | $76.9M requested and $6.3M regional, for refugees | budget book, PDF p. 199 |
+    | $125.5M of interest, $105.0M of dividend income, $27.9M of casino revenue | budget book, PDF p. 106 |
+    | $25.1M of parking tag fees | worked out: the book's parking tag revenue (PDF p. 106) less the fines in row 5115 |
+    | $366.9M of sinking fund levies | budget book, PDF p. 100 |
+    | $368M of principal taken out of the budget | 2020 financial report, PDF p. 95 |
+    | $402M of principal repaid, with the agencies (60% of the row, worked out) | 2020 financial report, PDF p. 81 |
+    | $22M of property tax paid by the Parking Authority | 2020 financial report, PDF p. 76 |
+    | $78.0M for repairs at Toronto Community Housing | shelter program's budget notes, PDF pp. 15 and 27 |
+    | $2.773M of capital money left over | agenda item 2020.EX13.2, PDF pp. 5, 20 and 23: $1.070M, $0.858M and $0.845M |
+    | $251.0M, Toronto Community Housing's subsidy | budget book, PDF p. 103 |
+    | $12.2M between services and salaries | worked out: $5,785,299 thousand of salaries in the book (PDF p. 109) less $5,773,099 thousand in the detailed budget, as on the page |
+    | $79.1M, the restricted reserve draws | the page's table adds up to it. I didn't look up its eight amounts in the reserve forecast again |
+
+  - **Formulas: pass.** There are 469 formulas outside Rows, and no cell shows an error. Five figures on Open items are typed, in blue, with a note.
+  - **Images: pass.** I looked at every sheet, every page of Rules and Open items, and the first and last pages of Rows. That was on the first build. It showed the two problems under "Also found", which I fixed. On the final file I looked again at pages 1, 2, 3, 5, 6, 10 and 14, which include both fixes. Nothing is cut off, apart from the long labels on the Rows sheet. The Statement sheet shows nominal figures, the statement base, revision 1, the date and time, and the credit.
+  - **Other years: pass.** The next revisions of 2021 to 2026, built in scratch copies with the old scripts and the new ones, with a made-up list of changes. Nothing differs except the time. The files also list their page styles in a different order, with the same contents.
+
+    | Year | Cells compared | Differ |
+    |---|---:|---:|
+    | 2021 | 236,870 | 0 |
+    | 2022 | 271,129 | 0 |
+    | 2023 | 276,949 | 0 |
+    | 2024 | 255,679 | 0 |
+    | 2025 | 282,748 | 0 |
+    | 2026 | 248,158 | 0 |
+
+  - **Published files: pass.** All seven match `revisions.csv`, and all 329 files in `data/MANIFEST.sha256` match. Nothing changed in `mappings/`, `output/`, `working/` or the rest of `data/`.
+  - **Break tests,** in scratch copies. The script stopped 12 of 13, and wrote nothing for those:
+
+    | Test | Stopped? |
+    |---|---|
+    | A filter that matches nothing | Yes |
+    | A typed amount | Yes |
+    | A wrong checksum in `revisions.csv` | Yes |
+    | 2020 without its words for C30 | Yes |
+    | Words for J01 in 2020 | Yes |
+    | J01 not left out in 2020 | Yes |
+    | **2020 without its words for J03** | **No** |
+    | 2020 without its step for J03 | Yes |
+    | 2020 without its line for J03's added rows | Yes |
+    | 2020 without its words for internal charges | Yes |
+    | 2022 without the shared words for J01 | Yes |
+    | 2022 leaving out J01 without a step of its own | Yes |
+    | Taxes and water sales in two City categories | Yes |
+
+    **The one it didn't stop:** without 2020's own words for J03, the Rules sheet falls back on the shared ones, which say that the City's file leaves the Parking Authority's surplus out. In 2020 that is false. The script can tell that words are missing, but not that they are wrong for the year. The draft has the right words.
+
+- **The brief was wrong about, or left out:** a fifth shared sentence didn't fit 2020. It's the note on By City category, under "Also found". The rest of the brief matched the files.
+
+- **Also found, and fixed in the draft:**
+  - The note on By City category named the category "Other Revenue". In 2020 the City calls it "Sundry and Other Revenues".
+  - The note for Federal support on the Statement sheet was cut off. It's shorter now.
+
+- **Left out or unfinished:** nothing from the brief. The page has no link to the spreadsheet, as the brief asks.
+
+- **Decisions needed from Henrik:** none before the review.
+
+- **For the skill:** added to `prepare-budget-year`. Read the sentences inside `export_products.py` too, take the City's names from the year's rows, and don't count on the script to notice shared words that are wrong for a year.
 
 ## Review
 

@@ -33,9 +33,11 @@ says what counts as an amount.
 
 A year's block can differ from the shared words: leave_out lists shared rule codes that the year
 doesn't have, step_words rewords a shared step, extra_transfers adds lines, and internal_charges
-explains charges between divisions that don't cancel. The script stops if a shared code isn't in
-the year's rows and isn't left out, if one that is left out is there, or if charges of $1 or more
-are left over without words.
+explains charges between divisions that don't cancel. If a year has only some of the codes of a
+shared step or of a shared line for added rows, its block needs a step and a line ("added") of its
+own for them. The script stops if a shared code isn't in the year's rows and isn't left out, if one
+that is left out is there, if a code has no step or line, or if charges of $1 or more are left over
+without words.
 
 The Rules sheet explains every code in the Rows sheet's Change rule and Group rule columns, and
 counts and adds up its rows. The script stops if a code has no line there, or if a line's code
@@ -274,13 +276,14 @@ def year_notes(rows, rules, year):
     step_words, steps = block.get("step_words", {}), []
     if set(step_words) - {x[0] for x in shared.STEPS}:
         stop(f"the {year} notes reword steps that aren't shared: {sorted(set(step_words) - {x[0] for x in shared.STEPS})}")
+    own_steps = {i for _, ids, _ in block["steps"] for i in ids}
     for label, ids, why in shared.STEPS:
-        if left_out & set(ids) and set(ids) - left_out:
-            stop(f"the {year} notes leave out only part of the step \"{label}\", so its words may not be true: {ids}")
         if not left_out & set(ids):
             steps.append((label, ids, fill(step_words.get(label, why))))
         elif label in step_words:
             stop(f"the {year} notes reword a step that they leave out: \"{label}\"")
+        elif set(ids) - left_out - own_steps:  # a shared step's words may not be true of only part of it
+            stop(f"the {year} notes leave out only part of the step \"{label}\", so the rest needs a step in that year's block: {sorted(set(ids) - left_out - own_steps)}")
     steps += [(label, ids, fill(why)) for label, ids, why in block["steps"]]
     covered = [i for _, ids, _ in steps for i in ids] + sorted(shared.NOT_STEPS | block["not_steps"])
     if sorted(covered) != sorted({x["change"] for x in rows}):
@@ -293,7 +296,7 @@ def year_notes(rows, rules, year):
             stop(f"\"{label}\" was typed in as {source[0]}, but output/ gives {add_up(rows, source[1]) / 1000000:.3f}")
         items.append((label, source, assumed and fill(assumed), wrong and fill(wrong)))
     added = {x["entry_id"] for x in rows if x["row_kind"] == "journal"}
-    added_lines = [(label, ids) for label, ids in shared.ADDED if not set(ids) <= left_out]
+    added_lines = block.get("added", []) + [(label, ids) for label, ids in shared.ADDED if not left_out & set(ids)]
     if sorted(i for _, ids in added_lines for i in ids) != sorted(added):
         stop(f"the lines for added rows on the sheet By City category don't cover these {year} entries once each: "
              f"{sorted({i for _, ids in added_lines for i in ids} ^ added)}")
@@ -593,11 +596,14 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
             r += 1
     ws.freeze_panes = f"A{top}"
 
-    # Categories
+    # Categories. The City's name for the one that holds these taxes changes between years
+    taxes = {x["category"] for x in rows if x["group_rule_id"] in ("R02", "R05", "R10")}
+    if len(taxes) != 1:
+        stop(f"property tax, the land transfer tax and water sales should be in one City category, not {len(taxes)}")
     widths = [42, 10, 22, 22, 22, 22]
     ws, r = sheet(wb, "By City category", "How the City's categories were treated", [
         "Dollars and cents, with the City's signs: expenses positive, revenues negative. Each City line adds across to its total.",
-        "The City's category Other Revenue is much broader than our All other revenue. It also holds property tax, the land transfer tax and water sales.",
+        f"The City's category {taxes.pop()} is much broader than our All other revenue. It also holds property tax, the land transfer tax and water sales.",
     ], widths)
     header(ws, r, ["City category", "Rows", "City total", "Counted as revenue", "Counted as expense", "Counted as transfer"], {2, 3, 4, 5, 6})
     r += 1

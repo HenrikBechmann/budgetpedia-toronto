@@ -84,6 +84,7 @@ Found while testing 2025. Give each one its own look in any year, instead of let
   - `Sundry Revenue` in Non-Program Revenues, row 5129, $34.4M. About $27.9M of it is the City's share of casino revenue, by inference. The other $6.5M isn't explained.
   - `Fees, Svc Charges` ($5.7M, row 5093) and `Sundry Revenue` ($1.0M, row 5096) in Non-Program Expenditures, and three `Other Recoveries` rows ($3.9M, rows 220, 5095 and 5124). They lower expenses.
   - Three revenue rows in Capital & Corporate Financing, 215, 219 and 221, $4.2M.
+  - Part of the pay has a probable source: row 5086, `Sick Pay`, $31.5M, equals the draw that the City planned from its Sick Leave Reserve Fund for the same program (reserve forecast, PDF p. 7). INFERENCE: the fund pays for it.
   - Two rows differ from their lines in the book (PDF p. 106): investment income is $2.0M higher (row 5120), and the land transfer tax is $3.7M lower (row 5123).
 - **Debt rows in 2020:** row 222, `Rec.From Abcs-Loan R` in Capital & Corporate Financing, is −$3,366,741.09. It lowers expenses, like the same kind of row in 2021 and 2022.
 - **`Prov Grants/Subs` in Non-Program Revenues, 2021:** −$1,518,974,996.50 (row 4969). It is the COVID-19 support that the City expected. The book splits it into $907.5M secured and $611.5M unsecured (PDF p. 101). It has the line "Expected COVID-19 support" (rule C23).
@@ -158,6 +159,8 @@ Two revenue rows at Exhibition Place have an expense row of exactly the same amo
   - The 2023 notes have a category named "Other Subsidies (City Fundings)", but with amounts only for 2020 and 2021. The 2026 notes have no such category.
   - We have no notes that give the budget for 2024.
 - The statements for 2020 to 2026 count all of these rows as revenue and as an expense, and the pages disclose them. If the money is internal, revenues and expenses are each too high by that amount. The surplus doesn't change. Henrik will decide the treatment later, for all years together.
+
+**A similar pair in Solid Waste Management Services, 2020:** row 11010, `Sundry Revenue`, and row 11006, `Rental Of Mach&Equip`, are $2,500,000 each, in the activity Energy Generation. The files don't say whether they are linked. Both stay as published. They are 0.02% of revenues, and the surplus is the same either way.
 
 ## Exhibition Place's 2025 budget differs between two City files
 

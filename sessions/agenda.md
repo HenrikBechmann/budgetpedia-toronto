@@ -17,11 +17,11 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
-| 2021 | Planning brief queued ([pbrief-006](pbrief-006-plan-2021.md)) | – |
+| 2021 | Mappings proposed ([pbrief-006](pbrief-006-plan-2021.md)), waiting for Henrik's approval | – |
 | 2020 | Not planned yet. Documents collected 2026-12-20 | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** [cbrief-023](cbrief-023-page-check-tool.md) (the page-check tool) and [pbrief-006](pbrief-006-plan-2021.md) (plan 2021), in either order but not at the same time, because the first edits the skill that the second follows. The tool is needed before the 2021 page is written. Then plan 2020 and 2019.
+**Next to run:** the review of [cbrief-023](cbrief-023-page-check-tool.md) (the page-check tool), in a fresh session. The 2021 coding brief comes after Henrik decides the eight questions in [pbrief-006](pbrief-006-plan-2021.md)'s Report. The planner recomputed the proposals with separate code on 2026-12-20: every rule count, group and total agrees to the cent, and the main quotes are on their cited pages. Then plan 2020 and 2019.
 
 **Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4):
 
@@ -37,7 +37,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Approved budget notes for 2022** (collected 2026-12-20). `data/budget notes/` now has the approved versions of the six 2022 program notes, next to the staff versions. Operating totals are the same for five. Shelter's approved budget is $1,252.753 million gross, and staff recommended $1,252.569 million (PDF p. 11 in both). The 2022 review confirmed that the page can cite the approved versions. Their addresses are `https://www.toronto.ca/wp-content/uploads/2022/04/` and then the part of the file name that starts with the code, such as `964a-Exhibition-Place-Budget-Note.pdf` (all six checked 2026-12-20).
 
-**Decided for 2021** (Henrik, 2026-12-20). The detailed budget labels the contributions from Toronto Water (row 15428, $946.5 million) and Solid Waste (row 10932, $17.1 million) as going to reserves. Follow the City's label, with a note. The note should say that for 2022 to 2026 the same kind of money is shown as going to capital, because those files leave it out and the budget books call it a capital contribution. So "contributions to reserves" and "to capital projects" can't be compared directly between 2021 and 2022. The surplus isn't affected. Copy this to the Approval section of [pbrief-006](pbrief-006-plan-2021.md) when its session finishes, and check whether 2019 and 2020 have the same labels.
+**Decided for 2021** (Henrik, 2026-12-20). The detailed budget labels the contributions from Toronto Water (row 15428, $946.5 million) and Solid Waste (row 10932, $17.1 million) as going to reserves. Follow the City's label, with a note. The note should say that for 2022 to 2026 the same kind of money is shown as going to capital, because those files leave it out and the budget books call it a capital contribution. So "contributions to reserves" and "to capital projects" can't be compared directly between 2021 and 2022. The surplus isn't affected. Copy this to the Approval section of [pbrief-006](pbrief-006-plan-2021.md) when its session finishes, and say in the note that the 2021 budget book also calls it a capital contribution (PDF pp. 325, 332, 394 and 399), while the reserve forecast lists it as a contribution to reserve funds (PDF pp. 13 and 35). 2019 and 2020 have the same labels (checked 2026-12-20): Toronto Water rows 18635 ($867.5 million) and 15976 ($921.2 million), and several Solid Waste rows.
 
 **Documents for 2020 and 2021** (collected 2026-12-20). 64 files for 2020 and 67 for 2021 are in `data/budget notes/`, and in `data/MANIFEST.sha256`. For whoever plans these years:
 

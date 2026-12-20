@@ -194,3 +194,76 @@ All three parts are done. The draft is ready for its review. It isn't listed as 
 - **Decisions still needed from Henrik:** publishing the 2021 file, after its review.
 
 - **What the skill should learn** (added to step 8): the spreadsheet's shared words describe the usual year. Read each one against the new year's mappings before building, because a wrong sentence can sit beside a right figure. The lessons that cbrief-022 left were already in.
+
+## Review
+
+_(fresh session, Claude Opus 5.5, 2026-12-20)_
+
+**Result:** the work is sound, and all three parts are done. I found no wrong figure, quote, page number or row count, and nothing near the 1% line of rule 8. One sentence in the spreadsheet's notes is slightly wrong (follow-up 1). I suggest correcting it before the file is published, because afterwards it would need a second revision. I fixed nothing.
+
+**The file I reviewed:** `data/products/2021.pro-forma-normalized-statement.revision-1.ods`, made 2026-12-20 at 13:30. It was unchanged when I finished:
+
+`sha256 7ca8ea653fdfa16c6a1740fe03acb3c7a29f74cec2f5b4039f113870c9a3ba43`
+
+**What I checked,** with my own code, reading the spreadsheet file directly:
+
+- **Dropped rows and double counting: none.** The Rows sheet has each of the 17,127 labelled rows of the City's workbook once, with the same labels and amounts (0.00 in all), and the 6 added rows. The 3,689 filler rows are all zero, and are left out as approved. Every row matches `output/2021.normalized-budget.csv`.
+- **Totals: pass.** Every line of the Statement sheet matches.
+
+  | | Spreadsheet, and my own sums |
+  |---|---:|
+  | Rows | 17,133 |
+  | Revenues | 13,134,524,109.30 |
+  | Expenses | 11,181,067,467.74 |
+  | Operating surplus | 1,953,456,641.56 |
+  | Net internal transfers | 1,953,456,641.56 |
+
+- **Rules sheet: pass.** All 66 lines match my sums: 31 change codes and 35 group codes. So does the line for transfers (466 rows).
+- **Formulas: pass.** No cell shows an error. The only typed numbers outside Rows are the three that the Report names.
+- **The notes: pass, except follow-up 1.** I recomputed the amounts that come from the rows, and read the typed ones on their PDF pages.
+- **The restricted reserve draws: right.** I added up the eight funds from the reserve forecast, which the Report hadn't: 23,676 + 12,168 + 7,916 + 7,678 + 7,586 + 7,096 + 6,228 + 4,824 = 77,172 thousand, or $77.2M. The PDF pages cited are right.
+- **The difference from the budget book: explained in full.** In millions of dollars, expenses are 13,051.5 + 963.6 (Water and Solid Waste capital) + 182.0 (levies) + 7.9 (Toronto Atmospheric Fund) = 14,205.0. Revenues are 9,523.7 + 4,489.2 (property tax) + 182.0 + 7.9 + 2.2 (the Parking Authority's deficit) = 14,205.0 (PDF pp. 101, 103, 105 and 699). Both equal the City file's totals.
+- **The page and the status lines: pass.** The dividend's history is right: the agenda item adds $4 million to an $8 million special dividend (2021.EX21.2, PDF p. 49). The place of the $19.0 million gap is right, and the account of the review agrees with the cbrief-024 Review. The items in the page's table of estimates are on the Open items sheet, with the same amounts. `check_page.py 2021` gives 535 passed, 0 failed, 468 not checked, as the Report says.
+- **Nothing else moved: pass.** The commit changed nothing in `mappings/`, `output/`, `working/` or `data/`, except for adding the draft. I rebuilt the four 2021 files in an empty scratch folder, and they are identical.
+- **A scratch rebuild of the 2021 spreadsheet** differs from the draft in one cell: the time.
+- **The other years, in scratch copies: pass.** I built 2022 to 2026 with the scripts from before and after this brief. No figure, label, group or rule moved from the published revisions. Between the old and new scripts, the only changes to the words are the time and the three places that say "one main row".
+- **Published files: pass.** All six match `revisions.csv`. All 329 files in `data/MANIFEST.sha256` match.
+- **Layout: pass.** I looked at pages 1 to 14 and 180 of a PDF made from the draft. Nothing is cut off or overlaps, and no heading is left alone. The layout fixes to Open items worked.
+- **Break tests,** in scratch copies. The script stopped all 19, and changed no file:
+
+  | Area | What I broke |
+  |---|---|
+  | Notes and rules | A filter that matches nothing. An amount typed into a note. C27 without words. Words for J01 in 2021. 2022 without its words for J01. A bridge step with the wrong rule. A wrong label on a named row. A typed figure without its page. A "less" figure that isn't above zero |
+  | What differs in 2021 | No words for internal charges. Words for them in 2022, where they cancel. The extra transfer line left out |
+  | Amounts in `output/` | $1 added to an expense row. $1 added to a transfer row. A City row dropped. A row moved to another group |
+  | Publishing | A published file changed by one byte. `--published` with a wrong checksum. `--published` after two rows changed by $1 in opposite directions |
+
+  In a scratch copy, `--published` with the checksum above works, and changes only `revisions.csv`.
+
+**Not checked**
+
+- whether each approved rule is the right judgement. I checked only that it was applied as approved.
+- how the file looks in Excel or Google Sheets. I used LibreOffice.
+- the pages of the Rows sheet between its first and last, as images. I read all of their cells.
+- links to outside web sites
+
+**Problems and follow-ups**
+
+1. **"The TTC, with Wheel-Trans, has all of it" isn't quite right.** It's on the Open items sheet, under "General financial expenses" (`scripts/product_notes.py`, line 1289). The TTC has $12,800,800.02 of $12,810,272. The Arena Boards (row 120, $8,972) and the Association of Community Centres (row 161, $500) have the rest. The amounts shown are right, the Rules sheet says "mostly", and the page says "almost all". *Suggested fix:* say "almost all of it", and rebuild before publishing. The check on the new file can be short: compare it with this one, cell by cell. Only the changed notes and the time should differ.
+2. **"One main row for debt charges" suggests that there are others.** That's right for 2022. In 2021 and 2024 to 2026 there is only one, and in 2023 the others are zero. The wording is shared by all years. *Suggested fix,* in the same rebuild: "the City's row labelled 'Debt Charges'", in the three places. That's exact in every year.
+3. **The next revisions of 2022 to 2026 wouldn't list the new debt wording on their Changes sheets.** Neither `WORDING_ONLY` nor any other list mentions it. *Suggested fix:* add a line for it, and one for the Open items layout, before any of those revisions is built.
+4. **Wording that this review and publishing put out of date.** *Suggested fix:* change it in the publishing step.
+   - The 2021 page, under "Who has checked it": "haven't been reviewed yet" (line 665), and the sentence about the draft (line 671).
+   - `CLAUDE.md`: the Status line ("cbrief-001 to cbrief-024", and the 2021 draft), and "2022 to 2026 so far" in the `data/products/` row. `README.md`: the Status line.
+
+The "Why" heading on the Rules sheet that the Report mentions is only a matter of looks. It can wait for the next change to the script.
+
+**Question for Henrik**
+
+1. **Correct follow-ups 1 and 2, then publish the 2021 spreadsheet?** *Recommendation:* yes. No figure changes, and it avoids publishing a sentence that we know is slightly wrong. The file reviewed here could also be published as it is, because its figures are right.
+
+**What the skill should learn**
+
+- **Words like "all", "only", "none" and "no row" are claims about the rows.** Check each one by counting the rows, as for an amount. The script checks the amounts in a note, but it can't check these words.
+
+**Usage:** `session_usage.py` just before writing this: 13:39 to 13:49, working time 10 min, 25 replies, new input 3,437, cache written 333,015, cache read 2,174,897, output 34,480. No reading was taken at the start. No subagents were used. The session's context was summarized along the way.

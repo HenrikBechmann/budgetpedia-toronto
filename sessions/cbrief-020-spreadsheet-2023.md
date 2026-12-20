@@ -193,4 +193,65 @@ The spreadsheet wasn't rebuilt. Its checksum is still the one in the Report.
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, Claude Opus 5.5, 2026-12-19)_
+
+**Result:** the work is sound, and the draft spreadsheet is safe to publish as it is. No figure, label, rule or quote is wrong, in the spreadsheet or in the changed wording. There are five small follow-ups, and none needs a new build. I fixed nothing.
+
+- **sha256 of the file reviewed:** `e4dc7e3049ed312322b3a906acf418908147af400bb3dce84da8f8aaf2211d67`. It is the one in the Report. The file still had this checksum when I finished.
+
+**What I checked**
+
+- **Part 1, the Exhibition Place wording: pass.**
+  - I added up the four sums from the workbooks with my own code: 17,772,458, 18,224,747, 17,150,153 and 33,448,673. I read both tables in the notes as images, and all four match.
+  - The grant has an equal expense in every year from 2022 to 2026. The larger row has one from 2022 to 2025, and not in 2026, as the pages say.
+  - No sentence still says that the notes call the grant City funding. The mayor's list has the same reserve contributions as the staff list, $298,958,588.
+- **The changes after the Report: pass.** "Wasn't certain" is fair. The footnote about the Ministry of Health is quoted correctly (Public Health notes, PDF p. 18), and the items that carry it add up to $50.4M of the $87.4M. In `mappings/`, only wording changed. In `output/`, only the flag on row 5794 changed. `normalize_year.py 2023` gives the same files.
+- **Figures in the spreadsheet: pass.** I read the file's XML with my own script.
+  - *Against the City's workbook:* all 20,127 City rows are there once, with the same labels and amounts. They add up to −$1,036,817,808.94. The other 10 are the approved added rows.
+  - *Against `output/`:* all 20,137 rows agree.
+  - *Totals, added up from the rows:* revenues $15,009,835,734.93, expenses $12,886,607,251.91, operating surplus $2,123,228,483.02. Net internal transfers are 3 cents less. Every statement line agrees.
+  - *Formulas:* 307, and no cell shows an error.
+- **Amounts in the notes: pass.** I worked out again the ones that come from the rows. For the typed ones, I read the whole cited page, and nothing on it contradicts the note. The special levies and the Toronto Atmospheric Fund do explain the difference from the budget book: 16,166.1 + 292.5 + 9.4 = 16,468.0.
+- **Images: pass.** I looked at pages 1 to 9 and 204 of the draft itself. Nothing is cut off except the long labels on the Rows sheet, which the Report names. Page 1 has everything that the brief asks for.
+- **Rebuilds, in scratch copies: pass.** A rebuild of the 2023 draft has the same contents except the time. The next revisions of 2024, 2025 and 2026 move no figure, label or rule.
+- **Published files and sources: pass.** The four published files match `revisions.csv`, and all 146 files in `data/MANIFEST.sha256` match.
+- **Break tests, in scratch copies:** I ran my own, including every kind in the Report's table.
+  - The script stopped for every wrong filter, typed amount, missing page number, wrong row and wrong checksum, and wrote nothing.
+  - With an edited file's *own* checksum, it caught a changed amount and a changed row label. It didn't catch changed words, as the Report says. It also missed a row whose displayed amount was changed while the stored amount stayed the same. The reviewed checksum stops both, so take it from this Review.
+- **Links:** every link within the four pages, and to files in the repository, leads somewhere.
+
+**Not checked:** whether links to outside sites open, whether the PDFs online are the same as our copies, pages 10 to 203 of the printed Rows sheet by eye, and parts of the pages that this work didn't change.
+
+**Problems and follow-ups**
+
+**1. "Not reviewed yet" on the four pages needs updating.** This review covered the corrected Exhibition Place wording on all of them. On the 2023 page it also covered the COVID-19 wording, which that paragraph doesn't mention.
+- *Suggested fix, 2023 page:* replace the paragraph with "After that check, we corrected what this page says about the two revenues at Exhibition Place and the expected COVID-19 support. Another Claude session checked both corrections, and the spreadsheet with its notes. It found no wrong figure."
+- *Suggested fix, other pages:* say that the Exhibition Place correction has been checked. On the 2025 and 2026 pages, the earlier items in that paragraph are still not reviewed.
+
+**2. The City's 2025 file leaves out $2.5M that the notes show on both sides.** This explains the difference that the Report found at Exhibition Place. It doesn't affect 2023.
+
+| Exhibition Place, 2025 budget, $ thousands | 2026 notes (PDF pp. 8 and 17) | The City's file | Difference |
+|---|---:|---:|---:|
+| User fees and donations | 51,255 | 48,754.9 | 2,500 |
+| Contribution to capital | 2,500 | 0 | 2,500 |
+| Total revenues | 69,912.5 | 67,412.5 | 2,500.0 |
+| Total expenses | 70,362.5 | 67,862.5 | 2,500.0 |
+
+- The net budget is $450,000 in both. The files don't say why they differ. If the $2.5M were added, our 2025 revenue and surplus would each rise by $2.5M, because a contribution to capital is a transfer.
+- *Suggested fix:* add this to `notes/known-data-problems.md`, and a sentence to the weak points on the 2025 page. Don't change the 2025 figures, which follow the City's file.
+
+**3. Some mistakes in the COVID-19 settings stop the script with a raw Python error.** If the extra revenue line is left out, misnamed, or placed after a line that doesn't exist, the script ends in `StopIteration` (lines 228 and 398 of `scripts/export_products.py`). Nothing is written, but the message doesn't say what to fix.
+- *Suggested fix:* use `stop()` with the name of the line.
+
+**4. "Internal charges" shows "-0.0" on the sheet "Inside each group".** The rows add up to exactly zero. The minus sign comes from how the spreadsheet program adds decimals. No published file shows it.
+- *Suggested fix:* round that formula, so that the next revision shows "0.0" or a dash.
+
+**5. The 2023 page gives two strengths for one inference.** It says that the parking enforcement unit's pay "may be" part of row 5725 (in "Where the money goes"), and later that it is "probably" there. The spreadsheet says "probably".
+- *Suggested fix:* "probably" in both places, because the page gives the evidence for it.
+
+**Questions for Henrik**
+
+1. **Publish this draft as it is?** *Recommendation:* yes. Follow-up 4 is the only one that touches the spreadsheet, and it's cosmetic. A new build would need another review.
+2. **Make follow-ups 1 to 5?** *Recommendation:* yes, as one small job, along with the link to the spreadsheet on the 2023 page. No figure changes.
+
+**What the skill should learn:** when a program's total differs from the budget notes, compare every category on both sides before looking for an error. An equal difference in revenues and expenses means that the two sources cover different things, and the net budget won't show it.

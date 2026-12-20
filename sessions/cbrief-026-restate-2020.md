@@ -181,4 +181,65 @@ _(2026-12-20. Finished: the four output files, the page, the pointers and the sk
 
 ## Review
 
-_(filled in by a fresh session)_
+_(fresh session, 2026-12-20)_
+
+**Result:** the work is sound, and everything in the brief was done. The 2020 figures match the City's file to the cent, and the mappings were applied as approved. The page leaves out one thing that rule 8 says to disclose: its investment income includes a $105.0 million dividend, almost certainly from Toronto Hydro. Adding it changes no figure. Once that's on the page, this review ends the work. There are four smaller, optional follow-ups. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match, to the cent.
+  - I read the 2020 workbook with my own code and applied the rules, entries and groups without the project's scripts. It has one sheet, `open data`, and no hidden ones. The sheet has 17,779 rows and adds up to zero.
+
+    | Line | Amount | Rows |
+    |---|---:|---:|
+    | Revenues | −12,446,981,011.64 | 662 |
+    | Expenses | 10,625,704,968.95 | 16,630 |
+    | Operating surplus | −1,821,276,042.69 | 17,292 |
+    | Net internal transfers | 1,821,276,042.69 | 496 |
+    | Balance | 0.00 | 17,788 |
+
+  - `2020.statement.csv`, `2020.normalized-budget.csv`, `2020.by-category.csv` and `2020.reconciliation.csv` in `output/` have no differences from mine.
+  - A scratch copy rebuilt `output/` for 2020 to 2026. All 28 files are identical, apart from the production date.
+  - All 329 files in `data/MANIFEST.sha256` are unchanged.
+- **Dropped rows, double counting, unexplained jumps:** none above the 1% line, apart from the dividend (follow-up 1).
+  - All 17,779 rows are in the output once. The other 9 are the journal lines.
+  - I looked for revenue that equals an expense in the same program. There are two meaningful pairs: Exhibition Place's $969,110, which the page discloses, and one in Solid Waste, which it doesn't (follow-up 5).
+- **Mappings applied as approved:** yes. Nothing in `mappings/` for 2020 has changed since the approval (commit 8b026b7). All 29 classification rules and 34 group rules match the rows and dollars that they list. No row is unmatched or without a group.
+- **The page:**
+  - The 2020 figures, shares, row numbers and row counts that I compared match my own. So do the figures that it quotes from other years' files.
+  - The reconciliation to the budget book adds up.
+  - I looked for the quotes and main figures on the PDF pages cited, and all are there.
+  - `check_page.py 2020 --web`: 407 passed, 0 failed, 364 not checked. `check_rows.py` passes for every year. `compare_rules.py 2020 2021` has no problems.
+- **The skill, and the other files:** the ten lessons from pbrief-007 are there, each in a fitting step, and the facts that I compared are true. `README.md`, `CLAUDE.md` and `notes/known-data-problems.md` have their pointers.
+- **Break tests:** 28 bad inputs, each in its own scratch copy. All stopped with a message, and nothing was written. They cover rows dropped, doubled, swapped or changed; amounts that cancel out; rules that are unapproved, missing, reordered or changed; a wrong debt split; a changed label or expected total; and each of the seven input files missing. An untouched copy passes.
+- **Not checked:**
+  - the link to the council agenda item, which refuses automated requests. Commit 56a5a87 records that it has been checked.
+  - whether the 2020 workbook and the PDFs still match the City's website
+  - whether each approved mapping is the right judgement. I checked only that it was applied as approved.
+  - most of the reasons and sources written in the mapping files
+
+**Problems and follow-ups**
+
+**1. The page doesn't say that investment income includes a $105.0 million dividend.** It's 0.8% of revenues and 5.8% of the surplus, so it's above the 1% line. The pages for 2023 to 2026 have a bullet about the dividend. The 2020 page mentions only "the book's two lines".
+
+- Row 5120, `Investment Income`, is $232,561,199.47. The budget book has $125,533 thousand of interest and investment earnings and $105,000 thousand of dividend income (PDF p. 106). Together that's $230.5 million, $2.0 million less than the row.
+- The City's variance report for 2020 says that the dividend fell short because of "lower Toronto Hydro earnings in 2019" (`2020.Operating Variance Report Year Ended December 31.backgroundfile-168632.pdf`, PDF p. 61). It shows $105.0 million budgeted and $92.6 million received (PDF p. 22). The City's 2020 financial report has $93 million of dividends received (PDF p. 76).
+- **INFERENCE:** that the whole $105.0 million is Hydro's, and that it's in row 5120.
+- The treatment is as approved, and the same as in the other years: Hydro is an outside organization, so its dividend is revenue. If the dividend were internal, revenues would be $12,342.0 million and the surplus $1,716.3 million.
+- *Suggested fix:* add a bullet under "About these groups", "**Investment income includes a dividend**", with this evidence. Add a line to the estimates table with the figures if it were internal. The 2021 and 2022 pages mention the dividend, but not who we think pays it. Add that at their next update.
+
+**2. The `Sick Pay` row can be partly explained (optional).** The page says that $142.7 million of corporate pay and benefits isn't explained. Row 5086 is $31.5 million of it. The City planned to take the same amount, $31,500 thousand, from its Sick Leave Reserve Fund for the same program (reserve forecast, `backgroundfile-146010`, PDF p. 7). *Suggested fix:* say so, as an inference. $111.2 million is then left unexplained.
+
+**3. There is more evidence for the refugee money in row 9800 (optional).** The same page of the book has another $6.3 million for the regional refugee response in 2020 (PDF p. 199). With the $76.9 million, that's $83.2 million, against $83.6 million in the row. *Suggested fix:* add one sentence.
+
+**4. The page doesn't explain the $4.6 million `Tax Levy` in row 5097 (optional).** The book has $4,616 thousand as both a cost and a revenue, for tax rebates to registered charities (PDF pp. 104 and 106). *Suggested fix:* add that to the bullet about the row.
+
+**5. Solid Waste has a pair of rows that cancel out (optional).** Both are $2.5 million in the activity Energy Generation: row 11010, `Sundry Revenue`, and row 11006, `Rental Of Mach&Equip`. The files don't say whether they're linked. It's 0.02% of revenues, and the surplus is the same either way. *Suggested fix:* a line in `notes/known-data-problems.md`.
+
+**When these are applied,** also update the wording that says 2020 hasn't been reviewed: the top of the page, its "Who has checked it" section, `README.md` and `CLAUDE.md`.
+
+**Questions for Henrik**
+
+1. Should the page disclose the dividend as in follow-up 1? Recommended: yes, before the spreadsheet is built, so that its notes can say the same.
+2. Should follow-ups 2 to 5 go in at the same time? Recommended: yes. They're a few sentences, and change no figure.
+3. The Report's question about the Exhibition Place pair ($969,110) is still open. I agree with its recommendation: take the pair out in every year at the next update, not in 2020 alone.
+
+**Usage:** 2026-12-20 14:00 to 14:08, 8 min of working time, claude-opus-5-5, 14 replies, new input 2,026, cache written 330,977, cache read 1,000,671, output 35,454. This was read just before the commit.

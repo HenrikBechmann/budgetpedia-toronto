@@ -237,3 +237,88 @@ The review should also check the two sentences corrected on the 2019 page after 
 - **For the skill:** added to step 8 of `prepare-budget-year`. Keep a one-line note under a table no wider than the table, about 240 characters on Open items. A longer one shrinks the whole printed sheet without looking cut off, so compare the page image with another year's. The other lessons from this work are already in the skill:
   - shared words can be wrong for a year without the script noticing
   - work what-ifs out from the typed figure, not a rounded share
+
+## Review
+
+_(fresh session "Cbrief-029 (budgetpedia)", Claude Opus 5.5, 2026-12-20)_
+
+**Result:** the figures are right, and both parts are done. I found no dropped row, no double counting and no figure that disagrees with the rows. Nothing reaches the 1% line of rule 8. But one note on Open items gives the wrong name for a reserve fund twice, and the same mistake is on the 2019 page and in a mapping reason (follow-up 1). Under rule 8 a wrong label is always fixed, so the file shouldn't be published as it is. Three smaller wording problems follow. None changes a figure. The two corrected sentences on the 2019 page are right. I fixed nothing.
+
+**The file I reviewed:** `data/products/2019.pro-forma-normalized-statement.revision-1.ods`, made 2026-12-20 at 17:05. It was unchanged when I finished:
+
+`sha256 638e84d7d6013e1149cc5ed25270ace21558b1738597238c905c6d60a946cf4d`
+
+**What I checked,** with my own code, reading the spreadsheet file and the City's workbook directly:
+
+- **Dropped rows and double counting: none.** The City's `2019` sheet has 19,428 rows and no blank ones. The Rows sheet has each of them once, with the same labels, character for character, and the same amounts. The only difference is row 9107, which the workbook stores as 21,525,851.509999998, a rounding artifact already noted in the cbrief-028 review. The 6 added rows are J03 (three lines on row 18323) and J04 (three on row 15841). Every row matches `output/2019.normalized-budget.csv` in amount, rules and line.
+- **Totals: pass,** to the cent.
+
+  | | Spreadsheet, and my own sums |
+  |---|---:|
+  | Rows | 19,434 (19,428 + 6) |
+  | Revenues, 647 rows | 12,174,197,222.42 |
+  | Expenses, 18,308 rows | 10,482,310,610.93 |
+  | Operating surplus | 1,691,886,611.49 |
+  | Net internal transfers, 479 rows | 1,691,886,611.49 |
+
+  All 24 statement lines match `output/2019.statement.csv`. Every line of "Inside each group" and of "By City category" (17 lines, plus the lines for J03 and J04) matches my sums.
+- **The bridge from the City's figures: pass.** All 14 steps recompute from the rows. The codes in no step (C17, C19, C31, C33, D01, D02) are the ones the footnote names, or have no effect.
+- **The Rules sheet: pass.** All 29 change codes and 33 group codes match my row counts and dollars. I compared their words with the reasons in `mappings/2019.*`, and they agree.
+- **The notes: pass, except follow-ups 1 to 3.** I recomputed every amount that comes from the rows, among them the refugee row ($45.8M) and both what-ifs (federal money: 12,128.8 and 1,646.5; the dividend: 12,076.4 and 1,594.1), the debt estimates ($6.4M a point, $47.8M lower with the levies alone), $293.0M of vague outsourcing and its four programs, $145.8M of corporate pay and the $32.6M of sick pay, $887.5M of Water and Waste money and the comparable $486.8M and $1,245.8M, $207.0M of capital staff, the Green Lane $40.2M, the $209.2M of draws not matched, $27.7M of `Cont - Local Boards` in 26 rows, $49.9M of property tax in 31 rows, the parking, sundry and fee remainders ($4.8M, $8.3M and $2.1M), and the internal charges that don't cancel ($33.21).
+- **Quotes and PDF pages: pass, except follow-ups 1 and 2.** A helper session checked 27 citations on their pages, and I read the doubtful ones myself. The rest agree, among them the book's pp. 54, 109, 161, 163, 277, 295, 298 and 517, the agenda item's pp. 5 and 26, the financial report's pp. 15 and 79, the reserve forecast's pp. 7, 8, 11, 13, 19 and 20, and the Parking Authority's notes, pp. 29, 32 and 35.
+- **The two sentences corrected on the 2019 page after the cbrief-028 review: pass.**
+  - Without Toronto Water, Solid Waste, the Parking Authority, the levies (row 15967) and the property tax (row 15968), and with `Other Subsidies` counted as provincial, every category in the detailed budget equals the book's table on p. 166, to the thousand: expenses 11,558,827 and revenues 7,245,857. The three programs come to 1,910,147 on each side, the book's "Rate Programs". The four `Other Subsidies` rows are 1456, 13421, 14702 and 14767, $8,450,810. Row 15968 less the levies is $4,312,970 thousand, the book's net expenditures.
+  - The Budget Committee's schedules (backgroundfile-130393, p. 8) have 7,246,413 + 1,909,994 = 9,156,407 thousand of revenue. The book and the detailed budget have 9,156,004, so the gap is $403 thousand. The three Council changes the page names account for it: the fee programs are $153 thousand apart, and the rest differ by $556 thousand ($150 − $707, with $1 thousand of rounding).
+  - `ai-scripts/check_page.py 2019`: 459 passed, 0 failed, 396 not checked.
+- **Nothing else moved: pass.** The commit (f9af0ca) changed only the draft, `scripts/product_notes.py` (additions only: the 2019 block and two constants), step 8 of the skill, `README.md` and this brief. Nothing in `mappings/`, `output/` or `working/`. `export_products.py` is the same as at 26e8644.
+- **A scratch rebuild of the 2019 spreadsheet** with the committed scripts differs from the draft in one of 272,635 cells: the time.
+- **The other years, in scratch copies: pass.** With the scripts from before and after this brief, 2026 revision 3 and 2020 revision 2 differ only in the time.
+- **Published files: pass.** All eight match `revisions.csv`. Every file in `data/MANIFEST.sha256` matches.
+- **Layout: pass.** I looked at pages 1, 6, 8, 9, 10 and 13 of a PDF made from the draft (202 pages). Nothing is cut off. The Open items sheet prints at full size, so the shortened note worked. The footer says "draft".
+- **Break tests,** in a scratch copy. The script stopped all four, and wrote nothing. The control built.
+
+  | What I broke | Stopped? |
+  |---|---|
+  | Wrong label for row 15915 in `named_rows` | Yes |
+  | A typed figure's source with no PDF page | Yes |
+  | A note naming a row that isn't in `named_rows` (15920) | Yes |
+  | No 2019 words for group rule E13 | Yes |
+
+  I didn't repeat the Report's 16, apart from reading its two "No" results, which are the known gap with shared words.
+
+**Not checked**
+
+- whether each approved rule is the right judgement. I checked only that it was applied as approved.
+- how the file looks in Excel or Google Sheets. I used LibreOffice.
+- pages 2 to 5, 7, 11, 12 and the Rows pages as images. I read all of their cells.
+- links to outside web sites, and the citations given only in `mappings/`.
+
+**Problems and follow-ups**
+
+1. **One fund in the list of restricted reserve draws has the wrong name, and another is misspelled.** On Open items ("Draws on restricted reserve funds", $83.1M), in the page's table (lines 474 and 480 of `docs/2019-budget-restated.md`) and in the reason for C01 in `mappings/2019.classification.csv`. On p. 14 of the reserve forecast (read as an image, because the extracted text mixes up the blocks):
+   - The $1,500 thousand draw by Employment & Social Services is from **XR2104 Kids @ Computers Scholarship Project**, not Social Housing Federal. **XR2105 Social Housing Federal** has its own operating draw in 2019, $2,772 thousand, for Shelter, Support & Housing Administration. The 2020 forecast agrees: it has Kids at Computers with $1,500 a year from Employment & Social Services (Briefing Note 34 Appendix 1, p. 13).
+   - The fund is **"National Child Benefit Support"** in the 2019 forecast. "Supplement" is its name in the 2020 forecast. The 2019 notes and page should use the 2019 name.
+
+   The total changes by at most $2.8M, 0.2% of the surplus. *Suggested fix:* in all three places, name Social Housing Federal with $2.8M, and either add Kids @ Computers ($1.5M, ten funds, $85.9M) or drop it (nine funds, $84.4M). The mapping reason is an approved file, so that change needs Henrik's OK. Then rebuild. The check on the new file can be short: compare it with this one, cell by cell. Only that note, the 83.1 and the time should differ.
+2. **The note on internal charges cites a page for something it doesn't say.** The note says "in 2020 the City stopped charging between most of its tax-supported divisions (2020 budget book, PDF p. 136)". P. 136 is Court Services, and has only a footnote: 2019 figures "adjusted retroactively to remove interdepartmental charges and recoveries". Many other programs' pages have the same footnote. The page words this correctly (line 342): it quotes the footnote and says "and many other programs' pages". *Suggested fix:* use the page's wording, shortened, for example "The 2020 budget book shows 2019 figures adjusted to remove charges between divisions (PDF p. 136 and other programs' pages)." Small, and no figure changes.
+3. **The Green Lane note's last sentence is not quite true.** Open items, "If that's wrong": "If the pair is internal, both would be about this much lower. The surplus is the same either way." If the pair were taken out, revenues wouldn't change on our statement, and expenses would fall by the $1.9M by which the cost (row 16452, $42.1M) is larger than the recovery ($40.2M). So the surplus would rise by $1.9M (0.1%). C32's reason on the Rules sheet says "The surplus is the same either way" too. There it compares only offsetting with counting as revenue, which is true. *Suggested fix:* in the Open item, say "If the pair is internal, revenues wouldn't change, expenses would be $1.9M lower and the surplus $1.9M higher."
+4. **"Developers" for Planning Act money.** The book says "Contributions from property owners" (PDF p. 54). The spreadsheet's Open item says property owners, which is right. But the shared words for C19 and R20 (`product_notes.py`, lines 181 and 222) and the page (line 318) say "from developers", and the page then quotes the book. This predates the brief and applies to every year. *Suggested fix:* in the update of all years, "Planning Act money from property owners (mostly developers)", or just "Planning Act money".
+5. **Carried over from the Report:** the page's "With 72%, the surplus is $1,787.5 million" what-if works from the rounded share. The spreadsheet doesn't have it. *Suggested fix:* when the page is next changed, work it out from the typed $462M ($98.7M rather than $95.6M lower).
+6. **Wording that this review and publishing put out of date.** *Suggested fix:* change it in the publishing step.
+   - The 2019 page, under "Who has checked it": the two corrected sentences "haven't been reviewed separately" (line 536), and "There is no published spreadsheet for 2019 yet" (line 541).
+   - `CLAUDE.md` and `README.md`: the Status lines (2019 "has no spreadsheet yet", and the list of published spreadsheets).
+   - The page's table and Open item, if follow-up 1 is made.
+
+**Questions for Henrik**
+
+1. **For the restricted reserve draws (follow-up 1), add Kids @ Computers as a tenth fund ($85.9M), or leave it out ($84.4M)?** *Recommendation:* add it. The list is of funds whose names suggest restricted money, and a scholarship fund is restricted by its purpose. Either way Social Housing Federal should show $2.8M. This also needs your OK to correct the C01 reason in `mappings/2019.classification.csv`.
+2. **Correct follow-ups 1 to 3, rebuild, then publish the 2019 spreadsheet?** *Recommendation:* yes. No figure on the statement changes. Without follow-up 1, the file would name the wrong fund. Follow-ups 4 and 5 can wait for the update of all years and the next change to the page.
+
+**What the skill should learn**
+
+- **When text taken from a PDF table gives a total of several items, check each item against an image of the page.** Extracted text can put a block of figures under the wrong heading. Here the figures were right but the fund names weren't. Rendering the page (as the Report's `render.js` does, with PDFKit through `osascript`) settled it.
+- **Use the name a source uses in the year cited.** A fund's name can change from one year's forecast to the next.
+- **A citation for a general statement has to be on a page that makes it.** A footnote repeated on many program pages supports a narrower sentence: quote it, and say that it appears on many pages.
+- **In "If that's wrong", give the effect against our statement, for each alternative.** "The surplus is the same either way" can be true of one alternative and not of the other.
+
+**Usage:** `session_usage.py` just before writing this: 17:22 to 17:37, working time 16 min, 111 replies, new input 224, cache written 363,600, cache read 10,009,671, output 77,550. At the start: 3 replies, new input 6, cache written 31,194, cache read 109,653, output 626. The script counts only this session. One helper session (general-purpose) checked the PDF citations, and its usage isn't included. The session's context was summarized along the way, which may be why the working time looks short.

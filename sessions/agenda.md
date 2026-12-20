@@ -18,10 +18,15 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Brief running ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
-| 2020 | Planning brief running ([pbrief-007](pbrief-007-plan-2020.md)). Documents collected 2026-12-20 | – |
+| 2020 | Mappings proposed, six questions with Henrik ([pbrief-007](pbrief-007-plan-2020.md)). Documents collected 2026-12-20 | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** [cbrief-025](cbrief-025-spreadsheet-2021.md), the 2021 review's follow-ups and the 2021 spreadsheet, in a fresh session. [pbrief-007](pbrief-007-plan-2020.md), which plans 2020, is running, and its questions come to the planner. The two can run at the same time. 2019 comes last.
+**Next to run:** [cbrief-025](cbrief-025-spreadsheet-2021.md), the 2021 review's follow-ups and the 2021 spreadsheet, is running. The 2020 coding brief waits for Henrik's answers on [pbrief-007](pbrief-007-plan-2020.md). 2019 comes last.
+
+**The 2020 proposals, checked by the planner** (2026-12-20). Separate code gives the same rows, groups and statement, to the cent: surplus $1,821,276,042.69. Two things to add in the coding brief:
+
+- *Row 10217, $78.1 million:* the Shelter budget note also describes a transfer from capital for "a fully funded provincial time-limited program" (PDF p. 9), and the capital plan shows 78,011 thousand for the housing repairs, with the same amount of provincial money (PDF p. 15).
+- *Row 9800, the requested refugee money:* the year-end variance report says that revenue for the Refugee Response program came in lower than planned (PDF p. 27). It gives no amount.
 
 **Decided for 2021: row 4951** (Henrik, 2026-12-20). The $5,000,000 of `Sundry Revenue` in Non-Program Expenditures keeps lowering expenses (rule C22). It may be the reserve draw that Council approved for the vacant home tax (2021.EX21.2, PDF p. 26), but nothing ties the two together. The page already says so. If it is that draw, the surplus is $5.0 million (0.3%) lower.
 

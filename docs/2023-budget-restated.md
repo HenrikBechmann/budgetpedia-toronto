@@ -103,6 +103,7 @@ To separate these yourself, use the `group_rule_id` column in [2023.normalized-b
 - **$41.0 million of the interest is probably a charge on late taxes.** Row 5786 is labelled only "Interest Income". The budget book has no such line, but its "Tax Penalty Revenue" is almost the same amount, $41.0 million (PDF p. 103). If so, it belongs with fines and penalties. Both are in all other revenue, so no line of the statement would change.
 - **Some government money may be in the wrong group.** All other revenue includes $28.7 million that the Toronto Police Service lists as "Grants & Subsidies" (row 15957) and "Government Grants" (row 15956). The City doesn't say which government it comes from.
 - **Two revenues at Exhibition Place may be counted twice.** One is a "municipal" grant of $969,110 (row 3630). The other is $3,773,111 of "Sundry Revenue" (row 3625). Each has an expense of exactly the same amount. See [weak points](#weak-points).
+- **$21.3 million of user fees isn't explained.** Row 5781, in the City's corporate revenues, is labelled only "Fees, Service Charges". The files don't say what the fees are for, and the budget book has no line with this name or amount (PDF p. 103). We count it with user fees, where the City lists it. If it came from a City reserve, the surplus would be $21.3 million lower. If another City program paid it, revenues and expenses would fall equally.
 
 ### A judgement: $932.8 million of expected COVID-19 support
 
@@ -630,6 +631,8 @@ These aren't a review. The same assistant did the work and the checking, so it c
 It found no wrong figure. It did find that the City's budget notes count the smaller Exhibition Place amount as sundry revenue, which this page didn't say.
 
 **After that check, we corrected what this page says about two things:** [the two revenues at Exhibition Place](#weak-points) and [the expected COVID-19 support](#a-judgement-9328-million-of-expected-covid-19-support). Another Claude session checked both corrections, and the 2023 spreadsheet with its notes. It worked out the spreadsheet's totals again from its rows, and all 20,127 City rows matched the detailed budget. It found no wrong figure. No figure in the statement changed.
+
+**Not reviewed yet:** on 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from). No figure changed.
 
 ## Check it yourself
 

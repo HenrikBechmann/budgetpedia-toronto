@@ -100,6 +100,7 @@ To separate these yourself, use the `group_rule_id` column in [2024.normalized-b
 - **Investment income includes a dividend.** The largest row is $231.5 million (row 5215). The budget book shows $153.6 million of interest and investment earnings and $80.0 million of dividend income (PDF p. 109). Those two lines come to about $2.1 million more than the row, and we don't know why. The book doesn't name who pays the dividend. We think it is Toronto Hydro, which paid the City $84 million in 2024 (2024 financial report, PDF p. 83). That is an inference.
 - **$45.3 million of the interest is probably a charge on late taxes.** Row 5214 is labelled only "Interest Income". The budget book has no such line, but its "Tax Penalty Revenue" is almost the same amount, $45.272 million (PDF p. 109). If so, it belongs with fines and penalties. Both are in all other revenue, so no line of the statement would change.
 - **Some government money may be in the wrong group.** All other revenue includes $22.9 million that the Toronto Police Service lists as "Grants & Subsidies" (row 14237). The City doesn't say which government it comes from.
+- **$22.4 million of user fees isn't explained.** Row 5227, in the City's corporate revenues, is labelled only "Fees, Svc Charges". The files don't say what the fees are for, and the budget book has no line with this name or amount (PDF p. 109). We count it with user fees, where the City lists it. If it came from a City reserve, the surplus would be $22.4 million lower. If another City program paid it, revenues and expenses would fall equally.
 
 ### A judgement: $250.3 million for sheltering refugee claimants
 
@@ -622,6 +623,8 @@ These aren't a review. The same assistant did the work and the checking, so it c
 **After these reviews, also on 2026-12-19, we added a note** on [two revenues at Exhibition Place](#weak-points) that may be counted twice. A separate Claude session checked the note against the City's detailed budgets and budget notes. The amounts and rows were right, but it found that the budget notes count the smaller one as sundry revenue, not as City funding.
 
 **We then corrected that note, and another Claude session checked the correction.** It found it right. No figure changed.
+
+**Not reviewed yet:** on 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from). No figure changed.
 
 ## Check it yourself
 

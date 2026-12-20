@@ -935,6 +935,9 @@ YEARS = {
              "One row in the City's corporate expenses. The City files it under \"Service And Rent\", so we count it as outsourcing. No document that we found says what it is for. "
              "It may be money set aside for COVID-19 costs. That is an inference: the City's year-end report mentions such a provision, but not its size or this row (Operating Variance Report, PDF p. 53).",
              "If it isn't an outside expense at all, expenses would be lower and the surplus higher by this amount. In another expense group, the totals wouldn't change."),
+            ("Fees in the corporate accounts", ({"row": "18706", "item": "Fees, Service Charges"}, -1),
+             "One row in the City's corporate revenues. We count it with user fees and licences, where the City lists it. The files don't say what the fees are for, and the budget book has no line with this name or amount (PDF p. 103).",
+             "If it came from a City reserve, the surplus would be lower by this amount. If another City program paid it, revenues and expenses would fall equally."),
             ("Revenue with no named payer", ({"item": ("Sundry Revenue", "Contrib - Other", "Others", "Contrib.-Others"), "type": "revenue"}, -1),
              "We count it as outside revenue. The labels are only \"Sundry Revenue\", \"Contrib - Other\", \"Others\" or \"Contrib.-Others\". Includes the next four items.",
              "The surplus would be lower by any part that came from City reserves. " + EVEN_BOTH),

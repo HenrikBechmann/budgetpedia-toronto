@@ -104,6 +104,7 @@ Every row's group is in the `group` column of [2022.normalized-budget.csv](../ou
 - **Fines include $1.45 million that the City lists inside Non-Program Expenditures (row 18699).** It stays revenue, because a fine is paid by someone outside the City.
 - **Property tax includes $6.8 million labelled `Tax Levy` inside Non-Program Expenditures (row 18702).** It stays revenue too.
 - **Provincial support includes the gas tax,** which the City labels as a draw from a reserve fund. See [change 4](#4-provincial-gas-tax-counted-as-provincial-money).
+- **$20.4 million of user fees isn't explained.** Row 18706, in the City's corporate revenues, is labelled only `Fees, Service Charges`. The files don't say what the fees are for, and the budget book has no line with this name or amount (PDF p. 103). We count it with user fees, where the City lists it. If it came from a City reserve, the surplus would be $20.4 million lower. If another City program paid it, revenues and expenses would fall equally.
 
 ### A judgement: $1,399.1 million of expected COVID-19 support
 
@@ -587,6 +588,8 @@ These aren't a review. The same assistant did the work and the checking, so it c
 - the budget notes for five programs. This page used to cite the versions that City staff proposed. It now cites the approved ones, which have the same quotes and figures on the same pages
 - two sentences on how the COVID-19 shortfall was covered. They said that the City covered it. The report they cite only says what City staff proposed, and now so do they
 - this account of the review
+
+**We then added a note on [unexplained corporate fees](#where-the-money-comes-from), also on 2026-12-20.** It hasn't been reviewed yet. No figure changed.
 
 ## Check it yourself
 

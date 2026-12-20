@@ -120,7 +120,7 @@ All three parts are done and every check passes. The draft is ready for its revi
 - **Model and usage:** Claude Opus 5.5 (`claude-opus-5-5`). `session_usage.py` at the start: 3 replies, output 906. Just before this Report was written: 08:26 to 08:52, working time 26 min, 53 replies, new input 8,100, cache written 879,739, cache read 4,917,531, output 95,731. The session's context was summarized once along the way.
 
 - **Built:**
-  - `data/products/2022.pro-forma-normalized-statement.revision-1.ods`, made 2026-12-20 at 08:51. **Review this exact file, and don't rebuild it:**
+  - `data/products/2022.pro-forma-normalized-statement.revision-1.ods`, made 2026-12-20 at 08:51. This build has been replaced. **Review the one under [Added after the report](#added-after-the-report).** The old checksum was:
 
     `sha256 a9c5ab5f99774c467b95dd085d7f6fe6a926d5beb32e46aed18bc09a1afe7ca3`
   - **Part 1:** all four items, in the page, `notes/known-data-problems.md`, the skill, and the Status lines of `README.md` and `CLAUDE.md`.
@@ -212,6 +212,20 @@ All three parts are done and every check passes. The draft is ready for its revi
 - **What the skill should learn:**
   - A report that recommends something doesn't show that it happened. Say who proposed it, unless a later document confirms it.
   - Before trusting a break test, check that the break was made.
+
+### Added after the report
+
+_(2026-12-20, by the planner session. Henrik agreed to disclose row 18706, the report's question 1.)_
+
+- **A note on the unexplained corporate fees,** on the pages for 2022 to 2026, under "Where the money comes from", with a line in each page's account of its reviews. The rows are 18706 (2022), 5781 (2023), 5227 (2024), 7072 (2025) and 6072 (2026).
+- **One new line on the 2022 spreadsheet's Open items sheet,** "Fees in the corporate accounts", from `scripts/product_notes.py`.
+- **An entry in `notes/known-data-problems.md`,** with a lead on parking tags that the pages don't mention.
+- **The draft was rebuilt,** 2026-12-20 at 09:09. The script matched 19,724 rows and 244 totals with `output/`. Compared cell by cell with the earlier draft, only the new line and the time differ. I didn't look at the rebuilt sheets as images. **Review this exact file, and don't rebuild it:**
+
+  `sha256 959cca855e8dcbd2f37cdf5d9140e584d2320830b8eaa0451ad50aa6273225f6`
+- **The other years' spreadsheets** get the note when all the years are updated together.
+
+The review covers these additions too.
 
 ## Review
 

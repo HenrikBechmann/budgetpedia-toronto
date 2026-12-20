@@ -49,6 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [cbrief-024](cbrief-024-restate-2021.md) | Build the 2021 normalized budget and its page | waiting for Henrik's answer on the other rows labelled "from current" and "to current" |
 
 ## Done
 
@@ -81,5 +82,5 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [pbrief-005](pbrief-005-plan-2022.md) | Propose the 2022 mappings | 2026-12-20, approved by Henrik 2026-12-20 |
 | [cbrief-021](cbrief-021-restate-2022.md) | Build the 2022 normalized budget and its page | 2026-12-20, reviewed 2026-12-20 with follow-ups |
 | [cbrief-022](cbrief-022-spreadsheet-2022.md) | Apply the 2022 review's follow-ups, then build the 2022 spreadsheet with a Rules sheet | 2026-12-20, reviewed 2026-12-20 with follow-ups |
-| [pbrief-006](pbrief-006-plan-2021.md) | Propose the 2021 mappings | 2026-12-20, waiting for Henrik's approval |
+| [pbrief-006](pbrief-006-plan-2021.md) | Propose the 2021 mappings | 2026-12-20, approved by Henrik 2026-12-20 with one change |
 | [cbrief-023](cbrief-023-page-check-tool.md) | A reusable tool that checks a yearly page's quotes, figures and links | 2026-12-20, not reviewed yet |

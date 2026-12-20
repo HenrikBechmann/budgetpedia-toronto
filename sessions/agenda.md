@@ -17,11 +17,18 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
-| 2021 | Mappings proposed ([pbrief-006](pbrief-006-plan-2021.md)), waiting for Henrik's approval | – |
+| 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output not built yet ([cbrief-024](cbrief-024-restate-2021.md)) | – |
 | 2020 | Not planned yet. Documents collected 2026-12-20 | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** the review of [cbrief-023](cbrief-023-page-check-tool.md) (the page-check tool), in a fresh session. The 2021 coding brief comes after Henrik decides the eight questions in [pbrief-006](pbrief-006-plan-2021.md)'s Report. The planner recomputed the proposals with separate code on 2026-12-20: every rule count, group and total agrees to the cent, and the main quotes are on their cited pages. Then plan 2020 and 2019.
+**Next to run:** the review of [cbrief-023](cbrief-023-page-check-tool.md) (the page-check tool), in a fresh session. Then [cbrief-024](cbrief-024-restate-2021.md), the 2021 output and page, once Henrik has answered the question below. Then plan 2020 and 2019.
+
+**Waiting for Henrik: the other rows labelled "from current" and "to current".** Henrik decided on 2026-12-20 that contribution from current is an internal transfer. That is recorded for 2021 row 217 ($10.3 million, to capital). The question is whether every row with these labels should be one, on both sides and in every year.
+
+- *Recommendation:* yes. The rows look like City programs paying each other, so they aren't outside revenue or expenses. The 2021 files would change now, and 2022 to 2026 with the update of all years.
+- *Effect on the surplus:* 2021 −$349,149.19, 2022 +$2,834.52, 2023 −$168,900.15, 2024 −$721,019.00, 2025 and 2026 −$256,080.45 each. Revenues and expenses would each fall by up to $9.9 million (2021).
+- For 2022 this includes row 18255 ($1,477,508.20), which is in the same program as row 217 and is published as revenue.
+- 2020 has the same labels, including row 217 ($4,510,048). Use the answer when planning 2020.
 
 **Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4):
 
@@ -37,7 +44,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Approved budget notes for 2022** (collected 2026-12-20). `data/budget notes/` now has the approved versions of the six 2022 program notes, next to the staff versions. Operating totals are the same for five. Shelter's approved budget is $1,252.753 million gross, and staff recommended $1,252.569 million (PDF p. 11 in both). The 2022 review confirmed that the page can cite the approved versions. Their addresses are `https://www.toronto.ca/wp-content/uploads/2022/04/` and then the part of the file name that starts with the code, such as `964a-Exhibition-Place-Budget-Note.pdf` (all six checked 2026-12-20).
 
-**Decided for 2021** (Henrik, 2026-12-20). The detailed budget labels the contributions from Toronto Water (row 15428, $946.5 million) and Solid Waste (row 10932, $17.1 million) as going to reserves. Follow the City's label, with a note. The note should say that for 2022 to 2026 the same kind of money is shown as going to capital, because those files leave it out and the budget books call it a capital contribution. So "contributions to reserves" and "to capital projects" can't be compared directly between 2021 and 2022. The surplus isn't affected. Copy this to the Approval section of [pbrief-006](pbrief-006-plan-2021.md) when its session finishes, and say in the note that the 2021 budget book also calls it a capital contribution (PDF pp. 325, 332, 394 and 399), while the reserve forecast lists it as a contribution to reserve funds (PDF pp. 13 and 35). 2019 and 2020 have the same labels (checked 2026-12-20): Toronto Water rows 18635 ($867.5 million) and 15976 ($921.2 million), and several Solid Waste rows.
+**Decided for 2021** (Henrik, 2026-12-20). All eight questions are settled, in the Approval section of [pbrief-006](pbrief-006-plan-2021.md). For planning 2020 and 2019: both years label the Toronto Water and Solid Waste contributions as going to reserves, like 2021 (Toronto Water rows 18635, $867.5 million in 2019, and 15976, $921.2 million in 2020, and several Solid Waste rows). The 2021 statement has a line that `TRANSFERS` in `scripts/product_notes.py` doesn't have yet, "Parking Authority earlier earnings". The 2021 spreadsheet brief needs to add it.
 
 **Documents for 2020 and 2021** (collected 2026-12-20). 64 files for 2020 and 67 for 2021 are in `data/budget notes/`, and in `data/MANIFEST.sha256`. For whoever plans these years:
 

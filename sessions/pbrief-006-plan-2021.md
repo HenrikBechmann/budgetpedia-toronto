@@ -154,7 +154,34 @@ The planner looked at these on 2026-12-20. They are leads, not findings. Check e
 
 ## Approval
 
-_(Henrik's decision on each proposal, with the date)_
+**The 2021 mappings: approved by Henrik, 2026-12-20,** in the Budgetpedia Agenda session: all as recommended in the Report, except question 7.
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Toronto Water and Solid Waste, $963.6M (C04) | Contributions to reserves, as the City labels them, with a note |
+| 2 | The Parking Authority's special dividend, $12.0M (C12) | A transfer from earlier earnings |
+| 3 | The Parking Authority's deficit cover, $2.2M (C26) | The same |
+| 4 | The internal charges gap, $1.17M | Its own small line, with no adjustment |
+| 5 | Debt (J04) | 60% principal, 40% interest, an estimate |
+| 6 | COVID-19 support, $1,519.0M (C23) | Keep the line "Expected COVID-19 support", and say that about 60% was already secured |
+| 7 | Row 217, $10.3M, `Cont From Current` | **Changed.** A transfer, not revenue (C27, new) |
+| 8 | The smaller decisions from 2022 | They apply again |
+
+**Question 7, in Henrik's words:** "That's contribution from current -- it's a council directed transfer from operating surplus to capital costs." And: "Contribution from Current should be included in internal transfers". Henrik adds that it is sometimes called CfC or CoC.
+
+So row 217 is on the "To capital" line, in internal transfers. The City lists it as revenue, so it lowers that line. The operating surplus becomes **$1,953,456,641.56**, which is $10,341,934.86 less than proposed. The Report below still has the proposed figures.
+
+**What the planner's check added**
+
+- **The evidence for question 7 fits, but isn't exact.** The budget book sets $8,678 thousand of revenue against Capital from Current, and $84,269 thousand against Debt Charges (PDF p. 105). The program's other seven revenue rows (210 to 216) come to $82,604,407.47. So about $8.68M of row 217 seems to belong to Capital from Current, and about $1.66M to Debt Charges. That is an inference. No row or group of rows gives 8,678.
+- **The other rows labelled "from current" or "to current"** look like payments between City programs. Legal Services budgets a payment of $7,249,800 (row 4327), and the Police budget the same amount as revenue (row 14281). The approved files leave the three other revenue rows ($9,871,104.55) and the seven expense rows ($9,521,955.36) where they were proposed. **Still to ask Henrik:** whether they should be internal transfers too.
+- **Question 1:** the 2021 budget book says "Capital Contribution" (PDF pp. 325, 332, 394 and 399), and the reserve forecast lists contributions to reserve funds (PDF pp. 13 and 35). Henrik decided knowing both.
+
+**The approved files** are `mappings/2021.*.csv`, without `.proposed`. Compared with the proposals, rule C27 is new. D01 and R18 each have one row less. A few reasons were reworded to record the decisions.
+
+**How they were checked:** the planner worked out the expected totals with its own code. `scripts/normalize_year.py 2021`, run in a scratch copy that skips the 3,689 filler rows, passed every check and matched every line.
+
+The output is built by [cbrief-024](cbrief-024-restate-2021.md), which also adds the Report's lessons to the skill.
 
 ## Report
 

@@ -133,6 +133,8 @@ Propose the coding briefs: how many, in what order, and what each one changes. S
 6. `output/` is rounded to the cent. `working/` keeps the City's values.
 7. The briefs: T, A, B, C and R, as in Part 3, **but run in pairs to finish the same evening**: T alongside A, then B alongside C, then R. Written as [cbrief-030](cbrief-030-update-tools.md) (T), [cbrief-031](cbrief-031-update-mappings-output.md) (A), [cbrief-032](cbrief-032-update-spreadsheets.md) (B) and [cbrief-033](cbrief-033-update-pages.md) (C, with the plan for R).
 
+**Henrik, 2026-12-20, later:** the reasons of the new and changed rules start "From pbrief-009, item N", as cbrief-031 wrote them, in place of "PROPOSED (pbrief-009, item N)". No other words changed.
+
 The proposed mapping files are approved as they stand. The planner reran all eight years with them in a scratch copy: every check passed, the surplus is unchanged in every year, and the internal-charges changes are as on the agenda (2022 +$2,834.52, 2023 −$168,900.15, 2024 −$721,019.00, 2025 and 2026 −$256,080.00).
 
 ## Report

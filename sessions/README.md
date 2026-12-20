@@ -48,6 +48,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [pbrief-005](pbrief-005-plan-2022.md) | Propose the 2022 mappings | queued |
 
 ## Done
 

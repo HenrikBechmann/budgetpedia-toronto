@@ -2,7 +2,7 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill. Older versions, with the settled items in full, are in this file's git history.
 
-Last updated: 2026-12-19, at the close of the day
+Last updated: 2026-12-20
 
 ## Carryforward from Saturday, December 19, 2026
 
@@ -16,23 +16,14 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2025 | Reviewed | Revision 1 published |
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
-| 2019–2022 | Not planned yet. The table of label pairs from 2023 also serves 2022 | – |
+| 2022 | [pbrief-005](pbrief-005-plan-2022.md) is queued | – |
+| 2019–2021 | Not planned yet | – |
 
-**Waiting for Henrik:** nothing.
+**Waiting for Henrik:** whether the 2022 session may download the missing 2022 documents from the City's site (reserve draws, reserve forecast, parking tags and some programs' budget notes).
 
-**Next to run:** a planning brief for 2022, then 2021, 2020 and 2019. The planner writes it first. It should also ask for:
-
-- the four skill lessons below
-- a check of what the planner changed after the cbrief-020 review: two small changes to `scripts/export_products.py` (clearer messages when a year's extra revenue line is set up wrongly, and a rounded total for "Internal charges"), and the 2025 page's new note on Exhibition Place
+**Next to run:** [pbrief-005](pbrief-005-plan-2022.md), the 2022 plan. It also adds the four skill lessons from cbrief-020, and checks what the planner changed after that review. Then 2021, 2020 and 2019.
 
 **To decide later, for all years together:** how to treat the two pairs of matching rows at Exhibition Place (2023: $969,110 and $3,773,111). The same money may be counted on both sides. Both stay as they are for now, and the pages disclose them. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md). The City's notes count the smaller one as sundry revenue, not City funding.
-
-**For the next brief that touches the skill,** four lessons from cbrief-020 and its review:
-
-- Read the programs' own budget notes before saying that expected money was or wasn't committed. The total can be uncertain while part of it is promised.
-- When a filter lists several labels, check that each one matches something. The spreadsheet script now does this.
-- After changing a note in a spreadsheet, look at the page image again. The last word can disappear.
-- When a program's total differs from its budget notes, compare every category on both sides before looking for an error. An equal difference in revenues and expenses means that the two sources cover different things, and the net budget won't show it.
 
 **Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. All are in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
 

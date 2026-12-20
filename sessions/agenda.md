@@ -17,15 +17,15 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
-| 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built the same day, not reviewed yet ([cbrief-024](cbrief-024-restate-2021.md)) | – |
-| 2020 | Planning brief queued ([pbrief-007](pbrief-007-plan-2020.md)). Documents collected 2026-12-20 | – |
+| 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Brief queued ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
+| 2020 | Planning brief running ([pbrief-007](pbrief-007-plan-2020.md)). Documents collected 2026-12-20 | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** the review of [cbrief-024](cbrief-024-restate-2021.md), the 2021 output and page, in a fresh session. After it, the brief for the 2021 spreadsheet. [pbrief-007](pbrief-007-plan-2020.md), which plans 2020, can run at the same time as the review. 2019 comes last. The page-check tool ([cbrief-023](cbrief-023-page-check-tool.md)) is reviewed, and the follow-ups that 2021 needs are made.
+**Next to run:** [cbrief-025](cbrief-025-spreadsheet-2021.md), the 2021 review's follow-ups and the 2021 spreadsheet, in a fresh session. [pbrief-007](pbrief-007-plan-2020.md), which plans 2020, is running, and its questions come to the planner. The two can run at the same time. 2019 comes last.
 
 **Decided for 2021: row 4951** (Henrik, 2026-12-20). The $5,000,000 of `Sundry Revenue` in Non-Program Expenditures keeps lowering expenses (rule C22). It may be the reserve draw that Council approved for the vacant home tax (2021.EX21.2, PDF p. 26), but nothing ties the two together. The page already says so. If it is that draw, the surplus is $5.0 million (0.3%) lower.
 
-**Left over from [cbrief-024](cbrief-024-restate-2021.md):** `scripts/export_summaries.py` can't read the 2021 budget book's table headings yet.
+**Left over from [cbrief-024](cbrief-024-restate-2021.md):** `scripts/export_summaries.py` can't read the 2021 budget book's table headings yet. The review couldn't open the link to agenda item 2021.EX21.2, so someone should click it once.
 
 **Rows labelled "from current" and "to current"** (Henrik, 2026-12-20). Contribution from current is an internal transfer to capital: 2021 row 217. The other rows with these labels are City programs paying each other, so they are inter-divisional charges and recoveries. The 2021 mappings have both. The evidence is in [pbrief-006](pbrief-006-plan-2021.md), question 9.
 

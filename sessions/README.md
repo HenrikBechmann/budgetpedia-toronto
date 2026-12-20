@@ -85,3 +85,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-023](cbrief-023-page-check-tool.md) | A reusable tool that checks a yearly page's quotes, figures and links | 2026-12-20, reviewed 2026-12-20 with follow-ups |
 | [cbrief-024](cbrief-024-restate-2021.md) | Build the 2021 normalized budget and its page | 2026-12-20, reviewed 2026-12-20 with follow-ups |
 | [pbrief-007](pbrief-007-plan-2020.md) | Propose the 2020 mappings | Queued |
+| [cbrief-025](cbrief-025-spreadsheet-2021.md) | Apply the 2021 review's follow-ups, then build the 2021 spreadsheet | Queued |

@@ -21,7 +21,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups made and reviewed in [cbrief-027](cbrief-027-spreadsheet-2020.md) | Revision 1 published |
 | 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). Output and page built and reviewed the same day ([cbrief-028](cbrief-028-restate-2019.md)). The two sentences that the review found were corrected (Henrik's approval) | Draft built ([cbrief-029](cbrief-029-spreadsheet-2019.md), sha256 638e84d7…), waiting for review |
 
-**Next:** review [cbrief-029](cbrief-029-spreadsheet-2019.md) in a fresh session, of the exact draft (made 2026-12-20 at 17:05, sha256 638e84d7d6013e1149cc5ed25270ace21558b1738597238c905c6d60a946cf4d). The review should also check the two sentences corrected on the 2019 page after cbrief-028. The review should also check the two sentences corrected on the 2019 page.
+**Running since 2026-12-20:** the review of [cbrief-029](cbrief-029-spreadsheet-2019.md), in a fresh session, of the exact draft (made 2026-12-20 at 17:05, sha256 638e84d7d6013e1149cc5ed25270ace21558b1738597238c905c6d60a946cf4d). The review should also check the two sentences corrected on the 2019 page after cbrief-028. The review should also check the two sentences corrected on the 2019 page.
 
 **Decided (cbrief-028, question 1):** the C01 reason now says "Parks 1,950", not "Parks 1,458" (Henrik, 2026-12-20). Only the text changed, in `mappings/2019.classification.csv` and `output/2019.reconciliation.csv`.
 

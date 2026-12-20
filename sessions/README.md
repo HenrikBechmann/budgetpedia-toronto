@@ -49,6 +49,8 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [cbrief-023](cbrief-023-page-check-tool.md) | A reusable tool that checks a yearly page's quotes, figures and links | queued |
+| [pbrief-006](pbrief-006-plan-2021.md) | Propose the 2021 mappings | queued |
 
 ## Done
 

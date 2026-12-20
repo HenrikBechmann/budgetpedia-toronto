@@ -17,24 +17,23 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
-| 2020 and 2021 | Not planned yet. Documents collected 2026-12-20 | – |
+| 2021 | Planning brief queued ([pbrief-006](pbrief-006-plan-2021.md)) | – |
+| 2020 | Not planned yet. Documents collected 2026-12-20 | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** plan 2021, then 2020 and 2019.
+**Next to run:** [cbrief-023](cbrief-023-page-check-tool.md) (the page-check tool) and [pbrief-006](pbrief-006-plan-2021.md) (plan 2021), in either order but not at the same time, because the first edits the skill that the second follows. The tool is needed before the 2021 page is written. Then plan 2020 and 2019.
 
 **Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4):
 
 - With the next revision of the 2022 spreadsheet, say "one main row" for debt charges, on the Statement sheet and in rule J04. The page already says so.
 - With the next change to `scripts/export_products.py`, fix two layout points on the Open items sheet: a heading left alone at the foot of printed page 7, and column headings slightly left of their text.
-- With the next brief that touches the skill, add the Report's two lessons and the review's one.
+- The Report's two lessons for the skill, and the review's one, are in [cbrief-023](cbrief-023-page-check-tool.md).
 
 **Google's downloads round some figures** (found 2026-12-20). On screen, the Google Sheets for 2022 and 2023 show every figure to the cent. If a reader downloads one from Google as .xlsx or .ods, large amounts on "By City category" and "Rules" are rounded to 10 digits, so some totals are off by up to $1. Our own .ods files are exact. The other years weren't checked. In the update of all years, see whether another formula avoids it.
 
 **The unexplained corporate fees are disclosed** (agreed, Henrik, 2026-12-20). Each year from 2022 to 2026 has a row of $20.4 to $31.6 million in Non-Program Revenues, labelled only as fees and service charges. The five pages now say so, and so does the 2022 spreadsheet. The other years' spreadsheets get the note when all the years are updated together.
 
-**Decided for 2022** (Henrik, 2026-12-20). Row 5167, $95.1 million of unexplained `Other Services`, stays in Outsourcing and is disclosed. The page cites the approved budget notes. One brief covers the follow-ups and the spreadsheet. The review's two small points about `scripts/normalize_year.py` (follow-up 4 in [cbrief-021](cbrief-021-restate-2022.md)) wait for the next brief that changes that script.
-
-**A page-check tool** (suggested by the cbrief-021 session, 2026-12-20). The script that checks a page's figures and quotes has been written from scratch each year. Claude suggests a small brief for a reusable one in `ai-scripts/`, before 2021 is built.
+**Decided for 2022** (Henrik, 2026-12-20). Row 5167, $95.1 million of unexplained `Other Services`, stays in Outsourcing and is disclosed. The page cites the approved budget notes. One brief covers the follow-ups and the spreadsheet. The review's two small points about `scripts/normalize_year.py` (follow-up 4 in [cbrief-021](cbrief-021-restate-2022.md)) wait for the next brief that changes that script, probably the 2021 coding brief.
 
 **Approved budget notes for 2022** (collected 2026-12-20). `data/budget notes/` now has the approved versions of the six 2022 program notes, next to the staff versions. Operating totals are the same for five. Shelter's approved budget is $1,252.753 million gross, and staff recommended $1,252.569 million (PDF p. 11 in both). The 2022 review confirmed that the page can cite the approved versions. Their addresses are `https://www.toronto.ca/wp-content/uploads/2022/04/` and then the part of the file name that starts with the code, such as `964a-Exhibition-Place-Budget-Note.pdf` (all six checked 2026-12-20).
 

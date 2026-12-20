@@ -219,7 +219,29 @@ Short names for the documents:
 
 ## Approval
 
-Not approved yet.
+**The 2019 mappings: approved by Henrik, 2026-12-20,** in the Budgetpedia Agenda session: all five as recommended ("agreed to all five").
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Debt, row 15841, $637.4M (J04) | 57% principal and 43% interest, an estimate. Disclose that the 2019 report's summary (PDF p. 15) says "including sinking fund earnings" |
+| 2 | The Green Lane landfill pair, rows 16452 ($42.1M) and 16457 (−$40.2M) (C32, E16) | Set the recovery against the cost, in grants and transfers |
+| 3 | Refugee money that the City had requested, $45.4M inside row 3849 (C31) | It stays in federal support, with a flag and a note |
+| 4 | The Parking Authority's surplus, row 18323, $66.5M (C30, J03) | Split it into the file's $51.7M dividend and $14.8M for the Authority's own capital. Both are transfers. Disclose the $4.8M gap to the Authority's note |
+| 5 | `Cont - Local Boards`, $27.7M in 26 rows | It stays as revenue for now, disclosed. Decide for all years together |
+
+**What the planner's check added**
+
+- **Question 1:** no other year's report uses the "sinking fund earnings" label, so the approved years don't change.
+- **The Toronto Hydro dividend can be named.** The budget book lists $97,800 thousand of dividend income (PDF p. 163), and the year-end variance report links it to Toronto Hydro (PDF p. 66). It's in row 15957, by inference. At 5.8% of the surplus, the page must disclose it.
+
+**The approved files.** `2019.journal-entries.csv`, `2019.classification.csv` and `2019.groups.csv` were the `.proposed` files. The rules and amounts are the same. The status is now approved, and the questions to Henrik are replaced by the decisions.
+
+**How they were checked**
+
+- The planner worked out `2019.expected-totals.csv`, `2019.expected-classification.csv` and `2019.added-labels.csv` with separate code.
+- `normalize_year.py 2019`, unchanged, ran on a scratch copy. Every check passed, and every line matched. The other years' output didn't change.
+- `compare_rules.py 2019 2020` found no problems.
+- The City's current 2019 file, downloaded on 2026-12-20, is identical to ours (the same SHA-256 checksum).
 
 ## Report
 
@@ -510,4 +532,5 @@ Done on 2026-12-20, before Henrik's approval. Nothing here approves the mappings
 - **The debt label is only in the 2019 report.** All eight financial reports were searched. "Including sinking fund earnings" appears once, on PDF p. 15 of the 2019 report. The same report's note (PDF p. 79) and every other year's say only "Debt principal repayments". So the other years need no change for this.
 - **The Green Lane pair is in 2019 only.** No year from 2020 to 2026 has either row, or anything of that size in that activity, except contributions to reserves from 2023 on.
 - **`Cont - Local Boards` is in six years:** 2019 ($27.7M), 2020 ($29.0M), 2021 ($30.1M), 2024 ($26.7M), 2025 ($27.3M) and 2026 ($28.7M). 2022 and 2023 use other labels, so the same money has to be found there first. Decide it for all years together.
-- **Not checked again:** the workbook against the City's current download, and the page references, which the planning session checked by script.
+- **The workbook is current.** The City's file, downloaded later the same day, is identical to ours.
+- **Not checked again:** the page references, which the planning session checked by script.

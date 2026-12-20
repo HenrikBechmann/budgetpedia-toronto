@@ -49,6 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [cbrief-029](cbrief-029-spreadsheet-2019.md) | Build the 2019 spreadsheet | queued |
 
 ## Done
 

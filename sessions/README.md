@@ -49,7 +49,6 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [pbrief-009](pbrief-009-plan-update-all-years.md) | Plan the update of all years | queued |
 
 ## Done
 
@@ -92,3 +91,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-027](cbrief-027-spreadsheet-2020.md) | Apply the 2020 review's follow-ups, then build the 2020 spreadsheet | 2026-12-20, reviewed 2026-12-20 with follow-ups |
 | [cbrief-028](cbrief-028-restate-2019.md) | Build the 2019 normalized budget and its page | 2026-12-20, reviewed 2026-12-20 (two sentences to correct) |
 | [cbrief-029](cbrief-029-spreadsheet-2019.md) | Build the 2019 spreadsheet | 2026-12-20, reviewed 2026-12-20 with follow-ups |
+| [pbrief-009](pbrief-009-plan-update-all-years.md) | Plan the update of all years | 2026-12-20, waiting for Henrik's decisions |

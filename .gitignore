@@ -28,3 +28,7 @@ dist/
 
 # LibreOffice lock files
 .~lock.*#
+
+# Firebase
+.firebase/
+firebase-debug.log

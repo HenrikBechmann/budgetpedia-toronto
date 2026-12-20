@@ -5,6 +5,7 @@ This page takes the budget that the City of Toronto approved for 2020 and sets i
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
 - **The figures are in data files.** The statement is [2020.statement.csv](../output/2020.statement.csv), and every row behind it is in [2020.normalized-budget.csv](../output/2020.normalized-budget.csv).
+- **There is a formatted spreadsheet of this statement,** revision 1, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1c9-mdBgI0EcMXdwZaIeiLbhXbCnIdfZHxhWnjreIZK0/edit) or download as an [.ods file](https://drive.google.com/file/d/18SLXZsFV550hvQh9eTohD_UWdrO2jMoF/view). It has the statement, every change and every row, and a list of the rules we applied.
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2020 dollars, not adjusted for inflation.
@@ -544,7 +545,7 @@ These aren't a review. The same assistant did the work and the checking, so it c
 - It tested the script with 28 wrong inputs, and the script stopped each time without writing anything.
 - It didn't judge whether each rule was the right choice. It also didn't check whether our copies of the City's files still match its website, or most of the reasons and sources that only the mapping files give.
 
-**That review led to changes on this page, but not to any figure in the statement.** They were made later the same day, and they haven't been reviewed yet:
+**That review led to changes on this page, but not to any figure in the statement.** They were made later the same day, and a second Claude session reviewed them the same day. It found the new sentences agree with their sources:
 
 - the dividend in [investment income](#where-the-money-comes-from), also in the table of [estimates and open items](#estimates-and-open-items)
 - the link between the [sick pay row](#where-the-money-goes) and the Sick Leave Reserve Fund
@@ -552,7 +553,7 @@ These aren't a review. The same assistant did the work and the checking, so it c
 - what the $4.6 million [tax levy](#where-the-money-comes-from) is for
 - this account of the review
 
-**There is no published spreadsheet for 2020 yet.** We have a draft, which needs its own review first.
+**The second session also reviewed the [2020 spreadsheet](https://docs.google.com/spreadsheets/d/1c9-mdBgI0EcMXdwZaIeiLbhXbCnIdfZHxhWnjreIZK0/edit).** It worked out the totals again from the spreadsheet's rows, and all 17,779 City rows matched the detailed budget. It found no wrong figure. One note on debt charges was then corrected before the spreadsheet was published: it now works out the what-if from the $402 million of principal, $35.3 million, not from a rounded 60%. A comparison of every cell showed that nothing else had changed, apart from the time it was made.
 
 ## Check it yourself
 

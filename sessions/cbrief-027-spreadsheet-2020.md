@@ -287,3 +287,14 @@ _(fresh session, Claude Opus 5.5, 2026-12-20)_
 - **Break-test every stop that the script's comments promise,** not only the ones that the brief asks for. A comment can promise a stop that the code doesn't make.
 
 **Usage:** `session_usage.py` just before writing this: 14:38 to 14:49, working time 11 min, 30 replies, new input 3,757, cache written 536,456, cache read 2,567,464, output 30,755. At the start: 1 reply, new input 2, cache written 18,031, cache read 23,036, output 262. No subagents were used. The session's context was summarized along the way.
+
+## After the Review
+
+_(2026-12-20, planner session)_
+
+Henrik approved correcting the wording and publishing the file.
+
+- **Follow-up 1:** done in `scripts/product_notes.py`. The note now gives 60.3% and works the what-if out from the $402M: $35.3M. The file was rebuilt at 14:50. Compared with the reviewed file, two cells differ: that note and the time. Formulas, formatting and page layout are the same.
+- **Published:** the rebuilt file, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1c9-mdBgI0EcMXdwZaIeiLbhXbCnIdfZHxhWnjreIZK0/edit) and an [.ods file](https://drive.google.com/file/d/18SLXZsFV550hvQh9eTohD_UWdrO2jMoF/view). The public .ods has the same checksum as ours, `7bb0f58088fea23440f57989f9999b45103d632f4ca7c3073d6e48f965e733fc`. It's listed in `data/products/revisions.csv`.
+- **Follow-up 2:** added to the update of all years in `sessions/agenda.md`.
+- **Follow-up 3:** done on the 2020 page, which now links to the spreadsheet. `README.md` and `CLAUDE.md` wait for [cbrief-028](cbrief-028-restate-2019.md) to finish, because it changes the same files. The review's two lessons for the skill wait too.

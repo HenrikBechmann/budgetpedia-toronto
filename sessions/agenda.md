@@ -18,10 +18,10 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
-| 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups made in [cbrief-027](cbrief-027-spreadsheet-2020.md) | Revision 1 drafted, waiting for its review |
+| 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups made and reviewed in [cbrief-027](cbrief-027-spreadsheet-2020.md) | Revision 1 published |
 | 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). The coding brief is written ([cbrief-028](cbrief-028-restate-2019.md)) and ready to run | – |
 
-**Running since 2026-12-20,** each in its own session: the review of [cbrief-027](cbrief-027-spreadsheet-2020.md) (the 2020 page's corrections and the spreadsheet draft, which must not be rebuilt), and [cbrief-028](cbrief-028-restate-2019.md) (the 2019 output and page).
+**Running since 2026-12-20:** [cbrief-028](cbrief-028-restate-2019.md), the 2019 output and page. When it's done: the Status lines in `README.md` and `CLAUDE.md` for the published 2020 spreadsheet, and the two lessons from the cbrief-027 review for the skill.
 
 **Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
 
@@ -37,7 +37,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4), mostly settled:
 
-- The script now names the City's row labelled "Debt Charges", and the two layout points on the Open items sheet are fixed (cbrief-025). The published years get both in the update of all years, and their Changes sheets must list them. The lines are in `WORDING_ONLY`, so the new lists for 2022 to 2024 should include those two. Fix the "Why" heading on the Rules sheet then too: it sits slightly left of its text.
+- The script now names the City's row labelled "Debt Charges", and the two layout points on the Open items sheet are fixed (cbrief-025). The published years get both in the update of all years, and their Changes sheets must list them. The lines are in `WORDING_ONLY`, so the new lists for 2022 to 2024 should include those two. Fix the "Why" heading on the Rules sheet then too: it sits slightly left of its text. Also make the script stop when a year leaves out a code that its rows use, even if the year's own block has words for it (cbrief-027 review, follow-up 2).
 - The Report's two lessons for the skill, and the review's one, are in [cbrief-023](cbrief-023-page-check-tool.md).
 
 **Google's downloads round some figures** (found 2026-12-20). On screen, the Google Sheets for 2022 and 2023 show every figure to the cent. If a reader downloads one from Google as .xlsx or .ods, large amounts on "By City category" and "Rules" are rounded to 10 digits, so some totals are off by up to $1. Our own .ods files are exact. The other years weren't checked. In the update of all years, see whether another formula avoids it.

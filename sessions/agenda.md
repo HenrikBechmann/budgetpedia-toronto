@@ -23,7 +23,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Next to run:** the review of [cbrief-024](cbrief-024-restate-2021.md), the 2021 output and page, in a fresh session. After it, the brief for the 2021 spreadsheet. [pbrief-007](pbrief-007-plan-2020.md), which plans 2020, can run at the same time as the review. 2019 comes last. The page-check tool ([cbrief-023](cbrief-023-page-check-tool.md)) is reviewed, and the follow-ups that 2021 needs are made.
 
-**Open for 2021: row 4951** ($5,000,000, `Sundry Revenue` in Non-Program Expenditures, rule C22). It lowers expenses now. Council approved a $5.0 million draw on the Tax Rate Stabilization Reserve for the vacant home tax (2021.EX21.2, PDF p. 26), the same amount. If the row is that draw, expenses are $5.0 million higher and the surplus $5.0 million lower, or 0.3%. Against it: the reserve forecast shows no such draw, and the same label appears every year from 2020 to 2025, at $1.0 to $10.0 million. For 2022, Council approved $6.0 million, and the row is $10.0 million. Recommended: leave the rule as it is. The page mentions the possibility. Henrik hasn't decided yet.
+**Decided for 2021: row 4951** (Henrik, 2026-12-20). The $5,000,000 of `Sundry Revenue` in Non-Program Expenditures keeps lowering expenses (rule C22). It may be the reserve draw that Council approved for the vacant home tax (2021.EX21.2, PDF p. 26), but nothing ties the two together. The page already says so. If it is that draw, the surplus is $5.0 million (0.3%) lower.
 
 **Left over from [cbrief-024](cbrief-024-restate-2021.md):** `scripts/export_summaries.py` can't read the 2021 budget book's table headings yet.
 

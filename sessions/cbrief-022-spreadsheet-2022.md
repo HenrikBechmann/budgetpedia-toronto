@@ -229,4 +229,78 @@ The review covers these additions too.
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, Claude Opus 5.5, 2026-12-20)_
+
+**Result:** the work is sound, and all three parts and the later additions are done. I found no wrong figure, quote, page number or row count, and nothing near the 1% line of rule 8. The spreadsheet can be published as it is. The follow-ups are wording that this review puts out of date, and a few optional small points. None needs a rebuild. I fixed nothing.
+
+**The file I reviewed:** `data/products/2022.pro-forma-normalized-statement.revision-1.ods`, made 2026-12-20 at 09:09. It was unchanged when I finished:
+
+`sha256 959cca855e8dcbd2f37cdf5d9140e584d2320830b8eaa0451ad50aa6273225f6`
+
+**What I checked,** with my own code, reading the spreadsheet file directly:
+
+- **Dropped rows and double counting: none.** The Rows sheet has each of the 19,714 rows of the City's workbook once, with the same labels and amounts (−1,003,351,699.34 in all), and the 10 added rows, marked "Added". Every row matches `output/2022.normalized-budget.csv`.
+- **Totals: pass.**
+
+  | | Spreadsheet, and my own sums |
+  |---|---:|
+  | Rows | 19,724 |
+  | Revenues | 13,943,526,227.41 |
+  | Expenses | 11,935,915,395.71 |
+  | Operating surplus | 2,007,610,831.70 |
+  | Net internal transfers | 2,007,610,831.82 |
+  | Surplus without the expected COVID-19 support | $608.5M |
+
+- **Rules sheet: pass.** It has 31 change codes, 34 group codes and the line for transfers (550 rows, 2,007,610,831.82). Every count and amount is a formula, and matches my sums and the approved mappings. I compared the words with the `reason` column and found nothing misleading.
+- **Formulas: pass.** No cell shows an error. The only typed numbers outside Rows are the two that the Report names.
+- **The notes: pass.** I recomputed the amounts that come from the rows. I read the typed ones on their PDF pages: the variance report, Briefing Note 18, the 2022 financial report, the agenda item, the budget book and the budget notes. I also added up the eight restricted funds from the reserve forecast, which the Report hadn't: $101.1M.
+- **The difference from the budget book: explained in full.** The levies ($233.6M) and the Toronto Atmospheric Fund ($9.0M) bring the book's gross and revenue totals to the City file's totals, to the thousand.
+- **The page: pass.** The quotes and figures from the five approved budget notes are on the pages cited. The five links work, and each PDF is identical to our copy. No link to a staff version of those five is left. Row 5167 is disclosed as the brief asked, with the inference marked. Links within all five yearly pages work.
+- **Status lines and the skill: pass.** The skill has the new step. I ran that step on 2022. The large corporate rows have a label that explains them, or are on the page.
+- **The later additions: pass.** The five fee rows have the row numbers, labels and amounts given (18706, 5781, 5227, 7072 and 6072). None of the budget book pages cited has a line with that name or amount, and neither does a search of each whole book. The parking tag lead in `notes/known-data-problems.md` is worked out correctly.
+- **Nothing else moved: pass.** `mappings/`, `output/` and `working/` haven't changed since the brief was queued. I rebuilt `output/` for all five years from the City's workbooks, and every row is the same.
+- **A scratch rebuild of the 2022 spreadsheet** differs from the draft only in the time.
+- **The other years, in scratch copies: pass.** I built 2023 revision 2, 2024 revision 2, 2025 revision 2 and 2026 revision 3. No figure, label, group or rule moved from the revision before. I recomputed every line of their Rules sheets, and all match. The Changes sheet names the Rules sheet as new.
+- **Published files: pass.** All five match `revisions.csv`. All 329 files in `data/MANIFEST.sha256` match.
+- **Images: pass.** I looked at every page of every sheet in a PDF made from the draft. For Rows, I looked only at the first and last pages. Only long labels on the Rows sheet are cut short. The full label is in the cell.
+- **Break tests,** in scratch copies. I confirmed that each break was made. The script stopped all seven, and changed neither the draft nor the list:
+
+  | Test | Message names |
+  |---|---|
+  | A rule code with no line on the Rules sheet | C25 |
+  | A line for a code that isn't in the year | R31 |
+  | A note that relies on a row that doesn't exist | row 18706 and the wrong label |
+  | An amount typed into a note | the amount and the sentence |
+  | A published file altered by one byte | the 2023 file |
+  | `--published` with a wrong checksum | both checksums |
+  | One dollar changed in `output/` | R12 and both totals |
+
+  `--published` with the checksum above works, and leaves the file unchanged.
+
+**Not checked**
+
+- whether each approved rule is the right judgement. I checked only that it was applied as approved.
+- how the file looks in Excel or Google Sheets. I used LibreOffice.
+- the `secure.toronto.ca` link for agenda item 2022.EX30.2, which refuses automated checks. I used our copy.
+- links that this brief didn't change, such as the download links for the City's detailed budgets
+
+**Problems and follow-ups**
+
+1. **Wording that this review and publishing put out of date.** *Suggested fix:* change all of it in the publishing step.
+   - The 2022 page, under "Who has checked it": "haven't been reviewed yet" (line 585) and "It hasn't been reviewed yet" (line 592).
+   - The 2023 to 2026 pages: "Not reviewed yet", about the fees note (lines 635, 627, 514 and 458). On the 2025 and 2026 pages the same paragraph lists other, older changes. This review covered only the fees note, so keep those as not reviewed.
+   - `CLAUDE.md`: the Status line (the 2022 draft, and "cbrief-001 to cbrief-021"), and the `data/products/` row, which should say "2022 to 2026 so far". `README.md`: the Status line.
+2. **"One row for debt charges" isn't quite right for 2022 (optional).** Row 2088, `Debt Charges - Principal` ($137,500), is a second one. The Statement sheet says "the City's single line", rule J04 on the Rules sheet says "The City has one row", and so does the page (line 292). The sheets and the page all disclose row 2088 elsewhere, and no figure is affected. *Suggested fix:* say "one main row" on the page now, and in the spreadsheet with its next revision. It doesn't justify a rebuild.
+3. **Two small layout points (optional).** In print, the heading "Judgements about the circle around the City" is left alone at the foot of page 7, on the Open items sheet. The headings of that sheet's two text columns sit slightly left of their text. *Suggested fix:* with the next change to `scripts/export_products.py`.
+4. **The Report's two lessons aren't in the skill yet.** *Suggested fix:* add them, with the one below, in the next brief that touches it.
+
+**Questions for Henrik**
+
+1. **Publish the 2022 spreadsheet?** *Recommendation:* yes, this exact file, with follow-up 1 in the same step.
+2. **Give the other four years a new revision, with the Rules sheet and the fees note?** *Recommendation:* yes, all together in one brief. The Rules sheet works for each of them. The fees line still has to be written into their notes, and each new file needs its own review.
+
+**What the skill should learn**
+
+- **Before trusting "the rebuild is identical", check that the rebuild ran.** My first one had stopped, because the scratch copy lacked the City's workbooks. The old files were still there, so they compared as identical. Delete the scratch output first, and check that the script finished.
+
+**Usage:** `session_usage.py` at the start: 3 replies, output 1,365. Just before writing this: 19 replies, new input 2,652, cache written 332,839, cache read 1,545,215, output 33,466, working time 9 min. No subagents were used. The session's context was summarized twice along the way.

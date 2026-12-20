@@ -46,7 +46,7 @@ This repository is public too, and [linked from Bluesky](https://bsky.app/profil
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, and say that it's a draft prepared with an AI assistant.
 - **Source files on Drive.** All 142 were there on 2026-12-19. Run `python3 ai-scripts/check_drive_sources.py` after saving a source file and at the close of the day. Henrik uploads new ones, or the planner does when Henrik asks. The explanation pages link to the City's copies. They could also link to ours, most usefully for the council agenda items.
 - **Staff positions.** [cbrief-015](cbrief-015-staff-position-notes.md) has five lessons to add when the skill covers them.
-- **A Rules sheet in the spreadsheets, starting with 2022** (Henrik, 2026-12-20). One list of every code in the Rows sheet's "Change rule" and "Group rule" columns: the code, its plain meaning, the reason, the rows and the dollars. Include D01, D02 and the added entries (J). Take the reasons from `mappings/`, and make the rows and dollars formulas over the Rows sheet. Put it in the brief that builds the 2022 spreadsheet. The published years get it at their next revision, not before.
+- **A Rules sheet in the spreadsheets, starting with 2022** (Henrik, 2026-12-20). One list of every code in the Rows sheet's "Change rule" and "Group rule" columns: the code, its plain meaning, the reason, the rows and the dollars. Include D01, D02 and the added entries (J). Take the reasons from `mappings/`, and make the rows and dollars formulas over the Rows sheet. Put it in the brief that builds the 2022 spreadsheet. The published years get it in the update of all years.
 - **Spreadsheet wording.** The changes from [cbrief-010](cbrief-010-spreadsheet-checks.md) wait for the next revision of 2025 or 2026 that also changes figures.
 - **Usage.** Ask before larger work, because Workboxes shares the allowance. As a guide, cbrief-018 (a whole year's output and page) took 28 minutes of working time, 43 replies and about 105,000 output tokens. A small correction like cbrief-017 took 8 minutes and 18 replies.
 
@@ -97,6 +97,7 @@ Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for d
 **The order** (Henrik, 2026-12-19):
 
 1. Yearly statements back to 2020, and to 2019 if the last source document for it turns up.
+   - Then one update of every year to the latest form (agreed, Henrik, 2026-12-20). See "The update of all years" below.
 2. A combined table of all the years, in nominal dollars.
 3. The same table adjusted for inflation, in 2026 dollars. The base year moves forward every year.
 4. A chart of table 3.
@@ -105,6 +106,13 @@ Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for d
 7. Then consider the dashboard: drilling down, comparisons and trend lines that the user chooses, each shown as graphs and numbers.
 
 After that, something similar for the audited statements. The `statement_base` column is there to keep the two apart.
+
+**The update of all years** (agreed, Henrik, 2026-12-20). When the yearly statements are done, bring every year's page and spreadsheet to the same form, as new revisions. The published files stay where they are. Until then, revise a published year only to correct something that matters under the stopping rule. Claude's suggested order:
+
+1. Settle what affects all years: the Exhibition Place pairs, the terms, and any rule that a later year showed should change.
+2. Compare the rules across all years, and explain or remove each difference.
+3. Rebuild and review all the years together, with the Rules sheet and the waiting wording changes.
+4. Publish them together, then build the combined table from them.
 
 **Views for the dashboard** (Henrik, 2026-12-20). The inputs statement stays as it is. Two other versions come with the dashboard, and need two or more levels:
 

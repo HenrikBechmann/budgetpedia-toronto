@@ -1,0 +1,17 @@
+row_kind,expense_revenue,category,city_rows,city_amount,added_rows,treated_as_revenue,treated_as_expense,treated_as_transfer,entries,produced_on
+published,Expenses,Benefits,2484,1450706346.91,0,0,1450706346.91,0,,2026-12-20
+published,Expenses,Contribution To Capital,6,349534953.29,0,0,0,349534953.29,,2026-12-20
+published,Expenses,Contribution To Reserves/Reserve Funds,344,1569495247.15996694,0,0,0,1569495247.15996694,,2026-12-20
+published,Expenses,Equipment,941,63056756.9200000000005,0,0,63056756.9200000000005,0,,2026-12-20
+published,Expenses,Materials & Supplies,3009,813279348.83,0,0,813279348.83,0,,2026-12-20
+published,Expenses,Other Expenditures,1119,2835059492.03,0,79584404.95,2755475087.08,0,,2026-12-20
+published,Expenses,Salaries,940,4781880484.45,0,0,4781880484.45,0,,2026-12-20
+published,Expenses,Service And Rent,6989,2342039689.83,0,89460431.44,2252579258.39,0,,2026-12-20
+published,Revenues,Contribution From Reserves/Reserve Funds,124,-526776869.84,0,-54090387.84,0,-472686482.00,,2026-12-20
+published,Revenues,Federal Subsidies,30,-288350830.93,0,-288350830.93,0,0,,2026-12-20
+published,Revenues,Other Revenue,620,-7724640518.67,0,-7402388982.92,-297672600.65,-24578935.10,,2026-12-20
+published,Revenues,Provincial Subsidies,83,-3847996400.30,0,-3847996400.30,0,0,,2026-12-20
+published,Revenues,Transfers From Capital,120,-192354355.98,0,0,-192354355.98,0,,2026-12-20
+published,Revenues,User Fees & Donations,318,-1624933343.70,0,-1619142343.70,-5791000,0,,2026-12-20
+journal,Expenses,Other Expenditures,0,0,3,0,-440091858.21,440091858.21,J04,2026-12-20
+journal,Revenues,Contribution From Reserves/Reserve Funds,0,0,3,-91600000.00,0,91600000.00,J05,2026-12-20

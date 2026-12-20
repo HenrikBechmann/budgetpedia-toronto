@@ -25,6 +25,10 @@ no City row to compare them with must match their approved list. When approved m
 change, work out the new totals separately and update those files. Don't copy them from a
 failed run.
 
+Filler rows, with 0 or nothing in all seven label columns, are compared with the workbook
+like the others. Then they are counted and left out, and the script stops if they hold any
+money. 2021 has 3,689 of them.
+
 In the statement, a line with a group is part of the line above it, and "Net reserves"
 is a subtotal. Don't add either one in again.
 
@@ -98,8 +102,13 @@ def approved(status):
     return bool(dates) and dates == sorted(dates) and dates[-1] <= date.today()
 
 
+def is_filler(row):
+    """Whether a row names nothing: every label is 0 or empty. 2021 has thousands of them."""
+    return all(row[c] in ("", "0") for c in LABELS)
+
+
 def differences(published, columns, year):
-    """How the working rows differ from the City's workbook. Empty if they don't."""
+    """How the working rows differ from the City's workbook, or aren't in its order. Empty if they don't."""
     if columns != OUTPUT_HEADER:
         return [f"columns are {columns}"]
     rows, _ = read_rows(find_workbook(year), year)
@@ -114,7 +123,11 @@ def differences(published, columns, year):
         elif list(row.values()) != original[number]:
             found.append(f"row {number} has changed")
         seen.add(number)
-    return found + [f"row {number} is missing" for number in original if number not in seen]
+    found += [f"row {number} is missing" for number in original if number not in seen]
+    # The same rows in another order would pass the tests above
+    return found or [f"row {b['source_row']} comes after row {a['source_row']}"
+                     for a, b in zip(published, published[1:])
+                     if int(b["source_row"]) <= int(a["source_row"])]
 
 
 def total(rows):
@@ -264,20 +277,19 @@ def statement_problems(statement, expected):
 
 
 def main(year):
-    published, columns = read(ROOT / "working" / f"{year}.operating-budget.csv")
-    journal, _ = read(ROOT / "mappings" / f"{year}.journal-entries.csv")
-    rules, _ = read(ROOT / "mappings" / f"{year}.classification.csv")
-
-    def required(name):
-        path = ROOT / "mappings" / f"{year}.{name}.csv"
+    def required(name, folder="mappings"):
+        path = ROOT / folder / f"{year}.{name}.csv"
         if not path.exists():
-            sys.exit(f"Stopped: {path.name} is missing from mappings/. Nothing was written.")
-        return read(path)[0]
+            sys.exit(f"Stopped: {path.name} is missing from {folder}/. Nothing was written.")
+        return read(path)
 
-    group_rules = required("groups")
-    added_labels = required("added-labels")
-    expected = required("expected-totals")
-    expected_classes = required("expected-classification")
+    published, columns = required("operating-budget", "working")
+    journal, _ = required("journal-entries")
+    rules, _ = required("classification")
+    group_rules, _ = required("groups")
+    added_labels, _ = required("added-labels")
+    expected, _ = required("expected-totals")
+    expected_classes, _ = required("expected-classification")
 
     failures = []
 
@@ -288,10 +300,18 @@ def main(year):
 
     print(f"Checks for {year}")
     found = differences(published, columns, int(year))
-    check(not found, f"all {len(published):,} working rows match the City's workbook")
+    check(not found, f"all {len(published):,} working rows match the City's workbook, in its order")
     if found:
         sys.exit("\n".join(["", *found[:10], f"Stopped: {len(found):,} difference(s) from the workbook. "
                             "Nothing was written."]))
+    fillers = [r for r in published if is_filler(r)]
+    if fillers:
+        # Each one must be zero, not only their sum, or two amounts that cancel would disappear
+        check(all(Decimal(r["amount"]) == 0 for r in fillers),
+              f"{len(fillers):,} filler rows with no labels skipped; they add up to {total(fillers):,.2f}")
+        if failures:
+            sys.exit("\nStopped: the filler rows hold money. Nothing was written.")
+        published = [r for r in published if not is_filler(r)]
     check(all(approved(x["status"])
               for x in journal + rules + group_rules + added_labels + expected + expected_classes),
           "every journal line, rule, listed label and expected total is approved by Henrik, "

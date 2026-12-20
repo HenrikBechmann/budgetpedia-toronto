@@ -1,6 +1,6 @@
 ---
 title: Build the 2021 normalized budget and its page
-status: queued
+status: done
 written: 2026-12-20
 written_at: 47bd833
 depends_on: pbrief-006, approved 2026-12-20
@@ -131,7 +131,64 @@ Correct any sentence in the skill that 2021 shows to be wrong. Don't add a lesso
 
 ## Report
 
-_(Added by the session that runs it)_
+_(2026-12-20. Finished: the scripts, the four output files, the page, the pointers and the skill.)_
+
+- **Model and usage:** Opus 5.5, no subagents. `session_usage.py this`, just before writing this: 61 replies, new input 9,190, cache written 1,301,606, cache read 5,664,041, output 104,943, working time 34 min. The context was summarized several times, because the page and its sources are long. Every result below is from a run on the finished files, unless it says otherwise.
+
+- **Built:**
+  - `output/2021.*.csv`, four files, and [the 2021 page](../docs/2021-budget-restated.md).
+  - `normalize_year.py` finds the filler rows, reports them and leaves them out. It's stricter than the brief: every filler's amount must be zero, not only their sum. It also reports rows that are out of order, and names a missing mapping file instead of failing with an error.
+  - `compare_rules.py` leaves the fillers out too.
+  - Pointers in `README.md`, `CLAUDE.md` and `notes/known-data-problems.md`, and the lessons in `SKILL.md`.
+
+- **Result, $ millions:** revenues 13,134.5, expenses 11,181.1, operating surplus 1,953.5. $1,519.0M of the revenues is COVID-19 support that the City expected. Without it the surplus is 434.5.
+
+- **Check results:**
+
+  | Check | Result |
+  |---|---|
+  | Working file against the workbook | 20,816 of 20,816 rows identical, in order |
+  | Filler rows | 3,689, sum 0.00, each one zero |
+  | Rows classified | 17,127 of 17,127, once each, plus 6 journal rows (17,133 in the output) |
+  | Published total, and final balance | Both zero within a cent |
+  | Split entries J04 and J05 | Each exactly zero |
+  | Rate-supported programs | Toronto Water, Solid Waste and the Parking Authority come to 0.00, 0.13 and 0.00 dollars as published. No balancing entry is needed |
+  | Inter-divisional | −$1,173,183.00. With the "current" rows, −$1,522,332.19. Shown as its own line |
+  | Expected totals and classification | All match, including the 64 rule counts and amounts that the script prints |
+  | Budget book: contributions for capital | 946,512 and 17,137 thousand, both match (PDF p. 101) |
+  | Budget book: Parking deficit, debt charges, capital from current | 2,237, 733,486 and 347,331 thousand, all match (PDF pp. 101 and 103) |
+  | Corporate programs | Non-Program Expenditures gross 543,276 and Non-Program Revenues 2,867,510 thousand, both match (PDF pp. 103 and 105) |
+  | Total revenues | 14,012,927 + 2,237 + 181,989 + 7,900 = 14,205,053 thousand, against 14,205,052. Rounding |
+  | Total gross expenditures | 13,051,514 + 963,649 + 181,989 + 7,900 = 14,205,052 thousand, matches |
+  | Categories against the book (PDF p. 108) | Most match. Service and rent: the book is 2,500 thousand higher. Other expenditures: 2,000 lower. So its total is 500 higher. On the page |
+  | Offsets | Change revenues and expenses equally |
+  | Rows grouped | 666 revenue and 16,001 expense rows, once each, no transfers. The groups add up |
+  | The City's categories | All 14 reconcile to the cent |
+  | Other years | 2022 to 2026 rebuilt. All 20 output files are identical to before |
+  | `compare_rules.py 2021` against each of 2022 to 2026 | "Problems: none" |
+  | Source files | Every checksum in `data/MANIFEST.sha256` matches |
+
+  - **Breaking the scripts on purpose** (done before the page was written, not repeated): each break stopped the run as it should.
+  - **`check_rows.py 2021` reports a false failure.** It counts the 3,689 fillers as missing from `output/`. `working/` passes. I didn't change the tool, because the brief doesn't list it.
+
+- **`check_page.py 2021 --web`:** 547 passed, 0 failed, 443 not checked (377 figures, 27 page references, 18 quotes, 18 rows, 2 names in code style, 1 web address).
+  - The first run had one failure: $0.5M given for two rows together. The page was right, and now gives both amounts.
+  - **Figures:** two separate scripts recomputed 259 figures from `output/`, finding each one in its sentence. They found two rounding mistakes, now fixed: 1,934.3 should have been 1,934.2, and 1,942.9 should have been 1,943.0. The figures that neither script covers are repeats, sums, or figures from PDFs. I checked those by eye or on the cited page.
+  - **PDF pages:** a script tested figures on the cited pages. Of the ones it didn't find, one was a mistake: the sick leave sentence quoted the forecast in more detail than the forecast gives. It's fixed. The rest were on the other of two cited pages, or were sums.
+  - **Links:** every City PDF link tested earlier opened, with the same size as our copy. The agenda page refuses automated requests (403), so that link is untested.
+
+- **What I'd correct in the brief:**
+  - It says that Exhibition Place has two matching pairs. 2021 has one, the $969,110 grant (rows 3434 and 3431).
+  - It expects several other negative labels among the expenses. There is one row, `Income Credits`, −$44.0M (row 13545).
+  - The capital line in pbrief-006's like-for-like comparison is from before row 217 changed. The page uses the new one.
+  - The skill's step 3 left out that the 2020 report also lists principal only.
+
+- **What the skill learned:** the ten lessons from pbrief-006, each in its step, and the brief's points on contribution from current, the "current" labels, internal charges that don't cancel, PDF tables that are pictures, and the 2021 debt ratio. Three statements that 2021 shows to be wrong were corrected: that internal charges always cancel, the names of the surplus services, and the year ranges. One addition of my own: in a year that already balances, the book's gross expenditure also leaves out what the rate-supported programs put aside.
+
+- **Question for Henrik:**
+  - **Is row 4951 a reserve draw?** It's $5,000,000 of `Sundry Revenue` in Non-Program Expenditures, and rule C22 counts it as lowering expenses. Council approved a one-time $5.0M withdrawal from the Tax Rate Stabilization Reserve to start the vacant home tax (agenda item 2021.EX21.2, PDF p. 26). The amount is the same. Against it: the reserve forecast shows no such draw (PDF p. 21), the City's list of corporate draws already equals the draw rows in the file, and the same label has $10.0M in 2022 and $5.9M in 2023 to 2025. If it is that draw, expenses are $5.0M higher and the surplus is $5.0M lower (0.3%). **Recommendation:** leave C22 as it is. The page mentions the possibility.
+
+- **Left for later:** the review, then the 2021 spreadsheet. `export_summaries.py` still needs its fix for the 2021 table headings.
 
 ## Review
 

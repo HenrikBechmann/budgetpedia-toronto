@@ -22,7 +22,7 @@ lacks, and commitment items that are in one year and not the other.
 
 Uses the approved files in mappings/, or the .proposed ones if a year has no approved
 ones, and says which. Matching is done by scripts/normalize_year.py's own functions, so
-the two can't disagree. Reads only, and writes nothing. Exits with an error if a year's
+the two can't disagree. Filler rows, which have no labels, are left out of both. Reads only, and writes nothing. Exits with an error if a year's
 rules don't match their expected rows and amounts, or leave a row without a rule.
 """
 
@@ -36,7 +36,7 @@ sys.dont_write_bytecode = True  # importing the pipeline must not leave files be
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
-from normalize_year import in_group, matches, read, total  # noqa: E402
+from normalize_year import in_group, is_filler, matches, read, total  # noqa: E402
 
 BIG_SHARE, BIG_AMOUNT = Decimal("0.25"), Decimal(5_000_000)
 TESTS = {"classification": matches, "groups": in_group}
@@ -55,7 +55,14 @@ def working(year):
     path = ROOT / "working" / f"{year}.operating-budget.csv"
     if not path.exists():
         sys.exit(f"{path} is missing")
-    return read(path)[0]
+    rows = read(path)[0]
+    real = [r for r in rows if not is_filler(r)]
+    if len(real) != len(rows):
+        fillers = [r for r in rows if is_filler(r)]
+        if any(Decimal(r["amount"]) for r in fillers):
+            sys.exit(f"{year}: a filler row, with no labels, holds money")
+        print(f"{year}: {len(fillers):,} filler rows with no labels left out, {money(total(fillers))}")
+    return real
 
 
 def apply(published, rules, journal, group_rules):

@@ -1,6 +1,6 @@
 ---
 title: The update of all years: scripts and spreadsheets
-status: waiting (on cbrief-031)
+status: queued
 written: 2026-12-20
 written_at: 01a82dc
 depends_on: pbrief-009 (approved by Henrik 2026-12-20), cbrief-031

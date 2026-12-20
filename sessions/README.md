@@ -49,8 +49,8 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-032](cbrief-032-update-spreadsheets.md) | The update of all years: scripts and spreadsheets | waiting (on cbrief-031; runs alongside cbrief-033) |
-| [cbrief-033](cbrief-033-update-pages.md) | The update of all years: the pages, and the plan for the joint review | waiting (on cbrief-030 and cbrief-031; runs alongside cbrief-032) |
+| [cbrief-032](cbrief-032-update-spreadsheets.md) | The update of all years: scripts and spreadsheets | queued (runs alongside cbrief-033) |
+| [cbrief-033](cbrief-033-update-pages.md) | The update of all years: the pages, and the plan for the joint review | queued (runs alongside cbrief-032) |
 
 ## Done
 

@@ -1,6 +1,6 @@
 ---
 title: The update of all years: the pages, and the plan for the review
-status: waiting (on cbrief-030 and cbrief-031)
+status: queued
 written: 2026-12-20
 written_at: 01a82dc
 depends_on: pbrief-009 (approved by Henrik 2026-12-20), cbrief-030, cbrief-031

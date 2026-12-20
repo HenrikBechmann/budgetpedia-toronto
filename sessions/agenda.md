@@ -125,10 +125,11 @@ After that, something similar for the audited statements. The `statement_base` c
 3. Rebuild and review all the years together, with the Rules sheet and the waiting wording changes.
 4. Publish them together, then build the combined table from them.
 
-**Trend analysis and the web site** (Henrik, 2026-12-20). Once the combined table is done, do some trend analysis before the dashboard. Henrik expects the dashboard to revive or replace budgetpedia.ca, hosted on Firebase, and prefers React, though that's open for discussion. Claude's suggestions, not agreed yet:
+**Trend analysis and the web site** (Henrik, 2026-12-20). Once the combined table is done, do some trend analysis before the dashboard. Henrik expects the dashboard to revive or replace budgetpedia.ca, hosted on Firebase, and prefers React, though that's open for discussion.
 
-- Trend charts: use Altair, a Python chart package. It saves each chart as a Vega-Lite file, which a React page can also show. Install it when the combined table is ready. A trial install on 2026-12-20 found no conflict with the project's Python.
-- Dashboard: React and TypeScript, as a static site on Firebase Hosting. The scripts write small summary files for it, so it needs no database to start. Choose its chart package after the trend analysis shows which charts are useful.
+- Trend charts (agreed, Henrik, 2026-12-20; to be revisited for the dashboard): use Altair, a Python chart package. It saves each chart as a Vega-Lite file, which a React page can also show. Install it when the combined table is ready. A trial install on 2026-12-20 found no conflict with the project's Python.
+- Dashboard (Claude's suggestion, not agreed yet): React and TypeScript, as a static site on Firebase Hosting. The scripts write small summary files for it, so it needs no database to start. Choose its chart package after the trend analysis shows which charts are useful.
+- The old site (Henrik, 2026-12-20): budgetpedia.ca is broken. Henrik wants to download what's on DigitalOcean, then start over on Firebase. Checked the same day: the server still works, and the three main files on it match Henrik's archived copy. The page text was in an older Firebase database, which now refuses all access. Check the Firebase console first, and don't delete the server until the download has been checked. The `pubs` and `prototype` sites are on the same server and still load.
 
 **Views for the dashboard** (Henrik, 2026-12-20). The inputs statement stays as it is. Two other versions come with the dashboard, and need two or more levels:
 

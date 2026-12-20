@@ -4,6 +4,7 @@ This page takes the budget that the City of Toronto approved for 2023 and sets i
 
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
+- **There is a formatted spreadsheet of this statement,** revision 1, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1Qpb_km3P_IEOEDnkyQ7lgQvwIk8f6M40v7vyjbzeAAM/edit) or download as an [.ods file](https://drive.google.com/file/d/14Bwx8CGhM4Y-NZawf2QPoJw_ClEoX14N/view). It has the statement, every change and every row.
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed it, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2023 dollars, not adjusted for inflation.
@@ -150,7 +151,7 @@ Charges between City divisions aren't shown, because they come to zero: $319.7 m
 
 **The purpose of $426.5 million of outsourcing isn't known.** The City labels it only "Other Expenses" (193 rows). That is 15.3% of the group and 3.3% of all expenses. The largest amounts are at the TTC, including Wheel-Trans ($234.4 million), the Toronto Police Service ($52.8 million), the Toronto Parking Authority ($42.9 million), and Shelter, Support and Housing Administration ($27.8 million).
 
-**One large salary row isn't explained either.** Row 5725 is $135.6 million of "Full Time - Regular Pay Sap" in the City's corporate expenses, not in any program. We count it with salaries. The pay of the parking enforcement unit may be [part of it](#parking-tags-as-a-whole). The files don't say what the rest is for.
+**One large salary row isn't explained either.** Row 5725 is $135.6 million of "Full Time - Regular Pay Sap" in the City's corporate expenses, not in any program. We count it with salaries. The pay of the parking enforcement unit is probably [part of it](#parking-tags-as-a-whole). The files don't say what the rest is for.
 
 **The groups are judgements.** The City's categories weren't designed for this, so the fit is loose in places:
 
@@ -628,7 +629,7 @@ These aren't a review. The same assistant did the work and the checking, so it c
 
 It found no wrong figure. It did find that the City's budget notes count the smaller Exhibition Place amount as sundry revenue, which this page didn't say.
 
-**Not reviewed yet:** after that check, we corrected what this page says about [the two revenues at Exhibition Place](#weak-points). No figure changed.
+**After that check, we corrected what this page says about two things:** [the two revenues at Exhibition Place](#weak-points) and [the expected COVID-19 support](#a-judgement-9328-million-of-expected-covid-19-support). Another Claude session checked both corrections, and the 2023 spreadsheet with its notes. It worked out the spreadsheet's totals again from its rows, and all 20,127 City rows matched the detailed budget. It found no wrong figure. No figure in the statement changed.
 
 ## Check it yourself
 

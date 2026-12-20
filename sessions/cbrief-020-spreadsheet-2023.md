@@ -255,3 +255,13 @@ _(fresh session, Claude Opus 5.5, 2026-12-19)_
 2. **Make follow-ups 1 to 5?** *Recommendation:* yes, as one small job, along with the link to the spreadsheet on the 2023 page. No figure changes.
 
 **What the skill should learn:** when a program's total differs from the budget notes, compare every category on both sides before looking for an error. An equal difference in revenues and expenses means that the two sources cover different things, and the net budget won't show it.
+
+## After the Review
+
+_(2026-12-19, planner session)_
+
+Henrik approved publishing the file and making the five follow-ups.
+
+- **Published:** the reviewed file, in both formats. The public .ods has the same checksum. Every cell of the Google Sheet matches it. It is listed in `data/products/revisions.csv`, and the 2023 page, `README.md` and `CLAUDE.md` have been updated.
+- **Follow-ups:** all five are done. The script changes won't show until the next revision of each year.
+- **Not reviewed yet:** those script changes, and the 2025 page's new note on Exhibition Place.

@@ -98,6 +98,20 @@ Two revenue rows at Exhibition Place have an expense row of exactly the same amo
   - We have no notes that give the budgets for 2019 to 2021 or 2024.
 - The statements for 2023 to 2026 count all of these rows as revenue and as an expense, and the pages disclose them. If the money is internal, revenues and expenses are each too high by that amount. The surplus doesn't change. Henrik will decide the treatment later, for all years together.
 
+## Exhibition Place's 2025 budget differs between two City files
+
+The 2026 budget notes (`2026.Exhibition Place.backgroundfile-261777.pdf`, PDF pp. 8 and 17) give a larger 2025 budget than the 2025 workbook does. In thousands of dollars:
+
+| Exhibition Place, 2025 budget | 2026 notes | 2025 workbook | Difference |
+|---|---:|---:|---:|
+| User fees and donations | 51,255 | 48,754.9 | 2,500 |
+| Contribution to capital | 2,500 | 0 | 2,500 |
+| Total revenues | 69,912.5 | 67,412.5 | 2,500 |
+| Total expenses | 70,362.5 | 67,862.5 | 2,500 |
+
+- The net budget is $450,000 in both, so comparing net budgets doesn't show the difference.
+- The files don't say why they differ. The 2025 statement follows the workbook. Adding the money would raise its revenues and surplus by $2.5M each.
+
 ## Corporate contributions to reserves, 2023
 
 The City's list of corporate contributions to reserves (staff report's Appendix 3, PDF p. 1) comes to $298,958,588, without the special levies. It is $1,000,000 more than the rows, to the dollar.

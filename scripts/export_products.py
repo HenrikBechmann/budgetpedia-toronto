@@ -177,6 +177,18 @@ def year_notes(rows, rules, year):
         unknown = set(block[side]) - {x[0] for x in lines}
         if unknown:
             stop(f"product_notes.py has a {side} note for a line that isn't on the {year} statement: {sorted(unknown)}")
+    known = [x[0] for x in shared.REVENUE]
+    for group, after, _ in block.get("extra_revenue", []):
+        if after not in known:
+            stop(f"product_notes.py puts the {year} revenue line \"{group}\" after \"{after}\", which isn't a revenue line")
+        known.append(group)
+    on_statement = {x["line"] for x in rows if x["adj_type"] == "revenue"}
+    if set(known) != on_statement or len(known) != len(set(known)):
+        stop(f"the revenue lines in product_notes.py don't match the {year} statement. Only in the notes: {sorted(set(known) - on_statement)}. "
+             f"Only on the statement: {sorted(on_statement - set(known))}. Listed twice: {sorted({x for x in known if known.count(x) > 1})}")
+    for label, group, _ in block.get("surplus_without", []):
+        if group not in known:
+            stop(f"product_notes.py has a {year} line \"{label}\" that leaves out \"{group}\", which isn't a revenue line")
     values = {}
     for name, (kind, *how) in {**shared.FIGURES, **block["figures"]}.items():
         if kind == "millions":
@@ -482,7 +494,9 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
         for rule in mine:
             put(ws, f"A{r}", group if r == first else None, bold=True, color=NAVY, top=THIN if r == first else None)
             put(ws, f"B{r}", notes["rule_names"][rule[0]], wrap=True, top=THIN if r == first else None)
-            put(ws, f"C{r}", f"={sign}{total(('group_rule', f'$E{r}'))}/1000000", MILLIONS, top=THIN if r == first else None)
+            # Internal charges add up to zero, so round away the tiny remainder that would show as "-0.0"
+            millions = f"{sign}{total(('group_rule', f'$E{r}'))}/1000000"
+            put(ws, f"C{r}", f"=ROUND({millions},8)" if group == "Internal charges" else f"={millions}", MILLIONS, top=THIN if r == first else None)
             put(ws, f"D{r}", f"=COUNTIF({col['group_rule']},$E{r})", COUNT, color=GREY, top=THIN if r == first else None)
             put(ws, f"E{r}", rule[0], color=GREY, indent=1, top=THIN if r == first else None)
             height(ws, r, (notes["rule_names"][rule[0]], widths[1]))
@@ -490,7 +504,8 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
             r += 1
         if len(mine) > 1:
             put(ws, f"B{r}", "Total", bold=True, fill=PALE, align="right")
-            put(ws, f"C{r}", f"=SUM(C{first}:C{r - 1})", MILLIONS, bold=True, fill=PALE)
+            added = f"SUM(C{first}:C{r - 1})"
+            put(ws, f"C{r}", f"=ROUND({added},8)" if group == "Internal charges" else f"={added}", MILLIONS, bold=True, fill=PALE)
             put(ws, f"D{r}", f"=SUM(D{first}:D{r - 1})", COUNT, color=GREY, fill=PALE)
             put(ws, f"E{r}", None, fill=PALE)
             check[("Inside each group", f"C{r}")] = (type_, group)

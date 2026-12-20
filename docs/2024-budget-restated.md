@@ -621,7 +621,7 @@ These aren't a review. The same assistant did the work and the checking, so it c
 
 **After these reviews, also on 2026-12-19, we added a note** on [two revenues at Exhibition Place](#weak-points) that may be counted twice. A separate Claude session checked the note against the City's detailed budgets and budget notes. The amounts and rows were right, but it found that the budget notes count the smaller one as sundry revenue, not as City funding.
 
-**Not reviewed yet:** we then corrected that note. No figure changed.
+**We then corrected that note, and another Claude session checked the correction.** It found it right. No figure changed.
 
 ## Check it yourself
 

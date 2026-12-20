@@ -452,7 +452,9 @@ From 2022 to 2025, a larger pair of rows at Exhibition Place matched in the same
 
 **A later session checked two additions only:** the note on [a grant at Exhibition Place](#weak-points) that may be counted twice, and the links to the spreadsheets at the top of this page. The amounts, rows and links were right. But it found that the City's budget notes count the grant as sundry revenue, not as City funding.
 
-**Not reviewed yet:** after the earlier reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries and its own revenue, added a caution about the 2025 support figure, and added a note on [small payments between City programs](#weak-points). We also corrected the description of [fines and penalties](#where-the-money-comes-from): this page used to say that they include penalties for late property tax. Last, we corrected the note on [a grant at Exhibition Place](#weak-points), after the check described above. No figure changed.
+**We then corrected that note, and another session checked the correction.** It found it right.
+
+**Not reviewed yet:** after the earlier reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries and its own revenue, added a caution about the 2025 support figure, and added a note on [small payments between City programs](#weak-points). We also corrected the description of [fines and penalties](#where-the-money-comes-from): this page used to say that they include penalties for late property tax. No figure changed.
 
 ## Check it yourself
 

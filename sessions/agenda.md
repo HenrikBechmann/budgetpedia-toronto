@@ -113,7 +113,11 @@ Agreed (Henrik, 2026-12-20):
 - Most tax revenue is in the corporate accounts, so a program has a net cost paid from general revenue, not a surplus.
 - Both views should use the same classified rows as the inputs statement, so that all three have the same totals.
 
-Still to decide: whether the outputs view assigns whole programs to the taxonomy, or services. Claude suggests services, because some programs do more than one kind of work.
+To explore (Henrik, 2026-12-20): assigning services, not whole programs, to the outputs taxonomy. A first look at the files:
+- 2026 has 161 services in 60 programs. 23 programs have only one, so the choice makes no difference for them.
+- Some services clearly differ from their program, such as Ferry Management in Fleet Services, City Beautification in Solid Waste, and Urban Forestry in Environment, Climate and Forestry.
+- 108 of the 218 service names appear in all eight years, against 32 of the 88 program names. Services may be easier to follow when programs are reorganized. The same name doesn't prove the same scope.
+- A possible first step, after the yearly statements: Claude proposes a domain and group for each 2026 service, starting from Henrik's 2021 assignments, and Henrik corrects the table.
 
 **What each step needs** (Claude's notes, 2026-12-19):
 

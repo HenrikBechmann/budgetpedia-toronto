@@ -5,7 +5,7 @@ This page takes the budget that the City of Toronto approved for 2019 and sets i
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
 - **The figures are in data files.** The statement is [2019.statement.csv](../output/2019.statement.csv), and every row behind it is in [2019.normalized-budget.csv](../output/2019.normalized-budget.csv).
-- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Nobody else has reviewed it yet, neither a separate person nor a separate Claude session. See [who has checked it](#who-has-checked-it).
+- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2019 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
@@ -407,7 +407,7 @@ The budget book is the City's printed summary of the approved budget. Its total 
 
 The book's own city total, with the levies, is also 13,553 million (PDF p. 96). The Toronto Atmospheric Fund, which explains part of the difference in some other years, isn't in either total for 2019.
 
-**Without the three fee-funded programs and the levies, every one of the City's categories agrees with the book's table to the nearest thousand dollars** (PDF p. 166). The fee-funded programs are Toronto Water, Solid Waste Management Services and the Toronto Parking Authority.
+**Without the three fee-funded programs and the levies, the City's categories agree with the book's table to the nearest thousand dollars, once the property tax and `Other Subsidies` are counted as the book counts them** (PDF p. 166). The fee-funded programs are Toronto Water, Solid Waste Management Services and the Toronto Parking Authority. The book leaves out the property tax (row 15968), and shows the net expenditures of $4,312,970 thousand instead. It counts the `Other Subsidies`, $8.5 million in four rows (14767, 14702, 13421 and 1456), as provincial. This page counts them in all other revenue.
 
 Several large amounts agree too:
 
@@ -428,7 +428,7 @@ Several large amounts agree too:
 - **Investment income** is $1.4 million higher in the detailed budget (row 15957). See [about these groups](#where-the-money-comes-from).
 - **Tax written off** is $1.4 million higher in the detailed budget (row 15912). See [the other offsets](#the-other-offsets).
 
-**The Budget Committee's schedules come to $403 thousand more than the detailed budget.** They show the budget that the committee recommended, before Council's decision. Council's later changes seem to explain the difference: $150 thousand more revenue in City Operations, $707 thousand less in Non-Program Expenditures and $153 thousand more in Toronto Water come to $404 thousand. We matched them by amount, so the link is an inference.
+**The Budget Committee's schedules have $403 thousand more revenue than the detailed budget** (detailed schedules, PDF p. 8). They show the budget that the committee recommended, before Council's decision. Council's later changes seem to explain the difference: $150 thousand more revenue in City Operations, $707 thousand less revenue in Non-Program Expenditures and $153 thousand more revenue in Toronto Water come to $404 thousand. We matched them by amount, so the link is an inference.
 
 ## Estimates and open items
 
@@ -512,7 +512,7 @@ A comparison needs its own checking, which hasn't been done.
 
 ## Who has checked it
 
-**No separate person has checked it, and the page hasn't been reviewed.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2019. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md), [2023](2023-budget-restated.md), [2022](2022-budget-restated.md), [2021](2021-budget-restated.md) and [2020](2020-budget-restated.md) statements.
+**No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2019. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md), [2023](2023-budget-restated.md), [2022](2022-budget-restated.md), [2021](2021-budget-restated.md) and [2020](2020-budget-restated.md) statements.
 
 **Claude's own checks, on 2026-12-20:**
 
@@ -522,7 +522,21 @@ A comparison needs its own checking, which hasn't been done.
 - The links to the Council agenda items couldn't be tested by a script, because that website refuses automated requests.
 - The link that downloads the detailed budget was tested too. It returned a file of the same size as our copy. The City's own copy, on its open data site, is the same size as well.
 
-These aren't a review. The same assistant did the work and the checking, so it could have made the same mistake in both. A separate review is planned.
+These aren't a review. The same assistant did the work and the checking, so it could have made the same mistake in both.
+
+**A separate Claude session then reviewed the 2019 figures and this page, also on 2026-12-20.**
+
+- It worked out the statement again from the City's original detailed budget, with its own code. Every line matched to the cent.
+- It found each of the City's 19,428 rows in our file once. It found no dropped rows, and no money counted twice.
+- It found that the rules had been applied as approved.
+- It compared about 150 figures, shares, row numbers and row counts on this page with the detailed budget, and they matched. It found the quotes and figures from City documents on the PDF pages cited, apart from the two sentences below.
+- It tested the script with 28 wrong inputs, and the script stopped each time without writing anything.
+- It didn't judge whether each rule was the right choice. It also didn't check whether our copies of the City's files still match its website, the links to the Council agenda items, or most of the reasons and sources that only the mapping files give.
+
+**That review led to two changes on this page, but not to any figure in the statement.** They were made later the same day, with the wording that the review suggested, and haven't been reviewed separately:
+
+- In [comparing with the budget book](#how-it-compares-with-the-citys-budget-book), the sentence about the City's categories now says that they agree only once the property tax and `Other Subsidies` are counted as the book counts them.
+- The sentence about the Budget Committee's schedules now says that it compares revenues.
 
 **There is no published spreadsheet for 2019 yet.**
 

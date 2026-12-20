@@ -275,3 +275,11 @@ _(fresh session, 2026-12-20)_
 2. The Report's two questions are already settled. The C01 reason was corrected (commit 759424a). `Cont - Local Boards` and the `Trans Fr Parking` rows wait for the update of all years, as the agenda records.
 
 **Usage:** 2026-12-20 15:09 to 15:22, 13 min of working time as the script counts it, claude-opus-5-5, 62 replies, new input 124, cache written 225,572, cache read 5,490,767, output 50,496. The session's context was summarized once. This was read just before the commit.
+
+## After the Review
+
+_(planner session, 2026-12-20)_
+
+- **Follow-up 1:** Henrik approved both corrections. The two sentences in `docs/2019-budget-restated.md` now use the review's wording. The citation names the detailed schedules instead of the file name, because `check_page.py` reads a file name in backticks as a City label. The page's "Who has checked it" section describes the review and the two changes, and says they haven't been reviewed separately. `check_page.py 2019`: 459 passed, 0 failed.
+- The status lines in the page, `README.md` and `CLAUDE.md` now say that 2019 has been reviewed.
+- **Follow-up 2** (amounts with a fraction of a billionth) is on the agenda's list for the update of all years.

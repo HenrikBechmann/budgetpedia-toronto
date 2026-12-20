@@ -19,9 +19,9 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
 | 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups made and reviewed in [cbrief-027](cbrief-027-spreadsheet-2020.md) | Revision 1 published |
-| 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). Output and page built and reviewed the same day ([cbrief-028](cbrief-028-restate-2019.md)). The review found two sentences on the page to correct, no figure changes | – |
+| 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). Output and page built and reviewed the same day ([cbrief-028](cbrief-028-restate-2019.md)). The two sentences that the review found were corrected (Henrik's approval) | Next: the spreadsheet brief |
 
-**Next:** correct the two sentences in the 2019 page that the cbrief-028 review found (follow-up 1), and the "not reviewed" wording in the page, `README.md` and `CLAUDE.md`. Then the 2019 spreadsheet brief, whose notes should say the same. cbrief-028 updated the Status lines in `README.md` and `CLAUDE.md`, and the two lessons from the cbrief-027 review are in the skill.
+**Next:** the 2019 spreadsheet brief. Its notes should use the corrected wording about the budget book.
 
 **Decided (cbrief-028, question 1):** the C01 reason now says "Parks 1,950", not "Parks 1,458" (Henrik, 2026-12-20). Only the text changed, in `mappings/2019.classification.csv` and `output/2019.reconciliation.csv`.
 

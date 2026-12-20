@@ -138,8 +138,51 @@ _(2026-12-20. Finished: the tool, its line in `ai-scripts/README.md` and the ski
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session, Claude Opus 5.5, 2026-12-20)_
+
+**Result:** the tool works, the Report's numbers are right, and the skill edits are in place. I found no mistake on any of the five pages. But a pass covers less than the tool's notes say, and some page references are left off both of its lists. One fix is needed for the 2021 page: the tool can't find the 2021 budget book. Follow-ups 1 to 4 are best made before [cbrief-024](cbrief-024-restate-2021.md) uses the tool. I fixed nothing.
 
 - **Tool run again, with the reviewer's own break tests:**
-- **Anything it passes that it shouldn't:**
-- **Problems and follow-ups:**
+  - **All five pages again,** with `--web`, reading every PDF afresh: every count matches the Report's table. So do the 1,643 of 2,520 figures not checked, and the six addresses that refuse automated requests.
+  - **The one failure is a false alarm,** as the Report says. The five fund lines on PDF p. 1 add up to 37,234.
+  - **The brief's seven break tests,** on the three pages the builder didn't use (2023, 2024 and 2026): all 21 caught, on the right line.
+  - **Every claim that passed, broken one at a time,** on all five pages:
+
+    | Change | Tried | Failed | Not checked | Still passed |
+    |---|---:|---:|---:|---:|
+    | A digit in a figure, or two digits swapped | 2,587 | 1,748 | 780 | 59 |
+    | A label in code style, misspelled | 267 | 249 | 18 | 0 |
+    | A letter in a quote with a page cited | 123 | 117 | 6 | 0 |
+
+    Of the 59, 33 are table totals inside the rounding allowance. The other 26 match another number on the cited page, which the script's opening notes warn about.
+  - **Scope:** the commit changed only the files that the brief names. The skill edits and the line in `ai-scripts/README.md` are as the Report gives them.
+  - **Sources lists:** I compared each PDF's address with the file named beside it. All 77 agree. The tool doesn't compare them.
+
+- **Anything it passes that it shouldn't:** yes. Only the weakness in the 59 above is disclosed. "Silent" means that the output stayed the same after the change.
+
+  | Change | Silent | Why |
+  |---|---|---|
+  | A cited page number in the text, one higher | 96 of 343 | Mostly, no figure or quote is tied to the citation, so nothing is tested. The citation isn't listed as "not checked" either. Example: 2022, line 164, "PDF p. 101" |
+  | A wrong label beside a right row number and amount | 59 of 59 | The amount alone is enough to pass. The brief asked for the amount, label or program to match |
+  | A wrong program beside a right row number and amount | 48 of 48 | The same |
+  | "million" changed to "thousand", for figures found in a PDF | 111 of 121 | When the PDF's number has no unit, every scale is tried |
+  | "million" changed to "billion", for the same figures | 83 of 121 | The same |
+  | A minus sign removed in a table | 16 of 122 | Statement lines, label totals and PDF figures are compared without their signs. Example: 2022, line 252, contributions from reserves |
+  | The minus sign removed from the surplus under "About the signs" | 3 of 3 (2022 to 2024) | The same |
+
+  - **A failure can be hidden.** When one check fails a figure and another passes it, the tool reports a pass (`run`, line 686). On the pages as they are, this hides nothing. It hid 7 of the 16 minus signs. In a scratch copy that reports the failure, those 7 were caught, and the results for all five pages stayed the same.
+  - **A few rows passed on the program's name alone.** The amount is in another sentence, so a wrong row number in the same program passes. Example: 2023, line 526, row 20062.
+
+- **Problems and follow-ups:** nothing here changes a figure on a page, so there's nothing near the 1% line of rule 8. I didn't check the 1,643 figures that the tool leaves unchecked. Each yearly page has had its own review.
+  1. **Find the budget books for 2019 to 2021.** The tool looks for `Budget-Summary` in the file name, and those three are named `…udget-Public-Book.pdf`, in capitals or small letters. The program notes also have `Public-Book` in their names, so match `[Bb]udget-[Pp]ublic-[Bb]ook\.pdf`, in both `DOCUMENTS` and `KINDS`. To see the effect, I hid the 2022 book from a scratch copy: 25 passes became "not checked", and nothing failed. The name "staff report" also fits two 2021 files, so a citation of it may be listed as unclear if the Sources list has both.
+  2. **Report a failure even when another check passes** (line 686). This is a one-line change, tested as above.
+  3. **List every citation that had nothing tested against it as "not checked".** This matters most, because readers of the list will take it as complete.
+  4. **Fail a row when a label or program tied to it doesn't match,** even if the amount does. If the tool can't tell which row the label belongs to, list it.
+  5. **Compare signs** where the page gives a minus sign, or the statement's amount is negative in a table that shows signs.
+  6. **Units on PDF figures:** use the scale of the cited table, if the tool can tell. Otherwise say in the result that the unit wasn't checked.
+  7. **Smaller:** fail a misspelled label that contains `/` or `(`. List rows that passed on the program's name alone. Compare each address in Sources with its file name.
+  8. **Until 3 to 6 are done,** say in the script's opening notes and in step 8 of the skill that a pass doesn't cover signs, units, or the label and program beside a row, and that page references with no figure or quote aren't listed.
+
+  **For the skill:** test a checking tool by breaking every claim it passes, not a sample. Include other kinds of mistakes, such as a wrong unit, sign or name beside a right number. Then look for claims that are on neither list.
+
+- **Model and usage:** Opus 5.5, no subagents. The context was summarized once, after the tests and before this was written. The confirming tests were run after that.

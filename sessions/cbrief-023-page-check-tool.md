@@ -1,6 +1,6 @@
 ---
 title: A reusable tool that checks a yearly page's quotes, figures and links
-status: queued
+status: done
 written: 2026-12-20
 written_at: 30e03b5
 depends_on: none
@@ -74,13 +74,67 @@ It checks:
 
 ## Report
 
-- **Model and usage:**
-- **Built:**
+_(2026-12-20. Finished: the tool, its line in `ai-scripts/README.md` and the skill edits.)_
+
+- **Model and usage:** Opus 5.5, no subagents. `session_usage.py this` at the start: 3 replies, output 954. Just before writing this: 28 replies, new input 4,055, cache written 263,521, cache read 2,672,453, output 55,921, working time 15 min. The context was summarized once, after the first run on 2022. Every result below is from the finished script, run after that.
+
+- **Built:** `ai-scripts/check_page.py`, and its line in `ai-scripts/README.md`. It's 717 lines, which is longer than "small" suggests. Most of that goes to working out which document a citation means, and which amount belongs to a row number. Two options were added: `--page FILE` checks a changed copy, which the break tests need, and `--web` requests the web addresses. The text of the PDFs is kept in the computer's temporary folder. The first run on a year takes about 25 seconds, and later ones a few seconds.
+
 - **Check results:**
-- **What the brief got wrong:**
+
+  **All five pages,** with `--web`. No mistake was found on any page.
+
+  | Page | Passed | Failed | Not checked | Figures not checked |
+  |---|---:|---:|---:|---|
+  | 2022 | 497 | 0 | 389 | 360 of 565 (64%) |
+  | 2023 | 509 | 1 | 385 | 353 of 563 (63%) |
+  | 2024 | 474 | 0 | 401 | 373 of 563 (66%) |
+  | 2025 | 374 | 0 | 320 | 294 of 446 (66%) |
+  | 2026 | 338 | 0 | 286 | 263 of 383 (69%) |
+
+  - **About 65% of the figures aren't checked** (1,643 of 2,520). Most are parts of a group ("shelter rentals 89.7"), differences, shares and "what if" figures. The page doesn't say which rows they come from, so the tool can't know.
+  - **The one failure is a false alarm.** 2023, line 353: the forecast's "$37.2 million of debt servicing from five development charge funds" is a sum. The fund lines on PDF p. 1 are 20,208 + 5,987 + 633 + 9,419 + 987 = 37,234, in thousands. The tool can't tell a sum from a wrong figure, so it reports it.
+  - **Earlier versions reported 33 other failures,** 17 on 2022 and 16 on the other years. All were the tool's mistakes, and the rules were corrected: wrong units in a table column, sums and differences, a citation tied to the wrong document, a sheet name taken for a label, and tables that are pictures. For those, three figures were confirmed on the page images of the 2025 Briefing Note 9 (pp. 2 and 3): 2,145.3, 14,378.5 and 47,732.5. The two figures that the 2025 page reads from a chart (line 258) fit the chart on PDF p. 64.
+  - **Where part of a cited page is a picture, a figure that isn't in its text is "not checked", not "failed".** That also softens real mistakes there. About a quarter of the pages in the 2022 and 2026 budget books have such a picture.
+  - **Web addresses:** 133 of 139 answered. The other 6 refuse automated requests (reply 403), so they're "not checked": all are council agenda items. A changed address was reported as failed.
+
+  **Break tests,** one change at a time on scratch copies of the 2022 and 2025 pages. The test confirmed each time that only the intended line had changed. All 14 were caught, on the right line:
+
+  | Change | 2022 | 2025 |
+  |---|---|---|
+  | A word in a quote | line 46 | line 150 |
+  | A PDF page number | line 118 | line 171 |
+  | A row number | line 96 | line 90 |
+  | A row's amount | line 98 | line 100 |
+  | A City label | line 106 | line 144 |
+  | A figure in the main table | line 153 | line 116 |
+  | A link to a heading | line 54 | line 51 |
+
+  The first try missed three of them: both row numbers and one row's amount. The wrong row in 2022 had passed because it was in the same program. The tool now ties a row number to the amount in its sentence.
+
+  **80 more changes, picked at random** from claims that had passed on the same two pages: 69 failed, 10 were listed as not checked, and 1 still passed. The one that passed was a range made one row longer, where the extra row is zero. This set helped find two other holes, so it isn't an independent test.
+
+  **What it doesn't catch:** 20 figures listed as not checked were changed, 10 on each page. All 20 were still listed, with the new figure, and none had passed.
+
+- **What the brief got wrong:** nothing that changed the work. "Keep it small" and the number of checks pull against each other.
+
 - **Left out, and why:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+  - **Figures made up of rows that the page doesn't name.** The tool would have to repeat each year's grouping, which is the reviewer's work.
+  - **A City label in ordinary quotation marks** is only checked as one when the sentence calls it a label. If it's misspelled elsewhere, it's listed as a quote that wasn't checked.
+  - **A PDF pass shows that the figure is on the cited page,** not that it's the right one there. The script's opening notes say so.
+
+- **Decisions still needed from Henrik:** none.
+
+- **What the skill should learn:** these edits are made in `.claude/skills/prepare-budget-year/SKILL.md`, after pbrief-006 had finished. All are in step 8 except the last.
+  1. A new paragraph after the one that starts "After writing the page, check every figure":
+     > Start with `.venv/bin/python ai-scripts/check_page.py {year}`, when the page is written and again after every change to it. It lists what failed and what it couldn't check. About two thirds of the figures are on the second list. Check those by other means, and don't count them as checked. A figure that failed may be a sum of several amounts on the cited page.
+  2. A new paragraph after the one that starts "When the check fails":
+     > Before trusting a break test, check that the break was made. Before trusting "the rebuild is identical", delete the scratch output first and check that the rebuild ran.
+  3. A new paragraph after the one that starts "When a note cites a page for an amount":
+     > A report that recommends something doesn't show that it happened. Say who proposed it, unless a later document confirms it.
+  4. Under "Not covered yet", the line removed is "A reusable page check in `ai-scripts/`. Each year's check has been written from scratch."
+
+  One more lesson came from this work. It isn't in the brief, so it's only a suggestion: **a table in a PDF may be a picture.** Searching the text won't find its figures, so look at the page image before saying that a figure isn't there.
 
 ## Review
 

@@ -273,7 +273,11 @@ Check every sentence about the totals against the signs of their parts. For exam
 
 After writing the page, check every figure and quote on it by script against `output/`, the workbook and the cited PDF pages. Checking only the figures collected beforehand misses mistakes made while writing. Check the City's labels word for word against the file too. Have the script list every number that it didn't test, and check those by eye. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
 
+Start with `.venv/bin/python ai-scripts/check_page.py {year}`, when the page is written and again after every change to it. It lists what failed and what it couldn't check. About two thirds of the figures are on the second list. Check those by other means, and don't count them as checked. A figure that failed may be a sum of several amounts on the cited page.
+
 When the check fails, find out whether the page or the check is wrong before changing either. In 2022 the check was wrong more often than the page.
+
+Before trusting a break test, check that the break was made. Before trusting "the rebuild is identical", delete the scratch output first and check that the rebuild ran.
 
 Quote the City's words exactly, capital letters included. Don't give a capital letter to a quote that starts in the middle of a sentence.
 
@@ -284,6 +288,8 @@ When a long session is summarized partway, run the page checks again on the fini
 When a note leaves something open, read the next year's note on the same subject. It may say what the earlier one covered. In 2023, the parking tags note didn't explain the Legal Services costs, and the 2024 note did.
 
 When a note cites a page for an amount, read the rest of that page for anything that contradicts the note. If something does, say so and give the evidence. In 2024, the budget book said that the housing corporations' $750M was included in a division's budget, but that budget has only $539.0M of revenue.
+
+A report that recommends something doesn't show that it happened. Say who proposed it, unless a later document confirms it.
 
 After changing a note in a spreadsheet, look at the page image again. A row's height is only an estimate, and the last word can disappear.
 
@@ -302,5 +308,4 @@ After changing a note in a spreadsheet, look at the page image again. A row's he
 
 - Parking tag enforcement as its own program. Step 8 shows it as a separate table, because most of its rows can't be identified.
 - Matching program names between years.
-- A reusable page check in `ai-scripts/`. Each year's check has been written from scratch.
 - Payments between the City and its boards, other than the Parking dividend.

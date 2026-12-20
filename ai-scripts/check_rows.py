@@ -6,6 +6,8 @@
 Checks all seven labels, the amount, the source columns, and that no row is
 missing, added or repeated. Reads the workbook's raw XML instead of using the
 pipeline's own reader, so a mistake there can't hide itself. Changes nothing.
+Filler rows (every label 0 or empty, amount zero; 2021 has thousands) belong in
+working/ but not in output/, so they aren't counted as missing there.
 Exits with an error if anything differs.
 """
 
@@ -52,6 +54,8 @@ def workbook_rows(path, year):
 def check(year):
     path = next((ROOT / "data/summary by category/source").glob(f"{year}*.xlsx"))
     sheet, original = workbook_rows(path, year)
+    fillers = {n for n, cells in original.items()
+               if all(cells.get(c, "") in ("", "0") for c in "ABCDEFG") and float(cells.get("H") or 0) == 0}
     results = []
     for file in (ROOT / f"working/{year}.operating-budget.csv",
                  ROOT / f"output/{year}.normalized-budget.csv"):
@@ -60,12 +64,13 @@ def check(year):
         with open(file, encoding="utf-8", newline="") as f:
             rows = [r for r in csv.DictReader(f) if r.get("row_kind", "published") == "published"]
         numbers = [int(r["source_row"]) for r in rows]
+        left_out = fillers if file.parent.name == "output" else set()
         different = [n for n, r in zip(numbers, rows) if n in original and not (
             [r[c] for c in LABELS] == [original[n].get(c, "") for c in "ABCDEFG"]
             and float(r["amount"]) == float(original[n]["H"])
             and (r["year"], r["source_file"], r["source_sheet"]) == (year, path.name, sheet))]
-        problems = {"missing": sorted(set(original) - set(numbers)),
-                    "added": sorted(set(numbers) - set(original)),
+        problems = {"missing": sorted(set(original) - left_out - set(numbers)),
+                    "added": sorted(set(numbers) - (set(original) - left_out)),
                     "repeated": sorted({n for n in numbers if numbers.count(n) > 1})
                     if len(set(numbers)) < len(numbers) else [],
                     "different": different}
@@ -73,7 +78,8 @@ def check(year):
         detail = "" if passed else "  " + "; ".join(
             f"{len(v)} {k} (rows {', '.join(map(str, v[:5]))})" for k, v in problems.items() if v)
         results.append((passed, f"{'ok  ' if passed else 'FAIL'}  {file.relative_to(ROOT)}: "
-                                f"{len(rows):,} of {len(original):,} rows{detail}"))
+                                f"{len(rows):,} of {len(original) - len(left_out):,} rows"
+                                + (f" ({len(left_out):,} fillers left out)" if left_out else "") + detail))
     return results
 
 

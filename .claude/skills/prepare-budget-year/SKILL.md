@@ -72,7 +72,7 @@ Compare the working file with the City's workbook row by row: all seven labels, 
 
 Confirm the row count and total. The year in the amount column's heading is not an amount. Check `notes/known-data-problems.md` for that year's defects.
 
-**Look for filler rows:** rows with `0` or nothing in every column. Count them, confirm that each amount is zero, report them, and leave them out of the rules. 2021 has 3,689. `normalize_year.py` and `compare_rules.py` do this, but `check_rows.py` then reports them as missing from `output/`.
+**Look for filler rows:** rows with `0` or nothing in every column. Count them, confirm that each amount is zero, report them, and leave them out of the rules. 2021 has 3,689. `normalize_year.py`, `compare_rules.py` and `check_rows.py` do this.
 
 **Compare the labels with an approved year's before reusing its rules.** Run `ai-scripts/compare_rules.py {year} {approved year}`, which also lists rules that match nothing. 2022 and 2023 write most commitment items differently: 495 of 2023's 688 aren't in 2024. `mappings/label-pairs.2022-2023.csv` pairs them, and `--pairs` takes that file. If another year needs pairs, match amounts to the cent in the same program, service and activity, and record how sure each pair is. Don't pair by spelling alone, because the closest spelling can be a different item (see `notes/known-data-problems.md`). When a borrowed rule names several labels, leave out the ones that this year's file lacks. The script lists them.
 

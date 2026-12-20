@@ -39,7 +39,7 @@ From pbrief-009, Part 3, brief C:
 - **2022:** row 18255 and its reason.
 - **2022 to 2026:** the backward note on Toronto Water and Solid Waste, and the larger Exhibition Place pair, disclosed as unexplained.
 - **2026:** "balancing" becomes "added row".
-- **2023, the one failure `check_page.py` already reports** (cbrief-030's Report): "$37.2 million of debt servicing from five development charge funds (PDF p. 1)" isn't found on p. 1 of the reserve forecast. It may be a total we added up rather than a printed figure. Check it on the page. Then either give the five figures it comes from, worded so the checker treats it as a sum, or correct the figure or the page number. A wrong quote or page is always fixed.
+- **2023, the one failure `check_page.py` already reports** (cbrief-030's Report): "$37.2 million of debt servicing from five development charge funds (PDF p. 1)" isn't found on p. 1 of the reserve forecast. It's a false alarm, found in the cbrief-023 work: the figure is the sum of the five fund lines on p. 1, 20,208 + 5,987 + 633 + 9,419 + 987 thousand. Confirm that on the page, then say on the page that it's a sum of those five lines, so readers can check it. If the checker still can't recognize it, list it in the Report as the one known false alarm rather than changing the checker.
 - **Links to secure.toronto.ca** are never opened by any session (cbrief-030). The checker lists them as not checked.
 - The sentences that say who checked the work stay true: the update hasn't been reviewed until the review below is done.
 

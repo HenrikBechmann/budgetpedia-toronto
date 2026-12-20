@@ -18,16 +18,12 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
-| 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Coding brief written ([cbrief-026](cbrief-026-restate-2020.md)) | – |
+| 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built the same day, not reviewed yet ([cbrief-026](cbrief-026-restate-2020.md)) | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** [cbrief-026](cbrief-026-restate-2020.md), the 2020 output and page, is running. Then comes its review in a fresh session. 2019 is planned last.
+**Next to run:** the review of [cbrief-026](cbrief-026-restate-2020.md), the 2020 output and page, in a fresh session. After it come the follow-ups and the 2020 spreadsheet, in one brief. 2019 is planned last. Its planning brief isn't written yet, and nothing holds it up.
 
-**To do when cbrief-026 finishes,** because it changes the same files:
-
-- `README.md`: the 2021 spreadsheet is reviewed and published. Add its two links to the list.
-- `CLAUDE.md`: the same in the Status line, with reviews up to cbrief-025, and "2021 to 2026 so far" in the `data/products/` row.
-- The skill: the cbrief-025 review's lesson on words like "all", "only" and "none".
+**To check by hand:** the 2020 page links to council's agenda page for the budget, which refuses automated requests. Someone should click the link once.
 
 **Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
 
@@ -39,7 +35,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 - *2022 to 2026:* make the same change in the update of all years, in the mappings, outputs, pages and spreadsheets. The surplus of each year stays the same. The internal charges line, zero now, becomes +$1,480,342.72 in 2022 without row 18255, or +$2,834.52 with it, −$168,900.15 in 2023, −$721,019.00 in 2024, and −$256,080 in 2025 and 2026.
 - *To ask then:* 2022 row 18255 ($1,477,508.20) is in the same program as 2021 row 217. It nearly balances the other 2022 rows, so it looks like an internal recovery and not a transfer to capital.
-- *2020:* use the decision when planning it. Row 217 there is $4,510,048. The labelled inter-divisional rows don't cancel in 2020 either, by $286,975.58.
+- *2019:* use the decision when planning it, as 2020 did.
 
 **Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4), mostly settled:
 
@@ -75,7 +71,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 - The workbook's gross total, $13,553.6 million, agrees with the book's rounded $13,553 million (PDF p. 96).
 - Not downloaded: the notes for about 20 smaller programs. Their addresses are in the saved agenda item EX2.5.
 
-**To decide later, for all years together:** how to treat the two pairs of matching rows at Exhibition Place (2023: $969,110 and $3,773,111). The same money may be counted on both sides. Both stay as they are for now, and the pages disclose them. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md). The City's notes count the smaller one as sundry revenue, not City funding. The 2020 note has a footnote (PDF p. 17) that suggests the smaller one is the City paying the Royal Agricultural Winter Fair's rent (2020 rows 3501 and 3507, also $969,110).
+**To decide later, for all years together:** how to treat the two pairs of matching rows at Exhibition Place (2023: $969,110 and $3,773,111). The same money may be counted on both sides. Both stay as they are for now, and the pages disclose them. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md). The City's notes count the smaller one as sundry revenue, not City funding. The 2020 note has a footnote (PDF p. 17) that suggests the smaller one is the City paying the Royal Agricultural Winter Fair's rent (2020 rows 3501 and 3507, also $969,110). The cbrief-026 session recommends taking that pair out of revenues and expenses in every year, $1.0 million each.
 
 **Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. All are in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
 

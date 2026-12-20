@@ -164,7 +164,30 @@ The planner looked at these on 2026-12-20. They are leads, not findings. Check e
 
 ## Approval
 
-_(Henrik's decision on each proposal, with the date)_
+**The 2020 mappings: approved by Henrik, 2026-12-20,** in the Budgetpedia Agenda session: all six as recommended ("agreed to all six").
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Debt, row 214, $666.7M (J04) | 55% principal and 45% interest, an estimate |
+| 2 | Row 10217, $78.1M, `Trans Fr Capital Fnd` in Shelter (E15) | Set it against grants and keep the City's label. Say that it's probably provincial money for Toronto Community Housing repairs |
+| 3 | Refugee money that the City had requested, $76.9M inside row 9800 (C31) | It stays in federal support, with a flag and a note |
+| 4 | The Parking Authority's surplus, row 14758, $70.1M (C30, J03) | Split it into the $54.7M dividend and $15.4M for the Authority's own capital. Both are transfers |
+| 5 | The internal charges gap, $1.16M | Its own line, with no adjustment |
+| 6 | The Exhibition Place pair, $969,110 (rows 3501 and 3507) | It stays as published for now. Decide for all years together |
+
+**What the planner's check added**
+
+- **Question 2:** the Shelter budget note also describes a transfer from capital for "a fully funded provincial time-limited program" (PDF p. 9). Its capital plan shows 78,011 thousand for the housing repairs, with the same amount of provincial money (PDF p. 15).
+- **Question 3:** the year-end variance report says that the Refugee Response program's revenue was lower than planned (PDF p. 27). It gives no amount.
+- **The $12.2M difference from the budget book** between services and salaries is unexplained. The page says so. No decision was needed.
+
+**One bookkeeping change from the proposal.** In C30 and the first line of J03, the adjusted category is now `To capital`, not `Parking Authority surplus`. J05 works the same way. It avoids an extra line of zero in the statement, and no amount changes.
+
+**The approved files** are `mappings/2020.*.csv`. The Report's links to names with `.proposed` are from before the approval: those files were renamed. The other changes are the status, and a note of Henrik's decision in seven reasons.
+
+**How they were checked:** the planner recomputed every rule, group and line with separate code, which also produced `2020.expected-totals.csv`, `2020.expected-classification.csv` and `2020.added-labels.csv`. `scripts/normalize_year.py 2020`, run unchanged in a scratch copy, passed every check and matched every line.
+
+The output is built by [cbrief-026](cbrief-026-restate-2020.md), which also adds the Report's lessons to the skill.
 
 ## Report
 

@@ -18,15 +18,12 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Brief running ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
-| 2020 | Mappings proposed, six questions with Henrik ([pbrief-007](pbrief-007-plan-2020.md)). Documents collected 2026-12-20 | – |
+| 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Coding brief written ([cbrief-026](cbrief-026-restate-2020.md)) | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** [cbrief-025](cbrief-025-spreadsheet-2021.md), the 2021 review's follow-ups and the 2021 spreadsheet, is running. The 2020 coding brief waits for Henrik's answers on [pbrief-007](pbrief-007-plan-2020.md). 2019 comes last.
+**Next to run:** [cbrief-025](cbrief-025-spreadsheet-2021.md), the 2021 review's follow-ups and the 2021 spreadsheet, is running. [cbrief-026](cbrief-026-restate-2020.md), the 2020 output and page, starts after it, because both change `README.md` and `CLAUDE.md`. 2019 comes last.
 
-**The 2020 proposals, checked by the planner** (2026-12-20). Separate code gives the same rows, groups and statement, to the cent: surplus $1,821,276,042.69. Two things to add in the coding brief:
-
-- *Row 10217, $78.1 million:* the Shelter budget note also describes a transfer from capital for "a fully funded provincial time-limited program" (PDF p. 9), and the capital plan shows 78,011 thousand for the housing repairs, with the same amount of provincial money (PDF p. 15).
-- *Row 9800, the requested refugee money:* the year-end variance report says that revenue for the Refugee Response program came in lower than planned (PDF p. 27). It gives no amount.
+**Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
 
 **Decided for 2021: row 4951** (Henrik, 2026-12-20). The $5,000,000 of `Sundry Revenue` in Non-Program Expenditures keeps lowering expenses (rule C22). It may be the reserve draw that Council approved for the vacant home tax (2021.EX21.2, PDF p. 26), but nothing ties the two together. The page already says so. If it is that draw, the surplus is $5.0 million (0.3%) lower.
 
@@ -74,7 +71,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 - The workbook's gross total, $13,553.6 million, agrees with the book's rounded $13,553 million (PDF p. 96).
 - Not downloaded: the notes for about 20 smaller programs. Their addresses are in the saved agenda item EX2.5.
 
-**To decide later, for all years together:** how to treat the two pairs of matching rows at Exhibition Place (2023: $969,110 and $3,773,111). The same money may be counted on both sides. Both stay as they are for now, and the pages disclose them. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md). The City's notes count the smaller one as sundry revenue, not City funding.
+**To decide later, for all years together:** how to treat the two pairs of matching rows at Exhibition Place (2023: $969,110 and $3,773,111). The same money may be counted on both sides. Both stay as they are for now, and the pages disclose them. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md). The City's notes count the smaller one as sundry revenue, not City funding. The 2020 note has a footnote (PDF p. 17) that suggests the smaller one is the City paying the Royal Agricultural Winter Fair's rent (2020 rows 3501 and 3507, also $969,110).
 
 **Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. All are in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
 

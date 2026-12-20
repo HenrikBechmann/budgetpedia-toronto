@@ -267,3 +267,14 @@ The "Why" heading on the Rules sheet that the Report mentions is only a matter o
 - **Words like "all", "only", "none" and "no row" are claims about the rows.** Check each one by counting the rows, as for an amount. The script checks the amounts in a note, but it can't check these words.
 
 **Usage:** `session_usage.py` just before writing this: 13:39 to 13:49, working time 10 min, 25 replies, new input 3,437, cache written 333,015, cache read 2,174,897, output 34,480. No reading was taken at the start. No subagents were used. The session's context was summarized along the way.
+
+## After the Review
+
+_(2026-12-20, planner session)_
+
+Henrik approved correcting the two wordings and publishing the file.
+
+- **Follow-ups 1 and 2:** done in `scripts/product_notes.py`, and the file was rebuilt at 13:50. Compared with the reviewed file, five cells differ: the time, the three notes on debt charges and the one on general financial expenses. Formulas, formatting and page layout are the same.
+- **Published:** the rebuilt file, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1um2TisKeVjcoTNUE5NEfuUIlGs54utF1qa44w78jXic/edit) and an [.ods file](https://drive.google.com/file/d/1uZiv-Vrt9cO7TZ0zLYHy0ynjH0y-siyp/view). The public .ods has the same checksum as ours, `4ab86fa654e0c6a868850f6f6bad3436014e7e6ec19c6cede43eb7ca818f9f42`. It's listed in `data/products/revisions.csv`.
+- **Follow-up 3:** two lines added to `WORDING_ONLY`, which the next revisions of 2025 and 2026 use. The next revisions of 2022 to 2024 need them too, when their lists are written.
+- **Follow-up 4:** done on the 2021 page. `README.md`, `CLAUDE.md` and the review's lesson for the skill wait for [cbrief-026](cbrief-026-restate-2020.md) to finish, because it changes the same files.

@@ -17,15 +17,17 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
-| 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Draft of revision 1 built, awaiting review ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
+| 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
 | 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Coding brief written ([cbrief-026](cbrief-026-restate-2020.md)) | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** two sessions, which can run at the same time. One is the review of [cbrief-025](cbrief-025-spreadsheet-2021.md), with the 2021 spreadsheet draft. The other is [cbrief-026](cbrief-026-restate-2020.md), the 2020 output and page. 2019 comes last.
+**Next to run:** [cbrief-026](cbrief-026-restate-2020.md), the 2020 output and page, is running. Then comes its review in a fresh session. 2019 is planned last.
 
-**For the review of cbrief-025:** add up the $77.2 million of restricted reserve draws again. Its session took that sum from the 2021 page. Don't rebuild the file.
+**To do when cbrief-026 finishes,** because it changes the same files:
 
-**When publishing the 2021 spreadsheet,** change the `data/products/` line in `CLAUDE.md` to "2021 to 2026 so far".
+- `README.md`: the 2021 spreadsheet is reviewed and published. Add its two links to the list.
+- `CLAUDE.md`: the same in the Status line, with reviews up to cbrief-025, and "2021 to 2026 so far" in the `data/products/` row.
+- The skill: the cbrief-025 review's lesson on words like "all", "only" and "none".
 
 **Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
 
@@ -41,7 +43,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4), mostly settled:
 
-- The script now says "one main row" for debt charges, and the two layout points on the Open items sheet are fixed (cbrief-025). The published years get both in the update of all years. Fix the "Why" heading on the Rules sheet then too: it sits slightly left of its text.
+- The script now names the City's row labelled "Debt Charges", and the two layout points on the Open items sheet are fixed (cbrief-025). The published years get both in the update of all years, and their Changes sheets must list them. The lines are in `WORDING_ONLY`, so the new lists for 2022 to 2024 should include those two. Fix the "Why" heading on the Rules sheet then too: it sits slightly left of its text.
 - The Report's two lessons for the skill, and the review's one, are in [cbrief-023](cbrief-023-page-check-tool.md).
 
 **Google's downloads round some figures** (found 2026-12-20). On screen, the Google Sheets for 2022 and 2023 show every figure to the cent. If a reader downloads one from Google as .xlsx or .ods, large amounts on "By City category" and "Rules" are rounded to 10 digits, so some totals are off by up to $1. Our own .ods files are exact. The other years weren't checked. In the update of all years, see whether another formula avoids it.
@@ -85,6 +87,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2024 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) | [.ods](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n52mphxuxs2h) |
 | 2023 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1Qpb_km3P_IEOEDnkyQ7lgQvwIk8f6M40v7vyjbzeAAM/edit) | [.ods](https://drive.google.com/file/d/14Bwx8CGhM4Y-NZawf2QPoJw_ClEoX14N/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n52qnehnq22j) |
 | 2022 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1fejxFtVKPNUqYuPnnZbsPfTBYz0f1fLZxDFnApUB5ps/edit) | [.ods](https://drive.google.com/file/d/1zB1UXEDO_YaG6UMlXCARLYNdmamLoz8a/view) | Not posted yet |
+| 2021 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1um2TisKeVjcoTNUE5NEfuUIlGs54utF1qa44w78jXic/edit) | [.ods](https://drive.google.com/file/d/1uZiv-Vrt9cO7TZ0zLYHy0ynjH0y-siyp/view) | Not posted yet |
 
 This repository is public too, and [linked from Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zzfubeqk2d).
 

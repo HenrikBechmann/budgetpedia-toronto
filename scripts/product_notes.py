@@ -102,14 +102,14 @@ EXPENSE = [
     ("Direct service costs", "Salaries, benefits, materials and equipment, plus insurance, rentals, phones, training, travel and the property tax the City pays."),
     ("Outsourcing", "Services bought from others. Child care is the largest part. Includes {hotels} of hotel rent and per diems for people who need housing, and {other_expenses} that the City labels only \"Other Expenses\"."),
     ("Grants and transfers", "Payments to people and organizations, including social assistance and housing."),
-    ("Debt interest", "An estimate: {interest_share} of the City's one main row for debt charges."),
+    ("Debt interest", "An estimate: {interest_share} of the City's row labelled 'Debt Charges'."),
     ("Offsets", "Costs recovered from others, supplier discounts and similar items. They reduce expenses."),
 ]
 TRANSFERS = [  # the first two must stay first, because the statement shows their subtotal
     ("Contributions to reserves", "Money set aside. Includes {levies} from special property tax levies for transit and housing."),
     ("Contributions from reserves", "Money drawn from reserves for this budget. Leaves out gas tax, development charges and Planning Act money, which count as revenue."),
     ("To capital", "Operating money used for capital projects, including the Water and Waste surpluses."),
-    ("Debt principal", "Repayment of borrowing. An estimate: {principal_share} of the City's one main row for debt charges."),
+    ("Debt principal", "Repayment of borrowing. An estimate: {principal_share} of the City's row labelled 'Debt Charges'."),
     ("Parking Authority dividend", "Paid by the Parking Authority and received by the City, so it comes to zero."),
 ]
 
@@ -225,7 +225,7 @@ CHANGE_RULES = {
     "J03": ("Added: where the Parking Authority's surplus goes",
             "The City's file leaves this out. Part is paid to the City as a dividend, and the rest is for the Authority's capital projects."),
     "J04": ("Added: debt charges split into interest and principal",
-            "An estimate. The City has one main row for debt charges. One added row takes it out, and two put it back as interest ({interest_share}) and principal ({principal_share}), so this entry comes to zero."),
+            "An estimate, from the City's row labelled 'Debt Charges'. One added row takes it out, and two put it back as interest ({interest_share}) and principal ({principal_share}), so this entry comes to zero."),
     "J05": ("Added: provincial gas tax taken out of a reserve draw",
             "One added row takes out a City row of reserve draws. Two put it back, as {gas_tax} of provincial revenue and a smaller reserve draw, so this entry comes to zero. That the gas tax is in this row is an inference."),
 }
@@ -312,6 +312,8 @@ WORDING_ONLY = [
     "The sheet From City to normalized has more space before the change rules.",
     "The sheet From City to normalized states the two principles behind our changes, with the test for lowering a cost or a revenue instead of counting an amount separately.",
     "The Statement sheet names the statement base: City of Toronto budgets.",
+    "The notes on debt charges name the City's row by its label, 'Debt Charges'.",
+    "The Open items sheet keeps each heading with its rows, and lines up the column headings with their text.",
 ]
 
 
@@ -875,7 +877,7 @@ YEARS = {
                            "and {other_expenses} that the City labels only \"Other Expenses\". No document that we found explains one corporate row of {corporate_services}.",
         },
         "transfers": {
-            "Debt principal": "Repayment of borrowing. An estimate: {principal_share} of the City's one main row for debt charges. Also {principal_row} in one row that the City labels as principal.",
+            "Debt principal": "Repayment of borrowing. An estimate: {principal_share} of the City's row labelled 'Debt Charges'. Also {principal_row} in one row that the City labels as principal.",
         },
         "steps": [("Debt principal in a row of its own", ["C24"],
                    "One small row outside the City's main line for debt charges (row 2088). The City labels it as principal. The file doesn't say what debt it repays."),
@@ -1286,7 +1288,7 @@ YEARS = {
              "Counted as ordinary rent, it would move from outsourcing to direct service costs. Total expenses wouldn't change."),
             HOTEL_RENT,
             ("General financial expenses", ({"group_rule": "E13"}, 1),
-             "Counted as direct service costs. The TTC, with Wheel-Trans, has all of it ({financial_ttc}). The file doesn't say what it pays for. We think it is mostly insurance and claims.",
+             "Counted as direct service costs. The TTC, with Wheel-Trans, has almost all of it ({financial_ttc}). The file doesn't say what it pays for. We think it is mostly insurance and claims.",
              "Counted as grants and transfers, where the City files it, it would move between expense groups. Total expenses wouldn't change."),
             ("Judgements about the circle around the City", None, None, None),
             ("Water and Waste money for capital", (WATER_WASTE_2021, 1),

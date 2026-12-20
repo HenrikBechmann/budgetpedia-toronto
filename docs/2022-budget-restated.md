@@ -4,7 +4,8 @@ This page takes the budget that the City of Toronto approved for 2022 and sets i
 
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
-- **The figures are in data files.** The statement is [2022.statement.csv](../output/2022.statement.csv), and every row behind it is in [2022.normalized-budget.csv](../output/2022.normalized-budget.csv). A formatted spreadsheet for 2022 is drafted, but it isn't published yet.
+- **The figures are in data files.** The statement is [2022.statement.csv](../output/2022.statement.csv), and every row behind it is in [2022.normalized-budget.csv](../output/2022.normalized-budget.csv).
+- **There is a formatted spreadsheet of this statement,** revision 1, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1fejxFtVKPNUqYuPnnZbsPfTBYz0f1fLZxDFnApUB5ps/edit) or download as an [.ods file](https://drive.google.com/file/d/1zB1UXEDO_YaG6UMlXCARLYNdmamLoz8a/view). It has the statement, every change and every row, and a list of the rules we applied.
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2022 dollars, not adjusted for inflation.
@@ -289,7 +290,7 @@ The whole gap is in three programs that are funded by fees. The detailed budget 
 
 ### 2. Debt payments split in two
 
-The detailed budget has one row for debt charges, $730.1 million (row 203). Interest is a cost. Repaying what was borrowed is not. We split the row into $292.0 million of interest (40%) and $438.1 million of principal (J04).
+The detailed budget has one main row for debt charges, $730.1 million (row 203). Interest is a cost. Repaying what was borrowed is not. We split the row into $292.0 million of interest (40%) and $438.1 million of principal (J04).
 
 **This split is an estimate.** The City's budget files don't give one for this row. The evidence is in the City's 2022 financial report:
 
@@ -582,14 +583,14 @@ These aren't a review. The same assistant did the work and the checking, so it c
 - It tested the script with wrong inputs. The script stopped 50 of them. Two others, rows in a different order, gave the same totals. Three more, missing files, ended in an error, and nothing was written.
 - It didn't judge whether each rule was the right choice. It also didn't check whether our copy of the detailed budget still matches the City's website, whether the linked PDFs are the same as our copies, the hidden sheets of the detailed budget, or most of the PDF pages that only the mapping files cite. It couldn't test the link to agenda item 2022.EX30.2, because that site refuses automated checks, and it didn't open the download links for the detailed budgets.
 
-**That review led to changes on this page, but not to any figure in the statement.** They were made later the same day, and haven't been reviewed yet:
+**That review led to changes on this page, but not to any figure in the statement.** They were made later the same day, and another Claude session checked them:
 
 - the [$95.1 million corporate expense](#where-the-money-goes) that no document explains, which this page hadn't mentioned
 - the budget notes for five programs. This page used to cite the versions that City staff proposed. It now cites the approved ones, which have the same quotes and figures on the same pages
 - two sentences on how the COVID-19 shortfall was covered. They said that the City covered it. The report they cite only says what City staff proposed, and now so do they
 - this account of the review
 
-**We then added a note on [unexplained corporate fees](#where-the-money-comes-from), also on 2026-12-20.** It hasn't been reviewed yet. No figure changed.
+**We then added a note on [unexplained corporate fees](#where-the-money-comes-from), also on 2026-12-20.** The same session checked that note, and the 2022 spreadsheet. It worked out the spreadsheet's totals again from its rows, and all 19,714 City rows matched the detailed budget. It found no wrong figure. No figure in the statement changed.
 
 ## Check it yourself
 

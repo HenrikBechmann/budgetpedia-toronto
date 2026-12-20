@@ -16,13 +16,21 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2025 | Reviewed | Revision 1 published |
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
-| 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made in [cbrief-022](cbrief-022-spreadsheet-2022.md), awaiting review | Draft of revision 1, not reviewed |
+| 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2020 and 2021 | Not planned yet. Documents collected 2026-12-20 | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** the review of [cbrief-022](cbrief-022-spreadsheet-2022.md), in a fresh session. It also covers the note on unexplained corporate fees, on five pages. Then plan 2021, 2020 and 2019.
+**Next to run:** plan 2021, then 2020 and 2019.
 
-**The unexplained corporate fees are disclosed** (agreed, Henrik, 2026-12-20). Each year from 2022 to 2026 has a row of $20.4 to $31.6 million in Non-Program Revenues, labelled only as fees and service charges. The five pages now say so, and so does the 2022 draft. The other years' spreadsheets get the note when all the years are updated together.
+**Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4):
+
+- With the next revision of the 2022 spreadsheet, say "one main row" for debt charges, on the Statement sheet and in rule J04. The page already says so.
+- With the next change to `scripts/export_products.py`, fix two layout points on the Open items sheet: a heading left alone at the foot of printed page 7, and column headings slightly left of their text.
+- With the next brief that touches the skill, add the Report's two lessons and the review's one.
+
+**Google's downloads round some figures** (found 2026-12-20). On screen, the Google Sheets for 2022 and 2023 show every figure to the cent. If a reader downloads one from Google as .xlsx or .ods, large amounts on "By City category" and "Rules" are rounded to 10 digits, so some totals are off by up to $1. Our own .ods files are exact. The other years weren't checked. In the update of all years, see whether another formula avoids it.
+
+**The unexplained corporate fees are disclosed** (agreed, Henrik, 2026-12-20). Each year from 2022 to 2026 has a row of $20.4 to $31.6 million in Non-Program Revenues, labelled only as fees and service charges. The five pages now say so, and so does the 2022 spreadsheet. The other years' spreadsheets get the note when all the years are updated together.
 
 **Decided for 2022** (Henrik, 2026-12-20). Row 5167, $95.1 million of unexplained `Other Services`, stays in Outsourcing and is disclosed. The page cites the approved budget notes. One brief covers the follow-ups and the spreadsheet. The review's two small points about `scripts/normalize_year.py` (follow-up 4 in [cbrief-021](cbrief-021-restate-2022.md)) wait for the next brief that changes that script.
 
@@ -60,6 +68,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2025 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/10h03hHhVZl51fX--7oDlmFw1CDQVM4oSb1yda4VMpsE/edit) | [.ods](https://drive.google.com/file/d/1-A9wpiPJ6qgUHykaFf5E7W6sAiUGO8Hc/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527nmzr7s2r) |
 | 2024 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) | [.ods](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n52mphxuxs2h) |
 | 2023 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1Qpb_km3P_IEOEDnkyQ7lgQvwIk8f6M40v7vyjbzeAAM/edit) | [.ods](https://drive.google.com/file/d/14Bwx8CGhM4Y-NZawf2QPoJw_ClEoX14N/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n52qnehnq22j) |
+| 2022 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1fejxFtVKPNUqYuPnnZbsPfTBYz0f1fLZxDFnApUB5ps/edit) | [.ods](https://drive.google.com/file/d/1zB1UXEDO_YaG6UMlXCARLYNdmamLoz8a/view) | Not posted yet |
 
 This repository is public too, and [linked from Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zzfubeqk2d).
 

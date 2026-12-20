@@ -511,7 +511,9 @@ Two more revenue rows aren't in that figure. They are labelled "Cont From Curren
 
 **We then corrected that note, and another session checked the correction.** It found it right.
 
-**Not reviewed yet:** after the first two reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries, and added two notes: on the interest row that is probably a charge on late taxes, and on [small payments between City programs](#weak-points). Last, we added that the City's own 2025 figures for [Exhibition Place](#weak-points) differ by $2.5 million. No figure changed. On 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from). No figure changed.
+**Not reviewed yet:** after the first two reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries, and added two notes: on the interest row that is probably a charge on late taxes, and on [small payments between City programs](#weak-points). Last, we added that the City's own 2025 figures for [Exhibition Place](#weak-points) differ by $2.5 million. No figure changed.
+
+**On 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from), and another Claude session checked it.** It found it right. No figure changed.
 
 ## Check it yourself
 

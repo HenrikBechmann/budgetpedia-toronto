@@ -624,7 +624,7 @@ These aren't a review. The same assistant did the work and the checking, so it c
 
 **We then corrected that note, and another Claude session checked the correction.** It found it right. No figure changed.
 
-**Not reviewed yet:** on 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from). No figure changed.
+**On 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from), and another Claude session checked it.** It found it right. No figure changed.
 
 ## Check it yourself
 

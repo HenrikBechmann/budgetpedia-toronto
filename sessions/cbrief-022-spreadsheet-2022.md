@@ -304,3 +304,13 @@ _(fresh session, Claude Opus 5.5, 2026-12-20)_
 - **Before trusting "the rebuild is identical", check that the rebuild ran.** My first one had stopped, because the scratch copy lacked the City's workbooks. The old files were still there, so they compared as identical. Delete the scratch output first, and check that the script finished.
 
 **Usage:** `session_usage.py` at the start: 3 replies, output 1,365. Just before writing this: 19 replies, new input 2,652, cache written 332,839, cache read 1,545,215, output 33,466, working time 9 min. No subagents were used. The session's context was summarized twice along the way.
+
+## After the Review
+
+_(2026-12-20, planner session)_
+
+Henrik approved publishing the file, and adding 2022 to the web site's front page.
+
+- **Published:** the reviewed file, in both formats. The public .ods has the same checksum. All rows of the Google Sheet match it. On two sheets, Google's own downloads round large amounts to 10 digits, as they do for 2023, but the Sheet shows them to the cent. The file is listed in `data/products/revisions.csv`.
+- **Follow-up 1:** done. **Follow-up 2:** done on the page. The spreadsheet gets it with its next revision.
+- **Follow-ups 3 and 4:** waiting in the [agenda](agenda.md).

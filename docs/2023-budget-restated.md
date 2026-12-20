@@ -632,7 +632,7 @@ It found no wrong figure. It did find that the City's budget notes count the sma
 
 **After that check, we corrected what this page says about two things:** [the two revenues at Exhibition Place](#weak-points) and [the expected COVID-19 support](#a-judgement-9328-million-of-expected-covid-19-support). Another Claude session checked both corrections, and the 2023 spreadsheet with its notes. It worked out the spreadsheet's totals again from its rows, and all 20,127 City rows matched the detailed budget. It found no wrong figure. No figure in the statement changed.
 
-**Not reviewed yet:** on 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from). No figure changed.
+**On 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from), and another Claude session checked it.** It found it right. No figure changed.
 
 ## Check it yourself
 

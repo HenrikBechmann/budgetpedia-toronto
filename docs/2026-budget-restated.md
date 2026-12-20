@@ -455,7 +455,9 @@ From 2022 to 2025, a larger pair of rows at Exhibition Place matched in the same
 
 **We then corrected that note, and another session checked the correction.** It found it right.
 
-**Not reviewed yet:** after the earlier reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries and its own revenue, added a caution about the 2025 support figure, and added a note on [small payments between City programs](#weak-points). We also corrected the description of [fines and penalties](#where-the-money-comes-from): this page used to say that they include penalties for late property tax. No figure changed. On 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from). No figure changed.
+**Not reviewed yet:** after the earlier reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries and its own revenue, added a caution about the 2025 support figure, and added a note on [small payments between City programs](#weak-points). We also corrected the description of [fines and penalties](#where-the-money-comes-from): this page used to say that they include penalties for late property tax. No figure changed.
+
+**On 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from), and another Claude session checked it.** It found it right. No figure changed.
 
 ## Check it yourself
 

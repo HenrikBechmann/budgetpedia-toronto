@@ -1,7 +1,6 @@
 ---
 title: Build the 2021 normalized budget and its page
-status: waiting
-waiting_on: Henrik's answer on the other rows labelled "from current" and "to current"
+status: queued
 written: 2026-12-20
 written_at: 47bd833
 depends_on: pbrief-006, approved 2026-12-20
@@ -15,7 +14,7 @@ depends_on: pbrief-006, approved 2026-12-20
 
 **Inputs**
 - `mappings/2021.*.csv`, all six approved files
-- [pbrief-006](pbrief-006-plan-2021.md): the Approval section for the decisions, then the Report. Where they differ, follow the Approval section. The Report's statement is from before the change to row 217.
+- [pbrief-006](pbrief-006-plan-2021.md): the Approval section for the decisions, then the Report. Where they differ, follow the Approval section. The Report's statement is from before the changes to row 217 and the other "current" rows.
 - `.claude/skills/prepare-budget-year/SKILL.md`, steps 6 and 8
 - `docs/2022-budget-restated.md`, as the model for the page
 - `scripts/normalize_year.py`, `ai-scripts/compare_rules.py` and `ai-scripts/check_page.py`
@@ -56,7 +55,8 @@ It must disclose all of these. Check each figure and page before using it, and s
 - **Debt interest is an estimate** of 40% (J04), from the 2021 financial report. Show what one point changes ($7.3M), and that actual payments would give about 37%.
 - **Contribution from current, $10.3M** (row 217, C27). Explain the term once, in plain words, with the names readers may meet: capital from current, CFC. The City lists the row as revenue. We count it as a transfer, which lowers "To capital". Give the evidence, its limit, and the surplus if it were revenue.
 - **The Parking Authority's special dividend, $12.0M** (row 4981, C12), and **its deficit cover, $2.2M** (row 14248, C26). Both come from earlier earnings. Quote Council's words on the second.
-- **Internal charges don't cancel: $1.17M.** The gap is in the City's budget. Say where it seems to be (Solid Waste), and mark that as an inference.
+- **Internal charges don't cancel: recoveries are $1.52M higher than charges.** The gap is in the City's budget, and has two parts. $1.17M is in the rows with inter-divisional labels (C06). Say where it seems to be (Solid Waste), and mark that as an inference. $0.35M is in the rows below.
+- **Ten rows labelled "from current" or "to current"** (C28 and C29): $9.87M listed as revenue, and $9.52M as expenses. We count them as charges between City programs. Say why, with the 2019 labels: Legal Services and the Police, and the Police Services Board and Legal Services. Say which rows have no match (4329, and the five in Corporate Real Estate Management and Parks), so that counting them is our judgement. Show revenues and expenses both ways. The surplus is the same. Explain how these rows differ from row 217, which has the same label.
 - **Capital recoveries,** $192.4M (C20), listed by the City as revenue. Show both totals without this change.
 - **Shelter rentals,** $108.8M (E12), and what the City's briefing note shows about motel and hotel rooms.
 - **General financial expenses,** $12.8M (E13).
@@ -68,7 +68,6 @@ It must disclose all of these. Check each figure and page before using it, and s
 - **General labels in outsourcing:** `Other Expenses` ($305.8M), and 23.7% with three other labels.
 - **General labels in revenue:** `Fees, Svc Charges` ($848.5M), and the sundry items in all other revenue.
 - **Corporate rows:** 4970 ($19.2M), 4983 ($10.5M), 4960 ($9.1M), 4946 and 4951 ($10.8M together), 210, 211 and 214 ($4.2M together), and `Other Recoveries` in 216, 4950 and 4982 ($2.0M together). Show what changes if the ones that lower expenses are revenue (C07, C16 and C22).
-- **The other rows labelled "from current" or "to current":** rows 4292, 4329 and 14281, and the seven expense rows. Say that Legal Services and the Police have the same $7,249,800 on opposite sides.
 - **Both Exhibition Place pairs.** They stay as published. Henrik will decide later, for all years together.
 - **Income Credits,** and the other negative labels among the expenses, in one table.
 
@@ -97,13 +96,15 @@ Don't compare 2021 with other years line by line. The page may say where the yea
 - **`README.md`:** status, start here, and the sentence saying for which years the budget book's total is explained.
 - **`CLAUDE.md`:** the status line, the term below, and the known problem on budget book totals. 2021 is now explained, so 2019 and 2020 are the years not checked.
 - **`CLAUDE.md`, Agreed terms,** add: *Contribution from current* (also capital from current, CFC): money that Council directs from the operating surplus to capital costs. It's an internal transfer.
-- **`notes/known-data-problems.md`:** the gap in internal charges, the unexplained corporate rows, the fillers, the budget book difference, and row 217's treatment in the section on "From Current".
+- **`notes/known-data-problems.md`:** the unexplained corporate rows, the fillers and the budget book difference. The sections on "From Current" and on internal charges that don't cancel are already up to date.
 
 ### 5. The skill
 
 Add the lessons under "What the skill should learn" in the pbrief-006 Report to `.claude/skills/prepare-budget-year/SKILL.md`, each in the step it belongs to, in the skill's own style. Leave out "For the coding brief". Also:
 
-- **Contribution from current** (Henrik, 2026-12-20) is an internal transfer, from the operating surplus to capital. Change the sentence on `Cont From Current` and `Cont To Current` to say so. Keep the advice to look for the other side.
+- **Contribution from current** (Henrik, 2026-12-20) is an internal transfer, from the operating surplus to capital. In the detailed budget, only rows in the corporate accounts have turned out to be that so far (2021 row 217).
+- **The same label on payments between City programs** (Henrik, 2026-12-20). From 2020 on, some inter-divisional charges and recoveries are labelled `Cont To Current` and `Cont From Current`. Treat them as inter-divisional. To tell which is which, look at the program, look for the other side, and compare the same service in the 2019 file, which still has the inter-divisional labels. List the rows with no match on the page. Replace the skill's present sentence on these labels with this and the point above.
+- **Inter-divisional charges and recoveries don't always cancel** (Henrik, 2026-12-20). In the labelled rows they do, to within $34, in 2019 and from 2022 to 2026, but not in 2020 ($286,975.58) or 2021 ($1,173,183.00). Correct the skill's sentence that says they must net to zero: look for the reason, show the gap on its own line, and don't adjust it.
 - **A table in a PDF may be a picture.** Then a text search won't find its figures, so look at the page image.
 - **Debt:** add 2021's ratio to the list of years.
 

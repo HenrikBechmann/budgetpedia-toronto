@@ -21,14 +21,14 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2020 | Not planned yet. Documents collected 2026-12-20 | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** the review of [cbrief-023](cbrief-023-page-check-tool.md) (the page-check tool), in a fresh session. Then [cbrief-024](cbrief-024-restate-2021.md), the 2021 output and page, once Henrik has answered the question below. Then plan 2020 and 2019.
+**Next to run:** the review of [cbrief-023](cbrief-023-page-check-tool.md) (the page-check tool), in a fresh session. Then [cbrief-024](cbrief-024-restate-2021.md), the 2021 output and page. Then plan 2020 and 2019.
 
-**Waiting for Henrik: the other rows labelled "from current" and "to current".** Henrik decided on 2026-12-20 that contribution from current is an internal transfer. That is recorded for 2021 row 217 ($10.3 million, to capital). The question is whether every row with these labels should be one, on both sides and in every year.
+**Rows labelled "from current" and "to current"** (Henrik, 2026-12-20). Contribution from current is an internal transfer to capital: 2021 row 217. The other rows with these labels are City programs paying each other, so they are inter-divisional charges and recoveries. The 2021 mappings have both. The evidence is in [pbrief-006](pbrief-006-plan-2021.md), question 9.
 
-- *Recommendation:* yes. The rows look like City programs paying each other, so they aren't outside revenue or expenses. The 2021 files would change now, and 2022 to 2026 with the update of all years.
-- *Effect on the surplus:* 2021 −$349,149.19, 2022 +$2,834.52, 2023 −$168,900.15, 2024 −$721,019.00, 2025 and 2026 −$256,080.45 each. Revenues and expenses would each fall by up to $9.9 million (2021).
-- For 2022 this includes row 18255 ($1,477,508.20), which is in the same program as row 217 and is published as revenue.
-- 2020 has the same labels, including row 217 ($4,510,048). Use the answer when planning 2020.
+- *2022 to 2026:* make the same change in the update of all years, in the mappings, outputs, pages and spreadsheets. The surplus of each year stays the same. The internal charges line, zero now, becomes +$1,480,342.72 in 2022 without row 18255, or +$2,834.52 with it, −$168,900.15 in 2023, −$721,019.00 in 2024, and −$256,080 in 2025 and 2026.
+- *To ask then:* 2022 row 18255 ($1,477,508.20) is in the same program as 2021 row 217. It nearly balances the other 2022 rows, so it looks like an internal recovery and not a transfer to capital.
+- *2020:* use the decision when planning it. Row 217 there is $4,510,048. The labelled inter-divisional rows don't cancel in 2020 either, by $286,975.58.
+- *The 2021 spreadsheet:* `scripts/product_notes.py` finds the inter-divisional recoveries by category, and 2021 has them as a sub-category.
 
 **Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4):
 

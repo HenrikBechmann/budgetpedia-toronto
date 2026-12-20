@@ -66,7 +66,9 @@ Found while testing 2025. Give each one its own look in any year, instead of let
 
 ## Payments between City programs labelled "From Current" and "To Current"
 
-These labels suggest money from the City's own operating budget. The yearly statements for 2024 to 2026 count them as revenue and as an expense, like any other row. The pages disclose them. All eight years were searched for the labels. 2022 and 2024 to 2026 have been looked at closely.
+Contribution from current normally means money that Council directs from the operating budget to capital. The budget books call it capital from current, or CFC. Only 2021 row 217 is treated as that. The other rows with these labels are payments between City programs, so they are inter-divisional charges and recoveries (Henrik, 2026-12-20).
+
+The 2021 mappings follow this (C27, C28 and C29). The statements for 2022 to 2026 still count the rows as revenue and as an expense, and their pages disclose them. They change in the update of all years. All eight years were searched for the labels.
 
 | Year | Revenue rows (`Cont From Current`) | Expense rows (`Cont To Current`) |
 |---|---|---|
@@ -81,8 +83,14 @@ These labels suggest money from the City's own operating budget. The yearly stat
 
 - 2022 and 2023 spell the labels `Contribution From Current` and `Contribution To Current`.
 - In 2022 the five revenue rows come to $2,221,408.35 and the seven expense rows to $2,224,242.87. They differ by $2,834.52, but no row equals another. Three of the twelve are zero (rows 4398, 18644 and 19400). Row 18255 is one of the rows in the book's Debt Charges revenue.
-- In 2020 and 2021, Legal Services and the Police have the same amount on opposite sides, $7,249,800. That supports reading the labels as payments between City programs.
-- The Police Services Board's $575,000 is probably the other side of the $575,700 in Legal Services. The $700 difference isn't explained.
+- **In 2019 two of these payments had inter-divisional labels.** Legal Services paid the Police $6,852,700 (rows 14297, `IDC-Police Dept`, and 14806, `IDR-Legal`). The Police Services Board paid Legal Services $575,700 (rows 14819, `IDC-Legal Services`, and 14258, `IDR-Police`). In 2020 and 2021 the first pair has the new labels and $7,249,800 on each side. In the second, Legal Services still has $575,700, and the Board has $575,000 from 2021 on. Nothing explains the $700.
+- **No 2019 match was found for the rest:** the larger Legal Services rows ($2,045,604.55 in 2020 and 2021, and the smaller one from 2022), Corporate Real Estate Management, Parks, Customer Experience, and the two corporate rows (217 and 18255).
+
+## Inter-divisional charges and recoveries don't always cancel
+
+Checked in all eight years, on the rows with inter-divisional labels. They cancel to within $34 in 2019 and from 2022 to 2026. Recoveries are higher than charges by $286,975.58 in 2020 and $1,173,183.00 in 2021 (mostly Solid Waste; see C06 in `mappings/2021.classification.csv`). Adding the rows labelled "from current" and "to current", without row 217, widens the gap to $1,161,032.56 in 2020 and $1,522,332.19 in 2021.
+
+The labelled charges were $316.1M in 2019, $157.0M in 2020, $162.4M in 2021 and $312.5M in 2022. Nothing found explains the two low years.
 
 ## Revenue rows that equal an expense row at Exhibition Place
 

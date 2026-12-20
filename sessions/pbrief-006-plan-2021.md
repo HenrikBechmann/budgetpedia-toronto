@@ -166,6 +166,7 @@ The planner looked at these on 2026-12-20. They are leads, not findings. Check e
 | 6 | COVID-19 support, $1,519.0M (C23) | Keep the line "Expected COVID-19 support", and say that about 60% was already secured |
 | 7 | Row 217, $10.3M, `Cont From Current` | **Changed.** A transfer, not revenue (C27, new) |
 | 8 | The smaller decisions from 2022 | They apply again |
+| 9 | The other ten rows labelled "from current" and "to current" (asked after the Report) | Inter-divisional charges and recoveries (C28 and C29, new) |
 
 **Question 7, in Henrik's words:** "That's contribution from current -- it's a council directed transfer from operating surplus to capital costs." And: "Contribution from Current should be included in internal transfers". Henrik adds that it is sometimes called CfC or CoC.
 
@@ -174,10 +175,14 @@ So row 217 is on the "To capital" line, in internal transfers. The City lists it
 **What the planner's check added**
 
 - **The evidence for question 7 fits, but isn't exact.** The budget book sets $8,678 thousand of revenue against Capital from Current, and $84,269 thousand against Debt Charges (PDF p. 105). The program's other seven revenue rows (210 to 216) come to $82,604,407.47. So about $8.68M of row 217 seems to belong to Capital from Current, and about $1.66M to Debt Charges. That is an inference. No row or group of rows gives 8,678.
-- **The other rows labelled "from current" or "to current"** look like payments between City programs. Legal Services budgets a payment of $7,249,800 (row 4327), and the Police budget the same amount as revenue (row 14281). The approved files leave the three other revenue rows ($9,871,104.55) and the seven expense rows ($9,521,955.36) where they were proposed. **Still to ask Henrik:** whether they should be internal transfers too.
+- **Question 9, the other rows labelled "from current" or "to current".** In Henrik's words: "city programs paying each other would be inter-divisional charges or recoveries", and "yes, treat them as inter-divisional". Contribution from current means money for capital, so the label is odd here. What the files show:
+  - **Legal Services pays the Police.** In 2019 both sides had inter-divisional labels and the same amount, $6,852,700 (2019 rows 14297 and 14806). In 2020 and 2021 the same places have "to current" and "from current", $7,249,800 each (2021 rows 4327 and 14281).
+  - **The Police Services Board pays Legal Services.** In 2019 both sides had inter-divisional labels and $575,700 (2019 rows 14819 and 14258). In 2021 they have "to current", $575,000 (row 14287), and "from current", $575,700 (row 4292).
+  - **Not matched, so a judgement:** Legal Services' $2,045,604.55 (row 4329), and the $1,697,155.36 paid by Corporate Real Estate Management and Parks (rows 1473, 7096, 7281, 7448 and 7628). The second may pay for part of row 217, which isn't proven, so the decision on row 217 stands.
+  - **The effect:** revenues and expenses are each $9,871,104.55 lower. The operating surplus is the same. The internal charges line becomes −$1,522,332.19: the −$1,173,183.00 in question 4, and −$349,149.19 from these rows.
 - **Question 1:** the 2021 budget book says "Capital Contribution" (PDF pp. 325, 332, 394 and 399), and the reserve forecast lists contributions to reserve funds (PDF pp. 13 and 35). Henrik decided knowing both.
 
-**The approved files** are `mappings/2021.*.csv`, without `.proposed`. Compared with the proposals, rule C27 is new. D01 and R18 each have one row less. A few reasons were reworded to record the decisions.
+**The approved files** are `mappings/2021.*.csv`, without `.proposed`. Compared with the proposals, rules C27, C28, C29 and E14 are new. D01 and R18 each have four rows less, and D02 and E08 seven less. A few reasons were reworded to record the decisions.
 
 **How they were checked:** the planner worked out the expected totals with its own code. `scripts/normalize_year.py 2021`, run in a scratch copy that skips the 3,689 filler rows, passed every check and matched every line.
 

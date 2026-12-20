@@ -16,12 +16,23 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2025 | Reviewed | Revision 1 published |
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
-| 2022 | [pbrief-005](pbrief-005-plan-2022.md) is queued | – |
-| 2019–2021 | Not planned yet | – |
+| 2022 | [pbrief-005](pbrief-005-plan-2022.md) is running | – |
+| 2020 and 2021 | Not planned yet | – |
+| 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Waiting for Henrik:** nothing. Henrik agreed on 2026-12-20 that the 2022 session may download the missing 2022 documents. Afterwards, upload them to Drive, and update the file counts in `CLAUDE.md`.
+**Waiting for Henrik:** nothing. Henrik agreed on 2026-12-20 that the 2022 session may download the missing 2022 documents. Afterwards, upload them to Drive with the 34 PDFs collected for 2019, and update the file counts in `CLAUDE.md`.
 
 **Next to run:** [pbrief-005](pbrief-005-plan-2022.md), the 2022 plan. It also adds the four skill lessons from cbrief-020, and checks what the planner changed after that review. Then 2021, 2020 and 2019.
+
+**Documents for 2019** (collected 2026-12-20). 32 budget documents are in `data/budget notes/`, and the 2019 and 2018 annual financial reports are in `data/financial reports/`. They aren't in `data/MANIFEST.sha256` yet, because the 2022 session is using that file. For whoever plans 2019:
+
+- The 2019 report's file name says "Final Draft", but it has the auditor's signed report of December 16, 2020 (PDF p. 43), and the word "draft" isn't in its text.
+- Debt principal: the 2018 report lists $462 million due in 2019 (PDF p. 76). The 2019 report says $351 million was repaid (PDF p. 64). Find out why they differ before choosing one.
+- The budget notes and reserve forecast show what staff recommended. The Budget Committee's detailed schedules are later, but still not Council's final figures. The notes prepared for Council on March 7, 2019 list changes up to that point.
+- No list of corporate reserve draws like the one for 2022 to 2024 was found. The reserve forecast shows them account by account.
+- The $91.6 million labelled as a reserve fund draw in Non-Program Revenues (row 15951) equals the line for provincial gas tax in the detailed schedules (PDF p. 3).
+- The workbook's gross total, $13,553.6 million, agrees with the book's rounded $13,553 million (PDF p. 96).
+- Not downloaded: the notes for about 20 smaller programs. Their addresses are in the saved agenda item EX2.5.
 
 **To decide later, for all years together:** how to treat the two pairs of matching rows at Exhibition Place (2023: $969,110 and $3,773,111). The same money may be counted on both sides. Both stay as they are for now, and the pages disclose them. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md). The City's notes count the smaller one as sundry revenue, not City funding.
 
@@ -96,7 +107,7 @@ Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for d
 
 **The order** (Henrik, 2026-12-19):
 
-1. Yearly statements back to 2020, and to 2019 if the last source document for it turns up.
+1. Yearly statements back to 2019. The documents for 2019 were collected on 2026-12-20.
    - Then one update of every year to the latest form (agreed, Henrik, 2026-12-20). See "The update of all years" below.
 2. A combined table of all the years, in nominal dollars.
 3. The same table adjusted for inflation, in 2026 dollars. The base year moves forward every year.
@@ -107,7 +118,7 @@ Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for d
 
 After that, something similar for the audited statements. The `statement_base` column is there to keep the two apart.
 
-**The update of all years** (agreed, Henrik, 2026-12-20). When the yearly statements are done, bring every year's page and spreadsheet to the same form, as new revisions. The published files stay where they are. Until then, revise a published year only to correct something that matters under the stopping rule. Claude's suggested order:
+**The update of all years** (agreed, Henrik, 2026-12-20). If 2019 isn't ready, go ahead with 2020 to 2026 (Henrik, 2026-12-20). When the yearly statements are done, bring every year's page and spreadsheet to the same form, as new revisions. The published files stay where they are. Until then, revise a published year only to correct something that matters under the stopping rule. Claude's suggested order:
 
 1. Settle what affects all years: the Exhibition Place pairs, the terms, and any rule that a later year showed should change.
 2. Compare the rules across all years, and explain or remove each difference.

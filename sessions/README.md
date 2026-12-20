@@ -89,4 +89,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-025](cbrief-025-spreadsheet-2021.md) | Apply the 2021 review's follow-ups, then build the 2021 spreadsheet | 2026-12-20, reviewed 2026-12-20 with follow-ups |
 | [cbrief-026](cbrief-026-restate-2020.md) | Build the 2020 normalized budget and its page | 2026-12-20, reviewed 2026-12-20 with follow-ups |
 | [pbrief-008](pbrief-008-plan-2019.md) | Propose the 2019 mappings | 2026-12-20, approved by Henrik 2026-12-20 |
-| [cbrief-027](cbrief-027-spreadsheet-2020.md) | Apply the 2020 review's follow-ups, then build the 2020 spreadsheet | 2026-12-20 |
+| [cbrief-027](cbrief-027-spreadsheet-2020.md) | Apply the 2020 review's follow-ups, then build the 2020 spreadsheet | 2026-12-20, reviewed 2026-12-20 with follow-ups |

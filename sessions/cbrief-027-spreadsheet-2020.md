@@ -217,4 +217,73 @@ All three parts are done. The draft is ready for its review. It isn't listed as 
 
 ## Review
 
-_(filled in by a fresh session)_
+_(fresh session, Claude Opus 5.5, 2026-12-20)_
+
+**Result:** the work is sound, and all three parts are done. I found no wrong figure, quote, page number or row count. Nothing reaches the 1% line of rule 8. One note on Open items gives a what-if that is about $2M off its own source figure (follow-up 1). One promise in the script's comments isn't kept (follow-up 2). Neither changes a figure. I fixed nothing.
+
+**The file I reviewed:** `data/products/2020.pro-forma-normalized-statement.revision-1.ods`, made 2026-12-20 at 14:30. It was unchanged when I finished:
+
+`sha256 f0a5b6c6954288a1e114f712caab1f77e1022fd6e91d5e6d1a79d04b677e9ea0`
+
+**What I checked,** with my own code, reading the spreadsheet file directly:
+
+- **Dropped rows and double counting: none.** The City's `open data` sheet has 17,779 rows, which add up to 0.00. The Rows sheet has each of them once, with the same labels, character for character, and the same amounts, and the 9 added rows. Every row matches `output/2020.normalized-budget.csv`.
+- **Totals: pass.** 169 totals shown outside Rows match my own sums, with no difference.
+
+  | | Spreadsheet, and my own sums |
+  |---|---:|
+  | Rows | 17,788 (17,779 + 9) |
+  | Revenues | 12,446,981,011.64 |
+  | Expenses | 10,625,704,968.95 |
+  | Operating surplus | 1,821,276,042.69 |
+  | Net internal transfers | 1,821,276,042.69 |
+
+- **The bridge from the City's figures: pass.** All 16 steps on "From City to normalized" recompute from the rows.
+- **Formulas: pass.** No cell shows an error. The only typed numbers outside Rows are the five in blue on Open items (76.9, 105, 79.1, 251 and 12.2), and the zero in D8 of "From City to normalized".
+- **The notes: pass, except follow-up 1.** I recomputed every amount that comes from the rows, among them $302.3M of vague outsourcing, $142.7M of corporate pay, the $181.1M of reserve draws not matched, the $1.2M of internal charges that don't cancel, $1.7M of capital money, and both what-ifs (federal money: 12,370.1 and 1,744.4; the dividend: 12,342.0 and 1,716.3).
+- **The typed amounts: pass.** I found each one on its PDF page: the budget book (pp. 52, 100, 103, 104, 106, 109, 199, 304, 344 and 625), the 2020 financial report (pp. 76, 81 and 95), the shelter notes (pp. 15 and 27), the agenda item (pp. 5, 20 and 23), and the variance report (pp. 22, 57 and 61). I added up the eight restricted reserve draws from the reserve forecast, which the Report hadn't: they come to $79.05M, so $79.1M is right. The book's $5,785,299 thousand of salaries, less $5,773,099 thousand in the detailed budget without the fee-funded programs, the levies and the Toronto Atmospheric Fund, gives the $12.2M.
+- **The Rules sheet: pass.** Every code's row count and dollars match my sums. I compared its words for 18 codes with the full reasons in `mappings/`, and they agree.
+- **Part 1, the page and the notes: pass.** The new sentences agree with their sources. Row 5120 is $232,561,199.47, and the book's two lines are $125,533 and $105,000 thousand, so the gap is $2.0M. The variance report ties the dividend to "lower Toronto Hydro earnings in 2019" (PDF p. 61). Rows 11006 and 11010 are $2,500,000.00 each, and row 5086 is $31,500,000.00, the same as the sick leave draw on p. 7 of the reserve forecast. `check_page.py 2020` gives 413 passed, 0 failed, 395 not checked, as the Report says.
+- **Nothing else moved: pass.** The commit changed nothing in `mappings/`, `output/` or `working/`, and added only the draft to `data/`. In a scratch copy, `normalize_year.py 2020` gives the same four files.
+- **A scratch rebuild of the 2020 spreadsheet** differs from the draft in one cell: the time.
+- **The other years, in scratch copies: pass.** I built 2021 to 2026 with the scripts from before and after this brief. Only the time differs.
+- **Published files: pass.** All seven match `revisions.csv`. All 329 files in `data/MANIFEST.sha256` match.
+- **Layout: pass.** I looked at pages 1, 2, 6 to 10, 14 and 187 of a PDF made from the draft. Nothing is cut off, apart from the long labels on Rows. The 9 added rows are highlighted at the end. The footer says "draft".
+- **Break tests,** in scratch copies. The script stopped 11 of 12, and wrote nothing for those. Publishing behaved as it should in all four tests.
+
+  | Area | What I broke | Stopped? |
+  |---|---|---|
+  | 2020's own block | No step for J03. No line for J03's added rows. Nothing left out. No words for internal charges. No words for C31. C31 taken out of `not_steps` | Yes |
+  | 2020's own block | **J03 added to `leave_out`** | **No** (follow-up 2) |
+  | Amounts | A typed amount in a note. $1 changed in an output row. An output row removed | Yes |
+  | City categories | A property tax row moved to another category | Yes |
+  | Published files | One changed | Yes |
+  | `--published` | A wrong checksum. A changed file with its own checksum. No checksum | Refused |
+
+  In a scratch copy, `--published` with the checksum above works.
+
+**Not checked**
+
+- whether each approved rule is the right judgement. I checked only that it was applied as approved.
+- how the file looks in Excel or Google Sheets. I used LibreOffice.
+- pages 3 to 5, 11 to 13 and 15 as images, and the Rows pages between the first and last. I read all of their cells.
+- links to outside web sites
+
+**Problems and follow-ups**
+
+1. **The what-if for the interest share is about $2M off.** On Open items: "$402M ... That is 60% of the row. The surplus would then be about $33M higher." $402M is 60.3% of row 214 ($666.7M). The interest would then be $264.7M, and the surplus $35.3M higher. The $33M comes from the rounded 60%, not from the $402M (`scripts/product_notes.py`, lines 1384 to 1386). That is 0.1% of the surplus, so rule 8 doesn't require a fix. *Suggested fix:* work the what-if out from the $402M, or say "about 60%" and "about $33M to $35M". Rebuild before publishing. The check on the new file can be short: compare it with this one, cell by cell. Only that note and the time should differ.
+2. **Leaving out a code that the year has doesn't always stop the script.** The comments in `export_products.py` (line 39) and `product_notes.py` (lines 43 and 44) say that it does. With J03 added to 2020's `leave_out`, the build went ahead and made the same file. 2020's own words, step and line for J03 override the leave-out. The draft is right, and this predates the brief. *Suggested fix,* when the script is next changed: stop if a left-out code is in the year's rows, whatever the year's own block has.
+3. **Wording that this review and publishing put out of date.** *Suggested fix:* change it in the publishing step.
+   - The 2020 page, under "Who has checked it": "they haven't been reviewed yet" (line 547), and "There is no published spreadsheet for 2020 yet" (line 555).
+   - `CLAUDE.md`: the Status line ("cbrief-001 to cbrief-026", and the 2020 draft). `README.md`: the Status line.
+
+**Question for Henrik**
+
+1. **Correct follow-up 1, then publish the 2020 spreadsheet?** *Recommendation:* yes. No figure changes, and it avoids publishing a note that we know doesn't follow from its own source. The file reviewed here could also be published as it is, because its figures are right and the difference is far below the 1% line.
+
+**What the skill should learn**
+
+- **When a note rounds a typed figure to a share, work the what-if out from the typed figure, not from the rounded share.** Otherwise two numbers in one sentence don't agree.
+- **Break-test every stop that the script's comments promise,** not only the ones that the brief asks for. A comment can promise a stop that the code doesn't make.
+
+**Usage:** `session_usage.py` just before writing this: 14:38 to 14:49, working time 11 min, 30 replies, new input 3,757, cache written 536,456, cache read 2,567,464, output 30,755. At the start: 1 reply, new input 2, cache written 18,031, cache read 23,036, output 262. No subagents were used. The session's context was summarized along the way.

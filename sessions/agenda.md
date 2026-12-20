@@ -17,11 +17,15 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
-| 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Brief running ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
+| 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Draft of revision 1 built, awaiting review ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
 | 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Coding brief written ([cbrief-026](cbrief-026-restate-2020.md)) | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** [cbrief-025](cbrief-025-spreadsheet-2021.md), the 2021 review's follow-ups and the 2021 spreadsheet, is running. [cbrief-026](cbrief-026-restate-2020.md), the 2020 output and page, starts after it, because both change `README.md` and `CLAUDE.md`. 2019 comes last.
+**Next to run:** two sessions, which can run at the same time. One is the review of [cbrief-025](cbrief-025-spreadsheet-2021.md), with the 2021 spreadsheet draft. The other is [cbrief-026](cbrief-026-restate-2020.md), the 2020 output and page. 2019 comes last.
+
+**For the review of cbrief-025:** add up the $77.2 million of restricted reserve draws again. Its session took that sum from the 2021 page. Don't rebuild the file.
+
+**When publishing the 2021 spreadsheet,** change the `data/products/` line in `CLAUDE.md` to "2021 to 2026 so far".
 
 **Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
 
@@ -34,12 +38,10 @@ For the next planner session, which should have a name that starts with "Budgetp
 - *2022 to 2026:* make the same change in the update of all years, in the mappings, outputs, pages and spreadsheets. The surplus of each year stays the same. The internal charges line, zero now, becomes +$1,480,342.72 in 2022 without row 18255, or +$2,834.52 with it, −$168,900.15 in 2023, −$721,019.00 in 2024, and −$256,080 in 2025 and 2026.
 - *To ask then:* 2022 row 18255 ($1,477,508.20) is in the same program as 2021 row 217. It nearly balances the other 2022 rows, so it looks like an internal recovery and not a transfer to capital.
 - *2020:* use the decision when planning it. Row 217 there is $4,510,048. The labelled inter-divisional rows don't cancel in 2020 either, by $286,975.58.
-- *The 2021 spreadsheet:* `scripts/product_notes.py` finds the inter-divisional recoveries by category, and 2021 has them as a sub-category.
 
-**Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4):
+**Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4), mostly settled:
 
-- With the next revision of the 2022 spreadsheet, say "one main row" for debt charges, on the Statement sheet and in rule J04. The page already says so.
-- With the next change to `scripts/export_products.py`, fix two layout points on the Open items sheet: a heading left alone at the foot of printed page 7, and column headings slightly left of their text.
+- The script now says "one main row" for debt charges, and the two layout points on the Open items sheet are fixed (cbrief-025). The published years get both in the update of all years. Fix the "Why" heading on the Rules sheet then too: it sits slightly left of its text.
 - The Report's two lessons for the skill, and the review's one, are in [cbrief-023](cbrief-023-page-check-tool.md).
 
 **Google's downloads round some figures** (found 2026-12-20). On screen, the Google Sheets for 2022 and 2023 show every figure to the cent. If a reader downloads one from Google as .xlsx or .ods, large amounts on "By City category" and "Rules" are rounded to 10 digits, so some totals are off by up to $1. Our own .ods files are exact. The other years weren't checked. In the update of all years, see whether another formula avoids it.
@@ -50,7 +52,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Approved budget notes for 2022** (collected 2026-12-20). `data/budget notes/` now has the approved versions of the six 2022 program notes, next to the staff versions. Operating totals are the same for five. Shelter's approved budget is $1,252.753 million gross, and staff recommended $1,252.569 million (PDF p. 11 in both). The 2022 review confirmed that the page can cite the approved versions. Their addresses are `https://www.toronto.ca/wp-content/uploads/2022/04/` and then the part of the file name that starts with the code, such as `964a-Exhibition-Place-Budget-Note.pdf` (all six checked 2026-12-20).
 
-**Decided for 2021** (Henrik, 2026-12-20). All eight questions are settled, in the Approval section of [pbrief-006](pbrief-006-plan-2021.md). For planning 2020 and 2019: both years label the Toronto Water and Solid Waste contributions as going to reserves, like 2021 (Toronto Water rows 18635, $867.5 million in 2019, and 15976, $921.2 million in 2020, and several Solid Waste rows). The 2021 statement has a line that `TRANSFERS` in `scripts/product_notes.py` doesn't have yet, "Parking Authority earlier earnings". The 2021 spreadsheet brief needs to add it.
+**Decided for 2021** (Henrik, 2026-12-20). All eight questions are settled, in the Approval section of [pbrief-006](pbrief-006-plan-2021.md). For planning 2020 and 2019: both years label the Toronto Water and Solid Waste contributions as going to reserves, like 2021 (Toronto Water rows 18635, $867.5 million in 2019, and 15976, $921.2 million in 2020, and several Solid Waste rows).
 
 **Documents for 2020 and 2021** (collected 2026-12-20). 64 files for 2020 and 67 for 2021 are in `data/budget notes/`, and in `data/MANIFEST.sha256`. For whoever plans these years:
 

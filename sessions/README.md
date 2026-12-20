@@ -49,7 +49,6 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-031](cbrief-031-update-mappings-output.md) | The update of all years: mappings and output | queued (runs alongside cbrief-030) |
 | [cbrief-032](cbrief-032-update-spreadsheets.md) | The update of all years: scripts and spreadsheets | waiting (on cbrief-031; runs alongside cbrief-033) |
 | [cbrief-033](cbrief-033-update-pages.md) | The update of all years: the pages, and the plan for the joint review | waiting (on cbrief-030 and cbrief-031; runs alongside cbrief-032) |
 
@@ -96,3 +95,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-029](cbrief-029-spreadsheet-2019.md) | Build the 2019 spreadsheet | 2026-12-20, reviewed 2026-12-20 with follow-ups |
 | [pbrief-009](pbrief-009-plan-update-all-years.md) | Plan the update of all years | 2026-12-20, approved by Henrik 2026-12-20 (briefs run in pairs) |
 | [cbrief-030](cbrief-030-update-tools.md) | The page checker skips secure.toronto.ca | 2026-12-20, to be reviewed with cbrief-031 to cbrief-033 |
+| [cbrief-031](cbrief-031-update-mappings-output.md) | The update of all years: mappings and output | 2026-12-20, to be reviewed with cbrief-030, 032 and 033 |

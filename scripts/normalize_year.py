@@ -32,6 +32,10 @@ money. 2021 has 3,689 of them.
 In the statement, a line with a group is part of the line above it, and "Net reserves"
 is a subtotal. Don't add either one in again.
 
+Amounts in output/ are rounded to the cent, after every check has run on the City's own
+figures, and each total is the sum of the rounded rows. working/ keeps the City's values.
+The expected files in mappings/ hold the unrounded totals, because the checks use them.
+
 Every output row ends with produced_on, the date this version of the figures was
 produced. Running the script again without changing the results keeps the date.
 """
@@ -41,7 +45,7 @@ import re
 import sys
 from collections import defaultdict
 from datetime import date
-from decimal import Decimal
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 from export_working import OUTPUT_HEADER, find_workbook, read_rows
@@ -54,6 +58,7 @@ ADDED_COLUMNS = ["row_kind", "entry_id", "entry_line", "rule_id", "group_rule_id
 STATEMENT_BASE = "City of Toronto budgets"  # on every statement line; not the audited statements
 RESERVES = ("Contributions to reserves", "Contributions from reserves")
 ZERO = Decimal(0)
+CENT = Decimal("0.01")
 LABELS = ["program", "service", "activity", "expense_revenue", "category", "sub_category",
           "commitment_item"]
 # The labels of a balancing line that nothing in the City's file can confirm
@@ -276,6 +281,105 @@ def statement_problems(statement, expected):
     return found + (["a line is repeated"] if len(expected) != len(wanted) else [])
 
 
+def cents(value):
+    """An amount rounded to the cent, never a negative zero."""
+    return Decimal(value).quantize(CENT, ROUND_HALF_UP) + 0
+
+
+def row_cents(amount):
+    """A row's amount for output/: the City's text, unless it has fractions of a cent."""
+    return amount if Decimal(amount) == cents(amount) else str(cents(amount))
+
+
+def rounding_problems(pairs):
+    """Totals that rounding the rows moves by more than a cent. Each pair is the same table
+    worked out from the City's amounts and from the rounded ones, with its money columns."""
+    found = []
+    for before, after, money in pairs:
+        if len(before) != len(after):
+            found.append(f"a table has {len(before)} lines before rounding and {len(after)} after")
+        for a, b in zip(before, after):
+            found += [f"{a.get('step') or a.get('item') or a.get('category')} {c} moves from {a[c]} to {b[c]}"
+                      for c in money if abs(a[c] - b[c]) > CENT]
+    return found
+
+
+def build_statement(output, expected):
+    """Revenues and expenses by group, the surplus, the internal transfers and the balance."""
+    of_type = {t: [r for r in output if r["adj_type"] == t] for t in TYPES}
+    statement = []
+
+    def add(section, item, rows, group=""):
+        rows = list(rows)
+        statement.append({"section": section, "item": item, "group": group,
+                          "amount": total(rows), "rows": len(rows),
+                          "statement_base": STATEMENT_BASE})
+
+    for kind, item in (("revenue", "Revenues"), ("expense", "Expenses")):
+        add("Operating", item, of_type[kind])
+        for group in dict.fromkeys(r["group"] for r in of_type[kind]):
+            add("Operating", item, (r for r in of_type[kind] if r["group"] == group), group)
+    add("Operating", "Operating surplus", of_type["revenue"] + of_type["expense"])
+    for name in dict.fromkeys(r["adj_category"] for r in of_type["transfer"]):
+        add("Internal transfers", name, (r for r in of_type["transfer"] if r["adj_category"] == name))
+    add("Internal transfers", "Net reserves",
+        (r for r in of_type["transfer"] if r["adj_category"] in RESERVES))
+    add("Internal transfers", "Net internal transfers", of_type["transfer"])
+    add("Balance", "Balance", output)
+    # Lines go in the order of the expected totals
+    place = {(r["section"], r["item"], r["group"]): n for n, r in enumerate(expected)}
+    statement.sort(key=lambda r: place.get((r["section"], r["item"], r["group"]), len(place)))
+    return statement
+
+
+def build_by_category(output, published):
+    """How each of the City's categories was treated, with the rows we added on their own lines."""
+    by_category = []
+    for row_kind in ("published", "journal"):
+        kind_rows = [r for r in output if r["row_kind"] == row_kind]
+        for side, category in sorted({(r["expense_revenue"], r["category"]) for r in kind_rows}):
+            def here(rows):
+                return [r for r in rows if (r["expense_revenue"], r["category"]) == (side, category)]
+            city, ours = here(published) if row_kind == "published" else [], here(kind_rows)
+            by_category.append({
+                "row_kind": row_kind, "expense_revenue": side, "category": category,
+                "city_rows": len(city), "city_amount": total(city),
+                "added_rows": 0 if city else len(ours),
+                **{f"treated_as_{t}": total(r for r in ours if r["adj_type"] == t) for t in TYPES},
+                "entries": ";".join(dict.fromkeys(r["entry_id"] for r in ours if r["entry_id"]))})
+    return by_category
+
+
+def build_steps(published, rules, by_rule, journal, output):
+    """Reconciliation: how each rule and entry moves the City's totals to the adjusted ones."""
+    steps = []
+
+    def step(name, count, change, reason, source_text):
+        steps.append({"step": name, "rows": count, **{t: change[t] for t in TYPES},
+                      "total": sum(change.values(), ZERO), "reason": reason, "source": source_text})
+
+    change = dict.fromkeys(TYPES, ZERO)
+    for r in published:
+        change[PUBLISHED_TYPE[r["expense_revenue"]]] += Decimal(r["amount"])
+    step("As published", len(published), change, "The City's own totals", published[0]["source_file"])
+    for rule in rules:
+        change = dict.fromkeys(TYPES, ZERO)
+        for r in by_rule[rule["rule_id"]]:
+            change[PUBLISHED_TYPE[r["expense_revenue"]]] -= Decimal(r["amount"])
+            change[rule["adj_type"]] += Decimal(r["amount"])
+        if any(change.values()):
+            step(rule["rule_id"], len(by_rule[rule["rule_id"]]), change, rule["reason"], rule["source"])
+    for line in journal:
+        change = dict.fromkeys(TYPES, ZERO)
+        change[line["adj_type"]] += Decimal(line["amount"])
+        step(f"{line['entry_id']}.{line['line']}", 1, change, line["reason"], line["source"])
+    final = {t: sum((s[t] for s in steps), ZERO) for t in TYPES}
+    if any(final[t] != total(r for r in output if r["adj_type"] == t) for t in TYPES):
+        sys.exit("\nStopped: the reconciliation does not reach the statement. Nothing was written.")
+    step("Adjusted", len(output), final, "Sum of the steps above", "")
+    return steps
+
+
 def main(year):
     def required(name, folder="mappings"):
         path = ROOT / folder / f"{year}.{name}.csv"
@@ -409,47 +513,11 @@ def main(year):
     found = classification_problems(output, expected_classes)
     check(not found, "; ".join(["every type, category, offset and flag matches the expected totals", *found]))
 
-    # Statement
-    of_type = {t: [r for r in output if r["adj_type"] == t] for t in TYPES}
-    statement = []
-
-    def add(section, item, rows, group=""):
-        rows = list(rows)
-        statement.append({"section": section, "item": item, "group": group,
-                          "amount": total(rows), "rows": len(rows),
-                          "statement_base": STATEMENT_BASE})
-
-    for kind, item in (("revenue", "Revenues"), ("expense", "Expenses")):
-        add("Operating", item, of_type[kind])
-        for group in dict.fromkeys(r["group"] for r in of_type[kind]):
-            add("Operating", item, (r for r in of_type[kind] if r["group"] == group), group)
-    add("Operating", "Operating surplus", of_type["revenue"] + of_type["expense"])
-    for name in dict.fromkeys(r["adj_category"] for r in of_type["transfer"]):
-        add("Internal transfers", name, (r for r in of_type["transfer"] if r["adj_category"] == name))
-    add("Internal transfers", "Net reserves",
-        (r for r in of_type["transfer"] if r["adj_category"] in RESERVES))
-    add("Internal transfers", "Net internal transfers", of_type["transfer"])
-    add("Balance", "Balance", output)
-    # Lines go in the order of the expected totals
-    place = {(r["section"], r["item"], r["group"]): n for n, r in enumerate(expected)}
-    statement.sort(key=lambda r: place.get((r["section"], r["item"], r["group"]), len(place)))
+    statement = build_statement(output, expected)
     found = statement_problems(statement, expected)
     check(not found, "; ".join(["every line of the statement matches the expected totals", *found]))
 
-    # How each of the City's categories was treated, with the rows we added on their own lines
-    by_category = []
-    for row_kind in ("published", "journal"):
-        kind_rows = [r for r in output if r["row_kind"] == row_kind]
-        for side, category in sorted({(r["expense_revenue"], r["category"]) for r in kind_rows}):
-            def here(rows):
-                return [r for r in rows if (r["expense_revenue"], r["category"]) == (side, category)]
-            city, ours = here(published) if row_kind == "published" else [], here(kind_rows)
-            by_category.append({
-                "row_kind": row_kind, "expense_revenue": side, "category": category,
-                "city_rows": len(city), "city_amount": total(city),
-                "added_rows": 0 if city else len(ours),
-                **{f"treated_as_{t}": total(r for r in ours if r["adj_type"] == t) for t in TYPES},
-                "entries": ";".join(dict.fromkeys(r["entry_id"] for r in ours if r["entry_id"]))})
+    by_category = build_by_category(output, published)
     treated = [sum((r[f"treated_as_{t}"] for t in TYPES), ZERO) for r in by_category]
     check(all(t == r["city_amount"] for t, r in zip(treated, by_category) if r["row_kind"] == "published")
           and sum(r["city_rows"] for r in by_category) == len(published)
@@ -459,45 +527,50 @@ def main(year):
     if failures:
         sys.exit(f"\nStopped: {len(failures)} check(s) failed. Nothing was written.")
 
-    # Reconciliation: how each rule and entry moves the City's totals to the adjusted ones
-    steps = []
+    steps = build_steps(published, rules, by_rule, journal, output)
 
-    def step(name, count, change, reason, source_text):
-        steps.append({"step": name, "rows": count, **{t: change[t] for t in TYPES},
-                      "total": sum(change.values(), ZERO), "reason": reason, "source": source_text})
-
-    change = dict.fromkeys(TYPES, ZERO)
-    for r in published:
-        change[PUBLISHED_TYPE[r["expense_revenue"]]] += Decimal(r["amount"])
-    step("As published", len(published), change, "The City's own totals", published[0]["source_file"])
-    for rule in rules:
-        change = dict.fromkeys(TYPES, ZERO)
-        for r in by_rule[rule["rule_id"]]:
-            change[PUBLISHED_TYPE[r["expense_revenue"]]] -= Decimal(r["amount"])
-            change[rule["adj_type"]] += Decimal(r["amount"])
-        if any(change.values()):
-            step(rule["rule_id"], len(by_rule[rule["rule_id"]]), change, rule["reason"], rule["source"])
-    for line in journal:
-        change = dict.fromkeys(TYPES, ZERO)
-        change[line["adj_type"]] += Decimal(line["amount"])
-        step(f"{line['entry_id']}.{line['line']}", 1, change, line["reason"], line["source"])
-    final = {t: sum((s[t] for s in steps), ZERO) for t in TYPES}
-    if any(final[t] != total(of_type[t]) for t in TYPES):
-        sys.exit("\nStopped: the reconciliation does not reach the statement. Nothing was written.")
-    step("Adjusted", len(output), final, "Sum of the steps above", "")
+    # Round to the cent for output/, now that every check has passed on the City's own figures.
+    # A few of the City's amounts carry fractions of a cent (2019 row 9107 is 21525851.509999998).
+    # Each total is worked out again from the rounded rows, so it is their sum to the cent.
+    rounded = {id(r): r | {"amount": row_cents(r["amount"])} for r in published}
+    cent_rows = [rounded[id(r)] for r in published]
+    cent_by_rule = defaultdict(list, {k: [rounded[id(r)] for r in v] for k, v in by_rule.items()})
+    cent_journal = [x | {"amount": row_cents(x["amount"])} for x in journal]
+    cent_output = [r | {"amount": row_cents(r["amount"])} for r in output]
+    moved = [abs(Decimal(a["amount"]) - Decimal(b["amount"])) for a, b in zip(output, cent_output)
+             if a["amount"] != b["amount"]]
+    print(f"  rounding to the cent changed {len(moved)} amount(s)"
+          + (f", by at most {max(moved)}" if moved else ""))
+    cent_statement = build_statement(cent_output, expected)
+    cent_by_category = build_by_category(cent_output, cent_rows)
+    cent_steps = build_steps(cent_rows, rules, cent_by_rule, cent_journal, cent_output)
+    found = rounding_problems([(statement, cent_statement, ["amount"]),
+                               (by_category, cent_by_category,
+                                ["city_amount", *(f"treated_as_{t}" for t in TYPES)]),
+                               (steps, cent_steps, [*TYPES, "total"])])
+    check(not found, "; ".join(["rounding moves no total by more than a cent", *found]))
+    check(total(cent_output) == cents(balance),
+          f"the balance after rounding, {total(cent_output):,.2f}, is the balance before it, to the cent")
+    if failures:
+        sys.exit(f"\nStopped: {len(failures)} check(s) failed. Nothing was written.")
+    for rows, money in ((cent_statement, ["amount"]),
+                        (cent_by_category, ["city_amount", *(f"treated_as_{t}" for t in TYPES)]),
+                        (cent_steps, [*TYPES, "total"])):
+        for r in rows:
+            r |= {c: cents(r[c]) for c in money}
 
     out = ROOT / "output"
     out.mkdir(exist_ok=True)
-    files = {out / f"{year}.normalized-budget.csv": (columns + ADDED_COLUMNS, output),
-             out / f"{year}.statement.csv": (list(statement[0]), statement),
-             out / f"{year}.reconciliation.csv": (list(steps[0]), steps),
-             out / f"{year}.by-category.csv": (list(by_category[0]), by_category)}
+    files = {out / f"{year}.normalized-budget.csv": (columns + ADDED_COLUMNS, cent_output),
+             out / f"{year}.statement.csv": (list(cent_statement[0]), cent_statement),
+             out / f"{year}.reconciliation.csv": (list(cent_steps[0]), cent_steps),
+             out / f"{year}.by-category.csv": (list(cent_by_category[0]), cent_by_category)}
     produced_on = production_date(files)
     for path, (names, rows) in files.items():
         write(path, names + ["produced_on"], [r | {"produced_on": produced_on} for r in rows])
 
     print(f"\n{year} statement, produced on {produced_on} ($ millions, City's signs)")
-    for s in statement:
+    for s in cent_statement:
         name = "    " + s["group"] if s["group"] else s["item"]
         print(f"  {name:<30}{s['amount'] / 1_000_000:>12,.1f}{s['rows']:>9,} rows")
 

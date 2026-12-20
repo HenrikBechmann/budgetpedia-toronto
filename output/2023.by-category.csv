@@ -1,21 +1,21 @@
 row_kind,expense_revenue,category,city_rows,city_amount,added_rows,treated_as_revenue,treated_as_expense,treated_as_transfer,entries,produced_on
-published,Expenses,Benefits,2991,1586109637.13,0,0,1586109637.13,0,,2026-12-19
-published,Expenses,Contribution To Capital,9,345487472.36,0,0,0,345487472.36,,2026-12-19
-published,Expenses,Contribution To Reserves/Reserve Funds,281,817736256.60,0,0,0,817736256.60,,2026-12-19
-published,Expenses,Equipment,1119,74919604.44,0,0,74919604.44,0,,2026-12-19
-published,Expenses,Inter-Divisional Charges,1072,319734333.75,0,0,319734333.75,0,,2026-12-19
-published,Expenses,Materials & Supplies,3528,839363589.35,0,0,839363589.35,0,,2026-12-19
-published,Expenses,Other Expenditures,286,3063180644.56,0,67697384.44,2995483260.12,0,,2026-12-19
-published,Expenses,Salaries,1007,5313474417.71,0,0,5313474417.71,0,,2026-12-19
-published,Expenses,Service And Rent,8283,3071138130.72,0,89289855.72,2981848275.00,0,,2026-12-19
-published,Revenues,Contribution From Reserves/Reserve Funds,173,-726076424.18,0,-82514207.11,0,-643562217.07,,2026-12-19
-published,Revenues,Federal Subsidies,43,-915504106.10,0,-915504106.10,0,0,,2026-12-19
-published,Revenues,Inter-Divisional Recoveries,303,-319734333.75,0,0,-319734333.75,0,,2026-12-19
-published,Revenues,Other Revenue,412,-8679280002.42,0,-8487124790.33,-175689015.64,-16466196.45,,2026-12-19
-published,Revenues,Provincial Subsidies,105,-3357878511.46,0,-3357878511.46,0,0,,2026-12-19
-published,Revenues,Transfers From Capital,155,-229766996.38,0,0,-229766996.38,0,,2026-12-19
-published,Revenues,User Fees & Donations,360,-2239721521.27,0,-2232201360.09,-7520161.18,0,,2026-12-19
-journal,Expenses,(added) Dividend To City,0,0,1,0,0,16466196.45,J03,2026-12-19
-journal,Expenses,Contribution To Capital,0,0,3,0,0,1020351612.46,J01;J02;J03,2026-12-19
-journal,Expenses,Other Expenditures,0,0,3,0,-491615358.64,491615358.64,J04,2026-12-19
-journal,Revenues,Contribution From Reserves/Reserve Funds,0,0,3,-91600000.00,0,91600000.00,J05,2026-12-19
+published,Expenses,Benefits,2991,1586109637.13,0,0.00,1586109637.13,0.00,,2026-12-20
+published,Expenses,Contribution To Capital,9,345487472.36,0,0.00,0.00,345487472.36,,2026-12-20
+published,Expenses,Contribution To Reserves/Reserve Funds,281,817736256.60,0,0.00,0.00,817736256.60,,2026-12-20
+published,Expenses,Equipment,1119,74919604.44,0,0.00,74919604.44,0.00,,2026-12-20
+published,Expenses,Inter-Divisional Charges,1072,319734333.75,0,0.00,319734333.75,0.00,,2026-12-20
+published,Expenses,Materials & Supplies,3528,839363589.35,0,0.00,839363589.35,0.00,,2026-12-20
+published,Expenses,Other Expenditures,286,3063180644.56,0,67697384.44,2995483260.12,0.00,,2026-12-20
+published,Expenses,Salaries,1007,5313474417.71,0,0.00,5313474417.71,0.00,,2026-12-20
+published,Expenses,Service And Rent,8283,3071138130.72,0,89289855.72,2981848275.00,0.00,,2026-12-20
+published,Revenues,Contribution From Reserves/Reserve Funds,173,-726076424.18,0,-82514207.11,0.00,-643562217.07,,2026-12-20
+published,Revenues,Federal Subsidies,43,-915504106.10,0,-915504106.10,0.00,0.00,,2026-12-20
+published,Revenues,Inter-Divisional Recoveries,303,-319734333.75,0,0.00,-319734333.75,0.00,,2026-12-20
+published,Revenues,Other Revenue,412,-8679280002.42,0,-8453318197.56,-209495608.41,-16466196.45,,2026-12-20
+published,Revenues,Provincial Subsidies,105,-3357878511.46,0,-3357878511.46,0.00,0.00,,2026-12-20
+published,Revenues,Transfers From Capital,155,-229766996.38,0,0.00,-229766996.38,0.00,,2026-12-20
+published,Revenues,User Fees & Donations,360,-2239721521.27,0,-2232201360.09,-7520161.18,0.00,,2026-12-20
+journal,Expenses,(added) Dividend To City,0,0.00,1,0.00,0.00,16466196.45,J03,2026-12-20
+journal,Expenses,Contribution To Capital,0,0.00,3,0.00,0.00,1020351612.46,J01;J02;J03,2026-12-20
+journal,Expenses,Other Expenditures,0,0.00,3,0.00,-491615358.64,491615358.64,J04,2026-12-20
+journal,Revenues,Contribution From Reserves/Reserve Funds,0,0.00,3,-91600000.00,0.00,91600000.00,J05,2026-12-20

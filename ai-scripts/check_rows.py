@@ -4,8 +4,10 @@
     .venv/bin/python ai-scripts/check_rows.py 2026       one or more years
 
 Checks all seven labels, the amount, the source columns, and that no row is
-missing, added or repeated. Reads the workbook's raw XML instead of using the
-pipeline's own reader, so a mistake there can't hide itself. Changes nothing.
+missing, added or repeated. The amounts in output/ are rounded to the cent, so
+they are compared to the cent; working/ must match the workbook exactly. Reads
+the workbook's raw XML instead of using the pipeline's own reader, so a mistake
+there can't hide itself. Changes nothing.
 Filler rows (every label 0 or empty, amount zero; 2021 has thousands) belong in
 working/ but not in output/, so they aren't counted as missing there.
 Exits with an error if anything differs.
@@ -16,6 +18,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from concurrent.futures import ProcessPoolExecutor
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 from zipfile import ZipFile
 
@@ -67,7 +70,8 @@ def check(year):
         left_out = fillers if file.parent.name == "output" else set()
         different = [n for n, r in zip(numbers, rows) if n in original and not (
             [r[c] for c in LABELS] == [original[n].get(c, "") for c in "ABCDEFG"]
-            and float(r["amount"]) == float(original[n]["H"])
+            and (float(r["amount"]) == float(original[n]["H"]) if file.parent.name == "working"
+                 else Decimal(r["amount"]) == Decimal(original[n]["H"]).quantize(Decimal("0.01"), ROUND_HALF_UP))
             and (r["year"], r["source_file"], r["source_sheet"]) == (year, path.name, sheet))]
         problems = {"missing": sorted(set(original) - left_out - set(numbers)),
                     "added": sorted(set(numbers) - (set(original) - left_out)),

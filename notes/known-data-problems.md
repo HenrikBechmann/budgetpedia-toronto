@@ -113,7 +113,7 @@ Found while testing 2025. Give each one its own look in any year, instead of let
 
 Contribution from current normally means money that Council directs from the operating budget to capital. The budget books call it capital from current, or CFC. Only 2021 row 217 is treated as that. The other rows with these labels are payments between City programs, so they are inter-divisional charges and recoveries (Henrik, 2026-12-20).
 
-The 2021 mappings follow this (C27, C28 and C29). The statements for 2022 to 2026 still count the rows as revenue and as an expense, and their pages disclose them. They change in the update of all years. All eight years were searched for the labels.
+The 2021 mappings follow this (C27, C28 and C29). Since the update of all years (pbrief-009, approved by Henrik 2026-12-20; built by cbrief-031), so do 2020 and 2022 to 2026: rules C28, C29 and E14 put the rows on the Internal charges line. In 2022 that includes row 18255. All eight years were searched for the labels.
 
 | Year | Revenue rows (`Cont From Current`) | Expense rows (`Cont To Current`) |
 |---|---|---|
@@ -167,7 +167,7 @@ Two revenue rows at Exhibition Place have an expense row of exactly the same amo
   - The 2026 sum includes a second grant of $748,749 (row 3640), which no expense matches.
   - The 2023 notes have a category named "Other Subsidies (City Fundings)", but with amounts only for 2020 and 2021. The 2026 notes have no such category.
   - We have no notes that give the budget for 2024.
-- The statements for 2020 to 2026 count all of these rows as revenue and as an expense, and the pages disclose them. If the money is internal, revenues and expenses are each too high by that amount. The surplus doesn't change. Henrik will decide the treatment later, for all years together.
+- **Decided for all eight years** (Henrik, 2026-12-20, pbrief-009; built by cbrief-031): the $969,110 grant is an offset against its expense, in Outsourcing (rules C34 and E17), so revenues and expenses are each $0.97 million lower. The larger pair, 2022 to 2026, stays as published, as revenue and as an expense, and the pages disclose it as unexplained. The surplus doesn't change either way.
 
 **A similar pair in Solid Waste Management Services, 2020:** row 11010, `Sundry Revenue`, and row 11006, `Rental Of Mach&Equip`, are $2,500,000 each, in the activity Energy Generation. The files don't say whether they are linked. Both stay as published. They are 0.02% of revenues, and the surplus is the same either way.
 
@@ -177,7 +177,7 @@ Two rows in Solid Waste Management Services are in the same activity, the Green 
 
 ## Revenue labelled as coming from the City's boards
 
-`Cont - Local Boards` is revenue that probably comes from the City's own boards and agencies, which are inside the circle. Every year so far counts it as revenue, and each page discloses it. Henrik will decide how to treat it for all the years together.
+`Cont - Local Boards` is revenue that probably comes from the City's own boards and agencies, which are inside the circle. **Decided for all eight years** (Henrik, 2026-12-20, pbrief-009; built by cbrief-031): the rows still at the default rule, with the programs' `Trans Fr Parking` rows, are recoveries on the Offsets line (rule C35). No payer row in the detailed budget matches them. The corporate dividend rows (C12) and 2021 row 14248 (C26) keep their own rules. The table below gives the amounts as first counted; the rules' rows and dollars by year are in pbrief-009, Part 1, item 5.
 
 | Year | Amount | Note |
 |---|---:|---|
@@ -237,6 +237,7 @@ Only 32 of the 88 program names appear in all eight years. Some changes are spel
 ## Row-level defects
 
 - 2022: until 2026-12-19, our workbook was an earlier copy with the same 19,714 rows in a different order. It was replaced that day, so 2022 row numbers in older commits don't match. All eight workbooks are now identical to the City's downloads.
+- 2019–2021: four amounts are stored with fractions of a cent: 2019 row 9107 (21525851.509999998), 2020 row 5066 (58140618.480000004), and 2021 rows 1537 (3318.5000000000005) and 4941 (86214689.78996694). The first three are floating-point leftovers, a few billionths of a dollar. Row 4941 is off by about a third of a thousandth of a cent. `working/` keeps them as stored. Since cbrief-031 (2026-12-20), `normalize_year.py` runs every check on them as stored, then rounds every amount in `output/` to the cent, and stops if that moves any total by more than a cent. Each total in `output/` is the sum of the rounded rows. The largest change is $0.000033, and no surplus moves. The expected totals in `mappings/` stay unrounded, because the checks use them.
 - 2021: 3,689 filler rows with `0` in every column, starting at row 17129. They stay in `working/`. `normalize_year.py` checks that each amount is zero, reports them, and leaves them out of `output/`.
 - 2024: row 19958 is blank except for spaces in column I. 2025 also has stray spaces in column I on row 19958, but that row holds real data.
 - 2022–2026: about 1,100–1,300 rows a year repeat another row's seven labels. Sum them; don't deduplicate.

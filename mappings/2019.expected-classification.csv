@@ -1,5 +1,5 @@
 adj_type,adj_category,is_offset,flag,amount,rows,status
-revenue,as published,no,,-12228437299.49,611,"approved mappings, Henrik 2026-12-20"
+revenue,as published,no,,-12193193224.81,576,"approved mappings, Henrik 2026-12-20"
 revenue,Planning Act contributions,no,,-457857.85,9,"approved mappings, Henrik 2026-12-20"
 revenue,as published,no,"federal, mostly requested and not confirmed",-45771925.94,1,"approved mappings, Henrik 2026-12-20"
 revenue,Development charges,no,,-45573145.60,9,"approved mappings, Henrik 2026-12-20"
@@ -25,3 +25,5 @@ transfer,Contributions to reserves,no,capital from current,1000000,1,"approved m
 transfer,Parking Authority dividend,no,,0.00,2,"approved mappings, Henrik 2026-12-20"
 transfer,To capital,no,"the Parking Authority's whole surplus, split by J03",66538245.78,1,"approved mappings, Henrik 2026-12-20"
 transfer,Debt principal,no,,363321355.81,1,"approved mappings, Henrik 2026-12-20"
+expense,Recoveries,yes,matched pair,-969110.00,1,"approved mappings, Henrik 2026-12-20"
+expense,Recoveries,yes,"recovery, probably from a City agency or board",-34274964.68,34,"approved mappings, Henrik 2026-12-20"

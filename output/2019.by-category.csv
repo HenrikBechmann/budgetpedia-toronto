@@ -1,19 +1,19 @@
 row_kind,expense_revenue,category,city_rows,city_amount,added_rows,treated_as_revenue,treated_as_expense,treated_as_transfer,entries,produced_on
-published,Expenses,Contribution To Capital,7,343453502.54,0,0,0,343453502.54,,2026-12-20
-published,Expenses,Contribution To Reserves/Reserve Funds,361,1374325816.63,0,0,0,1374325816.63,,2026-12-20
-published,Expenses,Equipment,936,62569123.88,0,0,62569123.88,0,,2026-12-20
-published,Expenses,Inter-Divisional Charges,1899,316148511.08,0,0,316148511.08,0,,2026-12-20
-published,Expenses,Materials & Supplies,3198,735022850.42,0,0,735022850.42,0,,2026-12-20
+published,Expenses,Contribution To Capital,7,343453502.54,0,0.00,0.00,343453502.54,,2026-12-20
+published,Expenses,Contribution To Reserves/Reserve Funds,361,1374325816.63,0,0.00,0.00,1374325816.63,,2026-12-20
+published,Expenses,Equipment,936,62569123.88,0,0.00,62569123.88,0.00,,2026-12-20
+published,Expenses,Inter-Divisional Charges,1899,316148511.08,0,0.00,316148511.08,0.00,,2026-12-20
+published,Expenses,Materials & Supplies,3198,735022850.42,0,0.00,735022850.42,0.00,,2026-12-20
 published,Expenses,Other Expenditures,227,2711141909.91,0,115338977.75,2529264686.38,66538245.78,,2026-12-20
-published,Expenses,Salaries And Benefits,3663,5928045526.41,0,0,5928045526.41,0,,2026-12-20
-published,Expenses,Service And Rent,7445,2082852927.219999998,0,122304028.71,1960548898.509999998,0,,2026-12-20
-published,Revenues,Contribution From Reserves/Reserve Funds,124,-541671660.42,0,-137631003.45,0,-404040656.97,,2026-12-20
-published,Revenues,Federal Subsidies,26,-214313587.34,0,-214313587.34,0,0,,2026-12-20
-published,Revenues,Inter-Divisional Recoveries,686,-316148544.29,0,0,-316148544.29,0,,2026-12-20
-published,Revenues,Licences & Permits Revenue,52,-138986405.08,0,-138986405.08,0,0,,2026-12-20
-published,Revenues,Other Subsidies,4,-8450810,0,-8450810,0,0,,2026-12-20
-published,Revenues,Provincial Subsidies,70,-2420081626.04,0,-2420081626.04,0,0,,2026-12-20
-published,Revenues,Sundry and Other Revenues,346,-7322784548.44,0,-7113761194.76,-157311701.38,-51711652.3,,2026-12-20
-published,Revenues,Transfers From Capital,145,-206958384.27,0,0,-206958384.27,0,,2026-12-20
-published,Revenues,User Fees & Donations,239,-2384164602.21,0,-2378615602.21,-5549000,0,,2026-12-20
-journal,Expenses,Other Expenditures,0,0,6,0,-363321355.81,363321355.81,J03;J04,2026-12-20
+published,Expenses,Salaries And Benefits,3663,5928045526.41,0,0.00,5928045526.41,0.00,,2026-12-20
+published,Expenses,Service And Rent,7445,2082852927.22,0,122304028.71,1960548898.51,0.00,,2026-12-20
+published,Revenues,Contribution From Reserves/Reserve Funds,124,-541671660.42,0,-137631003.45,0.00,-404040656.97,,2026-12-20
+published,Revenues,Federal Subsidies,26,-214313587.34,0,-214313587.34,0.00,0.00,,2026-12-20
+published,Revenues,Inter-Divisional Recoveries,686,-316148544.29,0,0.00,-316148544.29,0.00,,2026-12-20
+published,Revenues,Licences & Permits Revenue,52,-138986405.08,0,-138986405.08,0.00,0.00,,2026-12-20
+published,Revenues,Other Subsidies,4,-8450810.00,0,-7481700.00,-969110.00,0.00,,2026-12-20
+published,Revenues,Provincial Subsidies,70,-2420081626.04,0,-2420081626.04,0.00,0.00,,2026-12-20
+published,Revenues,Sundry and Other Revenues,346,-7322784548.44,0,-7079486230.08,-191586666.06,-51711652.30,,2026-12-20
+published,Revenues,Transfers From Capital,145,-206958384.27,0,0.00,-206958384.27,0.00,,2026-12-20
+published,Revenues,User Fees & Donations,239,-2384164602.21,0,-2378615602.21,-5549000.00,0.00,,2026-12-20
+journal,Expenses,Other Expenditures,0,0.00,6,0.00,-363321355.81,363321355.81,J03;J04,2026-12-20

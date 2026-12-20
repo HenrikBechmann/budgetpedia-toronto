@@ -1,20 +1,20 @@
 section,item,group,amount,rows,statement_base,produced_on
-Operating,Revenues,,-12446981011.64,662,City of Toronto budgets,2026-12-20
+Operating,Revenues,,-12410026499.41,633,City of Toronto budgets,2026-12-20
 Operating,Revenues,Property tax,-4522459902.05,5,City of Toronto budgets,2026-12-20
 Operating,Revenues,Provincial support,-2314365163.57,71,City of Toronto budgets,2026-12-20
 Operating,Revenues,Federal support,-251397727.65,29,City of Toronto budgets,2026-12-20
 Operating,Revenues,User fees and licences,-2497335750.03,303,City of Toronto budgets,2026-12-20
 Operating,Revenues,Sale of water,-1308071866.46,4,City of Toronto budgets,2026-12-20
 Operating,Revenues,Land transfer tax,-794020547.41,1,City of Toronto budgets,2026-12-20
-Operating,Revenues,All other revenue,-759330054.47,249,City of Toronto budgets,2026-12-20
-Operating,Expenses,,10625704968.950000004,16630,City of Toronto budgets,2026-12-20
-Operating,Expenses,Direct service costs,6904416742.930000004,11532,City of Toronto budgets,2026-12-20
-Operating,Expenses,Outsourcing,1908781251.32,3640,City of Toronto budgets,2026-12-20
+Operating,Revenues,All other revenue,-722375542.24,220,City of Toronto budgets,2026-12-20
+Operating,Expenses,,10588750456.72,16659,City of Toronto budgets,2026-12-20
+Operating,Expenses,Direct service costs,6904416742.93,11532,City of Toronto budgets,2026-12-20
+Operating,Expenses,Outsourcing,1907812141.32,3641,City of Toronto budgets,2026-12-20
 Operating,Expenses,Grants and transfers,1638469706.72,213,City of Toronto budgets,2026-12-20
 Operating,Expenses,Debt interest,299999245.67,3,City of Toronto budgets,2026-12-20
-Operating,Expenses,Offsets,-124800945.13,107,City of Toronto budgets,2026-12-20
+Operating,Expenses,Offsets,-160786347.36,135,City of Toronto budgets,2026-12-20
 Operating,Expenses,Internal charges,-1161032.56,1135,City of Toronto budgets,2026-12-20
-Operating,Operating surplus,,-1821276042.689999996,17292,City of Toronto budgets,2026-12-20
+Operating,Operating surplus,,-1821276042.69,17292,City of Toronto budgets,2026-12-20
 Internal transfers,Contributions to reserves,,1492208008.17,357,City of Toronto budgets,2026-12-20
 Internal transfers,Contributions from reserves,,-391904021.21,125,City of Toronto budgets,2026-12-20
 Internal transfers,Net reserves,,1100303986.96,482,City of Toronto budgets,2026-12-20
@@ -22,4 +22,4 @@ Internal transfers,To capital,,354306311.02,11,City of Toronto budgets,2026-12-2
 Internal transfers,Parking Authority dividend,,0.00,2,City of Toronto budgets,2026-12-20
 Internal transfers,Debt principal,,366665744.71,1,City of Toronto budgets,2026-12-20
 Internal transfers,Net internal transfers,,1821276042.69,496,City of Toronto budgets,2026-12-20
-Balance,Balance,,4E-9,17788,City of Toronto budgets,2026-12-20
+Balance,Balance,,0.00,17788,City of Toronto budgets,2026-12-20

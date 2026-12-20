@@ -49,7 +49,8 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [pbrief-008](pbrief-008-plan-2019.md) | Propose the 2019 mappings | queued |
+| [pbrief-008](pbrief-008-plan-2019.md) | Propose the 2019 mappings | running |
+| [cbrief-027](cbrief-027-spreadsheet-2020.md) | Apply the 2020 review's follow-ups, then build the 2020 spreadsheet | queued |
 
 ## Done
 

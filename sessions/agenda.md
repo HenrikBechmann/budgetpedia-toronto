@@ -18,10 +18,10 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
-| 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built the same day, not reviewed yet ([cbrief-026](cbrief-026-restate-2020.md)) | – |
+| 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups approved | Queued ([cbrief-027](cbrief-027-spreadsheet-2020.md)) |
 | 2019 | Planning brief written 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)), running | – |
 
-**Running since 2026-12-20:** [pbrief-008](pbrief-008-plan-2019.md), which proposes the 2019 mappings, and the review of [cbrief-026](cbrief-026-restate-2020.md), the 2020 output and page. Henrik clicked that page's link to council's budget item (2020.EX13.2), and it opens the right item. After the review come the follow-ups and the 2020 spreadsheet, in one brief.
+**Next to run:** [cbrief-027](cbrief-027-spreadsheet-2020.md), the 2020 page's corrections and the 2020 spreadsheet, in a fresh session. [pbrief-008](pbrief-008-plan-2019.md), which proposes the 2019 mappings, has been running since 2026-12-20. The two can run side by side.
 
 **Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
 
@@ -69,7 +69,12 @@ For the next planner session, which should have a name that starts with "Budgetp
 - The workbook's gross total, $13,553.6 million, agrees with the book's rounded $13,553 million (PDF p. 96).
 - Not downloaded: the notes for about 20 smaller programs. Their addresses are in the saved agenda item EX2.5.
 
-**To decide later, for all years together:** how to treat the two pairs of matching rows at Exhibition Place (2023: $969,110 and $3,773,111). The same money may be counted on both sides. Both stay as they are for now, and the pages disclose them. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md). The City's notes count the smaller one as sundry revenue, not City funding. The 2020 note has a footnote (PDF p. 17) that suggests the smaller one is the City paying the Royal Agricultural Winter Fair's rent (2020 rows 3501 and 3507, also $969,110). The cbrief-026 session recommends taking that pair out of revenues and expenses in every year, $1.0 million each.
+**The two Exhibition Place pairs.** Matching rows may count the same money on both sides. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md).
+
+- *The $969,110 pair: decided* (Henrik, 2026-12-20). Take it out of revenues and expenses in all eight years, in the update of all years. Until then it stays as published and disclosed. Rows, expense then revenue: 14698 and 14702 (2019), 3501 and 3507 (2020), 3431 and 3434 (2021), 3331 and 18548 (2022), 3616 and 3630 (2023), 3415 and 3419 (2024), 3853 and 3860 (2025), 3658 and 3664 (2026). The evidence is in the Report of [cbrief-026](cbrief-026-restate-2020.md): the 2020 budget note says that it's a City subsidy for the Royal Agricultural Winter Fair's rent (PDF p. 17).
+- *The larger pair* ($3,773,111 in 2023) is still to decide, for all years together.
+
+**The Toronto Hydro dividend on the 2021 and 2022 pages.** Both mention the dividend inside investment income, but not who we think pays it. Add that in the update of all years (cbrief-026 Review, follow-up 1).
 
 **Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. All are in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
 
@@ -157,7 +162,7 @@ After that, something similar for the audited statements. The `statement_base` c
 
 **The update of all years** (agreed, Henrik, 2026-12-20). If 2019 isn't ready, go ahead with 2020 to 2026 (Henrik, 2026-12-20). When the yearly statements are done, bring every year's page and spreadsheet to the same form, as new revisions. The published files stay where they are. Until then, revise a published year only to correct something that matters under the stopping rule. Claude's suggested order:
 
-1. Settle what affects all years: the Exhibition Place pairs, the terms, and any rule that a later year showed should change.
+1. Settle what affects all years: the larger Exhibition Place pair, the terms, and any rule that a later year showed should change.
 2. Compare the rules across all years, and explain or remove each difference.
 3. Rebuild and review all the years together, with the Rules sheet and the waiting wording changes.
 4. Publish them together, then build the combined table from them.

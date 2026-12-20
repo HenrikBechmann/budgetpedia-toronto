@@ -21,7 +21,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups made and reviewed in [cbrief-027](cbrief-027-spreadsheet-2020.md) | Revision 1 published |
 | 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). Output and page built the same day ([cbrief-028](cbrief-028-restate-2019.md)), waiting for review. The planner's own recompute matches the approved totals to the cent | – |
 
-**Next:** review [cbrief-028](cbrief-028-restate-2019.md) in a fresh session. Then the 2019 spreadsheet brief. cbrief-028 updated the Status lines in `README.md` and `CLAUDE.md`, and the two lessons from the cbrief-027 review are in the skill.
+**Running since 2026-12-20:** the review of [cbrief-028](cbrief-028-restate-2019.md), in a fresh session. Next: the 2019 spreadsheet brief. cbrief-028 updated the Status lines in `README.md` and `CLAUDE.md`, and the two lessons from the cbrief-027 review are in the skill.
 
 **Decided (cbrief-028, question 1):** the C01 reason now says "Parks 1,950", not "Parks 1,458" (Henrik, 2026-12-20). Only the text changed, in `mappings/2019.classification.csv` and `output/2019.reconciliation.csv`.
 

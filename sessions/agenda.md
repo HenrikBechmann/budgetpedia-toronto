@@ -75,7 +75,9 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
    - Open the explanation page with Henrik's principle: draw a circle around the City, and count the money that crosses it. Point out that the City makes much the same changes to its own budget for its financial statements (2025 financial report, PDF p. 10), and removes internal transactions from them (p. 44). Leave any judgement to the reader.
    - Before publishing, ask someone outside the project to read the page and say whether they find the result fair.
 
-   Draft stopping rule: settle or disclose anything that could move a main line or the surplus by 1% or more. Note smaller items and move on. Stop when a review finds nothing above that.
+   **Stopping rule, agreed (Henrik, 2026-12-20):** settle or disclose anything that could move a main line or the surplus by 1% or more. Note smaller items and move on. Stop when a review finds nothing above that.
+   - Still to do, once pbrief-005 is finished with those files: add the rule to the skill and to the rules in [README.md](README.md).
+   - Claude also suggested always fixing wrong labels, quotes and row counts, whatever their size. Henrik hasn't answered that part.
 
 4. **Terms.** Henrik wants these agreed soon, and has agreed "detailed budget" and "operating surplus" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. The table is published as `output/2026.by-category.csv` (cbrief-005).
 
@@ -113,11 +115,11 @@ Agreed (Henrik, 2026-12-20):
 - Most tax revenue is in the corporate accounts, so a program has a net cost paid from general revenue, not a surplus.
 - Both views should use the same classified rows as the inputs statement, so that all three have the same totals.
 
-To explore (Henrik, 2026-12-20): assigning services, not whole programs, to the outputs taxonomy. A first look at the files:
+To explore once the yearly normalized statements are done (Henrik, 2026-12-20): assigning services, not whole programs, to the outputs taxonomy. A first look at the files:
 - 2026 has 161 services in 60 programs. 23 programs have only one, so the choice makes no difference for them.
 - Some services clearly differ from their program, such as Ferry Management in Fleet Services, City Beautification in Solid Waste, and Urban Forestry in Environment, Climate and Forestry.
 - 108 of the 218 service names appear in all eight years, against 32 of the 88 program names. Services may be easier to follow when programs are reorganized. The same name doesn't prove the same scope.
-- A possible first step, after the yearly statements: Claude proposes a domain and group for each 2026 service, starting from Henrik's 2021 assignments, and Henrik corrects the table.
+- The first step (agreed, Henrik, 2026-12-20): Claude proposes a domain and group for each 2026 service, starting from Henrik's 2021 assignments, and Henrik corrects the table.
 
 **What each step needs** (Claude's notes, 2026-12-19):
 

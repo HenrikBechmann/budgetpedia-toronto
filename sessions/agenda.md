@@ -57,7 +57,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 1. **Second level of the statement: settled (Henrik, 2026-12-20).** The inputs statement needs no level below the groups that it has now. Further levels belong to the dashboard's other views; see "Views for the dashboard" below.
 
-2. **Category names.** Use the names in the 2021 model, with the City's names beside them? Claude suggests yes. Henrik would approve the mapping first.
+2. **Category names: dropped (Henrik, 2026-12-20).** The inputs statement has its own agreed groups, and every row keeps the City's labels.
 
 3. **How good is good enough?** Henrik expects several rounds, and describes the goal as "reasonably sensible, relatable, pretty close" (2026-12-18). Claude's draft measures, not yet agreed:
 
@@ -79,7 +79,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
    - Still to do, once pbrief-005 is finished with those files: add the rule to the skill and to the rules in [README.md](README.md).
    - Always fix wrong labels, quotes and row counts, whatever their size (agreed, Henrik, 2026-12-20).
 
-4. **Terms.** Henrik wants these agreed soon, and has agreed "detailed budget" and "operating surplus" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. The table is published as `output/2026.by-category.csv` (cbrief-005).
+4. **Terms.** To be settled before the combined table of all years (Henrik, 2026-12-20). Henrik wants these agreed soon, and has agreed "detailed budget" and "operating surplus" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. The table is published as `output/2026.by-category.csv` (cbrief-005).
 
 5. **Where the circle around the City goes: Toronto Community Housing (TCHC).** Henrik raised it (2026-12-18), recalling that the spreadsheets show only the City's grant. The files support that, in $ millions:
    - TCHC's full 2026 budget is 672.1: 329.9 from its own revenues and 342.2 from the City (book PDF p. 151).

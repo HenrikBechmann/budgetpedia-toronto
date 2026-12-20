@@ -21,7 +21,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2020 | Not planned yet. Documents collected 2026-12-20 | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** the review of [cbrief-023](cbrief-023-page-check-tool.md) (the page-check tool), in a fresh session. Then [cbrief-024](cbrief-024-restate-2021.md), the 2021 output and page. Then plan 2020 and 2019.
+**Next to run:** [cbrief-024](cbrief-024-restate-2021.md), the 2021 output and page. Then plan 2020 and 2019. The page-check tool ([cbrief-023](cbrief-023-page-check-tool.md)) is reviewed, and the follow-ups that 2021 needs are made.
 
 **Rows labelled "from current" and "to current"** (Henrik, 2026-12-20). Contribution from current is an internal transfer to capital: 2021 row 217. The other rows with these labels are City programs paying each other, so they are inter-divisional charges and recoveries. The 2021 mappings have both. The evidence is in [pbrief-006](pbrief-006-plan-2021.md), question 9.
 

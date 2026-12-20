@@ -14,6 +14,10 @@ Every claim passes, fails or isn't checked. Failures and unchecked claims are li
   a percent sign or a unit. A bare "47" is on too many pages to prove anything.
 - Some failures are false alarms: a figure that adds up several amounts on the cited page isn't on the page itself.
 - A PDF pass shows that the figure is on the page, not that it's the right figure there.
+- A pass doesn't cover the unit of a PDF figure ("million" or "thousand"), and often not a minus sign.
+- A label or a program is compared with a row only when it's close to the row number in the sentence. A wrong one
+  further away passes unnoticed. When broken on purpose, about a third of the labels and a quarter of the programs did.
+- A page reference is "not checked" when no figure or quote was tested against it, or against one of its pages.
 
 The text of the PDFs is kept in a temporary folder, because reading them is slow the first time.
 Needs macOS, for pdf_text.js.
@@ -35,10 +39,13 @@ import pypdfium2
 ROOT = Path(__file__).resolve().parent.parent
 CACHE = Path(tempfile.gettempdir()) / "budgetpedia-pdf-text"
 
+# The budget book's file name. 2019 to 2021 have "Budget-Public-Book", and the programs' notes have only "Public-Book".
+BOOK = r"Budget-Summary|[Bb]udget-[Pp]ublic-[Bb]ook\.pdf"
+PROGRAM_NOTES = r"(?<![Bb]udget-)Public-Book"
 # How the pages name documents, and the words that the file's name contains. The file must also be in the page's
 # Sources list. Where several files fit, the year beside the name decides, and then the page's own year.
 DOCUMENTS = [
-    (r"budget book|\bbook\b|Budget Summary", r"Budget-Summary"),
+    (r"budget book|\bbook\b|Budget Summary", BOOK),
     (r"financial report|Annual Financial Report", r"AFR|Financial-Report"),
     (r"first nine months", r"Variance Report Nine Months"),
     (r"variance report|year-end report|report on the year", r"Variance Report Year Ended"),
@@ -46,11 +53,12 @@ DOCUMENTS = [
     (r"Appendix 3|list of corporate reserve (?:draws|contributions)", r"Appendix 3"),
     (r"reserve forecast|forecast of reserve balances|\bforecast\b", r"Balance Forecast"),
     (r"agenda item (\d{4}\.\w+\.\d+)", r"{0}\."),
-    (r"staff report", r"Staff Report"),
+    (r"staff report(?:'s)? appendi\w+", r"Staff Report Appendices"),
+    (r"staff report", r"Staff Report(?! Appendices)"),
 ]
 # Words that point back to a document named earlier in the section, and the files they can mean.
-KINDS = r"Budget-Summary|Financial-Report|AFR|Variance Report|Briefing Note"     # for "the 2024 report", after another year's
-POINTERS = [(r"\breport\b", r"Report"), (r"\bnotes?\b", r"Note|\.backgroundfile|Budget-Notes?")]
+KINDS = BOOK + r"|Financial-Report|AFR|Variance Report|Briefing Note"     # for "the 2024 report", after another year's
+POINTERS = [(r"\breport\b", r"Report"), (r"\bnotes?\b", r"Note|\.backgroundfile|Budget-Notes?|" + PROGRAM_NOTES)]
 # Programs whose budget notes are cited without a link, and the words that the file's name contains.
 PROGRAMS = {
     "Public Health": "Toronto Public Health", "conservation authority": "Conservation Authority",
@@ -166,6 +174,7 @@ class Page:
         self.year, self.path = year, path
         self.lines = path.read_text(encoding="utf-8").split("\n")
         self.results = []
+        self.cited = {}      # each page reference: its text, its pages, and the pages that something was tested against
         self.working = {}
         self.statement = read_csv(ROOT / f"output/{year}.statement.csv")
         rows = self.rows(year)
@@ -205,6 +214,11 @@ class Page:
 
     def add(self, line, kind, text, result, why=""):
         self.results.append((line, kind, text, result, why))
+
+    def test(self, index, citation, pages):
+        """Note the cited pages that a figure or a quote was tested against."""
+        if (index, citation.start()) in self.cited:
+            self.cited[index, citation.start()][2].update(pages)
 
     # Links
 
@@ -269,7 +283,7 @@ class Page:
             before = [(line.rfind(w, 0, m.start()), w) for w in PROGRAMS if w in line[:m.start()]]
             year = re.search(r"(20\d\d) $", line[:m.start()])
             name = self.pick(re.escape(PROGRAMS[max(before)[1]]), year[1] if year else str(self.year)) if before else None
-            found.append((m.end(), name, None if name else (r"Budget-Notes?|\d{4}\.(?!Briefing|Appendix|Staff|Reserves|Operating)[^.]+\.backgroundfile", None)))
+            found.append((m.end(), name, None if name else (PROGRAM_NOTES + r"|Budget-Notes?|\d{4}\.(?!Briefing|Appendix|Staff|Reserves|Operating)[^.]+\.backgroundfile", None)))
         for words, pattern in POINTERS:
             found += [(m.end(), None, (pattern, (re.findall(r"(20\d\d) $", line[:m.start()]) or [None])[0])) for m in re.finditer(words, line)
                       if not any(a <= m.start() < b for a, b in covered) and not line[:m.start()].endswith("budget ")]
@@ -296,7 +310,8 @@ class Page:
                     continue
                 if name and wanted and wanted[1]:
                     kind = re.search(KINDS, name)
-                    return self.pick(rf"^{wanted[1]}.*(?:{kind[0]})", wanted[1]) if kind else None
+                    same = BOOK if re.search(BOOK, name) else kind and kind[0]
+                    return self.pick(rf"^{wanted[1]}.*(?:{same})", wanted[1]) if kind else None
                 if name:
                     return name
                 if not pointer:
@@ -354,7 +369,7 @@ class Page:
                 if before is not None:
                     c = list(CITATION.finditer(self.text[before]))[-1]
                     if before == index or len(self.text[before]) - c.end() < 5:
-                        table_cite = (self.document(before, c.start()), page_numbers(c["pages"]))
+                        table_cite = (self.document(before, c.start()), page_numbers(c["pages"]), before, c)
                 continue
             if is_table and re.fullmatch(r"[\s|:-]+", line):
                 continue
@@ -385,6 +400,8 @@ class Page:
         line, number = self.text[index], index + 1
         citations = [m for m in CITATION.finditer(line, start, end)]
         refs = [m for m in ROW.finditer(line, start, end)]
+        for c in citations:
+            self.cited[index, c.start()] = (c.group(), page_numbers(c["pages"]), set())
         quotes = [m for m in re.finditer(r'"([^"]+)"', line) if start <= m.start() < end]
         codes = [m for m in re.finditer(r"`([^`]+)`", line) if start <= m.start() < end]
         years = [self.year] + [int(y) for y in dict.fromkeys(re.findall(r"\b20\d\d\b", line)) if 2019 <= int(y) <= 2026 and int(y) != self.year]
@@ -420,7 +437,9 @@ class Page:
             found = self.pdfs[name].find_quote(m[1])
             if set(found) & set(pages):
                 self.add(number, "quote", m[1], "passed")
+                self.test(index, cite or later, set(found) & set(pages))
             elif cite:
+                self.test(index, cite, pages)
                 where = f"on p. {', '.join(map(str, found[:8]))}" if found else "nowhere in it"
                 self.add(number, "quote", m[1], "failed", f"not on p. {', '.join(map(str, pages))} of {name}; {where}")
             else:
@@ -439,6 +458,7 @@ class Page:
                 pages = page_numbers(c["pages"])
                 hits = [self.pdfs[name].has_figure(f, p) for p in pages]
                 close = f is group[-1] and c.start() - f.end < 60 and not f.percent
+                self.test(index, c, [p for p, hit in zip(pages, hits) if hit])
                 if True in hits:
                     f.passed = "PDF"
                 elif None in hits:
@@ -451,6 +471,7 @@ class Page:
                     f.note = f"not in the text of p. {c['pages']} of {name}, but part of that page is a picture"
                 elif close and len(pages) == 1 and (f.money or is_table):
                     others = [p for p in self.pdfs[name].load().pages if self.pdfs[name].has_figure(f, p)][:6] if f.digits >= 4 else []
+                    self.test(index, c, pages)
                     f.failed = f"not on p. {pages[0]} of {name}" + (f"; a match on p. {', '.join(map(str, others))}" if others else "")
                 else:
                     f.note = f"not on p. {', '.join(map(str, pages))} of {name}"
@@ -526,6 +547,21 @@ class Page:
             names = {r[c].strip() for r in rows for c in LABEL_COLUMNS}
             named = [m for m in near if m[1].strip() in names]
             program = any(p and (plain(p) in plain(line[start:end])) for p in {r["program"] for r in rows})
+            # A label or a program beside a row that the amount fits. It must be this row's, or another row's in the sentence.
+            others = {r[c].strip() for r in every if r for c in LABEL_COLUMNS}
+            strange = [m[1] for m in near if m[1].strip() in self.labels[year] - others]
+            same = lambda p: plain(p).replace("services", "service")       # the City spells "Police Service Board" both ways
+            programs = {p for p in {r["program"] for r in self.rows(year).values()} if p.strip() not in ("", "0") and same(p) in same(line[start:end])}
+            programs = {p for p in programs if not any(p != q and same(p) in same(q) for q in programs)}
+            program = program or any(same(r["program"]) in map(same, programs) for r in rows)
+            if hits and not named and strange:
+                self.add(number, "row", text, "failed", f"the amount fits, but the label is {rows[0]['commitment_item']}, not {strange[0]}")
+                break
+            if hits and programs and not program:
+                stray = not programs & others and not is_table      # in a table, the name may be the payer's
+                self.add(number, "row", text, "failed" if stray else "not checked",
+                         f"the amount fits, but the program is {rows[0]['program']}" + ("" if stray else ", which the sentence doesn't name"))
+                break
             if hits or named or (program and not money and not near):
                 what = "amount" if hits else "label" if named else "program"
                 self.add(number, "row", text, "passed", what)
@@ -635,7 +671,7 @@ class Page:
             for f in columns.pop(len(cells) - 1, []):
                 figures.remove(f)
             column = header.index("Budget book") if "Budget book" in header else 1
-            name = self.pick("Budget-Summary", str(self.year)) if "Budget book" in header or "budget book" in first else self.pick("Balance Forecast", str(self.year))
+            name = self.pick(BOOK, str(self.year)) if "Budget book" in header or "budget book" in first else self.pick("Balance Forecast", str(self.year))
             f, pages = alone.get(column), page_numbers(cells[-1])
             if f and name:
                 hits = [self.pdfs[name].has_figure(f, p) for p in pages]
@@ -650,7 +686,9 @@ class Page:
         # A citation just above the table covers it, loosely
         if cite and cite[0]:
             for f in figures:
-                if not f.passed and not f.failed and True in [self.pdfs[cite[0]].has_figure(f, p) for p in cite[1]]:
+                on = [p for p in cite[1] if self.pdfs[cite[0]].has_figure(f, p)]
+                self.test(*cite[2:], on)
+                if on and not f.passed and not f.failed:
                     f.passed = "PDF"
 
     def finish_table(self, table):
@@ -681,9 +719,13 @@ class Page:
             list(pool.map(Pdf.load, self.pdfs.values()))
         self.check_links(web)
         self.check_body()
+        for (index, _), (text, pages, tested) in self.cited.items():
+            left = [p for p in pages if p not in tested]
+            why = f"no figure or quote matched on p. {', '.join(map(str, left))}" if tested else "no figure or quote was tested against it"
+            self.add(index + 1, "page reference", text, "not checked" if left else "passed", why)
         for number, f, line in self.pending:
             context = re.sub(r"\s+", " ", line[max(0, f.start - 45):f.end + 30]).strip()
-            result = "passed" if f.passed else "failed" if f.failed else "not checked"
+            result = "failed" if f.failed else "passed" if f.passed else "not checked"
             self.add(number, "figure", f"{f.text}  in  …{context}…", result, f.failed or f.note or "nothing on the page ties it to a source")
 
     def report(self):

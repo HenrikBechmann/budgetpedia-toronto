@@ -186,3 +186,29 @@ _(fresh session, Claude Opus 5.5, 2026-12-20)_
   **For the skill:** test a checking tool by breaking every claim it passes, not a sample. Include other kinds of mistakes, such as a wrong unit, sign or name beside a right number. Then look for claims that are on neither list.
 
 - **Model and usage:** Opus 5.5, no subagents. The context was summarized once, after the tests and before this was written. The confirming tests were run after that.
+
+## Follow-ups
+
+_(planner session, Claude Opus 5.5, 2026-12-20)_
+
+Follow-ups 1 to 4 and 8 are made, before cbrief-024 uses the tool. No separate session has reviewed these changes.
+
+- **1, the budget books for 2019 to 2021:** found, one for each year. The tool also tells the program notes named `Public-Book` from the book, and the staff report from its appendices.
+- **2, hidden failures:** a figure that one check fails is now reported as failed.
+- **3, page references:** each one is now counted. It is listed as not checked if nothing was tested against it, or against one of its pages. Of 342 on the five pages, 118 are listed.
+- **4, labels and programs beside a row:** a wrong one fails, even when the amount is right. In a table, or where another row in the sentence has that program, it is listed instead.
+- **8, the limits:** they are in the script's opening notes and in step 8 of the skill, with the lesson on testing a checking tool.
+
+**The five pages again:** the same results as before, with two differences. The 2023 false alarm is still the only failure. One 2024 table row (5216, the CreateTO dividend) is now listed and not passed. The web addresses weren't requested again, because that part didn't change.
+
+**Break tests,** each claim broken once on all five pages. "Missed" means no failure, and nothing new on the list:
+
+| Change | Tried | Missed before | Missed now |
+|---|---:|---:|---:|
+| A label replaced with another real label, in a line with a row number | 113 | 103 | 35 |
+| A program replaced with another program, in a line with a row number | 93 | 84 | 24 |
+| A page number one higher | 343 | 105 | 5 |
+
+Of the page numbers, 98 more gave no failure but were already on the new "not checked" list. The 5 missed had a matching figure on the next page too.
+
+**Not made:** 5 (signs), 6 (units) and 7 (smaller points). Do them if a mistake of that kind turns up on a page.

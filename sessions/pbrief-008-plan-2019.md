@@ -501,3 +501,13 @@ Amounts are in dollars with the City's signs: expenses positive, revenues negati
   - **Check whether a program is shown gross one year and net the next** before comparing its revenue.
   - **Look for small administration charges** when the book is slightly higher than a row. The book may spread them over other lines.
   - **Write expected amounts unrounded.** Some of the City's amounts have tiny decimals, and the exact comparison fails.
+
+## Planner's check
+
+Done on 2026-12-20, before Henrik's approval. Nothing here approves the mappings.
+
+- **The figures hold.** Separate code, which shares nothing with `normalize_year.py`, gives the same statement to the cent: revenues 12,174,197,222.42, expenses 10,482,310,610.93, surplus 1,691,886,611.49. All 19,428 rows get a type, all 27 and 33 rules match their expected rows and amounts, and each journal entry adds up to zero. The same code gives the approved 2020 statement to the cent.
+- **The debt label is only in the 2019 report.** All eight financial reports were searched. "Including sinking fund earnings" appears once, on PDF p. 15 of the 2019 report. The same report's note (PDF p. 79) and every other year's say only "Debt principal repayments". So the other years need no change for this.
+- **The Green Lane pair is in 2019 only.** No year from 2020 to 2026 has either row, or anything of that size in that activity, except contributions to reserves from 2023 on.
+- **`Cont - Local Boards` is in six years:** 2019 ($27.7M), 2020 ($29.0M), 2021 ($30.1M), 2024 ($26.7M), 2025 ($27.3M) and 2026 ($28.7M). 2022 and 2023 use other labels, so the same money has to be found there first. Decide it for all years together.
+- **Not checked again:** the workbook against the City's current download, and the page references, which the planning session checked by script.

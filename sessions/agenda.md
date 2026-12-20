@@ -19,9 +19,9 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
 | 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups approved | Running ([cbrief-027](cbrief-027-spreadsheet-2020.md)) |
-| 2019 | Planning brief written 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)), running | – |
+| 2019 | Planning brief written 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)), finished and checked. It has five questions for Henrik | – |
 
-**Running since 2026-12-20:** [cbrief-027](cbrief-027-spreadsheet-2020.md), the 2020 page's corrections and the 2020 spreadsheet, and [pbrief-008](pbrief-008-plan-2019.md), which proposes the 2019 mappings. After cbrief-027, its draft needs a review in a fresh session.
+**Running since 2026-12-20:** [cbrief-027](cbrief-027-spreadsheet-2020.md), the 2020 page's corrections and the 2020 spreadsheet. After cbrief-027, its draft needs a review in a fresh session.
 
 **Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
 
@@ -73,6 +73,8 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 - *The $969,110 pair: decided* (Henrik, 2026-12-20). Take it out of revenues and expenses in all eight years, in the update of all years. Until then it stays as published and disclosed. Rows, expense then revenue: 14698 and 14702 (2019), 3501 and 3507 (2020), 3431 and 3434 (2021), 3331 and 18548 (2022), 3616 and 3630 (2023), 3415 and 3419 (2024), 3853 and 3860 (2025), 3658 and 3664 (2026). The evidence is in the Report of [cbrief-026](cbrief-026-restate-2020.md): the 2020 budget note says that it's a City subsidy for the Royal Agricultural Winter Fair's rent (PDF p. 17).
 - *The larger pair* ($3,773,111 in 2023) is still to decide, for all years together.
+
+**Revenue from the City's own boards** (found by pbrief-008). `Cont - Local Boards` is counted as outside revenue, but the payers are probably the City's own boards: $27.7M in 2019, $29.0M in 2020, $30.1M in 2021, $26.7M in 2024, $27.3M in 2025 and $28.7M in 2026. 2022 and 2023 use other labels, so look for it there. Treating it as internal would lower revenues and expenses equally. Claude recommends deciding it in the update of all years.
 
 **The Toronto Hydro dividend on the 2021 and 2022 pages.** Both mention the dividend inside investment income, but not who we think pays it. Add that in the update of all years (cbrief-026 Review, follow-up 1).
 

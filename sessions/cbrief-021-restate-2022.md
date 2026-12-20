@@ -1,6 +1,6 @@
 ---
 title: Build the 2022 normalized budget and its page
-status: queued
+status: done
 written: 2026-12-20
 written_at: 4893c20
 depends_on: pbrief-005, approved 2026-12-20
@@ -124,7 +124,130 @@ Correct any sentence in the skill that 2022 shows to be wrong. Don't add a lesso
 
 ## Report
 
-_(added by the session that runs it)_
+_(session "Next cbrief run", Claude Fable 5.2, 2026-12-20)_
+
+**In short:** everything in the brief is done, and every check passed. 2022 has the same four output files as 2023 to 2026, and its own page. No mapping, expected file or other year's figure changed. Nobody has reviewed it yet. There is one question for Henrik, about a page number in a mapping's source.
+
+- **Built:**
+  - **Output:** `output/2022.normalized-budget.csv`, `2022.statement.csv`, `2022.reconciliation.csv` and `2022.by-category.csv`, with the same columns as 2023.
+  - **Page:** `docs/2022-budget-restated.md`, with everything the brief lists.
+  - **Pointers:** `README.md`, `CLAUDE.md` and `notes/known-data-problems.md`. The changes are listed under "Departures" where they go beyond the brief.
+  - **Skill:** the lessons from pbrief-005, the brief's four changes, the lessons from this session, and the years that 2022 adds to existing sentences.
+
+### Checks: the output
+
+| Check | Result |
+|---|---|
+| Working file against the workbook | All 19,714 rows identical: seven labels, amount and row number (`ai-scripts/check_rows.py` and the script's own check) |
+| Rows in the output | 19,714 City rows, each once, then 10 journal rows: 19,724 |
+| Rows classified | 19,714 of 19,714 |
+| Published total | −1,003,351,699.34, unchanged. Summing the workbook's `Open Data` sheet directly gives the same |
+| Balancing entries | J01 adds 975,792,798.53, and Toronto Water then sums to 0.00. J02 adds 13,157,459.61, and Solid Waste Management Services sums to 0.00. J03 adds 14,401,441.32 (7,079,990.12 dividend and 7,321,451.20 capital), and Toronto Parking Authority sums to 0.00 |
+| Published total plus balancing entries | 0.12, within $1 of zero |
+| Split entries | J04 backs out 730,121,230.35 and adds 292,048,492.14 and 438,072,738.21: exactly zero. J05 backs out 92,324,700.00 and adds 91,600,000.00 and 724,700.00: exactly zero |
+| Inter-divisional charges plus recoveries | 312,478,063.64 − 312,478,063.64 = 0.00 |
+| Revenues | 13,943,526,227.41, as in `2022.expected-totals.csv` |
+| Expenses | 11,935,915,395.71, as expected |
+| Operating surplus | 2,007,610,831.70 |
+| Net internal transfers | 2,007,610,831.82, as expected |
+| Every line of the statement | Matches `2022.expected-totals.csv` to the cent |
+| Type, category, offset and flag | Every one matches `2022.expected-classification.csv` |
+| Added labels | Every one is as approved in `2022.added-labels.csv` |
+| Offsets | 605 rows lower revenues and expenses by 824,118,245.69 each: 665,316,539.30 of revenue rows counted as negative expenses, and 158,801,706.39 of expense rows counted as negative revenue. The surplus doesn't change |
+| Rows grouped | 772 revenue rows and 18,402 expense rows, each in one group. None of the 550 transfer rows is in a group |
+| Groups | The eight revenue groups add up to 13,943,526,227.41, and the six expense groups to 11,935,915,395.71 |
+| Each of the City's categories | All 16 reconcile to the cent |
+| Columns | The four files have the same headers as 2023's |
+| A second run | Identical files |
+| Other years | All 16 output files for 2023 to 2026 unchanged, by checksum |
+| Source files | All 329 match `data/MANIFEST.sha256` |
+
+### Checks: against the budget book
+
+Thousands of dollars. All of these match to the nearest thousand.
+
+| Check | Detailed budget | Budget book | PDF page |
+|---|---:|---:|---|
+| Toronto Water's surplus | 975,793 | 975,793 | 99 |
+| Solid Waste's surplus | 13,157 | 13,157 | 99 |
+| Toronto Parking Authority's surplus | 14,401 | 14,401 | 99 |
+| Capital from current: gross, revenue, net | 342,882; 150,000; 192,882 | the same | 101, 103, 99 |
+| Debt charges: gross, revenue, net | 730,121; 82,908; 647,213 | the same | 101, 103, 99 |
+| Non-Program Expenditures: revenue, gross | 207,916; 806,678 | the same | 103, 101 |
+| Non-Program Revenues: revenue, gross | 2,974,302; 250,432 | the same | 103, 101 |
+| Capital & Corporate Financing: revenue, gross | 232,908; 1,094,300 | the same | 103, 101 |
+| Total revenues | 15,228,412 | 14,985,849 + 233,588 of special levies + 8,975 for the Toronto Atmospheric Fund | 103, 99 |
+| Total gross expenditures | 14,225,060 | 13,982,497 + 233,588 + 8,975 | 101 |
+| Each category, without the three fee-funded programs, the levies and the Atmospheric Fund | Every line | Within $1 thousand of the book's table | 106 |
+
+- **Inside Non-Program Revenues, three lines differ from a row:** +25 (tax penalties), −3,670.5 (land transfer tax) and −2,056 (investment income). The program's total matches. The page lists them.
+- **The City's list of corporate reserve draws** comes to $342,197,343, and the six rows that hold them to $342,197,342.96.
+
+### Checks: the page
+
+- **Every figure and quote was checked by script,** after the page was written, against `output/`, the detailed budget and the exact PDF page cited. The last run was after the last change to the page, and after the session was last summarized: 319 claims passed, 165 strings were found on the cited PDF pages, and nothing failed.
+- **Also covered:** 25 quotes of 25 characters or more, 68 row numbers, 41 links and anchors inside the page, and every cited PDF page number.
+- **About 106 numbers weren't tested by a claim.** The script lists them. They are anchors, rule numbers, page numbers, file names and addresses, checked by eye. Two are approximate: "about $7 million" (an inference from 2025 and 2026) and "about 0.9 MB" (868,090 bytes).
+- **The check found one error on the page:** the reserve forecast's development charge figures are on PDF pp. 1 and 2, not p. 1 alone. It is corrected. The check's own assertions were wrong ten times, and were corrected without changing the page.
+- **Links:** the 14 links to the City's PDFs each returned a PDF. Two kinds of link weren't followed, and the page says so:
+  - The Council agenda item's site refuses automated requests (HTTP 403).
+  - The eight links that download the detailed budgets have the repository owner's name in their address. This session doesn't send that to an outside service without being asked. Instead, each linked file was found at that path on `origin/main`. The links have the same form as the 2023 page's.
+
+### What the brief had wrong
+
+Nothing. Every figure and page number in the brief was checked against the PDFs. Smaller notes:
+
+- **Mapping C18's source** cites the conservation authority's notes at "PDF pp. 2 and 10". The figure is on pp. 7, 9, 10 and 11, and not on p. 2. The page cites the right ones. See the question below.
+- **The 2022 book's appendix tables have no note about the Toronto Atmospheric Fund.** Its $9.0M is on the fund's own page (PDF p. 744).
+- **The year-end variance report gives two figures for the COVID-19 support received:** $850.3M (PDF pp. 1 and 2) and $867.4M (PDF pp. 17 and 21). It doesn't explain the difference, and the page says so.
+- **Row 17838's extra $10,000** is the contribution to the Wayfinding reserve.
+- **The book's Parking Authority page** calls the whole $14.4M a capital contribution, and doesn't mention the dividend. The page marks the split of the rest as an inference.
+- **The briefing notes' headers** give only the day and month. The year is from their titles and text.
+
+### Departures
+
+- **The page has a table of eight restricted reserve funds** that give $101.1M to operating budgets, from the reserve forecast. Pbrief-005 didn't make this check, and the skill asks for it. It is a disclosure under "weak points". The draws stay transfers, and no mapping changed.
+- **`notes/known-data-problems.md` has more than the brief's five items.** Also added: the 2022 row of expected COVID-19 support, the revenue rows inside Non-Program Expenditures with Henrik's decision on fines, the revenue rows in Capital & Corporate Financing, the tax penalty row, the parts of the parking tag lines, the "Capital Contribution" pages, the Exhibition Place source for 2022, and a short section on the corporate reserve draws.
+- **`CLAUDE.md` has two more small corrections:** the skill has now been used on 2022, and the explanation pages cite budget notes for 2022 to 2026, not 2024 to 2026.
+- **The GitHub links were checked locally,** as described above.
+
+### For Henrik
+
+1. **Mapping C18's source names a wrong page** (see above). I recommend changing "PDF pp. 2 and 10" to "PDF pp. 7, 9, 10 and 11" in `mappings/2022.classification.csv`. Only the source text would change, and no figure. It needs your approval, because mappings were out of scope.
+2. **Nothing else needs a decision.** Three items are disclosed on the page and left alone:
+   - The eight restricted funds, $101.1M. If all of it were outside money, the surplus would be about 5% higher.
+   - The Housing Secretariat's development charge row, which is $15.0M less than the reserve forecast. Nothing explains it. It is under the 1% line ($20.1M).
+   - The debt servicing row, which is $2.5M less than the forecast. The forecast has the 2021 amount.
+3. **Next:** a review of this brief in a fresh session, then the 2022 spreadsheet.
+4. **A reusable page check** would save most of the work of the check above. Each year's has been written from scratch, and this one is only in the session's scratchpad. I recommend a small brief for a tool in `ai-scripts/`.
+
+### What the skill should learn
+
+All of these are now in the skill.
+
+- **From pbrief-005:** every lesson except the one marked for the next brief. The skill already asked for the version of each document, so only the usual case was added: the notes on the council item are the recommended ones, and the book is the approved one.
+- **From the brief:** fines in Non-Program Expenditures stay revenue; 2022's debt ratio; loan repayments recovered from the City's agencies lower expenses.
+- **From this session:**
+  - Make the list of restricted reserve funds while planning, so that Henrik approves it.
+  - A forecast figure for a program can be the sum of several funds on more than one page. Its labels can be cut short.
+  - The book can give a line of its own to money that the file keeps inside two programs. Add the programs together.
+  - Council's decision gives the date of approval, and can show what an unlabelled row pays for.
+  - A briefing note's header may give only the day and month.
+  - The City's actual interest and principal cover its agencies too, so look for the City's own interest.
+  - Test every link, and say which couldn't be tested. City addresses have the committee's code.
+  - When the page check fails, find out whether the page or the check is wrong.
+  - Quote the City's words exactly, capital letters included.
+  - Read the pages that a mapping's source cites before repeating them.
+  - How to run the PDF tool, and to keep searches narrow.
+- **Corrected sentences:** the years covered by the tax penalty row, the parking tag costs, the Atmospheric Fund, the expected support, the special levies and the fees inside Non-Program Expenditures. The 2021 report's debt schedule lists principal only, like 2023's.
+
+### Usage
+
+- **At the start** (`ai-scripts/session_usage.py this`): 4 replies, 1,669 output tokens, 0 minutes of working time.
+- **At the end:** 103 replies, 267,377 output tokens, 76 minutes of working time. The log runs from 06:25 to 07:41.
+- These are from the session's own log, not a `/usage` reading from Henrik.
+- The session was summarized seven times. The page checks were run again after the last one.
+- No subagents were used. Scripts processed the rows and the PDF text.
 
 ## Review
 

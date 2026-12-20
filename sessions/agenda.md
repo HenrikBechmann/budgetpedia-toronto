@@ -108,10 +108,12 @@ After that, something similar for the audited statements. The `statement_base` c
 - **Structure:** follows the City's spreadsheets, from program to service to activity.
 - **Outputs:** follows Henrik's own taxonomy of basic services, support services, administration services and corporate accounts. The groups under each are in [the 2021 model](../notes/2026-12-18-integrated-budget-model.md).
 
-Claude's notes, not decided:
+Agreed (Henrik, 2026-12-20):
 - Internal charges cancel for the whole City, but not inside one program or function. These views need a line for them.
 - Most tax revenue is in the corporate accounts, so a program has a net cost paid from general revenue, not a surplus.
 - Both views should use the same classified rows as the inputs statement, so that all three have the same totals.
+
+Still to decide: whether the outputs view assigns whole programs to the taxonomy, or services. Claude suggests services, because some programs do more than one kind of work.
 
 **What each step needs** (Claude's notes, 2026-12-19):
 

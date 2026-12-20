@@ -122,7 +122,32 @@ The planner looked at these briefly on 2026-12-20. They are leads, not findings,
 
 **Downloading the missing 2022 documents: approved by Henrik, 2026-12-20,** in the Budgetpedia Agenda session. It covers the reserve draws list, the reserve forecast, the parking tags note, and the budget notes of programs with large unexplained rows, from the City's public website.
 
-_(Henrik's decisions on the proposed mappings, with the date)_
+**The 2022 mappings: approved by Henrik, 2026-12-20,** in the Budgetpedia Agenda session: all 11 as recommended in the Report ("agreed to all 11").
+
+| # | Question | Decision |
+|---|---|---|
+| 1 | Row 18719, $1,399.1M (C23, R22) | Its own line, "Expected COVID-19 support", with no split |
+| 2 | Debt (J04) | 60% principal, 40% interest, an estimate |
+| 3 | Row 2088, $137,500 (C24, new) | A transfer, like other debt principal |
+| 4 | Row 18262, $3.1M (C25, new) | Lowers expenses. The payers are an inference |
+| 5 | Row 18699, $1.45M of fines | Stays revenue |
+| 6 | Row 18260, $5.6M (C07) | Lowers expenses, disclosed as unexplained |
+| 7 | Rows 18255, 18257, 18259 and 18261, $5.7M together | Stay revenue, disclosed |
+| 8 | Shelter rent, row 9651, $89.7M (E12) | Outsourcing |
+| 9 | Public Health rent, row 14961, $5.6M | Stays in direct service costs |
+| 10 | The Parking Authority's remaining surplus, $7.3M (J03) | To capital |
+| 11 | The two reserve forecast figures | Follow the detailed budget, and disclose the difference |
+
+**What the planner's check added**
+
+- **Question 11, debt servicing:** Appendix 3 (PDF p. 1) has $20,200,856 and $9,595,322 of development charges for debt servicing, which add up to row 18254. The forecast has the 2021 file's amount. The Housing Secretariat's $15.0M difference is still unexplained.
+- **Question 7, row 18255** ("Contribution From Current") is probably the City's own money. The 12 rows with these labels differ by only $2,834.52 in total. It stays revenue, as in the approved years.
+
+**The approved files** are `mappings/2022.*.csv`, without `.proposed`. No amount or rule differs from the proposals. Eleven reasons were reworded, only to record the decisions.
+
+**How they were checked:** the planner worked out the expected totals with its own code, which also reproduces the approved files for 2023 to 2026. `scripts/normalize_year.py 2022`, run in a scratch copy, passed every check and matched every line. The balance is $0.12.
+
+The output is built by [cbrief-021](cbrief-021-restate-2022.md), which also adds the Report's lessons to the skill.
 
 ## Report
 

@@ -16,13 +16,11 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2025 | Reviewed | Revision 1 published |
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
-| 2022 | [pbrief-005](pbrief-005-plan-2022.md) is finished, and its mappings wait for Henrik | – |
+| 2022 | Mappings approved 2026-12-20. [cbrief-021](cbrief-021-restate-2022.md) is queued | – |
 | 2020 and 2021 | Not planned yet | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Waiting for Henrik:** the 11 questions in the [pbrief-005 Report](pbrief-005-plan-2022.md). The planner recomputed the proposals from the City's file with separate code on 2026-12-20. All 60 rules, every statement line and the $0.12 balance agree. On question 11, the City's list of corporate reserve draws (Appendix 3, PDF p. 1) has $20,200,856 and $9,595,322 of development charges, which add up to row 18254. So the reserve forecast's $32,341 thousand was out of date.
-
-**Next to run:** the coding brief for 2022, once Henrik approves the mappings. Include the Rules sheet when the spreadsheet is built. Then 2021, 2020 and 2019.
+**Next to run:** [cbrief-021](cbrief-021-restate-2022.md), which builds 2022. Henrik approved its mappings on 2026-12-20. Then a review in a fresh session, and a brief for the 2022 spreadsheet, with the Rules sheet. Then plan 2021, 2020 and 2019.
 
 **Documents for 2019** (collected 2026-12-20). 32 budget documents are in `data/budget notes/`, and the 2019 and 2018 annual financial reports are in `data/financial reports/`. They are in `data/MANIFEST.sha256`. For whoever plans 2019:
 

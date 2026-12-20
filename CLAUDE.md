@@ -88,6 +88,8 @@ Changes to dollar amounts, or added rows, go in a separate adjustments file so t
 | `statscan/` | 4 Statistics Canada tables, as downloaded: the yearly price index, the current population table, and two archived population tables for the years before 2001. Each file name has the table's release date and number. New releases come out in January | Yes |
 | `capital budget variances/`, `reserve reports/` | Empty so far | – |
 
+When the City publishes more than one version of a report for a year, get the year-end one (to December 31). Keep a part-year report only if it says something needed that the year-end one doesn't (Henrik, 2026-12-20).
+
 File names start with the year. All the PDFs have extractable text, so they don't need OCR.
 
 `data/MANIFEST.sha256` has a checksum for every workbook, PDF and Statistics Canada table. Run these from the project root:

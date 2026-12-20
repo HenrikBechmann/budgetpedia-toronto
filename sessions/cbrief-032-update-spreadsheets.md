@@ -36,6 +36,8 @@ From pbrief-009, Part 3, brief B, and the agenda:
 5. **A Rules sheet for 2023 to 2026,** which don't have one.
 6. **Google's rounding of downloaded figures.** Find a formula, or a way of writing the figure, that Google exports exactly. You can't test Google's export from here, so say in the Report exactly what the planner should check after uploading, and on which cells. Check our own .ods files in every year as before.
 
+7. **Compare group totals to the cent** (from cbrief-031's Report). `output/` is now rounded to the cent, but `group_rows()` in `scripts/export_products.py` (about lines 338–341) compares the group totals exactly with the unrounded `expected_amount` in `mappings/{year}.groups.csv`. It will stop for the groups that hold the four rounded rows in 2019–2021. Compare to the cent, and look for any other exact comparison of `output/` amounts with the mappings.
+
 Show each of the two new stops working with a break test, as cbrief-029 did, and put the results in the Report.
 
 ### Part 2: the words

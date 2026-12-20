@@ -49,6 +49,10 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [cbrief-030](cbrief-030-update-tools.md) | The page checker skips secure.toronto.ca | queued (runs alongside cbrief-031) |
+| [cbrief-031](cbrief-031-update-mappings-output.md) | The update of all years: mappings and output | queued (runs alongside cbrief-030) |
+| [cbrief-032](cbrief-032-update-spreadsheets.md) | The update of all years: scripts and spreadsheets | waiting (on cbrief-031; runs alongside cbrief-033) |
+| [cbrief-033](cbrief-033-update-pages.md) | The update of all years: the pages, and the plan for the joint review | waiting (on cbrief-030 and cbrief-031; runs alongside cbrief-032) |
 
 ## Done
 
@@ -91,4 +95,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-027](cbrief-027-spreadsheet-2020.md) | Apply the 2020 review's follow-ups, then build the 2020 spreadsheet | 2026-12-20, reviewed 2026-12-20 with follow-ups |
 | [cbrief-028](cbrief-028-restate-2019.md) | Build the 2019 normalized budget and its page | 2026-12-20, reviewed 2026-12-20 (two sentences to correct) |
 | [cbrief-029](cbrief-029-spreadsheet-2019.md) | Build the 2019 spreadsheet | 2026-12-20, reviewed 2026-12-20 with follow-ups |
-| [pbrief-009](pbrief-009-plan-update-all-years.md) | Plan the update of all years | 2026-12-20, waiting for Henrik's decisions |
+| [pbrief-009](pbrief-009-plan-update-all-years.md) | Plan the update of all years | 2026-12-20, approved by Henrik 2026-12-20 (briefs run in pairs) |

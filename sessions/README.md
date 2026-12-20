@@ -49,7 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| – | Nothing queued | – |
+| [pbrief-009](pbrief-009-plan-update-all-years.md) | Plan the update of all years | queued |
 
 ## Done
 

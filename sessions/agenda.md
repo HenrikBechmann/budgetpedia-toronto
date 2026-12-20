@@ -23,7 +23,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Next:** review [cbrief-028](cbrief-028-restate-2019.md) in a fresh session. Then the 2019 spreadsheet brief. cbrief-028 updated the Status lines in `README.md` and `CLAUDE.md`, and the two lessons from the cbrief-027 review are in the skill.
 
-**To ask Henrik (cbrief-028, question 1):** the reason text of rule C01 in `mappings/2019.classification.csv` says the Public Realm draws are "Transportation 27,861, Parks 1,458". The reserve forecast puts 1,950 on the Parks operating line of XR1410, and 1,458 on Transportation's capital line (`2019.Briefing Note 2 Appendices Reserves and Reserve Funds Balance Forecast`, PDF p. 20). The $29.8M on the page is right. Claude recommends correcting the text. No figure changes.
+**Decided (cbrief-028, question 1):** the C01 reason now says "Parks 1,950", not "Parks 1,458" (Henrik, 2026-12-20). Only the text changed, in `mappings/2019.classification.csv` and `output/2019.reconciliation.csv`.
 
 **Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
 

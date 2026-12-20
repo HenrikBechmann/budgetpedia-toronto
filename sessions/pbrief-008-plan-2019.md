@@ -534,3 +534,5 @@ Done on 2026-12-20, before Henrik's approval. Nothing here approves the mappings
 - **`Cont - Local Boards` is in six years:** 2019 ($27.7M), 2020 ($29.0M), 2021 ($30.1M), 2024 ($26.7M), 2025 ($27.3M) and 2026 ($28.7M). 2022 and 2023 use other labels, so the same money has to be found there first. Decide it for all years together.
 - **The workbook is current.** The City's file, downloaded later the same day, is identical to ours.
 - **Not checked again:** the page references, which the planning session checked by script.
+
+**Correction after the build** (Henrik, 2026-12-20). cbrief-028 found that the C01 reason said "Parks 1,458" for the Public Realm fund. The forecast's Parks operating draw is 1,950 (PDF p. 20), and 1,458 is Transportation's capital draw. Henrik approved correcting the text in `mappings/2019.classification.csv`. Only the text changed. The rebuild changed only that word, there and in `output/2019.reconciliation.csv`.

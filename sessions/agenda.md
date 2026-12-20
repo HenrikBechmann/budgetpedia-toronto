@@ -19,7 +19,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2022 | [pbrief-005](pbrief-005-plan-2022.md) is queued | – |
 | 2019–2021 | Not planned yet | – |
 
-**Waiting for Henrik:** whether the 2022 session may download the missing 2022 documents from the City's site (reserve draws, reserve forecast, parking tags and some programs' budget notes).
+**Waiting for Henrik:** nothing. Henrik agreed on 2026-12-20 that the 2022 session may download the missing 2022 documents. Afterwards, upload them to Drive, and update the file counts in `CLAUDE.md`.
 
 **Next to run:** [pbrief-005](pbrief-005-plan-2022.md), the 2022 plan. It also adds the four skill lessons from cbrief-020, and checks what the planner changed after that review. Then 2021, 2020 and 2019.
 

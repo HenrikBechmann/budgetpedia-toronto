@@ -77,7 +77,7 @@ The planner looked at these briefly on 2026-12-20. They are leads, not findings,
 - **Exhibition Place pairs:** $3,801,300 (rows 18543 and 3313) and $969,110 (rows 18548 and 3331). Leave them as published, and disclose them, as in the other years.
 - **Large moves from 2023 to explain:** federal support ($287.6M, from $915.5M), recoveries (C07), the special taxes (C13 and C14) and interest on E03 before the debt split.
 
-**Missing documents.** There are no 2022 budget notes in `data/`. For 2023, three kinds settled most of the open corporate rows: the staff report's appendix on corporate reserve draws, the reserve forecast, and the note on parking tags. Find the 2022 versions on the City's site. Look on the Budget Committee's pages and the Executive Committee's, not only Council's. Also look for the budget notes of the programs with large unexplained rows. List each address and what it would settle. **Don't download them unless the Approval section below says that Henrik has agreed.**
+**Missing documents.** There are no 2022 budget notes in `data/`. For 2023, three kinds settled most of the open corporate rows: the staff report's appendix on corporate reserve draws, the reserve forecast, and the note on parking tags. Find the 2022 versions on the City's site. Look on the Budget Committee's pages and the Executive Committee's, not only Council's. Also look for the budget notes of the programs with large unexplained rows. List each address and what it settles. **Henrik has agreed to the download (2026-12-20).** Save them in `data/budget notes/`, named like the 2023 files there, with the number from the toronto.ca address. Confirm from its first page that each one is for 2022, and say whether it describes the proposed or the approved budget. Then rebuild `data/MANIFEST.sha256` with the command in `CLAUDE.md`, and check that only new lines were added. Use only public pages, and don't ask the City for anything. If a document can't be found, say where you looked.
 
 **Known limits**
 - `scripts/export_summaries.py` hasn't been tried on 2022. Try it in a scratch copy if it helps. If it stops, read the tables from the PDF, and don't fix the script here.
@@ -89,6 +89,7 @@ The planner looked at these briefly on 2026-12-20. They are leads, not findings,
 
 **Deliverable**
 - The skill, with the four lessons.
+- The 2022 documents in `data/budget notes/`, and the updated `data/MANIFEST.sha256`.
 - `mappings/2022.journal-entries.proposed.csv`
 - `mappings/2022.classification.proposed.csv`
 - `mappings/2022.groups.proposed.csv`
@@ -97,12 +98,12 @@ The planner looked at these briefly on 2026-12-20. They are leads, not findings,
   - the short statement for 2022, in $ millions, marked as proposed, beside 2023's
   - every check from step 6, with its numbers, including any that fail
   - each 2023 rule as reused, changed, dropped or new, with rows and dollars for both years
-  - the missing documents, with addresses
+  - the documents found, with addresses and what each one settled, and any not found
   - the open questions, each with a recommendation
   - what the skill should learn
 
 **Out of scope**
-- Editing `scripts/`, `CLAUDE.md`, or anything in `data/`, `working/` or `output/`. The one exception is saving downloaded documents, if Henrik has agreed.
+- Editing `scripts/`, `CLAUDE.md`, or anything in `data/`, `working/` or `output/`. The one exception is saving the 2022 documents and their checksums.
 - The approved mappings. If 2022 shows that one of them may be wrong, report it.
 - The expected-totals and added-labels files, the explanation page and the spreadsheet. They follow Henrik's approval.
 - The 2021 mappings. Use 2021 only to compare.
@@ -119,7 +120,9 @@ The planner looked at these briefly on 2026-12-20. They are leads, not findings,
 
 ## Approval
 
-_(Henrik's decisions, with the date. Downloading the missing documents: not decided yet)_
+**Downloading the missing 2022 documents: approved by Henrik, 2026-12-20,** in the Budgetpedia Agenda session. It covers the reserve draws list, the reserve forecast, the parking tags note, and the budget notes of programs with large unexplained rows, from the City's public website.
+
+_(Henrik's decisions on the proposed mappings, with the date)_
 
 ## Report
 

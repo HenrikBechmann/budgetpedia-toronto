@@ -213,7 +213,7 @@ Nothing. Every figure and page number in the brief was checked against the PDFs.
 
 ### For Henrik
 
-1. **Mapping C18's source names a wrong page** (see above). I recommend changing "PDF pp. 2 and 10" to "PDF pp. 7, 9, 10 and 11" in `mappings/2022.classification.csv`. Only the source text would change, and no figure. It needs your approval, because mappings were out of scope.
+1. **Mapping C18's source names a wrong page** (see above). I recommend changing "PDF pp. 2 and 10" to "PDF pp. 7, 9, 10 and 11" in `mappings/2022.classification.csv`. Only the source text would change, and no figure. It needs your approval, because mappings were out of scope. **Settled (Henrik, 2026-12-20):** the planner changed it to "PDF pp. 7 and 10" and rebuilt 2022. Only that source text changed, in the mapping and in `output/2022.reconciliation.csv`.
 2. **Nothing else needs a decision.** Three items are disclosed on the page and left alone:
    - The eight restricted funds, $101.1M. If all of it were outside money, the surplus would be about 5% higher.
    - The Housing Secretariat's development charge row, which is $15.0M less than the reserve forecast. Nothing explains it. It is under the 1% line ($20.1M).

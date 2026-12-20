@@ -22,8 +22,6 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Next to run:** the review of [cbrief-021](cbrief-021-restate-2022.md) (2022), in a fresh session. The planner checked the build on 2026-12-20: every City row is unchanged, and all 25 expected lines match. Then a brief for the 2022 spreadsheet, with the Rules sheet. Then plan 2021, 2020 and 2019.
 
-**Waiting for Henrik:** the source for mapping C18 in `mappings/2022.classification.csv` cites PDF pp. 2 and 10 of the conservation authority's budget notes. Page 10 is right. Page 2 doesn't show the figure, but page 7 does. Claude recommends changing "2" to "7". No figure would change.
-
 **A page-check tool** (suggested by the cbrief-021 session, 2026-12-20). The script that checks a page's figures and quotes has been written from scratch each year. Claude suggests a small brief for a reusable one in `ai-scripts/`, before 2021 is built.
 
 **Approved budget notes for 2022** (collected 2026-12-20). `data/budget notes/` now has the approved versions of the six 2022 program notes, next to the staff versions. Operating totals are the same for five. Shelter's approved budget is $1,252.753 million gross, and staff recommended $1,252.569 million (PDF p. 11 in both). The 2022 review should check whether the 2022 page can cite the approved versions.

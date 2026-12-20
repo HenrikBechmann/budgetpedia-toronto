@@ -1,6 +1,6 @@
 ---
 title: Propose the 2021 mappings
-status: queued
+status: done
 written: 2026-12-20
 depends_on: none
 ---
@@ -158,10 +158,275 @@ _(Henrik's decision on each proposal, with the date)_
 
 ## Report
 
-- **Model and usage:**
+**Status:** proposed on 2026-12-20. Nothing is approved. The planner checks this first, then Henrik decides.
+
+**In short:** the 2022 and 2024 rules work for 2021 with few changes. Every real row has one type, and every row that isn't a transfer has one group. The proposed operating surplus is **$1,963.8 million**, beside $2,007.6 million for 2022. One check fails: internal charges and recoveries differ by $1.17 million. The difference is in the City's budget, and it's disclosed rather than forced to zero.
+
+- **Model and usage:** Claude Opus 5.5 (`claude-opus-5-5`). 17 min of working time, 37 replies and about 76,000 output tokens, read just before the commit. pbrief-005 took 48 minutes, 99 replies and about 178,000, with side jobs. No `/usage` reading was taken.
 - **Produced:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+  - [2021.journal-entries.proposed.csv](../mappings/2021.journal-entries.proposed.csv): 2 entries, 6 lines
+  - [2021.classification.proposed.csv](../mappings/2021.classification.proposed.csv): 26 rules
+  - [2021.groups.proposed.csv](../mappings/2021.groups.proposed.csv): 34 rules
+
+### Proposed statement for 2021, beside 2022
+
+In $ millions. **Proposed, pro forma and partly estimated.** Both years start from City of Toronto budgets. 2022 is the approved version, with its balancing entries (J01 to J03).
+
+| Line | 2021 proposed | 2022 approved |
+|---|---:|---:|
+| Property tax | 4,652.6 | 4,873.8 |
+| Provincial support | 2,420.6 | 2,498.2 |
+| User fees and licences | 1,540.2 | 1,889.5 |
+| Expected COVID-19 support | 1,519.0 | 1,399.1 |
+| Sale of water | 1,322.1 | 1,354.2 |
+| All other revenue | 717.8 | 697.2 |
+| Land transfer tax | 694.0 | 944.0 |
+| Federal support | 288.4 | 287.6 |
+| **Revenues** | **13,154.7** | **13,943.5** |
+| Direct service costs | 7,140.2 | 7,507.8 |
+| Outsourcing | 2,076.7 | 2,356.9 |
+| Grants and transfers | 1,811.9 | 1,924.8 |
+| Debt interest (estimate) | 293.4 | 292.0 |
+| Internal charges that don't cancel | −1.2 | 0.0 |
+| Offsets | −130.0 | −145.7 |
+| **Expenses** | **11,190.9** | **11,935.9** |
+| **Operating surplus** | **1,963.8** | **2,007.6** |
+| *Where it goes:* to reserves | 1,569.5 | 679.1 |
+| To capital | 349.5 | 1,344.0 |
+| Debt principal (estimate) | 440.1 | 438.2 |
+| From reserves | −381.1 | −453.7 |
+| Parking Authority dividend, from earlier earnings | −12.0 | 0.0 |
+| Parking Authority deficit, covered from earlier earnings | −2.2 | – |
+| **Total** | **1,963.8** | **2,007.6** |
+
+To the cent, 2021 is: revenues 13,154,737,148.71, expenses 11,190,938,572.29, surplus 1,963,798,576.42.
+
+**Toronto Water and Solid Waste, both ways.** The surplus is the same either way.
+
+| $ millions | 2021, as the City labels it (proposed) | 2021, treated like 2022 | 2022 |
+|---|---:|---:|---:|
+| To reserves | 1,569.5 | 605.8 | 679.1 |
+| To capital | 349.5 | 1,313.2 | 1,344.0 |
+
+The proposal follows the City's label, with a note. The planner passed on Henrik's words on this: "I'd follow what the city does, with a note". The City's documents use both names. The budget book calls each one a "Capital Contribution" (`2021-budget-public-book.pdf`, PDF pp. 325, 332, 394 and 399). The reserve forecast lists both as operating contributions to reserve funds, 946,096 and 17,137 thousand (`backgroundfile-163787`, PDF pp. 13 and 35).
+
+### Checks
+
+| Check (skill step 6) | Result | Numbers |
+|---|---|---|
+| Working file against the workbook | Pass | 20,816 of 20,816 rows |
+| Every real row has one type | Pass | 17,127 real rows, 0 unmatched. The 3,689 fillers are separate, and add up to 0.00 |
+| Every row that isn't a transfer has one group, and no transfer has one | Pass | 670 revenue and 15,998 expense rows grouped, counting the journal lines; 465 transfer rows have none |
+| Every rule matches at least one row | Pass | 26 of 26, and 34 of 34 |
+| Published totals | Pass | 14,205,052,319.42 on each side |
+| Balance before and after the mappings | Pass | −0.00003 both times |
+| Each journal entry adds up to zero | Pass | J04 0.00, J05 0.00 |
+| Rate-supported programs balance as published | Pass | Water 0.00, Solid Waste 0.13, Parking Authority 0.00 |
+| Surplus equals the net transfers | Pass | 1,963,798,576.42 each |
+| **Inter-divisional charges cancel** | **Fail** | Recoveries 163,575,636.45 (295 rows), charges 162,402,453.45 (876 rows), difference −1,173,183.00 |
+| Offsets move amounts without changing the surplus | Pass | 546 rows: 485,946,852.08 from revenue to expense, 169,044,836.39 from expense to revenue |
+| Each City category splits fully into revenue, expense and transfer | Pass | 14 categories |
+| Corporate programs against the budget book (PDF pp. 101, 103, 105) | Pass | Gross and revenue agree for all four, in $ thousands |
+| Total against the budget book | Pass | 13,051,514 + 17,137 + 946,512 + 40,699 + 141,290 + 7,900 = 14,205,052 thousand |
+| **Categories against the book** (PDF p. 108) | **Partly** | Most agree. Three differences, below |
+| The same code reproduces 2022's approved statement | Pass | Every line, to the cent |
+| `compare_rules.py 2021` on the proposed files | One message | "3,689 rows have no rule, 0.00": the fillers |
+| Quotes and figures in the reasons | Pass | Each quote found on its cited page. Sums and other years' figures checked by eye |
+
+**The failed check.** The label on each recovery names the division that pays. For every payer except Solid Waste, what others recover equals what it is charged, within $2. Solid Waste is charged 34,350,126.80, but others recover 35,523,307.46 from it. Its own budget notes show the same 34,350 thousand (`2021.Solid Waste Management Services.96e1-SWM-2021-Public-Book.pdf`, PDF p. 23). *Inference:* its administration charge is too low. It is $4.0M in 2021, against $5.3M in 2020 and $5.1M in 2022.
+
+**Category differences from the book**
+- Service and rent: the book is 2,500 thousand higher.
+- Other expenditures, with internal charges: the book is 2,000 thousand lower. With the line above, the book's total is 500 thousand higher. *Inference:* a late Council change.
+- User fees and other revenue are split differently, but their total is the same.
+
+**Shares with no clear purpose**
+- Outsourcing: 14.7% is labelled only `Other Expenses` ($305.8M). With three other general labels it is 23.7%.
+- User fees: $848.5M is labelled only `Fees, Svc Charges`.
+- All other revenue: about 11% is sundry or "other" contributions.
+
+### Each borrowed rule
+
+Amounts are in dollars with the City's signs: expenses positive, revenues negative. "Reused" includes rules where only the label's spelling or the row number changed.
+
+**Journal entries**
+
+| Entry | Status | 2021 | 2022 |
+|---|---|---|---|
+| J01 to J03, the rate programs' missing contributions | Dropped | Not needed. The file already includes them | Added |
+| J04, debt split | Reused, estimate | 733,486,430.35, at 40% interest | 730,121,230.35, at 40% interest |
+| J05, gas tax inside a reserve draw | Reused | 92,324,700.20, of which 91,600,000 is gas tax | 92,324,700.00, with the same gas tax |
+
+**Classification rules**
+
+| Rule | What it covers | Status | Rows 2021 | 2021 | Rows 2022 | 2022 |
+|---|---|---|---:|---:|---:|---:|
+| C23 | Expected COVID-19 support | Changed: the flag now says partly secured | 1 | −1,518,974,996.50 | 1 | −1,399,071,000.00 |
+| C17 | Development charges | Reused | 5 | −51,973,460.09 | 5 | −65,718,806.87 |
+| C19 | Planning Act contributions | Reused | 9 | −2,116,927.75 | 13 | −1,596,531.73 |
+| C01 | Contributions from reserves | Reused | 110 | −472,686,482.00 | 137 | −545,287,369.05 |
+| C02 | Contributions to reserves | Reused | 274 | 148,957,433.96 | 315 | 155,187,617.68 |
+| C03 | Contributions to reserves | Reused | 1 | 1,000,000.00 | 1 | 1,000,000.00 |
+| C04 | Contributions to reserves | Reused | 69 | 1,419,537,813.20 | 80 | 522,869,613.95 |
+| C05 | To capital | Reused | 6 | 349,534,953.29 | 8 | 347,759,021.69 |
+| C20 | Recoveries from capital | Reused | 120 | −192,354,355.98 | 148 | −207,187,850.33 |
+| C06 | Inter-divisional | Changed: lists the sub-category's 19 labels | 295 | −163,575,636.45 | 308 | −312,478,063.64 |
+| C07 | Recoveries | Reused | 72 | −70,096,888.66 | 81 | −79,791,288.94 |
+| C08 | Recoveries | Reused | 30 | −40,027,553.03 | 33 | −40,833,626.43 |
+| C25 | Recoveries | Reused | 1 | −3,076,866.00 | 1 | −3,076,866.00 |
+| C09 | Discounts received | Reused | 9 | −691,684.96 | 15 | −691,684.96 |
+| C10 | User fees | Reused | 1 | 75,371,017.00 | 1 | 75,371,017.00 |
+| C11 | User fees | Reused | 2 | 516,884.44 | 2 | 516,884.44 |
+| C12 | Parking Authority dividend | Changed: no payment in the year to match it | 1 | −12,000,000.00 | 1 | −7,079,990.12 |
+| C26 | Parking Authority earlier earnings | New: the Parking Authority's deficit cover | 1 | −2,237,000.24 | – | – |
+| C13 | Taxation | Reused | 2 | 64,655,913.95 | 2 | 52,183,950.95 |
+| C14 | Taxation | Reused | 1 | 14,478,491.00 | 1 | 16,875,000.00 |
+| C15 | Collection and investment costs | Reused | 10 | 14,022,530.00 | 10 | 13,854,854.00 |
+| C16 | Corporate expenses | Reused | 1 | −5,791,000.00 | 1 | −5,791,000.00 |
+| C18 | Recoveries | Reused | 1 | −5,332,867.00 | 1 | −5,466,159.00 |
+| C22 | Corporate expenses | Reused | 1 | −5,000,000.00 | 1 | −10,000,000.00 |
+| D01 | as published | Reused | 638 | −11,659,116,600.76 | 736 | −12,544,341,595.20 |
+| D02 | as published | Reused | 15,466 | 12,116,977,282.58 | 17,811 | 13,039,304,673.22 |
+| C24 | Debt principal | Dropped: no debt principal outside row 209 | – | – | 1 | 137,500.00 |
+| C21 | Expected federal shelter funding | Dropped: no matching 2021 row. Not used in 2022 either | – | – | – | – |
+
+**Group rules**
+
+| Rule | What it covers | Status | Rows 2021 | 2021 | Rows 2022 | 2022 |
+|---|---|---|---:|---:|---:|---:|
+| E01 | Internal charges | Changed: matches the sub-category, not the category | 1,171 | −1,173,183.00 | 1,402 | 0.00 |
+| E11 | Direct service costs | Reused | 120 | −192,354,355.98 | 148 | −207,187,850.33 |
+| E02 | Offsets | Reused | 115 | −130,016,859.65 | 133 | −145,650,625.33 |
+| E03 | Debt interest | Reused | 3 | 293,394,572.14 | 3 | 292,048,492.14 |
+| E04 | Outsourcing | Reused | 1 | 46,490,000.00 | 1 | 46,514,602.56 |
+| E05 | Grants and transfers | Reused | 2 | 27,200,428.00 | 2 | 27,960,700.00 |
+| E12 | Outsourcing | Reused | 1 | 108,839,016.15 | 1 | 89,741,694.65 |
+| E06 | Direct service costs | Reused | 3,479 | 195,214,598.42 | 3,890 | 205,086,939.61 |
+| E07 | Outsourcing | Reused | 3,496 | 1,921,325,215.82 | 4,102 | 2,220,653,223.54 |
+| E10 | Direct service costs | Reused | 7 | 15,622,080.51 | 11 | 16,952,266.77 |
+| E13 | Direct service costs | Reused | 4 | 12,810,272.02 | 5 | 16,365,213.98 |
+| E08 | Grants and transfers | Reused | 225 | 1,784,663,850.75 | 254 | 1,896,832,984.67 |
+| E09 | Direct service costs | Reused | 7,374 | 7,108,922,937.11 | 8,450 | 7,476,597,753.45 |
+| R22 | Expected COVID-19 support | Reused | 1 | −1,518,974,996.50 | 1 | −1,399,071,000.00 |
+| R01 | All other revenue | Reused | 1 | −10,534,015.00 | 1 | −10,658,500.00 |
+| R02 | Land transfer tax | Reused | 1 | −694,020,547.41 | 1 | −944,020,547.41 |
+| R03 | All other revenue | Reused | 2 | −24,009,929.00 | 2 | −26,391,628.00 |
+| R04 | All other revenue | Reused | 1 | 14,478,491.00 | 1 | 16,875,000.00 |
+| R05 | Property tax | Reused | 3 | −4,717,257,132.00 | 3 | −4,925,975,285.00 |
+| R06 | Property tax | Reused | 2 | 64,655,913.95 | 2 | 52,183,950.95 |
+| R07 | Provincial support | Reused | 82 | −2,329,021,403.80 | 92 | −2,406,638,330.85 |
+| R08 | Provincial support | Reused | 1 | −91,600,000.00 | 1 | −91,600,000.00 |
+| R09 | Federal support | Reused | 30 | −288,350,830.93 | 37 | −287,581,982.32 |
+| R10 | Sale of water | Reused | 4 | −1,322,085,412.11 | 11 | −1,354,168,530.16 |
+| R11 | User fees and licences | Reused | 3 | 75,887,901.44 | 3 | 75,887,901.44 |
+| R12 | User fees and licences | Reused | 305 | −1,616,135,132.51 | 340 | −1,965,374,213.26 |
+| R13 | All other revenue | Reused | 5 | −256,689,657.18 | 5 | −218,628,953.18 |
+| R14 | All other revenue | Reused | 7 | −139,365,142.70 | 7 | −138,697,824.09 |
+| R15 | All other revenue | Reused | 1 | −93,209,060.00 | 1 | −95,379,158.00 |
+| R16 | All other revenue | Reused | 5 | −51,973,460.09 | 5 | −65,718,806.87 |
+| R20 | All other revenue | Reused | 9 | −2,116,927.75 | 13 | −1,596,531.73 |
+| R17 | All other revenue | Reused | 10 | 14,022,530.00 | 10 | 13,854,854.00 |
+| R18 | All other revenue | Reused | 185 | −165,431,126.93 | 223 | −168,303,223.66 |
+| R19 | All other revenue | Reused | 12 | −3,007,211.19 | 13 | −2,523,419.27 |
+| R21 | Federal support | Dropped with C21 | – | – | – | – |
+
+### The leads
+
+**Confirmed as written**
+- Rows, fillers, programs, published totals, and the reconciliation to the budget book.
+- The label counts. `Government Grants` (row 14276, −$6.42M) stays in All other revenue, because the file doesn't name the government.
+- Reserve draws: the four rows equal Appendix 3's 320,386,548 within a dollar. The rest of row 4980 is sick leave (544,600) and police sick pay (180,100). In 2022 that was an inference. For 2021 the reserve forecast shows it (PDF pp. 26 and 27).
+- Debt: row 209 and the 60% share. No principal was found outside the row.
+- Development charges, Planning Act money, hotel tax, waste rebate, Income Credits, tax levy row 4985 (the book's Other Tax line), and the Exhibition Place pair.
+
+**Corrected or explained**
+
+| Lead | Finding |
+|---|---|
+| 230 rows with stray spaces | 165 have spaces at the start or end. The other 65 have double spaces inside the label |
+| Corporate contributions of $177,676,480 | Rows 207, 208, 4940, 4962, and 4942 with 4963 match exactly. Row 4941 is $25,390 more than the seven contributions that fit it. Unexplained, and small |
+| Land transfer tax, $68.7M above the book's net | $67.7M is row 4962, put into reserves. Collection costs explain most of the rest. The book's line is 3,670 above the row, as in 2022 |
+| Parking Authority's $12.0M | Council added it as a one-time special dividend (`EX21.2`, PDF pp. 26 and 49). No Authority row pays it. *Inference:* it comes from earlier earnings |
+| Investment income | Row 4978 is $2.1M **more** than the book's two lines. In 2022 and 2023 it was about $2.1M less. Unexplained |
+| Write-offs, $8.7M above the book | Mostly the levy in row 4952 ($7.7M). $932,000 is left unexplained (962,000 in 2022) |
+| Pay in Non-Program Expenditures | It doesn't match the book's employee liabilities line. Some is probably the police parking unit (*inference*) |
+| COVID-19 support | 60% was secured when the budget was approved. The City received $1,578.3M, more than the $1,519.0M budgeted |
+| Shelter `Rental Of Prop.` | Mostly motel and hotel rooms (*inference*, from a briefing note that projects $103.19M). Outsourcing, as in 2022 |
+
+**Still unexplained, and disclosed in the rules**
+
+| Rows | What | Amount |
+|---|---|---:|
+| 4913 to 4915 | Pay and benefits in Non-Program Expenditures | $131.4M |
+| 4970 | `Fees, Svc Charges` | $19.2M |
+| 4983 | Sundry revenue | $10.5M |
+| 217 | `Cont From Current` in Capital & Corporate Financing | $10.3M |
+| 4960 | `Other Expenses` in Non-Program Revenues | $9.1M |
+| 4946, 4951 | Fees and sundry revenue in Non-Program Expenditures | $5.8M, $5.0M |
+| 210, 211, 214 | Other revenue inside the book's Debt Charges line | $4.2M |
+| 216, 4950, 4982 | `Other Recoveries` in corporate programs | $2.0M |
+
+**Large moves from 2022,** $ millions
+
+| Category | 2021 | 2022 | What the files show |
+|---|---:|---:|---|
+| To reserves | 1,569.5 | 679.1 | The 2022 file leaves out Toronto Water's $946.5M and Solid Waste's $17.1M |
+| Salaries | 4,781.9 | 5,108.6 | $126.2M of the $326.7M is in Non-Program Expenditures, where `Benefits To Be Dist` ($55.3M) also goes to zero |
+| Service and rent | 2,342.0 | 2,632.9 | $114.2M is in Non-Program Expenditures. Shelter and the Housing Secretariat add $47.9M |
+| User fees | −1,624.9 | −1,973.7 | $244.0M is TTC fares, and $26.9M the Parking Authority |
+| Land transfer tax | −694.0 | −944.0 | Exactly $250.0M more in 2022 |
+
+The internal charges also moved, from two sub-categories in 2021 to categories of their own in 2022, and $150M more is charged each way. No other label needs a different group just because it was renamed.
+
+**Leads the skill wouldn't have given me**
+- The filler rows, and that a filler must not count as an unmatched row.
+- That the rate programs' contributions may already be in the file, under a different name.
+- That internal charges may be sub-categories, not categories.
+- The Parking Authority's deficit and the missing payment for its dividend. The skill looks only for a surplus.
+- Using the year-end variance report to test the COVID-19 money.
+- The label pairs file as a source of 2021's spellings.
+
+### Departures from the skill and the brief
+
+- I saw three things on the "don't read" list before the proposals were final: cbrief-023's Brief, to agree on files; the Water and Solid Waste decision, sent by the planner; and the start of pbrief-005's Report, for its format. Only the second affected a proposal (C04).
+- The checks ran from scratch scripts that copy the matching rules in `normalize_year.py`. The script itself hasn't run on 2021, and would stop on the filler rows.
+- `export_summaries.py` was tried on 2021 in a scratch copy and stops with an error: it looks for a "Projection" column heading that the 2021 tables don't have. I read the tables from the PDF.
+- Appendix 3, the staff report and the reserve forecast show what staff recommended, not what Council approved. They're cited for fund names and matching amounts only.
+- Skill step 8, and the expected-totals and added-labels files, are out of scope and weren't done.
+- Some program draws come from funds that hold fees or restricted money, such as building permits and the Public Realm fund. They stay as transfers, because the file's rows don't name the fund. That follows the approved years.
+- Nothing in 2021 shows that an approved mapping is wrong.
+
+### Decisions still needed from Henrik
+
+The proposed files already follow the recommendations.
+
+1. **Toronto Water and Solid Waste, $963.6M.** Keep them as contributions to reserves, with a note? **Recommended: yes,** as the planner passed on. Please confirm it knowing that the budget book itself says "Capital Contribution".
+2. **The Parking Authority's special dividend, $12.0M (row 4981).** Treat it as a transfer from earlier earnings, not as revenue? **Recommended: yes.** No 2021 row pays it. As revenue, it would raise the surplus by 0.6%.
+3. **The Parking Authority's deficit cover, $2.2M (row 14248, new rule C26).** Treat it the same way? **Recommended: yes.** Council said it comes from "prior year retained earnings".
+4. **The internal charges gap, $1.17M.** Show it as its own small line? **Recommended: yes.** The other choice is an adjustment to Solid Waste, which would change the City's figures on an inference.
+5. **Debt split.** 60% principal and 40% interest? **Recommended: yes.** It comes from the 2021 financial report's $438M. Each percentage point is $7.3M. Actual payments in 2021 would give about 37% interest.
+6. **COVID-19 support, $1,519.0M (row 4969).** Keep the line "Expected COVID-19 support", though 60% was already secured? **Recommended: yes,** with a note, so that the years can be compared.
+7. **Row 217, $10.3M, `Cont From Current`.** Leave it as revenue and disclose it? **Recommended: yes,** as in 2022, where it was $1.5M. If it's the City's own money, the surplus is 0.5% too high.
+8. **The smaller decisions from 2022.** Apply them again? **Recommended: yes.** They cover the agencies' loan repayments (C25), shelter rent (E12), the fines and levy in Non-Program Expenditures, the unexplained fees and sundry revenue there (C16, C22), and `Other Recoveries` in the corporate programs (C07).
+
+### What the skill should learn
+
+- **Filler rows:** count and report rows with `0` or nothing in every column, and leave them out of the rules.
+- **Check whether the file already balances before adding entries.** If a rate program nets to zero, its contribution is already there, perhaps under another name. Say how that affects comparisons with other years.
+- **A category in one year can be a sub-category in another.** If a rule on a category matches nothing, look one level down.
+- **When internal charges don't cancel, find the payer.** Compare what others recover from each division with what it is charged. The gap usually has one place.
+- **A rate program can have a deficit.** Look for the row that covers it, and for what the money is.
+- **A dividend needs a matching payment.** If none exists in the year, it comes from earlier earnings. Treat it as a transfer, and ask.
+- **The reserve forecast names the program that draws each fund.** That is stronger evidence than matching totals.
+- **Expected money may be partly secured.** Give the share, and compare it with the year-end report.
+- **Confirm that every rule matches at least one row.** A name copied from a shortened printout matched nothing here, and the totals still balanced.
+- **Compare amounts in cents.** Two amounts in 2021 have tiny fractions of a cent.
+
+**For the coding brief**
+- `normalize_year.py` needs to skip the filler rows and report them.
+- Its classification rules can't match on a sub-category, so C06 lists 19 labels.
+- `compare_rules.py` should also leave out the fillers. Both scripts compare expected amounts exactly, so C04, D02 and E09 hold the unrounded sums.
+- `export_summaries.py` needs a fix for the 2021 table headings.
 
 ## Review
 

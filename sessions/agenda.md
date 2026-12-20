@@ -55,10 +55,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
 ## Questions for Henrik
 
-1. **Second level of the statement.** Henrik wants a design discussion before anything is built. Claude's proposal is to start from the resource allocation layout in [Henrik's 2021 budget model](../notes/2026-12-18-integrated-budget-model.md), with gross, offset and net side by side, and to add the functional and organizational groupings as separate columns later. To settle:
-   - Investment income: Henrik leans towards keeping it in revenue (2026-12-18), with debt interest as its own expense line. Claude agrees. Confirm when the layout is approved.
-   - Kinds of expense and revenue: Henrik has set the groups. The decisions, reasons and weak points are in [the second-level notes](../notes/2026-12-18-statement-second-level.md). The rules that apply them are in [cbrief-005](cbrief-005-statement-second-level-2026.md) and Henrik has approved them, subject to refinement later (2026-12-18). Revenue has seven lines.
-   - The default view is by inputs (Henrik, 2026-12-18). A view by function, such as mobility or health, comes later; see Ideas.
+1. **Second level of the statement: settled (Henrik, 2026-12-20).** The inputs statement needs no level below the groups that it has now. Further levels belong to the dashboard's other views; see "Views for the dashboard" below.
 
 2. **Category names.** Use the names in the 2021 model, with the City's names beside them? Claude suggests yes. Henrik would approve the mapping first.
 
@@ -105,6 +102,16 @@ Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for d
 7. Then consider the dashboard: drilling down, comparisons and trend lines that the user chooses, each shown as graphs and numbers.
 
 After that, something similar for the audited statements. The `statement_base` column is there to keep the two apart.
+
+**Views for the dashboard** (Henrik, 2026-12-20). The inputs statement stays as it is. Two other versions come with the dashboard, and need two or more levels:
+
+- **Structure:** follows the City's spreadsheets, from program to service to activity.
+- **Outputs:** follows Henrik's own taxonomy of basic services, support services, administration services and corporate accounts. The groups under each are in [the 2021 model](../notes/2026-12-18-integrated-budget-model.md).
+
+Claude's notes, not decided:
+- Internal charges cancel for the whole City, but not inside one program or function. These views need a line for them.
+- Most tax revenue is in the corporate accounts, so a program has a net cost paid from general revenue, not a surplus.
+- Both views should use the same classified rows as the inputs statement, so that all three have the same totals.
 
 **What each step needs** (Claude's notes, 2026-12-19):
 

@@ -77,7 +77,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
 
    **Stopping rule, agreed (Henrik, 2026-12-20):** settle or disclose anything that could move a main line or the surplus by 1% or more. Note smaller items and move on. Stop when a review finds nothing above that.
    - Still to do, once pbrief-005 is finished with those files: add the rule to the skill and to the rules in [README.md](README.md).
-   - Claude also suggested always fixing wrong labels, quotes and row counts, whatever their size. Henrik hasn't answered that part.
+   - Always fix wrong labels, quotes and row counts, whatever their size (agreed, Henrik, 2026-12-20).
 
 4. **Terms.** Henrik wants these agreed soon, and has agreed "detailed budget" and "operating surplus" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. The table is published as `output/2026.by-category.csv` (cbrief-005).
 

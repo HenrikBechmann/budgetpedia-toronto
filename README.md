@@ -2,9 +2,9 @@
 
 Budgetpedia Toronto is building a consistent, traceable dataset of the City of Toronto's approved operating budgets, so that journalists, advocates and residents can compare them from year to year.
 
-**Status:** early. The City's spreadsheets have been exported to one CSV per year, and the 2026, 2025, 2024, 2023, 2022 and 2021 budgets have been restated. Separate AI sessions have reviewed all six, and the formatted spreadsheets for 2022 to 2026. The one for 2021 is a draft, not published yet. No separate person has reviewed any of them. There is no combined dataset, and the restated years shouldn't be compared line by line.
+**Status:** early. The City's spreadsheets have been exported to one CSV per year, and the 2020 to 2026 budgets have been restated. Separate AI sessions have reviewed 2021 to 2026, and the formatted spreadsheets for those years. 2020 hasn't been reviewed yet, and has no spreadsheet. No separate person has reviewed any of them. There is no combined dataset, and the restated years shouldn't be compared line by line.
 
-**Start here:** [Toronto's 2026 operating budget, restated](docs/2026-budget-restated.md) explains what was changed, the evidence and the weak points. There are pages like it for [2025](docs/2025-budget-restated.md), [2024](docs/2024-budget-restated.md), [2023](docs/2023-budget-restated.md), [2022](docs/2022-budget-restated.md) and [2021](docs/2021-budget-restated.md).
+**Start here:** [Toronto's 2026 operating budget, restated](docs/2026-budget-restated.md) explains what was changed, the evidence and the weak points. There are pages like it for [2025](docs/2025-budget-restated.md), [2024](docs/2024-budget-restated.md), [2023](docs/2023-budget-restated.md), [2022](docs/2022-budget-restated.md), [2021](docs/2021-budget-restated.md) and [2020](docs/2020-budget-restated.md).
 
 **Formatted spreadsheets,** with the statement, every change and every row:
 
@@ -13,6 +13,7 @@ Budgetpedia Toronto is building a consistent, traceable dataset of the City of T
 - 2024, revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) or [.ods file](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view)
 - 2023, revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/1Qpb_km3P_IEOEDnkyQ7lgQvwIk8f6M40v7vyjbzeAAM/edit) or [.ods file](https://drive.google.com/file/d/14Bwx8CGhM4Y-NZawf2QPoJw_ClEoX14N/view)
 - 2022, revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/1fejxFtVKPNUqYuPnnZbsPfTBYz0f1fLZxDFnApUB5ps/edit) or [.ods file](https://drive.google.com/file/d/1zB1UXEDO_YaG6UMlXCARLYNdmamLoz8a/view)
+- 2021, revision 1: [Google Sheet](https://docs.google.com/spreadsheets/d/1um2TisKeVjcoTNUE5NEfuUIlGs54utF1qa44w78jXic/edit) or [.ods file](https://drive.google.com/file/d/1uZiv-Vrt9cO7TZ0zLYHy0ynjH0y-siyp/view)
 
 ## Why this is needed
 
@@ -55,7 +56,7 @@ The budget books, annual financial reports, council agenda items, budget notes a
 
 ## Using the figures
 
-These are approved budgets, not actual spending. Before comparing years or quoting totals, read [Known problems in the City's budget files](notes/known-data-problems.md). In particular, the spreadsheet totals don't match the totals in the City's budget books. The reason is known for 2021 to 2026, but 2019 and 2020 haven't been checked.
+These are approved budgets, not actual spending. Before comparing years or quoting totals, read [Known problems in the City's budget files](notes/known-data-problems.md). In particular, the spreadsheet totals don't match the totals in the City's budget books. The reason is known for 2020 to 2026, but 2019 hasn't been checked.
 
 ## Licences and credit
 

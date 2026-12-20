@@ -1,6 +1,6 @@
 ---
 title: Build the 2020 normalized budget and its page
-status: queued
+status: done
 written: 2026-12-20
 written_at: d1b4303
 depends_on: pbrief-007, approved 2026-12-20; cbrief-025, done and committed
@@ -119,7 +119,65 @@ Correct any sentence in the skill that 2020 shows to be wrong. Don't add a lesso
 
 ## Report
 
-_(filled in by the session that runs this brief)_
+_(2026-12-20. Finished: the four output files, the page, the pointers and the skill. No script changed.)_
+
+- **Model and usage:** Opus 5.5, no subagents. `session_usage.py this`, just before writing this: 40 replies, new input 5,770, cache written 629,502, cache read 3,392,210, output 73,344, working time 17 min. Henrik wasn't asked for a `/usage` reading. The context was summarized several times, so the checks were run again on the finished files. Results from earlier in the session are marked.
+
+- **Built:**
+  - `output/2020.*.csv`, four files, and [the 2020 page](../docs/2020-budget-restated.md).
+  - `mappings/category-names.2019-2026.csv`: the City's category names, with the number of rows in each year. It's for planning. No script reads it.
+  - Pointers in `README.md`, `CLAUDE.md` and `notes/known-data-problems.md`, and the lessons in `SKILL.md`.
+  - Beyond the brief: the agenda's list for this moment. `README.md` and `CLAUDE.md` now say that the 2021 spreadsheet is published, with its links. The skill has the cbrief-025 review's lesson on words like "all" and "only".
+
+- **Result, $ millions:** revenues 12,447.0, expenses 10,625.7, operating surplus 1,821.3. $76.9M of the revenue is federal refugee shelter money that the City had requested. The budget documents don't say that it was confirmed. Without it, the surplus is 1,744.4.
+
+- **Check results:**
+
+  | Check | Result |
+  |---|---|
+  | Working file against the workbook | 17,779 of 17,779 rows identical (`check_rows.py`) |
+  | Rows classified | 17,779 of 17,779, once each, plus 9 journal rows (17,788 in the output). No filler rows |
+  | Published total, and final balance | Both zero within a cent. The two sides are 13,672,454,065.39 each |
+  | Split entries J03, J04 and J05 | Each exactly zero |
+  | Rate-supported programs | Toronto Water, Solid Waste and the Parking Authority come to 0.00, 0.12 and −0.12 dollars as published. No balancing entry is needed |
+  | Inter-divisional | −$286,975.58. With the "current" rows, −$1,161,032.56. Shown as its own line |
+  | Expected totals, classification and labels | All match, including 29 classification rules and 34 group rules |
+  | Budget book: contributions for capital | Toronto Water 921,210 and Solid Waste 18,800 thousand, both match (PDF pp. 347 and 308) |
+  | Budget book: capital from current and debt charges | 340,220 and 666,665 thousand gross, both match (PDF p. 104) |
+  | Corporate programs, gross | 1,026,797, 541,696 and 114,265 thousand, all match (PDF p. 104) |
+  | Corporate programs, revenue | 71,023, 188,047 and 1,601,665 thousand, all match (PDF p. 106). Inside the last one, the land transfer tax is 3.7M lower than the book's line and investment income is 2.0M higher |
+  | Total revenues | 13,534,664 + 132,160 of special levies + 5,630 for the Toronto Atmospheric Fund = 13,672,454 thousand, matches (PDF pp. 102, 104 and 625) |
+  | Categories against the book (PDF p. 109) | Salaries and benefits are 12.2M higher in the book, and service and rent 12.2M lower. The total is the same. On the page |
+  | Offsets | 562 rows. They change revenues and expenses equally |
+  | Rows grouped | 662 revenue and 16,630 expense rows, once each, and no transfers. The groups add up |
+  | The City's categories | All 17 reconcile to the cent |
+  | Large corporate rows | Each one that the files don't explain is on the page |
+  | Other years | All 24 output files for 2021 to 2026 are identical to before |
+  | Source files | All 329 checksums in `data/MANIFEST.sha256` match |
+
+- **`compare_rules.py 2020 2021`:** "Problems: none". Every rule gives its expected rows and amount. The differences between the years are explained:
+  - Only in 2020: C30 (the Parking Authority's surplus row), C31 (the requested shelter money) and E15 (row 10217). Only in 2021: C23 (COVID-19 support), C26 (the Parking Authority's deficit) and E12 (shelter rentals).
+  - Larger in 2020: transit and other fees, 2,583.4M against 1,616.1M, and the hotel tax, 70.6M against 24.0M. Both are from before the pandemic. Capital recoveries are 278.8M against 192.4M, mostly row 10217. The parking dividend is 54.7M against 12.0M.
+
+- **`check_page.py 2020 --web`:** 407 passed, 0 failed, 364 not checked (317 figures; the rest are page references, quotes, rows and one web address).
+  - An earlier run had three failures: one wrong page number (921,210 is on PDF p. 347, not p. 344), and two sentences that the script misread. The sentences were reworded.
+  - **Figures:** a separate script recomputed 210 page figures from `output/`, and all match. Another looked for 70 figures and quotes on the cited PDF pages and found 66. I confirmed the other four by reading the pages. The rest are repeats or sums, checked by eye.
+  - **Links** (earlier in the session): 68 City PDF links and the four workbook downloads opened, with the same sizes as our copies. The council agenda page refuses automated requests (403), so someone should open it by hand.
+  - One mistake was found only by reading: the first draft said that Shelter's revenue came in lower. The variance report says that it was $65.9M over budget (PDF p. 27). It's fixed, and the lesson is in the skill.
+
+- **What I'd correct in the brief:**
+  - It asks for a table of other negative labels among the expenses. There is only one, `Income Credits`, so the page has a paragraph instead.
+  - The budget book gives February 20 as the approval date (PDF p. 93). Council's decision says February 19, and the page uses that. The water and waste budgets were approved earlier, on December 17, 2019.
+  - Row 10217 is $52 thousand more than the 78,011 thousand in the program's budget notes.
+
+- **What the skill learned:** the ten lessons from pbrief-007, each in its step, plus 2020's debt ratio and special levies, and the lesson on reading the whole sentence around a quote. One sentence that 2020 shows to be wrong was corrected: in a year that already balances, the budget book doesn't always leave out what the rate-supported programs put aside for capital.
+
+- **For the reviewer to look at first:** $79.1M of restricted reserve draws in the forecast couldn't be matched to rows. It's above 1% of the surplus, so the page discloses it. Also row 10217 (E15), the $76.9M, and the $6.5M of row 5129 that is left after the casino money, which is an inference.
+
+- **Question for Henrik, not urgent:**
+  - **Exhibition Place's $969,110 grant, for all years together.** The 2020 notes say that it's a City subsidy for the Royal Agricultural Winter Fair's rent (PDF p. 17), for 2019 and 2020. The notes that we have for later years don't repeat this, but the amount is the same in all eight years. **Recommendation:** take the pair out of revenue and expenses in every year, when all the years are next updated. Revenues and expenses would each fall by $1.0M, and the surplus wouldn't change.
+
+- **Left for later:** the review in a fresh session, then the 2020 spreadsheet.
 
 ## Review
 

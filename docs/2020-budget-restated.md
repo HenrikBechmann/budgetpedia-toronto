@@ -1,0 +1,568 @@
+# Toronto's 2020 operating budget: a pro forma normalized statement
+
+This page takes the budget that the City of Toronto approved for 2020 and sets it out as an ordinary income statement: money in, money out, and the difference. We call that **normalized**. We also call it **pro forma**, because it is our version and parts of it are estimated. The City didn't produce it.
+
+Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
+
+- **The figures are in data files.** The statement is [2020.statement.csv](../output/2020.statement.csv), and every row behind it is in [2020.normalized-budget.csv](../output/2020.normalized-budget.csv).
+- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. It hasn't been reviewed yet. See [who has checked it](#who-has-checked-it).
+- **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
+- **The dollars are nominal.** They are 2020 dollars, not adjusted for inflation.
+- **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
+
+## The result
+
+| 2020 approved budget, $ millions | City's detailed budget | Normalized |
+|---|---:|---:|
+| Revenues | 13,672.5 | 12,447.0 |
+| Expenses | 13,672.5 | 10,625.7 |
+| **Operating surplus** (revenues less expenses) | **0.0** | **1,821.3** |
+| Net internal transfers | not shown | 1,821.3 |
+| **Balance** | **0.0** | **0.0** |
+
+**"Operating surplus" here means money from outside the City, less costs paid to people and organizations outside it.** The City uses "operating budget" for something wider. Its version also includes money moved to and from reserves, money moved to capital projects and repayments of debt, and it is set so that nothing is left over.
+
+**This budget is from before the pandemic.** Council approved it on February 19, 2020 (agenda item history, PDF p. 1). It had approved the water and waste budgets on December 17, 2019. The budget book says that the budget's assumptions "were developed before the impacts of the COVID-19 pandemic were know" [sic] (PDF p. 93). So there is no line for COVID-19 support, and these figures don't show what happened later that year.
+
+**The $1,821.3 million is not spare cash.** The budget assigns all of it:
+
+| Where the surplus goes | $ millions |
+|---|---:|
+| Added to reserves, after withdrawals | 1,100.3 |
+| Repaying debt | 366.7 |
+| Capital projects | 354.3 |
+| **Total** | **1,821.3** |
+
+**Don't compare the reserves and capital lines with our 2022 to 2026 pages as they stand.** In 2020 the City labels $940.0 million from Toronto Water and Solid Waste as contributions to reserves, and we follow its label. From 2022 on, its files leave that money out, and our pages show it going to capital projects. This table shows 2020 both ways. The surplus is the same.
+
+| 2020, $ millions | As the City labels it (used on this page) | As on the 2022 to 2026 pages |
+|---|---:|---:|
+| Contributions to reserves | 1,492.2 | 552.2 |
+| To capital projects | 354.3 | 1,294.3 |
+
+[Change 2](#2-reserves-and-capital-counted-as-transfers) has the details.
+
+**About the signs:** on this page, revenues and the surplus are positive. In our data files, as in the City's, revenues are negative and expenses are positive, so the surplus has a minus sign there.
+
+## The idea behind it
+
+Two principles explain the changes on this page.
+
+### First principle: money moved inside the City is neither revenue nor an expense
+
+Draw a circle around the City, and count the money that crosses it. Money that comes in from outside is revenue. Money that goes out to pay for something is an expense. Money that moves from one City account to another never crosses the circle, so it is neither.
+
+**One exception is debt.** Repaying principal does send money out, to lenders. But it repays borrowing and lowers what the City owes, so it isn't counted as an expense. Interest is.
+
+**The City does much the same for its own financial statements.** Its 2020 financial report says that "All intercompany assets and liabilities and sources of financing and expenses have been eliminated in these consolidated financial statements" (PDF p. 66). When the report restates the budget for those statements, it takes out "Debt principal repayments" and "Internal cost recoveries", among other things (PDF p. 95). The City goes further than we do. It also brings in other agencies and corporations, and replaces capital spending with a yearly charge for wear (amortization).
+
+### Second principle: recoveries and discounts reduce the cost or revenue they belong to
+
+When the City gets part of a cost back, the real cost was lower. When it gives back part of a fee, it really earned less. So a supplier discount lowers expenses, and a rebate on waste fees lowers revenue. We call these **offsets**.
+
+**The test:** we offset an amount only if it recovers part of that expense, or is a cost of raising that revenue. Rebates, refunds and taxes that won't be collected also lower revenue. Other money from outside stays in revenue, even if it helps pay for a particular cost. In a few cases the City's files don't show what an amount recovers, and this page says so.
+
+**An offset never changes the surplus.** It lowers revenues and expenses by the same amount. Offsets are listed under [change 8](#8-recoveries-rebates-and-other-offsets) and [change 9](#9-costs-charged-to-capital-projects).
+
+### Why bother?
+
+The detailed budget is a cash plan that mixes money from outside with money moving between the City's own accounts. That has three effects:
+
+1. **It treats savings as spending and withdrawals as income.** The $1,492.2 million put into reserves is listed with expenses. The $523.1 million taken out of reserve funds is listed with revenues. The two sides of the budget are equal only because money moved to savings, capital and debt is counted as spending.
+2. **It counts some money twice.** Divisions charge each other about $157 million. The file counts that as an expense of one division and as revenue of another.
+3. **It treats some money given back as income or spending.** The $85.4 million of waste fees that the City rebates is listed as an expense. The $278.8 million of costs charged to capital projects is listed as revenue.
+
+## Where the money comes from
+
+| Revenues | $ millions | Share | What's in it |
+|---|---:|---:|---|
+| Property tax | 4,522.5 | 36.3% | The levy (4,556.6), supplementary taxes (34.0) and a smaller levy (4.6), less tax that isn't expected to be collected (72.8) |
+| User fees and licences | 2,497.3 | 20.1% | Fees, licences and permits (2,583.4), less rebates and refunds (86.0). Transit brings in $1,340.9 million, including $9.2 million from Wheel-Trans. |
+| Provincial support | 2,314.4 | 18.6% | Subsidies, and $91.6 million of gas tax. The largest amounts are for Toronto Employment & Social Services ($978.0 million) and Children's Services ($462.4 million). |
+| Sale of water | 1,308.1 | 10.5% | Water charges |
+| Land transfer tax | 794.0 | 6.4% | The City's tax on property sales |
+| Federal support | 251.4 | 2.0% | Subsidies. The largest amounts are for Shelter, Support & Housing Administration ($212.3 million) and Children's Services ($28.7 million). Part of it was [requested, not confirmed](#a-judgement-769-million-that-the-city-had-requested). |
+| All other revenue | 759.3 | 6.1% | See below |
+| **Total** | **12,447.0** | | |
+
+Figures and shares may not add exactly because of rounding.
+
+**All other revenue** combines smaller lines:
+
+| In all other revenue | $ millions |
+|---|---:|
+| Interest and investment income | 264.8 |
+| Fines and penalties | 163.5 |
+| Payments in lieu of taxes | 96.4 |
+| Other City taxes: the hotel tax that the City keeps (61.6 less 30.0 passed on), a smaller levy (10.2) and the sign tax (9.0) | 50.7 |
+| Everything else: sundry revenue and contributions (157.3), development charges (38.4), donations (1.7) and Planning Act money (1.1), less the costs of raising corporate revenues (14.7) | 183.8 |
+| **Total** | **759.3** |
+
+Every row's group is in the `group` column of [2020.normalized-budget.csv](../output/2020.normalized-budget.csv). The rule that put it there is in `group_rule_id`, and the rules are in [2020.groups.csv](../mappings/2020.groups.csv).
+
+**The City's labels don't name the source of $82.4 million of this revenue.** That is 108 rows labelled only `Sundry Revenue`, `Contrib - Other` or `Cont-Others`. They are 10.9% of this group and 0.7% of all revenues. The largest is $34.4 million in Non-Program Revenues (row 5129). We think that $27.9 million of it is the City's share of casino revenue, because the budget book has that amount on a casino line (PDF p. 106) and no row names it. The files don't explain the other $6.5 million.
+
+**Don't confuse this group with the City's category called `Sundry and Other Revenues`.** The City's category is $7,630.3 million. It holds property tax, the land transfer tax, water charges, fines, investment income and more.
+
+**About these groups:**
+
+- **$1,694.8 million of user fees is labelled only `Fees, Svc Charges`,** in 96 rows. That is 68% of the group. The program usually shows what kind of fee it is. The Toronto Transit Commission's conventional service has $1,331.7 million, in one row. The next largest are Exhibition Place ($42.0 million), Children's Services ($40.2 million), Toronto Water ($36.4 million) and the Toronto Police Service ($36.0 million).
+- **$2.2 million of those fees isn't explained.** Row 5114, in the City's corporate revenues, is $27.3 million. We think that about $25.1 million of it is from parking tags. See [parking tags](#parking-tags-as-a-whole).
+- **Provincial support includes the gas tax,** which the City labels as a draw from a reserve fund. See [change 5](#5-provincial-gas-tax-counted-as-provincial-money).
+- **$17.0 million in the Toronto Police Service comes from a government that the files don't name.** Row 14784 is `Government Grants`, $6,421,600. Row 14785 is `Grants & Subsidies`, $10,620,500. We count both with sundry revenue and contributions.
+- **Fines include $1.45 million that the City lists inside Non-Program Expenditures (row 5094).** It stays revenue, because a fine is paid by someone outside the City.
+- **Property tax includes $4.6 million labelled `Tax Levy` inside Non-Program Expenditures (row 5097).** It stays revenue too.
+
+### A judgement: $76.9 million that the City had requested
+
+The budget counts on $76.9 million from the federal government for refugees in the City's shelters. The City had asked for the money, but the budget documents don't say that it was confirmed.
+
+- **The City says so.** The budget book reads: "The 2020 budget, includes a request of $76.9 million to the Government of Canada for financial assistance to sustain the Refugee Response program in 2020." (PDF p. 199)
+- **We think that it is in row 9800.** That row is $83,593,850.11, labelled `Fed Grants/Subs`, in Shelter, Support & Housing Administration. It is a third of all federal support. The row doesn't mention refugees, so this is an inference. The data file flags it (C31).
+- **The year's results don't give an amount.** The City's variance report for 2020 says that Shelter's revenue was $65.9 million over budget, because of COVID-19 support. It says that this was "partially offset by lower than plan revenue recognition for Refugee Response program" and for housing projects (PDF p. 27). It also reports savings in the refugee program's costs.
+
+**What we did:** we left the row in federal support, as the City labels it. This is a budget, and Council approved it with the money in it.
+
+**What it would change:** without the $76.9 million, and with the same expenses, revenues are $12,370.1 million and the surplus is $1,744.4 million. That is 4.2% lower.
+
+## Where the money goes
+
+| Expenses | $ millions | Share | What's in it |
+|---|---:|---:|---|
+| Direct service costs | 6,904.4 | 65.0% | Salaries and benefits (6,092.5); materials, supplies and equipment (797.5); insurance, rent, property tax, phones, training and travel (203.9); general financial expenses (11.3); less costs charged to capital projects (200.7) |
+| Outsourcing | 1,908.8 | 18.0% | Contracted services (1,325.5), which include day care (518.3) and per diems for shelter (106.7); other services (472.8); consultants and other professional services (46.1); property assessment (45.9); repairs and maintenance (18.5) |
+| Grants and transfers | 1,638.5 | 15.4% | Payments to people and organizations. The largest are subsidies to nonprofits 558.7, shelter supplements 361.2, basic needs 342.8 and grants 222.2. The total is after two reductions: 78.1 of [capital money](#a-judgement-781-million-set-against-shelter-grants) and 44.0 labelled `Income Credits`. |
+| Debt interest | 300.0 | 2.8% | An estimate. See [change 1](#1-debt-payments-split-in-two). |
+| Offsets | −124.8 | −1.2% | Costs that others pay back, and some corporate amounts. See [change 8](#8-recoveries-rebates-and-other-offsets). |
+| Internal charges | −1.2 | 0.0% | Charges between divisions, less what the divisions recover. They should cancel, and [in 2020 they don't](#the-internal-charges-dont-cancel). |
+| **Total** | **10,625.7** | | |
+
+Figures and shares may not add exactly because of rounding.
+
+**The purpose of $302.3 million of outsourcing isn't known.** That is 183 rows labelled only `Other Expenses`. They are 15.8% of outsourcing and 2.8% of all expenses. The largest amounts are in the Toronto Transit Commission ($165.7 million, in one row), the Toronto Police Service ($41.4 million), the Toronto Parking Authority ($25.1 million) and Exhibition Place ($15.8 million). Three other labels are almost as vague: `Contr Srv - General`, `Services & Rents-Gen` and `Other Services`. With them, the total is $512.3 million, or 26.8% of outsourcing.
+
+**$142.7 million of corporate pay and benefits isn't explained either.** Three rows are in the corporate program Non-Program Expenditures. They are 2.1% of direct service costs.
+
+| Row | Label | $ |
+|---:|---|---:|
+| 5066 | `Full Time Reg Py Sap` | 58,140,618.48 |
+| 5051 | `Benefits To Be Dist` | 53,009,900.00 |
+| 5086 | `Sick Pay` | 31,500,000.00 |
+
+The budget book's table for that program has no line for salaries (PDF p. 104). It does have lines for parking tag enforcement and for employee liabilities, so part of the money may be the police parking enforcement unit's, and part may be the cost of benefits. That is an inference. We count the rows as direct service costs, as the City lists them. If none of this money left the City in 2020, expenses would be $10,483.1 million and the surplus $1,963.9 million.
+
+**The groups are judgements.** These are the ones that could be argued either way:
+
+- **Hotel rooms for shelter, $33.7 million, are in outsourcing (row 9723).** They have their own label. Other shelter rent, $7.6 million, is in direct service costs (row 9770), because its label is for ordinary rent. Our 2021 page treats shelter rentals differently, because the labels differ.
+- **General financial expenses, $11.3 million, are in direct service costs.** The label is `Finance Exp General`, in five rows. The Toronto Transit Commission has $9.6 million of it and TO Live has $1.6 million. We think that the Commission's is mostly insurance and claims, because in the 2025 detailed budget it has `Insurance` rows instead. That is an inference.
+- **Property assessment, $45.9 million, is in outsourcing (row 5083).** The City lists it under `Other Expenditures`. It pays for a service, so we count it as one.
+
+The groups don't affect the totals. Each row is in exactly one group.
+
+**One amount among the expenses is negative, and the files don't explain it.** Row 13973 is −$44,000,000.00, labelled `Income Credits`, in Toronto Employment & Social Services. It lowers grants and transfers by $44.0 million. The label could mean money that people on social assistance earn or receive, which lowers what the City pays them. That is only a guess. The program's approved budget notes don't mention income credits. If the row is really revenue, revenues and expenses would each be $44.0 million higher. The surplus wouldn't change. The detailed budget has no other negative expense, and no positive revenue.
+
+### A judgement: $78.1 million set against shelter grants
+
+Row 10217 is $78,063,187.02 in Shelter, Support & Housing Administration. The City lists it with revenues, as a transfer from capital. Most transfers of that kind pay back staff costs, and we take those off direct service costs. This one is different, so we take it off grants and transfers instead (E15).
+
+**It seems to pay for repairs at Toronto Community Housing.** The program's approved budget notes show a 2020 capital project labelled "TCHC-SHAIP", at $78,011 thousand (PDF p. 27). The row is $52 thousand more. We think that the capital budget sends the money to the operating budget, which passes it on as a grant. That is an inference.
+
+**The money is probably provincial.** The same notes show $78,011 thousand of provincial financing for the program's capital projects in 2020 (PDF p. 15). The budget book puts "Social Housing Capital Projects" under "provincial time-limited programs" (PDF p. 199).
+
+**The case against:** if the Province pays, the money comes from outside, and you could count it as provincial support. Then revenues would be $12,525.0 million and expenses $10,703.8 million, each $78.1 million higher. The surplus is the same. We don't do that, because the City's label says that it came through the capital budget, and the detailed budget doesn't name the Province.
+
+### Parking tags as a whole
+
+Parking tag money is spread over several places. The budget book brings it together:
+
+| Parking tags, $ thousands | Amount | Source |
+|---|---:|---|
+| Revenue | 114,840 | Budget book, PDF p. 106 |
+| Enforcement and operations | 62,112 | Budget book, PDF p. 104 |
+| **Difference** | **52,728** | |
+
+**What we can trace:**
+
+- **Fines:** $89.7 million (row 5115), in fines and penalties.
+- **Fees:** the other $25.1 million is probably in row 5114, in user fees. That is an inference, from the book's total.
+- **The enforcement unit:** $50,768.5 thousand, in the police parking enforcement unit's approved budget notes (PDF p. 4). No row names the unit.
+- **Payments to the Province:** $11.3 million (row 5079, `Pmts To Prov.`). With the unit, they add up to the book's $62,112 thousand. That they belong together is an inference.
+
+**What we can't check:** the City published a briefing note on parking tags in some other years. We found none for 2020, so we have no second source for the fees. The Office of the Controller also has a service called `RS-Parking Ticket`, with $3.2 million of expenses. We don't know whether the book's costs should include it.
+
+## Money moved between the City's own accounts
+
+| Internal transfers | $ millions |
+|---|---:|
+| Contributions to reserves | 1,492.2 |
+| Contributions from reserves | −391.9 |
+| *Net reserves* | *1,100.3* |
+| To capital projects | 354.3 |
+| Parking Authority dividend (54.7 paid, 54.7 received) | 0.0 |
+| Debt principal | 366.7 |
+| **Net internal transfers** | **1,821.3** |
+
+Net reserves is a subtotal of the two lines above it. It is positive, so the budget puts $1,100.3 million more into reserves than it takes out. Development charges, Planning Act money and the provincial gas tax aren't in the withdrawals, because we count them as revenue.
+
+**Not all of the $1,492.2 million going into reserves is savings:**
+
+- **$940.0 million is for the capital projects of Toronto Water and Solid Waste.** See [change 2](#2-reserves-and-capital-counted-as-transfers).
+- **$160.8 million is for insurance, vehicles and equipment, and sick leave.** See [weak points](#weak-points).
+- **$132.2 million comes from special property tax levies (row 5134):** $91.5 million for the City Building Fund and $40.7 million for the Scarborough subway (budget book, PDF p. 102).
+
+## What was changed
+
+Each change has a rule number, such as C17 or J04. The rules, with their reasons and sources, are in [2020.classification.csv](../mappings/2020.classification.csv) and [2020.journal-entries.csv](../mappings/2020.journal-entries.csv).
+
+**No money is missing from the 2020 detailed budget.** In 2022 and later, the City's file doesn't balance, and our pages for those years add the surpluses of three programs. The 2020 file already has them, so we added no money here. The only rows we added split three of the City's rows into parts (changes 1, 4 and 5).
+
+### 1. Debt payments split in two
+
+The detailed budget has one row for debt charges, $666.7 million (row 214). Interest is a cost. Repaying what was borrowed is not. We split the row into $300.0 million of interest (45%) and $366.7 million of principal (J04).
+
+**This split is an estimate.** The City's budget files don't give one for this row. There are two pieces of evidence for it:
+
+- **The City's 2020 financial report takes principal out of the budget.** To show the budget on the same basis as its statements, the report removes "Debt principal repayments ($368)", in millions of dollars (PDF p. 95). That is 55% of the row, which leaves 45% for interest. The report seems to be restating this budget, because the same list removes "Internal cost recoveries ($157)". The detailed budget's recoveries between divisions are $157.3 million.
+- **The budget book gives almost the same figure.** It lists "2020 sinking fund levies of $366,894,362.71" (PDF p. 100). A sinking fund is money set aside each year to repay debt when it comes due. That is also 55% of the row.
+
+**What it would change:** each percentage point moves $6.7 million between interest and principal. With our 2021 page's share for principal, 60%, interest is $266.7 million and the surplus is $1,854.6 million. That is $33.3 million higher.
+
+**The case against:** the report also says that "2020 principal repayments total $402", in millions, which is 60% of the row (PDF p. 81). But that covers the City and its agencies together, so it may include debt that isn't in row 214.
+
+### 2. Reserves and capital counted as transfers
+
+Money put into reserves ($1,492.2 million, in 357 rows) and contributions to capital ($343.5 million, in 7 rows) are transfers, not expenses. Money taken out of reserves is a transfer, not revenue (C01 to C05). The City lists $523.1 million of withdrawals. We count $391.9 million as transfers. The rest is the money in changes 5, 6 and 7, which comes from outside the City.
+
+**Toronto Water and Solid Waste can be shown two ways.** Both programs are paid for by fees, and both have money left over for their capital projects. These two rows hold it:
+
+| Row | Program | $ |
+|---:|---|---:|
+| 15976 | Toronto Water | 921,210,058.62 |
+| 12853 | Solid Waste Management Services | 18,800,225.50 |
+
+- **The City uses both names.** The detailed budget lists these rows as contributions to reserve funds. The reserve forecast shows $18,800 thousand going into Solid Waste's fund (PDF p. 21), and $930,012 thousand into the water and wastewater capital funds, including interest (PDF p. 24). The budget book calls each one a "Capital Contribution" (PDF pp. 344 and 304).
+- **We follow the City's label in the detailed budget.** So the money is in "Contributions to reserves" on this page.
+- **From 2022 on, the files leave this money out.** We had to add it, and we show it going to capital projects.
+- **To compare 2020 with those years,** use $552.2 million for contributions to reserves and $1,294.3 million for capital. The surplus is the same either way.
+
+Solid Waste's other contributions to reserves aren't part of this. They are for things like vehicles and insurance.
+
+### 3. A contribution from current, counted as a transfer
+
+Row 217 is $4.5 million labelled `Cont From Current`, in Capital & Corporate Financing. The City lists it with revenues. "Contribution from current" is money that Council directs from the operating budget to capital projects. Here some of it comes back, so we take it off the money going to capital (C27).
+
+**Council's decision explains $2.773 million of the $4.510 million.** It makes three uses of capital money left over from earlier years: $1.070 million, $0.858 million and $0.845 million (PDF pp. 5, 20 and 23). The first is called a "one-time recovery from unutilized prior year capital from current funding" (PDF p. 5). That the other $1.737 million is the same kind of money is an inference.
+
+**What it would change:** if the money came from outside, revenues and the surplus would each be $4.5 million higher.
+
+### 4. The Parking Authority's surplus
+
+The Toronto Parking Authority plans to earn $70.1 million more than it spends (budget notes, PDF p. 2). The City lists that surplus as an expense of the Authority, labelled `Trns-Local Bds & Agc` (row 14758, $70,099,999.78). A surplus isn't a cost, and the money stays with the City or its Authority. So we count it as a transfer (C30), in two parts (J03):
+
+| Part | $ | Where we put it |
+|---|---:|---|
+| The dividend to the City | 54,739,143.30 | Cancels with row 5133, where the City lists the same amount as revenue (C12) |
+| The rest | 15,360,856.48 | To capital projects |
+
+**The first part is clear.** Row 5133 is labelled `Trans Fr Parking`, and the budget book shows the same $54,739 thousand coming from the Parking Authority (PDF p. 106).
+
+**The second part is an inference.** The City's files don't say where the $15.4 million goes. The Authority's budget notes show that it pays for most of its capital projects from its own earnings (PDF p. 12). So we think that it keeps the money for them.
+
+**What it would change:** with row 14758 left as an expense, the surplus would be $70.1 million lower, at $1,751.2 million.
+
+### 5. Provincial gas tax counted as provincial money
+
+Row 5113 is $92,324,700.20. The City lists it as a draw from a reserve fund. We split it (J05):
+
+- **$91,600,000 is provincial gas tax.** The budget book has that amount on a gas tax line (PDF p. 106). The reserve forecast shows it coming into a fund and going out again in the same year (PDF p. 9). The Province pays it, so we count it as provincial support.
+- **$724,700.20 is a reserve draw.** It matches two sick leave amounts in the forecast, $545 thousand and $180 thousand (PDF pp. 7 and 16).
+
+**What it would change:** if the gas tax were a transfer, revenues would be $12,355.4 million and the surplus $1,729.7 million.
+
+### 6. Development charges counted as revenue
+
+Nine rows, $38.4 million, are labelled as draws from development charge reserve funds (C17). Developers pay these charges. The budget book says that "Development charges are fees collected from developers at the time a building permit is issued" (PDF p. 47). The City's financial report counts them as revenue when they are used (PDF p. 68). So do we.
+
+| Program | Rows | $ |
+|---|---|---:|
+| Capital & Corporate Financing | 216 | 20,000,000.00 |
+| Shelter, Support & Housing Administration | 10058 | 13,347,800.00 |
+| Toronto Public Library | 15573, 15603, 15632 | 4,301,411.00 |
+| Office of the Controller | 6988 | 591,507.48 |
+| Toronto Water | 15971 | 195,000.00 |
+| Two rows of less than a dollar | 5858, 5859 | 0.46 |
+| **Total** | | **38,435,718.94** |
+
+**What it would change:** if these were transfers, revenues would be $12,408.5 million and the surplus $1,782.8 million.
+
+**The case against:** the charges may have been collected in earlier years, so this isn't what developers paid in 2020.
+
+### 7. Planning Act money counted as revenue
+
+Thirteen rows, $1.1 million, are draws from funds that hold money paid by developers under the Planning Act (C19). The budget book describes it as "Contributions from property owners" (PDF p. 52). We count it as revenue, for the same reason as development charges. As a transfer, it would lower the surplus by $1.1 million.
+
+### 8. Recoveries, rebates and other offsets
+
+Each offset lowers revenues and expenses by the same amount. None changes the surplus.
+
+| Offset | $ millions | Rule |
+|---|---:|---|
+| Costs charged to capital projects ([change 9](#9-costs-charged-to-capital-projects)) | 278.8 | C20 |
+| Charges between divisions | 157.3 | C06 |
+| Costs that others pay back, and supplier discounts | 112.9 | C07, C08, C09, C25 |
+| Rebates and refunds of fees, mostly for waste collection (85.4, row 5089) | 86.0 | C10, C11 |
+| Property tax that isn't expected to be collected (71.3 of it in row 5087) | 72.8 | C13 |
+| Hotel tax passed on (row 5105) | 30.0 | C14 |
+| Costs of raising corporate revenues | 14.7 | C15 |
+| [Payments from "current"](#payments-labelled-from-and-to-current) | 9.9 | C28 |
+| Corporate fees and sundry revenue that lower expenses | 6.7 | C16, C22 |
+| Toronto Water's payment for the conservation authority (row 13256) | 5.2 | C18 |
+| **Total** | **774.3** | |
+
+#### The internal charges don't cancel
+
+When one division charges another, the amount charged and the amount recovered should be equal. In 2020 the City's divisions plan to recover $1,161,032.56 more than they are charged. The gap is in the City's budget. We didn't adjust it, and it has its own line in the statement.
+
+| | Recovered, $ | Charged, $ | Gap, $ |
+|---|---:|---:|---:|
+| Rows that the City labels as inter-divisional | 157,281,824.52 | 156,994,848.94 | 286,975.58 |
+| Thirteen rows labelled from or to "current" | 9,871,104.55 | 8,997,047.57 | 874,056.98 |
+| **Total** | **167,152,929.07** | **165,991,896.51** | **1,161,032.56** |
+
+**The first part is in two places.** The label on each recovery names the division that pays. The others plan to recover $206,359.07 more from Toronto Water than it is charged, and $80,617.97 more from Solid Waste. The differences for all the other payers add up to less than $2. The files don't say which side is right.
+
+**What it would change:** if the City had budgeted the two sides equally, the surplus would be up to $1.2 million lower, or 0.1%.
+
+#### Payments labelled from and to "current"
+
+Thirteen rows are labelled `Cont From Current` or `Cont To Current`, but they aren't money for capital. They seem to be City programs paying each other. We count them as charges between divisions (C28 and C29). Only the first two match:
+
+| Row | Program | Side | $ |
+|---:|---|---|---:|
+| 14780 | Toronto Police Service | Receives | 7,249,800.00 |
+| 4380 | Legal Services | Pays | 7,249,800.00 |
+| 4405 | Legal Services | Receives | 2,045,604.55 |
+| 4362 | Legal Services | Receives | 575,700.00 |
+| 1438 | Corporate Real Estate Management | Pays | 1,412,310.57 |
+| 7128, 7304, 7494, 7673 | Parks, Forestry & Recreation | Pays | 251,937.00 |
+| 1759, 1827, 1888, 1959 | Court Services | Pays | 83,000.00 |
+
+**The evidence:** the 2019 detailed budget has similar arrangements under the City's inter-divisional labels. There, the police recover $6,852,700 under `IDR-Legal` (row 14806 of that file), and Legal Services recovers $575,700 under `IDR-Police` (row 14258). For the other rows it is our judgement.
+
+**If you count all thirteen as the City lists them,** revenues are $12,456.9 million and expenses $10,635.6 million. The surplus is the same.
+
+#### Corporate amounts that lower expenses
+
+Some corporate rows have labels too general to show what they are. These ones lower expenses. If they are really revenue, revenues and expenses would each be higher by the amount shown. The surplus wouldn't change.
+
+| Row | Label | $ | What we know |
+|---:|---|---:|---|
+| 5093 | `Fees, Svc Charges` | 5,685,429.60 | Inside Non-Program Expenditures. Not explained |
+| 222 | `Rec.From Abcs-Loan R` | 3,366,741.09 | The label suggests loan repayments from the City's agencies. The files don't say which |
+| 220 | `Other Recoveries` | 3,169,334.00 | Not explained |
+| 5096 | `Sundry Revenue` | 1,000,000.00 | Inside Non-Program Expenditures. Not explained |
+| 5124 | `Other Recoveries` | 500,000.00 | Not explained |
+| 5095 | `Other Recoveries` | 250,000.00 | Not explained |
+
+Together they are $14.0 million, or 0.1% of expenses.
+
+#### The other offsets
+
+- **Costs that others pay back, $112.9 million.** This is 70 rows of `Other Recoveries` ($63.2 million), 24 rows with more exact labels ($45.7 million), the loan repayments above and 9 rows of supplier discounts ($0.7 million). The label `Other Recoveries` doesn't say who pays. If some of these payers are other City programs, the result is the same.
+- **Property tax that won't be collected.** Row 5087 is $71.3 million. After the $4.6 million levy in the same program, that is $66.7 million. The budget book has $65.4 million (PDF p. 104). The files don't explain the other $1.3 million.
+- **The hotel tax, $61.6 million.** The City passes on $30.0 million of it, so we count the $31.5 million that it keeps.
+- **Costs of raising corporate revenues, $14.7 million.** Two thirds of it is row 5107, $9.8 million, labelled only `Other Expenses`. The files don't say what it pays for. If it is an ordinary cost, revenues and expenses would each be $9.8 million higher.
+- **The conservation authority, $5.2 million.** Toronto Water pays this amount toward the Toronto and Region Conservation Authority (budget notes, PDF p. 7). The same money is an expense of Toronto Water (row 15966) and revenue in the conservation authority's program (row 13256), so it would be counted twice.
+
+### 9. Costs charged to capital projects
+
+The City lists $278.8 million of `Transfers From Capital` as revenue, in 135 rows. It is operating costs that the City charges to its capital projects, mostly for staff. The budget book says that "The expenditures for Capital Positions are included in the Operating Budget with full recovery from Capital projects" (PDF p. 728). The money doesn't come from outside, so we take it off expenses (C20).
+
+- **$200.7 million comes off direct service costs.** The largest amounts are in Engineering & Construction Services ($55.6 million), Transportation Services ($34.8 million) and the City's technology division ($22.0 million).
+- **$78.1 million comes off grants and transfers.** See [the judgement above](#a-judgement-781-million-set-against-shelter-grants).
+
+**What it would change:** without this change, revenues would be $12,725.8 million and expenses $10,904.5 million. The surplus is the same. If you count the money as a transfer instead, the surplus is $1,542.5 million, because the full cost stays in expenses.
+
+## From the City's totals to ours
+
+| $ millions | Revenues | Expenses |
+|---|---:|---:|
+| **City's detailed budget** | **13,672.5** | **13,672.5** |
+| Reserves (change 2) | −391.9 | −1,492.2 |
+| Capital (changes 2 and 3) | −4.5 | −343.5 |
+| Parking Authority's dividend and surplus (change 4) | −54.7 | −70.1 |
+| Debt principal (change 1) | | −366.7 |
+| Costs charged to capital projects (change 9) | −278.8 | −278.8 |
+| Charges between divisions, with payments from "current" (change 8) | −167.2 | −167.2 |
+| Costs that others pay back, and discounts (change 8) | −112.9 | −112.9 |
+| Rebates, refunds and uncollected tax (change 8) | −158.8 | −158.8 |
+| Corporate costs and revenues set against each other, with the hotel tax (change 8) | −51.4 | −51.4 |
+| Conservation authority (change 8) | −5.2 | −5.2 |
+| **Normalized** | **12,447.0** | **10,625.7** |
+
+Figures may not add exactly because of rounding. Changes 5, 6 and 7 don't appear here, because the City already lists that money as revenue. They only keep it there.
+
+[2020.reconciliation.csv](../output/2020.reconciliation.csv) has every step to the cent. To see how each of the City's 17 categories was treated, start with [2020.by-category.csv](../output/2020.by-category.csv).
+
+## How it compares with the City's budget book
+
+The budget book is the City's printed summary of the approved budget. Its total is lower than the detailed budget's.
+
+**The whole difference is explained:**
+
+| $ thousands | Amount | Budget book, PDF page |
+|---|---:|---|
+| Budget book's total | 13,534,664 | 104 |
+| Special levy for the City Building Fund | 91,461 | 102 |
+| Special levy for the Scarborough subway | 40,699 | 102 |
+| Toronto Atmospheric Fund | 5,630 | 625 |
+| **Detailed budget** | **13,672,454** | |
+
+Several large amounts agree to the nearest thousand dollars:
+
+| $ thousands | Detailed budget | Budget book | PDF page |
+|---|---:|---:|---|
+| Debt charges (row 214) | 666,665 | 666,665 | 104 |
+| Toronto Water's contribution for capital (row 15976) | 921,210 | 921,210 | 347 |
+| Solid Waste's contribution for capital (row 12853) | 18,800 | 18,800 | 308 |
+| Parking Authority's dividend (row 5133) | 54,739 | 54,739 | 106 |
+| Provincial subsidies, without the three fee-funded programs | 2,195,958 | 2,195,958 | 109 |
+| Federal subsidies, without them | 251,398 | 251,398 | 109 |
+| Withdrawals from reserves, without them | 515,898 | 515,898 | 109 |
+| Transfers from capital, without them | 264,365 | 264,365 | 109 |
+
+The fee-funded programs are Toronto Water, Solid Waste Management Services and the Toronto Parking Authority.
+
+**Some amounts don't agree, and the files don't explain why:**
+
+- **$12.2 million is in salaries in the book and in services in the detailed budget.** For salaries and benefits, the book has $5,785,299 thousand (PDF p. 109) and the detailed budget has $5,773,099 thousand. For services and rent, the book has $1,877,019 thousand (same page). The detailed budget has $1,889,219 thousand. All four are without the fee-funded programs, the special levies and the Toronto Atmospheric Fund. The total is the same. We follow the detailed budget. With the book's figures, direct service costs would be up to $12.2 million higher and outsourcing that much lower.
+- **The land transfer tax** is $3.7 million lower in the detailed budget (row 5123) than in the book (PDF p. 106).
+- **Investment income** is $2.0 million higher in the detailed budget (row 5120) than the book's two lines for it (PDF p. 106).
+
+## Estimates and open items
+
+| Item | Amount, $ millions | What we did | If we're wrong |
+|---|---:|---|---|
+| Share of debt charges that is interest (row 214) | 300.0 | Estimated at 45%, from the City's financial report | Each percentage point moves the surplus by 6.7 |
+| Corporate pay and benefits (rows 5051, 5066, 5086) | 142.7 | Counted as direct service costs | Expenses may be too high, by up to this amount |
+| Restricted reserve funds that may hold outside money | 79.1 | Left in transfers. See [weak points](#weak-points) | Revenues and the surplus may be too low, by up to this amount |
+| Capital money for shelter grants (row 10217) | 78.1 | Set against grants | Revenues and expenses both too low. Same surplus |
+| Refugee money requested (in row 9800) | 76.9 | Counted as federal support | Surplus 76.9 too high if the money didn't come and the costs stayed |
+| `Income Credits` (row 13973) | 44.0 | Left as a negative grant | Revenues and expenses both too low. Same surplus |
+| Parking Authority earnings kept for capital (in row 14758) | 15.4 | Counted as a transfer to capital | It would be on another transfer line. Same surplus |
+| Services or salaries | 12.2 | Followed the detailed budget | Moves between two expense lines. Same surplus |
+| `Other Expenses` in corporate revenues (row 5107) | 9.8 | Counted as a cost of raising revenue | Revenues and expenses both too low. Same surplus |
+| Sundry corporate revenue (in row 5129) | 6.5 | Counted as revenue | If internal, revenues too high by this amount |
+| Corporate fees (row 5093) | 5.7 | Set against expenses | Revenues and expenses both too low. Same surplus |
+| Other corporate financing revenue (rows 215, 219 and 221) | 4.2 | Counted as revenue, by label | If internal, revenues too high by this amount |
+| Corporate `Other Recoveries` (rows 220, 5095 and 5124) | 3.9 | Set against expenses | Revenues and expenses both too low. Same surplus |
+| Corporate fees (in row 5114) | 2.2 | Counted as user fees | If internal, revenues too high by this amount |
+| The unexplained part of row 217 | 1.7 | Counted as a transfer | If from outside, the surplus is 1.7 too low |
+
+**Street furniture advertising doesn't seem to be in this budget.** Companies pay the City to advertise on things like transit shelters. The reserve forecast shows $27.4 million of "Other Revenue - Contributions" going straight into the Public Realm fund in 2020 (PDF p. 21), and no row in the detailed budget has that amount. So we think that the money bypasses the operating budget. That is an inference. In the 2021 file it goes through the operating budget.
+
+## Weak points
+
+**Most reserve draws don't say where the money came from.** Their labels name no fund. With the reserve forecast, we could work out what three corporate rows hold:
+
+| Row | $ millions | What it holds | PDF page |
+|---|---:|---|---|
+| 5091 | 144.4 | Insurance 58.2; retiree benefits 46.9; sick leave 31.5; workers' compensation 7.7 | 6 and 7 |
+| 218 | 35.7 | Solid Waste debt 30.4; transit infrastructure 5.3 | 21 and 6 |
+| 5092 | 30.0 | Tax rate stabilization 20.0; waste management 10.0 | 8 and 21 |
+
+These rows stay transfers. By their names, the funds hold the City's own money. **We haven't matched another $181.1 million** of the $391.9 million. It is in 119 rows of 34 programs.
+
+**Draws from some restricted funds can't be matched to rows.** The reserve forecast shows money leaving several more funds for the operating budget. Their names suggest that they may hold money from outside the City, or money that can be used only for set purposes. No row in the detailed budget names any of them.
+
+| Reserve fund in the forecast | Operating withdrawals in 2020, $ millions | PDF page |
+|---|---:|---|
+| Public Realm | 34.4 | 21 |
+| Capital Revolving Fund | 10.9 | 12 |
+| Building Code Act | 10.5 | 20 |
+| Tree Canopy | 8.8 | 20 |
+| National Child Benefit Supplement | 6.8 | 12 |
+| Development Application Review | 4.0 | 21 |
+| Cannabis | 2.7 | 9 |
+| Gardiner West Public Realm | 1.0 | 23 |
+| **Total** | **79.1** | |
+
+Figures may not add exactly because of rounding. We left all of this in the transfers. If all of it came from outside, revenues and the surplus would be $79.1 million higher. These are the ones we noticed, not a complete list.
+
+**Some documents came before the approved budget.** The reserve forecast shows what City staff recommended, and so do the budget notes for Solid Waste (PDF p. 6). The approved amounts may differ. The budget book, the detailed budget and the other programs' notes that we quote show what Council approved.
+
+**Some reserves work like ordinary costs.** Of the money going into reserves, $160.8 million is for insurance, vehicles and equipment, and sick leave (284 rows). We treat it as a transfer and flag it in the data. If you count it as an expense, the surplus falls to $1,660.5 million.
+
+**One revenue at Exhibition Place is probably the City's own money.** Row 3507 is revenue labelled `Munic Grants/Subs`, and row 3501 is an expense labelled `Misc`. Each is $969,110. A footnote in the program's budget notes reads "City subsidies for Royal Agricultural Winter Fair (RAWF) space rental fee" (PDF p. 17). So the City seems to be paying the fair's rent to its own Exhibition Place. We left both rows as the City lists them for now, as in our other years. Taking them out would lower revenues and expenses by $1.0 million each, and wouldn't change the surplus.
+
+**Some internal payments may remain.** We still count $36.0 million from City boards and the Parking Authority as revenue (28 rows), because we couldn't tell how much of it is internal. CreateTO's $13.6 million is the largest amount in it (row 2041). Removing the internal part would lower revenues and expenses equally.
+
+**The City may be paying some property tax to itself.** City programs budget $52.9 million for property tax and payments in lieu of it, in 27 rows. Some of that probably comes back to the City as tax revenue, which would count it twice. The 2020 financial report says that the Parking Authority paid the City $22 million of property tax (PDF p. 76). Its budget for realty taxes is $26.3 million (row 14748). Some of the rest may go to the Province for education. Removing the City's part would lower revenues and expenses equally.
+
+**Toronto Community Housing is only partly here.** The City owns the corporation, but we treat it as an outside organization, because its own accounts aren't in the detailed budget. The budget book lists the City's yearly subsidy to it, $251.0 million, on a line of its own (PDF p. 103). No row of the detailed budget names it. But the expenses of Shelter, Support & Housing Administration there are higher than in the book by that amount, so we think that the subsidy is in them.
+
+**Some tax rebates are counted as expenses.** The detailed budget has $29.3 million in grants to developers, based on the added property tax from their projects (row 5088). We subtract waste fee rebates from revenue, so you could argue for doing the same here. Revenues and expenses would both be lower by $29.3 million.
+
+**Don't compare this page with another year's page line by line.** Three things get in the way:
+
+- **The money that Toronto Water and Solid Waste save for capital** is on a different line from 2022 on. [Change 2](#2-reserves-and-capital-counted-as-transfers) gives both versions.
+- **The interest share of debt charges** comes from a different source in each year.
+- **The City changes its labels, categories and programs.** The labels quoted on this page are written as the City wrote them in 2020. Many are spelled differently in other years, and some categories hold different things.
+
+A comparison needs its own checking, which hasn't been done.
+
+**A zero balance is not proof.** If we put a row in the wrong category, the total would still be zero. That is why the rules are published and why we compare with the budget book.
+
+**This isn't an accounting statement.** It leaves out things that audited statements include, such as the yearly charge for wear on buildings and equipment. Don't compare it with the City's audited financial statements.
+
+## Who has checked it
+
+**No separate person has checked it, and it hasn't been reviewed.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2020. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md), [2023](2023-budget-restated.md), [2022](2022-budget-restated.md) and [2021](2021-budget-restated.md) statements.
+
+**Claude's own checks, on 2026-12-20:**
+
+- The statement's totals match ones that another Claude session worked out with separate code, before this version was built.
+- A script compared the figures and quotes on this page with our data files, the City's detailed budget and the PDF pages cited. The ones that it couldn't test were checked separately.
+- Each link under [Sources](#sources) to a PDF on the City's website was tested. Each one returned a file of the same size as our copy.
+- The link to the Council agenda item couldn't be tested by a script, because that website refuses automated requests.
+- The links that download the detailed budgets were tested too. Each one returned a file of the same size as our copy.
+
+These aren't a review. The same assistant did the work and the checking, so it could have made the same mistake in both.
+
+## Check it yourself
+
+1. Open the City's detailed budget, `data/summary by category/source/2020.OperatingBudget.xlsx`. Add up the amount column on the `open data` sheet, without the heading. You should get 0.00. The City lists revenues as negative numbers.
+2. Open [2020.normalized-budget.csv](../output/2020.normalized-budget.csv). It has the City's 17,779 rows, each with its original row number, followed by the 9 rows we added, marked `journal`.
+3. Add up its `amount` column. You should get 0.00 again.
+4. Filter on `rule_id` to see every row a rule changed, then read the rule in [2020.classification.csv](../mappings/2020.classification.csv). The added rows are explained in [2020.journal-entries.csv](../mappings/2020.journal-entries.csv).
+5. Filter on `group` and add up `amount` to check any line in the tables of revenues and expenses. The rule for each row is in `group_rule_id`, and explained in [2020.groups.csv](../mappings/2020.groups.csv).
+6. Disagree with a choice? Change `adj_type` or `group` for those rows and add up the totals again.
+
+In [2020.statement.csv](../output/2020.statement.csv), a line with a `group` is part of the line above it that has none. "Net reserves" is a subtotal. Don't add either a second time.
+
+The last column, `produced_on`, is the date this version of the figures was produced. Quote it when you cite them. It changes only when the contents of the file change.
+
+To rebuild everything, run `.venv/bin/python scripts/normalize_year.py 2020`. The script stops without writing anything if a row is missing, repeated or different from the City's, if a rule matches other rows than the ones approved, if an approval is missing, or if any total differs from the approved one. The [2026 page](2026-budget-restated.md#check-it-yourself) has the full list of checks.
+
+**Names we added are marked.** `(added)` means that the name is ours. [2020.added-labels.csv](../mappings/2020.added-labels.csv) lists every approved name.
+
+These checks catch accidental changes. They can't tell you whether an approved rule was a good decision.
+
+## Sources
+
+The detailed budget is in this repository. The PDFs aren't, so the links go to the City's website, and the file names are the ones we use. Page numbers on this page are PDF page numbers, which can differ from the numbers printed on the pages.
+
+- City of Toronto, approved operating budget, 2020 (the detailed budget): [2020.OperatingBudget.xlsx](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2020.OperatingBudget.xlsx). The link downloads the file, about 0.7 MB.
+- City of Toronto, [2020 Budget Summary](https://www.toronto.ca/wp-content/uploads/2020/08/8de8-2020-city-of-toronto-budget-public-book.pdf) (the budget book): `2020.8de8-2020-city-of-toronto-budget-public-book.pdf`
+- City of Toronto, [2020 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2021/09/95b7-YE-2020-City-of-Toronto-Annual-Financial-Report.pdf), for the debt split, development charges and the Parking Authority's property tax: `2020.95b7-YE-2020-City-of-Toronto-Annual-Financial-Report.pdf`
+- City of Toronto, [Operating Variance Report for the year ended December 31, 2020](https://www.toronto.ca/legdocs/mmis/2021/ex/bgrd/backgroundfile-168632.pdf), on the refugee program: `2020.Operating Variance Report Year Ended December 31.backgroundfile-168632.pdf`
+- City Council agenda item [2020.EX13.2](https://secure.toronto.ca/council/agenda-item.do?item=2020.EX13.2), the 2020 budget decision (the agenda item history): `2020.Budget.Agenda Item History - 2020.EX13.2.pdf`. This link opens a web page. Our copy is a PDF printed from it, so the page numbers apply only to our copy.
+- City of Toronto, [Reserves and Reserve Funds Balance Forecast](https://www.toronto.ca/legdocs/mmis/2020/ex/bgrd/backgroundfile-146010.pdf), published with the proposed 2020 budget (the reserve forecast): `2020.Briefing Note 34 Appendix 1 Reserves and Reserve Funds Balance Forecast.backgroundfile-146010.pdf`
+- City of Toronto, [approved 2020 budget notes for Shelter, Support and Housing Administration](https://www.toronto.ca/wp-content/uploads/2020/04/8f5a-SSHA-PUBLIC-BOOK-BN.pdf), on the housing repairs: `2020.Shelter, Support and Housing Administration.8f5a-SSHA-PUBLIC-BOOK-BN.pdf`
+- City of Toronto, [approved 2020 budget notes for the Toronto Parking Authority](https://www.toronto.ca/wp-content/uploads/2020/04/974f-TPA-2020-Public-Book-V3.pdf), on its surplus: `2020.Toronto Parking Authority.974f-TPA-2020-Public-Book-V3.pdf`
+- City of Toronto, [approved 2020 budget notes for the Toronto Police Service Parking Enforcement Unit](https://www.toronto.ca/wp-content/uploads/2020/04/9796-2020-Public-Book-TPSPEU-V1.pdf): `2020.Toronto Police Service Parking Enforcement Unit.9796-2020-Public-Book-TPSPEU-V1.pdf`
+- City of Toronto, [approved 2020 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/wp-content/uploads/2020/04/97c5-TRCA-2020-Public-Book-V1.pdf): `2020.Toronto and Region Conservation Authority.97c5-TRCA-2020-Public-Book-V1.pdf`
+- City of Toronto, [approved 2020 budget notes for Exhibition Place](https://www.toronto.ca/wp-content/uploads/2020/04/97c6-EP-2020-Public-Book-V1.pdf), on the Royal Agricultural Winter Fair: `2020.Exhibition Place.97c6-EP-2020-Public-Book-V1.pdf`
+- City of Toronto, [approved 2020 budget notes for Toronto Employment and Social Services](https://www.toronto.ca/wp-content/uploads/2020/04/9783-TESS_2020-PUBLIC-BOOK-BN.pdf), which we searched for income credits: `2020.Toronto Employment and Social Services.9783-TESS_2020-PUBLIC-BOOK-BN.pdf`
+- City of Toronto, [recommended 2020 budget notes for Solid Waste Management Services](https://www.toronto.ca/wp-content/uploads/2020/04/900a-SWMS-2020-Public-Book-V2.pdf), which show what staff recommended: `2020.Solid Waste Management Services.900a-SWMS-2020-Public-Book-V2.pdf`
+- City of Toronto, approved operating budget summaries for other years: [2019](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2019.OperatingBudget.xlsx), for the payments between programs, [2021](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2021.approved-operating-budget-summary-2021.xlsx), for street furniture, and [2025](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2025.approved-operating-budget-summary-2025.xlsx), for the transit commission's insurance. Each link downloads a file.

@@ -14,7 +14,7 @@ From 2022 on, the whole gap sits in three rate-supported programs: Toronto Water
 
 ## Workbook totals don't match the budget books
 
-The books give these tax and rate supported totals, in $ billions: 13.47 (2019), 13.5 (2020), 14.02, 14.99, 16.17, 17.12, 18.8, 18.9 (2026). Workbook revenues are higher every year, by about 0.6% in 2019 and 2–2.5% in 2024–2026. The reason is known for 2021 to 2026. For 2022 to 2026, the book's gross total leaves out the special levies. Together they equal the workbook's revenues to the thousand. For 2026 that is 18,863,701 (PDF p. 269) plus 458,754 (p. 263). For 2025 it is 18,849,103 (PDF p. 110) plus 424,456 (p. 103). For 2024 it is 17,119,552 (PDF p. 9) plus 354,795 (p. 105). For 2023 one program has to be added: 16,166,079 plus 292,483 of special levies plus 9,400 for the Toronto Atmospheric Fund (rows 14473 to 14476), which the book leaves out, equals the workbook's 16,467,962. For 2022 it is the same: 14,985,849 (revenues of 10,340,637, PDF p. 103, and a levy of 4,645,212, PDF p. 99) plus 233,588 of special levies plus 8,975 for the Toronto Atmospheric Fund (rows 12966 to 12969 and 19278) equals the workbook's 15,228,412. Gross expenditures work the same way: 13,982,497 (PDF p. 101) plus the same two amounts equals 14,225,060. 2019 and 2020 haven't been checked. Resolve or disclose them before publishing totals.
+The books give these tax and rate supported totals, in $ billions: 13.47 (2019), 13.5 (2020), 14.02, 14.99, 16.17, 17.12, 18.8, 18.9 (2026). Workbook revenues are higher every year, by about 0.6% in 2019 and 2–2.5% in 2024–2026. The reason is known for 2020 to 2026. For 2022 to 2026, the book's gross total leaves out the special levies. Together they equal the workbook's revenues to the thousand. For 2026 that is 18,863,701 (PDF p. 269) plus 458,754 (p. 263). For 2025 it is 18,849,103 (PDF p. 110) plus 424,456 (p. 103). For 2024 it is 17,119,552 (PDF p. 9) plus 354,795 (p. 105). For 2023 one program has to be added: 16,166,079 plus 292,483 of special levies plus 9,400 for the Toronto Atmospheric Fund (rows 14473 to 14476), which the book leaves out, equals the workbook's 16,467,962. For 2022 it is the same: 14,985,849 (revenues of 10,340,637, PDF p. 103, and a levy of 4,645,212, PDF p. 99) plus 233,588 of special levies plus 8,975 for the Toronto Atmospheric Fund (rows 12966 to 12969 and 19278) equals the workbook's 15,228,412. Gross expenditures work the same way: 13,982,497 (PDF p. 101) plus the same two amounts equals 14,225,060. 2019 hasn't been checked. Resolve or disclose it before publishing totals.
 
 For 2021 there are four parts, because the workbook balances and the book's gross expenditure leaves out what Toronto Water and Solid Waste put aside for capital. In thousands of dollars:
 
@@ -22,6 +22,10 @@ For 2021 there are four parts, because the workbook balances and the book's gros
 - Revenues: 14,012,927 (9,523,744, p. 105, and a levy of 4,489,183, p. 101) + 2,237 that covers the Parking Authority's deficit (row 14248) + the same levies and fund = 14,205,053. The last digit is rounding.
 
 The 2021 book's table by category (PDF p. 108) has $2.5M more in service and rent than the workbook, and $2.0M less in other expenditures. So its total is $0.5M higher, while the table by program (p. 103) matches. The book probably missed a late change. That is an inference.
+
+For 2020 the workbook balances, and the book's gross total already includes what Toronto Water and Solid Waste put aside for capital. In thousands of dollars: 13,534,664 (PDF p. 104) + 40,699 and 91,461 of special levies (p. 102; row 5134) + 5,630 for the Toronto Atmospheric Fund (p. 625) = 13,672,454, the workbook's total on each side.
+
+The 2020 book's table by category (PDF p. 109) puts $12.2M in another category: salaries and benefits are 5,785,299 there and 5,773,099 in the workbook, and service and rent is 1,877,019 there and 1,889,219 in the workbook. The total is the same. The files don't say why.
 
 ## Provincial gas tax appears as a reserve fund draw
 
@@ -33,7 +37,9 @@ In 2022 it is inside row 18705, $92,324,700. The City's list of corporate reserv
 
 In 2021 it is inside row 4980, $92,324,700.20. The City's list of corporate reserve draws has $91,600,000 of gas tax (staff report's appendices, PDF p. 11), and the book lists it as "Provincial Revenue" (PDF p. 105). Entry J05 moves it to revenue. The other $724,700.20 stays a transfer. That it is sick leave and police sick pay money is an inference from the reserve forecast (PDF pp. 26 and 27).
 
-In 2019 and 2020, Non-Program Revenues has a similar reserve fund draw of $91.6M to $92.3M, which is probably the gas tax. Those years haven't been checked against their books.
+In 2020 it is inside row 5113, $92,324,700.20. The book lists $91,600,000 of gas tax (PDF p. 106), and the reserve forecast shows it going through the fund (PDF p. 9). Entry J05 moves it to revenue. The other $724,700.20 stays a transfer. That it is sick leave and police sick pay money is an inference from the forecast.
+
+In 2019, Non-Program Revenues has a similar reserve fund draw of $91.6M, which is probably the gas tax. That year hasn't been checked against its book.
 
 ## Development charges appear as a reserve fund draw
 
@@ -56,7 +62,9 @@ The 2022 statement follows the detailed budget. The forecast, the list and the b
 
 In 2021 there are five development charge rows, $51,973,460.09 together (213, 4218, 6836, 15083 and 15425). Two don't match the reserve forecast (PDF pp. 1 and 2): row 4218, Housing Secretariat, is $2.0M more than the forecast's 12,440 thousand, and no draw was found for row 6836, Office of the Controller, $591,510.09. Planning Act money is $2,116,927.75. Both count as revenue (C17 and C19).
 
-2019 and 2020 haven't been checked for either.
+In 2020 there are nine development charge rows, $38,435,718.94 together, and 13 Planning Act rows, $1,140,473.64. Both count as revenue (C17 and C19). The 2020 forecast gives each fund's withdrawals for operating and capital together, so it can't confirm most of them. That row 216, $20.0M in Capital & Corporate Financing, comes from the Spadina subway fund is an inference.
+
+2019 hasn't been checked for either.
 
 ## Corporate rows that the files don't explain
 
@@ -70,17 +78,25 @@ Found while testing 2025. Give each one its own look in any year, instead of let
   - `Fees, Svc Charges` ($5.8M, row 4946) and `Sundry Revenue` ($5.0M, row 4951) in Non-Program Expenditures, and three `Other Recoveries` rows ($2.0M, rows 216, 4950 and 4982). They lower expenses.
   - Three revenue rows in Capital & Corporate Financing, 210, 211 and 214, $4.2M.
   - A lead on row 4951, not a finding: Council approved a one-time $5.0M withdrawal from the Tax Rate Stabilization Reserve to start the vacant home tax (agenda item 2021.EX21.2, PDF p. 26). The amount is the same. The reserve forecast shows no such draw (PDF p. 21), and nothing else ties the row to it. If it is that money, it is a transfer.
+- **Corporate rows in 2020:** these aren't explained by the files. The 2020 page lists each one.
+  - Pay in Non-Program Expenditures, rows 5051, 5066 and 5086, $142.7M.
+  - `Other Expenses` among the corporate revenues, row 5107, $9.8M.
+  - `Sundry Revenue` in Non-Program Revenues, row 5129, $34.4M. About $27.9M of it is the City's share of casino revenue, by inference. The other $6.5M isn't explained.
+  - `Fees, Svc Charges` ($5.7M, row 5093) and `Sundry Revenue` ($1.0M, row 5096) in Non-Program Expenditures, and three `Other Recoveries` rows ($3.9M, rows 220, 5095 and 5124). They lower expenses.
+  - Three revenue rows in Capital & Corporate Financing, 215, 219 and 221, $4.2M.
+  - Two rows differ from their lines in the book (PDF p. 106): investment income is $2.0M higher (row 5120), and the land transfer tax is $3.7M lower (row 5123).
+- **Debt rows in 2020:** row 222, `Rec.From Abcs-Loan R` in Capital & Corporate Financing, is −$3,366,741.09. It lowers expenses, like the same kind of row in 2021 and 2022.
 - **`Prov Grants/Subs` in Non-Program Revenues, 2021:** −$1,518,974,996.50 (row 4969). It is the COVID-19 support that the City expected. The book splits it into $907.5M secured and $611.5M unsecured (PDF p. 101). It has the line "Expected COVID-19 support" (rule C23).
 - **`Provincial Grants & Subsidies` in Non-Program Revenues, 2023:** −$932.8M (row 5794). It is the COVID-19 support that the City expected from the provincial and federal governments (2023 book, PDF p. 87). The City received $109.9M (year-end variance report, PDF p. 2). It has its own line, "Expected COVID-19 support" (rule C23).
 - **The same row in 2022:** −$1,399.1M (row 18719; 2022 book, PDF pp. 96 and 103), with the same line and rule. Three weeks before Council approved the budget, $19M of it had been secured (Briefing Note 18, PDF p. 3). By year-end the City had received $850.3M and found $153.5M of savings, which left a shortfall of $395.3M (year-end variance report, PDF pp. 1 and 2). The same report's table of corporate accounts shows $867.4M received (PDF pp. 17 and 21), and doesn't explain the difference.
 - **Revenue inside Non-Program Expenditures:** `Fees, Svc Charges` (7.5M in 2024 and 2025, 3.1M in 2026) and `Sundry Revenue` (10.0M in 2022, 5.9M in 2023 to 2025). Henrik decided that they lower expenses (2026-12-19). In 2022 the fees are `Fees, Service Charges`, $5.8M (row 18698), and there is also $2.35M of `Other Recoveries` (row 18700), which lowers expenses too. The `Fines` there, $1.45M (row 18699), stay revenue, because someone outside the City pays a fine (Henrik, 2026-12-20). So does the `Tax Levy`, $6.8M (row 18702).
 - **Revenue in Capital & Corporate Financing, 2022:** nine rows add up to the book's Debt Charges revenue, 82,908 thousand (PDF p. 103). The tenth, row 18258, is $150.0M labelled as a recovery from other City divisions. The book shows it as revenue against capital from current (PDF p. 103). The matching charge is row 5190, and the two cancel. Of the nine, four have no rule of their own and stay revenue, $5.7M together: rows 18255 (`Contribution From Current`), 18257, 18259 and 18261.
 - **Debt rows outside the corporate debt line, 2022:** row 2088 is $137,500 labelled `Debt Charges - Principal`, in Economic Development & Culture. It is a transfer (rule C24). Row 18262 is −$3,076,866 labelled `Recovery From Abcs - Loan Repayment`, in Capital & Corporate Financing. It lowers expenses (rule C25; Henrik, 2026-12-20). The same amount is in the 2021 file (row 215), and the row is zero in 2023 (row 230). The files don't name the payers.
-- **`Interest Income` in Non-Program Revenues is probably a charge on late taxes.** The row is $25 thousand more, to the nearest dollar, than the budget book's "Tax Penalty Revenue" in each year checked: 2024 (row 5214, $45.297M; book, PDF p. 109), 2025 (row 7079, $49.525M; PDF p. 107) and 2026 (row 6078, $59.280M; PDF p. 267). It is the same in 2022 (row 18711, $36.925M; PDF p. 103) and 2021 (row 4977, $32.025M; PDF p. 105). This is an inference.
+- **`Interest Income` in Non-Program Revenues is probably a charge on late taxes.** The row is $25 thousand more, to the nearest dollar, than the budget book's "Tax Penalty Revenue" in each year checked: 2024 (row 5214, $45.297M; book, PDF p. 109), 2025 (row 7079, $49.525M; PDF p. 107) and 2026 (row 6078, $59.280M; PDF p. 267). It is the same in 2022 (row 18711, $36.925M; PDF p. 103) and 2021 (row 4977, $32.025M; PDF p. 105). In 2020 it is $30 thousand more (row 5119, $32.030M; PDF p. 106). This is an inference.
 - **`Other Services` in Non-Program Expenditures, 2022:** $95,100,000 (row 5167). It is the program's second largest expense, after the salaries in row 5159 ($177.3M), which aren't explained either. No document found says what it is for. The program has no row with this label in 2021, and it is zero in 2023 (row 5736). It is inside the book's Other Corporate Expenditures, 248,624 thousand, which the book doesn't break down (PDF p. 101). The year-end variance report mentions a "provision for COVID-19 funding held in Non-Program" in that line, without an amount (PDF p. 53). INFERENCE: the row may be that provision. Henrik decided that it stays an expense in Outsourcing (rules D02 and E07), and the 2022 page says that it isn't explained (2026-12-20).
-- **Parking tags** have one line for costs and one for revenue in the budget book, but no program in the detailed budget. The book's totals for Non-Program Expenditures and Non-Program Revenues include those lines, and match the detailed budget in 2024 to 2026, so the money is inside those two programs. Most of the rows can't be identified. In 2024 the `Fines` row (5213, $102.5M) is less than tags bring in ($121.2M), so part of that revenue is in other rows. For 2022 a briefing note gives the parts (Briefing Note 5, PDF pp. 2 and 3): $52.0M for the police unit and $9.3M of payments to the Province (row 5168) make the book's $61.3M of costs, and $88.3M from tags and $1.1M that the unit earns make its $89.4M of revenue. The 2022 `Fines` row (18707) is $71.6M. For 2021, Briefing Note 2 gives $50.5M for the police unit and $8.3M of payments to the Province and other ticket costs. Revenue is $79.3M from tags and $1.3M that the unit earns. The `Fines` row (4976) is $64.3M.
-- **A fee row in Non-Program Revenues is unexplained in every year from 2021 to 2026.** Its label is `Fees, Service Charges` (`Fees, Svc Charges` from 2024). Each year's page says so.
-  - The rows: 2021 row 4970, $19.2M; 2022 row 18706, $20.4M; 2023 row 5781, $21.3M; 2024 row 5227, $22.4M; 2025 row 7072, $31.6M; 2026 row 6072, $26.1M. The budget books have no line with this name or any of these amounts.
+- **Parking tags** have one line for costs and one for revenue in the budget book, but no program in the detailed budget. The book's totals for Non-Program Expenditures and Non-Program Revenues include those lines, and match the detailed budget in 2024 to 2026, so the money is inside those two programs. Most of the rows can't be identified. In 2024 the `Fines` row (5213, $102.5M) is less than tags bring in ($121.2M), so part of that revenue is in other rows. For 2022 a briefing note gives the parts (Briefing Note 5, PDF pp. 2 and 3): $52.0M for the police unit and $9.3M of payments to the Province (row 5168) make the book's $61.3M of costs, and $88.3M from tags and $1.1M that the unit earns make its $89.4M of revenue. The 2022 `Fines` row (18707) is $71.6M. For 2021, Briefing Note 2 gives $50.5M for the police unit and $8.3M of payments to the Province and other ticket costs. Revenue is $79.3M from tags and $1.3M that the unit earns. The `Fines` row (4976) is $64.3M. For 2020 the book has $114.8M of revenue and $62.1M of costs. The police unit's $50.8M and the payments to the Province (row 5079, $11.3M) add up to those costs, so they probably are them. We found no briefing note for that year.
+- **A fee row in Non-Program Revenues is unexplained in every year from 2020 to 2026.** Its label is `Fees, Service Charges` (`Fees, Svc Charges` in 2020, 2021 and from 2024). Each year's page says so.
+  - The rows: 2020 row 5114, $27.3M, of which about $25.1M is parking tag money by inference; 2021 row 4970, $19.2M; 2022 row 18706, $20.4M; 2023 row 5781, $21.3M; 2024 row 5227, $22.4M; 2025 row 7072, $31.6M; 2026 row 6072, $26.1M. The budget books have no line with this name or any of these amounts.
   - A lead, not a finding: part of it may be parking tag money. In 2022 to 2024 the `Fines` row is $16.7M, $17.6M and $18.7M less than tags bring in, so other rows hold that much. This row is big enough, but so are others together. In 2025 and 2026 `Fines` is larger than the tag revenue, so the comparison shows nothing. The parking tag briefing notes don't mention fees charged on tickets.
 
 ## Payments between City programs labelled "From Current" and "To Current"
@@ -128,7 +144,8 @@ Two revenue rows at Exhibition Place have an expense row of exactly the same amo
 
 - The revenue row comes first in each pair. `Miscellaneous` is spelled `Misc` except in 2022 and 2023. The grant is `Munic Grants/Subs` in 2019 to 2021 and 2024, `Municipal Grants & Subsidies` in 2022 and 2023, and `Grants & Subsidies` in 2025 and 2026.
 - That the rows are linked is an inference. The files don't say whether one part of the City pays another, or whether outside money is passed on.
-- Nothing shows that the grant is City money. What suggests it is the label ("municipal" in 2019 to 2024) and the matching expense. The City's budget notes count it under "Sundry and Other Revenues". The sum of our rows matches that line only if the grant is included:
+- **In 2019 and 2020 the grant is the City's own money.** The approved 2020 notes list $969.1 thousand of "Other Subsidies" for both years, with the footnote "City subsidies for Royal Agricultural Winter Fair (RAWF) space rental fee; prior to 2019 the subsidy amount was paid directly to the RAWF" (PDF p. 17). So the City seems to pay the fair's rent to its own Exhibition Place. That the matching expense row is the other side of it is still an inference.
+- **For 2021 to 2026 it is probably the same money.** The amount, the service and the matching expense are the same, but no notes for those years repeat the footnote. From 2022 on, the City's budget notes count it under "Sundry and Other Revenues". The sum of our rows matches that line only if the grant is included:
 
   | Budget | `Other Recoveries`, `Sundry Revenue` and grants | The notes' "Sundry and Other Revenues", in thousands | Source |
   |---|---:|---:|---|
@@ -139,8 +156,8 @@ Two revenue rows at Exhibition Place have an expense row of exactly the same amo
 
   - The 2026 sum includes a second grant of $748,749 (row 3640), which no expense matches.
   - The 2023 notes have a category named "Other Subsidies (City Fundings)", but with amounts only for 2020 and 2021. The 2026 notes have no such category.
-  - We have no notes that give the budgets for 2019 to 2021 or 2024.
-- The statements for 2022 to 2026 count all of these rows as revenue and as an expense, and the pages disclose them. If the money is internal, revenues and expenses are each too high by that amount. The surplus doesn't change. Henrik will decide the treatment later, for all years together.
+  - We have no notes that give the budget for 2024.
+- The statements for 2020 to 2026 count all of these rows as revenue and as an expense, and the pages disclose them. If the money is internal, revenues and expenses are each too high by that amount. The surplus doesn't change. Henrik will decide the treatment later, for all years together.
 
 ## Exhibition Place's 2025 budget differs between two City files
 
@@ -172,6 +189,8 @@ The City's list of corporate reserve draws (staff report's Appendix 3, PDF p. 1)
 - The other draws, $234.2M in 133 rows of 36 programs, haven't been matched to funds. The reserve forecast shows eight funds with restricted money that give $101.1M to operating budgets, such as the Public Realm fund ($25.8M, PDF p. 26) and the Building Code Act fund ($17.6M, PDF p. 6). The page lists them as a weak point.
 
 ## Categories change
+
+`mappings/category-names.2019-2026.csv` lists every category name, with the years that use it.
 
 - `Salaries And Benefits` (2019–2020) becomes `Salaries` and `Benefits` from 2021.
 - `Licences & Permits Revenue`, `Other Subsidies` and `Sundry and Other Revenues` appear only in 2019–2020. `Other Revenue` starts in 2021.

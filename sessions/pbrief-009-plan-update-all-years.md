@@ -123,7 +123,17 @@ Propose the coding briefs: how many, in what order, and what each one changes. S
 
 ## Approval
 
-_(Henrik's decision on each proposal, with the date)_
+**Henrik, 2026-12-20, in the Budgetpedia Agenda session: all seven questions approved as recommended**, with one change to question 7.
+
+1. `Cont - Local Boards` and the programs' `Trans Fr Parking` rows become offsets, as recoveries from City agencies and boards (rule C35, Offsets line). The planner's check: the change is about 5% of "All other revenue" but 0.25% of revenues, so keeping them as revenue was also open. Henrik chose C35.
+2. 2022 row 18255 ($1,477,508.20) is contribution from current, an internal charge.
+3. The larger Exhibition Place pair stays as published, disclosed as unexplained.
+4. The terminology draft is adopted: "treats savings as expenses" on all eight pages, and "added row" instead of "balancing" on the 2026 page.
+5. "Planning Act money" (paid by property owners, mostly developers). The corporate fees row is "probably mostly parking tags" for 2019 to 2024 and unexplained for 2025 and 2026.
+6. `output/` is rounded to the cent. `working/` keeps the City's values.
+7. The briefs: T, A, B, C and R, as in Part 3, **but run in pairs to finish the same evening**: T alongside A, then B alongside C, then R. Written as [cbrief-030](cbrief-030-update-tools.md) (T), [cbrief-031](cbrief-031-update-mappings-output.md) (A), [cbrief-032](cbrief-032-update-spreadsheets.md) (B) and [cbrief-033](cbrief-033-update-pages.md) (C, with the plan for R).
+
+The proposed mapping files are approved as they stand. The planner reran all eight years with them in a scratch copy: every check passed, the surplus is unchanged in every year, and the internal-charges changes are as on the agenda (2022 +$2,834.52, 2023 −$168,900.15, 2024 −$721,019.00, 2025 and 2026 −$256,080.00).
 
 ## Report
 
@@ -145,7 +155,7 @@ _(Henrik's decision on each proposal, with the date)_
 
 - **Model and usage:**
   - Model: Claude Opus 5.5 (`claude-opus-5-5`).
-  - `/usage` wasn't read at the start, and Henrik is asked for a reading at the end.
+  - `/usage` wasn't read at the start. At the end (2026-12-20), the weekly limit was at 29% and the Fable limit at 40%, both resetting on Sunday, December 27. Those figures cover every session on the account, not only this one.
   - The context was summarized once during the run.
   - No helper sessions were used.
 - **Produced:**

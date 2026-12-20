@@ -1,6 +1,6 @@
 ---
 title: Apply the 2022 review's follow-ups, then build the 2022 spreadsheet with a Rules sheet
-status: queued
+status: done
 written: 2026-12-20
 written_at: 2923c40
 depends_on: cbrief-021, with its Review
@@ -113,7 +113,105 @@ Add a 2022 block to `scripts/product_notes.py`, then build `data/products/2022.p
 
 ## Report
 
-_(added by the session that runs it)_
+_(2026-12-20)_
+
+All three parts are done and every check passes. The draft is ready for its review. It isn't listed as published.
+
+- **Model and usage:** Claude Opus 5.5 (`claude-opus-5-5`). `session_usage.py` at the start: 3 replies, output 906. Just before this Report was written: 08:26 to 08:52, working time 26 min, 53 replies, new input 8,100, cache written 879,739, cache read 4,917,531, output 95,731. The session's context was summarized once along the way.
+
+- **Built:**
+  - `data/products/2022.pro-forma-normalized-statement.revision-1.ods`, made 2026-12-20 at 08:51. **Review this exact file, and don't rebuild it:**
+
+    `sha256 a9c5ab5f99774c467b95dd085d7f6fe6a926d5beb32e46aed18bc09a1afe7ca3`
+  - **Part 1:** all four items, in the page, `notes/known-data-problems.md`, the skill, and the Status lines of `README.md` and `CLAUDE.md`.
+  - **One correction on the page that the brief didn't ask for.** Two sentences said that the City covered the COVID-19 shortfall with $300M of capital funding and $95.3M from a reserve. The variance report only recommends this (PDF pp. 2, 4 and 5). Both sentences now say that staff proposed it, and the page lists the change.
+  - **`scripts/export_products.py`:** the Rules sheet, for every year. The script stops if a code has no words, if there are words for a code that the year doesn't have, or if a count or amount differs from `output/`. The Changes sheet names a sheet that is new in a revision. A year can also replace the wording of a transfer line. 2022 needs this, because C24 puts a second row in Debt principal.
+  - **`scripts/product_notes.py`:** the words for the Rules sheet, for all five years, and the 2022 block. No existing line was changed or removed.
+
+- **Check results:**
+  - **Part 1: pass.** A script found each quote and figure from the approved notes on the page cited: Public Health p. 21, the conservation authority p. 10, Transportation Services pp. 11, 13 and 41, and Exhibition Place p. 10. The fifth, Employment and Social Services, is cited only for not mentioning income credits. The page has no link to a staff version of those five. No sentence in the three files still says that 2022 hasn't been reviewed. `normalize_year.py 2022`, run in a scratch copy, left every file in `output/` unchanged.
+  - **Figures: pass.** The script matched 19,724 rows and 243 totals with `output/`. A throwaway script, run on the real file, adds up the Rows sheet:
+
+    | | Result | Expected |
+    |---|---:|---:|
+    | Rows | 19,724 (19,714 + 10) | 19,724 (19,714 + 10) |
+    | Revenues | 13,943,526,227.41 | 13,943,526,227.41 |
+    | Expenses | 11,935,915,395.71 | 11,935,915,395.71 |
+    | Operating surplus | 2,007,610,831.70 | 2,007,610,831.70 |
+    | Net internal transfers | 2,007,610,831.82 | 12 cents more than the surplus |
+
+  - **Rules sheet: pass.** The same script added up each code from the Rows sheet and compared it with the Rules sheet. In every year, no code is missing and no figure differs. The 2022 results are the ones expected. The other years are scratch builds:
+
+    | Year | Change codes | Rows | Dollars | Group codes | Rows with no group rule |
+    |---|---:|---:|---:|---:|---:|
+    | 2022 | 31 | 19,724 | 0.12 | 34 (19,174 rows, −2,007,610,831.70) | 550 (2,007,610,831.82) |
+    | 2023 | 29 | 20,137 | −0.03 | 34 | 450 |
+    | 2024 | 29 | 18,595 | −0.41 | 34 | 391 |
+    | 2025 | 29 | 20,562 | 0.13 | 32 | 420 |
+    | 2026 | 26 | 18,044 | −0.24 | 30 | 356 |
+
+  - **Amounts in the notes: pass.** The others are worked out from `output/`. These are typed, because they come from a document. A script found each amount on its page, except for the 44.6% and the last two, which the table explains:
+
+    | Amount | Source |
+    |---|---|
+    | $850.3M of COVID-19 support received | variance report, PDF pp. 1 and 2 |
+    | $867.4M, another table's figure for it | variance report, PDF pp. 17 and 21 |
+    | $300M and $95.3M, proposed to cover the shortfall | variance report, PDF p. 4 |
+    | $19M secured | Briefing Note 18, PDF p. 3 |
+    | $439M of principal, and $291M of the City's own interest | 2022 financial report, PDF pp. 79 and 87 |
+    | $375M of interest and $465M of principal, with the agencies | 2022 financial report, PDF pp. 81 and 65 |
+    | 44.6% | worked out from the two amounts above |
+    | $275.3M, Toronto Community Housing's yearly subsidy | budget book, PDF p. 100 |
+    | $6.780M and $26.842M, its one-time payments | agenda item 2022.EX30.2, PDF p. 26 |
+    | $76.6M of Public Health costs | approved budget notes, PDF p. 21. It's the sum of the starred lines |
+    | 101.1, the restricted reserve draws | reserve forecast, PDF pp. 6, 21 and 23 to 26. Taken from the page's table, which cbrief-021's review covered. I didn't add it up again |
+
+  - **Reasons on the Rules sheet:** I compared the estimates, judgements and inferences with the `reason` column in `mappings/`, for all five years, and found nothing misleading. One difference in where it's said: R14's words add that penalties for late property tax are probably under investment income. The mappings record that inference under R13.
+  - **Formulas: pass.** No cell shows an error. The only typed numbers outside Rows are the zero for transfers on the line "The City's detailed budget", as in the other years, and the 101.1, which is in blue and has a note.
+  - **Images: pass.** I looked at every sheet, every page of Rules, and the first and last pages of Rows, in a trial build made ten minutes earlier. The real file's contents are identical apart from the time. Only the long labels on the Rows sheet are cut short, as in the other years. The Statement sheet shows nominal figures, the statement base, revision 1, the date and time, and the credit.
+  - **Other years: pass.** Built in scratch copies only. 2023 and 2024 needed a made-up list of changes, which isn't in the real script. No row changed its label, group or rule.
+
+    | Trial | Figures on the other sheets | Moved |
+    |---|---:|---:|
+    | 2023 revision 2 against revision 1 | 308 | 0 |
+    | 2024 revision 2 against revision 1 | 302 | 0 |
+    | 2025 revision 2 against revision 1 | 294 | 0 |
+    | 2026 revision 3 against revision 2 | 283 | 0 |
+
+  - **Published files: pass,** checked again after the real build. All five match `revisions.csv`, and all 329 files in `data/MANIFEST.sha256` match.
+  - **Break tests,** in scratch copies. The script stopped all of them:
+
+    | Test | Stopped? |
+    |---|---|
+    | A filter that matches nothing | Yes |
+    | An amount typed into a note | Yes |
+    | A published file altered, so its checksum is wrong | Yes |
+    | `--published` with a wrong checksum | Yes, and the list is unchanged |
+    | A rule code with no line on the Rules sheet (C24, then C25) | Yes |
+    | A line for a code that isn't in the year (R31) | Yes |
+    | A row named with the wrong label | Yes |
+    | One dollar changed in `output/` | Yes |
+
+    My first try at the last test proved nothing, because the change hadn't been made. I checked that it had, and ran it again. I didn't test edited words again. cbrief-020 showed that only the checksum from the review protects those.
+
+- **What the brief got wrong:** nothing that changes the work. It says that C25 is for "agency loan repayments". That the payers are the City's own agencies is our reading of "Abcs", so the sheet calls it an inference.
+
+- **Also found:**
+  - **Row 18706** in Non-Program Revenues, $20.4M labelled only `Fees, Service Charges`. The new skill step, run on 2022, finds it: it's 1.1% of user fees and licences, and the page doesn't mention it. 2023 has the same kind of row, at $21.3M (row 5781), and its page doesn't mention it either. The other large corporate rows have a label that explains them or are on the page. See question 1.
+  - **Shelter, Support & Housing Administration has more of the "Other Expenses" than the police in 2022.** The note names both, after the TTC.
+
+- **Left out, and why:**
+  - **The link on the 2022 page, listing and uploading.** Out of scope.
+  - **The `data/products/` line in `CLAUDE.md`,** which still says "2023 to 2026 so far". The brief covers only the Status line. I suggest "2022 to 2026 so far", with the publishing step.
+
+- **Decisions still needed from Henrik:**
+  1. **Row 18706.** I recommend a sentence on the page, saying that we count it in user fees and that the label doesn't say what the fees are for. Row 5781 could get the same sentence on the 2023 page. Its treatment wouldn't change. The draft spreadsheet doesn't mention it either. Adding it there means a rebuild and a new checksum, so decide before the review if you want it in revision 1.
+  2. **Publishing the 2022 file,** after its review.
+  3. **Whether the other years get a new revision** with the Rules sheet. The script is ready. Each year needs a line in its list of changes.
+
+- **What the skill should learn:**
+  - A report that recommends something doesn't show that it happened. Say who proposed it, unless a later document confirms it.
+  - Before trusting a break test, check that the break was made.
 
 ## Review
 

@@ -227,6 +227,8 @@ Report the numbers, not just "passed".
 
 **A zero balance doesn't prove the classifications are right.** A misclassified row still sums to zero. Compare with the budget book wherever it has a matching figure.
 
+**After a build, list every large row in the corporate programs:** each one that is 1% or more of the surplus, or of its line or group in the statement. Include rows that were given their usual group without a special rule. Each one needs a label that explains it, a source, or a note on the page that says it isn't explained. In 2022 the review found a $95.1M row labelled only `Other Services`. It was 4.0% of its group, and the page hadn't mentioned it.
+
 **When to stop** (agreed with Henrik, 2026-12-20):
 
 - Settle or disclose anything that could move a main line of the statement, or the operating surplus, by 1% or more.

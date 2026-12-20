@@ -5,6 +5,7 @@
 
 Reads   output/{year}.normalized-budget.csv and output/{year}.statement.csv
         mappings/{year}.groups.csv   the approved grouping rules
+        mappings/{year}.classification.csv and {year}.journal-entries.csv   the codes of the change rules and added entries
         scripts/product_notes.py     the words, one block per year
         data/products/revisions.csv  the published revisions, with their checksums
 Writes  data/products/{year}.pro-forma-normalized-statement.revision-{number}.ods
@@ -30,7 +31,12 @@ anything differs, it stops and writes nothing. Needs LibreOffice.
 No amount may be typed into the words in product_notes.py, for any year. check_words()
 says what counts as an amount.
 
-The Changes sheet comes from comparing each revision's file with the one before it.
+The Rules sheet explains every code in the Rows sheet's Change rule and Group rule columns, and
+counts and adds up its rows. The script stops if a code has no line there, or if a line's code
+isn't in that year's rows and mappings.
+
+The Changes sheet comes from comparing each revision's file with the one before it. A sheet that
+the older revision doesn't have is named there as new, and its figures aren't listed as moved.
 
 The Statement sheet shows the date and time that the spreadsheet was made, in Toronto
 time, because there can be several versions in a day. The figures have their own date.
@@ -66,6 +72,7 @@ REVISION_COLUMNS = ["year", "revision", "file", "sha256", "published_on"]
 CREDIT = "Budgetpedia (Henrik Bechmann)"
 LICENCE = "Contains information licensed under the Open Government Licence – Toronto"
 LICENCE_LINK = "https://open.toronto.ca/open-data-licence/"
+MAPPINGS_LINK = "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/mappings/"
 TORONTO = ZoneInfo("America/Toronto")
 
 NAVY, GREY, PALE, BAND = "1F3A5F", "595959", "EEF2F7", "D9E2EC"
@@ -177,6 +184,8 @@ def year_notes(rows, rules, year):
         unknown = set(block[side]) - {x[0] for x in lines}
         if unknown:
             stop(f"product_notes.py has a {side} note for a line that isn't on the {year} statement: {sorted(unknown)}")
+    if set(block.get("transfers", {})) - {x[0] for x in shared.TRANSFERS}:
+        stop(f"product_notes.py has a note for a transfer that isn't on the {year} statement")
     known = [x[0] for x in shared.REVENUE]
     for group, after, _ in block.get("extra_revenue", []):
         if after not in known:
@@ -206,7 +215,7 @@ def year_notes(rows, rules, year):
             values[name] = f"{len(find(rows, how[0])):,} rows"
         elif kind == "debt_at":  # how far the surplus moves if this percentage of debt charges is interest, and the decimals to show
             interest, both = (add_up(rows, shared.FIGURES["interest_share"][n]) for n in (1, 2))
-            values[name] = f"${abs(both * how[0] / 100 - interest) / 1000000:,.{how[1]}f}M"
+            values[name] = f"${abs(both * Decimal(str(how[0])) / 100 - interest) / 1000000:,.{how[1]}f}M"
         else:
             values[name] = how[0]
     by_row = {x["source_row"]: x["commitment_item"] for x in rows if x["row_kind"] == "published"}
@@ -223,6 +232,16 @@ def year_notes(rows, rules, year):
     names = {**shared.RULE_NAMES, **block["rule_names"]}
     if {x[0] for x in rules} != set(names):
         stop(f"the grouping rules don't match the plain names in product_notes.py: {sorted({x[0] for x in rules} ^ set(names))}")
+    change_rules = {**shared.CHANGE_RULES, **block["change_rules"]}
+    read_codes = lambda name, column: {x[column] for x in csv.DictReader((ROOT / f"mappings/{year}.{name}.csv").open(encoding="utf-8-sig", newline=""))}
+    group_reasons = {**shared.GROUP_REASONS, **block["group_reasons"]}
+    for what, words, *sources in (("change rule", change_rules, {x["change"] for x in rows}, read_codes("classification", "rule_id") | read_codes("journal-entries", "entry_id")),
+                                  ("grouping rule", group_reasons, {x["group_rule"] for x in rows} - {""}, set(names))):
+        for codes in sources:
+            if codes - set(words):
+                stop(f"the {year} Rules sheet has no line for these codes ({what}): {sorted(codes - set(words))}")
+            if set(words) - codes:
+                stop(f"the {year} Rules sheet has a line for these codes ({what}), which aren't in that year's rows or mappings: {sorted(set(words) - codes)}")
     steps = [(label, ids, fill(why)) for label, ids, why in shared.STEPS + block["steps"]]
     covered = [i for _, ids, _ in steps for i in ids] + sorted(shared.NOT_STEPS | block["not_steps"])
     if sorted(covered) != sorted({x["change"] for x in rows}):
@@ -242,11 +261,13 @@ def year_notes(rows, rules, year):
         "revenue": revenue,
         "without": [(label, group, fill(note)) for label, group, note in block.get("surplus_without", [])],
         "expense": [(group, fill(block["expense"].get(group, note))) for group, note in shared.EXPENSE],
-        "transfers": [(line, fill(note)) for line, note in shared.TRANSFERS],
+        "transfers": [(line, fill(block.get("transfers", {}).get(line, note))) for line, note in shared.TRANSFERS],
         "principles": [fill(x) for x in shared.PRINCIPLES],
         "levies": fill("Money set aside. Includes {levies} from special property tax levies for transit and housing."),
         "divisions": fill(shared.DIVISIONS + (f" The {abs(left):.0f} cents left over, from rounding in the City's file, are in total expenses." if left else "")),
         "steps": steps, "steps_footnote": fill(block["steps_footnote"]), "rule_names": names, "open_items": items,
+        "change_rules": {code: (fill(meaning), fill(why)) for code, (meaning, why) in sorted(change_rules.items())},
+        "group_reasons": {code: fill(why) for code, why in sorted(group_reasons.items())},
         "reviewed": fill(block["reviewed"]), "typed_note": fill(block["typed_note"]), "changes": block["changes"],
     }
 
@@ -439,7 +460,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     widths = [50, 13, 13, 14, 15, 72, 22]
     ws, r = sheet(wb, "From City to normalized", "From the City's totals to ours", [
         "Each step moves amounts between columns, or adds an amount that is missing from the City's file. $ millions. "
-        "To see the rows behind a step, filter the Rows sheet on its change rules. Rules D01 and D02 mark rows left as the City has them.",
+        "To see the rows behind a step, filter the Rows sheet on its change rules. The Rules sheet explains each one. Rules D01 and D02 mark rows left as the City has them.",
         f"The City's file doesn't balance: revenues are ${-sum(Decimal(x['amount']) for x in rows if x['row_kind'] == 'published') / 1000000:,.1f}M higher than expenses. "
         "The first step explains why.",
         *notes["principles"],
@@ -481,7 +502,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     widths = [26, 72, 16, 12, 12]
     ws, r = sheet(wb, "Inside each group", "What each group is made of", [
         f"The grouping rules as of {agreed}. They may still be refined. $ millions.",
-        "To see the rows behind a line, filter the Rows sheet on its group rule.",
+        "To see the rows behind a line, filter the Rows sheet on its group rule. The Rules sheet explains each one.",
     ], widths)
     header(ws, r, ["Group", "What's in it", "$ millions", "Rows", "Rule"], {3, 4})
     r += 1
@@ -605,6 +626,54 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     put(ws, f"A{r + 1}", notes["typed_note"], color=GREY, italic=True)
     ws.freeze_panes = f"B{top}"
 
+    # Rules
+    widths = [12, 50, 84, 11, 23]
+    ws, r = sheet(wb, "Rules", "What each rule code means", [
+        "Every line on the Rows sheet has a code in its Change rule column, and most have one in its Group rule column. To look up a row, find its codes here.",
+        "A change rule says what we did with a row that the City published, or why we added one. Codes that start with D mark rows left as the City has them. Codes that start with J are entries that we added. "
+        "A group rule says which line of the statement a row of revenue (R) or expense (E) belongs to.",
+        "Dollars and cents, with the City's signs: expenses positive, revenues negative. Money put into reserves, capital or debt principal is positive, and money taken out of reserves is negative. "
+        "So a minus sign on an expense code means that it lowers expenses. A code with rows but no dollars (–) has amounts that cancel.",
+        "The reasons here are short versions. The full ones, with their sources, are in these files in our public repository:",
+        *(["Change rules"] * 3),
+    ], widths)
+    for n, (text, name) in enumerate((("Change rules C and D", "classification"), ("Added entries J", "journal-entries"), ("Group rules E and R", "groups")), r - 4):
+        put(ws, f"A{n}", f"{text}: {year}.{name}.csv", color="0563C1").hyperlink = f"{MAPPINGS_LINK}{year}.{name}.csv"
+        ws.row_dimensions[n].height = 16
+    header(ws, r, ["Code", "What it means", "Why", "Rows", "Dollars"], {4, 5})
+    ws.print_title_rows = f"{r}:{r}"
+    r += 1
+    ws.freeze_panes = f"A{r}"
+
+    def rule_block(title, lines, column, total_label):
+        nonlocal r
+        for c in "ABCDE":
+            put(ws, f"{c}{r}", title if c == "A" else None, bold=True, color=NAVY, fill=BAND, size=11)
+        ws.row_dimensions[r].height = 18
+        r += 1
+        first = r
+        for code, meaning, why in lines:
+            # Transfers have no group rule, so their line is found by how the rows are counted
+            key, value = ("type", q("transfer")) if code == "(blank)" else (column, f"$A{r}")
+            put(ws, f"A{r}", code, bold=True, color=NAVY, bottom=THIN)
+            put(ws, f"B{r}", meaning, wrap=True, bottom=THIN)
+            put(ws, f"C{r}", why, wrap=True, bottom=THIN, indent=1)
+            put(ws, f"D{r}", f"=COUNTIF({col[key]},{value})", COUNT, color=GREY, bottom=THIN)
+            put(ws, f"E{r}", f"=ROUND({total((key, value))},2)", DOLLARS, bottom=THIN)
+            height(ws, r, (meaning, widths[1] * 0.92), (why, widths[2] * 0.92))
+            check[("Rules", f"D{r}")], check[("Rules", f"E{r}")] = ("count", column, code), ("dollars", column, code)
+            r += 1
+        for c in "ABCDE":
+            put(ws, f"{c}{r}", total_label if c == "A" else f"=SUM(D{first}:D{r - 1})" if c == "D" else f"=ROUND(SUM(E{first}:E{r - 1}),2)" if c == "E" else None,
+                COUNT if c == "D" else DOLLARS if c == "E" else None, bold=True, top=THIN, fill=PALE)
+        check[("Rules", f"D{r}")], check[("Rules", f"E{r}")] = ("count", column, None), ("dollars", column, None)
+        r += 2
+
+    rule_block("Change rules", [(code, *words) for code, words in notes["change_rules"].items()], "rule", "Total, change rules")
+    rule_block("Group rules", [(code, notes["rule_names"][code], why) for code, why in notes["group_reasons"].items()]
+               + [("(blank)", "Transfers, which have no group rule", "Money moved inside the City, and debt principal, are neither revenue nor expenses. So these rows aren't in a group.")],
+               "group_rule", "Total, group rules and transfers")
+
     # Changes
     if history:
         widths = [30, 62, 24, 20, 20]
@@ -722,6 +791,14 @@ def verify(path, check, rows, statement):
     named = {"revenue": statement["Revenues", ""], "expense": statement["Expenses", ""], "transfer": statement["Net internal transfers", ""]}
     for (title, ref), key in check.items():
         sign, scale = 1, Decimal(1000000)
+        if key[0] in ("count", "dollars"):  # the Rules sheet: rows and dollars of one code, or of a whole block
+            _, column, code = key
+            mine = [x for x in rows if code is None or x[FIELDS[column]] == ("" if code == "(blank)" else code)]
+            want = Decimal(len(mine)) if key[0] == "count" else sum((Decimal(x["amount"]) for x in mine), Decimal(0))
+            got = book[title][ref].value
+            if got is None or abs(Decimal(str(got)) - want) > Decimal("0.005"):
+                stop(f"{title}!{ref} shows {got}, but output/ gives {want}")
+            continue
         if key == "zero":
             want = Decimal(0)
         elif key == "surplus":
@@ -785,7 +862,8 @@ def figures_in(path):
             if not numbers:
                 section = line[0] or section
                 continue
-            second = line[1] if isinstance(line[1], str) else ""
+            # On the Rules sheet the code is the label. Its meaning can be reworded without the figures moving
+            second = line[1] if isinstance(line[1], str) and ws.title != "Rules" else ""
             for column, value in numbers.items():
                 key = (ws.title, section if line[0] or not second else "", first, second, column)
                 if key in figures:
@@ -797,6 +875,10 @@ def figures_in(path):
 def compare(old, new, number):
     """What moved between two revisions: figures with their old and new amounts, and rows."""
     (old_figures, old_rows), (new_figures, new_rows) = old, new
+    # A sheet that only the newer revision has is named once, instead of listing all its figures as moved
+    sheets = {key[0] for key in old_figures}
+    new_sheets = sorted({key[0] for key in new_figures} - sheets)
+    new_figures = {key: value for key, value in new_figures.items() if key[0] in sheets}
     moved = []
     for key in [*new_figures, *(k for k in old_figures if k not in new_figures)]:
         a, b = old_figures.get(key), new_figures.get(key)
@@ -815,7 +897,9 @@ def compare(old, new, number):
     summary = (f"{len(moved):,} {'figure' if len(moved) == 1 else 'figures'} moved, listed below." if moved else
                f"No figure moved. All {len(new_figures):,} figures on the other sheets, and the amounts of all {len(new_rows):,} rows, are the same as in revision {number - 1}.")
     summary += f" Rows with a different label, group or rule: {changed:,}." if changed else " No row has a different label, group or rule."
-    return {"moved": moved, "summary": summary}
+    if new_sheets:
+        summary += f" New in this revision, with nothing to compare: the {' and '.join(new_sheets)} {'sheet' if len(new_sheets) == 1 else 'sheets'}."
+    return {"moved": moved, "summary": summary, "new_sheets": new_sheets}
 
 
 def made_on(path):
@@ -887,6 +971,8 @@ def check_draft(path, year, number, folder):
         difference = compare(fresh, figures_in(back), number)
     except (KeyError, IndexError, TypeError, ValueError, ArithmeticError) as problem:
         stop(f"the file isn't laid out like one that this script builds ({type(problem).__name__}: {problem})")
+    if difference["new_sheets"]:
+        stop(f"the file has figures on sheets that this script doesn't make: {difference['new_sheets']}")
     if difference["moved"]:
         key, want, got = difference["moved"][0]
         stop(f"the file's figures aren't the ones output/ gives. Number that differ: {len(difference['moved']):,}. The first is {key}: {got}, not {want}")

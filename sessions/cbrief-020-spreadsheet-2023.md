@@ -178,6 +178,19 @@ Both parts are done, and every check passes except one part of the break tests: 
   - When a filter lists several labels, check that each one matches something. A total can look reasonable with one label missing. The script now does this.
   - After changing a note, look at the page image again. A row's height is only an estimate, and the last word can disappear.
 
+## After the Report
+
+_(2026-12-19, planner session)_
+
+Henrik approved the wording in question 1. These changes came after the Report, so its statements about `mappings/` and `output/` describe the files before them:
+
+- **The 2023 page** says that the expected COVID-19 support "wasn't certain", in two places. A new paragraph covers the Public Health money that had been promised.
+- **Mappings:** the wording of rules C23 and R22, and the matching line in `2023.expected-classification.csv`.
+- **`output/2023.normalized-budget.csv`:** the flag on row 5794. No figure changed.
+- **`CLAUDE.md`:** the 2023 spreadsheet is a draft, not published yet.
+
+The spreadsheet wasn't rebuilt. Its checksum is still the one in the Report.
+
 ## Review
 
 _(added by a fresh session)_

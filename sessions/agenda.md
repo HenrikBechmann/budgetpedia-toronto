@@ -2,7 +2,7 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill. Older versions, with the settled items in full, are in this file's git history.
 
-Last updated: 2026-12-19, at the close of the day
+Last updated: 2026-12-19, after cbrief-020
 
 ## Carryforward from Saturday, December 19, 2026
 
@@ -15,18 +15,26 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2026 | Reviewed | Revisions 1 and 2 published |
 | 2025 | Reviewed | Revision 1 published |
 | 2024 | Reviewed | Revision 1 published |
-| 2023 | Built and reviewed 2026-12-19 (cbrief-018). The figures are sound. Its follow-ups are done and reviewed (cbrief-019) | To build in cbrief-020 |
+| 2023 | Built and reviewed 2026-12-19 (cbrief-018). The figures are sound. Its follow-ups are done and reviewed (cbrief-019) | Revision 1 is a draft (cbrief-020). Not reviewed or published |
 | 2019–2022 | Not planned yet. The table of label pairs from 2023 also serves 2022 | – |
 
 **Waiting for Henrik:** nothing.
 
 **Next to run,** in this order:
 
-1. [cbrief-020](cbrief-020-spreadsheet-2023.md): correct what the pages say about the Exhibition Place grant, then build the 2023 spreadsheet. Approved 2026-12-19. Then a review.
-2. Ask Henrik before uploading or publishing that spreadsheet. Then add its links to the 2023 page.
+1. The review of [cbrief-020](cbrief-020-spreadsheet-2023.md), in a fresh session. The draft 2023 spreadsheet mustn't be rebuilt before it, because the review is of that exact file.
+2. Ask Henrik before uploading or publishing that spreadsheet. Then add its links to the 2023 page, and update `CLAUDE.md`.
 3. A planning brief for 2022, then 2021, 2020 and 2019.
 
 **To decide later, for all years together:** how to treat the two pairs of matching rows at Exhibition Place (2023: $969,110 and $3,773,111). The same money may be counted on both sides. Both stay as they are for now, and the pages disclose them. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md). The City's notes count the smaller one as sundry revenue, not City funding.
+
+**To look into:** Exhibition Place's 2025 revenue. The City's 2026 notes give $69,913 thousand for the 2025 budget. Our 2025 rows give $67,412,517, about $2.5 million less. The gap is in user fees. The same notes show a $2,500 thousand contribution to capital for 2025, which may be related.
+
+**For the next brief that touches the skill,** three lessons from cbrief-020:
+
+- Read the programs' own budget notes before saying that expected money was or wasn't committed. The total can be uncertain while part of it is promised.
+- When a filter lists several labels, check that each one matches something. The spreadsheet script now does this.
+- After changing a note in a spreadsheet, look at the page image again. The last word can disappear.
 
 **Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. All are in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
 

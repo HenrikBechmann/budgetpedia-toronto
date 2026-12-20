@@ -129,7 +129,9 @@ These are the City's rounded figures, so some don't add up exactly. The report s
 
 **Why we still count it as revenue:** this page shows the approved budget, and the budget relied on it as money from outside. The costs that it was meant to cover are in the programs' expenses.
 
-**The case against:** it had not been committed, so you could say that the budget was short by that much from the start. If you leave it out, revenues are $14,077.1 million and the surplus is $1,190.5 million. The money assigned to infrastructure, debt and reserves would then be $932.8 million more than the surplus.
+**The case against:** it wasn't certain, so you could say that the budget was short by that much from the start. If you leave it out, revenues are $14,077.1 million and the surplus is $1,190.5 million. The money assigned to infrastructure, debt and reserves would then be $932.8 million more than the surplus.
+
+**Part of it had been promised.** Public Health's [2023 budget notes](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231188.pdf) say of some of that program's COVID-19 costs that "100% funding for eligible expenses has been committed by the Ministry of Health" (PDF p. 18). The items with that note add up to $50.4 million of Public Health's $87.4 million. The notes don't say how much of the $50.4 million was eligible.
 
 **Other government money in the budget may not have been certain either.** The book says that the budget also includes "$145 million in Federal and Provincial responsibilities for Refugee Response and Supportive Housing" (PDF p. 87). We haven't matched that to rows.
 
@@ -495,7 +497,7 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 | Item | Amount, $ millions | What we assumed | Why | If we're wrong |
 |---|---:|---|---|---|
-| Expected COVID-19 support (row 5794) | 932.8 | Outside revenue, on a line of its own | The budget relied on it, but it hadn't been committed | Without it, revenues fall to 14,077.1 and the surplus to 1,190.5 |
+| Expected COVID-19 support (row 5794) | 932.8 | Outside revenue, on a line of its own | The budget relied on it, but it wasn't certain | Without it, revenues fall to 14,077.1 and the surplus to 1,190.5 |
 | Interest share of debt charges (row 220) | 341.6 of 833.2 | 41% is interest | The 2023 financial report takes $495 million of principal out of the budget (PDF p. 73) | Each point moves 8.3. At 40%, the surplus rises by 8.3, to 2,131.6. |
 | Costs charged to capital projects (155 rows) | 229.8 | They lower direct service costs | The City lists them that way in 2026 | As revenue, both totals rise by 229.8 and the surplus stays the same. As a transfer, the surplus falls to 1,893.5. |
 | Provincial gas tax (part of row 5780) | 91.6 | Provincial money | The City's list of reserve draws names the fund, and adds up to the row | As a transfer, revenues and the surplus fall by 91.6 |
@@ -662,7 +664,7 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
 - City of Toronto, [2023 Briefing Note 2, Parking Tags Enforcement and Operations](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-230877.pdf): `2023.Briefing Note 2 Parking Tags Enforcement and Operations.backgroundfile-230877.pdf`
 - City of Toronto, [2023 budget notes for the Toronto Police Service Parking Enforcement Unit](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231087.pdf): `2023.Toronto Police Service Parking Enforcement Unit.backgroundfile-231087.pdf`
 - City of Toronto, [2023 budget notes for Shelter, Support and Housing Administration](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231127.pdf): `2023.Shelter, Support and Housing Administration.backgroundfile-231127.pdf`
-- City of Toronto, [2023 budget notes for Toronto Public Health](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231188.pdf), on the nurses in schools: `2023.Toronto Public Health.backgroundfile-231188.pdf`
+- City of Toronto, [2023 budget notes for Toronto Public Health](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231188.pdf), on the nurses in schools and the promised COVID-19 funding: `2023.Toronto Public Health.backgroundfile-231188.pdf`
 - City of Toronto, [2023 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231146.pdf): `2023.Toronto and Region Conservation Authority.backgroundfile-231146.pdf`
 - City of Toronto, [2023 budget notes for Exhibition Place](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231185.pdf), on how the City counts the "municipal" grant: `2023.Exhibition Place.backgroundfile-231185.pdf`
 - City of Toronto, [2023 budget notes for Transportation Services](https://www.toronto.ca/legdocs/mmis/2023/bu/bgrd/backgroundfile-231092.pdf), on street furniture revenue: `2023.Transportation Services.backgroundfile-231092.pdf`

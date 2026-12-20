@@ -217,4 +217,61 @@ Also added: 2019's debt ratio, 57/43 (2019 report, PDF p. 79), with its weak poi
 
 ## Review
 
-_(filled in by a fresh session)_
+_(fresh session, 2026-12-20)_
+
+**Result:** the work is sound, and everything in the brief was done. The 2019 figures match the City's file to the cent, and the mappings were applied as approved. Nothing moves a main line or the surplus by 1% ($16.9 million) or more. Two sentences in the page's section on the budget book need correcting: one says more than the files show, and the other doesn't say what it compares. Neither changes a figure. Once they're corrected, this review ends the work. There is also one optional follow-up. I fixed nothing.
+
+- **Totals recomputed from the original files:** they match, to the cent.
+  - I read the 2019 workbook with my own code and applied the rules, entries and groups without the project's scripts. Its main sheet, `2019`, has 19,428 rows and adds up to zero. The file's hidden sheets weren't read, as the brief says.
+
+    | Line | Amount | Rows |
+    |---|---:|---:|
+    | Revenues | −12,174,197,222.42 | 647 |
+    | Expenses | 10,482,310,610.93 | 18,308 |
+    | Operating surplus | −1,691,886,611.49 | 18,955 |
+    | Net internal transfers | 1,691,886,611.49 | 479 |
+    | Balance | 0.00 | 19,434 |
+
+  - Every group and transfer line in `2019.statement.csv` matches mine too, with the same row counts. So do all the rows of `2019.normalized-budget.csv`, field by field, and `2019.by-category.csv` and `2019.reconciliation.csv`.
+  - A scratch copy rebuilt `working/` and `output/` for 2019 to 2026 from the workbooks. Every file is identical to the repository's, including the production dates.
+  - All 329 files in `data/MANIFEST.sha256` are unchanged.
+- **Dropped rows, double counting, unexplained jumps:** none.
+  - All 19,428 rows are in the output once. The other 6 are the journal lines of J03 and J04, and each entry nets to 0.00.
+  - The jumps against 2020 that the page explains are in the files: Solid Waste's Residual Management costs fall by $39.1M and its revenue by $37.6M, the conservation authority's costs fall from $51.4M to $9.5M, and the internal charges halve.
+- **Mappings applied as approved:** yes. The approval is commit ee50e82. Since then only the C01 reason has changed, to "Parks 1,950" (commit 759424a, Henrik's approval). The reserve forecast has that figure (PDF p. 20). All 27 classification rules and 33 group rules match the rows and dollars that they list. No row is unmatched or without a group.
+- **The page:**
+  - The 2019 figures, shares, row numbers and row counts that I compared match my own, about 150 of them. They include the result table, every bullet about the groups, the what-ifs and the estimates table. So do the figures that it quotes from the 2020 and 2025 files.
+  - I looked for the quotes and figures on the PDF pages cited, in the budget book, the 2018 and 2019 financial reports, the variance report, agenda item EX2.5, the reserve forecast, Briefing Note 7 and the notes for the Parking Authority, parking tags, Solid Waste, Parks and the Atmospheric Fund. All are there, apart from the two points in follow-up 1.
+  - `check_page.py 2019`, without `--web`: 455 passed, 0 failed, 385 not checked. `check_rows.py` passes for every year. `compare_rules.py 2019 2020` has no problems.
+  - Links: I requested the 20 other web addresses myself, and all answered. The workbook and every PDF that they point to have the same size as our copies.
+- **The skill, and the other files:** the ten lessons from cbrief-028 and the two from the cbrief-027 review are there, each in a fitting step. The 2019 facts in them are true: the sinking fund levies of $315.5M (49.5%), the $45.4M, Green Lane's $42.1M and $40.2M, the gas tax row, the three draw rows, the levies, the internal charges, the $24 thousand, the administration charge of $1.5M and the conservation authority. `README.md`, `CLAUDE.md` and `notes/known-data-problems.md` have their pointers.
+- **Break tests:** 28 bad inputs, each in its own scratch copy. All stopped with a message, and nothing was written. They cover rows dropped, doubled, swapped or changed; two amounts that cancel; changed labels; rules that are unapproved, missing, reordered or changed; a group rule missing, reordered or renamed; a wrong debt split; a changed added label, expected total or expected classification; and each of the seven input files missing. An untouched copy passes. Three more changes ran without stopping, because they changed nothing: swapping two rules that catch different rows, and setting a rule to the type that it already had.
+- **Not checked:**
+  - the four agenda item links on `secure.toronto.ca`, which refuse automated requests. I didn't send any.
+  - whether the 2019 workbook and the PDFs still match the City's website
+  - whether each approved mapping is the right judgement. I checked only that it was applied as approved.
+  - the Council changes in the $403 thousand bullet, beyond the program totals in follow-up 1
+  - the Budget Committee's gross expenditure schedule, which defines gross differently from the book
+  - most of the reasons and sources written in the mapping files
+
+**Problems and follow-ups**
+
+**1. Two sentences about the budget book need correcting.** Neither changes a figure.
+
+- **"Every one of the City's categories agrees with the book's table to the nearest thousand dollars (PDF p. 166)" isn't true as written.** Without the three fee-funded programs and the levy row, 14 of the book's 16 lines agree within $0.5 thousand. Two agree only after the book's own way of counting:
+  - **Provincial subsidies:** the book has 2,402,459, and the file 2,394,008. The difference, $8,450,810, is the file's `Other Subsidies` category, in four rows: the conservation authority (row 14767, $6,794,700), Exhibition Place (row 14702, $969,110), the City Manager's Office (row 13421, $650,000) and Economic Development and Culture (row 1456, $37,000). The book counts them as provincial, although the two largest are labelled `Munic Grants/Subs`. The page puts them in all other revenue, which is as approved.
+  - **Sundry and other revenues:** the book has 1,595,570, and the file 5,993,126. The difference, 4,397,556, is the property tax row (row 15968). The book leaves the property tax out of its revenues, and shows the net expenditures instead: 4,312,970, which is the row less the levies of 84,586.
+  - *Suggested fix:* "Without the three fee-funded programs and the levies, the City's categories agree with the book's table to the nearest thousand dollars, once the property tax and `Other Subsidies` are counted as the book counts them (PDF p. 166). The book leaves out the property tax, and shows the net expenditures of $4,312,970 thousand instead. It counts the `Other Subsidies`, $8.5 million in four rows, as provincial."
+- **"The Budget Committee's schedules come to $403 thousand more than the detailed budget" doesn't say what it compares.** It is revenues. The schedules have $9,156,407 thousand: 7,246,413 for the tax-supported programs and 1,909,994 for the rate-supported ones (`backgroundfile-130393`, PDF p. 8). The book and the file have 9,156,004. By program, Non-Program Expenditures has $707 thousand more revenue in the schedules (172,722 against 172,015), and Toronto Water $153 thousand less (1,331,237 against 1,331,390). The remaining tax-supported programs come to about $150 thousand less. So the bullet's figures and signs hold.
+  - *Suggested fix:* "The Budget Committee's schedules have $403 thousand more revenue than the detailed budget (`backgroundfile-130393`, PDF p. 8)." Say "revenue" in the three Council changes too.
+
+**2. Some amounts in `output/` show a fraction of a billionth (optional).** Row 9107 (Transportation Services, `C. Srv- Sanding/Salt`) is stored in the City's workbook as 21,525,851.509999998. So the 2019 balance is written as `-2E-9`, and expenses as 10,482,310,610.929999998. The 2020 file has the same kind of thing (`4E-9`). The page's "Check it yourself" steps still give 0.00 to the cent. *Suggested fix:* none now. At the update of all years, consider rounding the amounts in `output/` to the cent, or saying in `notes/known-data-problems.md` why they aren't.
+
+**When follow-up 1 is applied,** also update the wording that says 2019 hasn't been reviewed: the top of the page, its "Who has checked it" section, `README.md` and `CLAUDE.md`.
+
+**Questions for Henrik**
+
+1. May the two sentences in follow-up 1 be corrected as suggested, before the 2019 spreadsheet brief? Recommended: yes. They're wording only, and the spreadsheet's notes should say the same.
+2. The Report's two questions are already settled. The C01 reason was corrected (commit 759424a). `Cont - Local Boards` and the `Trans Fr Parking` rows wait for the update of all years, as the agenda records.
+
+**Usage:** 2026-12-20 15:09 to 15:22, 13 min of working time as the script counts it, claude-opus-5-5, 62 replies, new input 124, cache written 225,572, cache read 5,490,767, output 50,496. The session's context was summarized once. This was read just before the commit.

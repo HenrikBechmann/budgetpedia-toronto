@@ -320,6 +320,8 @@ When the check fails, find out whether the page or the check is wrong before cha
 
 Test a checking tool by breaking every claim that it passes, not a sample. Include a wrong unit, sign, label or program beside a right number. Then look for claims that are on neither list.
 
+Break-test every stop that the script's comments promise, not only the ones a brief asks for. In 2020 a comment said that leaving out a code the year uses would stop the build, and it didn't.
+
 Before trusting a break test, check that the break was made. Before trusting "the rebuild is identical", delete the scratch output first and check that the rebuild ran.
 
 **Words like "all", "only", "none" and "no row" are claims about the rows.** Check each one by counting the rows, as for an amount. No script checks them.
@@ -340,9 +342,11 @@ A report that recommends something doesn't show that it happened. Say who propos
 
 **Before building a year's spreadsheet, read every shared sentence in `scripts/product_notes.py` against that year's mappings.** The shared words describe the usual year, and a wrong sentence can sit beside a right figure. Check whether the file already balances, whether internal charges cancel, which transfer lines the year has, and what each rule code means in that year. Where a sentence isn't true, leave it out or replace it for that year only. The notes at the top of the file say how. In 2021 the shared words would have said that the Parking Authority's dividend comes to zero, and it is $12.0M. Read the sentences inside `scripts/export_products.py` too. If one names a City category or label, have the script take the name from the year's rows, because names change between years. The script can tell that a code has no words. It can't tell that the shared words are wrong for a year: without words of its own, the year silently gets the shared ones.
 
+When a note rounds a typed figure to a share, work any what-if out from the typed figure, not from the rounded share. In 2020 a note gave $402M of principal as 60% of the debt row and worked the surplus out from the rounded 60%. Worked out from $402M, the share is 60.3% and the surplus about $35.3M higher.
+
 After changing a note in a spreadsheet, look at the page image again. A row's height is only an estimate, and the last word can disappear.
 
-**Before a step that can't be undone,** such as listing a spreadsheet as published, check the file itself against the current `output/`, not its name or an earlier result. A review of a spreadsheet names the sha256 of the file it read, and `export_products.py {year} --published` takes that sha256 and refuses any other file. So don't rebuild between the review and the listing, and list a revision before editing `scripts/product_notes.py` for the next one. A check on wording should cover all the text, and list what it leaves out. When testing that the script refuses a changed file, also try it with the changed file's own checksum. That shows what the other checks catch without the sha256.
+**Before a step that can't be undone,** such as listing a spreadsheet as published, check the file itself against the current `output/`, not its name or an earlier result. A review of a spreadsheet names the sha256 of the file it read, and `export_products.py {year} --published` takes that sha256 and refuses any other file. So don't rebuild between the review and the listing, and list a revision before editing `scripts/product_notes.py` for the next one. If Henrik approves a wording correction after the review, rebuild, compare every cell with the reviewed file, and list the new file only if just the corrected notes and the time differ (2021 and 2020). A check on wording should cover all the text, and list what it leaves out. When testing that the script refuses a changed file, also try it with the changed file's own checksum. That shows what the other checks catch without the sha256.
 
 ## Stop and ask when
 

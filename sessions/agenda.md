@@ -19,9 +19,11 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
 | 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups made and reviewed in [cbrief-027](cbrief-027-spreadsheet-2020.md) | Revision 1 published |
-| 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). The coding brief is written ([cbrief-028](cbrief-028-restate-2019.md)) and ready to run | – |
+| 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). Output and page built the same day ([cbrief-028](cbrief-028-restate-2019.md)), waiting for review. The planner's own recompute matches the approved totals to the cent | – |
 
-**Running since 2026-12-20:** [cbrief-028](cbrief-028-restate-2019.md), the 2019 output and page. When it's done: the Status lines in `README.md` and `CLAUDE.md` for the published 2020 spreadsheet, and the two lessons from the cbrief-027 review for the skill.
+**Next:** review [cbrief-028](cbrief-028-restate-2019.md) in a fresh session. Then the 2019 spreadsheet brief. cbrief-028 updated the Status lines in `README.md` and `CLAUDE.md`, and the two lessons from the cbrief-027 review are in the skill.
+
+**To ask Henrik (cbrief-028, question 1):** the reason text of rule C01 in `mappings/2019.classification.csv` says the Public Realm draws are "Transportation 27,861, Parks 1,458". The reserve forecast puts 1,950 on the Parks operating line of XR1410, and 1,458 on Transportation's capital line (`2019.Briefing Note 2 Appendices Reserves and Reserve Funds Balance Forecast`, PDF p. 20). The $29.8M on the page is right. Claude recommends correcting the text. No figure changes.
 
 **Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
 
@@ -74,9 +76,11 @@ For the next planner session, which should have a name that starts with "Budgetp
 - *The $969,110 pair: decided* (Henrik, 2026-12-20). Take it out of revenues and expenses in all eight years, in the update of all years. Until then it stays as published and disclosed. Rows, expense then revenue: 14698 and 14702 (2019), 3501 and 3507 (2020), 3431 and 3434 (2021), 3331 and 18548 (2022), 3616 and 3630 (2023), 3415 and 3419 (2024), 3853 and 3860 (2025), 3658 and 3664 (2026). The evidence is in the Report of [cbrief-026](cbrief-026-restate-2020.md): the 2020 budget note says that it's a City subsidy for the Royal Agricultural Winter Fair's rent (PDF p. 17).
 - *The larger pair* ($3,773,111 in 2023) is still to decide, for all years together.
 
-**Revenue from the City's own boards** (found by pbrief-008). `Cont - Local Boards` is counted as outside revenue, but the payers are probably the City's own boards: $27.7M in 2019, $29.0M in 2020, $30.1M in 2021, $26.7M in 2024, $27.3M in 2025 and $28.7M in 2026. 2022 and 2023 use other labels, so look for it there. Treating it as internal would lower revenues and expenses equally. Claude recommends deciding it in the update of all years.
+**Revenue from the City's own boards** (found by pbrief-008). `Cont - Local Boards` is counted as outside revenue, but the payers are probably the City's own boards: $27.7M in 2019, $29.0M in 2020, $30.1M in 2021, $26.7M in 2024, $27.3M in 2025 and $28.7M in 2026. 2022 and 2023 use other labels, so look for it there. Treating it as internal would lower revenues and expenses equally. Decide it in the update of all years (Henrik, 2026-12-20). Decide the `Trans Fr Parking` rows in programs at the same time (cbrief-028): in 2019, 8 rows come to $6.6M, besides the Parking Authority's $51.7M dividend in Non-Program Revenues (row 15959). With `Cont - Local Boards`, that is $34.3M in 2019.
 
 **The Toronto Hydro dividend on the 2021 and 2022 pages.** Both mention the dividend inside investment income, but not who we think pays it. Add that in the update of all years (cbrief-026 Review, follow-up 1).
+
+**`ai-scripts/check_page.py --web` and secure.toronto.ca.** In cbrief-028 it sent 4 requests to secure.toronto.ca (agenda items EX2.2 to EX2.5), which refused them (403). Make it skip that site and list those links as not checked.
 
 **Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. All are in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
 

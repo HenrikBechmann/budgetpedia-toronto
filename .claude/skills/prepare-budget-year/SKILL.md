@@ -313,6 +313,8 @@ When a note cites a page for an amount, read the rest of that page for anything 
 
 A report that recommends something doesn't show that it happened. Say who proposed it, unless a later document confirms it.
 
+**Before building a year's spreadsheet, read every shared sentence in `scripts/product_notes.py` against that year's mappings.** The shared words describe the usual year, and a wrong sentence can sit beside a right figure. Check whether the file already balances, whether internal charges cancel, which transfer lines the year has, and what each rule code means in that year. Where a sentence isn't true, leave it out or replace it for that year only. The notes at the top of the file say how. In 2021 the shared words would have said that the Parking Authority's dividend comes to zero, and it is $12.0M.
+
 After changing a note in a spreadsheet, look at the page image again. A row's height is only an estimate, and the last word can disappear.
 
 **Before a step that can't be undone,** such as listing a spreadsheet as published, check the file itself against the current `output/`, not its name or an earlier result. A review of a spreadsheet names the sha256 of the file it read, and `export_products.py {year} --published` takes that sha256 and refuses any other file. So don't rebuild between the review and the listing, and list a revision before editing `scripts/product_notes.py` for the next one. A check on wording should cover all the text, and list what it leaves out. When testing that the script refuses a changed file, also try it with the changed file's own checksum. That shows what the other checks catch without the sha256.

@@ -1,6 +1,6 @@
 ---
 title: Build the 2020 normalized budget and its page
-status: waiting
+status: queued
 written: 2026-12-20
 written_at: d1b4303
 depends_on: pbrief-007, approved 2026-12-20; cbrief-025, done and committed

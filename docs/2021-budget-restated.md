@@ -5,7 +5,7 @@ This page takes the budget that the City of Toronto approved for 2021 and sets i
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
 - **The figures are in data files.** The statement is [2021.statement.csv](../output/2021.statement.csv), and every row behind it is in [2021.normalized-budget.csv](../output/2021.normalized-budget.csv).
-- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Nobody has reviewed this page yet. See [who has checked it](#who-has-checked-it).
+- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2021 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget that has labels, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
@@ -146,7 +146,7 @@ The same report has a wider table, for all of the City's COVID-19 costs and lost
 | Public Health | 59.0 | 46.4 |
 | **Total City** | **1,596.4** | **1,626.5** |
 
-These are the report's figures (variance report, PDF p. 2). Its last column adds up to $1,607.5 million, not $1,626.5 million, and it doesn't explain the difference of $19.0 million. The table is larger than row 4969 partly because some of the support is budgeted elsewhere. The budget book says that $68 million of secured support is inside two programs' own budgets (PDF p. 101).
+These are the report's figures (variance report, PDF p. 2). Its last column adds up to $1,607.5 million, not $1,626.5 million, and it doesn't explain the difference of $19.0 million. The whole difference is in the "Municipal" row, where the $459.7 million budgeted and the $18.2 million that the report adds to it come to $477.9 million, not the $458.9 million printed. That looks like a misprint, which is an inference. The table is larger than row 4969 partly because some of the support is budgeted elsewhere. The budget book says that $68 million of secured support is inside two programs' own budgets (PDF p. 101).
 
 **Why we count it as revenue:** this statement sets out the budget that Council approved, and that budget counts on this money. It would come from outside the City. Our statement base is the City's budgets, not its results.
 
@@ -326,7 +326,7 @@ In most years the Toronto Parking Authority's dividend cancels out, because the 
 
 **Evidence:**
 
-- **Council called the first a "special dividend from the Toronto Parking Authority"** (agenda item 2021.EX21.2, PDF p. 26 of our copy). The staff's budget had $8 million, and a motion added $4 million (PDF p. 49). The budget book has the $12 million (PDF p. 105).
+- **Council called the first a "special dividend from the Toronto Parking Authority"** (agenda item 2021.EX21.2, PDF p. 26 of our copy). The staff's budget had no dividend (staff report appendices, PDF p. 4). The budget that reached Council had $8 million, and a motion there added $4 million (agenda item 2021.EX21.2, PDF p. 49). The budget book has the $12 million (PDF p. 105).
 - **Council's words on the second:** "Absent of any federal and provincial support for 2021, that the Toronto Parking Authority draw from prior year retained earnings to offset any 2021 net pressure" (approved budget notes for the Parking Authority, PDF p. 6). The same page gives a net budget of $2,237.0 thousand.
 
 **That the dividend also comes from earlier earnings is an inference.** The files don't say it. We concluded it because the year's own entries have nothing to pay it with.
@@ -641,16 +641,34 @@ A comparison needs its own checking, which hasn't been done.
 
 ## Who has checked it
 
-**No separate person has checked it, and this page hasn't been reviewed yet.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2021. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md), [2023](2023-budget-restated.md) and [2022](2022-budget-restated.md) statements.
+**No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2021. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md), [2023](2023-budget-restated.md) and [2022](2022-budget-restated.md) statements.
 
 **Claude's own checks, on 2026-12-20:**
 
 - The statement's totals match ones that another Claude session worked out with separate code, before this version was built.
 - A script compared the figures and quotes on this page with our data files, the City's detailed budget and the PDF pages cited. The ones that it couldn't test were checked separately.
 - Each link under [Sources](#sources) to a PDF on the City's website was tested. Each one returned a file of the same size as our copy.
-- The link to the Council agenda item wasn't tested, because that website refuses automated requests. The links that download the detailed budgets weren't followed either. We checked instead that each file is in this project's public repository at the linked address.
+- The link to the Council agenda item couldn't be tested by a script, because that website refuses automated requests. Henrik Bechmann opened it later the same day, and it leads to the right item.
+- The links that download the detailed budgets weren't followed. We checked instead that each file is in this project's public repository at the linked address.
 
 These aren't a review. The same assistant did the work and the checking, so it could have made the same mistake in both.
+
+**A separate Claude session then reviewed the 2021 figures and this page, also on 2026-12-20.**
+
+- It worked out the statement again from the City's original detailed budget, with its own code. Every line matched to the cent.
+- It found each of the City's 17,127 rows with labels in our file once, and an amount of zero in each of the 3,689 filler rows. It found no dropped rows or double counting that this page doesn't mention.
+- It found that the rules had been applied as approved.
+- It compared the figures, row numbers and row counts on this page with the detailed budgets, and they matched. It found the quotes and main figures from City documents on the PDF pages cited, except for one sentence, listed below.
+- It tested the script with 21 wrong inputs, and the script stopped each time without writing anything. One more test, with another check switched off, showed that the check on the filler rows works.
+- It didn't judge whether each rule was the right choice. It also didn't check the download links for the detailed budgets, whether our copies of the City's files still match its website, the hidden sheets of the detailed budget, or most of the reasons and sources that only the mapping files give.
+
+**That review led to changes on this page, but not to any figure in the statement.** They were made later the same day, and haven't been reviewed yet:
+
+- the history of the [Parking Authority's dividend](#4-two-parking-authority-amounts-from-earlier-earnings). This page said that the staff's budget had $8 million of it. The staff's budget had none
+- where the $19.0 million gap is in the [variance report's table](#where-the-money-comes-from) on COVID-19 support
+- this account of the review
+
+**The formatted 2021 spreadsheet is a draft.** It hasn't been reviewed or published yet.
 
 ## Check it yourself
 

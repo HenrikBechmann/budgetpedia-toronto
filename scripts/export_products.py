@@ -31,6 +31,12 @@ anything differs, it stops and writes nothing. Needs LibreOffice.
 No amount may be typed into the words in product_notes.py, for any year. check_words()
 says what counts as an amount.
 
+A year's block can differ from the shared words: leave_out lists shared rule codes that the year
+doesn't have, step_words rewords a shared step, extra_transfers adds lines, and internal_charges
+explains charges between divisions that don't cancel. The script stops if a shared code isn't in
+the year's rows and isn't left out, if one that is left out is there, or if charges of $1 or more
+are left over without words.
+
 The Rules sheet explains every code in the Rows sheet's Change rule and Group rule columns, and
 counts and adds up its rows. The script stops if a code has no line there, or if a line's code
 isn't in that year's rows and mappings.
@@ -61,6 +67,7 @@ from openpyxl import Workbook, load_workbook
 from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
 from openpyxl.utils import get_column_letter
 from openpyxl.utils.cell import coordinate_to_tuple
+from openpyxl.worksheet.pagebreak import Break
 
 import product_notes as shared
 
@@ -122,7 +129,7 @@ def match(row, want):
 
 
 FIELDS = {"row": "source_row", "program": "program", "category": "category", "item": "commitment_item", "type": "adj_type",
-          "line": "line", "group_rule": "group_rule", "rule": "change", "city_side": "expense_revenue"}
+          "line": "line", "group_rule": "group_rule", "rule": "change", "city_side": "expense_revenue", "sub_category": "sub_category"}
 
 
 def add_up(rows, filters):
@@ -177,6 +184,18 @@ def check_words():
                 stop(f"the typed figure {name} ({place}) needs its source, with a PDF page")
 
 
+def add_lines(lines, extra, what, year):
+    """The shared lines of one part of the statement, with the lines that only this year has in their places."""
+    lines = list(lines)
+    for name, after, note in extra:
+        if after not in [x[0] for x in lines]:
+            stop(f"product_notes.py puts the {year} {what} line \"{name}\" after \"{after}\", which isn't a {what} line")
+        if name in [x[0] for x in lines]:
+            stop(f"product_notes.py has the {year} {what} line \"{name}\" twice")
+        lines.insert(next(n for n, x in enumerate(lines, 1) if x[0] == after), (name, note))
+    return lines
+
+
 def year_notes(rows, rules, year):
     """This year's words from product_notes.py, with every amount worked out from the rows."""
     block = shared.YEARS[year]
@@ -184,13 +203,16 @@ def year_notes(rows, rules, year):
         unknown = set(block[side]) - {x[0] for x in lines}
         if unknown:
             stop(f"product_notes.py has a {side} note for a line that isn't on the {year} statement: {sorted(unknown)}")
-    if set(block.get("transfers", {})) - {x[0] for x in shared.TRANSFERS}:
-        stop(f"product_notes.py has a note for a transfer that isn't on the {year} statement")
-    known = [x[0] for x in shared.REVENUE]
-    for group, after, _ in block.get("extra_revenue", []):
-        if after not in known:
-            stop(f"product_notes.py puts the {year} revenue line \"{group}\" after \"{after}\", which isn't a revenue line")
-        known.append(group)
+    transfers = add_lines(shared.TRANSFERS, block.get("extra_transfers", []), "transfer", year)
+    on_statement = {x["line"] for x in rows if x["adj_type"] == "transfer"}
+    if {x[0] for x in transfers} != on_statement:
+        stop(f"the transfer lines in product_notes.py don't match the {year} statement. Only in the notes: {sorted({x[0] for x in transfers} - on_statement)}. "
+             f"Only on the statement: {sorted(on_statement - {x[0] for x in transfers})}")
+    if set(block.get("transfers", {})) - on_statement:
+        stop(f"product_notes.py has a note for a transfer that isn't on the {year} statement: {sorted(set(block['transfers']) - on_statement)}")
+    transfers = [(line, block.get("transfers", {}).get(line, note)) for line, note in transfers]
+    revenue = add_lines(shared.REVENUE, block.get("extra_revenue", []), "revenue", year)
+    known = [x[0] for x in revenue]
     on_statement = {x["line"] for x in rows if x["adj_type"] == "revenue"}
     if set(known) != on_statement or len(known) != len(set(known)):
         stop(f"the revenue lines in product_notes.py don't match the {year} statement. Only in the notes: {sorted(set(known) - on_statement)}. "
@@ -198,6 +220,13 @@ def year_notes(rows, rules, year):
     for label, group, _ in block.get("surplus_without", []):
         if group not in known:
             stop(f"product_notes.py has a {year} line \"{label}\" that leaves out \"{group}\", which isn't a revenue line")
+    left_out = block.get("leave_out", set())
+    if left_out - set(shared.CHANGE_RULES):
+        stop(f"the {year} notes leave out codes that have no shared words: {sorted(left_out - set(shared.CHANGE_RULES))}")
+    internal = add_up(rows, {"line": "Internal charges"})
+    if (abs(internal) >= 1) != ("internal_charges" in block):  # under a dollar is rounding, and is left in total expenses
+        stop(f"the {year} internal charges come to {internal:,.2f} dollars, so the year's block " + (
+            "has to explain them in \"internal_charges\"" if abs(internal) >= 1 else "can't have \"internal_charges\""))
     values = {}
     for name, (kind, *how) in {**shared.FIGURES, **block["figures"]}.items():
         if kind == "millions":
@@ -232,7 +261,7 @@ def year_notes(rows, rules, year):
     names = {**shared.RULE_NAMES, **block["rule_names"]}
     if {x[0] for x in rules} != set(names):
         stop(f"the grouping rules don't match the plain names in product_notes.py: {sorted({x[0] for x in rules} ^ set(names))}")
-    change_rules = {**shared.CHANGE_RULES, **block["change_rules"]}
+    change_rules = {**{code: words for code, words in shared.CHANGE_RULES.items() if code not in left_out}, **block["change_rules"]}
     read_codes = lambda name, column: {x[column] for x in csv.DictReader((ROOT / f"mappings/{year}.{name}.csv").open(encoding="utf-8-sig", newline=""))}
     group_reasons = {**shared.GROUP_REASONS, **block["group_reasons"]}
     for what, words, *sources in (("change rule", change_rules, {x["change"] for x in rows}, read_codes("classification", "rule_id") | read_codes("journal-entries", "entry_id")),
@@ -242,7 +271,17 @@ def year_notes(rows, rules, year):
                 stop(f"the {year} Rules sheet has no line for these codes ({what}): {sorted(codes - set(words))}")
             if set(words) - codes:
                 stop(f"the {year} Rules sheet has a line for these codes ({what}), which aren't in that year's rows or mappings: {sorted(set(words) - codes)}")
-    steps = [(label, ids, fill(why)) for label, ids, why in shared.STEPS + block["steps"]]
+    step_words, steps = block.get("step_words", {}), []
+    if set(step_words) - {x[0] for x in shared.STEPS}:
+        stop(f"the {year} notes reword steps that aren't shared: {sorted(set(step_words) - {x[0] for x in shared.STEPS})}")
+    for label, ids, why in shared.STEPS:
+        if left_out & set(ids) and set(ids) - left_out:
+            stop(f"the {year} notes leave out only part of the step \"{label}\", so its words may not be true: {ids}")
+        if not left_out & set(ids):
+            steps.append((label, ids, fill(step_words.get(label, why))))
+        elif label in step_words:
+            stop(f"the {year} notes reword a step that they leave out: \"{label}\"")
+    steps += [(label, ids, fill(why)) for label, ids, why in block["steps"]]
     covered = [i for _, ids, _ in steps for i in ids] + sorted(shared.NOT_STEPS | block["not_steps"])
     if sorted(covered) != sorted({x["change"] for x in rows}):
         stop(f"the bridge doesn't cover these rules once each: {sorted(set(covered) ^ {x['change'] for x in rows}) or covered}")
@@ -253,18 +292,24 @@ def year_notes(rows, rules, year):
         elif source and source[1] and abs(add_up(rows, source[1]) / 1000000 - Decimal(str(source[0]))) > Decimal("0.05"):
             stop(f"\"{label}\" was typed in as {source[0]}, but output/ gives {add_up(rows, source[1]) / 1000000:.3f}")
         items.append((label, source, assumed and fill(assumed), wrong and fill(wrong)))
-    left = add_up(rows, {"line": "Internal charges"}) * 100
-    revenue = [(group, fill(block["revenue"].get(group, note))) for group, note in shared.REVENUE]
-    for group, after, note in block.get("extra_revenue", []):  # a line that only this year has
-        revenue.insert(next(n for n, x in enumerate(revenue, 1) if x[0] == after), (group, fill(note)))
+    added = {x["entry_id"] for x in rows if x["row_kind"] == "journal"}
+    added_lines = [(label, ids) for label, ids in shared.ADDED if not set(ids) <= left_out]
+    if sorted(i for _, ids in added_lines for i in ids) != sorted(added):
+        stop(f"the lines for added rows on the sheet By City category don't cover these {year} entries once each: "
+             f"{sorted({i for _, ids in added_lines for i in ids} ^ added)}")
+    expense = [(group, fill(block["expense"].get(group, note))) for group, note in shared.EXPENSE]
+    if "internal_charges" in block:
+        expense.append(("Internal charges", fill(block["internal_charges"])))
+        divisions = None
+    else:
+        divisions = fill(shared.DIVISIONS + (f" The {abs(internal) * 100:.0f} cents left over, from rounding in the City's file, are in total expenses." if internal else ""))
     return {
-        "revenue": revenue,
+        "revenue": [(group, fill(block["revenue"].get(group, note))) for group, note in revenue],
         "without": [(label, group, fill(note)) for label, group, note in block.get("surplus_without", [])],
-        "expense": [(group, fill(block["expense"].get(group, note))) for group, note in shared.EXPENSE],
-        "transfers": [(line, fill(block.get("transfers", {}).get(line, note))) for line, note in shared.TRANSFERS],
+        "expense": expense,
+        "transfers": [(line, fill(note)) for line, note in transfers],
         "principles": [fill(x) for x in shared.PRINCIPLES],
-        "levies": fill("Money set aside. Includes {levies} from special property tax levies for transit and housing."),
-        "divisions": fill(shared.DIVISIONS + (f" The {abs(left):.0f} cents left over, from rounding in the City's file, are in total expenses." if left else "")),
+        "divisions": divisions, "added": added_lines,
         "steps": steps, "steps_footnote": fill(block["steps_footnote"]), "rule_names": names, "open_items": items,
         "change_rules": {code: (fill(meaning), fill(why)) for code, (meaning, why) in sorted(change_rules.items())},
         "group_reasons": {code: fill(why) for code, why in sorted(group_reasons.items())},
@@ -340,12 +385,26 @@ def sheet(wb, title, heading, intro, widths, landscape=True):
     return ws, len(intro) + 3
 
 
-def header(ws, row, names, numeric):
+def header(ws, row, names, numeric, indented=()):
     for i, name in enumerate(names, 1):
         ref = f"{get_column_letter(i)}{row}"
         put(ws, ref, name, bold=True, color="FFFFFF", fill=NAVY, wrap=True, align="right" if i in numeric else "left",
-            indent=1 if i - 1 in numeric and i not in numeric else 0)
+            indent=1 if i - 1 in numeric and i not in numeric or i in indented else 0)
     height(ws, row, *((name, ws.column_dimensions[get_column_letter(i)].width * 0.85) for i, name in enumerate(names, 1)))
+
+
+def break_pages(ws, starts, last, page):
+    """Set the printed pages of a sheet, so that a heading stays with the row under it.
+
+    starts: the first row of each block that has to stay whole. page: the height that fits on a page, in points.
+    """
+    used = sum(ws.row_dimensions[n].height or 15 for n in range(1, starts[0]))
+    for first, end in zip(starts, [*starts[1:], last + 1]):
+        tall = sum(ws.row_dimensions[n].height or 15 for n in range(first, end))
+        if used + tall > page:
+            ws.row_breaks.append(Break(id=first - 1))
+            used = 0
+        used += tall
 
 
 def cells(x):
@@ -358,7 +417,7 @@ def cells(x):
 def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     n = len(rows) + 1
     col = {k: f"Rows!${c}$2:${c}${n}" for k, c in zip(
-        ("row", "program", "service", "activity", "side", "category", "sub", "item", "amount",
+        ("row", "program", "service", "activity", "side", "category", "sub_category", "item", "amount",
          "type", "line", "group_rule", "rule", "kind"), "ABCDEFGHIJKLMN")}
 
     def total(*pairs):
@@ -417,9 +476,11 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
         first, end = r, r + len(items)
         for label, note in items:
             line(label, f"={sign}{total(('type', q(type_)), ('line', f'$A{r}'))}/1000000", note,
-                 f"=B{r}/B${end}", key=(type_, label))
-        # Charges between City divisions have no line of their own, but cents can be left in them
-        unseen = "+" + total(("type", q("expense")), ("line", q("Internal charges"))) + "/1000000" if type_ == "expense" else ""
+                 # A share too small to show would read "-0.0%"
+                 f"=ROUND(B{r}/B${end},3)" if label == "Internal charges" else f"=B{r}/B${end}", key=(type_, label))
+        # Charges between City divisions have no line of their own unless the year explains them, but cents can be left in them
+        hidden = type_ == "expense" and "Internal charges" not in [x[0] for x in items]
+        unseen = "+" + total(("type", q("expense")), ("line", q("Internal charges"))) + "/1000000" if hidden else ""
         return line(total_label, f"=SUM(B{first}:B{end - 1}){unseen}", "", f"=SUM(C{first}:C{end - 1})", "total", (type_, None))
 
     rev = block("Revenues", notes["revenue"], "revenue", "-", "Total revenues")
@@ -432,20 +493,18 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     r += 1
     section("Net internal transfers: where the surplus goes")
     t = lambda label: f"={total(('type', q('transfer')), ('line', q(label)))}/1000000"
-    a = line("Contributions to reserves", t("Contributions to reserves"),
-             notes["levies"], key=("transfer", "Contributions to reserves"))
-    b = line("Contributions from reserves", t("Contributions from reserves"),
-             "Money drawn from reserves for this budget. Leaves out gas tax, development charges and Planning Act money, which count as revenue.", key=("transfer", "Contributions from reserves"))
+    a, b = (line(x, t(x), note, key=("transfer", x)) for x, note in notes["transfers"][:2])  # to and from reserves
     net = line("Net reserves", f"=B{a}+B{b}", "Negative: this budget takes more out of reserves than it puts in." if statement["Net reserves", ""] < 0
                else "Positive: this budget puts more into reserves than it takes out.", None, "sub", "net reserves")
-    others = [line(x, t(x), note, key=("transfer", x)) for x, note in notes["transfers"]]
+    others = [line(x, t(x), note, key=("transfer", x)) for x, note in notes["transfers"][2:]]
     nt = line("Net internal transfers", f"=B{net}+SUM(B{others[0]}:B{others[-1]})", "", None, "total", ("transfer", None))
     r += 1
-    line("Balance", f"=ROUND(B{surplus}-B{nt},3)", "Operating surplus less net internal transfers. "
-         f"The exact figure is {abs(statement['Balance', '']) * 100:.0f} cents, from rounding in the City's file.", None, "result", "zero")
+    cents = f"{abs(statement['Balance', '']) * 100:.0f}"
+    line("Balance", f"=ROUND(B{surplus}-B{nt},3)", "Operating surplus less net internal transfers." + (
+        f" The exact figure is {cents} cents, from rounding in the City's file." if cents != "0" else ""), None, "result", "zero")
     r += 1
     for text in (
-        notes["divisions"],
+        *([notes["divisions"]] if notes["divisions"] else []),
         "The groups are judgements meant to be recognizable. The City's categories weren't designed for this, so some fits are loose. "
         "See the sheets Inside each group, and Open items.",
         "This isn't an audited or accounting statement. It leaves out depreciation, for example, so don't compare it with the City's financial statements.",
@@ -458,11 +517,12 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
 
     # Bridge
     widths = [50, 13, 13, 14, 15, 72, 22]
+    imbalance = -sum(Decimal(x["amount"]) for x in rows if x["row_kind"] == "published")
     ws, r = sheet(wb, "From City to normalized", "From the City's totals to ours", [
-        "Each step moves amounts between columns, or adds an amount that is missing from the City's file. $ millions. "
+        "Each step moves amounts between columns" + (", or adds an amount that is missing from the City's file" if abs(imbalance) >= 1 else "") + ". $ millions. "
         "To see the rows behind a step, filter the Rows sheet on its change rules. The Rules sheet explains each one. Rules D01 and D02 mark rows left as the City has them.",
-        f"The City's file doesn't balance: revenues are ${-sum(Decimal(x['amount']) for x in rows if x['row_kind'] == 'published') / 1000000:,.1f}M higher than expenses. "
-        "The first step explains why.",
+        f"The City's file doesn't balance: revenues are ${imbalance / 1000000:,.1f}M higher than expenses. The first step explains why." if abs(imbalance) >= 1 else
+        "The City's file balances: its revenues equal its expenses. We added no money to it.",
         *notes["principles"],
     ], widths)
     header(ws, r, ["Step", "Revenues", "Expenses", "Internal transfers", "Left to explain", "Why", "Change rules"], {2, 3, 4, 5})
@@ -508,14 +568,14 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     r += 1
     top = r
     for group, type_, sign in ([(g, "revenue", "-") for g, _ in notes["revenue"]] + [(g, "expense", "") for g, _ in notes["expense"]]
-                               + [("Internal charges", "expense", "")]):
+                               + [("Internal charges", "expense", "")] * ("Internal charges" not in [g for g, _ in notes["expense"]])):
         mine = [x for x in rules if x[3] == group and x[1] == type_]
         mine.sort(key=lambda x: -abs(x[5]))
         first = r
         for rule in mine:
             put(ws, f"A{r}", group if r == first else None, bold=True, color=NAVY, top=THIN if r == first else None)
             put(ws, f"B{r}", notes["rule_names"][rule[0]], wrap=True, top=THIN if r == first else None)
-            # Internal charges add up to zero, so round away the tiny remainder that would show as "-0.0"
+            # Internal charges usually add up to zero, so round away the tiny remainder that would show as "-0.0"
             millions = f"{sign}{total(('group_rule', f'$E{r}'))}/1000000"
             put(ws, f"C{r}", f"=ROUND({millions},8)" if group == "Internal charges" else f"={millions}", MILLIONS, top=THIN if r == first else None)
             put(ws, f"D{r}", f"=COUNTIF({col['group_rule']},$E{r})", COUNT, color=GREY, top=THIN if r == first else None)
@@ -575,8 +635,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     put(ws, f"A{r}", "Rows we added", bold=True, color=NAVY, size=11)
     r += 1
     first = r
-    for label, ids in (("Surpluses of Water, Waste and Parking", ["J01", "J02", "J03"]), ("Debt charges split into interest and principal", ["J04"]),
-                       ("Provincial gas tax taken from a reserve draw", ["J05"])):
+    for label, ids in notes["added"]:
         put(ws, f"A{r}", label, indent=1)
         put(ws, f"B{r}", "=" + "+".join(f"COUNTIF({col['rule']},{q(i)})" for i in ids), COUNT, color=GREY)
         for c, k in zip("DEF", ("revenue", "expense", "transfer")):
@@ -596,11 +655,14 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     ws, r = sheet(wb, "Open items", "Estimates and open items", [
         "Where the City's file doesn't settle the question, we made the most sensible assumption we could and list it here. $ millions.",
     ], widths)
-    header(ws, r, ["Item", "$ millions", "What we assumed", "If that's wrong"], {2})
+    header(ws, r, ["Item", "$ millions", "What we assumed", "If that's wrong"], {2}, {4})
     r += 1
-    top = r
+    top, starts, under_heading = r, [], False
     for label, source, assumed, wrong in notes["open_items"]:
-        if assumed is None:
+        if not under_heading:
+            starts.append(r)
+        under_heading = assumed is None
+        if under_heading:
             for c in "ABCD":
                 put(ws, f"{c}{r}", label if c == "A" else None, bold=True, color=NAVY, fill=BAND)
             ws.row_dimensions[r].height = 18
@@ -624,6 +686,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
         height(ws, r, (assumed, 62), (wrong, 62), (label, 36))
         r += 1
     put(ws, f"A{r + 1}", notes["typed_note"], color=GREY, italic=True)
+    break_pages(ws, starts, r + 1, 740)  # LibreOffice fits about 767 at this sheet's width. The rest is a margin for other programs
     ws.freeze_panes = f"B{top}"
 
     # Rules

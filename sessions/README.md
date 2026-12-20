@@ -49,7 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-028](cbrief-028-restate-2019.md) | Build the 2019 normalized budget and its page | waiting on cbrief-027 being done and committed |
+| [cbrief-028](cbrief-028-restate-2019.md) | Build the 2019 normalized budget and its page | queued |
 
 ## Done
 

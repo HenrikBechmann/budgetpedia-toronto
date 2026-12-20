@@ -18,10 +18,10 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2023 | Reviewed | Revision 1 published |
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
-| 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups approved | Running ([cbrief-027](cbrief-027-spreadsheet-2020.md)) |
-| 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). The coding brief is written ([cbrief-028](cbrief-028-restate-2019.md)) and waits for cbrief-027 | – |
+| 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups made in [cbrief-027](cbrief-027-spreadsheet-2020.md) | Revision 1 drafted, waiting for its review |
+| 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). The coding brief is written ([cbrief-028](cbrief-028-restate-2019.md)) and ready to run | – |
 
-**Running since 2026-12-20:** [cbrief-027](cbrief-027-spreadsheet-2020.md), the 2020 page's corrections and the 2020 spreadsheet. After cbrief-027, its draft needs a review in a fresh session, and [cbrief-028](cbrief-028-restate-2019.md) (the 2019 output and page) can start.
+**Ready to start** (2026-12-20), each in a fresh session, and both can run at once: the review of [cbrief-027](cbrief-027-spreadsheet-2020.md) (the 2020 page's corrections and the spreadsheet draft, which must not be rebuilt), and [cbrief-028](cbrief-028-restate-2019.md) (the 2019 output and page).
 
 **Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
 

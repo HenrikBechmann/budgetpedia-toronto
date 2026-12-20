@@ -1,9 +1,9 @@
 ---
 title: Build the 2019 normalized budget and its page
-status: waiting
+status: queued
 written: 2026-12-20
 written_at: 2791ccb
-depends_on: pbrief-008, approved 2026-12-20; cbrief-027, done and committed
+depends_on: pbrief-008, approved 2026-12-20; cbrief-027, done and committed (ce70478)
 ---
 
 # cbrief-028: Build the 2019 normalized budget and its page

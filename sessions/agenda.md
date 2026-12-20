@@ -167,6 +167,14 @@ After that, something similar for the audited statements. The `statement_base` c
 3. Rebuild and review all the years together, with the Rules sheet and the waiting wording changes.
 4. Publish them together, then build the combined table from them.
 
+**A general version of the skill, to share** (agreed, Henrik, 2026-12-20). After the update of all years, plan a version of `prepare-budget-year` that other people can use, such as for another city's budget.
+
+- Separate the method from the Toronto details, and change "Henrik approves" to the person responsible.
+- It can't run alone now. It relies on this project's scripts, mappings and files.
+- If possible, try it on another city's budget before sharing it.
+- Say what testing it has had: Toronto only, reviewed by separate Claude sessions, not by another person.
+- The present version can be shared now by its link. It's already public on GitHub, under CC BY 4.0. A search found no email addresses, passwords, keys or local paths in it (checked 2026-12-20).
+
 **Trend analysis and the web site** (Henrik, 2026-12-20). Once the combined table is done, do some trend analysis before the dashboard. Henrik expects the dashboard to revive or replace budgetpedia.ca, hosted on Firebase, and prefers React, though that's open for discussion.
 
 - Trend charts (agreed, Henrik, 2026-12-20; to be revisited for the dashboard): use Altair, a Python chart package. It saves each chart as a Vega-Lite file, which a React page can also show. Install it when the combined table is ready. A trial install on 2026-12-20 found no conflict with the project's Python.

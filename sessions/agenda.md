@@ -16,11 +16,20 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2025 | Reviewed | Revision 1 published |
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
-| 2022 | Mappings approved 2026-12-20. [cbrief-021](cbrief-021-restate-2022.md) is queued | – |
-| 2020 and 2021 | Not planned yet | – |
+| 2022 | Mappings approved 2026-12-20. [cbrief-021](cbrief-021-restate-2022.md) is running | – |
+| 2020 and 2021 | Not planned yet. Documents collected 2026-12-20 | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
 **Next to run:** [cbrief-021](cbrief-021-restate-2022.md), which builds 2022. Henrik approved its mappings on 2026-12-20. Then a review in a fresh session, and a brief for the 2022 spreadsheet, with the Rules sheet. Then plan 2021, 2020 and 2019.
+
+**Documents for 2020 and 2021** (collected 2026-12-20). 64 files for 2020 and 67 for 2021 are in `data/budget notes/`, and in `data/MANIFEST.sha256`. The row for that folder in `CLAUDE.md` still has the old count, because the 2022 session is editing that file. Update it when that session finishes. For whoever plans these years:
+
+- There are 57 program budget notes for each year, posted in April after Council's approval. They come from the City's pages for the 2020 and 2021 budgets. Those for 2021 all say "approved" above the recommendations. For 2020, 55 say "approved" or "adopted". Solid Waste still says what staff recommend (PDF p. 6), and Toronto Community Housing has no recommendations page.
+- Some of the approved notes still have staff's wording in their tables. Check each figure's heading before quoting it as approved.
+- The other files come from the Budget Committee's and Council's agendas: the staff reports with their appendices, briefing notes, reserve forecasts, and Council's February 2021 reports on the land transfer tax and the debt limit. The figures in the staff reports, appendices and forecasts are what staff recommended.
+- Debt principal repaid: $402 million in 2020 (2020 report, PDF p. 81) and $471 million in 2021 (2021 report, PDF p. 26). The year before, the reports listed $469 million due in 2020 (2019 report, PDF p. 64) and $536 million due in 2021 (2020 report, PDF p. 81). 2019 has the same kind of gap, so look for one explanation.
+- Corporate reserve draws: for 2021, Appendix 3 of the staff report (`backgroundfile-163792`, PDF p. 11) lists them. For 2020, start with briefing note 34 and its appendix.
+- No briefing note on parking tags was found for 2020.
 
 **Documents for 2019** (collected 2026-12-20). 32 budget documents are in `data/budget notes/`, and the 2019 and 2018 annual financial reports are in `data/financial reports/`. They are in `data/MANIFEST.sha256`. For whoever plans 2019:
 
@@ -53,7 +62,7 @@ This repository is public too, and [linked from Bluesky](https://bsky.app/profil
 - **Where the detailed budget and another City document differ,** use the detailed budget's figure. The other is evidence (Henrik, 2026-12-19).
 - **Offsets.** Offset a corporate item only if it's a cost of raising that revenue, or a recovery of that expense. The City's heading doesn't decide it (Henrik, 2026-12-19).
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, and say that it's a draft prepared with an AI assistant.
-- **Source files on Drive.** 185 of 188 were there on 2026-12-20. The other three are too large for the planner's connection (about 7 MB), so Henrik needs to upload them: `budget notes/2019.Transportation Services.backgroundfile-129952.pdf`, and the 2018 and 2019 reports in `financial reports/`. Run `python3 ai-scripts/check_drive_sources.py` after saving a source file and at the close of the day. Henrik uploads new ones, or the planner does when Henrik asks. The explanation pages link to the City's copies. They could also link to ours, most usefully for the council agenda items.
+- **Source files on Drive.** On 2026-12-20, 185 of 319 were there. Missing: the 131 files for 2020 and 2021 in `budget notes/`, and three that are too large for the planner's connection (about 7 MB): `budget notes/2019.Transportation Services.backgroundfile-129952.pdf`, and the 2018 and 2019 reports in `financial reports/`. Run `python3 ai-scripts/check_drive_sources.py` after saving a source file and at the close of the day. Henrik uploads new ones, or the planner does when Henrik asks. The explanation pages link to the City's copies. They could also link to ours, most usefully for the council agenda items.
 - **Staff positions.** [cbrief-015](cbrief-015-staff-position-notes.md) has five lessons to add when the skill covers them.
 - **A Rules sheet in the spreadsheets, starting with 2022** (Henrik, 2026-12-20). One list of every code in the Rows sheet's "Change rule" and "Group rule" columns: the code, its plain meaning, the reason, the rows and the dollars. Include D01, D02 and the added entries (J). Take the reasons from `mappings/`, and make the rows and dollars formulas over the Rows sheet. Put it in the brief that builds the 2022 spreadsheet. The published years get it in the update of all years.
 - **Spreadsheet wording.** The changes from [cbrief-010](cbrief-010-spreadsheet-checks.md) wait for the next revision of 2025 or 2026 that also changes figures.

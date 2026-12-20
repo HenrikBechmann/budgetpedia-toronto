@@ -19,9 +19,9 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
 | 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
 | 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built the same day, not reviewed yet ([cbrief-026](cbrief-026-restate-2020.md)) | – |
-| 2019 | Not planned yet. Documents collected 2026-12-20 | – |
+| 2019 | Planning brief written 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)), not run yet | – |
 
-**Next to run:** the review of [cbrief-026](cbrief-026-restate-2020.md), the 2020 output and page, in a fresh session. After it come the follow-ups and the 2020 spreadsheet, in one brief. 2019 is planned last. Its planning brief isn't written yet, and nothing holds it up.
+**Next to run:** [pbrief-008](pbrief-008-plan-2019.md), which proposes the 2019 mappings, in a fresh session. The review of [cbrief-026](cbrief-026-restate-2020.md), the 2020 output and page, started on 2026-12-20. After it come the follow-ups and the 2020 spreadsheet, in one brief.
 
 **To check by hand:** the 2020 page links to council's agenda page for the budget, which refuses automated requests. Someone should click the link once.
 

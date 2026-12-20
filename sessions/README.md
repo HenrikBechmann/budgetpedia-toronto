@@ -49,7 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| – | Nothing queued | – |
+| [cbrief-022](cbrief-022-spreadsheet-2022.md) | Apply the 2022 review's follow-ups, then build the 2022 spreadsheet with a Rules sheet | queued |
 
 ## Done
 

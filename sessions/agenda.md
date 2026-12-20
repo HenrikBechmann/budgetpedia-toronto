@@ -16,19 +16,13 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2025 | Reviewed | Revision 1 published |
 | 2024 | Reviewed | Revision 1 published |
 | 2023 | Reviewed | Revision 1 published |
-| 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups to make | – |
+| 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups are in [cbrief-022](cbrief-022-spreadsheet-2022.md) | – |
 | 2020 and 2021 | Not planned yet. Documents collected 2026-12-20 | – |
 | 2019 | Not planned yet. Documents collected 2026-12-20 | – |
 
-**Next to run:** a brief for the 2022 follow-ups and the 2022 spreadsheet, with the Rules sheet. It waits for Henrik's answers below. Then plan 2021, 2020 and 2019.
+**Next to run:** [cbrief-022](cbrief-022-spreadsheet-2022.md), which makes the 2022 review's follow-ups and then builds the 2022 spreadsheet, with the Rules sheet. Then its review. Then plan 2021, 2020 and 2019.
 
-**2022 review: questions for Henrik** (2026-12-20). The review found every figure, quote and citation right. Its follow-ups are in [cbrief-021](cbrief-021-restate-2022.md).
-
-1. **Row 5167,** $95.1 million of `Other Services` in Non-Program Expenditures. No document found explains it, and the page doesn't mention it. It may be a central provision for COVID-19 costs (an inference, from the year-end variance report, PDF p. 53). Suggested: keep it in Outsourcing, and disclose it on the page and in the known problems.
-2. **Cite the approved budget notes** on the 2022 page for the five programs it uses. Suggested: yes. They say the same on the same pages.
-3. **One brief for the follow-ups and the spreadsheet,** with the page done first. Suggested: yes, because it needs one run and one review instead of two.
-
-The "not reviewed yet" wording on the page, in `README.md` and in `CLAUDE.md` changes in the same brief. The two small points about `scripts/normalize_year.py` wait for the next brief that changes that script.
+**Decided for 2022** (Henrik, 2026-12-20). Row 5167, $95.1 million of unexplained `Other Services`, stays in Outsourcing and is disclosed. The page cites the approved budget notes. One brief covers the follow-ups and the spreadsheet. The review's two small points about `scripts/normalize_year.py` (follow-up 4 in [cbrief-021](cbrief-021-restate-2022.md)) wait for the next brief that changes that script.
 
 **A page-check tool** (suggested by the cbrief-021 session, 2026-12-20). The script that checks a page's figures and quotes has been written from scratch each year. Claude suggests a small brief for a reusable one in `ai-scripts/`, before 2021 is built.
 
@@ -76,7 +70,7 @@ This repository is public too, and [linked from Bluesky](https://bsky.app/profil
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, and say that it's a draft prepared with an AI assistant.
 - **Source files on Drive.** All 325 were there on 2026-12-20. Henrik uploads files over about 7 MB, which are too large for the planner's connection. Run `python3 ai-scripts/check_drive_sources.py` after saving a source file and at the close of the day. Henrik uploads new ones, or the planner does when Henrik asks. The explanation pages link to the City's copies. They could also link to ours, most usefully for the council agenda items.
 - **Staff positions.** [cbrief-015](cbrief-015-staff-position-notes.md) has five lessons to add when the skill covers them.
-- **A Rules sheet in the spreadsheets, starting with 2022** (Henrik, 2026-12-20). One list of every code in the Rows sheet's "Change rule" and "Group rule" columns: the code, its plain meaning, the reason, the rows and the dollars. Include D01, D02 and the added entries (J). Take the reasons from `mappings/`, and make the rows and dollars formulas over the Rows sheet. Put it in the brief that builds the 2022 spreadsheet. The published years get it in the update of all years.
+- **A Rules sheet in the spreadsheets, starting with 2022** (Henrik, 2026-12-20). One list of every code in the Rows sheet's "Change rule" and "Group rule" columns: the code, its plain meaning, the reason, the rows and the dollars. Include D01, D02 and the added entries (J). Take the reasons from `mappings/`, and make the rows and dollars formulas over the Rows sheet. It's in [cbrief-022](cbrief-022-spreadsheet-2022.md). The published years get it in the update of all years.
 - **Spreadsheet wording.** The changes from [cbrief-010](cbrief-010-spreadsheet-checks.md) wait for the next revision of 2025 or 2026 that also changes figures.
 - **Usage.** Ask before larger work, because Workboxes shares the allowance. As a guide, cbrief-018 (a whole year's output and page) took 28 minutes of working time, 43 replies and about 105,000 output tokens. A small correction like cbrief-017 took 8 minutes and 18 replies.
 

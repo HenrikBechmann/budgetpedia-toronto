@@ -346,6 +346,8 @@ When a note rounds a typed figure to a share, work any what-if out from the type
 
 After changing a note in a spreadsheet, look at the page image again. A row's height is only an estimate, and the last word can disappear.
 
+Keep a one-line note under a table, such as `typed_note` on Open items, no wider than the table: about 240 characters there. A longer one doesn't wrap. LibreOffice prints the whole sheet smaller to fit it, and nothing looks cut off. In 2019 a note of 360 characters printed Open items at two thirds of its size. Compare the page image with another year's.
+
 **Before a step that can't be undone,** such as listing a spreadsheet as published, check the file itself against the current `output/`, not its name or an earlier result. A review of a spreadsheet names the sha256 of the file it read, and `export_products.py {year} --published` takes that sha256 and refuses any other file. So don't rebuild between the review and the listing, and list a revision before editing `scripts/product_notes.py` for the next one. If Henrik approves a wording correction after the review, rebuild, compare every cell with the reviewed file, and list the new file only if just the corrected notes and the time differ (2021 and 2020). A check on wording should cover all the text, and list what it leaves out. When testing that the script refuses a changed file, also try it with the changed file's own checksum. That shows what the other checks catch without the sha256.
 
 ## Stop and ask when

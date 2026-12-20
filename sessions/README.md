@@ -48,7 +48,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [pbrief-005](pbrief-005-plan-2022.md) | Propose the 2022 mappings | queued |
+| – | Nothing queued | – |
 
 ## Done
 
@@ -78,3 +78,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-018](cbrief-018-restate-2023.md) | Build the 2023 normalized budget and its page | 2026-12-19, reviewed 2026-12-19 with follow-ups |
 | [cbrief-019](cbrief-019-review-fixes-2023.md) | Apply the 2023 review's follow-ups, and disclose the Exhibition Place pairs on all four pages | 2026-12-19, reviewed 2026-12-19 with follow-ups |
 | [cbrief-020](cbrief-020-spreadsheet-2023.md) | Correct what the pages say about the Exhibition Place grant, then build the 2023 spreadsheet | 2026-12-19, reviewed 2026-12-19 with follow-ups |
+| [pbrief-005](pbrief-005-plan-2022.md) | Propose the 2022 mappings | 2026-12-20, proposals waiting for Henrik |

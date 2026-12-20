@@ -111,7 +111,7 @@ Give each row an `adj_type` of `revenue`, `expense` or `transfer`. The first mat
 - **When a budget book line changes sharply, list the rows behind it in both years,** and explain the change row by row.
 - **Look for evidence the other way too,** and record it in the rule's reason.
 
-**Look for money that was expected, not confirmed.** Search the budget book and the staff report for "expect" and "confirm". The 2023 and 2024 budgets both balanced on money that the City only expected from other governments. Flag it as expected, and never say that a government approved it. If the label names one government and the text names two, give the amount its own line. In 2023, $932.8M labelled as provincial was COVID-19 support expected from both. Compare it with the year-end variance report, and tell the reader how much arrived.
+**Look for money that was expected, not confirmed.** Search the budget book and the staff report for "expect" and "confirm". The 2023 and 2024 budgets both balanced on money that the City only expected from other governments. Flag it as expected, and never say that a government approved it. If the label names one government and the text names two, give the amount its own line. In 2023, $932.8M labelled as provincial was COVID-19 support expected from both. Compare it with the year-end variance report, and tell the reader how much arrived. Before saying that the money was or wasn't committed, read the budget notes of the programs that would get it. The total can be uncertain while part of it is promised, as part of Public Health's share was in 2023.
 
 **Look for equal amounts with opposite signs inside a program.** Report the totals with and without them. In 2025, a positive Planning Act draw cancelled a negative grant and hid most of the draws.
 
@@ -214,6 +214,8 @@ Report the numbers, not just "passed".
 
 **Before saying that the files don't show where an amount is,** compare the program's total with the book's total for the same group. If they match, every line in the book's group is inside that program, even when no row names it. In 2023 to 2026 this puts the cost of parking tags inside Non-Program Expenditures.
 
+**When a program's total differs from its budget notes,** compare every category on both sides before looking for an error. An equal difference in revenues and expenses means that the two sources cover different things, and the net budget won't show it. In 2025, Exhibition Place's notes have $2.5M more than the file on each side.
+
 **Matching total revenues doesn't prove it either.** It can't reveal outside money labelled as a reserve draw. Only the category comparison can.
 
 **A zero balance doesn't prove the classifications are right.** A misclassified row still sums to zero. Compare with the budget book wherever it has a matching figure.
@@ -236,6 +238,7 @@ Check every sentence about the totals against the signs of their parts. For exam
 - Read a row's category before saying what it is. The budget book may show a revenue where the row is a recovery between divisions.
 - When giving a total for an organization with several programs, such as the TTC and Wheel-Trans, include them all or say which.
 - Work out the amounts quoted in notes from the data each time. Then a sentence copied from another year can't keep that year's figure.
+- When a filter lists several labels, check that each one matches something. A total can look reasonable with one label missing.
 - When a sentence says what other years show, check every year, and name the ones that don't fit.
 - When a finding corrects the wording for one year, search the other years' pages and mapping reasons for the same claim. Correct it there too, or say why it holds.
 - Say "zero" or "no rows", whichever is true. "Empty" could mean either.
@@ -255,6 +258,8 @@ When a long session is summarized partway, run the page checks again on the fini
 When a note leaves something open, read the next year's note on the same subject. It may say what the earlier one covered. In 2023, the parking tags note didn't explain the Legal Services costs, and the 2024 note did.
 
 When a note cites a page for an amount, read the rest of that page for anything that contradicts the note. If something does, say so and give the evidence. In 2024, the budget book said that the housing corporations' $750M was included in a division's budget, but that budget has only $539.0M of revenue.
+
+After changing a note in a spreadsheet, look at the page image again. A row's height is only an estimate, and the last word can disappear.
 
 **Before a step that can't be undone,** such as listing a spreadsheet as published, check the file itself against the current `output/`, not its name or an earlier result. A review of a spreadsheet names the sha256 of the file it read, and `export_products.py {year} --published` takes that sha256 and refuses any other file. So don't rebuild between the review and the listing, and list a revision before editing `scripts/product_notes.py` for the next one. A check on wording should cover all the text, and list what it leaves out. When testing that the script refuses a changed file, also try it with the changed file's own checksum. That shows what the other checks catch without the sha256.
 

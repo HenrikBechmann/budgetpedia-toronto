@@ -185,7 +185,7 @@ After that, something similar for the audited statements. The `statement_base` c
 
 What goes in which version (agreed, Henrik, 2026-12-21):
 
-1. **First:** diagnostics and comparisons within a single year, with the inputs and structure lenses, table or chart, per 100,000 population, notes, links and export; search, the rows behind a figure, "What changed?", citations, charts as images, example views, links to the City's documents, glossary popups, and the notices on loading. Suggested by Claude, not confirmed: those extras in the first version. Trends for the whole City by type of revenue and expense, with the inflation adjustment.
+1. **First:** diagnostics and comparisons within a single year, with the inputs and structure lenses, table or chart, per 100,000 population, notes, links and export; search, the rows behind a figure, "What changed?", citations, charts as images, example views, links to the City's documents, glossary popups, and the notices on loading. Order: the core first, then what makes figures citable, a high priority for Henrik (the rows behind a figure, citations, charts as images, links to the City's documents), then the rest. The rest can slip to a later version if the work gets bogged down or workboxes needs Henrik (Henrik, 2026-12-21). Trends for the whole City by type of revenue and expense, with the inflation adjustment.
 2. **Next:** trends and comparisons across years for programs, once names are matched; pay and support per position.
 3. **Then:** the outputs lens, once Claude has proposed a group for each 2026 service and Henrik has corrected the table.
 

@@ -155,7 +155,7 @@ After that, something similar for the audited statements. The `statement_base` c
 
 **A page for outside reviews and commentary** (idea, Henrik, 2026-12-20, not decided). Outside interest is welcome. On 2026-12-20 Henrik found an independent analysis built on our published spreadsheets (freems88.github.io/budgetpedia-toronto-analysis). It credits Budgetpedia under CC BY 4.0 and reads our `output/` files. Claude's suggestions for later: a page on budgetpedia.ca that links to outside reviews and analyses, says how to send a correction, and lists the corrections that came from outside, with the revision that made each one. Until then, note any change to the layout of the files in `output/` in the pages' change lists, because outside pages read them.
 
-**Henrik's core thoughts on the dashboard** (2026-12-21, "not thought through", for the design conversation). Nothing here is decided.
+**Henrik's core thoughts on the dashboard** (2026-12-21, "not thought through", for the design conversation). Nothing here is decided, except the points marked "Henrik's choice".
 
 - **Layout:** a column with an outliner, where the user picks a line, and a display area beside it. Picking a line automatically lists the items just below it for inclusion in the display. This should allow a ragged hierarchy (some branches deeper than others).
 - **Analytics:** drilldown (diagnostics), including access to the commitment items; comparisons, in two areas side by side; trends.
@@ -163,7 +163,12 @@ After that, something similar for the audited statements. The `statement_base` c
 - **Dollars:** inflation-adjusted or nominal.
 - **KPIs:** by 100,000 population, direct delivery costs per staff, and probably more.
 - **The key:** it must be legible for the reasonably knowledgeable user, and the functions should be discoverable.
-- **Names across years:** a challenge, but active comparisons could be limited to the higher levels, where the challenge is limited. Commitment items could just be listed, without a chart for each, so that only the aggregate categories need resolving. Henrik has done this before, with a dictionary, and doesn't expect it to be too hard.
+- **Names across years:** a challenge, but active comparisons could be limited to the higher levels, where the challenge is limited. Commitment items could just be listed, without a chart for each, so that only the aggregate categories need resolving. Henrik has done this before, with a dictionary, and doesn't expect it to be too hard. The dictionary is a list of the names in each year, then a list of the common name for each.
+- **Display:** an option to see numbers or charts, and an option to export the related numbers.
+- **Comparisons, side by side:** the user puts the focus on the left side and picks an item from the outliner, then puts the focus on the right side and picks an item for that. The choice on the left would presumably limit what's allowed on the right. The parameters would presumably be common to both sides.
+- **Trends (Henrik's choice, for now):** where a program was reorganized, the trend line breaks.
+- **Cost per staff (Henrik's choice):** divide by operating positions only.
+- **Priority:** the product needs to ship quickly.
 
 Claude's notes for that conversation (2026-12-21; counts are from `working/`):
 
@@ -172,8 +177,11 @@ Claude's notes for that conversation (2026-12-21; counts are from `working/`):
 - Listing the commitment items without matching them saves the most work: there are 1,245 different labels over the eight years, and only 180 appear in all of them.
 - In the structure view, the highest level is the program, and that's where names change (32 of 88 appear in all eight years). So that view needs the program dictionary first. The inputs view needs none.
 - The dictionary is a mapping: each entry needs a reason and Henrik's approval, with renames kept apart from reorganizations.
-- Staff positions by program are in `data/summaries/`. For the KPI, decide whether to divide by operating positions or all positions. 2023 has staff's recommended figures, not Council's.
-- Open: whether the two sides of a comparison are two lines, two years or either; and whether a trend can be shown for a program that was reorganized.
+- Staff positions by program are in `data/summaries/`. For the cost per staff, check first that every year and program has operating positions, because the City doesn't always give the split. 2023 has staff's recommended figures, not Council's.
+- The dictionary can carry the breaks by itself: names with the same common name join into one line, and a reorganized program gets a new common name, so its line stops and another starts.
+- Suggested limit for the right side: the same shape, and the same kind of figure (revenues with revenues, expenses with expenses). Both sides use the same scale.
+- Suggested for exports: the parameters chosen, the City's own labels, and the source file and row numbers, so that a figure can be traced and cited.
+- Open: if the parameters are common to both sides, the year is too, so two years of the same line can't be set side by side. Is the trend view enough for that?
 
 **Views for the dashboard** (Henrik, 2026-12-20). The inputs statement stays as it is. Two other versions come with the dashboard, and need two or more levels:
 

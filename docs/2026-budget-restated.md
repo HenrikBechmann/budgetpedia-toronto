@@ -6,9 +6,16 @@ This page explains every change, gives the evidence for it, and lists the weak p
 
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Separate Claude sessions reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures come from the City's approved budget, not from its audited financial statements. They are plans, not actual results.
-- **There is a formatted spreadsheet of this statement,** revision 3, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/16YoocKl-wqNavWocLzqt6kX2w5wi1aBpmBHSp038Ozg/edit) or download as an [.ods file](https://drive.google.com/file/d/1857VpA_oKk0UVANn6Au_yrmtXfu_U8Xv/view). It has the statement, every change and every row, and a list of the rules we applied. Two earlier versions are still available: revision 2, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit) or an [.ods file](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view), and revision 1, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1tBd6UUBmIOFo7Ui4v-d4vGST8gjNMdQRDwWPCZ2MXw8/edit) or an [.ods file](https://drive.google.com/file/d/1SnTaCukySKlpVRH-LiOSqgZquWk-E0UJ/view). They don't have the [changes since revision 2](#changes-since-revision-2).
+- **There is a formatted spreadsheet of this statement,** revision 3, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/16YoocKl-wqNavWocLzqt6kX2w5wi1aBpmBHSp038Ozg/edit) or download as an [.ods file](https://drive.google.com/file/d/1857VpA_oKk0UVANn6Au_yrmtXfu_U8Xv/view). It has the statement, every change and every row, and a list of the rules we applied. Two earlier versions are still available: revision 2, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit) or an [.ods file](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view), and revision 1, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1tBd6UUBmIOFo7Ui4v-d4vGST8gjNMdQRDwWPCZ2MXw8/edit) or an [.ods file](https://drive.google.com/file/d/1SnTaCukySKlpVRH-LiOSqgZquWk-E0UJ/view). They don't have the [changes since revision 2](#changes-since-revision-2). Revision 4 is coming, after a separate review. It will have the [change since revision 3](#changes-since-revision-3).
 - **The dollars are nominal.** They are 2026 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Every row of the City's detailed budget is in our data file, unchanged, beside our version. "Detailed budget" on this page means the spreadsheet that the City publishes with its approved operating budget.
+
+## Changes since revision 3
+
+This change was made on 2026-12-21, in all eight years from 2019 to 2026. No figure changed.
+
+- **The line "Property tax" is now called "Property tax and special levies",** and its note gives the amount of the levies, $458.8 million. They were always in this line. The same money goes into reserves. See [money moved between the City's own accounts](#money-moved-between-the-citys-own-accounts).
+- **The spreadsheet:** revision 4 will have the same change. It isn't published yet, so the latest one linked above is revision 3, which has the old name and the same figures.
 
 ## Changes since revision 2
 
@@ -77,7 +84,7 @@ The City's detailed budget is a cash plan. It lists money moving between the Cit
 
 | Revenues | $ millions | Share | What's in it |
 |---|---:|---:|---|
-| Property tax | 6,280.7 | 37.1% | The levy and supplementary taxes, less tax that isn't expected to be collected |
+| Property tax and special levies | 6,280.7 | 37.1% | The levy, including 458.8 from special levies, and supplementary taxes, less tax that isn't expected to be collected. The special levies go into reserves |
 | Provincial support | 3,224.8 | 19.0% | Subsidies, and $91.6 million of gas tax |
 | Federal support | 1,261.8 | 7.4% | Subsidies. $943.0 million is for child care. |
 | User fees and licences | 2,645.7 | 15.6% | Fees, licences and permits, less rebates and refunds. Transit brings in $1,186.1 million. |
@@ -237,7 +244,7 @@ The Toronto Parking Authority's dividend to the City doesn't appear because one 
 
 Not all of the $1,214.3 million going into reserves is savings. It includes:
 
-- **$458.8 million from special property tax levies** for transit and housing projects.
+- **$458.8 million from special property tax levies** for transit and housing projects. The same money is revenue in the Property tax and special levies line.
 - **$156.9 million for capital projects**, which the City calls "capital from current". The detailed budget labels it as a contribution to reserve funds, but the budget book lists the same amount as capital (PDF p. 265). So more goes to capital than the $1,120.9 million line suggests.
 
 **Almost all of the $1,120.9 million to capital projects, $1,119.6 million, is what Toronto Water, Solid Waste and the Parking Authority have left over.** We added those rows. See [change 1](#1-the-missing-11790-million). Before 2022, the City labelled the money from Toronto Water and Solid Waste as contributions to reserves. Compare this line with "Contributions to reserves" in [2019](2019-budget-restated.md), [2020](2020-budget-restated.md) and [2021](2021-budget-restated.md).
@@ -502,7 +509,9 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the changes.
 
-**A separate Claude session reviewed the changes since revision 2,** on 2026-12-20, together with the changes to the other seven years. Another session had made them the same day, following Henrik Bechmann's decisions. The review worked out every total again from the City's detailed budget, and all of them matched, on this page's statement and in revision 3 of the spreadsheet. It found one problem on this page: a sentence near the top, on all eight pages, said that every change lowers revenues and expenses, though the changes in wording don't. We corrected it after the review, on the same day, so no session has reviewed that correction.
+**Nobody has reviewed the change since revision 3 yet.** An AI assistant (Claude) made it on 2026-12-21, following Henrik Bechmann's decision. It changes a name and some notes, but no figure.
+
+**A separate Claude session reviewed revision 3, which has the changes since revision 2,** on 2026-12-20, together with the changes to the other seven years. Another session had made them the same day, following Henrik Bechmann's decisions. The review worked out every total again from the City's detailed budget, and all of them matched, on this page's statement and in revision 3 of the spreadsheet. It found one problem on this page: a sentence near the top, on all eight pages, said that every change lowers revenues and expenses, though the changes in wording don't. We corrected it after the review, on the same day, so no session has reviewed that correction.
 
 The reviews described below came before these changes.
 

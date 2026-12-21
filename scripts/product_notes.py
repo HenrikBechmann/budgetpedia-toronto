@@ -37,7 +37,7 @@ mapping calls something an estimate, a judgement or an inference, say so here to
 A year's "transfers" replaces the wording of the transfer lines it names, where the shared wording
 isn't true of that year. "extra_transfers" adds lines that only that year has, like "extra_revenue".
 
-Four more, for a year whose rules differ from the shared ones:
+Five more, for a year whose rules or names differ from the shared ones or from its last revision:
 
 - "leave_out" is a set of shared codes that the year doesn't have, such as J01. Their words, their
   steps on the bridge and their line for added rows are left out. Leaving out a code that the year
@@ -46,6 +46,8 @@ Four more, for a year whose rules differ from the shared ones:
   step or line, such as J03 without J01 and J02, the whole shared step and line are left out. The
   codes that the year does have then need a step in its "steps" and a line in "added".
 - "step_words" replaces the reasons of the shared steps it names.
+- "renamed" gives, for a revision, the statement lines and plain rule names that it renames. Without it, the
+  Changes sheet would list a renamed figure as gone and as new, though it hasn't moved.
 - "internal_charges" gives the charges between City divisions a line of their own on the statement,
   with this note. A year needs it if they don't cancel, and can't have it if they do.
 
@@ -100,7 +102,8 @@ PRINCIPLES = [
 ]
 
 REVENUE = [
-    ("Property tax", "The property tax levy and supplementary taxes, less tax that isn't expected to be collected."),
+    ("Property tax and special levies", "The property tax levy and supplementary taxes, less tax that isn't expected to be collected. "
+     "Includes {levies} from special levies for transit and housing, which goes into reserves (see Contributions to reserves)."),
     ("Provincial support", "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw."),
     ("Federal support", "Federal subsidies. {child_care} is for child care."),
     ("User fees and licences", "Transit fares, waste fees after rebates, licences, permits and other fees."),
@@ -169,7 +172,7 @@ RULE_NAMES = {
     "R02": "Land transfer tax",
     "R03": "Hotel tax and sign tax",
     "R04": "Less: hotel tax passed on",
-    "R05": "Property tax levy and supplementary taxes",
+    "R05": "Property tax levy, with the special levies, and supplementary taxes",
     "R06": "Less: tax billed but not expected to be collected",
     "R07": "Provincial subsidies",
     "R08": "Provincial gas tax",
@@ -401,8 +404,18 @@ def from_current(who):
 TO_CAPITAL = ("Operating money used for capital projects, including the Water and Waste surpluses. "
               "Before 2022, the City labelled the Water and Waste money as contributions to reserves. Compare this line with Contributions to reserves in 2019 to 2021.")
 
-# The update of all eight years (pbrief-009). The note must stay true after its review and after it is published
-UPDATE_REVIEW = ("This revision updates all eight years in the same way. It is published only after a separate AI review of that update. No separate person has checked it.")
+# The review of each year's last published revision, and what the new one changes (cbrief-034). The note must stay true after its review and after it is published
+def last_review(revision):
+    return (f"An AI review of all eight years, on 2026-12-20, covered revision {revision}. This revision only renames a line and rewords some notes. "
+            "It is published only after a separate AI review. No separate person has checked it.")
+
+
+# Lines of the statement, and plain names of grouping rules, that a revision renames: old name, then new name. export_products.py
+# uses them to compare a figure with the same figure under its old name. A year's "renamed" says which revision they belong to
+SPECIAL_LEVIES_NAMES = {
+    "Property tax": "Property tax and special levies",
+    "Property tax levy and supplementary taxes": "Property tax levy, with the special levies, and supplementary taxes",
+}
 
 # Changes in the update of all eight years, for the Changes sheet
 CHANGE_FAIR_RENT = ("Exhibition Place's {fair_rent} rent subsidy for the Royal Agricultural Winter Fair is now taken out of both revenues and Outsourcing, because the City pays itself (rules C34 and E17). "
@@ -420,13 +433,18 @@ CHANGE_REVIEW = "The top of the Statement sheet says how this revision is review
 CHANGE_TO_CAPITAL = "The note on the line To capital says how to compare it with 2019 to 2021, when the City labelled the Water and Waste money as contributions to reserves."
 CHANGE_WHY = "On the Rules sheet, the heading \"Why\" lines up with its text."
 CHANGE_RULES_SHEET = "A Rules sheet explains every code in the Rows sheet."
+# The renamed line (cbrief-034)
+CHANGE_LEVIES = [
+    "The line Property tax is now called Property tax and special levies, and its note gives the amount of the levies. They were always in this line. No figure changed.",
+    "To match, the plain name of rule R05 mentions the special levies. The columns that show the line's name are wider, and the top of the Statement sheet says which revision the last review covered.",
+]
 
 
 YEARS = {
     # ------------------------------------------------------------------------------ 2026
     "2026": {
-        "reviewed": "Separate AI reviews checked the figures and our changes against the City's file. The latest one before this revision covered revision 2, "
-                    "and recalculated the amounts in its notes from the rows. " + UPDATE_REVIEW,
+        "reviewed": "Separate AI reviews checked the figures and our changes against the City's file. " + last_review(3),
+        "renamed": {4: SPECIAL_LEVIES_NAMES},
         "figures": {
             **VACANCY, **CURRENT_FIGURES,
             "createto": ("millions", {"row": "1981", "item": "Cont - Local Boards"}, -1),
@@ -521,12 +539,13 @@ YEARS = {
                 "The note on federal support gives the amount for child care, instead of \"about three quarters\"."],
             3: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE,
                 "A new note on the fees in the corporate accounts says why they can't be explained as parking tag revenue.", CHANGE_TO_CAPITAL] + WORDING_ONLY,
+            4: CHANGE_LEVIES,
         },
     },
     # ------------------------------------------------------------------------------ 2025
     "2025": {
-        "reviewed": "Separate AI reviews checked the figures and our changes against the City's file. The latest one before this revision covered revision 1, "
-                    "and recalculated the amounts in its notes from the rows. " + UPDATE_REVIEW,
+        "reviewed": "Separate AI reviews checked the figures and our changes against the City's file. " + last_review(2),
+        "renamed": {3: SPECIAL_LEVIES_NAMES},
         "figures": {
             **VACANCY, **CURRENT_FIGURES,
             "createto": ("millions", {"row": "2089", "item": "Cont - Local Boards"}, -1),
@@ -636,11 +655,13 @@ YEARS = {
         "typed_note": "The figure in blue was typed in from the budget book. The others are calculated from the Rows sheet.",
         "changes": {1: ["The first version for this year."],
                     2: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE,
-                        "A new note on the fees in the corporate accounts says why they can't be explained as parking tag revenue.", CHANGE_TO_CAPITAL] + WORDING_ONLY},
+                        "A new note on the fees in the corporate accounts says why they can't be explained as parking tag revenue.", CHANGE_TO_CAPITAL] + WORDING_ONLY,
+                    3: CHANGE_LEVIES},
     },
     # ------------------------------------------------------------------------------ 2024
     "2024": {
-        "reviewed": "Separate AI reviews checked the figures and our changes against the City's file, and then a draft of revision 1 of this spreadsheet. " + UPDATE_REVIEW,
+        "reviewed": "Separate AI reviews checked the figures and our changes against the City's file, and then a draft of revision 1 of this spreadsheet. " + last_review(2),
+        "renamed": {3: SPECIAL_LEVIES_NAMES},
         "figures": {
             **VACANCY, **CURRENT_FIGURES,
             "createto": ("millions", {"row": "1890", "item": "Cont - Local Boards"}, -1),
@@ -781,11 +802,13 @@ YEARS = {
         "changes": {1: ["The first version for this year."],
                     2: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.", CHANGE_TO_CAPITAL,
-                        WORDING_ONLY[5], WORDING_ONLY[6]]},
+                        WORDING_ONLY[5], WORDING_ONLY[6]],
+                    3: CHANGE_LEVIES},
     },
     # ------------------------------------------------------------------------------ 2023
     "2023": {
-        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + UPDATE_REVIEW,
+        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + last_review(2),
+        "renamed": {3: SPECIAL_LEVIES_NAMES},
         "figures": {
             **CURRENT_FIGURES,
             "hotels": ("millions", HOTELS_2023, 1),
@@ -953,11 +976,13 @@ YEARS = {
                     2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.",
                         "The note on the larger pair of Exhibition Place rows says that no document explains it.", CHANGE_TO_CAPITAL,
-                        WORDING_ONLY[5], WORDING_ONLY[6]]},
+                        WORDING_ONLY[5], WORDING_ONLY[6]],
+                    3: CHANGE_LEVIES},
     },
     # ------------------------------------------------------------------------------ 2022
     "2022": {
-        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + UPDATE_REVIEW,
+        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + last_review(2),
+        "renamed": {3: SPECIAL_LEVIES_NAMES},
         "figures": {
             **CURRENT_FIGURES,
             "hotels": ("millions", HOTELS_2023, 1),
@@ -1196,11 +1221,13 @@ YEARS = {
                     2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.",
                         "The note on the larger pair of Exhibition Place rows says that no document explains it.", CHANGE_TO_CAPITAL, CHANGE_WHY,
-                        WORDING_ONLY[5], WORDING_ONLY[6]]},
+                        WORDING_ONLY[5], WORDING_ONLY[6]],
+                    3: CHANGE_LEVIES},
     },
     # ------------------------------------------------------------------------------ 2021
     "2021": {
-        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + UPDATE_REVIEW,
+        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + last_review(2),
+        "renamed": {3: SPECIAL_LEVIES_NAMES},
         "figures": {
             "divisions": ("millions", {"sub_category": "Inter-Divisional Recoveries", "line": "Internal charges"}, -1),
             "charged": ("millions", ({"sub_category": "Inter-Divisional Charges"}, {"rule": "C29"}), 1),
@@ -1476,11 +1503,13 @@ YEARS = {
         "typed_note": "The two figures in blue were typed in, from the City's reserve forecast and budget book. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
                     2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
-                        "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.", CHANGE_WHY]},
+                        "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.", CHANGE_WHY],
+                    3: CHANGE_LEVIES},
     },
     # ------------------------------------------------------------------------------ 2020
     "2020": {
-        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + UPDATE_REVIEW,
+        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + last_review(2),
+        "renamed": {3: SPECIAL_LEVIES_NAMES},
         "figures": {
             "charged": ("millions", ({"category": "Inter-Divisional Charges"}, {"rule": "C29"}), 1),
             "recovered": ("millions", ({"category": "Inter-Divisional Recoveries"}, {"rule": "C28"}), -1),
@@ -1762,11 +1791,13 @@ YEARS = {
         ],
         "typed_note": "The five figures in blue were typed in, from the City's budget book and reserve forecast. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
-                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_R18, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW, CHANGE_WHY]},
+                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_R18, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW, CHANGE_WHY],
+                    3: CHANGE_LEVIES},
     },
     # ------------------------------------------------------------------------------ 2019
     "2019": {
-        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + UPDATE_REVIEW,
+        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + last_review(2),
+        "renamed": {3: SPECIAL_LEVIES_NAMES},
         "figures": {
             "charged": ("millions", {"category": "Inter-Divisional Charges"}, 1),
             "recovered": ("millions", {"category": "Inter-Divisional Recoveries"}, -1),
@@ -1820,7 +1851,8 @@ YEARS = {
                        "18302": "Cont To Res Fnds", "18314": "Realty Taxes", "18323": "Trns-Local Bds & Agc", "18629": "Trns-Local Bds & Agc", "18635": "Cont To Res Fnds"},
         "leave_out": {"J01", "J02", "J05"},
         "revenue": {
-            "Property tax": "The property tax levy, supplementary taxes and a smaller tax levy (row 15919), less tax that isn't expected to be collected.",
+            "Property tax and special levies": "The property tax levy, supplementary taxes and a smaller tax levy (row 15919), less tax that isn't expected to be collected. "
+                                               "Includes {levies} from special levies for the City Building Fund and the Scarborough subway, which goes into reserves (see Contributions to reserves).",
             "Federal support": "Federal subsidies. {child_care} is for child care. Includes {refugee_request} for refugees that the City had requested. The budget documents don't say that it was confirmed (see Open items).",
             "All other revenue": "Investment income, including a dividend that is probably Toronto Hydro's, fines, payments in lieu of tax, the part of the hotel tax that the City keeps, "
                                  "the sign tax, other taxes, development charges, Planning Act money and smaller items.",
@@ -2046,6 +2078,7 @@ YEARS = {
         "typed_note": "The five figures in blue were typed in, from the City's budget book, its reserve forecast and the Parking Authority's budget notes. "
                       "The last two show what staff recommended. The others are calculated from the Rows sheet.",
         "changes": {1: ["The first version for this year."],
-                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_R18, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW, CHANGE_WHY]},
+                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_R18, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW, CHANGE_WHY],
+                    3: CHANGE_LEVIES},
     },
 }

@@ -5,11 +5,18 @@ This page takes the budget that the City of Toronto approved for 2021 and sets i
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
 - **The figures are in data files.** The statement is [2021.statement.csv](../output/2021.statement.csv), and every row behind it is in [2021.normalized-budget.csv](../output/2021.normalized-budget.csv).
-- **There is a formatted spreadsheet of this statement,** revision 2, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1aC-ty3xZLehhGwOT_GsPsdSsf85sQ8ZO6ocOml1nwkk/edit) or download as an [.ods file](https://drive.google.com/file/d/15oUfpWyiDn7B13vDbDgXmfc8XaEYltjG/view). It has the statement, every change and every row, and a list of the rules we applied. Revision 1 is an earlier version, still available as a [Google Sheet](https://docs.google.com/spreadsheets/d/1um2TisKeVjcoTNUE5NEfuUIlGs54utF1qa44w78jXic/edit) or an [.ods file](https://drive.google.com/file/d/1uZiv-Vrt9cO7TZ0zLYHy0ynjH0y-siyp/view). It doesn't have the [changes since revision 1](#changes-since-revision-1).
+- **There is a formatted spreadsheet of this statement,** revision 2, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1aC-ty3xZLehhGwOT_GsPsdSsf85sQ8ZO6ocOml1nwkk/edit) or download as an [.ods file](https://drive.google.com/file/d/15oUfpWyiDn7B13vDbDgXmfc8XaEYltjG/view). It has the statement, every change and every row, and a list of the rules we applied. Revision 1 is an earlier version, still available as a [Google Sheet](https://docs.google.com/spreadsheets/d/1um2TisKeVjcoTNUE5NEfuUIlGs54utF1qa44w78jXic/edit) or an [.ods file](https://drive.google.com/file/d/1uZiv-Vrt9cO7TZ0zLYHy0ynjH0y-siyp/view). It doesn't have the [changes since revision 1](#changes-since-revision-1). Revision 3 is coming, after a separate review. It will have the [change since revision 2](#changes-since-revision-2).
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Separate Claude sessions reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2021 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget that has labels, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
+
+## Changes since revision 2
+
+This change was made on 2026-12-21, in all eight years from 2019 to 2026. No figure changed.
+
+- **The line "Property tax" is now called "Property tax and special levies",** and its note gives the amount of the levies, $182.0 million. They were always in this line. The same money goes into reserves. See [money moved between the City's own accounts](#money-moved-between-the-citys-own-accounts).
+- **The spreadsheet:** revision 3 will have the same change. It isn't published yet, so the latest one linked above is revision 2, which has the old name and the same figures.
 
 ## Changes since revision 1
 
@@ -93,7 +100,7 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 
 | Revenues | $ millions | Share | What's in it |
 |---|---:|---:|---|
-| Property tax | 4,652.6 | 35.5% | The levy (4,671.2), supplementary taxes (38.4) and a smaller levy (7.7), less tax that isn't expected to be collected (64.7) |
+| Property tax and special levies | 4,652.6 | 35.5% | The levy (4,671.2, including 182.0 from special levies), supplementary taxes (38.4) and a smaller levy (7.7), less tax that isn't expected to be collected (64.7). The special levies go into reserves |
 | Provincial support | 2,420.6 | 18.5% | Subsidies, and $91.6 million of gas tax. The largest amounts are for Toronto Employment & Social Services ($1,044.2 million) and Children's Services ($468.6 million). |
 | Expected COVID-19 support | 1,519.0 | 11.6% | Money that the City expected from the federal and provincial governments. See [below](#a-judgement-15190-million-of-expected-covid-19-support). |
 | Federal support | 288.4 | 2.2% | Subsidies. The largest amounts are for Shelter, Support & Housing Administration ($234.9 million) and Children's Services ($36.3 million). |
@@ -134,7 +141,7 @@ Every row's group is in the `group` column of [2021.normalized-budget.csv](../ou
 - **The expected COVID-19 support has a line of its own.** The City labels it as a provincial subsidy. We don't put it under provincial support, for the reasons [below](#a-judgement-15190-million-of-expected-covid-19-support).
 - **Provincial support includes the gas tax,** which the City labels as a draw from a reserve fund. See [change 5](#5-provincial-gas-tax-counted-as-provincial-money).
 - **Fines include $1.45 million that the City lists inside Non-Program Expenditures (row 4947).** It stays revenue, because a fine is paid by someone outside the City.
-- **Property tax includes $7.7 million labelled `Tax Levy` inside Non-Program Expenditures (row 4952).** It stays revenue too.
+- **The Property tax and special levies line includes $7.7 million labelled `Tax Levy` inside Non-Program Expenditures (row 4952).** It stays revenue too.
 
 ### A judgement: $1,519.0 million of expected COVID-19 support
 
@@ -280,7 +287,7 @@ Net reserves is a subtotal of the two lines above it. It is positive, so the bud
 **Not all of the $1,569.5 million going into reserves is savings:**
 
 - **$963.6 million is for the capital projects of Toronto Water and Solid Waste.** See [change 2](#2-reserves-and-capital-counted-as-transfers).
-- **$182.0 million comes from special property tax levies (row 4991):** $141.3 million for the City Building Fund and $40.7 million for the Scarborough subway (budget book, PDF p. 101).
+- **$182.0 million comes from special property tax levies (row 4991):** $141.3 million for the City Building Fund and $40.7 million for the Scarborough subway (budget book, PDF p. 101). The same money is revenue in the Property tax and special levies line.
 - **$149.0 million is for insurance, vehicles and equipment, and sick leave.** See [weak points](#weak-points).
 - **$29.0 million is street furniture advertising revenue,** which the City puts into a reserve fund (row 16730).
 
@@ -399,7 +406,7 @@ These changes lower revenues and expenses by the same amount, so the surplus sta
 | Charges between divisions | 163.6 | The internal charges line |
 | Costs recovered from others, and supplier discounts | 113.9 | Expenses, on the offsets line |
 | Waste fee rebates and refunds of fees | 75.9 | User fees and licences |
-| Property tax that isn't expected to be collected | 64.7 | Property tax |
+| Property tax that isn't expected to be collected | 64.7 | Property tax and special levies |
 | Hotel tax passed on | 14.5 | All other revenue |
 | Costs of raising corporate revenues | 14.0 | All other revenue |
 | Fees and sundry revenue listed among corporate expenses | 10.8 | Expenses, on the offsets line |
@@ -691,7 +698,9 @@ A comparison needs its own checking, which hasn't been done.
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2021. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md), [2023](2023-budget-restated.md) and [2022](2022-budget-restated.md) statements.
 
-**A separate Claude session reviewed the changes since revision 1,** on 2026-12-20, together with the changes to the other seven years. Another session had made them the same day, following Henrik Bechmann's decisions. The review worked out every total again from the City's detailed budget, and all of them matched, on this page's statement and in revision 2 of the spreadsheet. It found two problems on this page. One what-if still used an old total. And one sentence near the top, on all eight pages, said that every change lowers revenues and expenses, though the changes in wording don't. We corrected these after the review, on the same day, so no session has reviewed those corrections.
+**Nobody has reviewed the change since revision 2 yet.** An AI assistant (Claude) made it on 2026-12-21, following Henrik Bechmann's decision. It changes a name and some notes, but no figure.
+
+**A separate Claude session reviewed revision 2, which has the changes since revision 1,** on 2026-12-20, together with the changes to the other seven years. Another session had made them the same day, following Henrik Bechmann's decisions. The review worked out every total again from the City's detailed budget, and all of them matched, on this page's statement and in revision 2 of the spreadsheet. It found two problems on this page. One what-if still used an old total. And one sentence near the top, on all eight pages, said that every change lowers revenues and expenses, though the changes in wording don't. We corrected these after the review, on the same day, so no session has reviewed those corrections.
 
 The reviews described below came before these changes.
 

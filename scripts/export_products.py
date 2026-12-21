@@ -45,7 +45,9 @@ The Rules sheet explains every code in the Rows sheet's Change rule and Group ru
 counts and adds up its rows. The script stops if a code has no line there, or if a line's code
 isn't in that year's rows and mappings.
 
-The Changes sheet comes from comparing each revision's file with the one before it. A sheet that
+The Changes sheet comes from comparing each revision's file with the one before it. A line or a
+rule that a revision renames ("renamed" in the year's block) is compared under its new name, so
+only its amounts count. A sheet that
 the older revision doesn't have is named there as new, and its figures aren't listed as moved.
 
 The Statement sheet shows the date and time that the spreadsheet was made, in Toronto
@@ -92,6 +94,7 @@ DOLLARS = '#,##0.00;-#,##0.00;"–"'
 COUNT = '#,##0;-#,##0;"–"'
 EXACT = "#,##0.00######;-#,##0.00######;0.00"
 PERCENT = '0.0%;-0.0%;"–"'
+RENAMED_SHEETS = ("Statement", "Inside each group")  # the sheets whose figures are labelled with a line's or a rule's name
 THIN, MEDIUM = Side(style="thin", color="808080"), Side(style="medium", color=NAVY)
 DOUBLE = Side(style="double", color=NAVY)
 
@@ -586,7 +589,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     ws.freeze_panes = f"B{start}"
 
     # Groups
-    widths = [26, 72, 16, 12, 12]
+    widths = [36, 72, 16, 12, 12]
     ws, r = sheet(wb, "Inside each group", "What each group is made of", [
         f"The grouping rules as of {agreed}. They may still be refined. $ millions.",
         "To see the rows behind a line, filter the Rows sheet on its group rule. The Rules sheet explains each one.",
@@ -806,7 +809,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     header(ws, 1, names, {1, 9})
     ws.row_dimensions[1].height = 32  # two lines, in case a heading wraps
     # Short headings need about 5 units more than their text, for the filter button in Google Sheets
-    for i, w in enumerate([14, 46, 46, 34, 15, 40, 40, 26, 19, 17, 27, 17, 18, 14], 1):
+    for i, w in enumerate([14, 46, 46, 34, 15, 40, 40, 26, 19, 17, 31, 17, 18, 14], 1):
         ws.column_dimensions[get_column_letter(i)].width = w
     font, added = Font(name="Arial", size=9), PatternFill("solid", fgColor="FFF6DD")
     for r, x in enumerate(rows, 2):
@@ -967,9 +970,25 @@ def figures_in(path):
     return figures, rows
 
 
-def compare(old, new, number):
-    """What moved between two revisions: figures with their old and new amounts, and rows."""
+def rename(figures, names, newer):
+    """The older revision's figures, with the lines and rules that the newer one renames under their new names.
+
+    Only on the two sheets that show those names. Stops if a name to replace isn't there, if the new name was
+    already in use, or if the newer revision still has the old name, because figures could then be mixed up."""
+    used = lambda x: {label for key in x if key[0] in RENAMED_SHEETS for label in key[2:4]}
+    before, after = used(figures), used(newer)
+    for name, new in names.items():
+        if name not in before or new in before or new not in after or name in after:
+            stop(f"product_notes.py says that \"{name}\" is now called \"{new}\", but the two revisions don't show that")
+    return {(key[0], key[1], *(names.get(x, x) for x in key[2:4]), key[4]) if key[0] in RENAMED_SHEETS else key: value
+            for key, value in figures.items()}
+
+
+def compare(old, new, number, names=None):
+    """What moved between two revisions: figures with their old and new amounts, and rows. names: what the newer one renames."""
     (old_figures, old_rows), (new_figures, new_rows) = old, new
+    if names:
+        old_figures = rename(old_figures, names, new_figures)
     # A sheet that only the newer revision has is named once, instead of listing all its figures as moved
     sheets = {key[0] for key in old_figures}
     new_sheets = sorted({key[0] for key in new_figures} - sheets)
@@ -992,6 +1011,8 @@ def compare(old, new, number):
     summary = (f"{len(moved):,} {'figure' if len(moved) == 1 else 'figures'} moved, listed below." if moved else
                f"No figure moved. All {len(new_figures):,} figures on the other sheets, and the amounts of all {len(new_rows):,} rows, are the same as in revision {number - 1}.")
     summary += f" Rows with a different label, group or rule: {changed:,}." if changed else " No row has a different label, group or rule."
+    if names:
+        summary += " Figures with a new name were compared with the ones under the old name."
     if new_sheets:
         summary += f" New in this revision, with nothing to compare: the {' and '.join(new_sheets)} {'sheet' if len(new_sheets) == 1 else 'sheets'}."
     return {"moved": moved, "summary": summary, "new_sheets": new_sheets}
@@ -1031,6 +1052,8 @@ def prepare(year, revision, made, folder):
     notes = year_notes(rows, rules, year)
     if set(notes["changes"]) != set(range(1, revision + 1)):
         stop(f"product_notes.py needs a list of changes for each {year} revision from 1 to {revision}, and no others")
+    if set(shared.YEARS[year].get("renamed", {})) - set(range(2, revision + 1)):
+        stop(f"product_notes.py renames lines in {year} revisions that don't have one before them, or don't exist yet: {sorted(shared.YEARS[year]['renamed'])}")
     agreed = max(re.findall(r"\d{4}-\d\d-\d\d", (ROOT / f"mappings/{year}.groups.csv").read_text(encoding="utf-8")))
     layout = {}
 
@@ -1117,18 +1140,19 @@ def main():
     with tempfile.TemporaryDirectory() as folder:
         folder = Path(folder)
         count, make, _ = prepare(year, revision, made, folder)
+        names = shared.YEARS[year].get("renamed", {})
         history, before = [], None
         for x in earlier:
             copy = folder / f"published-{x['revision']}.ods"
             shutil.copyfile(PRODUCTS / x["file"], copy)
             copy = convert(copy, "xlsx", folder)
             figures = figures_in(copy)
-            history.append((int(x["revision"]), made_on(copy), before and compare(before, figures, int(x["revision"]))))
+            history.append((int(x["revision"]), made_on(copy), before and compare(before, figures, int(x["revision"]), names.get(int(x["revision"])))))
             before = figures
         # The Changes sheet needs the new figures, so build once to get them, then again with the sheet
-        difference = compare(before, figures_in(make([])[1]), revision) if before else None
+        difference = compare(before, figures_in(make([])[1]), revision, names.get(revision)) if before else None
         ods, back, checked = make([*history, (revision, f"{made:%Y-%m-%d}", difference)])
-        if before and compare(before, figures_in(back), revision) != difference:
+        if before and compare(before, figures_in(back), revision, names.get(revision)) != difference:
             stop("the finished file's figures aren't the ones on its Changes sheet")
         read_revisions()
         sha256 = checksum(ods)

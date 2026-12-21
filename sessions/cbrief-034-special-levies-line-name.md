@@ -1,6 +1,6 @@
 ---
 title: Name the special levies on the property tax line, in all eight years
-status: queued
+status: done
 written: 2026-12-21
 written_at: 9186b76
 depends_on: none (Henrik approved the name and the note on 2026-12-21, below)
@@ -91,13 +91,57 @@ On each page in `docs/`:
 
 ## Report
 
-- **Model and usage:** model used, `/usage` at start and end if taken
+- **Model and usage:** Claude Opus 5.5 (`claude-opus-5-5`). `ai-scripts/session_usage.py this`, just before the commit: 2026-12-21 05:45 to 2026-12-21 06:03, working time 18 min 23 replies, new input 48, cache written 260,253, cache read 2,146,327, output 35,704. The session's context was summarized once, so this may leave out the first part. No `/usage` reading was taken.
 - **Built:**
-- **Check results:** the actual numbers
-- **What the brief got wrong:**
+  - **Mappings:** in `mappings/{2019..2026}.groups.csv`, the group of R05 and R06 is now "Property tax and special levies", and R05's reason gives the Tax Levy row, the special levies and their reserve row. The line has the new name in `{year}.expected-totals.csv`. The status of these rows keeps its earlier approval and adds "and 2026-12-21".
+  - **`output/`:** rebuilt by `scripts/normalize_year.py`, all eight years.
+  - **`scripts/product_notes.py`:** the line's name and note, R05's plain name, the 2019 note, the review text, one list of changes for all years, and `"renamed"` in each year's block.
+  - **`scripts/export_products.py`:** `compare()` takes the renamed names for a revision. It puts the older figures under the new names, on the Statement and Inside each group sheets only, before it compares. It stops if the old name isn't in the older file, if the new name was already used there, or if the newer file still has the old name. Two columns are wider: the group on Inside each group (26 to 36) and the statement line on Rows (27 to 31).
+  - **Drafts:** revision 4 of 2026 and revision 3 of 2019 to 2025, built one at a time. Not published or uploaded.
+  - **Pages:** the statement line and its note, the sentence on the levies under internal transfers, the other places that name the line (2019 to 2022), a "Changes since" section above the earlier one, a note by the spreadsheet links that the next revision is coming, and a paragraph in "Who has checked it" saying that nobody has reviewed this change yet.
+
+  | Year | Rows | Line total, $ | Levies in the note (exact, $) | Operating surplus, $ | Draft | sha256 |
+  |---|---:|---:|---:|---:|---|---|
+  | 2019 | 19,434 | 4,351,174,028.65 | $84.6M (84,586,103.60) | 1,691,886,611.49 | `2019.pro-forma-normalized-statement.revision-3.ods` | `5dc3264781e4fa8ced10a4ffa12b3fcd26caf7cb44eca6c44e5af430c93539d3` |
+  | 2020 | 17,788 | 4,522,459,902.05 | $132.2M (132,159,865.00) | 1,821,276,042.69 | `2020.pro-forma-normalized-statement.revision-3.ods` | `b5cf7577a42aa7cc03b6e2e33ae5fa64d0856e47441caec953139520c7169f70` |
+  | 2021 | 17,133 | 4,652,601,218.05 | $182.0M (181,988,829.00) | 1,953,456,641.56 | `2021.pro-forma-normalized-statement.revision-3.ods` | `0f6d6d29480067ffe4022e60cfba7dad919f41ab82659f13feca1e1208afbd2b` |
+  | 2022 | 19,724 | 4,873,791,334.05 | $233.6M (233,587,843.00) | 2,007,610,831.70 | `2022.pro-forma-normalized-statement.revision-3.ods` | `7f7f1779f319d34c5618cf6734e8d7ab3f6a3f33c3395dc5eb7da4034f01ae23` |
+  | 2023 | 20,137 | 5,207,658,876.83 | $292.5M (292,482,479.27) | 2,123,228,483.02 | `2023.pro-forma-normalized-statement.revision-3.ods` | `469ad423db6ea412939eed5e8263cda1443bde2c7e3a7564d77cb634b81d1be7` |
+  | 2024 | 18,595 | 5,678,521,620.13 | $354.8M (354,795,345.27) | 1,638,901,426.54 | `2024.pro-forma-normalized-statement.revision-3.ods` | `0907a898a76b64d721cf6f5d9e02f07b238dab30be66d4d5fb3ba370bea4291d` |
+  | 2025 | 20,562 | 6,088,347,041.58 | $424.5M (424,456,346.27) | 1,817,218,349.76 | `2025.pro-forma-normalized-statement.revision-3.ods` | `0feafb8999c26c39764d0f17c0525c127a9b3611fa9defdc38bd487902f8845d` |
+  | 2026 | 18,044 | 6,280,741,668.83 | $458.8M (458,753,609.27) | 1,249,120,858.94 | `2026.pro-forma-normalized-statement.revision-4.ods` | `060920968c5bc43ce28e63a3786ce02d333c108bfe373605d7f1d0edf438e69d` |
+
+- **Check results:**
+  - **Output:** in all eight years only `group` (5 budget rows and 1 statement line) and `produced_on` differ from commit b6a942c. Every amount and row count is the same.
+  - **Levies:** in every year the special levies equal the reserve row they go into, and that row is a transfer in Contributions to reserves. The Tax Levy row less the levies equals the brief's figures in thousands of dollars. I took those figures from the brief, and didn't look them up in the budget books again.
+  - **Drafts, by the script:** "No figure moved" in all eight, with 5 rows that have a different label, group or rule.
+  - **Drafts, read separately:** a throwaway script read each .ods file directly, without LibreOffice or our scripts, and compared it cell by cell with the published revision. All 306,538 numbers in the eight files are the same, and so is every formula. The text differs only in the line's name, its note, R05's plain name (on Inside each group and Rules), the statement line of 5 rows on Rows, the date of the grouping rules, and the paragraph on the revision and its review at the top of the Statement sheet. The Changes sheet has a new section, and wasn't part of this comparison.
+  - **Break test,** on copies of the 2019 figures in memory: with the rename list, 0 figures moved. Without it, 16 did. A change of $0.0101 or $100 to the renamed line, of $1 million to R05, or of $1 to one of its rows was each reported as 1 moved figure. A wrong old name, a newer file that still has the old name, and a new name already in use each stopped the script.
+  - **Layout:** I looked at the 2019 and 2026 sheets as images: Statement, Inside each group, Rules and Changes. The new name and the longer notes fit.
+  - **Leftovers:** every "Property tax" left in `mappings/`, `output/`, `scripts/`, `docs/`, `ai-scripts/`, `web/` and the skill means the tax, or is the old name in a list of changes or in the rename list. The Changes sheets still use the old name in the figures listed for earlier revisions, which is what those revisions called it.
+  - **Pages:** `check_page.py YEAR --web`, passed / failed / not checked:
+
+  | Year | Before | After |
+  |---|---|---|
+  | 2019 | 526 / 0 / 421 | 528 / 0 / 425 |
+  | 2020 | 471 / 0 / 422 | 473 / 0 / 426 |
+  | 2021 | 617 / 0 / 492 | 619 / 0 / 496 |
+  | 2022 | 643 / 0 / 482 | 645 / 0 / 486 |
+  | 2023 | 641 / 0 / 472 | 643 / 0 / 476 |
+  | 2024 | 610 / 0 / 492 | 612 / 0 / 496 |
+  | 2025 | 484 / 0 / 406 | 486 / 0 / 410 |
+  | 2026 | 438 / 0 / 373 | 440 / 0 / 377 |
+
+  - **Published files:** all 17 files in `revisions.csv` still match their checksums.
+- **What the brief got wrong:** nothing that changed a figure. It doesn't mention two things that the new name needed: R05's plain name is also a label that the comparison uses, so it had to be in the rename list, and two columns had to be wider.
 - **Left out, and why:**
+  - **Publishing, uploading and deploying:** not approved. The pages link to the published revisions.
+  - **The pages after the review:** the paragraph "Nobody has reviewed the change since revision 2 yet" (2026: revision 3), the notes that a new revision is coming, and the links must change when the drafts are reviewed and published.
 - **Decisions still needed from Henrik:**
+  1. **The 2019 note names the City Building Fund and the Scarborough subway,** where the other years say "transit and housing". I matched the 2019 note on Contributions to reserves, which already names them. *Recommendation:* keep it.
 - **What the skill should learn:**
+  - **A renamed line is a label change, not a moved figure.** List it as a rename, so that the comparison matches old and new figures by name, and test that a real change on that line is still caught.
+  - **When a name changes, check every place that uses it as a label,** including plain rule names and column widths, not only the statement.
 
 ## Review
 

@@ -5,11 +5,18 @@ This page takes the budget that the City of Toronto approved for 2019 and sets i
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
 - **The figures are in data files.** The statement is [2019.statement.csv](../output/2019.statement.csv), and every row behind it is in [2019.normalized-budget.csv](../output/2019.normalized-budget.csv).
-- **There is a formatted spreadsheet of this statement,** revision 2, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1bz4EQ5SiZhei6VoE8qwqAin1rQiG_815_FbZuQr7CL4/edit) or download as an [.ods file](https://drive.google.com/file/d/17pY29mhZwBv0WcLmnDNdxYL9-tPSVNLW/view). It has the statement, every change and every row, and a list of the rules we applied. Revision 1 is an earlier version, still available as a [Google Sheet](https://docs.google.com/spreadsheets/d/1Qn6X_vjKb1RttSkGzWPsw_rAzjb-3RfGNgBn5IDM4ek/edit) or an [.ods file](https://drive.google.com/file/d/1_TjkTSMbQEYlb_Nu3Of9g1tvvAMudKqw/view). It doesn't have the [changes since revision 1](#changes-since-revision-1).
+- **There is a formatted spreadsheet of this statement,** revision 2, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1bz4EQ5SiZhei6VoE8qwqAin1rQiG_815_FbZuQr7CL4/edit) or download as an [.ods file](https://drive.google.com/file/d/17pY29mhZwBv0WcLmnDNdxYL9-tPSVNLW/view). It has the statement, every change and every row, and a list of the rules we applied. Revision 1 is an earlier version, still available as a [Google Sheet](https://docs.google.com/spreadsheets/d/1Qn6X_vjKb1RttSkGzWPsw_rAzjb-3RfGNgBn5IDM4ek/edit) or an [.ods file](https://drive.google.com/file/d/1_TjkTSMbQEYlb_Nu3Of9g1tvvAMudKqw/view). It doesn't have the [changes since revision 1](#changes-since-revision-1). Revision 3 is coming, after a separate review. It will have the [change since revision 2](#changes-since-revision-2).
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Separate Claude sessions reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2019 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
+
+## Changes since revision 2
+
+This change was made on 2026-12-21, in all eight years from 2019 to 2026. No figure changed.
+
+- **The line "Property tax" is now called "Property tax and special levies",** and its note gives the amount of the levies, $84.6 million. They were always in this line. The same money goes into reserves. See [money moved between the City's own accounts](#money-moved-between-the-citys-own-accounts).
+- **The spreadsheet:** revision 3 will have the same change. It isn't published yet, so the latest one linked above is revision 2, which has the old name and the same figures.
 
 ## Changes since revision 1
 
@@ -92,7 +99,7 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 
 | Revenues | $ millions | Share | What's in it |
 |---|---:|---:|---|
-| Property tax | 4,351.2 | 35.8% | The levy (4,397.6), supplementary taxes (35.0) and a smaller levy (4.6), less tax that isn't expected to be collected (86.0) |
+| Property tax and special levies | 4,351.2 | 35.8% | The levy (4,397.6, including 84.6 from special levies), supplementary taxes (35.0) and a smaller levy (4.6), less tax that isn't expected to be collected (86.0). The special levies go into reserves |
 | Provincial support | 2,511.7 | 20.7% | Subsidies, and $91.6 million of gas tax. The largest amounts are for Toronto Employment & Social Services ($1,024.5 million) and Children's Services ($485.2 million). |
 | User fees and licences | 2,403.9 | 19.8% | Fees, licences and permits (2,514.3), less rebates and refunds (110.4). Transit brings in $1,269.7 million, including $8.1 million from Wheel-Trans. |
 | Sale of water | 1,254.4 | 10.3% | Water charges |
@@ -126,7 +133,7 @@ Every row's group is in the `group` column of [2019.normalized-budget.csv](../ou
 - **$26.0 million of those fees is in the City's corporate revenues (row 15942),** and the file doesn't say what for. We think that most of it is parking tag revenue. The budget book's parking tag revenue, $113.1 million, less the $89.2 million of parking fines in row 15955, leaves $23.9 million. See [parking tags](#parking-tags-as-a-whole).
 - **Provincial support includes the gas tax,** which the City labels as a draw from a reserve fund. See [change 4](#4-provincial-gas-tax-counted-as-provincial-money).
 - **Investment income includes a dividend.** The largest row is $219.4 million (row 15957). The budget book shows $120.2 million of interest and investment earnings and $97.8 million of dividend income (PDF p. 163). Those two lines come to $1.4 million less than the row, and we don't know why. The book doesn't name who pays the dividend. We think that it is all from Toronto Hydro, because the City's variance report for 2019 explains its dividend income by "higher Toronto Hydro earnings in 2018" (PDF p. 66). That is an inference, and so is that the dividend is in this row. We treat Toronto Hydro as an outside organization, because its own accounts aren't in the detailed budget. If the dividend were money moved inside the City, revenues would be $12,041.2 million and the surplus $1,594.1 million, 5.8% lower.
-- **Property tax includes $4.6 million labelled `Tax Levy` inside Non-Program Expenditures (row 15919).** It stays revenue. The budget book has the same amount, $4,616 thousand, as both a cost and a revenue, for tax rebates to registered charities (PDF pp. 161 and 163). So we think that this levy pays for those rebates. That is an inference.
+- **The Property tax and special levies line includes $4.6 million labelled `Tax Levy` inside Non-Program Expenditures (row 15919).** It stays revenue. The budget book has the same amount, $4,616 thousand, as both a cost and a revenue, for tax rebates to registered charities (PDF pp. 161 and 163). So we think that this levy pays for those rebates. That is an inference.
 - **The Toronto and Region Conservation Authority is shown with its whole budget,** $51.4 million of costs. Its revenue includes its own fees, $33.8 million in rows 14769 and 14770. Our 2020 page shows only the City's share of it. Its revenue also includes $6.8 million labelled `Munic Grants/Subs` (row 14767). We think that this comes from neighbouring municipalities, but the file doesn't say so.
 
 ### A judgement: $45.4 million that the City had requested
@@ -240,7 +247,7 @@ Net reserves is a subtotal of the two lines above it. It is positive, so the bud
 
 - **$887.5 million is for the capital projects of Toronto Water and Solid Waste.** See [change 2](#2-reserves-and-capital-counted-as-transfers).
 - **$154.7 million is for insurance, vehicles and equipment, and sick leave.** See [weak points](#weak-points).
-- **$84.6 million comes from special property tax levies (row 15967):** $43.9 million for the City Building Fund and $40.7 million for the Scarborough subway (budget book, PDF p. 161).
+- **$84.6 million comes from special property tax levies (row 15967):** $43.9 million for the City Building Fund and $40.7 million for the Scarborough subway (budget book, PDF p. 161). The same money is revenue in the Property tax and special levies line.
 
 ## What was changed
 
@@ -561,7 +568,9 @@ A comparison needs its own checking, which hasn't been done.
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2019. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md), [2023](2023-budget-restated.md), [2022](2022-budget-restated.md), [2021](2021-budget-restated.md) and [2020](2020-budget-restated.md) statements.
 
-**A separate Claude session reviewed the changes since revision 1,** on 2026-12-20, together with the changes to the other seven years. Another session had made them the same day, following Henrik Bechmann's decisions. The review worked out every total again from the City's detailed budget, and all of them matched, on this page's statement and in revision 2 of the spreadsheet. It found two problems on this page. Two what-ifs still used the old totals. And one sentence near the top, on all eight pages, said that every change lowers revenues and expenses, though the changes in wording don't. We corrected these after the review, on the same day, so no session has reviewed those corrections.
+**Nobody has reviewed the change since revision 2 yet.** An AI assistant (Claude) made it on 2026-12-21, following Henrik Bechmann's decision. It changes a name and some notes, but no figure.
+
+**A separate Claude session reviewed revision 2, which has the changes since revision 1,** on 2026-12-20, together with the changes to the other seven years. Another session had made them the same day, following Henrik Bechmann's decisions. The review worked out every total again from the City's detailed budget, and all of them matched, on this page's statement and in revision 2 of the spreadsheet. It found two problems on this page. Two what-ifs still used the old totals. And one sentence near the top, on all eight pages, said that every change lowers revenues and expenses, though the changes in wording don't. We corrected these after the review, on the same day, so no session has reviewed those corrections.
 
 The review described below came before these changes.
 

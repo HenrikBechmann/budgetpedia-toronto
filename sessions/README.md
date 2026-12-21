@@ -96,4 +96,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-031](cbrief-031-update-mappings-output.md) | The update of all years: mappings and output | 2026-12-20, reviewed 2026-12-20 (in cbrief-033) |
 | [cbrief-032](cbrief-032-update-spreadsheets.md) | The update of all years: scripts and spreadsheets | 2026-12-20, reviewed 2026-12-20 (in cbrief-033) |
 | [cbrief-033](cbrief-033-update-pages.md) | The update of all years: the pages, and the plan for the joint review | 2026-12-20, reviewed 2026-12-20 (page corrections made and published the same day) |
-| [cbrief-034](cbrief-034-special-levies-line-name.md) | Name the special levies on the property tax line, in all eight years | 2026-12-21, not reviewed yet |
+| [cbrief-034](cbrief-034-special-levies-line-name.md) | Name the special levies on the property tax line, in all eight years | 2026-12-21, reviewed 2026-12-21 with follow-ups |

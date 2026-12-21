@@ -145,9 +145,67 @@ On each page in `docs/`:
 
 ## Review
 
-_(added by a fresh session)_
+_(fresh session "Cbrief (budgetpedia)", Claude Opus 5.5, 2026-12-21)_
 
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
+**Result:** the brief is done. Only the line's name, its note and the wording around them changed. No dollar amount, row count or share moved in any year. I found no wrong figure, and nothing near the 1% line of rule 8, so this review ends the work.
+
+- **The eight drafts can be published as they are.** Their checksums are below.
+- **The pages can go out with them,** once the sentences that say the change isn't reviewed or published yet are updated (follow-up 1).
+
+I changed no page, spreadsheet, script or mapping.
+
+- **Totals recomputed from the original files:** pass. I used my own code on the City's workbooks and the approved mappings. Every City row matches `output/` in amount and program. The new line has 5 rows each year, and equals the statement and the expected totals to the cent. So do the other operating groups.
+
+  | Year | City rows used | Rows with added ones | Property tax and special levies | Share of revenue | Operating surplus |
+  |---|---:|---:|---:|---:|---:|
+  | 2019 | 19,428 | 19,434 | 4,351,174,028.65 | 35.8% | 1,691,886,611.49 |
+  | 2020 | 17,779 | 17,788 | 4,522,459,902.05 | 36.4% | 1,821,276,042.69 |
+  | 2021 | 17,127 | 17,133 | 4,652,601,218.05 | 35.5% | 1,953,456,641.56 |
+  | 2022 | 19,714 | 19,724 | 4,873,791,334.05 | 35.0% | 2,007,610,831.70 |
+  | 2023 | 20,127 | 20,137 | 5,207,658,876.83 | 34.8% | 2,123,228,483.02 |
+  | 2024 | 18,585 | 18,595 | 5,678,521,620.13 | 36.9% | 1,638,901,426.54 |
+  | 2025 | 20,552 | 20,562 | 6,088,347,041.58 | 35.9% | 1,817,218,349.76 |
+  | 2026 | 18,034 | 18,044 | 6,280,741,668.83 | 37.1% | 1,249,120,858.94 |
+
+- **Dropped rows, double counting, unexplained jumps:** none.
+  - **Old `output/` against new:** only the group's name (5 budget rows and 1 statement line a year) and `produced_on` differ. A fresh rebuild gives the same 32 files.
+  - **The levies aren't counted twice.** Each year's row that puts the levies into reserves is a transfer, not an expense, and equals the amount in the note.
+  - **Drafts against the published revisions:** I read the files directly. All 306,538 numbers and every formula are the same. Outside the Changes sheet, 12 text cells differ in each file, all of them expected. No cell shows an error.
+- **Mappings applied as approved:** pass. The changes are the name in rules R05 and R06, R05's reason, the status dates, and the line's name in the expected totals. The rows and amounts quoted in the reasons are right.
+- **The brief's evidence table, looked up again in all eight budget books:** pass. The planner supplied the brief's figures, and asked for this check because the running session had used them as given. In thousands of dollars:
+
+  | Year | PDF page | Levy before the special levies | City Building Fund | Scarborough transit | Special levies |
+  |---|---:|---:|---:|---:|---:|
+  | 2019 | 159 | 4,312,970 | 43,887 | 40,699 | 84,586 |
+  | 2020 | 102 | 4,424,468 | 91,461 | 40,699 | 132,160 |
+  | 2021 | 101 | 4,489,183 | 141,290 | 40,699 | 181,989 |
+  | 2022 | 99 | 4,645,212 | 192,889 | 40,699 | 233,588 |
+  | 2023 | 99 | 4,908,091 | 251,784 | 40,699 | 292,483 |
+  | 2024 | 105 | 5,303,919 | 314,096 | 40,699 | 354,795 |
+  | 2025 | 103 | 5,638,632 | 383,757 | 40,699 | 424,456 |
+  | 2026 | 263 | 5,790,534 | one figure for both | – | 458,754 |
+
+  For 2019 to 2025, the book's own total with the levies matches the detailed budget's "Tax Levy" row, within $1 thousand of rounding. For 2026 the book's total can't be used (follow-up 3).
+- **The scripts:** pass. I read the changes to `export_products.py` and `product_notes.py`. On 2023, in memory, a change of $1,000 or of 0.001 in a share on the renamed line, the two rules or the total was reported each time, and so was a missing figure. A wrong old name stopped the script.
+- **The pages:** `check_page.py --web` has no failures on any page, with the same counts as the Report. I read the changed lines on all eight. Where "Property tax" alone remains, it means the tax itself, or the old name in a list of changes.
+- **Other files:** every file in `data/MANIFEST.sha256`, and all 17 published spreadsheets, match their checksums. Nothing outside the brief's scope changed.
+
+  The drafts I reviewed:
+
+  | Year | Revision | sha256 |
+  |---|---:|---|
+  | 2019 | 3 | `5dc3264781e4fa8ced10a4ffa12b3fcd26caf7cb44eca6c44e5af430c93539d3` |
+  | 2020 | 3 | `b5cf7577a42aa7cc03b6e2e33ae5fa64d0856e47441caec953139520c7169f70` |
+  | 2021 | 3 | `0f6d6d29480067ffe4022e60cfba7dad919f41ab82659f13feca1e1208afbd2b` |
+  | 2022 | 3 | `7f7f1779f319d34c5618cf6734e8d7ab3f6a3f33c3395dc5eb7da4034f01ae23` |
+  | 2023 | 3 | `469ad423db6ea412939eed5e8263cda1443bde2c7e3a7564d77cb634b81d1be7` |
+  | 2024 | 3 | `0907a898a76b64d721cf6f5d9e02f07b238dab30be66d4d5fb3ba370bea4291d` |
+  | 2025 | 3 | `0feafb8999c26c39764d0f17c0525c127a9b3611fa9defdc38bd487902f8845d` |
+  | 2026 | 4 | `060920968c5bc43ce28e63a3786ce02d333c108bfe373605d7f1d0edf438e69d` |
+
 - **Problems and follow-ups:**
+  1. **When the drafts are published,** update the sentences on each page that say nobody has reviewed the change, that a revision is coming, or that it isn't published yet, along with the spreadsheet links. The Report says this too.
+  2. **The parts in the 2025 page's note don't add up to the line** (`docs/2025-budget-restated.md`, line 90). It leaves out the smaller levy of $6.3 million (row 7048), which the pages for 2019 to 2024 list. This is older than this brief, and the line's total is right. Suggested: "The levy (6,063.1, including 424.5 from special levies), supplementary taxes (52.5) and a smaller levy (6.3), less tax that isn't expected to be collected (33.5)." The 2026 note gives no parts, but doesn't mention its smaller levy either (row 6054, $6.3 million).
+  3. **The 2026 budget book has a total that looks like a slip.** On PDF p. 263, "TOTAL LEVY OPERATING BUDGET, INCL. CBF" shows 458,754 for 2026, which is the special levies alone. With the levy of 5,790,534 it would be 6,249,288. The line above it, "TOTAL LEVY OPERATING BUDGET", shows (0), because the 2026 column subtracts the tax itself first. Our figures don't use this total. It's worth a line in `notes/known-data-problems.md`, so that nobody quotes it.
+
+  **Not checked:** whether the new name is the right judgement; the drafts for 2020, 2021, 2023, 2024 and 2025 as images (I looked at the Statement sheet for 2019, 2022 and 2026, and a few other sheets for 2019); any draft in Excel or Google Sheets; a fresh rebuild of the drafts; and the figures that `check_page.py` lists as "not checked".

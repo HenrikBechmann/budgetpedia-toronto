@@ -2,7 +2,7 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill. Older versions, with the settled items in full, are in this file's git history.
 
-Last updated: 2026-12-20
+Last updated: 2026-12-21
 
 ## Carryforward from Sunday, December 20, 2026
 
@@ -10,7 +10,11 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Where things stand.** The update of all years is done and published (2026-12-20). All eight years have the same rules, output, page and spreadsheet form, and one joint review passed them (in [cbrief-033](cbrief-033-update-pages.md)). On 2026-12-21, [cbrief-034](cbrief-034-special-levies-line-name.md) renamed the property tax line "Property tax and special levies" in all eight years, with no figure changed, and it was reviewed and published. The latest revisions are 2026 revision 4, and revision 3 of 2019 to 2025. budgetpedia.ca links to them and has the inflation-adjusted chart.
 
-**Next, in the order agreed below:** the combined table of all the years. Before planning it, settle the terms with Henrik (question 4).
+**Next: a design conversation about the dashboard** (Henrik, 2026-12-21). Henrik expects to be back in the week of December 28 and wants to start with it. Don't build anything before that conversation. Henrik has many design thoughts, some of them unresolved. Start with these:
+
+- **Two tabs on budgetpedia.ca** (Henrik): "Overview" is the present front page, which stays as it is. "Dashboard" is the new part.
+- **What to do about the combined table** (Claude's question). The order agreed below puts it, and some trend analysis, before the dashboard. The statement's lines are the same in all eight years, so a first dashboard of those lines looks possible without it. Comparing programs across years needs their names matched first. The combined table also needs the terms settled (question 4).
+- The earlier ideas are under "Trend analysis and the web site" and "Views for the dashboard", below.
 
 **In January: redraw the chart** when Statistics Canada publishes the 2026 price index. `scripts/export_chart.py` stops until its 2% estimate is taken out, there and in the note on inflation. The words next to the chart are in that script, and Henrik approves changes to them. The chart's figures and the reasons for them:
 
@@ -126,7 +130,7 @@ Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for d
 4. A chart of table 3.
 5. Measures: a combined table per 100,000 population.
 6. Average direct cost per staff position.
-7. Then consider the dashboard: drilling down, comparisons and trend lines that the user chooses, each shown as graphs and numbers.
+7. Then consider the dashboard: drilling down, comparisons and trend lines that the user chooses, each shown as graphs and numbers. On 2026-12-21, Henrik asked to go to the dashboard next, starting with a design conversation (see the carryforward). Whether steps 2 to 6 still come first is part of that conversation.
 
 After that, something similar for the audited statements. The `statement_base` column is there to keep the two apart.
 
@@ -140,7 +144,7 @@ After that, something similar for the audited statements. The `statement_base` c
 - Say what testing it has had: Toronto only, reviewed by separate Claude sessions, not by another person.
 - The present version can be shared now by its link. It's already public on GitHub, under CC BY 4.0. A search found no email addresses, passwords, keys or local paths in it (checked 2026-12-20).
 
-**Trend analysis and the web site** (Henrik, 2026-12-20). Once the combined table is done, do some trend analysis before the dashboard. Henrik expects the dashboard to revive or replace budgetpedia.ca, hosted on Firebase, and prefers React, though that's open for discussion.
+**Trend analysis and the web site** (Henrik, 2026-12-20). Once the combined table is done, do some trend analysis before the dashboard. The dashboard will be a second tab on budgetpedia.ca, beside the present front page (Henrik, 2026-12-21). It's hosted on Firebase, and Henrik prefers React, though that's open for discussion.
 
 - Trend charts (agreed, Henrik, 2026-12-20; to be revisited for the dashboard): use Altair, a Python chart package. It saves each chart as a Vega-Lite file, which a React page can also show. It's in `requirements.txt` since 2026-12-20, for the front page's chart. A trial install on 2026-12-20 found no conflict with the project's Python.
 - Dashboard (Claude's suggestion, not agreed yet): React and TypeScript, as a static site on Firebase Hosting. The scripts write small summary files for it, so it needs no database to start. Choose its chart package after the trend analysis shows which charts are useful.

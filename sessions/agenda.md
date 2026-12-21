@@ -8,7 +8,7 @@ Last updated: 2026-12-20
 
 For the next planner session, which should have a name that starts with "Budgetpedia Agenda". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below. The settled items of December 19 and 20 are in this file's git history, and in the briefs.
 
-**Where things stand.** The update of all years is done and published (2026-12-20). All eight years have the same rules, output, page and spreadsheet form, and one joint review passed them (in [cbrief-033](cbrief-033-update-pages.md)). The latest revisions are 2026 revision 3, and revision 2 of 2019 to 2025. budgetpedia.ca links to them and has the inflation-adjusted chart.
+**Where things stand.** The update of all years is done and published (2026-12-20). All eight years have the same rules, output, page and spreadsheet form, and one joint review passed them (in [cbrief-033](cbrief-033-update-pages.md)). On 2026-12-21, [cbrief-034](cbrief-034-special-levies-line-name.md) renamed the property tax line "Property tax and special levies" in all eight years, with no figure changed, and it was reviewed and published. The latest revisions are 2026 revision 4, and revision 3 of 2019 to 2025. budgetpedia.ca links to them and has the inflation-adjusted chart.
 
 **Next, in the order agreed below:** the combined table of all the years. Before planning it, settle the terms with Henrik (question 4).
 
@@ -51,6 +51,14 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2021 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1aC-ty3xZLehhGwOT_GsPsdSsf85sQ8ZO6ocOml1nwkk/edit) | [.ods](https://drive.google.com/file/d/15oUfpWyiDn7B13vDbDgXmfc8XaEYltjG/view) | |
 | 2020 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1kHJQXljifMN2GDPXUAL-jlHGtaqe02DmTC8qon-SXgI/edit) | [.ods](https://drive.google.com/file/d/1F_effzlX4wvKlUSAwv96OFkL-GYWs9hA/view) | |
 | 2019 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1bz4EQ5SiZhei6VoE8qwqAin1rQiG_815_FbZuQr7CL4/edit) | [.ods](https://drive.google.com/file/d/17pY29mhZwBv0WcLmnDNdxYL9-tPSVNLW/view) | |
+| 2026 revision 4 | [Sheet](https://docs.google.com/spreadsheets/d/1YIa7lubQfg36DBt5-vixsyQWl-N-anQ-fCRAPEfdke8/edit) | [.ods](https://drive.google.com/file/d/1RcDQIeiQKgiYKH_o4_R-T4EW2IYKQZ48/view) | |
+| 2025 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1eBqGepcrFloYQdkfgdPuhMsVWWs80qR9tR01v3q5B1w/edit) | [.ods](https://drive.google.com/file/d/1hkODqTble6hsAEMrB_5C38AUZ4Mo3yh6/view) | |
+| 2024 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1D5BNN5udoQ6uMVz9oAsehq2hds1k2fIbuW3EDnBp9Tw/edit) | [.ods](https://drive.google.com/file/d/1czoxZkWsILBiMOE75stR7rG10EaBkDPI/view) | |
+| 2023 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1E2Gnu6-cWAlO_vFIKEokBFKldeJdi3heJWFgkAY74tc/edit) | [.ods](https://drive.google.com/file/d/1Ypd_IdTG89-icJlaOjD2eZ3735g2gTVf/view) | |
+| 2022 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1Cq38S1YF0NwD3osFO75rC6sDy-X-wZvmHN-m5JtwrCc/edit) | [.ods](https://drive.google.com/file/d/1lqbZ-xq6SY19Si6HHFGcWG7pFXnvoC6x/view) | |
+| 2021 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/11oVoxGJAQLD-V-BHa8014C5qplfXGsyyatfEMM7AcEc/edit) | [.ods](https://drive.google.com/file/d/11oralqITmPV6nnh-TEULtllhkxY_bnly/view) | |
+| 2020 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1YBaRmVmataoIaWhtlu6DYJFaYFCBOh0rs-q-4vxOpBo/edit) | [.ods](https://drive.google.com/file/d/16soi6yUvHOQ4e3cC28VkCc4SJ1YT5U1a/view) | |
+| 2019 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit) | [.ods](https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view) | |
 
 This repository is public too, and [linked from Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zzfubeqk2d).
 

@@ -6,7 +6,7 @@ Every change is listed here with its evidence, and so are the weak points, so th
 
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Separate Claude sessions reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
-- **There is a formatted spreadsheet of this statement,** revision 2, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1MbT4PqhjFxq8GoWnb8Ex6tVH55eCG1aqXoacN6xPByE/edit) or download as an [.ods file](https://drive.google.com/file/d/1kzLoA1tVGvKJWSgVaM2lgmAjJ12oYedA/view). It has the statement, every change and every row, and a list of the rules we applied. Revision 1 is an earlier version, still available as a [Google Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) or an [.ods file](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view). It doesn't have the [changes since revision 1](#changes-since-revision-1). Revision 3 is coming, after a separate review. It will have the [change since revision 2](#changes-since-revision-2).
+- **There is a formatted spreadsheet of this statement,** revision 3, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1D5BNN5udoQ6uMVz9oAsehq2hds1k2fIbuW3EDnBp9Tw/edit) or download as an [.ods file](https://drive.google.com/file/d/1czoxZkWsILBiMOE75stR7rG10EaBkDPI/view). It has the statement, every change and every row, and a list of the rules we applied. Two earlier versions are still available: revision 2, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1MbT4PqhjFxq8GoWnb8Ex6tVH55eCG1aqXoacN6xPByE/edit) or an [.ods file](https://drive.google.com/file/d/1kzLoA1tVGvKJWSgVaM2lgmAjJ12oYedA/view), and revision 1, as a [Google Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) or an [.ods file](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view). Neither has the [change since revision 2](#changes-since-revision-2). Revision 1 also doesn't have the [changes since revision 1](#changes-since-revision-1).
 - **The dollars are nominal.** They are 2024 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
 
@@ -15,7 +15,7 @@ Every change is listed here with its evidence, and so are the weak points, so th
 This change was made on 2026-12-21, in all eight years from 2019 to 2026. No figure changed.
 
 - **The line "Property tax" is now called "Property tax and special levies",** and its note gives the amount of the levies, $354.8 million. They were always in this line. The same money goes into reserves. See [money moved between the City's own accounts](#money-moved-between-the-citys-own-accounts).
-- **The spreadsheet:** revision 3 will have the same change. It isn't published yet, so the latest one linked above is revision 2, which has the old name and the same figures.
+- **The spreadsheet:** revision 3 has the same change. Revision 2 has the old name and the same figures.
 
 ## Changes since revision 1
 
@@ -671,7 +671,7 @@ We left all of this in the transfers. If some of it is from outside, revenues an
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2024. The method is the one used for the [2026](2026-budget-restated.md) and [2025](2025-budget-restated.md) statements.
 
-**Nobody has reviewed the change since revision 2 yet.** An AI assistant (Claude) made it on 2026-12-21, following Henrik Bechmann's decision. It changes a name and some notes, but no figure.
+**A separate Claude session reviewed the change since revision 2,** on 2026-12-21. Another session had made it the same day, following Henrik Bechmann's decision. It changes a name and some notes, but no figure. The review compared revision 3 of the spreadsheet with revision 2, and every number was the same. It also found the amount of the special levies in the City's budget book.
 
 **A separate Claude session reviewed revision 2, which has the changes since revision 1,** on 2026-12-20, together with the changes to the other seven years. Another session had made them the same day, following Henrik Bechmann's decisions. The review worked out every total again from the City's detailed budget, and all of them matched, on this page's statement and in revision 2 of the spreadsheet. It found one problem on this page: a sentence near the top, on all eight pages, said that every change lowers revenues and expenses, though the changes in wording don't. We corrected it after the review, on the same day, so no session has reviewed that correction.
 

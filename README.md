@@ -8,14 +8,14 @@ Budgetpedia Toronto is building a consistent, traceable dataset of the City of T
 
 **Formatted spreadsheets,** with the statement, every change and every row:
 
-- 2026, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/16YoocKl-wqNavWocLzqt6kX2w5wi1aBpmBHSp038Ozg/edit) or [.ods file](https://drive.google.com/file/d/1857VpA_oKk0UVANn6Au_yrmtXfu_U8Xv/view)
-- 2025, revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/12oiRBqjKt75xBuTQAz2rrDkWEqBtIlksKo2p0K3FNa8/edit) or [.ods file](https://drive.google.com/file/d/1lpJ7Eqwj_x_iAICkULS36YiL0B4VXk_U/view)
-- 2024, revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1MbT4PqhjFxq8GoWnb8Ex6tVH55eCG1aqXoacN6xPByE/edit) or [.ods file](https://drive.google.com/file/d/1kzLoA1tVGvKJWSgVaM2lgmAjJ12oYedA/view)
-- 2023, revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1Y1b5Zfqs-gsoRZSlHEdHdtcD0OJrwE4BoZkGMGwWIIs/edit) or [.ods file](https://drive.google.com/file/d/1ytg9FJAAtnOHEa6z2ThhHH0ivnAb9nfi/view)
-- 2022, revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1bRnxQAiaKT_iusvQfXcdPzvDgHOgcRSGTwzZ_cY2IPI/edit) or [.ods file](https://drive.google.com/file/d/1odRp5G2fTY1RQXpqAoTjXPEs1e_oU_xw/view)
-- 2021, revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1aC-ty3xZLehhGwOT_GsPsdSsf85sQ8ZO6ocOml1nwkk/edit) or [.ods file](https://drive.google.com/file/d/15oUfpWyiDn7B13vDbDgXmfc8XaEYltjG/view)
-- 2020, revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1kHJQXljifMN2GDPXUAL-jlHGtaqe02DmTC8qon-SXgI/edit) or [.ods file](https://drive.google.com/file/d/1F_effzlX4wvKlUSAwv96OFkL-GYWs9hA/view)
-- 2019, revision 2: [Google Sheet](https://docs.google.com/spreadsheets/d/1bz4EQ5SiZhei6VoE8qwqAin1rQiG_815_FbZuQr7CL4/edit) or [.ods file](https://drive.google.com/file/d/17pY29mhZwBv0WcLmnDNdxYL9-tPSVNLW/view)
+- 2026, revision 4: [Google Sheet](https://docs.google.com/spreadsheets/d/1YIa7lubQfg36DBt5-vixsyQWl-N-anQ-fCRAPEfdke8/edit) or [.ods file](https://drive.google.com/file/d/1RcDQIeiQKgiYKH_o4_R-T4EW2IYKQZ48/view)
+- 2025, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1eBqGepcrFloYQdkfgdPuhMsVWWs80qR9tR01v3q5B1w/edit) or [.ods file](https://drive.google.com/file/d/1hkODqTble6hsAEMrB_5C38AUZ4Mo3yh6/view)
+- 2024, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1D5BNN5udoQ6uMVz9oAsehq2hds1k2fIbuW3EDnBp9Tw/edit) or [.ods file](https://drive.google.com/file/d/1czoxZkWsILBiMOE75stR7rG10EaBkDPI/view)
+- 2023, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1E2Gnu6-cWAlO_vFIKEokBFKldeJdi3heJWFgkAY74tc/edit) or [.ods file](https://drive.google.com/file/d/1Ypd_IdTG89-icJlaOjD2eZ3735g2gTVf/view)
+- 2022, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1Cq38S1YF0NwD3osFO75rC6sDy-X-wZvmHN-m5JtwrCc/edit) or [.ods file](https://drive.google.com/file/d/1lqbZ-xq6SY19Si6HHFGcWG7pFXnvoC6x/view)
+- 2021, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/11oVoxGJAQLD-V-BHa8014C5qplfXGsyyatfEMM7AcEc/edit) or [.ods file](https://drive.google.com/file/d/11oralqITmPV6nnh-TEULtllhkxY_bnly/view)
+- 2020, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1YBaRmVmataoIaWhtlu6DYJFaYFCBOh0rs-q-4vxOpBo/edit) or [.ods file](https://drive.google.com/file/d/16soi6yUvHOQ4e3cC28VkCc4SJ1YT5U1a/view)
+- 2019, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit) or [.ods file](https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view)
 
 ## Why this is needed
 

@@ -13,7 +13,7 @@ Every change is listed here with its evidence, and so are the weak points, so th
 
 ## Changes since revision 1
 
-These changes were made on 2026-12-20, in all eight years from 2019 to 2026. None of them changes the operating surplus. Each lowers revenues and expenses by the same amount.
+These changes were made on 2026-12-20, in all eight years from 2019 to 2026. None of them changes the operating surplus. The changes in how money is counted lower revenues and expenses by the same amount.
 
 - **Exhibition Place's $969,110 rent subsidy for the Royal Agricultural Winter Fair is now taken out of both revenues and outsourcing,** because the City pays itself. Revenues and expenses are each $1.0 million lower. See [the Exhibition Place pair](#exhibition-places-rent-subsidy).
 - **Payments from City agencies and boards to City programs, and transfers from the Parking Authority to City programs, are now offsets against the programs' costs:** $29.0 million, in 25 rows. Revenues and expenses are each $29.0 million lower. See [payments from City agencies and boards](#payments-from-city-agencies-and-boards).
@@ -166,7 +166,7 @@ These are the report's figures (variance report, PDF p. 2). Its last column adds
 
 **Why we count it as revenue:** this statement sets out the budget that Council approved, and that budget counts on this money. It would come from outside the City. Our statement base is the City's budgets, not its results.
 
-**The case against:** a budget shouldn't count money that nobody has agreed to pay. If you leave out only the part that the book calls unsecured, the surplus is $1,342.0 million. If you leave out all of it, revenues are $11,615.5 million and the surplus is $434.5 million.
+**The case against:** a budget shouldn't count money that nobody has agreed to pay. If you leave out only the part that the book calls unsecured, the surplus is $1,342.0 million. If you leave out all of it, revenues are $11,585.5 million and the surplus is $434.5 million.
 
 ## Where the money goes
 

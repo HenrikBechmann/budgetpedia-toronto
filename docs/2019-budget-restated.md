@@ -13,7 +13,7 @@ Every change is listed here with its evidence, and so are the weak points, so th
 
 ## Changes since revision 1
 
-These changes were made on 2026-12-20, in all eight years from 2019 to 2026. None of them changes the operating surplus. Each lowers revenues and expenses by the same amount.
+These changes were made on 2026-12-20, in all eight years from 2019 to 2026. None of them changes the operating surplus. The changes in how money is counted lower revenues and expenses by the same amount.
 
 - **Exhibition Place's $969,110 rent subsidy for the Royal Agricultural Winter Fair is now taken out of both revenues and outsourcing,** because the City pays itself. Revenues and expenses are each $1.0 million lower. See [the Exhibition Place pair](#exhibition-places-rent-subsidy).
 - **Payments from City agencies and boards to City programs, and transfers from the Parking Authority to City programs, are now offsets against the programs' costs:** $34.3 million, in 34 rows. Revenues and expenses are each $34.3 million lower. See [payments from City agencies and boards](#payments-from-city-agencies-and-boards).
@@ -413,7 +413,7 @@ We set the revenue against the expense, in outsourcing (C34). Revenues and expen
 
 The City lists $207.0 million of `Transfers From Capital` as revenue, in 145 rows. It is operating costs that the City charges to its capital projects, mostly for staff. The budget book says that "The expenditures for Capital Positions are included in the Operating Budget with full recovery from Capital projects" (PDF p. 517). The money doesn't come from outside, so we take it off direct service costs (C20). The largest amounts are in Engineering & Construction Services ($56.6 million), Transportation Services ($32.3 million) and the City's technology division ($31.7 million).
 
-**What it would change:** without this change, revenues would be $12,381.2 million and expenses $10,689.3 million. The surplus is the same. If you count the money as a transfer instead, the surplus is $1,484.9 million, because the full cost stays in expenses.
+**What it would change:** without this change, revenues would be $12,345.9 million and expenses $10,654.0 million. The surplus is the same. If you count the money as a transfer instead, the surplus is $1,484.9 million, because the full cost stays in expenses.
 
 ## From the City's totals to ours
 
@@ -483,7 +483,7 @@ Several large amounts agree too:
 |---|---:|---|---|
 | Share of debt charges that is interest (row 15841) | 274.1 | Estimated at 43%, from the City's financial report | Each percentage point moves the surplus by 6.4. With the levies alone as principal, the surplus is 47.8 lower |
 | Corporate pay and benefits (rows 15852, 15853 and 15863) | 145.8 | Counted as direct service costs | Expenses may be too high, by up to this amount |
-| Dividend, probably from Toronto Hydro (in row 15957) | 97.8 | Counted as outside revenue | If internal, revenues would be 12,076.4 and the surplus 1,594.1 |
+| Dividend, probably from Toronto Hydro (in row 15957) | 97.8 | Counted as outside revenue | If internal, revenues would be 12,041.2 and the surplus 1,594.1 |
 | Restricted reserve funds that may hold outside money | 85.9 | Left in transfers. See [weak points](#weak-points) | Revenues and the surplus may be too low, by up to this amount |
 | Refugee money requested (in row 3849) | 45.4 | Counted as federal support | Surplus 45.4 too high if the money didn't come and the costs stayed |
 | The Green Lane pair (rows 16452 and 16457) | 40.2 | Set the recovery against the cost | Revenues and expenses both too low or too high. Same surplus |

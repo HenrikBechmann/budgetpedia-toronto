@@ -13,7 +13,7 @@ Every change is listed here with its evidence, and so are the weak points, so th
 
 ## Changes since revision 1
 
-These changes were made on 2026-12-20, in all eight years from 2019 to 2026. None of them changes the operating surplus. Each lowers revenues and expenses by the same amount.
+These changes were made on 2026-12-20, in all eight years from 2019 to 2026. None of them changes the operating surplus. The changes in how money is counted lower revenues and expenses by the same amount.
 
 - **Exhibition Place's $969,110 rent subsidy for the Royal Agricultural Winter Fair is now taken out of both revenues and outsourcing,** because the City pays itself. Revenues and expenses are each $1.0 million lower. See [the Exhibition Place pair](#exhibition-places-rent-subsidy).
 - **Payments from City agencies and boards to City programs, and transfers from the Parking Authority to City programs, are now offsets against the programs' costs:** $36.0 million, in 28 rows. Revenues and expenses are each $36.0 million lower. See [payments from City agencies and boards](#payments-from-city-agencies-and-boards).
@@ -187,7 +187,7 @@ Row 10217 is $78,063,187.02 in Shelter, Support & Housing Administration. The Ci
 
 **The money is probably provincial.** The same notes show $78,011 thousand of provincial financing for the program's capital projects in 2020 (PDF p. 15). The budget book puts "Social Housing Capital Projects" under "provincial time-limited programs" (PDF p. 199).
 
-**The case against:** if the Province pays, the money comes from outside, and you could count it as provincial support. Then revenues would be $12,525.0 million and expenses $10,703.8 million, each $78.1 million higher. The surplus is the same. We don't do that, because the City's label says that it came through the capital budget, and the detailed budget doesn't name the Province.
+**The case against:** if the Province pays, the money comes from outside, and you could count it as provincial support. Then revenues would be $12,488.1 million and expenses $10,666.8 million, each $78.1 million higher. The surplus is the same. We don't do that, because the City's label says that it came through the capital budget, and the detailed budget doesn't name the Province.
 
 ### Parking tags as a whole
 

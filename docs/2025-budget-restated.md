@@ -12,7 +12,7 @@ Every change is listed here with its evidence, and so are the weak points, so th
 
 ## Changes since revision 1
 
-These changes were made on 2026-12-20, in all eight years from 2019 to 2026. None of them changes the operating surplus. Each lowers revenues and expenses by the same amount.
+These changes were made on 2026-12-20, in all eight years from 2019 to 2026. None of them changes the operating surplus. The changes in how money is counted lower revenues and expenses by the same amount.
 
 - **Exhibition Place's $969,110 rent subsidy for the Royal Agricultural Winter Fair is now taken out of both revenues and outsourcing,** because the City pays itself. Revenues and expenses are each $1.0 million lower. See [the Exhibition Place pair](#exhibition-places-rent-subsidy).
 - **Payments from City agencies and boards to City programs, and transfers from the Parking Authority to City programs, are now offsets against the programs' costs:** $33.0 million, in 26 rows. Revenues and expenses are each $33.0 million lower. See [payments from City agencies and boards](#payments-from-city-agencies-and-boards).

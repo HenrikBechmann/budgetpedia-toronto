@@ -12,12 +12,11 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Next, in the order agreed below:** the combined table of all the years. Before planning it, settle the terms with Henrik (question 4).
 
-**A question for Henrik: one more sentence next to the chart?** Henrik asked how the normalized budget treats the special levies. They count as property tax, and the contribution to reserves that matches them is a transfer (C04). So they're part of the normalized revenues, and raise the operating surplus by their full amount: $84.6 million of $1,691.9 million in 2019, and $458.8 million of $1,249.1 million in 2026. Claude suggested adding this to the note on special levies: "The normalized revenues and surplus include them too."
-
 **In January: redraw the chart** when Statistics Canada publishes the 2026 price index. `scripts/export_chart.py` stops until its 2% estimate is taken out, there and in the note on inflation. The words next to the chart are in that script, and Henrik approves changes to them. The chart's figures and the reasons for them:
 
 - The City's budget is the detailed budget adjusted so that it balances (Henrik): 2019 to 2021 balance as published. For 2022 to 2026, J01 to J03 supply what the City's files leave out but imply, which gives the published revenue total.
 - The City's 2026 figure stays as published, with the note about its dip (Henrik).
+- The special levies are in the normalized revenues, as property tax. The contribution to reserves that matches them is a transfer (C04), so they raise the operating surplus by their full amount: $84.6 million of $1,691.9 million in 2019, and $458.8 million of $1,249.1 million in 2026. The note says that they're included (Henrik, 2026-12-20).
 
 **Small follow-ups from the joint review,** for the next brief that touches these files:
 

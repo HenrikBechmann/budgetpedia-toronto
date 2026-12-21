@@ -168,6 +168,9 @@ After that, something similar for the audited statements. The `statement_base` c
 - **Comparisons, side by side:** the user puts the focus on the left side and picks an item from the outliner, then puts the focus on the right side and picks an item for that. The choice on the left would presumably limit what's allowed on the right. The parameters would presumably be common to both sides.
 - **Trends (Henrik's choice, for now):** where a program was reorganized, the trend line breaks.
 - **Cost per staff (Henrik's choice):** divide by operating positions only.
+- **Estimates:** staff measures may need some estimation, the TTC above all, which has been troublesome before. Henrik expects that a basis can be found.
+- **Accuracy:** this is analytics, so accuracy has to be meaningful, not precise.
+- **Purpose:** a prototype for the City, to encourage it to make a dashboard itself, as it should.
 - **Priority:** the product needs to ship quickly.
 
 Claude's notes for that conversation (2026-12-21; counts are from `working/`):
@@ -177,10 +180,11 @@ Claude's notes for that conversation (2026-12-21; counts are from `working/`):
 - Listing the commitment items without matching them saves the most work: there are 1,245 different labels over the eight years, and only 180 appear in all of them.
 - In the structure view, the highest level is the program, and that's where names change (32 of 88 appear in all eight years). So that view needs the program dictionary first. The inputs view needs none.
 - The dictionary is a mapping: each entry needs a reason and Henrik's approval, with renames kept apart from reorganizations.
-- Staff positions by program are in `data/summaries/`. The City doesn't give operating positions for 4 to 13 programs a year. Most are small offices, but they include the Police Service from 2021 to 2026 (over 7,000 positions) and the conventional TTC in 2022. Suggested: use the total with a note for the Police Service, which had no capital positions when the City last gave the split (2020), and leave a gap for the TTC in 2022, because about a sixth of its positions are capital in the other years. 2023 has staff's recommended figures, not Council's.
+- Staff positions by program are in `data/summaries/`. The City doesn't give operating positions for 4 to 13 programs a year. Most are small offices, but they include the Police Service from 2021 to 2026 (over 7,000 positions) and the conventional TTC in 2022. Suggested: use the total with a note for the Police Service, which had no capital positions when the City last gave the split (2020), and estimate the TTC in 2022, because its total includes capital positions. A possible basis is the operating share in the years beside it: 84.5% in 2021 and 82.7% in 2023, both with Wheel-Trans included. Label it as an estimate. 2023 has staff's recommended figures, not Council's.
 - The dictionary can carry the breaks by itself: names with the same common name join into one line, and a reorganized program gets a new common name, so its line stops and another starts.
 - Suggested limit for the right side: the same shape, and the same kind of figure (revenues with revenues, expenses with expenses). Both sides use the same scale.
 - Suggested for exports: the parameters chosen, the City's own labels, and the source file and row numbers, so that a figure can be traced and cited.
+- Suggested first version: the inputs shape, with the outliner, trends, side by side, numbers or charts, inflation, per 100,000 population, and export. None of these needs the dictionary. Structure, commitment items and cost per staff come next, then outputs. **To settle first with Henrik:** is that enough to ship, or is structure needed from the start?
 - Open: if the parameters are common to both sides, the year is too, so two years of the same line can't be set side by side. Is the trend view enough for that?
 
 **Views for the dashboard** (Henrik, 2026-12-20). The inputs statement stays as it is. Two other versions come with the dashboard, and need two or more levels:

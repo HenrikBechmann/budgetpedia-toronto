@@ -137,8 +137,8 @@ On each page in `docs/`:
 - **Left out, and why:**
   - **Publishing, uploading and deploying:** not approved. The pages link to the published revisions.
   - **The pages after the review:** the paragraph "Nobody has reviewed the change since revision 2 yet" (2026: revision 3), the notes that a new revision is coming, and the links must change when the drafts are reviewed and published.
-- **Decisions still needed from Henrik:**
-  1. **The 2019 note names the City Building Fund and the Scarborough subway,** where the other years say "transit and housing". I matched the 2019 note on Contributions to reserves, which already names them. *Recommendation:* keep it.
+- **Decisions still needed from Henrik:** none. One was settled after the report:
+  1. **The 2019 note names the City Building Fund and the Scarborough subway,** where the other years say "transit and housing". I matched the 2019 note on Contributions to reserves, which already names them. **Henrik decided on 2026-12-21 to keep it as it is.**
 - **What the skill should learn:**
   - **A renamed line is a label change, not a moved figure.** List it as a rename, so that the comparison matches old and new figures by name, and test that a real change on that line is still caught.
   - **When a name changes, check every place that uses it as a label,** including plain rule names and column widths, not only the statement.

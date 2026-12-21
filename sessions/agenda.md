@@ -14,6 +14,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 - **Two tabs on budgetpedia.ca** (Henrik): "Overview" is the present front page, which stays as it is. "Dashboard" is the new part.
 - **What to do about the combined table** (Claude's question). The order agreed below puts it, and some trend analysis, before the dashboard. The statement's lines are the same in all eight years, so a first dashboard of those lines looks possible without it. Comparing programs across years needs their names matched first. The combined table also needs the terms settled (question 4).
+- Henrik's core thoughts are under "Henrik's core thoughts on the dashboard", below.
 - The earlier ideas are under "Trend analysis and the web site" and "Views for the dashboard", below.
 
 **In January: redraw the chart** when Statistics Canada publishes the 2026 price index. `scripts/export_chart.py` stops until its 2% estimate is taken out, there and in the note on inflation. The words next to the chart are in that script, and Henrik approves changes to them. The chart's figures and the reasons for them:
@@ -153,6 +154,26 @@ After that, something similar for the audited statements. The `statement_base` c
 - Phones (Henrik, 2026-12-20): for a simple start, the dashboard is a one-page app with a small desktop-size area that phone users scroll around on. The first page doesn't need this, because it fits a phone as it is.
 
 **A page for outside reviews and commentary** (idea, Henrik, 2026-12-20, not decided). Outside interest is welcome. On 2026-12-20 Henrik found an independent analysis built on our published spreadsheets (freems88.github.io/budgetpedia-toronto-analysis). It credits Budgetpedia under CC BY 4.0 and reads our `output/` files. Claude's suggestions for later: a page on budgetpedia.ca that links to outside reviews and analyses, says how to send a correction, and lists the corrections that came from outside, with the revision that made each one. Until then, note any change to the layout of the files in `output/` in the pages' change lists, because outside pages read them.
+
+**Henrik's core thoughts on the dashboard** (2026-12-21, "not thought through", for the design conversation). Nothing here is decided.
+
+- **Layout:** a column with an outliner, where the user picks a line, and a display area beside it. Picking a line automatically lists the items just below it for inclusion in the display. This should allow a ragged hierarchy (some branches deeper than others).
+- **Analytics:** drilldown (diagnostics), including access to the commitment items; comparisons, in two areas side by side; trends.
+- **Shape:** inputs, structure or outputs.
+- **Dollars:** inflation-adjusted or nominal.
+- **KPIs:** by 100,000 population, direct delivery costs per staff, and probably more.
+- **The key:** it must be legible for the reasonably knowledgeable user, and the functions should be discoverable.
+- **Names across years:** a challenge, but active comparisons could be limited to the higher levels, where the challenge is limited. Commitment items could just be listed, without a chart for each, so that only the aggregate categories need resolving. Henrik has done this before, with a dictionary, and doesn't expect it to be too hard.
+
+Claude's notes for that conversation (2026-12-21; counts are from `working/`):
+
+- In 2026, the structure has 60 programs, 161 services and 314 activities. 22 programs have only one service, and 98 services have only one activity. The outliner could skip a level that has a single item, which makes the hierarchy ragged.
+- An activity has a median of 41 rows in 2026, and at most 691. That suits a plain list.
+- Listing the commitment items without matching them saves the most work: there are 1,245 different labels over the eight years, and only 180 appear in all of them.
+- In the structure view, the highest level is the program, and that's where names change (32 of 88 appear in all eight years). So that view needs the program dictionary first. The inputs view needs none.
+- The dictionary is a mapping: each entry needs a reason and Henrik's approval, with renames kept apart from reorganizations.
+- Staff positions by program are in `data/summaries/`. For the KPI, decide whether to divide by operating positions or all positions. 2023 has staff's recommended figures, not Council's.
+- Open: whether the two sides of a comparison are two lines, two years or either; and whether a trend can be shown for a program that was reorganized.
 
 **Views for the dashboard** (Henrik, 2026-12-20). The inputs statement stays as it is. Two other versions come with the dashboard, and need two or more levels:
 

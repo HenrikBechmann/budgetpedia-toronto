@@ -165,6 +165,12 @@ AMOUNT = re.compile("|".join((
 COUNCIL_ITEM = re.compile(r"(?<![\w.,$])20\d\d\.[A-Z]{2,3}\d{1,3}\.\d{1,3}(?!\w|%|[.,]\d)")  # 2026.MPB38.1 isn't an amount
 
 
+# Henrik, 2026-12-20 (cbrief-032, decision 1): Google's own downloads of the uploaded sheets round some
+# formula results (2022 revision 1: 71 cells on these two sheets, at most $1.10). Here, not in product_notes.py,
+# because it is about Google, not the budget, so check_words() has no figure to check it against
+GOOGLE_ROUNDING = "Downloads from Google Sheets can round the amounts on this sheet by up to about $1. The .ods file in the Products folder is exact."
+
+
 def check_words():
     """Stop if an amount is typed anywhere in product_notes.py. Only the figures can hold one, marked "typed", with its PDF page."""
     def look(value, place):
@@ -622,6 +628,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     ws, r = sheet(wb, "By City category", "How the City's categories were treated", [
         "Dollars and cents, with the City's signs: expenses positive, revenues negative. Each City line adds across to its total.",
         f"The City's category {taxes.pop()} is much broader than our All other revenue. It also holds property tax, the land transfer tax and water sales.",
+        GOOGLE_ROUNDING,
     ], widths)
     header(ws, r, ["City category", "Rows", "City total", "Counted as revenue", "Counted as expense", "Counted as transfer"], {2, 3, 4, 5, 6})
     r += 1
@@ -721,6 +728,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
         "A group rule says which line of the statement a row of revenue (R) or expense (E) belongs to.",
         "Dollars and cents, with the City's signs: expenses positive, revenues negative. Money put into reserves, capital or debt principal is positive, and money taken out of reserves is negative. "
         "So a minus sign on an expense code means that it lowers expenses. A code with rows but no dollars (–) has amounts that cancel.",
+        GOOGLE_ROUNDING,
         "The reasons here are short versions. The full ones, with their sources, are in these files in our public repository:",
         *(["Change rules"] * 3),
     ], widths)

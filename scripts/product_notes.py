@@ -412,6 +412,7 @@ CHANGE_BOARDS = ("Money that City programs receive from City agencies and boards
 CHANGE_CURRENT = ("Payments that the City labels from and to \"current\" are now internal charges, as in 2020 and 2021 (rules C28, C29 and E14). "
                   "Revenues and expenses are each {from_current_all} lower. What is left of the internal charges is now on a line of its own. The surplus is unchanged.")
 CHANGE_GRANT_ITEM = "The open item on Exhibition Place's \"municipal\" grant is gone, because rule C34 now takes the grant out."
+CHANGE_GOOGLE = "The sheets By City category and Rules say that downloads from Google Sheets can round their amounts slightly, and that the .ods file in the Products folder is exact."
 CHANGE_GRANT_R18 = "The open item on Exhibition Place's \"municipal\" grant is gone, and so is the mention of it in the reason for rule R18, because rule C34 now takes the grant out."
 CHANGE_PLANNING = "Planning Act money is described as paid by property owners, mostly developers, as two budget books say."
 CHANGE_TERMS = "The top of the Statement sheet says that these are approved budget amounts, not actual results."
@@ -518,7 +519,7 @@ YEARS = {
             2: ["This file has a revision number, and this sheet says what changed.",
                 "The top of the Statement sheet says that the dollars are nominal, and gives the City's licence notice.",
                 "The note on federal support gives the amount for child care, instead of \"about three quarters\"."],
-            3: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS,
+            3: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE,
                 "A new note on the fees in the corporate accounts says why they can't be explained as parking tag revenue.", CHANGE_TO_CAPITAL] + WORDING_ONLY,
         },
     },
@@ -634,7 +635,7 @@ YEARS = {
         ],
         "typed_note": "The figure in blue was typed in from the budget book. The others are calculated from the Rows sheet.",
         "changes": {1: ["The first version for this year."],
-                    2: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS,
+                    2: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE,
                         "A new note on the fees in the corporate accounts says why they can't be explained as parking tag revenue.", CHANGE_TO_CAPITAL] + WORDING_ONLY},
     },
     # ------------------------------------------------------------------------------ 2024
@@ -778,7 +779,7 @@ YEARS = {
         ],
         "typed_note": "All the figures in the second column are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
-                    2: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_REVIEW,
+                    2: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.", CHANGE_TO_CAPITAL,
                         WORDING_ONLY[5], WORDING_ONLY[6]]},
     },
@@ -949,7 +950,7 @@ YEARS = {
         ],
         "typed_note": "All the figures in the second column are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
-                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_REVIEW,
+                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.",
                         "The note on the larger pair of Exhibition Place rows says that no document explains it.", CHANGE_TO_CAPITAL,
                         WORDING_ONLY[5], WORDING_ONLY[6]]},
@@ -1192,7 +1193,7 @@ YEARS = {
         ],
         "typed_note": "The figure in blue was typed in from the City's reserve forecast. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
-                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_REVIEW,
+                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.",
                         "The note on the larger pair of Exhibition Place rows says that no document explains it.", CHANGE_TO_CAPITAL, CHANGE_WHY,
                         WORDING_ONLY[5], WORDING_ONLY[6]]},
@@ -1474,7 +1475,7 @@ YEARS = {
         ],
         "typed_note": "The two figures in blue were typed in, from the City's reserve forecast and budget book. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
-                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_REVIEW,
+                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.", CHANGE_WHY]},
     },
     # ------------------------------------------------------------------------------ 2020
@@ -1761,7 +1762,7 @@ YEARS = {
         ],
         "typed_note": "The five figures in blue were typed in, from the City's budget book and reserve forecast. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
-                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_R18, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_REVIEW, CHANGE_WHY]},
+                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_R18, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW, CHANGE_WHY]},
     },
     # ------------------------------------------------------------------------------ 2019
     "2019": {
@@ -2045,6 +2046,6 @@ YEARS = {
         "typed_note": "The five figures in blue were typed in, from the City's budget book, its reserve forecast and the Parking Authority's budget notes. "
                       "The last two show what staff recommended. The others are calculated from the Rows sheet.",
         "changes": {1: ["The first version for this year."],
-                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_R18, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_REVIEW, CHANGE_WHY]},
+                    2: [CHANGE_FAIR_RENT, CHANGE_GRANT_R18, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW, CHANGE_WHY]},
     },
 }

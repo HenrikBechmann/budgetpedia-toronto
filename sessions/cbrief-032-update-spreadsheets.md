@@ -76,17 +76,18 @@ Build the eight drafts with `scripts/export_products.py`, one year at a time, so
 - **Model and usage:** Claude Opus 5.5. No `/usage` reading was taken at the start or end. The session filled its context and was summarized once, so it was a large session.
 
 - **Built:** eight drafts, all checked. None is listed as published or uploaded.
+  The drafts were rebuilt at 19:27 to 19:34 on 2026-12-20 for Henrik's decision 1 (see "Decisions", below), and checked again. These are the new checksums. The first set, in commit 51ff8ad, is replaced.
 
   | Year | File in `data/products/` | sha256 | Rows | Operating surplus, $ | Rules sheet | Changes items |
   |---|---|---|---:|---:|---|---:|
-  | 2019 | `2019.pro-forma-normalized-statement.revision-2.ods` | `0358015062a74f30588e4dcd50573239511aefe7d78cc1b65f359ee4ba7de3f5` | 19,434 | 1,691,886,611.49 | yes (also in rev. 1) | 7 |
-  | 2020 | `2020.pro-forma-normalized-statement.revision-2.ods` | `64c72107d3dbcc70ff3d9cbe16adf21a7d5f2e7ba9567016e44e0749cb8195d3` | 17,788 | 1,821,276,042.69 | yes (also in rev. 1) | 7 |
-  | 2021 | `2021.pro-forma-normalized-statement.revision-2.ods` | `0f8eaa6d0ecd7e21dafa1f8d75a3f297a370864b78026be54afc8b9bd43a54fd` | 17,133 | 1,953,456,641.56 | yes (also in rev. 1) | 8 |
-  | 2022 | `2022.pro-forma-normalized-statement.revision-2.ods` | `da1107a26ce319fd5f99dbe703afad3f1fa13fe3ab9bf03c072d4fdef079dc4f` | 19,724 | 2,007,610,831.70 | yes (also in rev. 1) | 13 |
-  | 2023 | `2023.pro-forma-normalized-statement.revision-2.ods` | `c306317ba436d1cfef6ed08ae8a1e06d32371a7154d81d28bf6d5e1f88e30ce2` | 20,137 | 2,123,228,483.02 | yes, new | 13 |
-  | 2024 | `2024.pro-forma-normalized-statement.revision-2.ods` | `ec69f66dfe84201ddbefb9e1a605800703a767fa3d0c780632cc43c54fdb3bbe` | 18,595 | 1,638,901,426.54 | yes, new | 11 |
-  | 2025 | `2025.pro-forma-normalized-statement.revision-2.ods` | `029af338bff9db5bd122399d579377bda5c768a4afe1df1c407630d4dbfaa9d2` | 20,562 | 1,817,218,349.76 | yes, new | 15 |
-  | 2026 | `2026.pro-forma-normalized-statement.revision-3.ods` | `aa98f695337812d31cd9e840b4b9583da7576ea47747d7ac4dc97085b92131cf` | 18,044 | 1,249,120,858.94 | yes, new | 15 |
+  | 2019 | `2019.pro-forma-normalized-statement.revision-2.ods` | `9814ba077caef3bde496eab8506607cec2bc640f99222f26564ebc6bfa3f785f` | 19,434 | 1,691,886,611.49 | yes (also in rev. 1) | 8 |
+  | 2020 | `2020.pro-forma-normalized-statement.revision-2.ods` | `18ebdd418f94b79f4c9b98822292de70472109cd3ca28b580e06d4eb920b2690` | 17,788 | 1,821,276,042.69 | yes (also in rev. 1) | 8 |
+  | 2021 | `2021.pro-forma-normalized-statement.revision-2.ods` | `86ccbba0e409ca84c4e7f4eed65d08749947af37904fd99cfc58125dfa4d52f8` | 17,133 | 1,953,456,641.56 | yes (also in rev. 1) | 9 |
+  | 2022 | `2022.pro-forma-normalized-statement.revision-2.ods` | `135aff129f50e8a4e9bd2adf2e5ba7e310150a41f4d8de7d8e97cbb8a3717839` | 19,724 | 2,007,610,831.70 | yes (also in rev. 1) | 14 |
+  | 2023 | `2023.pro-forma-normalized-statement.revision-2.ods` | `44b48bee6cbbd6b82304d2fae34247f45be5ffcd04acae502ba9d61192421c7c` | 20,137 | 2,123,228,483.02 | yes, new | 14 |
+  | 2024 | `2024.pro-forma-normalized-statement.revision-2.ods` | `2b182acd4b1765a65ad49ea82742622fc5529fe63d2d732f6522daf4e03097e6` | 18,595 | 1,638,901,426.54 | yes, new | 12 |
+  | 2025 | `2025.pro-forma-normalized-statement.revision-2.ods` | `792c26ceffd478df1c5e17240409731863a171db744a60768492b7129cac6c2a` | 20,562 | 1,817,218,349.76 | yes, new | 16 |
+  | 2026 | `2026.pro-forma-normalized-statement.revision-3.ods` | `159c8e87e36a53e39c5853dcec0c9850000eaaab1fd4cc8fd1944c8cb8573f91` | 18,044 | 1,249,120,858.94 | yes, new | 16 |
 
   "Changes items" counts the bullets for the new revision, not counting the last one, which gives the number of figures moved (63 to 88 a year) and of rows with a different label, group or rule (26 to 41).
   The surplus is the same as in each year's published revision.
@@ -154,10 +155,12 @@ Build the eight drafts with `scripts/export_products.py`, one year at a time, so
     - Opening Google's .xlsx download in LibreOffice doesn't recalculate it. Excel probably does (the file has an empty calculation setting), but that wasn't tested.
     - The drafts have the same kind of cells: dollar totals of $100M or more in By City category columns C to F, and Rules column E with its totals. Our own .ods files are exact.
     - I found no formula that Google is sure to download exactly. See "Decisions".
+    - So, by decision 1 (A), By City category and Rules now say: "Downloads from Google Sheets can round the amounts on this sheet by up to about $1. The .ods file in the Products folder is exact." "Up to about $1" is measured only on 2022 revision 1; a model of rounding to 10 digits picks out the same 71 cells but predicts errors up to about $4.80.
   - **What the planner should check after uploading:**
     - In each Google Sheet, download it as .xlsx and as .ods.
     - Compare By City category columns C to F, and Rules column E (Dollars, including "Total, change rules" and the group-rule total), with our .ods.
     - The Statement, From City to normalized, Inside each group and Open items sheets are in millions, so they aren't affected.
+    - If any error is much over $1, the line on those two sheets needs a larger figure before the revision is published.
 
 - **What the brief got wrong:**
   - **Stop 2, as worded,** would stop every year. C14 and C15 (also C16 in 2026) have shared words but no shared step, so every year "falls back on the shared words" for them. Those words are true for every year.
@@ -179,15 +182,27 @@ Build the eight drafts with `scripts/export_products.py`, one year at a time, so
   - I didn't test Excel's recalculation on opening, because it can't be run here.
   - **The E02 group name,** "Recoveries, supplier discounts, and fees and sundry revenue listed among corporate expenses", doesn't mention the C35 money that is now in the group. The Statement's Offsets note, the step on From City to normalized and the Rules sheet all explain it. The name comes from the approved groups, so I left it.
 
-- **Decisions still needed from Henrik:**
-  1. **Google's downloads.** The options:
-     - (A) Keep the formulas, and add a line to By City category and Rules: amounts over $100 million may be off by a few dollars in downloads from Google Sheets, and the .ods file in the Products folder is exact.
-     - (B) Write the large dollar totals as typed values, with a formula next to each that checks it against the rows. Google exports typed values exactly, but the totals would no longer be formulas, as CLAUDE.md says they are.
-     - (C) Show the totals as text with `TEXT()`. They would be exact, but they would no longer be numbers.
+- **Decisions:** the report first asked Henrik three questions. His answers of 2026-12-20 came through the planner session, not from Henrik directly.
+  1. **Google's downloads: (A).** Keep the formulas and add a line to By City category and Rules. The options were:
+     - (A) Keep the formulas and add the line.
+     - (B) Write the large dollar totals as typed values, with a formula next to each that checks it against the rows.
+     - (C) Show the totals as text with `TEXT()`.
 
-     I recommend (A). Either (A) or (B) means rebuilding the drafts before the review.
-  2. **Stop 2:** keep the narrower stop, as built? I recommend yes.
-  3. **The E02 name:** add "and money from City agencies and boards"? That is a mapping change. It's small, so it can wait for the next update.
+     What I did:
+     - **The line:** "Downloads from Google Sheets can round the amounts on this sheet by up to about $1. The .ods file in the Products folder is exact."
+     - **"Products folder", not "Data folder":** the planner's message said "Data folder", but the Drive folder the files are uploaded to is named "Products".
+     - **Where the line is:** in `export_products.py` (`GOOGLE_ROUNDING`), not in `product_notes.py`. `check_words()` stops on any amount in the words, and this line is about Google, not the budget, so it has no figure to check it against.
+     - **The Changes item:** each year's Changes sheet has a new item (`CHANGE_GOOGLE`). It says "slightly", with no amount, for the same reason.
+     - **Rebuild and checks:** all eight drafts were rebuilt and checked again:
+       - every year's rows and totals match `output/`, and `verify.py` agrees;
+       - the surpluses are unchanged;
+       - the text comparison with the first drafts shows only the build time and the two new lines;
+       - the links on the Rules sheet still point to their files;
+       - each Changes count is one higher.
+  2. **Stop 2:** keep it as built.
+  3. **The E02 name:** no change. "Recoveries" in it already covers C35, which is filed as Recoveries. Not a follow-up.
+
+  No decisions are still needed.
 
 - **What the skill should learn:**
   - **Compare against the published revision, sheet by sheet, before the Changes list is final.** Compare the layout as well as the text: page breaks and heading styles. To find which revisions predate a layout change, compare each revision's build time with the commit that changed the code (`git log -L`).

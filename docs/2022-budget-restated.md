@@ -5,18 +5,35 @@ This page takes the budget that the City of Toronto approved for 2022 and sets i
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
 - **The figures are in data files.** The statement is [2022.statement.csv](../output/2022.statement.csv), and every row behind it is in [2022.normalized-budget.csv](../output/2022.normalized-budget.csv).
-- **There is a formatted spreadsheet of this statement,** revision 1, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1fejxFtVKPNUqYuPnnZbsPfTBYz0f1fLZxDFnApUB5ps/edit) or download as an [.ods file](https://drive.google.com/file/d/1zB1UXEDO_YaG6UMlXCARLYNdmamLoz8a/view). It has the statement, every change and every row, and a list of the rules we applied.
-- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session has reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
+- **There is a formatted spreadsheet of this statement,** revision 1, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1fejxFtVKPNUqYuPnnZbsPfTBYz0f1fLZxDFnApUB5ps/edit) or download as an [.ods file](https://drive.google.com/file/d/1zB1UXEDO_YaG6UMlXCARLYNdmamLoz8a/view). It has the statement, every change and every row, and a list of the rules we applied. Revision 1 doesn't have the [changes since revision 1](#changes-since-revision-1). Revision 2, which has them, is coming.
+- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session reviewed the figures and this page as they were in revision 1, but no separate person has. The changes since revision 1 haven't been reviewed yet. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2022 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
+
+## Changes since revision 1
+
+These changes were made on 2026-12-20, in all eight years from 2019 to 2026. None of them changes the operating surplus. Each lowers revenues and expenses by the same amount.
+
+- **Exhibition Place's $969,110 rent subsidy for the Royal Agricultural Winter Fair is now taken out of both revenues and outsourcing,** because the City pays itself. Revenues and expenses are each $1.0 million lower. See [the Exhibition Place pair](#exhibition-places-rent-subsidy).
+- **Payments from City agencies and boards to City programs, and transfers from the Parking Authority to City programs, are now offsets against the programs' costs:** $31.9 million, in 28 rows. Revenues and expenses are each $31.9 million lower. See [payments from City agencies and boards](#payments-from-city-agencies-and-boards).
+- **Contributions from and to current are now internal charges, as in 2020 and 2021:** revenues $2.2 million lower, and expenses lower by the same amount. See [payments labelled from and to "current"](#payments-labelled-from-and-to-current), which also gives the reason for including the corporate row among them.
+- **Wording:**
+  - Planning Act money is now described as paid by property owners, mostly developers, as the budget books say.
+  - The note on the corporate fees row gives the figures behind our view that most of it is parking tag revenue. Revision 1 called it unexplained.
+  - "Treats savings as spending" is now "treats savings as expenses", because the figures are budgets, not spending.
+- **Investment income:** the page now says who we think pays the dividend in it, Toronto Hydro, and what would change if that money were the City's own.
+- **Toronto Water and Solid Waste:** the page now says that before 2022 the City labelled the money they put aside for capital as contributions to reserves. See [money moved between the City's own accounts](#money-moved-between-the-citys-own-accounts).
+- **Exhibition Place's other matching pair,** $3,801,300 on each side, stays as the City lists it, and is now described as unexplained. See [weak points](#weak-points).
+
+Every figure on this page that depends on total revenues or expenses has been updated: the statement, the shares, the tables of offsets and of the steps from the City's totals to ours, and the what-ifs.
 
 ## The result
 
 | 2022 approved budget, $ millions | City's detailed budget | Normalized |
 |---|---:|---:|
-| Revenues | 15,228.4 | 13,943.5 |
-| Expenses | 14,225.1 | 11,935.9 |
+| Revenues | 15,228.4 | 13,908.4 |
+| Expenses | 14,225.1 | 11,900.8 |
 | **Operating surplus** (revenues less expenses) | **1,003.4** | **2,007.6** |
 | Net internal transfers | not shown | 2,007.6 |
 | **Balance** | **1,003.4** | **0.0** |
@@ -59,7 +76,7 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 
 1. **It doesn't balance.** Revenues are $1,003.4 million more than expenses, and the file doesn't show where that money goes.
 2. **It counts some money twice.** Divisions charge each other $312.5 million. The file counts that as an expense of one division and as revenue of another.
-3. **It treats savings as spending and withdrawals as income.** The $679.1 million put into reserves is listed with expenses. The $612.6 million taken out of reserve funds is listed with revenues.
+3. **It treats savings as expenses and withdrawals as income.** The $679.1 million put into reserves is listed with expenses. The $612.6 million taken out of reserve funds is listed with revenues.
 4. **It treats some money given back as income or spending.** The $75.4 million of waste fees that the City rebates is listed as an expense. The $207.2 million of staff costs charged to capital projects is listed as revenue.
 
 ## Where the money comes from
@@ -67,14 +84,14 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 | Revenues | $ millions | Share | What's in it |
 |---|---:|---:|---|
 | Property tax | 4,873.8 | 35.0% | The levy (4,878.8), supplementary taxes (40.4) and a smaller levy (6.8), less tax that isn't expected to be collected (52.2) |
-| Provincial support | 2,498.2 | 17.9% | Subsidies, and $91.6 million of gas tax. The largest amounts are for Toronto Employment & Social Services ($1,040.8 million) and Children's Services ($450.8 million). |
-| Expected COVID-19 support | 1,399.1 | 10.0% | Money that the City expected from the federal and provincial governments. See [below](#a-judgement-13991-million-of-expected-covid-19-support). |
+| Provincial support | 2,498.2 | 18.0% | Subsidies, and $91.6 million of gas tax. The largest amounts are for Toronto Employment & Social Services ($1,040.8 million) and Children's Services ($450.8 million). |
+| Expected COVID-19 support | 1,399.1 | 10.1% | Money that the City expected from the federal and provincial governments. See [below](#a-judgement-13991-million-of-expected-covid-19-support). |
 | Federal support | 287.6 | 2.1% | Subsidies. The largest amounts are for the Housing Secretariat ($96.9 million), Shelter, Support & Housing Administration ($86.5 million) and Children's Services ($76.4 million). |
 | User fees and licences | 1,889.5 | 13.6% | Fees, licences and permits (1,965.4), less rebates and refunds (75.9). Transit brings in $793.1 million, including $6.0 million from Wheel-Trans. |
 | Sale of water | 1,354.2 | 9.7% | Water charges |
 | Land transfer tax | 944.0 | 6.8% | The City's tax on property sales |
-| All other revenue | 697.2 | 5.0% | See below |
-| **Total** | **13,943.5** | | |
+| All other revenue | 662.0 | 4.8% | See below |
+| **Total** | **13,908.4** | | |
 
 Figures and shares may not add exactly because of rounding.
 
@@ -86,12 +103,12 @@ Figures and shares may not add exactly because of rounding.
 | Fines and penalties | 138.7 |
 | Payments in lieu of taxes | 95.4 |
 | Other City taxes: a smaller levy (10.7) and the sign tax (9.5). The hotel tax (16.9) is collected and all of it is passed on. | 20.2 |
-| Everything else: sundry revenue and contributions (168.3), development charges (65.7), donations (2.5) and Planning Act money (1.6), less the costs of raising corporate revenues (13.9) | 224.3 |
-| **Total** | **697.2** |
+| Everything else: sundry revenue and contributions (133.2), development charges (65.7), donations (2.5) and Planning Act money (1.6), less the costs of raising corporate revenues (13.9) | 189.2 |
+| **Total** | **662.0** |
 
 Every row's group is in the `group` column of [2022.normalized-budget.csv](../output/2022.normalized-budget.csv). The rule that put it there is in `group_rule_id`, and the rules are in [2022.groups.csv](../mappings/2022.groups.csv).
 
-**The City's labels don't name the source of $95.6 million of this revenue.** That is 126 rows labelled only `Sundry Revenue`, `Contrib - Other`, `Contrib.-Others` or `Others`. They are 13.7% of this group and 0.7% of all revenues. The largest are:
+**The City's labels don't name the source of $95.6 million of this revenue.** That is 126 rows labelled only `Sundry Revenue`, `Contrib - Other`, `Contrib.-Others` or `Others`. They are 14.4% of this group and 0.7% of all revenues. The largest are:
 
 - **$32.1 million in Transportation Services (row 19668).** The program's approved budget notes show that this is advertising revenue from street furniture. See [the open items](#estimates-and-open-items).
 - **$13.8 million in Non-Program Revenues (row 18721).** The files don't say what it is.
@@ -101,11 +118,12 @@ Every row's group is in the `group` column of [2022.normalized-budget.csv](../ou
 
 **About these groups:**
 
+- **Investment income includes a dividend.** Row 18712, labelled `Investment Income`, is $181.4 million. The budget book shows $104.5 million of interest and investment earnings and $79.0 million of dividend income (PDF p. 103). It mentions "the Toronto Hydro dividend" among the corporate revenues hurt by COVID-19 (PDF p. 95), but its table doesn't name who pays. We think that the whole $79.0 million is from Toronto Hydro, because the City's variance report for 2022 explains its dividend income by "higher Toronto Hydro earnings in 2021" (variance report, PDF p. 57). That is an inference, and so is that the dividend is in this row. It isn't the Parking Authority's dividend, which we count as a transfer. We treat Toronto Hydro as an outside organization, because its own accounts aren't in the detailed budget. If the dividend were money moved inside the City, revenues would be $13,829.4 million and the surplus $1,928.6 million.
 - **The expected COVID-19 support has a line of its own.** The City labels it as a provincial subsidy. We don't put it under provincial support, for the reasons [below](#a-judgement-13991-million-of-expected-covid-19-support).
 - **Fines include $1.45 million that the City lists inside Non-Program Expenditures (row 18699).** It stays revenue, because a fine is paid by someone outside the City.
 - **Property tax includes $6.8 million labelled `Tax Levy` inside Non-Program Expenditures (row 18702).** It stays revenue too.
 - **Provincial support includes the gas tax,** which the City labels as a draw from a reserve fund. See [change 4](#4-provincial-gas-tax-counted-as-provincial-money).
-- **$20.4 million of user fees isn't explained.** Row 18706, in the City's corporate revenues, is labelled only `Fees, Service Charges`. The files don't say what the fees are for, and the budget book has no line with this name or amount (PDF p. 103). We count it with user fees, where the City lists it. If it came from a City reserve, the surplus would be $20.4 million lower. If another City program paid it, revenues and expenses would fall equally.
+- **$20.4 million of user fees is in the City's corporate revenues (row 18706),** labelled only `Fees, Service Charges`, and the files don't say what for. The budget book has no line with this name or amount (PDF p. 103). We think that most of it is parking tag revenue. The $88.3 million of parking tag revenue in the City's briefing note, less the $71.6 million `Fines` row in the same program (row 18707), leaves $16.7 million. See [parking tags](#parking-tags-as-a-whole). We count it with user fees, where the City lists it.
 
 ### A judgement: $1,399.1 million of expected COVID-19 support
 
@@ -141,7 +159,7 @@ The figures are the City's, and its shelter line is out by $0.1 million because 
 
 **Why we still count it as revenue:** this statement sets out the budget that Council approved, and that budget counts on this money. It would come from outside the City. Our statement base is the City's budgets, not its results.
 
-**The case against:** a budget shouldn't count money that nobody has agreed to pay. The City itself planned to fall back on its own capital funding. On that view, revenues are $12,544.5 million and the surplus is $608.5 million.
+**The case against:** a budget shouldn't count money that nobody has agreed to pay. The City itself planned to fall back on its own capital funding. On that view, revenues are $12,509.3 million and the surplus is $608.5 million.
 
 **Part of it had been promised.** Besides the $19 million, Toronto Public Health's approved budget notes list COVID-19 costs and lost revenue of $76.6 million for which "100% funding for eligible expenses has been committed by the Ministry of Health" (PDF p. 21). After $17.0 million of savings, Public Health's net amount is $59.6 million, which is the amount in the table above.
 
@@ -149,13 +167,13 @@ The figures are the City's, and its shelter line is out by $0.1 million because 
 
 | Expenses | $ millions | Share | What's in it |
 |---|---:|---:|---|
-| Direct service costs | 7,507.8 | 62.9% | Salaries and benefits (6,596.6); materials, supplies and equipment (880.0); insurance, rent, property tax, phones, training and travel (222.0); general financial expenses (16.4); less staff costs charged to capital projects (207.2) |
-| Outsourcing | 2,356.9 | 19.7% | Contracted services (1,412.0), which include day care (557.5) and per diems for shelter (122.9); other services (711.5); shelter rentals (89.7); consultants and other professional services (80.6); property assessment (46.5); repairs and maintenance (16.6) |
-| Grants and transfers | 1,924.8 | 16.1% | Payments to people and organizations. The largest are subsidies to nonprofits 504.8, shelter supplements 397.5, basic needs 375.9 and grants 328.3. The total is after a negative row of 44.0, labelled `Income Credits` (row 13610). |
-| Debt interest | 292.0 | 2.4% | An estimate. See [change 2](#2-debt-payments-split-in-two). |
-| Offsets | −145.7 | −1.2% | Costs that others pay back, and four corporate amounts. See [change 7](#7-recoveries-rebates-and-other-offsets). |
-| Internal charges | 0.0 | | $312.5 million charged by one division and recovered by another |
-| **Total** | **11,935.9** | | |
+| Direct service costs | 7,507.8 | 63.1% | Salaries and benefits (6,596.6); materials, supplies and equipment (880.0); insurance, rent, property tax, phones, training and travel (222.0); general financial expenses (16.4); less staff costs charged to capital projects (207.2) |
+| Outsourcing | 2,355.9 | 19.8% | Contracted services (1,412.0), which include day care (557.5) and per diems for shelter (122.9); other services (711.5); shelter rentals (89.7); consultants and other professional services (80.6); property assessment (46.5); repairs and maintenance (16.6); less [the rent subsidy that Exhibition Place receives from the City](#exhibition-places-rent-subsidy) (1.0) |
+| Grants and transfers | 1,922.6 | 16.2% | Payments to people and organizations. The largest are subsidies to nonprofits 504.8, shelter supplements 397.5, basic needs 375.9 and grants 328.3. The total is after a negative row of 44.0, labelled `Income Credits` (row 13610). |
+| Debt interest | 292.0 | 2.5% | An estimate. See [change 2](#2-debt-payments-split-in-two). |
+| Offsets | −177.6 | −1.5% | Costs that others pay back, including City agencies and boards, and four corporate amounts. See [change 7](#7-recoveries-rebates-and-other-offsets). |
+| Internal charges | 0.0 | | $312.5 million charged by one division and recovered by another, and $2.2 million of [payments labelled from and to "current"](#payments-labelled-from-and-to-current). The paying side is $2,834.52 larger |
+| **Total** | **11,900.8** | | |
 
 Figures and shares may not add exactly because of rounding.
 
@@ -188,7 +206,7 @@ The City lists 19 negative amounts among its expenses. Together they are −$44,
 | `Gapping` | Direct service costs | 2 | −0.50 | Rounding |
 | `Insurance` | Direct service costs | 1 | −0.33 | Rounding |
 
-**The Income Credits row** lowers grants and transfers by $44.0 million. The label could mean money that people on social assistance earn or receive, which lowers what the City pays them. That is only a guess. The program's approved 2022 budget notes don't mention income credits. If the row is really revenue, revenues would be $13,987.5 million and expenses $11,979.9 million. The surplus wouldn't change.
+**The Income Credits row** lowers grants and transfers by $44.0 million. The label could mean money that people on social assistance earn or receive, which lowers what the City pays them. That is only a guess. The program's approved 2022 budget notes don't mention income credits. If the row is really revenue, revenues would be $13,952.4 million and expenses $11,944.8 million. The surplus wouldn't change.
 
 ### A judgement: hotel rent, shelter rentals and per diems
 
@@ -211,9 +229,9 @@ We asked what the City's money buys. Paying a supplier for a service to people i
 
 **About $7 million of the row may be ordinary rent,** to judge by 2020 and 2025. We can't separate it.
 
-**The case against:** the label doesn't say hotel. If the whole row is rent for space that the City runs itself, it is a direct service cost. Outsourcing would be $2,267.2 million and direct service costs $7,597.6 million.
+**The case against:** the label doesn't say hotel. If the whole row is rent for space that the City runs itself, it is a direct service cost. Outsourcing would be $2,266.2 million and direct service costs $7,597.6 million.
 
-**The per diems and hotel rooms** pay suppliers to shelter people, so they are outsourcing. If you think that all three costs are grants or transfers, outsourcing falls to $2,115.2 million and grants and transfers rise to $2,166.5 million.
+**The per diems and hotel rooms** pay suppliers to shelter people, so they are outsourcing. If you think that all three costs are grants or transfers, outsourcing falls to $2,114.3 million and grants and transfers rise to $2,164.3 million.
 
 ### Parking tags as a whole
 
@@ -235,7 +253,7 @@ Parking tickets bring in money and cost money, but the statement spreads both ov
 
 - **The payments to the Province are row 5168,** $9,345,105, labelled `Payments To Province`. It equals the note's figure.
 - **No program or service is named for the police unit.** Its $52.0 million is inside Non-Program Expenditures, because that program's total equals the budget book's, and the book's total includes the parking tag line. We can't say which rows hold it. The only rows that name the unit are three small ones in other programs, labelled `Parking Enforcement Unit  -Towing Chrg` ($0.3 million together).
-- **No revenue row names parking tags.** The note says that it "is recorded in the Non-Program Revenue corporate account" (PDF p. 1). That program's `Fines` row is $71.6 million (row 18707), which is less than the $88.3 million. The files don't show which other rows hold the rest.
+- **No revenue row names parking tags.** The note says that it "is recorded in the Non-Program Revenue corporate account" (PDF p. 1). That program's `Fines` row is $71.6 million (row 18707), which is less than the $88.3 million. The files don't show which other rows hold the rest. We think that most of the other $16.7 million is in the corporate fees row, $20.4 million (row 18706). That is an inference.
 - **Some ticket processing can be seen in another program.** The Office of the Controller has a service named `RS-Parking Ticket`, with $3.4 million of expenses in 46 rows.
 
 **Before you use these figures:**
@@ -265,7 +283,7 @@ The Toronto Parking Authority's dividend to the City, $7.1 million, doesn't appe
 
 **The money to capital projects has two parts:**
 
-- **$996.3 million is what Toronto Water, Solid Waste and the Parking Authority have left over.** We added those rows. See [change 1](#1-the-missing-10034-million).
+- **$996.3 million is what Toronto Water, Solid Waste and the Parking Authority have left over.** We added those rows. See [change 1](#1-the-missing-10034-million). Before 2022, the City labelled the money from Toronto Water and Solid Waste as contributions to reserves. Compare this line with "Contributions to reserves" in [2019](2019-budget-restated.md), [2020](2020-budget-restated.md) and [2021](2021-budget-restated.md).
 - **$347.8 million is in the detailed budget,** in eight rows. Almost all of it, $341.9 million, is what the City calls "capital from current" (row 201). The budget book lists $342.9 million (PDF p. 101). The other $1.0 million is labelled as a contribution to reserve funds (row 200), so we count it there. The book also shows $150.0 million of revenue against capital from current (PDF p. 103), which leaves a net $192.9 million (PDF p. 99). The detailed budget labels that revenue as a recovery from other City divisions (row 18258), and the matching charge is row 5190. So we treat both as an internal charge, and they cancel.
 
 **Debt principal** is $438.1 million from the split in [change 2](#2-debt-payments-split-in-two), and $0.1 million in one row of its own.
@@ -321,7 +339,7 @@ The corporate program Non-Program Revenues has one row of reserve fund draws: $9
 
 **The split of the other $724,700 is an inference.** The same list has $180,100 from the police sick pay fund, and $25,544,600 from the sick leave fund. If $25,000,000 of the sick leave money is in another row (see [weak points](#weak-points)), the remaining $544,600 and the $180,100 add up to $724,700. The row itself names no fund.
 
-**The case against:** the City budgets this money as a reserve draw. If you count it as a transfer, revenues are $13,851.9 million and the surplus is $1,916.0 million.
+**The case against:** the City budgets this money as a reserve draw. If you count it as a transfer, revenues are $13,816.8 million and the surplus is $1,916.0 million.
 
 ### 5. Development charges counted as revenue
 
@@ -348,11 +366,11 @@ Five rows are labelled `Contrib From Dev Chg Reserve Funds`. Together they are $
 
 We follow the detailed budget, which is the approved one. The forecast came with the proposed budget.
 
-**The case against:** the developers paid in earlier years, and the financial report describes revenue for capital projects, not for the operating budget. If you count these rows as transfers, revenues are $13,877.8 million and the surplus is $1,941.9 million.
+**The case against:** the developers paid in earlier years, and the financial report describes revenue for capital projects, not for the operating budget. If you count these rows as transfers, revenues are $13,842.7 million and the surplus is $1,941.9 million.
 
 ### 6. Planning Act money counted as revenue
 
-Thirteen rows are labelled `Contribution From Planning Act Rf`, $1.6 million together. Property owners pay this money under development agreements (budget book, PDF p. 75). We count it as revenue, for the same reason as development charges (C19). The largest row is $1,280,555.50 in Non-Program Expenditures (row 18695). The City's list has $1,258,556 from the Section 37 fund and $22,000 from the Section 45 fund, which add up to it within a dollar (Appendix 3, PDF p. 1). The same program pays out almost exactly that amount in row 5177, labelled `Section 37/45 Payments To 3rd Parties`. If you count the thirteen rows as transfers, the surplus is $2,006.0 million.
+Thirteen rows are labelled `Contribution From Planning Act Rf`, $1.6 million together. Property owners, mostly developers, pay this money under development agreements (budget book, PDF p. 75). The 2026 budget book calls it "Contributions from Property Developers" (2026 budget book, PDF p. 80). We count it as revenue, for the same reason as development charges (C19). The largest row is $1,280,555.50 in Non-Program Expenditures (row 18695). The City's list has $1,258,556 from the Section 37 fund and $22,000 from the Section 45 fund, which add up to it within a dollar (Appendix 3, PDF p. 1). The same program pays out almost exactly that amount in row 5177, labelled `Section 37/45 Payments To 3rd Parties`. If you count the thirteen rows as transfers, the surplus is $2,006.0 million.
 
 ### 7. Recoveries, rebates and other offsets
 
@@ -360,7 +378,7 @@ Each of these lowers revenues and expenses by the same amount.
 
 | Offset | $ millions | What it lowers |
 |---|---:|---|
-| Charges between divisions | 312.5 | The internal charges line, which comes to zero |
+| Charges between divisions | 312.5 | The internal charges line |
 | Staff costs charged to capital projects ([change 8](#8-costs-charged-to-capital-projects)) | 207.2 | Direct service costs |
 | Costs recovered from others, and supplier discounts | 124.4 | Expenses, on the offsets line |
 | Waste fee rebates and refunds of fees | 75.9 | User fees and licences |
@@ -369,7 +387,10 @@ Each of these lowers revenues and expenses by the same amount.
 | Fees and sundry revenue listed among corporate expenses | 15.8 | Expenses, on the offsets line |
 | Costs of raising corporate revenues | 13.9 | All other revenue |
 | Toronto Water's payment to the conservation authority | 5.5 | Expenses, on the offsets line |
-| **Total** | **824.1** | |
+| [Payments labelled from and to "current"](#payments-labelled-from-and-to-current) | 2.2 | The internal charges line |
+| [Payments from City agencies and boards](#payments-from-city-agencies-and-boards) | 31.9 | Expenses, on the offsets line |
+| [Exhibition Place's rent subsidy](#exhibition-places-rent-subsidy) (row 18548) | 1.0 | Outsourcing |
+| **Total** | **859.2** | |
 
 Figures may not add exactly because of rounding.
 
@@ -384,13 +405,71 @@ Figures may not add exactly because of rounding.
 | 18260 | Capital & Corporate Financing | `Other Recoveries` | 5,592,786.19 | C07 |
 | 18700 | Non-Program Expenditures | `Other Recoveries` | 2,350,000.00 | C07 |
 
-Together they are $23.7 million. We treat them as recoveries of the costs they sit beside. If they are revenue instead, revenues are $13,967.3 million and expenses $11,959.6 million. The surplus doesn't change.
+Together they are $23.7 million. We treat them as recoveries of the costs they sit beside. If they are revenue instead, revenues are $13,932.1 million and expenses $11,924.5 million. The surplus doesn't change.
 
-**Other corporate revenue stays revenue.** The fines and the tax levy inside Non-Program Expenditures are [described above](#where-the-money-comes-from). Four more rows are in the budget book's revenue for debt charges, and stay in revenue under their own labels: `Provincial Grants & Subsidies` (row 18261, $3,670,282), `Contribution From Current` (row 18255, $1,477,508.20), `Contributions-Local Boards` (row 18257, $307,391) and `Interest Income` (row 18259, $250,459). Together they are $5.7 million. Row 18255 is one of the rows discussed under [weak points](#weak-points).
+**Other corporate revenue stays revenue.** The fines and the tax levy inside Non-Program Expenditures are [described above](#where-the-money-comes-from). Two more rows are in the budget book's revenue for debt charges, and stay in revenue under their own labels: `Provincial Grants & Subsidies` (row 18261, $3,670,282) and `Interest Income` (row 18259, $250,459). Together they are $3.9 million. Two others in the same revenue are now set against costs: `Contribution From Current` (row 18255, $1,477,508.20), with the [payments labelled from and to "current"](#payments-labelled-from-and-to-current), and `Contributions-Local Boards` (row 18257, $307,391), with the [payments from City agencies and boards](#payments-from-city-agencies-and-boards).
 
 **Toronto Water's payment to the conservation authority is counted once.** Toronto Water budgets $5,466,231.36 for the Toronto and Region Conservation Authority (row 15444). The authority, which is also in the detailed budget, records $5,466,159.00 from it (row 19277). We take the authority's amount off expenses (C18). The difference of $72.36 stays. The authority's approved budget notes describe "a water revenue contribution of approximately 50% or $5.466 million" (PDF p. 10).
 
-**The other offsets:**
+#### Payments labelled from and to "current"
+
+Twelve rows are labelled `Contribution From Current` or `Contribution To Current`, but they aren't money for capital. They seem to be City programs paying each other. In 2020 and 2021 the City used the labels `Cont From Current` and `Cont To Current`, and we counted those rows as charges between divisions (C28 and C29). We now do the same here. Five rows receive $2,221,408.35, and seven pay $2,224,242.87.
+
+| Row | Program | Side | $ | Why |
+|---:|---|---|---:|---|
+| 18255 | Capital & Corporate Financing | Receives | 1,477,508.20 | Our judgement. See below |
+| 1370 | Corporate Real Estate Management | Pays | 1,397,305.87 | Our judgement. See below |
+| 7295 | Parks, Forestry & Recreation | Pays | 98,685.23 | Our judgement. See below |
+| 7635 | Parks, Forestry & Recreation | Pays | 69,011.36 | Our judgement. See below |
+| 7471 | Parks, Forestry & Recreation | Pays | 59,046.71 | Our judgement. See below |
+| 7126 | Parks, Forestry & Recreation | Pays | 25,193.70 | Our judgement. See below |
+| 18636 | Legal Services | Receives | 575,700.00 | $700 more than row 14341 |
+| 14341 | Toronto Police Services Board | Pays | 575,000.00 | $700 less than row 18636 |
+| 18646 | Legal Services | Receives | 168,200.15 | Our judgement. No matching row |
+
+Three more rows are zero: rows 18644 and 19400 receive, and row 4398 pays.
+
+**Why row 18255 is one of them.** It is in the corporate revenue for debt charges, and it isn't capital from current: in 2022 that is the $150.0 million recovery described [above](#money-moved-between-the-citys-own-accounts), which cancels with its charge. In 2020 and 2021, about $1.7 million of the corporate contribution from current was in the revenue for debt charges, and rows in Corporate Real Estate Management and Parks, Forestry & Recreation labelled as contributions to current came to about the same (see the [2021 page](2021-budget-restated.md#3-a-contribution-from-current-counted-as-a-transfer)). In 2022 the same five rows come to $1,649,242.87. So we think that row 18255 is mostly paid by them. That is an inference. With the row included, the two sides differ by only $2,834.52, which is now on the internal charges line. Without it, that line would be $1,480,342.72, and nothing would explain it.
+
+**What it changes:** revenues and expenses are each $2.2 million lower. The seven paying rows move from grants and transfers to the internal charges line. In revision 1 all twelve rows were counted as the City lists them.
+
+**If you count them as the City lists them,** revenues are $13,910.6 million and expenses $11,903.0 million. The surplus is the same.
+
+#### Payments from City agencies and boards
+
+City programs list $31.9 million of revenue from the City's own agencies and boards, in 28 rows (C35). Most of it, $25.6 million in 23 rows, is labelled `Contributions-Local Boards`. The rest, $6.4 million in 5 rows, is labelled `Transfers From Parking Auth`: money from the Toronto Parking Authority to City programs. That isn't the Authority's $7.1 million dividend to the City (row 18726), which we count as a transfer ([change 1](#1-the-missing-10034-million)).
+
+| Program | Rows | $ millions |
+|---|---:|---:|
+| CreateTO (row 18422) | 1 | 10.8 |
+| Fleet Services | 5 | 6.9 |
+| Legal Services | 3 | 5.1 |
+| Transportation Services (row 19640) | 1 | 4.7 |
+| Corporate Real Estate Management | 6 | 2.7 |
+| Engineering & Construction Services | 4 | 0.7 |
+| Six other programs | 8 | 0.9 |
+| **Total** | **28** | **31.9** |
+
+Figures may not add exactly because of rounding.
+
+- **What the files show:** the largest programs here serve the City's agencies and boards. Fleet Services manages fuel for "City Divisions and Agencies including Toronto Parking Authority, Toronto Public Library, Toronto Community Housing Corp, Toronto Transit Commission, Toronto Zoo, and the Exhibition Place" ([2020 Fleet Services notes](https://www.toronto.ca/wp-content/uploads/2020/04/9772-2020-Public-Book-Fleet-V1.pdf), PDF p. 1). CreateTO, the City's real estate agency, serves "City Divisions, Agencies and Corporations" ([2020 CreateTO notes](https://www.toronto.ca/wp-content/uploads/2020/04/9791-2020-Public-Book-CreateTO-V1.pdf), PDF p. 1). In 2020 its whole budget was paid for by its revenue: $14.409 million gross, $0.0 million net ([2020 CreateTO notes](https://www.toronto.ca/wp-content/uploads/2020/04/9791-2020-Public-Book-CreateTO-V1.pdf), PDF p. 4).
+- **What we infer:** the payers are probably City agencies and boards, inside the circle. No expense row in another program matches these amounts, so the files don't show who pays.
+- **What we did:** we count the money as a recovery of the programs' own costs, and set it against their expenses on the Offsets line (C35). It passes our offset test: it pays the program back for a service it provides, whoever the payer is. Revenues and expenses are each $31.9 million lower. In revision 1 it was revenue.
+- **The weak point:** some payers, such as Toronto Community Housing, are outside the circle as we draw it. For that part, revenues and expenses are both too low. The surplus is the same either way.
+
+One of the rows is in the corporate revenue for debt charges: `Contributions-Local Boards`, $307,391 (row 18257). The files don't say which board pays it.
+
+#### Exhibition Place's rent subsidy
+
+Row 18548 is revenue labelled `Municipal Grants & Subsidies`, and row 3331 is an expense labelled `Miscellaneous`, both in Exhibition Place. Each is $969,110. The program's 2020 budget notes have the same amount, with a footnote that reads "City subsidies for Royal Agricultural Winter Fair (RAWF) space rental fee" (2020 Exhibition Place notes, PDF p. 17). The same pair is in every year from 2019 to 2026. So the City seems to pay the fair's rent to its own Exhibition Place, and the money never leaves the City.
+
+We set the revenue against the expense, in outsourcing (C34). Revenues and expenses are each $1.0 million lower, and the surplus doesn't change. In revision 1 both rows were left as the City lists them.
+
+**Another matching pair at Exhibition Place stays as the City lists it.** It is $3,801,300 on each side, and nothing explains it. See [weak points](#weak-points).
+
+**The weak point:** Exhibition Place's 2022 budget notes count the money as outside revenue. They show $17,772.5 thousand of "Sundry and Other Revenues" (PDF p. 10), and the program's `Other Recoveries` rows, its sundry row and the grant add up to $17,772,458. Neither year's notes say who pays. If the money is from outside, revenues and expenses are both $969,110 too low. The surplus is the same.
+
+#### The other offsets
 
 - **Waste fee rebates, $75.4 million (row 5183),** and two refunds of fees, $0.5 million. The budget book has the same rebate (PDF p. 101).
 - **Tax write-offs, $52.2 million (rows 5181 and 5199).** They lower property tax.
@@ -403,9 +482,9 @@ The City lists $207.2 million as revenue under the label `Transfers From Capital
 
 **Evidence:** the budget book's glossary says that "The expenditures for Capital Positions are included in the Operating Budget with full recovery from Capital projects" (PDF p. 897). The largest amounts are in Engineering & Construction Services ($55.7 million) and Transportation Services ($31.9 million).
 
-**Without this change,** revenues are $14,150.7 million and expenses $12,143.1 million. The surplus is the same.
+**Without this change,** revenues are $14,115.6 million and expenses $12,108.0 million. The surplus is the same.
 
-**The case against:** the money comes from the City's own capital budget, so you could call it a transfer. Then the expenses stay at $12,143.1 million, the revenue goes, and the surplus falls to $1,800.4 million. We think that this would overstate the cost of running services, because these people are building things, not running them.
+**The case against:** the money comes from the City's own capital budget, so you could call it a transfer. Then the expenses stay at $12,108.0 million, the revenue goes, and the surplus falls to $1,800.4 million. We think that this would overstate the cost of running services, because these people are building things, not running them.
 
 ## From the City's totals to ours
 
@@ -422,7 +501,10 @@ The City lists $207.2 million as revenue under the label `Transfers From Capital
 | Toronto Water's payment to the conservation authority | −5.5 | −5.5 |
 | Rebates, refunds and uncollected tax | −128.1 | −128.1 |
 | Corporate costs and revenues listed on the opposite side | −46.5 | −46.5 |
-| **Normalized** | **13,943.5** | **11,935.9** |
+| Payments labelled from and to "current" | −2.2 | −2.2 |
+| Payments from City agencies and boards | −31.9 | −31.9 |
+| Exhibition Place's rent subsidy | −1.0 | −1.0 |
+| **Normalized** | **13,908.4** | **11,900.8** |
 
 Figures may not add exactly because of rounding. The exact version, with a reason and source for every step, is in [2022.reconciliation.csv](../output/2022.reconciliation.csv).
 
@@ -474,27 +556,30 @@ In thousands of dollars, the book's revenues are 10,340,637 (PDF p. 103) and its
 |---|---:|---|---|---|
 | Expected COVID-19 support (row 18719) | 1,399.1 | It is revenue, on a line of its own | The approved budget counts on it, and it would come from outside | Without it, the surplus is 608.5 |
 | Debt interest (row 203) | 292.0 | 40% of debt charges is interest | The 2022 financial report takes 60% out of this budget as principal | Each point moves 7.3 into or out of the surplus |
-| Capital recoveries | 207.2 | They lower direct service costs | The glossary says that these costs are fully recovered from capital projects | As revenue: revenues 14,150.7, expenses 12,143.1, same surplus. As a transfer: surplus 1,800.4 |
-| `Other Services` in the corporate accounts (row 5167) | 95.1 | Outsourcing | The City files it under `Service And Rent` | If it isn't an outside expense at all, expenses are 11,840.8 and the surplus is 2,102.7. In another expense group, the totals don't change |
+| Capital recoveries | 207.2 | They lower direct service costs | The glossary says that these costs are fully recovered from capital projects | As revenue: revenues 14,115.6, expenses 12,108.0, same surplus. As a transfer: surplus 1,800.4 |
+| `Other Services` in the corporate accounts (row 5167) | 95.1 | Outsourcing | The City files it under `Service And Rent` | If it isn't an outside expense at all, expenses are 11,805.7 and the surplus is 2,102.7. In another expense group, the totals don't change |
 | Provincial gas tax | 91.6 | It is provincial revenue | The City's list of reserve draws and the budget book both name it | As a transfer: surplus 1,916.0 |
-| Shelter rentals (row 9651) | 89.7 | Outsourcing, mostly hotel and motel rooms | The amount under this label rose and fell with the pandemic | As rent for the City's own space: outsourcing 2,267.2, direct service costs 7,597.6 |
+| Dividend, probably from Toronto Hydro (in row 18712) | 79.0 | It is outside revenue | The variance report ties it to Toronto Hydro's earnings | If internal: revenues 13,829.4, surplus 1,928.6 |
+| Shelter rentals (row 9651) | 89.7 | Outsourcing, mostly hotel and motel rooms | The amount under this label rose and fell with the pandemic | As rent for the City's own space: outsourcing 2,266.2, direct service costs 7,597.6 |
 | Development charges | 65.7 | They are revenue when used | Developers pay them, and the City's accountants treat them as deferred revenue | As a transfer: surplus 1,941.9 |
 | Income Credits (row 13610) | −44.0 | It lowers grants and transfers | The City lists it as a negative expense | As revenue: revenues and expenses both rise by 44.0 |
+| Payments from City agencies and boards (28 rows) | 31.9 | They lower the programs' costs | The largest payers serve the City's agencies and boards | If some payers are outside the City, revenues and expenses are too low by that part. Same surplus |
 | Street furniture advertising (row 19668) | 32.1 | It is revenue from outside | The program's approved budget notes describe a reserve contribution "fully funded by advertising revenues from the Street Furniture Program" (PDF p. 11) | If it were a transfer, revenues and the surplus would be 32.1 lower |
 | Four corporate amounts | 23.7 | They lower expenses | They sit inside corporate expense programs | As revenue: revenues and expenses both rise by 23.7 |
 | General financial expenses | 16.4 | Direct service costs | Probably insurance and claims, almost all the transit commission's | In another group, the total doesn't change |
 | Parking Authority's remaining surplus | 7.3 | It goes to the Authority's capital projects | The 2024 budget book says so | It is another transfer, and the surplus doesn't change |
 | Public Health's rent (row 14961) | 5.6 | Direct service costs | The label says rent | As outsourcing: 5.6 moves between the two groups |
 | Toronto Water's payment to the conservation authority | 5.5 | It is counted once | Both ends are in the detailed budget | Revenues and expenses both rise by 5.5 |
-| Exhibition Place's two matching amounts | 4.8 | They stay as the City lists them | The files don't show who pays | Revenues and expenses are both 4.8 too high |
+| Exhibition Place's other matching pair (rows 18543 and 3313) | 3.8 | It stays as the City lists it | Nothing explains it | If it is the City's own money, revenues and expenses are both 3.8 too high |
+| Exhibition Place's rent subsidy | 1.0 | It is the City's own money, set against Exhibition Place's costs | The 2020 notes say that the City pays the fair's rent | If it is outside money, revenues and expenses are both 1.0 too low |
 | Loan repayments from agencies (row 18262) | 3.1 | They lower expenses | The label says that the City's agencies repay loans | As revenue: revenues and expenses both rise by 3.1 |
-| "Current" contributions | 2.2 | They stay as the City lists them | The paying and receiving rows nearly cancel | Revenues and expenses are both about 2.2 too high |
+| Payments labelled from and to "current" | 2.2 | They are charges between programs | The paying and receiving rows nearly cancel | As listed: revenues 13,910.6, expenses 11,903.0, same surplus |
 | The rest of the gas tax row | 0.7 | It is a transfer from two sick pay funds | The amounts fit the City's list to the dollar | As revenue: the surplus is 0.7 higher |
 | Debt principal in Economic Development & Culture (row 2088) | 0.1 | It is a transfer | The label says principal | As an expense: the surplus is 0.1 lower |
 
 **The street furniture money** is $32,134,601 of revenue labelled `Contrib - Other` (row 19668). The same activity puts $32,144,601 into reserve funds (row 17838). The program's approved budget notes show $32,134.6 thousand going to the Public Realm Reserve Fund and $10.0 thousand to another fund (PDF p. 41), and say that the first is paid for by advertising on street furniture (PDF pp. 11 and 13). So the money comes from outside, and the City then saves it.
 
-**The two matching amounts at Exhibition Place** are described under [weak points](#weak-points). We will decide how to treat them for all years together.
+**Exhibition Place's rent subsidy** is described under [change 7](#exhibition-places-rent-subsidy), and its other matching pair under [weak points](#weak-points).
 
 ## Weak points
 
@@ -531,20 +616,12 @@ Figures may not add exactly because of rounding. We left all of this in the tran
 
 **Some reserves work like ordinary costs.** Of the money going into reserves, $155.2 million is for insurance, vehicles and equipment, and sick leave. We treat it as a transfer and flag it in the data. If you count it as an expense, the surplus falls to $1,852.4 million.
 
-**Two revenues at Exhibition Place may be counted twice.** Each has an expense of exactly the same amount in the same service.
+**One revenue at Exhibition Place may be counted twice.** Row 18543 is $3,801,300 of revenue labelled `Sundry Revenue`, and row 3313 is an expense of exactly the same amount labelled `Miscellaneous`. Both are in the service Exhibition Place Asset Management. A pair like it is in every year from 2022 to 2026.
 
-| Revenue row | Label | Expense row | Label | Service | $ |
-|---:|---|---:|---|---|---:|
-| 18543 | `Sundry Revenue` | 3313 | `Miscellaneous` | Exhibition Place Asset Management | 3,801,300 |
-| 18548 | `Municipal Grants & Subsidies` | 3331 | `Miscellaneous` | Exhibitions & Events | 969,110 |
+- **Nothing explains it.** Only the matching amounts suggest that it is the City's own money. We found nothing about it in the program's 2022 budget notes, and those notes count the sundry revenue as outside revenue (PDF p. 10).
+- **What we did:** we count both rows as the City lists them. If the money is internal, revenues and expenses are both $3,801,300 too high. The surplus doesn't change.
 
-- **They may be the City's own money, but we found nothing that shows it.** Only the matching amounts and one label suggest it.
-- **The City's notes count both as outside revenue.** The program's approved 2022 budget notes show $17,772.5 thousand of "Sundry and Other Revenues" (PDF p. 10). The program's `Other Recoveries` rows, the sundry row and the grant add up to $17,772,458.
-- **What it would change:** we count all four rows as the City lists them. If the money is internal, revenues and expenses are both $4,770,410 too high. The surplus doesn't change.
-
-**Twelve rows are labelled as contributions from or to "current".** The label suggests money from the City's own operating budget. Five revenue rows labelled `Contribution From Current` come to $2,221,408.35. The largest are in Capital & Corporate Financing (row 18255, $1,477,508.20) and Legal Services (row 18636, $575,700). Seven expense rows labelled `Contribution To Current` come to $2,224,242.87. The largest are in Corporate Real Estate Management (row 1370, $1,397,305.87) and the Toronto Police Services Board (row 14341, $575,000). The two sides differ by $2,834.52, but no row equals another. We count them as the City lists them. If they are the City's own money, revenues and expenses are each about $2.2 million too high, and the surplus is the same.
-
-**Some internal payments may remain.** We still count $31.9 million from City boards and the Parking Authority as revenue (28 rows), because we couldn't tell how much of it is internal. CreateTO's $10.8 million is the largest amount in it (row 18422). Removing the internal part would lower revenues and expenses equally.
+**The payments from City agencies and boards may include some outside money.** We set all $31.9 million against the programs' costs, though the files don't name the payers. See [payments from City agencies and boards](#payments-from-city-agencies-and-boards).
 
 **The City may be paying some property tax to itself.** City programs budget $50.7 million for property tax and payments in lieu of it, in 26 rows. Some of that probably comes back to the City as tax revenue, which would count it twice. The 2022 financial report says that the Parking Authority paid the City $21 million of property tax in 2022 (PDF p. 60). Its budget for realty taxes is $22.8 million (row 14309). Some of the rest may go to landlords or the province instead. Removing the internal part would lower revenues and expenses equally.
 
@@ -555,7 +632,7 @@ Figures may not add exactly because of rounding. We left all of this in the tran
 
 **Some tax rebates are counted as expenses.** The detailed budget has $50.6 million in grants to developers, based on the added property tax from their projects (row 5180, `Tax Increment Equivalent Grant`). The budget book gives the same amount. It also lists $2.0 million in heritage property rebates (PDF p. 101), which no row names. We subtract waste fee rebates from revenue, so you could argue for treating these the same way. That would lower revenues and expenses equally. We keep the developer grants as an expense, because they go to outside parties and the City budgets them as a cost.
 
-**Don't compare this page with another year's page line by line.** The interest share comes from different sources in each year. The expected COVID-19 support has a line of its own here and on the 2023 page, which the 2024 to 2026 pages don't have. The City also changes its labels: the ones quoted on this page are written as the City wrote them in 2022, and many are spelled differently in other years. Programs changed too. A comparison needs its own checking, which hasn't been done.
+**Don't compare this page with another year's page line by line.** The interest share comes from different sources in each year. Before 2022, the City labelled the money that Toronto Water and Solid Waste put aside for capital as contributions to reserves, so compare our "To capital" line with "Contributions to reserves" in 2019 to 2021. The expected COVID-19 support has a line of its own here and on the 2023 page, which the 2024 to 2026 pages don't have. The City also changes its labels: the ones quoted on this page are written as the City wrote them in 2022, and many are spelled differently in other years. Programs changed too. A comparison needs its own checking, which hasn't been done.
 
 **A zero balance is not proof.** If we put a row in the wrong category, the total would still be zero. That is why the rules are published and why we compare with the budget book.
 
@@ -564,6 +641,8 @@ Figures may not add exactly because of rounding. We left all of this in the tran
 ## Who has checked it
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2022. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md) and [2023](2023-budget-restated.md) statements.
+
+**The changes since revision 1 haven't been reviewed yet.** Another Claude session made them on 2026-12-20, following Henrik Bechmann's decisions of the same day, and checked this page again with the same script. A separate Claude session will review them, with the changes to the other seven years. Until then, the reviews described below cover revision 1 only.
 
 **Claude's own checks, on 2026-12-20:**
 
@@ -619,7 +698,7 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
 - City of Toronto, [2022 Budget Summary](https://www.toronto.ca/wp-content/uploads/2022/05/95be-2022-City-of-Toronto-Budget-Summary.pdf) (the budget book): `2022.95be-2022-City-of-Toronto-Budget-Summary.pdf`
 - City of Toronto, [2022 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2023/09/981e-2022AFRV2FINALAODAcompressedfinalversion.pdf), for the debt split, the City's accounting rules and the Parking Authority's property tax: `2022.981e-2022AFRV2FINALAODAcompressedfinalversion.pdf`
 - City of Toronto, [2021 Annual Financial Report](https://www.toronto.ca/wp-content/uploads/2022/08/8f03-City-of-Toronto-YE-2021-AFR-08-15-2022.pdf), for the schedule of debt repayments: `2021.8f03-City-of-Toronto-YE-2021-AFR-08-15-2022.pdf`
-- City of Toronto, [Operating Variance Report for the year ended December 31, 2022](https://www.toronto.ca/legdocs/mmis/2023/ex/bgrd/backgroundfile-237914.pdf), on the COVID-19 support that the City received and the corporate accounts: `2022.Operating Variance Report Year Ended December 31.backgroundfile-237914.pdf`
+- City of Toronto, [Operating Variance Report for the year ended December 31, 2022](https://www.toronto.ca/legdocs/mmis/2023/ex/bgrd/backgroundfile-237914.pdf), on the COVID-19 support that the City received, the corporate accounts and the dividend: `2022.Operating Variance Report Year Ended December 31.backgroundfile-237914.pdf`
 - City Council agenda item [2022.EX30.2](https://secure.toronto.ca/council/agenda-item.do?item=2022.EX30.2), the 2022 budget decision (pp. 1 and 26 of our copy): `2022.Budget.Agenda Item History - 2022.EX30.2.pdf`. This link opens a web page. Our copy is a PDF printed from it, so the page numbers apply only to our copy.
 - City of Toronto, [2022 Briefing Note 18, Continued COVID-19 Support Funding](https://www.toronto.ca/legdocs/mmis/2022/ex/bgrd/backgroundfile-199495.pdf): `2022.Briefing Note 18 Continued COVID-19 Support Funding.backgroundfile-199495.pdf`
 - City of Toronto, [2022 Briefing Note 5, Parking Tags Enforcement and Operations](https://www.toronto.ca/legdocs/mmis/2022/ex/bgrd/backgroundfile-199378.pdf): `2022.Briefing Note 5 Parking Tags Enforcement and Operations.backgroundfile-199378.pdf`
@@ -629,6 +708,10 @@ The detailed budget is in this repository. The PDFs aren't, so the links go to t
 - City of Toronto, [approved 2022 budget notes for Toronto Employment and Social Services](https://www.toronto.ca/wp-content/uploads/2022/04/8f24-Toronto-Employment-Social-Services-Budget-Notes.pdf), which we searched for income credits: `2022.Toronto Employment and Social Services.8f24-Toronto-Employment-Social-Services-Budget-Notes.pdf`
 - City of Toronto, [approved 2022 budget notes for the Toronto and Region Conservation Authority](https://www.toronto.ca/wp-content/uploads/2022/04/8eaa-Toronto-and-Region-Conservation-Authority-Budget-Note.pdf): `2022.Toronto and Region Conservation Authority.8eaa-Toronto-and-Region-Conservation-Authority-Budget-Note.pdf`
 - City of Toronto, [approved 2022 budget notes for Exhibition Place](https://www.toronto.ca/wp-content/uploads/2022/04/964a-Exhibition-Place-Budget-Note.pdf), on how the City counts the two matching amounts: `2022.Exhibition Place.964a-Exhibition-Place-Budget-Note.pdf`
+- City of Toronto, [approved 2020 budget notes for Exhibition Place](https://www.toronto.ca/wp-content/uploads/2020/04/97c6-EP-2020-Public-Book-V1.pdf), on the Royal Agricultural Winter Fair: `2020.Exhibition Place.97c6-EP-2020-Public-Book-V1.pdf`
+- City of Toronto, [approved 2020 budget notes for Fleet Services](https://www.toronto.ca/wp-content/uploads/2020/04/9772-2020-Public-Book-Fleet-V1.pdf), on whom it serves: `2020.Fleet Services.9772-2020-Public-Book-Fleet-V1.pdf`
+- City of Toronto, [approved 2020 budget notes for CreateTO](https://www.toronto.ca/wp-content/uploads/2020/04/9791-2020-Public-Book-CreateTO-V1.pdf), on whom it serves and how it is paid for: `2020.CreateTO.9791-2020-Public-Book-CreateTO-V1.pdf`
+- City of Toronto, [2026 Budget Summary](https://www.toronto.ca/wp-content/uploads/2026/05/8f04-2026-City-of-Toronto-Budget-Summary.pdf), on Planning Act money: `2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf`
 - City of Toronto, [approved 2022 budget notes for Transportation Services](https://www.toronto.ca/wp-content/uploads/2022/04/96fa-Transportation-Services-Budget-Note.pdf), on street furniture revenue: `2022.Transportation Services.96fa-Transportation-Services-Budget-Note.pdf`
 - City of Toronto, [2024 Budget Summary](https://www.toronto.ca/wp-content/uploads/2024/05/9569-2024-City-of-Toronto-Budget-Summary.pdf), on the Parking Authority's surplus: `2024.9569-2024-City-of-Toronto-Budget-Summary.pdf`
 - City of Toronto, approved operating budget summaries for other years, for the shelter labels and the rows quoted from 2021, 2023 and 2025: [2019](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2019.OperatingBudget.xlsx), [2020](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2020.OperatingBudget.xlsx), [2021](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2021.approved-operating-budget-summary-2021.xlsx), [2023](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2023.approved-operating-budget-summary-2023.xlsx), [2024](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2024.approved-operating-budget-summary-2024.xlsx), [2025](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2025.approved-operating-budget-summary-2025.xlsx) and [2026](https://github.com/HenrikBechmann/budgetpedia-toronto/raw/main/data/summary%20by%20category/source/2026.approved-operating-budget-summary-2026.xlsx). Each link downloads a file.

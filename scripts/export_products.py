@@ -35,9 +35,11 @@ A year's block can differ from the shared words: leave_out lists shared rule cod
 doesn't have, step_words rewords a shared step, extra_transfers adds lines, and internal_charges
 explains charges between divisions that don't cancel. If a year has only some of the codes of a
 shared step or of a shared line for added rows, its block needs a step and a line ("added") of its
-own for them. The script stops if a shared code isn't in the year's rows and isn't left out, if one
-that is left out is there, if a code has no step or line, or if charges of $1 or more are left over
-without words.
+own for them, and words of their own on the Rules sheet, because the shared words were written for
+the whole step. The script stops if a shared code isn't in the year's rows and isn't left out, if one
+that is left out is there (even when the year's block has words for it), if a code has no step or
+line, if a code kept from a partly left-out step has only the shared words, or if charges of $1 or
+more are left over without words.
 
 The Rules sheet explains every code in the Rows sheet's Change rule and Group rule columns, and
 counts and adds up its rows. The script stops if a code has no line there, or if a line's code
@@ -178,12 +180,16 @@ def check_words():
             for v in value:
                 look(v, place)
 
+    def is_figures(key):  # FIGURES, a shared set such as CURRENT_FIGURES, or a year's figures
+        return key == "figures" or key == "FIGURES" or key.endswith("_FIGURES")
+
     blocks = {"shared": {k: v for k, v in vars(shared).items() if not k.startswith("_") and k != "YEARS"}, **shared.YEARS}
     for place, block in blocks.items():
-        look({k: v for k, v in block.items() if k not in ("FIGURES", "figures")}, place)
-        for name, (kind, *how) in block["FIGURES" if place == "shared" else "figures"].items():
-            if kind == "typed" and not re.search(r"PDF pp?\. \d", how[1]):
-                stop(f"the typed figure {name} ({place}) needs its source, with a PDF page")
+        look({k: v for k, v in block.items() if not is_figures(k)}, place)
+        for key in filter(is_figures, block):
+            for name, (kind, *how) in block[key].items():
+                if kind == "typed" and not re.search(r"PDF pp?\. \d", how[1]):
+                    stop(f"the typed figure {name} ({place}) needs its source, with a PDF page")
 
 
 def add_lines(lines, extra, what, year):
@@ -225,6 +231,8 @@ def year_notes(rows, rules, year):
     left_out = block.get("leave_out", set())
     if left_out - set(shared.CHANGE_RULES):
         stop(f"the {year} notes leave out codes that have no shared words: {sorted(left_out - set(shared.CHANGE_RULES))}")
+    if left_out & {x["change"] for x in rows}:  # even if the year's block has its own words for them (cbrief-027 Review)
+        stop(f"the {year} notes leave out codes that its rows use: {sorted(left_out & {x['change'] for x in rows})}")
     internal = add_up(rows, {"line": "Internal charges"})
     if (abs(internal) >= 1) != ("internal_charges" in block):  # under a dollar is rounding, and is left in total expenses
         stop(f"the {year} internal charges come to {internal:,.2f} dollars, so the year's block " + (
@@ -233,6 +241,9 @@ def year_notes(rows, rules, year):
     for name, (kind, *how) in {**shared.FIGURES, **block["figures"]}.items():
         if kind == "millions":
             values[name] = f"${add_up(rows, how[0]) * how[1] / 1000000:,.1f}M"
+        elif kind == "dollars":  # to the cent, for an amount too small to show in millions; whole dollars without cents
+            amount = add_up(rows, how[0]) * how[1]
+            values[name] = f"${amount:,.0f}" if amount == amount.to_integral_value() else f"${amount:,.2f}"
         elif kind == "less":  # rows less a typed figure in millions, such as "$250M"
             left = add_up(rows, how[0]) * how[1] / 1000000 - Decimal(block["figures"][how[2]][1].strip("$M"))
             if left <= 0:
@@ -284,6 +295,10 @@ def year_notes(rows, rules, year):
             stop(f"the {year} notes reword a step that they leave out: \"{label}\"")
         elif set(ids) - left_out - own_steps:  # a shared step's words may not be true of only part of it
             stop(f"the {year} notes leave out only part of the step \"{label}\", so the rest needs a step in that year's block: {sorted(set(ids) - left_out - own_steps)}")
+        elif (set(ids) - left_out) & set(shared.CHANGE_RULES) - set(block["change_rules"]):
+            # the shared words of such a code were written for the whole step, so they may be false here (cbrief-029: J03 in 2019)
+            stop(f"the {year} notes have their own step for part of \"{label}\", so these codes need words of their own too: "
+                 f"{sorted((set(ids) - left_out) & set(shared.CHANGE_RULES) - set(block['change_rules']))}")
     steps += [(label, ids, fill(why)) for label, ids, why in block["steps"]]
     covered = [i for _, ids, _ in steps for i in ids] + sorted(shared.NOT_STEPS | block["not_steps"])
     if sorted(covered) != sorted({x["change"] for x in rows}):
@@ -316,7 +331,8 @@ def year_notes(rows, rules, year):
         "steps": steps, "steps_footnote": fill(block["steps_footnote"]), "rule_names": names, "open_items": items,
         "change_rules": {code: (fill(meaning), fill(why)) for code, (meaning, why) in sorted(change_rules.items())},
         "group_reasons": {code: fill(why) for code, why in sorted(group_reasons.items())},
-        "reviewed": fill(block["reviewed"]), "typed_note": fill(block["typed_note"]), "changes": block["changes"],
+        "reviewed": fill(block["reviewed"]), "typed_note": fill(block["typed_note"]),
+        "changes": {number: [fill(x) for x in texts] for number, texts in block["changes"].items()},
     }
 
 
@@ -338,8 +354,10 @@ def group_rows(rows, year):
             stop(f"the group of row {row['source_row'] or row['entry_id']} doesn't follow its rule")
         seen[row["group_rule"]][0] += 1
         seen[row["group_rule"]][1] += Decimal(row["amount"])
+    # output/ is rounded to the cent, and the approved amounts aren't. normalize_year.py lets rounding
+    # move a total by up to a cent, so allow the same here
     for rule_id, _, _, _, count, amount in rules:
-        if seen[rule_id] != [count, amount]:
+        if seen[rule_id][0] != count or abs(seen[rule_id][1] - amount) > Decimal("0.01"):
             stop(f"grouping rule {rule_id} gives {seen[rule_id]}, but {count} and {amount} were approved")
     return rules
 
@@ -442,7 +460,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
         f"Made by {CREDIT}, with an AI assistant (Claude). {notes['reviewed']}",
         f"Statement base: City of Toronto budgets. Source: the City's {year} detailed budget (its approved operating budget spreadsheet), "
         f"{sum(x['row_kind'] == 'published' for x in rows):,} rows, plus {sum(x['row_kind'] == 'journal' for x in rows)} added by us. "
-        "These are budgeted amounts, not actual spending.",
+        "These are approved budget amounts, not actual results.",
         LICENCE,
     ], widths, landscape=False)
     put(ws, "A2", ws["A2"].value, bold=True)
@@ -709,7 +727,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     for n, (text, name) in enumerate((("Change rules C and D", "classification"), ("Added entries J", "journal-entries"), ("Group rules E and R", "groups")), r - 4):
         put(ws, f"A{n}", f"{text}: {year}.{name}.csv", color="0563C1").hyperlink = f"{MAPPINGS_LINK}{year}.{name}.csv"
         ws.row_dimensions[n].height = 16
-    header(ws, r, ["Code", "What it means", "Why", "Rows", "Dollars"], {4, 5})
+    header(ws, r, ["Code", "What it means", "Why", "Rows", "Dollars"], {4, 5}, {3})  # "Why" lines up with its indented text
     ws.print_title_rows = f"{r}:{r}"
     r += 1
     ws.freeze_panes = f"A{r}"

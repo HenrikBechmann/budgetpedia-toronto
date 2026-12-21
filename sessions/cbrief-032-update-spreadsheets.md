@@ -1,6 +1,6 @@
 ---
 title: The update of all years: scripts and spreadsheets
-status: queued
+status: done
 written: 2026-12-20
 written_at: 01a82dc
 depends_on: pbrief-009 (approved by Henrik 2026-12-20), cbrief-031
@@ -73,13 +73,128 @@ Build the eight drafts with `scripts/export_products.py`, one year at a time, so
 
 ## Report
 
-- **Model and usage:**
-- **Built:**
-- **Check results:**
+- **Model and usage:** Claude Opus 5.5. No `/usage` reading was taken at the start or end. The session filled its context and was summarized once, so it was a large session.
+
+- **Built:** eight drafts, all checked. None is listed as published or uploaded.
+
+  | Year | File in `data/products/` | sha256 | Rows | Operating surplus, $ | Rules sheet | Changes items |
+  |---|---|---|---:|---:|---|---:|
+  | 2019 | `2019.pro-forma-normalized-statement.revision-2.ods` | `0358015062a74f30588e4dcd50573239511aefe7d78cc1b65f359ee4ba7de3f5` | 19,434 | 1,691,886,611.49 | yes (also in rev. 1) | 7 |
+  | 2020 | `2020.pro-forma-normalized-statement.revision-2.ods` | `64c72107d3dbcc70ff3d9cbe16adf21a7d5f2e7ba9567016e44e0749cb8195d3` | 17,788 | 1,821,276,042.69 | yes (also in rev. 1) | 7 |
+  | 2021 | `2021.pro-forma-normalized-statement.revision-2.ods` | `0f8eaa6d0ecd7e21dafa1f8d75a3f297a370864b78026be54afc8b9bd43a54fd` | 17,133 | 1,953,456,641.56 | yes (also in rev. 1) | 8 |
+  | 2022 | `2022.pro-forma-normalized-statement.revision-2.ods` | `da1107a26ce319fd5f99dbe703afad3f1fa13fe3ab9bf03c072d4fdef079dc4f` | 19,724 | 2,007,610,831.70 | yes (also in rev. 1) | 13 |
+  | 2023 | `2023.pro-forma-normalized-statement.revision-2.ods` | `c306317ba436d1cfef6ed08ae8a1e06d32371a7154d81d28bf6d5e1f88e30ce2` | 20,137 | 2,123,228,483.02 | yes, new | 13 |
+  | 2024 | `2024.pro-forma-normalized-statement.revision-2.ods` | `ec69f66dfe84201ddbefb9e1a605800703a767fa3d0c780632cc43c54fdb3bbe` | 18,595 | 1,638,901,426.54 | yes, new | 11 |
+  | 2025 | `2025.pro-forma-normalized-statement.revision-2.ods` | `029af338bff9db5bd122399d579377bda5c768a4afe1df1c407630d4dbfaa9d2` | 20,562 | 1,817,218,349.76 | yes, new | 15 |
+  | 2026 | `2026.pro-forma-normalized-statement.revision-3.ods` | `aa98f695337812d31cd9e840b4b9583da7576ea47747d7ac4dc97085b92131cf` | 18,044 | 1,249,120,858.94 | yes, new | 15 |
+
+  "Changes items" counts the bullets for the new revision, not counting the last one, which gives the number of figures moved (63 to 88 a year) and of rows with a different label, group or rule (26 to 41).
+  The surplus is the same as in each year's published revision.
+
+  **`scripts/export_products.py`**
+  1. **Stop 1:** the script stops when a year leaves out a code that its rows use, even if the year's own block has words for it.
+  2. **Stop 2:** the script stops when a year has its own step for part of a shared step and a code kept from that step has only the shared words. This is narrower than the brief; see "What the brief got wrong".
+  3. **The "Why" heading** on the Rules sheet is indented like its text.
+  4. **Rules sheets:** the script already built one for every year. 2023 to 2026 get one for the first time, because their published revisions came before it.
+  5. **Group totals to the cent:** `group_rows()` allows a difference of up to a cent from `expected_amount`, as `normalize_year.py` does. It was the only exact comparison of `output/` amounts with the mappings. The script's other checks against `output/` already had a tolerance.
+  6. **Shared figure sets:** `check_words()` now treats a shared block whose name ends in `_FIGURES` (such as `CURRENT_FIGURES`) as a figure set. Before, it read the figure definitions as text and stopped on them.
+  7. **A "dollars" figure kind** gives amounts to the cent, and whole amounts without cents (for example "$969,110").
+  8. **Changes texts** can contain figures.
+  9. **The Statement's source line** now says "These are approved budget amounts, not actual results."
+
+  **`scripts/product_notes.py`**
+  - **New codes:** words for C34, E17 and C35 in every year, and for C28, C29 and E14 in 2022 to 2026.
+  - **Planning Act money:** shared words for C19 and R20.
+  - **Corporate fees:** the note on fees in the corporate accounts for 2021 to 2024, with the row and the source of the parking tag figure (2023: budget book, PDF p. 103; 2022: Briefing Note 5, PDF p. 2; 2021: Briefing Note 2, PDF p. 2). 2019 and 2020 already had it. 2025 and 2026 say that the fees can't be explained as parking tags.
+  - **To capital:** the backward note in 2022 to 2026.
+  - **The larger Exhibition Place pair:** disclosed as unexplained in 2022 and 2023, the two years whose sheets mention it.
+  - **Agreed terms and cbrief-010 wording.**
+  - **Open items:**
+    - A new item, "Money from City agencies and boards" (helper `boards()`). It replaces each year's old item on money from boards or "Cont - Local Boards", and the CreateTO item.
+    - "Payments labelled from and to 'current'" in 2022 and 2023 (helper `from_current()`). It states facts only.
+    - The 2019 to 2023 items on Exhibition Place's "municipal" grant are gone, because C34 now takes the grant out.
+    - In 2019 and 2020, "Other revenue in Capital & Corporate Financing" is down to two rows, because its boards row is now C35.
+  - **Offsets:** the shared note on the Statement adds the C35 amount.
+  - **Changes lists:** each year has its own.
+    - New shared items: `CHANGE_GRANT_ITEM`, and `CHANGE_GRANT_R18` for 2019 and 2020 (below).
+    - `WORDING_ONLY` goes to 2025 and 2026 in full. 2022, 2023 and 2024 get items 5 (the 'Debt Charges' naming) and 6 (the Open items layout).
+
+- **Check results:** all pass.
+  - **The script's own comparison:** every year's rows and totals match `output/` (counts in the table above; 224 to 259 totals a year).
+  - **Throwaway check** (`verify.py`, reading the cell values of each .ods), every year:
+    - Every Rows-sheet row matches `output/{year}.normalized-budget.csv` in amount, counted-as type, statement line, change rule and group rule.
+    - Revenues, expenses, surplus and balance from the Rows sheet match `output/{year}.statement.csv`. The balance is 0.00, 0.00, 0.00, 0.12, −0.03, −0.41, 0.13 and −0.24 for 2019 to 2026, as in `output/`.
+    - The Statement sheet's lines match `output/{year}.statement.csv`, 23 to 25 a year. The Balance line is left out of this check because it is rounded to thousands by design; its cents are in its note.
+    - On the Rules sheet, every code's rows and dollars (62 to 71 codes a year) add up from the Rows sheet. No code on the Rows sheet is missing from the Rules sheet.
+  - **Rows compared with the published revision:**
+    - Every row that changed is a C35, C34, C28 or C29 row. No City label or amount changed.
+    - C35 rows move from revenue to Offsets: 22 to 34 rows a year, $29.0M to $36.0M.
+    - The C34 row moves from All other revenue to Outsourcing (E17), at −$969,110.
+    - In 2022 to 2026, C28 and C29 rows move to Internal charges (E14). In 2022, 7 C29 rows come from Grants (E08).
+  - **Text compared with the published revision:** every sheet of every year was compared line by line. Every difference is either on that year's Changes sheet or follows from an item on it:
+    - totals, shares and counts;
+    - the new step lines on From City to normalized;
+    - the Internal charges line in 2022 to 2026, which replaces the sentence "Charges between City divisions aren't shown";
+    - the C&CF item in 2019 and 2020;
+    - where the page breaks fall on Open items.
+  - **Gaps found by that comparison:**
+    - **R18 in 2019 and 2020:** its reason still said "one row is probably the City's own money (see Open items)". That row was the Exhibition Place grant, so the sentence was out of date. I removed it, and the 2019 and 2020 Changes sheets now say so.
+    - **2022 Changes list:** it was missing the 'Debt Charges' naming and the Open items layout. 2022 revision 1 was built at 09:09, before the page-break code came in at 13:38 (commit 4eadf22). Both items are now on the list.
+    - I rebuilt 2019, 2020 and 2022 after these fixes and checked them again.
+  - **The Open items layout:** revision 1 of 2022, 2023 and 2024 has no page breaks on Open items, and its column D heading has the old style. Revision 2 has both. 2019 to 2021 already had them.
+  - **Break tests**, on copies of the notes (nothing written):
+    - *Stop 1:* 2020 with J03 added to its left-out codes: "STOPPED, nothing written: the 2020 notes leave out codes that its rows use: ['J03']".
+    - *Stop 2:* 2019 without its own J03 words: "STOPPED, nothing written: the 2019 notes have their own step for part of "Add the surpluses of Water, Waste and Parking", so these codes need words of their own too: ['J03']".
+    - *Controls:* 2019 and 2020 unchanged both run without a stop.
+  - **`check_words()` and the year checks** pass for all eight years.
+  - **Google's rounding:** this could only be tested on a file already in Google, so I used Google's .ods download of 2022 revision 1.
+    - Compared with our file, 71 cells are off by half a cent or more: 46 on By City category and 25 on Rules, at most $1.10.
+    - All of them are formula cells. Typed numbers come through exact.
+    - The errors don't fit a simple rounding to 10 digits, so I can't predict them cell by cell.
+    - Opening Google's .xlsx download in LibreOffice doesn't recalculate it. Excel probably does (the file has an empty calculation setting), but that wasn't tested.
+    - The drafts have the same kind of cells: dollar totals of $100M or more in By City category columns C to F, and Rules column E with its totals. Our own .ods files are exact.
+    - I found no formula that Google is sure to download exactly. See "Decisions".
+  - **What the planner should check after uploading:**
+    - In each Google Sheet, download it as .xlsx and as .ods.
+    - Compare By City category columns C to F, and Rules column E (Dollars, including "Total, change rules" and the group-rule total), with our .ods.
+    - The Statement, From City to normalized, Inside each group and Open items sheets are in millions, so they aren't affected.
+
 - **What the brief got wrong:**
+  - **Stop 2, as worded,** would stop every year. C14 and C15 (also C16 in 2026) have shared words but no shared step, so every year "falls back on the shared words" for them. Those words are true for every year.
+
+    | Years | Codes that would stop the build |
+    |---|---|
+    | 2019–2022 | C15 |
+    | 2023–2025 | C14, C15 |
+    | 2026 | C14, C15, C16 |
+
+    The stop I built covers the case the cbrief-029 break test found: a year with its own step for part of a shared step.
+  - **"Nothing else that moved":** pbrief-009's list leaves out two results of its own changes.
+    - Once C34 takes the Exhibition Place grant out, its open item goes, and so does the mention of it in R18 in 2019 and 2020. The Changes sheets list both.
+    - The Internal charges line in 2022 to 2026 replaces the sentence on charges between divisions. That is part of the "current" item.
+  - **The agenda's "off by up to $1"** for Google's downloads is right for 2022: the largest error is $1.10.
+
 - **Left out, and why:**
+  - I didn't upload anything or list anything as published. That needs approval.
+  - I didn't test Excel's recalculation on opening, because it can't be run here.
+  - **The E02 group name,** "Recoveries, supplier discounts, and fees and sundry revenue listed among corporate expenses", doesn't mention the C35 money that is now in the group. The Statement's Offsets note, the step on From City to normalized and the Rules sheet all explain it. The name comes from the approved groups, so I left it.
+
 - **Decisions still needed from Henrik:**
+  1. **Google's downloads.** The options:
+     - (A) Keep the formulas, and add a line to By City category and Rules: amounts over $100 million may be off by a few dollars in downloads from Google Sheets, and the .ods file in the Products folder is exact.
+     - (B) Write the large dollar totals as typed values, with a formula next to each that checks it against the rows. Google exports typed values exactly, but the totals would no longer be formulas, as CLAUDE.md says they are.
+     - (C) Show the totals as text with `TEXT()`. They would be exact, but they would no longer be numbers.
+
+     I recommend (A). Either (A) or (B) means rebuilding the drafts before the review.
+  2. **Stop 2:** keep the narrower stop, as built? I recommend yes.
+  3. **The E02 name:** add "and money from City agencies and boards"? That is a mapping change. It's small, so it can wait for the next update.
+
 - **What the skill should learn:**
+  - **Compare against the published revision, sheet by sheet, before the Changes list is final.** Compare the layout as well as the text: page breaks and heading styles. To find which revisions predate a layout change, compare each revision's build time with the commit that changed the code (`git log -L`).
+  - **When a rule takes a row out, search all the year's words for it,** not just its open item: the reasons for group rules, the step reasons and the notes. Search for the row number and for phrases such as "one row".
+  - **Don't pair up amounts that are only nearly equal.** A draft explained the 2022 "current" payments as debt payments because two programs paid about the same amount, but the amounts don't match ($1.65M against $1.48M). State what the rows show.
+  - **A shared set of figures goes in a block whose name ends in `_FIGURES`,** so that the word check knows it holds figures.
+  - **When a stop is built to catch one failure, run it against every year before tightening it,** to see what else it would catch.
 
 ## Review
 

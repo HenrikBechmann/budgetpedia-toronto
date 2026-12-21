@@ -4,9 +4,9 @@ This page takes the budget that the City of Toronto approved for 2024 and sets i
 
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
-- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. A separate Claude session reviewed it as it was in revision 1, but no separate person has. The changes since revision 1 haven't been reviewed yet. See [who has checked it](#who-has-checked-it).
+- **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Separate Claude sessions reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
-- **There is a formatted spreadsheet of this statement,** revision 1, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) or download as an [.ods file](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view). It has the statement, every change and every row. Revision 1 doesn't have the [changes since revision 1](#changes-since-revision-1). Revision 2, which has them, is coming.
+- **There is a formatted spreadsheet of this statement,** revision 2, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1MbT4PqhjFxq8GoWnb8Ex6tVH55eCG1aqXoacN6xPByE/edit) or download as an [.ods file](https://drive.google.com/file/d/1kzLoA1tVGvKJWSgVaM2lgmAjJ12oYedA/view). It has the statement, every change and every row, and a list of the rules we applied. Revision 1 is an earlier version, still available as a [Google Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) or an [.ods file](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view). It doesn't have the [changes since revision 1](#changes-since-revision-1).
 - **The dollars are nominal.** They are 2024 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
 
@@ -23,6 +23,7 @@ These changes were made on 2026-12-20, in all eight years from 2019 to 2026. Non
   - "Treats savings as spending" is now "treats savings as expenses", because the figures are budgets, not spending.
 - **Toronto Water and Solid Waste:** the page now says that before 2022 the City labelled the money they put aside for capital as contributions to reserves. See [money moved between the City's own accounts](#money-moved-between-the-citys-own-accounts).
 - **Exhibition Place's other matching pair,** $3,575,943 on each side, still stays as the City lists it, and nothing explains it. See [weak points](#weak-points).
+- **The spreadsheet:** its Changes sheet lists the same changes, and also the changes to the spreadsheet's own layout and wording.
 
 Every figure on this page that depends on total revenues or expenses has been updated: the statement, the shares, the tables of offsets and of the steps from the City's totals to ours, and the what-ifs.
 
@@ -663,7 +664,9 @@ We left all of this in the transfers. If some of it is from outside, revenues an
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2024. The method is the one used for the [2026](2026-budget-restated.md) and [2025](2025-budget-restated.md) statements.
 
-**The changes since revision 1 haven't been reviewed yet.** Another Claude session made them on 2026-12-20, following Henrik Bechmann's decisions of the same day, and checked this page again with the same script. A separate Claude session will review them, with the changes to the other seven years. Until then, the reviews described below cover revision 1 only.
+**A separate Claude session reviewed the changes since revision 1,** on 2026-12-20, together with the changes to the other seven years. Another session had made them the same day, following Henrik Bechmann's decisions. The review worked out every total again from the City's detailed budget, and all of them matched, on this page's statement and in revision 2 of the spreadsheet. It found one problem on this page: a sentence near the top, on all eight pages, said that every change lowers revenues and expenses, though the changes in wording don't. We corrected it after the review, on the same day, so no session has reviewed that correction.
+
+The reviews described below came before these changes.
 
 **Claude's own checks, on 2026-12-19:**
 

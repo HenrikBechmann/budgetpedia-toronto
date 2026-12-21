@@ -5,9 +5,9 @@ Turns the City of Toronto's published budget files (2019–2026) into one consis
 - **Main objective:** develop reusable skills for processing the City's budget spreadsheets. The first one corrects and extends a single year's spreadsheet.
 - **First dataset:** a reproducible pipeline from the 8 yearly operating budget workbooks to a single 2019–2026 dataset, with name mappings and checks.
 - **Later:** a dashboard for exploring the data, in this same repository.
-- **Web site:** a first page with links to the published statements is in `web/`, on Firebase Hosting (project `budgetpedia-ca`). Deploy from `web/` with `firebase deploy --only hosting --project budgetpedia-ca`, after Henrik has approved the change.
+- **Web site:** a first page, with a chart and links to the published statements, is in `web/`, on Firebase Hosting (project `budgetpedia-ca`). Deploy from `web/` with `firebase deploy --only hosting --project budgetpedia-ca`, after Henrik has approved the change.
 - **Audience:** journalists and advocates first. They need figures they can trace, cite and download. Eventually the general public, who will also need plain language and explanations.
-- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2019 to 2026 are normalized in `output/`, each with a page in `docs/`. 2024 was built by cbrief-011 and reviewed (2026-12-19). Its spreadsheet is published. 2023 was built by cbrief-018 and reviewed (2026-12-19). Its spreadsheet is published. 2022 was built by cbrief-021 and reviewed (2026-12-20). Its spreadsheet is published. 2021 was built by cbrief-024 and reviewed (2026-12-20). Its spreadsheet is published. 2020 was built by cbrief-026 and reviewed (2026-12-20). Its spreadsheet is published. 2019 was built by cbrief-028 and reviewed (2026-12-20). Its spreadsheet is published. Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-029. The spreadsheets published so far are 2026 revisions 1 and 2, 2025 revision 1, 2024 revision 1, 2023 revision 1, 2022 revision 1, 2021 revision 1, 2020 revision 1 and 2019 revision 1. The `prepare-budget-year` skill was written from 2026, then used on 2025, 2024, 2023, 2022, 2021, 2020 and 2019, and corrected after each.
+- **Status:** the workbooks are exported to yearly CSVs in `working/`. 2019 to 2026 are normalized in `output/`, each with a page in `docs/`. 2024 was built by cbrief-011 and reviewed (2026-12-19). Its spreadsheet is published. 2023 was built by cbrief-018 and reviewed (2026-12-19). Its spreadsheet is published. 2022 was built by cbrief-021 and reviewed (2026-12-20). Its spreadsheet is published. 2021 was built by cbrief-024 and reviewed (2026-12-20). Its spreadsheet is published. 2020 was built by cbrief-026 and reviewed (2026-12-20). Its spreadsheet is published. 2019 was built by cbrief-028 and reviewed (2026-12-20). Its spreadsheet is published. All eight years were updated together by cbrief-031 to cbrief-033, and reviewed (2026-12-20). Separate Claude sessions, not a separate person, reviewed the work from cbrief-001 to cbrief-033. The latest published spreadsheets are 2026 revision 3, and revision 2 of every year from 2019 to 2025. The earlier revisions stay public too. The `prepare-budget-year` skill was written from 2026, then used on 2025, 2024, 2023, 2022, 2021, 2020 and 2019, and corrected after each.
 
 Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. Where that note differs from this file, follow this file.
 
@@ -63,7 +63,7 @@ Each restated year gets a page in `docs/`, such as `docs/2026-budget-restated.md
 |---|---|---|
 | `data/` | The City's original files | Nobody |
 | `data/summaries/` | Summary tables copied from the budget books (2026 so far): net, expenditures and revenues, in thousands of dollars | `scripts/export_summaries.py` only |
-| `data/products/` | Formatted spreadsheets for people to read (2020 to 2026 so far), in OpenDocument format (.ods). Totals are formulas over the rows, checked against `output/`. Each published revision keeps its own file, and `revisions.csv` lists them with their checksums. Never change, move or rename a listed file. The words are in `scripts/product_notes.py`, one block per year | `scripts/export_products.py` only |
+| `data/products/` | Formatted spreadsheets for people to read (2019 to 2026), in OpenDocument format (.ods). Totals are formulas over the rows, checked against `output/`. Each published revision keeps its own file, and `revisions.csv` lists them with their checksums. Never change, move or rename a listed file. The words are in `scripts/product_notes.py`, one block per year | `scripts/export_products.py` only |
 | `data/summaries/{year}.staff-positions.csv` | Staff positions by program, 2019–2026, split into operating and capital where the City gives the split. One row for each sentence about positions, with the City's words and PDF page, compared with the budget book's table. Add up only the `total` and `book only` rows. 2023 is staff's recommended figures, not Council's. Nothing uses these yet | `scripts/export_staff_positions.py` only |
 | `data/summaries/toronto.*.csv` | Toronto's yearly price index (1971–2025) and population (1976–2025), taken from Statistics Canada's tables in `data/statscan/`. The price index is for the metropolitan area, because there is none for the City alone. The population is the City's own | `scripts/export_statscan.py` only |
 | `working/` | One CSV per year: rows and labels exactly as published, plus year, source file, sheet and row number | `scripts/export_working.py` only |
@@ -154,6 +154,9 @@ python3 -m venv .venv
 # When the year's files in output/ change, list the change in scripts/product_notes.py and run it again.
 # It never writes over a published revision.
 .venv/bin/python scripts/export_products.py 2026
+
+# Redraw the front page's chart, and write its figures, in web/public/. It doesn't deploy the page.
+.venv/bin/python scripts/export_chart.py
 
 # After the file has been reviewed and shared, list it as published. Don't rebuild in between.
 # Take the sha256 from the review. Any other file is refused.

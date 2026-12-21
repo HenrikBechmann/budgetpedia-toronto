@@ -4,97 +4,34 @@ What the daily planner session works from: open questions, what comes next, and 
 
 Last updated: 2026-12-20
 
-## Carryforward from Saturday, December 19, 2026
+## Carryforward from Sunday, December 20, 2026
 
-For the next planner session, which should have a name that starts with "Budgetpedia Agenda". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below.
+For the next planner session, which should have a name that starts with "Budgetpedia Agenda". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below. The settled items of December 19 and 20 are in this file's git history, and in the briefs.
 
-**Where things stand**
+**Where things stand.** The update of all years is done and published (2026-12-20). All eight years have the same rules, output, page and spreadsheet form, and one joint review passed them (in [cbrief-033](cbrief-033-update-pages.md)). The latest revisions are 2026 revision 3, and revision 2 of 2019 to 2025. budgetpedia.ca links to them and has the inflation-adjusted chart.
 
-| Year | Output and page | Spreadsheet |
-|---|---|---|
-| 2026 | Reviewed | Revisions 1 and 2 published |
-| 2025 | Reviewed | Revision 1 published |
-| 2024 | Reviewed | Revision 1 published |
-| 2023 | Reviewed | Revision 1 published |
-| 2022 | Reviewed 2026-12-20 ([cbrief-021](cbrief-021-restate-2022.md)). Follow-ups made and reviewed in [cbrief-022](cbrief-022-spreadsheet-2022.md) | Revision 1 published |
-| 2021 | Mappings approved 2026-12-20 ([pbrief-006](pbrief-006-plan-2021.md)). Output and page built and reviewed the same day ([cbrief-024](cbrief-024-restate-2021.md)) | Revision 1 published ([cbrief-025](cbrief-025-spreadsheet-2021.md)) |
-| 2020 | Mappings approved 2026-12-20 ([pbrief-007](pbrief-007-plan-2020.md)). Output and page built and reviewed the same day ([cbrief-026](cbrief-026-restate-2020.md)). Follow-ups made and reviewed in [cbrief-027](cbrief-027-spreadsheet-2020.md) | Revision 1 published |
-| 2019 | Mappings approved 2026-12-20 ([pbrief-008](pbrief-008-plan-2019.md)). Output and page built and reviewed the same day ([cbrief-028](cbrief-028-restate-2019.md)). The two sentences that the review found were corrected (Henrik's approval) | Revision 1 published ([cbrief-029](cbrief-029-spreadsheet-2019.md)), after the review's three corrections |
+**Next, in the order agreed below:** the combined table of all the years. Before planning it, settle the terms with Henrik (question 4).
 
-**Decided (pbrief-009):** Henrik approved all seven questions on 2026-12-20 (see its Approval section), with the briefs run in pairs to finish the same evening. Queued: [cbrief-030](cbrief-030-update-tools.md) (the page checker skips secure.toronto.ca) alongside [cbrief-031](cbrief-031-update-mappings-output.md) (mappings and output, rounded to the cent). Then [cbrief-032](cbrief-032-update-spreadsheets.md) (scripts and spreadsheets) alongside [cbrief-033](cbrief-033-update-pages.md) (the pages). Then one review of all four, as planned in cbrief-033. Then the planner publishes the eight new revisions and updates the front page, with Henrik's approval. When the links to the new revisions go on the pages, take out "is coming", and add a line to each page's change list saying that the spreadsheet's Changes sheet also lists changes to the spreadsheet's own layout and wording (Henrik, 2026-12-20, cbrief-033's question).
+**A question for Henrik: one more sentence next to the chart?** Henrik asked how the normalized budget treats the special levies. They count as property tax, and the contribution to reserves that matches them is a transfer (C04). So they're part of the normalized revenues, and raise the operating surplus by their full amount: $84.6 million of $1,691.9 million in 2019, and $458.8 million of $1,249.1 million in 2026. Claude suggested adding this to the note on special levies: "The normalized revenues and surplus include them too."
 
-**A chart on the front page** (Henrik, 2026-12-20), after the new revisions are published. Directly under budgetpedia.ca's main heading, a line chart "(inflation adjusted)", 2019 to 2026, in 2026 dollars: the City's gross operating budget as published, the normalized revenues, and the normalized operating surplus. Toronto price index from `data/summaries/`; 2026 estimated at 2% (the Bank of Canada's target), said in the note, and redrawn when Statistics Canada publishes 2026 in January. The City's figure is the detailed budget adjusted so that it balances (Henrik, 2026-12-20): 2019 to 2021 balance as published; for 2022 to 2026 add the added rows J01, J02 and J03 (Toronto Water's and Solid Waste's money for capital, and the Parking Authority's surplus), which the City's files leave out but imply. It then equals the published revenues: $13,553.6M, 13,672.5, 14,205.1, 15,228.4, 16,468.0, 17,474.3, 19,273.6 and 19,322.5 (2019 to 2026, before inflation). The note says so. A second note, next to the chart, is about the special levies (Henrik, 2026-12-20): the City's line is higher than the budget books' totals, by $84.6 million in 2019 rising to $458.8 million in 2026, and most of the difference is the special levies, property taxes that Council sets aside for capital (in 2019, the City Building Fund and the Scarborough subway). The detailed budgets include them and the books' totals leave them out. The Toronto Atmospheric Fund adds $5.6 to $9.4 million a year from 2020 to 2023. Amounts and pages are in `notes/known-data-problems.md`; check each figure against it before publishing. The City's 2026 figure stays as published, with a note about its dip (Henrik, 2026-12-20): until 2025 the City listed money recovered from the capital budget as revenue ($308.6M in 2025), and in 2026 it subtracts it from expenses instead ($337.5M). With the 2026 amount added back, the City's line is flat from 2025 to 2026. The normalized lines treat this money as a reduction of expenses in every year. A draft of the chart and the page is made, in the planner session's scratch folder (`chart/chart.py`, `chart/page.py`). Rerun it after the review, and move the scripts into `scripts/` when the page is approved. A CSV of the plotted figures. Made with Altair. Henrik sees it before it's deployed.
+**In January: redraw the chart** when Statistics Canada publishes the 2026 price index. `scripts/export_chart.py` stops until its 2% estimate is taken out, there and in the note on inflation. The words next to the chart are in that script, and Henrik approves changes to them. The chart's figures and the reasons for them:
 
-**Decided (cbrief-029 review)** (Henrik, 2026-12-20). The list of restricted reserve funds has ten, with Kids @ Computers ($1.5M) and Social Housing Federal at $2.8M, $85.9M in all, and uses the 2019 name National Child Benefit Support. The C01 reason in `mappings/2019.classification.csv` says the same. The internal-charges note no longer cites p. 136 for more than it says, and the Green Lane note gives the $1.9M effect if the pair comes out. A cell comparison with the reviewed draft showed only those notes and the time changed. Published as 2019 revision 1, sha256 a91ab695…
+- The City's budget is the detailed budget adjusted so that it balances (Henrik): 2019 to 2021 balance as published. For 2022 to 2026, J01 to J03 supply what the City's files leave out but imply, which gives the published revenue total.
+- The City's 2026 figure stays as published, with the note about its dip (Henrik).
 
-**Decided (cbrief-028, question 1):** the C01 reason now says "Parks 1,950", not "Parks 1,458" (Henrik, 2026-12-20). Only the text changed, in `mappings/2019.classification.csv` and `output/2019.reconciliation.csv`.
+**Small follow-ups from the joint review,** for the next brief that touches these files:
 
-**Decided for 2020** (Henrik, 2026-12-20). All six questions are settled as recommended, in the Approval section of [pbrief-007](pbrief-007-plan-2020.md). The operating surplus is $1,821,276,042.69. The approved mappings and the expected totals are in `mappings/`.
+- `ai-scripts/check_page.py` has two gaps, which no page uses today. It follows a redirect without testing the new address, so it could request secure.toronto.ca. It also doesn't recognize that host name with a dot at the end.
+- Four small wording points on the pages (follow-up 5).
+- For the skill: after a total moves, list every figure on the page that is about the size of a total, and account for each one. Searching only for the old totals misses the what-ifs.
+- The corrections to the pages after the review (four what-ifs and one sentence) haven't been reviewed. The pages say so.
 
-**Decided for 2021: row 4951** (Henrik, 2026-12-20). The $5,000,000 of `Sundry Revenue` in Non-Program Expenditures keeps lowering expenses (rule C22). It may be the reserve draw that Council approved for the vacant home tax (2021.EX21.2, PDF p. 26), but nothing ties the two together. The page already says so. If it is that draw, the surplus is $5.0 million (0.3%) lower.
+**Tools still missing:**
 
-**Left over from [cbrief-024](cbrief-024-restate-2021.md):** `scripts/export_summaries.py` can't read the 2021 budget book's table headings yet. Henrik clicked the page's link to agenda item 2021.EX21.2 on 2026-12-20, and it opens the right item.
+- `scripts/export_summaries.py` can't read the 2021 budget book's table headings yet (cbrief-024).
+- A small tool for `ai-scripts/` to render PDF pages as images without poppler, when a brief next needs page images (cbrief-029).
 
-**Rows labelled "from current" and "to current"** (Henrik, 2026-12-20). Contribution from current is an internal transfer to capital: 2021 row 217. The other rows with these labels are City programs paying each other, so they are inter-divisional charges and recoveries. The 2021 mappings have both. The evidence is in [pbrief-006](pbrief-006-plan-2021.md), question 9.
-
-- *2022 to 2026:* make the same change in the update of all years, in the mappings, outputs, pages and spreadsheets. The surplus of each year stays the same. The internal charges line, zero now, becomes +$1,480,342.72 in 2022 without row 18255, or +$2,834.52 with it, −$168,900.15 in 2023, −$721,019.00 in 2024, and −$256,080 in 2025 and 2026.
-- *To ask then:* 2022 row 18255 ($1,477,508.20) is in the same program as 2021 row 217. It nearly balances the other 2022 rows, so it looks like an internal recovery and not a transfer to capital.
-- *2019:* use the decision when planning it, as 2020 did.
-
-**Left over from the review of [cbrief-022](cbrief-022-spreadsheet-2022.md)** (its follow-ups 2 to 4), mostly settled:
-
-- The script now names the City's row labelled "Debt Charges", and the two layout points on the Open items sheet are fixed (cbrief-025). The published years get both in the update of all years, and their Changes sheets must list them. The lines are in `WORDING_ONLY`, so the new lists for 2022 to 2024 should include those two. Fix the "Why" heading on the Rules sheet then too: it sits slightly left of its text. Also make the script stop when a year leaves out a code that its rows use, even if the year's own block has words for it (cbrief-027 review, follow-up 2). And make it stop when a year with its own step for a code has no words of its own for it, instead of falling back on the shared words: in cbrief-029's break tests, 2019 without its J03 words got the shared ones, which say that the City's file leaves the Parking Authority's surplus out. That's false for 2019.
-- The Report's two lessons for the skill, and the review's one, are in [cbrief-023](cbrief-023-page-check-tool.md).
-
-**Google's downloads round some figures** (found 2026-12-20). On screen, the Google Sheets for 2022 and 2023 show every figure to the cent. If a reader downloads one from Google as .xlsx or .ods, large amounts on "By City category" and "Rules" are rounded to 10 digits, so some totals are off by up to $1. Our own .ods files are exact. The other years weren't checked. In the update of all years, see whether another formula avoids it.
-
-**The unexplained corporate fees are disclosed** (agreed, Henrik, 2026-12-20). Each year from 2022 to 2026 has a row of $20.4 to $31.6 million in Non-Program Revenues, labelled only as fees and service charges. The five pages now say so, and so does the 2022 spreadsheet. The other years' spreadsheets get the note when all the years are updated together.
-
-**Decided for 2022** (Henrik, 2026-12-20). Row 5167, $95.1 million of unexplained `Other Services`, stays in Outsourcing and is disclosed. The page cites the approved budget notes. One brief covers the follow-ups and the spreadsheet. The review's two small points about `scripts/normalize_year.py` (follow-up 4 in [cbrief-021](cbrief-021-restate-2022.md)) wait for the next brief that changes that script, probably the 2021 coding brief.
-
-**Approved budget notes for 2022** (collected 2026-12-20). `data/budget notes/` now has the approved versions of the six 2022 program notes, next to the staff versions. Operating totals are the same for five. Shelter's approved budget is $1,252.753 million gross, and staff recommended $1,252.569 million (PDF p. 11 in both). The 2022 review confirmed that the page can cite the approved versions. Their addresses are `https://www.toronto.ca/wp-content/uploads/2022/04/` and then the part of the file name that starts with the code, such as `964a-Exhibition-Place-Budget-Note.pdf` (all six checked 2026-12-20).
-
-**Decided for 2021** (Henrik, 2026-12-20). All eight questions are settled, in the Approval section of [pbrief-006](pbrief-006-plan-2021.md). For planning 2020 and 2019: both years label the Toronto Water and Solid Waste contributions as going to reserves, like 2021 (Toronto Water rows 18635, $867.5 million in 2019, and 15976, $921.2 million in 2020, and several Solid Waste rows).
-
-**Documents for 2020 and 2021** (collected 2026-12-20). 64 files for 2020 and 67 for 2021 are in `data/budget notes/`, and in `data/MANIFEST.sha256`. For whoever plans these years:
-
-- There are 57 program budget notes for each year, posted in April after Council's approval. They come from the City's pages for the 2020 and 2021 budgets. Those for 2021 all say "approved" above the recommendations. For 2020, 55 say "approved" or "adopted". Solid Waste still says what staff recommend (PDF p. 6), and Toronto Community Housing has no recommendations page.
-- Some of the approved notes still have staff's wording in their tables. Check each figure's heading before quoting it as approved.
-- The other files come from the Budget Committee's and Council's agendas: the staff reports with their appendices, briefing notes, reserve forecasts, and Council's February 2021 reports on the land transfer tax and the debt limit. The figures in the staff reports, appendices and forecasts are what staff recommended.
-- Debt principal repaid: $402 million in 2020 (2020 report, PDF p. 81) and $471 million in 2021 (2021 report, PDF p. 26). The year before, the reports listed $469 million due in 2020 (2019 report, PDF p. 64) and $536 million due in 2021 (2020 report, PDF p. 81). 2019 has the same kind of gap, so look for one explanation.
-- Corporate reserve draws: for 2021, Appendix 3 of the staff report (`backgroundfile-163792`, PDF p. 11) lists them. For 2020, start with briefing note 34 and its appendix.
-- No briefing note on parking tags was found for 2020.
-
-**Documents for 2019** (collected 2026-12-20). 32 budget documents are in `data/budget notes/`, and the 2019 and 2018 annual financial reports are in `data/financial reports/`. They are in `data/MANIFEST.sha256`. For whoever plans 2019:
-
-- The 2019 report's file name says "Final Draft", but it has the auditor's signed report of December 16, 2020 (PDF p. 43), and the word "draft" isn't in its text.
-- Debt principal: the 2018 report lists $462 million due in 2019 (PDF p. 76). The 2019 report says $351 million was repaid (PDF p. 64). Find out why they differ before choosing one.
-- The budget notes and reserve forecast show what staff recommended. The Budget Committee's detailed schedules are later, but still not Council's final figures. The notes prepared for Council on March 7, 2019 list changes up to that point.
-- No list of corporate reserve draws like the one for 2022 to 2024 was found. The reserve forecast shows them account by account.
-- The $91.6 million labelled as a reserve fund draw in Non-Program Revenues (row 15951) equals the line for provincial gas tax in the detailed schedules (PDF p. 3).
-- The workbook's gross total, $13,553.6 million, agrees with the book's rounded $13,553 million (PDF p. 96).
-- Not downloaded: the notes for about 20 smaller programs. Their addresses are in the saved agenda item EX2.5.
-
-**The two Exhibition Place pairs.** Matching rows may count the same money on both sides. The surplus is the same either way. The figures by year are in [notes/known-data-problems.md](../notes/known-data-problems.md).
-
-- *The $969,110 pair: decided* (Henrik, 2026-12-20). Take it out of revenues and expenses in all eight years, in the update of all years. Until then it stays as published and disclosed. Rows, expense then revenue: 14698 and 14702 (2019), 3501 and 3507 (2020), 3431 and 3434 (2021), 3331 and 18548 (2022), 3616 and 3630 (2023), 3415 and 3419 (2024), 3853 and 3860 (2025), 3658 and 3664 (2026). The evidence is in the Report of [cbrief-026](cbrief-026-restate-2020.md): the 2020 budget note says that it's a City subsidy for the Royal Agricultural Winter Fair's rent (PDF p. 17).
-- *The larger pair* ($3,773,111 in 2023) is still to decide, for all years together.
-
-**Revenue from the City's own boards** (found by pbrief-008). `Cont - Local Boards` is counted as outside revenue, but the payers are probably the City's own boards: $27.7M in 2019, $29.0M in 2020, $30.1M in 2021, $26.7M in 2024, $27.3M in 2025 and $28.7M in 2026. 2022 and 2023 use other labels, so look for it there. Treating it as internal would lower revenues and expenses equally. Decide it in the update of all years (Henrik, 2026-12-20). Decide the `Trans Fr Parking` rows in programs at the same time (cbrief-028): in 2019, 8 rows come to $6.6M, besides the Parking Authority's $51.7M dividend in Non-Program Revenues (row 15959). With `Cont - Local Boards`, that is $34.3M in 2019.
-
-**The Toronto Hydro dividend on the 2021 and 2022 pages.** Both mention the dividend inside investment income, but not who we think pays it. Add that in the update of all years (cbrief-026 Review, follow-up 1).
-
-**`ai-scripts/check_page.py --web` and secure.toronto.ca.** In cbrief-028 it sent 4 requests to secure.toronto.ca (agenda items EX2.2 to EX2.5), which refused them (403). Make it skip that site and list those links as not checked.
-
-**A tool to render PDF pages as images without poppler** (suggested by cbrief-029). Small, for `ai-scripts/`, when a brief next needs page images.
-
-**"Developers" for Planning Act money** (cbrief-029 review, follow-up 4). The budget book says "Contributions from property owners" (2019 book, PDF p. 54). The shared words for C19 and R20 in `scripts/product_notes.py` and the 2019 page say "from developers". In the update of all years, say "Planning Act money from property owners (mostly developers)", or just "Planning Act money", in every year.
-
-**The 2019 page's 72% what-if** (cbrief-029 review, follow-up 5). "With 72%, the surplus is $1,787.5 million" works from the rounded share. When the page is next changed, work it out from the typed $462 million: $98.7 million lower, not $95.6 million.
-
-**Amounts with a fraction of a billionth in `output/`** (cbrief-028 review, follow-up 2). The City's workbook stores 2019 row 9107 as 21,525,851.509999998, so the 2019 balance is written as `-2E-9`. 2020 has the same kind of thing (`4E-9`). In the update of all years, round the amounts in `output/` to the cent, or say in `notes/known-data-problems.md` why they aren't.
-
-**Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. All are in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
+**Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. The Google Sheets and the .ods files are all in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
 
 | File | Google Sheet | Download | Henrik's post |
 |---|---|---|---|
@@ -107,6 +44,14 @@ For the next planner session, which should have a name that starts with "Budgetp
 | 2021 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1um2TisKeVjcoTNUE5NEfuUIlGs54utF1qa44w78jXic/edit) | [.ods](https://drive.google.com/file/d/1uZiv-Vrt9cO7TZ0zLYHy0ynjH0y-siyp/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54pc3g5vk2b) |
 | 2020 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1c9-mdBgI0EcMXdwZaIeiLbhXbCnIdfZHxhWnjreIZK0/edit) | [.ods](https://drive.google.com/file/d/18SLXZsFV550hvQh9eTohD_UWdrO2jMoF/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54snp7cgc2y) |
 | 2019 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1Qn6X_vjKb1RttSkGzWPsw_rAzjb-3RfGNgBn5IDM4ek/edit) | [.ods](https://drive.google.com/file/d/1_TjkTSMbQEYlb_Nu3Of9g1tvvAMudKqw/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n554f4rmjc2y) |
+| 2026 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/16YoocKl-wqNavWocLzqt6kX2w5wi1aBpmBHSp038Ozg/edit) | [.ods](https://drive.google.com/file/d/1857VpA_oKk0UVANn6Au_yrmtXfu_U8Xv/view) | |
+| 2025 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/12oiRBqjKt75xBuTQAz2rrDkWEqBtIlksKo2p0K3FNa8/edit) | [.ods](https://drive.google.com/file/d/1lpJ7Eqwj_x_iAICkULS36YiL0B4VXk_U/view) | |
+| 2024 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1MbT4PqhjFxq8GoWnb8Ex6tVH55eCG1aqXoacN6xPByE/edit) | [.ods](https://drive.google.com/file/d/1kzLoA1tVGvKJWSgVaM2lgmAjJ12oYedA/view) | |
+| 2023 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1Y1b5Zfqs-gsoRZSlHEdHdtcD0OJrwE4BoZkGMGwWIIs/edit) | [.ods](https://drive.google.com/file/d/1ytg9FJAAtnOHEa6z2ThhHH0ivnAb9nfi/view) | |
+| 2022 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1bRnxQAiaKT_iusvQfXcdPzvDgHOgcRSGTwzZ_cY2IPI/edit) | [.ods](https://drive.google.com/file/d/1odRp5G2fTY1RQXpqAoTjXPEs1e_oU_xw/view) | |
+| 2021 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1aC-ty3xZLehhGwOT_GsPsdSsf85sQ8ZO6ocOml1nwkk/edit) | [.ods](https://drive.google.com/file/d/15oUfpWyiDn7B13vDbDgXmfc8XaEYltjG/view) | |
+| 2020 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1kHJQXljifMN2GDPXUAL-jlHGtaqe02DmTC8qon-SXgI/edit) | [.ods](https://drive.google.com/file/d/1F_effzlX4wvKlUSAwv96OFkL-GYWs9hA/view) | |
+| 2019 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1bz4EQ5SiZhei6VoE8qwqAin1rQiG_815_FbZuQr7CL4/edit) | [.ods](https://drive.google.com/file/d/17pY29mhZwBv0WcLmnDNdxYL9-tPSVNLW/view) | |
 
 This repository is public too, and [linked from Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zzfubeqk2d).
 
@@ -119,8 +64,6 @@ This repository is public too, and [linked from Bluesky](https://bsky.app/profil
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, and say that it's a draft prepared with an AI assistant.
 - **Source files on Drive.** All 325 were there on 2026-12-20. Henrik uploads files over about 7 MB, which are too large for the planner's connection. Run `python3 ai-scripts/check_drive_sources.py` after saving a source file and at the close of the day. Henrik uploads new ones, or the planner does when Henrik asks. The explanation pages link to the City's copies. They could also link to ours, most usefully for the council agenda items.
 - **Staff positions.** [cbrief-015](cbrief-015-staff-position-notes.md) has five lessons to add when the skill covers them.
-- **A Rules sheet in the spreadsheets, starting with 2022** (Henrik, 2026-12-20). One list of every code in the Rows sheet's "Change rule" and "Group rule" columns: the code, its plain meaning, the reason, the rows and the dollars. Include D01, D02 and the added entries (J). Take the reasons from `mappings/`, and make the rows and dollars formulas over the Rows sheet. It's in [cbrief-022](cbrief-022-spreadsheet-2022.md). The published years get it in the update of all years.
-- **Spreadsheet wording.** The changes from [cbrief-010](cbrief-010-spreadsheet-checks.md) wait for the next revision of 2025 or 2026 that also changes figures.
 - **Usage.** Ask before larger work, because Workboxes shares the allowance. As a guide, cbrief-018 (a whole year's output and page) took 28 minutes of working time, 43 replies and about 105,000 output tokens. A small correction like cbrief-017 took 8 minutes and 18 replies.
 
 ## Scope for now
@@ -169,8 +112,8 @@ Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for d
 
 **The order** (Henrik, 2026-12-19):
 
-1. Yearly statements back to 2019. The documents for 2019 were collected on 2026-12-20.
-   - Then one update of every year to the latest form (agreed, Henrik, 2026-12-20). See "The update of all years" below.
+1. Yearly statements back to 2019. Done, 2026-12-20.
+   - Then one update of every year to the latest form. Done, 2026-12-20.
 2. A combined table of all the years, in nominal dollars.
 3. The same table adjusted for inflation, in 2026 dollars. The base year moves forward every year.
 4. A chart of table 3.
@@ -180,12 +123,7 @@ Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for d
 
 After that, something similar for the audited statements. The `statement_base` column is there to keep the two apart.
 
-**The update of all years** (agreed, Henrik, 2026-12-20). If 2019 isn't ready, go ahead with 2020 to 2026 (Henrik, 2026-12-20). When the yearly statements are done, bring every year's page and spreadsheet to the same form, as new revisions. The published files stay where they are. Until then, revise a published year only to correct something that matters under the stopping rule. Claude's suggested order:
-
-1. Settle what affects all years: the larger Exhibition Place pair, the terms, and any rule that a later year showed should change.
-2. Compare the rules across all years, and explain or remove each difference.
-3. Rebuild and review all the years together, with the Rules sheet and the waiting wording changes.
-4. Publish them together, then build the combined table from them.
+**The update of all years:** done and published, 2026-12-20 ([pbrief-009](pbrief-009-plan-update-all-years.md), and cbrief-030 to cbrief-033). The combined table is built from it.
 
 **A general version of the skill, to share** (agreed, Henrik, 2026-12-20). After the update of all years, plan a version of `prepare-budget-year` that other people can use, such as for another city's budget.
 
@@ -197,7 +135,7 @@ After that, something similar for the audited statements. The `statement_base` c
 
 **Trend analysis and the web site** (Henrik, 2026-12-20). Once the combined table is done, do some trend analysis before the dashboard. Henrik expects the dashboard to revive or replace budgetpedia.ca, hosted on Firebase, and prefers React, though that's open for discussion.
 
-- Trend charts (agreed, Henrik, 2026-12-20; to be revisited for the dashboard): use Altair, a Python chart package. It saves each chart as a Vega-Lite file, which a React page can also show. Install it when the combined table is ready. A trial install on 2026-12-20 found no conflict with the project's Python.
+- Trend charts (agreed, Henrik, 2026-12-20; to be revisited for the dashboard): use Altair, a Python chart package. It saves each chart as a Vega-Lite file, which a React page can also show. It's in `requirements.txt` since 2026-12-20, for the front page's chart. A trial install on 2026-12-20 found no conflict with the project's Python.
 - Dashboard (Claude's suggestion, not agreed yet): React and TypeScript, as a static site on Firebase Hosting. The scripts write small summary files for it, so it needs no database to start. Choose its chart package after the trend analysis shows which charts are useful.
 - The old site is retired (2026-12-20). Henrik deleted its DigitalOcean server, and the `tabs`, `pubs`, `prototype`, `org` and `db` addresses that pointed to it. The server no longer answers (checked 2026-12-20). A full copy, the snapshot `budgetpedia-ca-final-2026-12-20` (15.25 GB, $0.76 a month), is in Henrik's DigitalOcean account and can be turned back into a server. It should include the old databases, which nobody looked at. `org` was a 2017 blog that Henrik doesn't need. `tabs` was almost certainly an earlier name for `pubs`: the archived `pubs` README is titled "wwwtabs", and its home page is the same size as the one `tabs` served (2,530 bytes). An older snapshot from 2017 ($0.42 a month) is there too. The public files of the main site and `pubs` match Henrik's archived copy, and GitHub (`rafic20/budgetpedia-html`) has the latest `prototype`, except that its 11 PHP pages couldn't be compared.
 - The new site (Henrik, 2026-12-20): start completely fresh. Claude created an empty Firebase project, `budgetpedia-ca`, on Henrik's account that day. The old Firebase project isn't on that account. The newer prototype is saved beside the old one in Henrik's archive folder. `pubs` and `prototype` won't move to the new site: Henrik wants a clean Toronto dashboard for now, and may review that later. **The first page is live** at [budgetpedia-ca.web.app](https://budgetpedia-ca.web.app) (approved, Henrik, 2026-12-20), and its files are in `web/`. **[budgetpedia.ca](https://budgetpedia.ca) now shows it,** with a secure certificate (checked 2026-12-20). `www.budgetpedia.ca` was added in Firebase and at easyDNS on 2026-12-20, and its secure address redirects to `budgetpedia.ca` (checked 2026-12-20).

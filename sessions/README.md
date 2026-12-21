@@ -95,4 +95,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-030](cbrief-030-update-tools.md) | The page checker skips secure.toronto.ca | 2026-12-20, reviewed 2026-12-20 with follow-ups (in cbrief-033) |
 | [cbrief-031](cbrief-031-update-mappings-output.md) | The update of all years: mappings and output | 2026-12-20, reviewed 2026-12-20 (in cbrief-033) |
 | [cbrief-032](cbrief-032-update-spreadsheets.md) | The update of all years: scripts and spreadsheets | 2026-12-20, reviewed 2026-12-20 (in cbrief-033) |
-| [cbrief-033](cbrief-033-update-pages.md) | The update of all years: the pages, and the plan for the joint review | 2026-12-20, reviewed 2026-12-20 (page corrections needed before publishing) |
+| [cbrief-033](cbrief-033-update-pages.md) | The update of all years: the pages, and the plan for the joint review | 2026-12-20, reviewed 2026-12-20 (page corrections made and published the same day) |

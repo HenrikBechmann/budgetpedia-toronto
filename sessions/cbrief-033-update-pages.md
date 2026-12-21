@@ -131,10 +131,81 @@ One fresh session reviews cbrief-030 to cbrief-033 together, after all four are 
 
 ## Review
 
-_(added by a fresh session: the review of cbrief-030 to cbrief-033)_
+_(fresh session "Cbrief-030 to cbrief-033 joint review", Claude Opus 5.5, 2026-12-20. It covers cbrief-030, 031, 032 and 033.)_
 
-- **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
+**Result:** the figures are right in all eight years, and all four briefs are done. I found no dropped row, no double counting, and no figure in `output/` or the drafts that disagrees with the City's rows. The surplus is the same to the cent in every year. Nothing reaches the 1% line of rule 8, so this review ends the work.
+
+- **The eight spreadsheet drafts can be published as they are.**
+- **The pages need corrections first:** four what-ifs on the 2019, 2020 and 2021 pages still use the old totals, and one sentence on all eight pages is too broad (follow-ups 1 and 2). Under rule 8 these are always fixed. I changed no page, spreadsheet, script or mapping.
+
+- **Totals recomputed from the original files:** pass. I used my own code, on `working/` and the approved mappings only. Every statement line, by-category line, rule count and rule amount matches `output/`. So do the expected totals and the reconciliation. `working/` matches the City's workbooks in all 155,035 rows, and every file in `data/MANIFEST.sha256` matches its checksum.
+
+  | Year | City rows used | Rows with added ones | Operating surplus | Revenues and expenses each lower by | C35 rows; dollars |
+  |---|---:|---:|---:|---:|---:|
+  | 2019 | 19,428 | 19,434 | 1,691,886,611.49 | 35,244,074.68 | 34; 34,274,964.68 |
+  | 2020 | 17,779 | 17,788 | 1,821,276,042.69 | 36,954,512.23 | 28; 35,985,402.23 |
+  | 2021 | 17,127 | 17,133 | 1,953,456,641.56 | 30,002,521.21 | 25; 29,033,411.21 |
+  | 2022 | 19,714 | 19,724 | 2,007,610,831.70 | 35,124,424.05 | 28; 31,933,905.70 |
+  | 2023 | 20,127 | 20,137 | 2,123,228,483.02 | 33,806,592.77 | 27; 32,093,582.62 |
+  | 2024 | 18,585 | 18,595 | 1,638,901,426.54 | 34,364,447.26 | 23; 32,099,318.26 |
+  | 2025 | 20,552 | 20,562 | 1,817,218,349.76 | 34,782,413.15 | 26; 32,982,222.70 |
+  | 2026 | 18,034 | 18,044 | 1,249,120,858.94 | 36,167,080.90 | 22; 34,366,890.45 |
+
+  2021 leaves out 3,689 filler rows. The lower totals are C34, C35 and, for 2022 to 2026, C28, added together. The surplus equals the one before the update, and the one in each published spreadsheet.
+- **Dropped rows, double counting, unexplained jumps:** none. Every row gets exactly one change rule and one group rule. Only lines that the new rules touch moved. Rounding to the cent changed one amount in 2019, one in 2020 and two in 2021, all by less than half a cent. The balance is 0.00 for 2019 to 2021, and 0.12, −0.03, −0.41, 0.13 and −0.24 for 2022 to 2026. Those are the City's own cents.
+- **Mappings applied as approved:** pass. The mappings are the ones Henrik approved in pbrief-009. They differ from the `.proposed.csv` files only in status and in the prefix at the start of some reasons, as cbrief-031 reports. Nothing under `working/` or the City's files changed, and the only new files under `data/` are the eight drafts.
 - **The table of checks by year:**
+
+  | Year | Statement and categories | Rules (change + group) | Surplus against published | Mappings as approved | Draft: statement lines / rules / categories / formula cells | Sheets | Checksum as in cbrief-032 | Page's change list against the Changes sheet | `check_page.py --web`: passed / failed / not checked | Page's what-if totals |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | 2019 | pass | 29 + 34, pass | pass | pass | 24 / 65 / 17 / 454, pass | 8, with Rules | pass | pass | 524 / 0 / 421 | 2 to correct |
+  | 2020 | pass | 31 + 35, pass | pass | pass | 24 / 69 / 17 / 482, pass | 8, with Rules | pass | pass | 469 / 0 / 422 | 1 to correct |
+  | 2021 | pass | 31 + 36, pass | pass | pass | 26 / 69 / 14 / 468, pass | 8, with Rules | pass | pass | 615 / 0 / 492 | 1 to correct |
+  | 2022 | pass | 30 + 36, pass | pass | pass | 25 / 71 / 16 / 483, pass | 8, with Rules | pass | pass | 641 / 0 / 482 | pass |
+  | 2023 | pass | 28 + 36, pass | pass | pass | 25 / 69 / 16 / 469, pass | 8, with Rules | pass | pass | 639 / 0 / 472 | pass |
+  | 2024 | pass | 28 + 36, pass | pass | pass | 24 / 69 / 16 / 464, pass | 8, with Rules | pass | pass | 608 / 0 / 492 | pass |
+  | 2025 | pass | 28 + 34, pass | pass | pass | 24 / 67 / 16 / 451, pass | 8, with Rules | pass | pass | 482 / 0 / 406 | pass |
+  | 2026 | pass | 25 + 32, pass | pass | pass | 24 / 62 / 15 / 429, pass | 8, with Rules | pass | pass | 436 / 0 / 373 | pass |
+
+  - **The drafts:** I read the files directly. Every City row and added row, every rule and every total matches, and no cell shows an error. The line "Without the expected COVID-19 support" (2021 to 2023) is right too.
+  - **The change lists:** they agree on every change to the figures. The spreadsheets also list changes to their own layout and wording, which the pages leave out, as this brief's Report says.
+  - **Wording:** I read what changed on the 2019 and 2026 pages in full, and the changed lines and new sections for the other years. The tables of City agencies and boards, the "current" rows, the shares and the percentages in running text are right, apart from the follow-ups below. The PDF pages I looked up say what the pages and drafts cite.
+  - **The scripts:** the rounding in `normalize_year.py` runs after all checks on the City's own figures, and stops if a total moves by more than a cent. The new stops in `export_products.py` read correctly.
+
+  The files I reviewed, unchanged when I finished:
+
+  | Year | Revision | sha256 |
+  |---|---:|---|
+  | 2019 | 2 | `9814ba077caef3bde496eab8506607cec2bc640f99222f26564ebc6bfa3f785f` |
+  | 2020 | 2 | `18ebdd418f94b79f4c9b98822292de70472109cd3ca28b580e06d4eb920b2690` |
+  | 2021 | 2 | `86ccbba0e409ca84c4e7f4eed65d08749947af37904fd99cfc58125dfa4d52f8` |
+  | 2022 | 2 | `135aff129f50e8a4e9bd2adf2e5ba7e310150a41f4d8de7d8e97cbb8a3717839` |
+  | 2023 | 2 | `44b48bee6cbbd6b82304d2fae34247f45be5ffcd04acae502ba9d61192421c7c` |
+  | 2024 | 2 | `2b182acd4b1765a65ad49ea82742622fc5529fe63d2d732f6522daf4e03097e6` |
+  | 2025 | 2 | `792c26ceffd478df1c5e17240409731863a171db744a60768492b7129cac6c2a` |
+  | 2026 | 3 | `159c8e87e36a53e39c5853dcec0c9850000eaaab1fd4cc8fd1944c8cb8573f91` |
+
+- **cbrief-030, no request to secure.toronto.ca:** pass for every address on the pages. All those links are listed as "left alone". Of the 116 other addresses, 8 redirect, all from github.com to raw.githubusercontent.com. No other tool in `ai-scripts/` or `scripts/` requests an address taken from a page. The rule has two gaps that no page uses today (follow-up 3).
 - **Problems and follow-ups:**
+  1. **Four what-ifs still use the totals from before the update.** The Report says that none was left. `check_page.py` doesn't catch them: they are among its "not checked" figures. The surplus in each sentence is right.
+
+     | Page | Where | Says | Should say |
+     |---|---|---|---|
+     | 2019 | line 416, change 7, "What it would change" | revenues $12,381.2 million, expenses $10,689.3 million | $12,345.9 million, $10,654.0 million |
+     | 2019 | line 486, open items, the dividend | revenues 12,076.4 | 12,041.2 (line 127 already says this) |
+     | 2020 | line 190, "The case against" | revenues $12,525.0 million, expenses $10,703.8 million | $12,488.1 million, $10,666.8 million. "Each $78.1 million higher" stays |
+     | 2021 | line 169, "The case against" | revenues $11,615.5 million | $11,585.5 million |
+
+     I searched all eight pages for every figure of this size. There are no others. The spreadsheets have none of these errors.
+  2. **One sentence is too broad, on all eight pages** (line 15 or 16, under "Changes since"): "Each lowers revenues and expenses by the same amount." The list also has changes of wording, which move nothing. Suggested: "The changes in how money is counted lower revenues and expenses by the same amount."
+  3. **Close two gaps in `ai-scripts/check_page.py`.** `curl -L` follows a redirect without testing the new address, so a page elsewhere that redirects to secure.toronto.ca would be requested. The host name with a dot at the end (`secure.toronto.ca.`) also isn't recognized. Test each redirect with `left_alone` before following it, and remove a final dot. Neither blocks publishing.
+  4. **When the new revisions are published,** the sentences saying that the changes "haven't been reviewed yet" need updating (near the top of each page and in "Who has checked it"), along with the spreadsheet links. If the corrections in 1 and 2 are made after this review, say so.
+  5. **Small wording points,** none needed before publishing:
+     - "Property owners, mostly developers" is described as what the budget books say. The books say "property owners" (2019 to 2025) and "Property Developers" (2026). "Mostly" is ours. The drafts say it the same way.
+     - The refugee what-if for 2019 is $12,093.5 million on the page and $12,093.6 million in the draft. One starts from $45.404 million, the other from $45.4 million.
+     - "It treats some money given back as income or spending" remains on every page, though "savings as spending" was changed because these are budgets.
+     - On the 2026 page, "Who has checked it" links the grant at Exhibition Place to the weak points. That note is now in change 7.
+
+  **For the skill:** after a total moves, list every figure on the page that is about the size of a total, and account for each one. Searching only for the old totals misses what-ifs, because they are the old total plus or minus something.
+
+  **Not checked:** whether each approved rule is the right judgement; the drafts as images, or in Excel and Google Sheets; a fresh rebuild of the drafts, or cbrief-032's break tests; every quote and PDF page on the pages for 2020 to 2025, beyond the ones sampled and what `check_page.py` tests; links to secure.toronto.ca, which no session opens.

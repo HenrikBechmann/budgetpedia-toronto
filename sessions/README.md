@@ -49,6 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [cbrief-034](cbrief-034-special-levies-line-name.md) | Name the special levies on the property tax line, in all eight years | queued |
 
 ## Done
 

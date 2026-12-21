@@ -10,12 +10,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Where things stand.** The update of all years is done and published (2026-12-20). All eight years have the same rules, output, page and spreadsheet form, and one joint review passed them (in [cbrief-033](cbrief-033-update-pages.md)). On 2026-12-21, [cbrief-034](cbrief-034-special-levies-line-name.md) renamed the property tax line "Property tax and special levies" in all eight years, with no figure changed, and it was reviewed and published. The latest revisions are 2026 revision 4, and revision 3 of 2019 to 2025. budgetpedia.ca links to them and has the inflation-adjusted chart.
 
-**Next: a design conversation about the dashboard** (Henrik, 2026-12-21). Henrik expects to be back in the week of December 28 and wants to start with it. Don't build anything before that conversation. Henrik has many design thoughts, some of them unresolved. Start with these:
-
-- **Two tabs on budgetpedia.ca** (Henrik): "Overview" is the present front page, which stays as it is. "Dashboard" is the new part.
-- **What to do about the combined table** (Claude's question). The order agreed below puts it, and some trend analysis, before the dashboard. The statement's lines are the same in all eight years, so a first dashboard of those lines looks possible without it. Comparing programs across years needs their names matched first. The combined table also needs the terms settled (question 4).
-- Henrik's core thoughts are under "Henrik's core thoughts on the dashboard", below.
-- The earlier ideas are under "Trend analysis and the web site" and "Views for the dashboard", below.
+**Next: the dashboard.** Henrik and Claude had the design conversation on 2026-12-21. The result is under "Dashboard design", below. Don't build anything before the week of December 28 (Henrik). Nothing in the first version needs names matched across years. Still to do first: write the brief, and choose the chart package.
 
 **In January: redraw the chart** when Statistics Canada publishes the 2026 price index. `scripts/export_chart.py` stops until its 2% estimate is taken out, there and in the note on inflation. The words next to the chart are in that script, and Henrik approves changes to them. The chart's figures and the reasons for them:
 
@@ -154,6 +149,30 @@ After that, something similar for the audited statements. The `statement_base` c
 - Phones (Henrik, 2026-12-20): for a simple start, the dashboard is a one-page app with a small desktop-size area that phone users scroll around on. The first page doesn't need this, because it fits a phone as it is.
 
 **A page for outside reviews and commentary** (idea, Henrik, 2026-12-20, not decided). Outside interest is welcome. On 2026-12-20 Henrik found an independent analysis built on our published spreadsheets (freems88.github.io/budgetpedia-toronto-analysis). It credits Budgetpedia under CC BY 4.0 and reads our `output/` files. Claude's suggestions for later: a page on budgetpedia.ca that links to outside reviews and analyses, says how to send a correction, and lists the corrections that came from outside, with the revision that made each one. Until then, note any change to the layout of the files in `output/` in the pages' change lists, because outside pages read them.
+
+**Dashboard design** (agreed, Henrik, 2026-12-21, unless marked). Where it differs from the core thoughts and notes below, follow this.
+
+- **Main rule:** the left side drives the right, and the right never changes the left.
+- **Tabs** on budgetpedia.ca: "Overview" is the present front page, which stays as it is. "Dashboard" is the new part.
+- **Left, selection:** an outliner with a lens (inputs, structure or outputs). Changing this lens starts over.
+- **Right, analysis:** its own lens, for how the selection is broken down. Clicking a row drills deeper within that lens. Changing the left selection keeps the right lens. It also keeps the drill depth as far as it exists, and otherwise steps back to the nearest level that does. Test that last part with the prototype.
+- **Lenses on offer:** only those that split the selection into more than one row. The others are greyed out, with the reason. Cost per staff and trends have their own checks: whether positions exist, and whether names match.
+- **Panels:** one for diagnostics or a trend. Two side by side for comparisons (by year or by category) or for two trends, with a third below them, across both, for the measurements.
+- **Comparison measurements:** dollars, difference, % change, share of the City's total, per 100,000 population, and pay and support per position where staff counts exist. Suggested by Claude, not confirmed: changing the year changes both sides, unless the user separates them.
+- **Parameters:** year; nominal or inflation-adjusted; table or chart; KPIs; expenses, revenues or net cost.
+- **Cost per staff:** two figures, pay (salaries and benefits, after recoveries from capital) and support (the other direct service costs), each divided by operating positions. Only for whole programs, because the City gives positions by program. Put the capital recoveries on the same basis in every year before showing a trend.
+- **For legibility:** a trail and a plain title on every panel, and notes beside the figures (estimates, trend breaks, years that aren't comparable). Internal charges need their own line inside a program.
+- **Links and Back:** each step changes the page's address, so the browser's Back button, bookmarks and shareable links all work. Also export.
+- **Generation:** dynamic, in the browser. All eight years down to activity and expense group are about 175 KB compressed. The commitment items add about 1.5 MB, and can load when needed.
+- **Structure groups:** the sections in the City's 2026 budget book (PDF p. 264), applied back to earlier years as a rough cut and labelled that way. Agencies are split at $200 million in 2026: Police, TTC, Wheel-Trans, Public Health and the Library are large. The table of programs and groups still needs Henrik's approval, above all for programs that no longer exist in 2026.
+- **Outputs groups:** start from Henrik's [2023 City of Toronto Budget Catalog](https://docs.google.com/document/d/1Xe-t6p-78DcXo2p6zvlz9W1Dwmo7_ksakkqNSugSATY/edit), and use its names ("Emergency services", "Governance"). Assign services, not whole programs. Use its groups only, and our normalized figures.
+- **Display names:** clean up the City's labels where needed. In 2026, Toronto Public Health's services start with a stray "z".
+
+What goes in which version (agreed, Henrik, 2026-12-21):
+
+1. **First:** diagnostics and comparisons within a single year, with the inputs and structure lenses, table or chart, per 100,000 population, notes, links and export. Trends for the whole City by type of revenue and expense, with the inflation adjustment.
+2. **Next:** trends and comparisons across years for programs, once names are matched; pay and support per position.
+3. **Then:** the outputs lens, once Claude has proposed a group for each 2026 service and Henrik has corrected the table.
 
 **Henrik's core thoughts on the dashboard** (2026-12-21, "not thought through", for the design conversation). Nothing here is decided, except the points marked "Henrik's choice".
 

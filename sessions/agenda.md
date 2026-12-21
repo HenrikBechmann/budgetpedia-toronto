@@ -169,9 +169,23 @@ After that, something similar for the audited statements. The `statement_base` c
 - **Outputs groups:** start from Henrik's [2023 City of Toronto Budget Catalog](https://docs.google.com/document/d/1Xe-t6p-78DcXo2p6zvlz9W1Dwmo7_ksakkqNSugSATY/edit), and use its names ("Emergency services", "Governance"). Assign services, not whole programs. Use its groups only, and our normalized figures.
 - **Display names:** clean up the City's labels where needed. In 2026, Toronto Public Health's services start with a stray "z".
 
+- **More user capabilities** (agreed, Henrik, 2026-12-21):
+  - **Search** by name, opening the outliner at each match.
+  - **The rows behind a figure:** the City's rows that make up any number, with their labels and source row numbers.
+  - **"What changed?":** all rows of a selection with the change from the year before, sortable.
+  - **Cite this view:** a citation with the view's title, the date and the revision of our data.
+  - **Charts as images,** with the title, filters and source line inside the image.
+  - **Example views** on the opening screen, such as "Who outsources the most?", to make the functions discoverable.
+  - **Links to the City's documents** (Henrik): the program's budget note for the year, and the budget book, at the City's own addresses. We don't have every note, so this needs a table of program, year and address. Also links to our restated page and detailed budget spreadsheet for the year.
+  - **Glossary popups** (Henrik): click or tap a marked term, rather than hover, which phones and keyboards can't do.
+  - **A notice on loading** (Henrik) when the figures have been revised, with a link to the list of changes. It also covers old links.
+  - **The statement base** (Henrik) in the notice, "City of Toronto budgets". Later, a selector for budgets or audited statements. These are separate datasets, never mapped onto each other line by line: the mapping is highly problematic (Henrik), and the audited statements count a larger group of organizations.
+  - **Report a problem** from any view, tied to the page for outside reviews.
+  - **Accessibility:** keyboard use, screen readers, colours that colour-blind readers can tell apart.
+
 What goes in which version (agreed, Henrik, 2026-12-21):
 
-1. **First:** diagnostics and comparisons within a single year, with the inputs and structure lenses, table or chart, per 100,000 population, notes, links and export. Trends for the whole City by type of revenue and expense, with the inflation adjustment.
+1. **First:** diagnostics and comparisons within a single year, with the inputs and structure lenses, table or chart, per 100,000 population, notes, links and export; search, the rows behind a figure, "What changed?", citations, charts as images, example views, links to the City's documents, glossary popups, and the notices on loading. Suggested by Claude, not confirmed: those extras in the first version. Trends for the whole City by type of revenue and expense, with the inflation adjustment.
 2. **Next:** trends and comparisons across years for programs, once names are matched; pay and support per position.
 3. **Then:** the outputs lens, once Claude has proposed a group for each 2026 service and Henrik has corrected the table.
 

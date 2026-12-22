@@ -1,0 +1,12 @@
+lens,grouping,position,column,name,lookup_column,status
+functions,budgetpedia,1,fn_domain,domain,domain,"proposed (pbrief-012, 2026-12-22)"
+functions,budgetpedia,2,fn_group,group,group,"proposed (pbrief-012, 2026-12-22)"
+functions,budgetpedia,3,program,program,,"proposed (pbrief-012, 2026-12-22)"
+functions,budgetpedia,4,service,service,,"proposed (pbrief-012, 2026-12-22)"
+functions,budgetpedia,5,activity,activity,,"proposed (pbrief-012, 2026-12-22)"
+functions,budgetpedia,6,commitment_item,commitment item,,"proposed (pbrief-012, 2026-12-22)"
+functions,city,1,city_section,City section,city_section,"proposed (pbrief-012, 2026-12-22)"
+functions,city,2,city_category,City category,city_category,"proposed (pbrief-012, 2026-12-22)"
+functions,city,3,service,service,,"proposed (pbrief-012, 2026-12-22)"
+functions,city,4,activity,activity,,"proposed (pbrief-012, 2026-12-22)"
+functions,city,5,commitment_item,commitment item,,"proposed (pbrief-012, 2026-12-22)"

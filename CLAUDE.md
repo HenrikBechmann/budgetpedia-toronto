@@ -172,4 +172,5 @@ python3 -m venv .venv
 - The main branch is `main`.
 - PDFs are ignored, so a fresh clone won't have them. They need their own backup.
 - Everything stays in this one repository.
+- Others read `output/` and `mappings/` from GitHub (Henrik, 2026-12-22), such as Alex Freeman's analysis page, which rebuilds from `main` every day. Keep file names, columns and the `approved` status wording stable, and note any change in the brief that makes it.
 - "Dev update" means commit and push everything waiting. Henrik has given a standing OK to do one when it makes sense (2026-12-18), such as when a piece of work is finished or the day closes. Leave out unfinished work and anything belonging to a session that's still running, and tell Henrik what went out. Mappings still need Henrik's approval first.

@@ -40,6 +40,8 @@ header.top .brand a { color: #fff; text-decoration: none; }
 /* Every control group's prompt is semibold, in ink; a checkbox's label stays plain (cbrief-039) */
 .ctl > span { color: var(--ink); font-weight: 600; }
 .ctl.check > span { font-weight: 400; }
+/* A control that is turned off greys its name too (cbrief-042, item 11). Not a row of buttons, such as Break down, where only some are off */
+.ctl:not(.seg):has(:disabled) > span { color: #aab4bd; }
 .ctl select { padding: .25rem .4rem; border: 1px solid var(--line); border-radius: 5px; background: #fff; }
 .ctl.check { cursor: pointer; }
 .seg > div { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
@@ -115,6 +117,9 @@ footer.notes { border-top: 1px solid var(--line); padding-top: .75rem; }
 .vega { width: 100%; }
 .vega .vega-embed { width: 100%; }
 .vega details summary { color: var(--soft); }
+/* The chart's "…" button and its menu stay under the sticky bars when the page scrolls (cbrief-042, item 11). vega-embed adds
+   its own style sheet when it runs, with z-index 1000, after this one: the extra class makes these rules win. */
+.vega.vega-embed summary, .vega.vega-embed .vega-actions { z-index: 4; }
 #vg-tooltip-element .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
 
 dialog { border: 1px solid var(--line); border-radius: 10px; padding: 0; max-width: min(40rem, 94vw); width: 100%; color: var(--ink); }
@@ -252,3 +257,10 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   .stick, .rhead { position: static !important; }
   .fig .tick input { display: none; }
 }
+
+/* Staffing measures (cbrief-042): the Staff block below One panel, the mark on an estimated count */
+.staff h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
+.staff .fig { width: auto; min-width: 20rem; }
+.staff .notes { margin-top: .6rem; padding-left: 1.1rem; }
+.est { color: var(--band); font-weight: 700; text-decoration: none; cursor: help; margin-left: .1rem; }
+.fig tr:not(.staffrow) + tr.staffrow > * { border-top: 2px solid var(--line); }

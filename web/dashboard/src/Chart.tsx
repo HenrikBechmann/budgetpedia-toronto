@@ -18,7 +18,8 @@ const config = {
   title: { color: INK, fontSize: 14, fontWeight: 600, anchor: 'start', subtitleColor: SOFT, subtitleFontSize: 12 },
 }
 
-const actions = { export: true, source: false, compiled: false, editor: false }
+// Save as SVG and PNG only: no full-screen view (cbrief-042, item 11)
+const actions = { export: true, source: false, compiled: false, editor: false, fullscreen: false }
 
 export interface Bar { key: string; label: string; value: number; text: string }
 

@@ -1,11 +1,14 @@
 // The measurements panel below a comparison: the same measures for both sides, and the difference.
 
-import type { Group } from './model'
-import type { Col } from './data'
-import { display, money, NO_CHANGE, NO_SHARES, pct, unitFor } from './model'
+import type { Group, Scale } from './model'
+import type { Col, Common } from './data'
+import { cents, display, money, NO_CHANGE, NO_SHARES, pct, unitFor } from './model'
 import type { TrendNote } from './data'
 import type { Unit } from './Panel'
 import { cap } from './Panel'
+import type { StaffFigures } from './staffing'
+import { dollars, estimateWords, leftWords, perPosition, positions, staffDollars, staffFileLink, STAFF_NAMES, STAFF_TERMS, STAFF_WHERE } from './staffing'
+import { download } from './Dialogs'
 
 export interface SideFigures {
   tag: string
@@ -28,11 +31,23 @@ interface Props {
   shares: boolean       // false under net cost and internal transfers
   changeFrom: (b: number) => boolean   // whether a percentage change from B's amount (scaled) is shown
   yearNotes: { kind: TrendNote['kind']; years: number[]; text: string; link?: string; linkYear?: string }[]   // years that can't be compared simply
+  /** Staffing measures for A and B: null on a side where they aren't given (cbrief-042). */
+  staff: { c: Common; scale: Scale; a: StaffFigures | null; b: StaffFigures | null }
+  fileName: string      // without "-measurements.csv"
+  csvHead: string       // the comment line at the top of the downloaded table
 }
+
+/** A difference with its sign: "−12.5" or "+3", never "−0". */
+function signed(v: number, fmt: (x: number) => string, digits: number): string {
+  const n = Number(v.toFixed(digits))
+  return n === 0 ? fmt(0) : `${n < 0 ? '−' : '+'}${fmt(Math.abs(n))}`
+}
+const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
+const num = (v: number | null, digits = 2) => (v === null || !isFinite(v) ? '' : (Math.abs(v) < 0.5 * 10 ** -digits ? 0 : v).toFixed(digits))
 
 const diffPct = (a: number, b: number) => (b === 0 ? null : (a - b) / Math.abs(b))
 
-export function Metrics({ a, b, unit, level, levelName, measureName, hint, shareName = "Share of the City's total", shares, changeFrom, yearNotes }: Props) {
+export function Metrics({ a, b, unit, level, levelName, measureName, hint, shareName = "Share of the City's total", shares, changeFrom, yearNotes, staff, fileName, csvHead }: Props) {
   const small = unitFor(Math.max(Math.abs(a.per100k), Math.abs(b.per100k)))
   // Percentage changes from a negative or very small amount are hidden, with a note (Henrik, 2026-12-22)
   const change = (av: number, bv: number, base: number) => (changeFrom(base) ? pct(diffPct(av, bv)) : '–')
@@ -57,6 +72,38 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
     }
     matched = [...m.values()].sort((x, y) => Math.abs((y.a ?? 0) - (y.b ?? 0)) - Math.abs((x.a ?? 0) - (x.b ?? 0)))
   }
+  // Staffing: only where both sides are whole programs, groups of programs or the whole City
+  const sa = staff.a, sb = staff.b, both = !!sa && !!sb
+  const pa = sa ? perPosition(staff.c, sa, staff.scale) : null, pb = sb ? perPosition(staff.c, sb, staff.scale) : null
+  const sRows: { name: string; a: number | null; b: number | null; fmt: (v: number) => string; digits: number; star: [boolean, boolean] }[] = both ? [
+    { name: STAFF_NAMES.positions, a: sa!.n, b: sb!.n, fmt: positions, digits: 1, star: [sa!.estimated.length > 0, sb!.estimated.length > 0] },
+    { name: STAFF_NAMES.pay, a: pa!.ppp, b: pb!.ppp, fmt: dollars, digits: 0, star: [sa!.estimated.length > 0, sb!.estimated.length > 0] },
+    { name: STAFF_NAMES.support, a: pa!.spp, b: pb!.spp, fmt: dollars, digits: 0, star: [sa!.estimated.length > 0, sb!.estimated.length > 0] },
+  ] : []
+  const sChange = (x: number | null, y: number | null) => (x === null || y === null || y <= 0 ? null : (x - y) / y)
+  const staffNotes = both ? [
+    ...(['A', 'B'] as const).flatMap(t => {
+      const f = t === 'A' ? sa! : sb!
+      return [estimateWords(f), ...f.notes, leftWords(f), f.n === null && f.tags === null ? `No staffing measure: ${f.none}` : '']
+        .filter(Boolean).map(w => `${t}: ${w}`)
+    }),
+  ] : []
+  const tags = both && (sa!.tags !== null || sb!.tags !== null)
+  const csv = () => {
+    const lines = [q(`# ${csvHead}`), 'measure,A,B,A less B,change']
+    const ch = (x: number, y: number, base: number) => (changeFrom(base) && y !== 0 ? num((x - y) / Math.abs(y), 6) : '')
+    lines.push([q(measureName), cents(a.amount), cents(b.amount), cents(a.amount - b.amount), ch(a.amount, b.amount, b.amount)].join(','))
+    if (shares) lines.push([q(shareName), num(a.share, 6), num(b.share, 6), a.share !== null && b.share !== null ? num(a.share - b.share, 6) : '', ''].join(','))
+    lines.push(['Per 100,000 population', cents(a.per100k), cents(b.per100k), cents(a.per100k - b.per100k), ch(a.per100k, b.per100k, b.amount)].join(','))
+    for (const r of sRows) {
+      lines.push([q(r.name + (r.star.some(Boolean) ? ' (estimated in part)' : '')), num(r.a, r.digits), num(r.b, r.digits),
+        r.a !== null && r.b !== null ? num(r.a - r.b, r.digits) : '', num(sChange(r.a, r.b), 6)].join(','))
+    }
+    if (tags) lines.push(['Positions in parking tag operations (no measure)', num(sa!.tags, 1), num(sb!.tags, 1), '', ''].join(','))
+    if (sRows.length) lines.push(q(`# Staffing: ${staffDollars(staff.c, sa!.year, staff.scale).replace(/ of \d{4}$/, ' of each year')}, from ${staff.c.staffing.file} (${staff.c.staffing.produced_on}). ${STAFF_TERMS}`))
+    for (const n of staffNotes) lines.push(q(`# ${n}`))
+    return lines.join('\n') + '\n'
+  }
   const hidden = !changeFrom(b.amount) || matched.some(x => x.a !== null && x.b !== null && !changeFrom(x.b))
   return (
     <section className="panel metrics" aria-label="Measurements">
@@ -69,8 +116,32 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
         </thead>
         <tbody>
           {rows.map(r => <tr key={r.name}><th>{r.name}</th><td className="n">{r.av}</td><td className="n">{r.bv}</td><td className="n">{r.dv}</td><td className="n">{r.pv}</td></tr>)}
+          {sRows.map(r => (
+            <tr key={r.name} className="staffrow">
+              <th>{r.name}</th>
+              <td className="n">{r.a === null ? '–' : r.fmt(r.a)}{r.a !== null && r.star[0] && <abbr className="est" title={estimateWords(sa!)}>*</abbr>}</td>
+              <td className="n">{r.b === null ? '–' : r.fmt(r.b)}{r.b !== null && r.star[1] && <abbr className="est" title={estimateWords(sb!)}>*</abbr>}</td>
+              <td className="n">{r.a === null || r.b === null ? '–' : signed(r.a - r.b, r.fmt, r.digits)}</td>
+              <td className="n">{pct(sChange(r.a, r.b))}</td>
+            </tr>
+          ))}
+          {tags && (
+            <tr className="other"><th>Positions in parking tag operations, with no measure</th>
+              <td className="n">{sa!.tags === null ? '–' : positions(sa!.tags)}</td><td className="n">{sb!.tags === null ? '–' : positions(sb!.tags)}</td><td className="n"></td><td className="n"></td></tr>
+          )}
         </tbody>
       </table></div>
+      {!both && <p className="small soft">{STAFF_WHERE}</p>}
+      {both && (
+        <p className="small soft">
+          Staffing: approved positions, not actual staffing; dollars per position {staffDollars(staff.c, sa!.year, staff.scale).replace(/ of \d{4}$/, ' of each year')}, never per 100,000 population. {STAFF_TERMS}{' '}
+          Source: <a href={staffFileLink(staff.c)}>{staff.c.staffing.file}</a>.
+        </p>
+      )}
+      <div className="pfoot">
+        <span />
+        <button onClick={() => download(`${fileName}-measurements.csv`, csv())}>Download the table</button>
+      </div>
       {matched.length > 0 && (
         <>
           <h3>By {levelName}, largest differences first</h3>
@@ -91,8 +162,9 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
           </table></div>
         </>
       )}
-      {(!shares || hidden || yearNotes.length > 0) && (
+      {(!shares || hidden || yearNotes.length > 0 || staffNotes.length > 0) && (
         <ul className="notes small">
+          {staffNotes.map(n => <li key={n}>{n}</li>)}
           {!shares && <li>{NO_SHARES}</li>}
           {hidden && <li>{NO_CHANGE}</li>}
           {yearNotes.map(n => (

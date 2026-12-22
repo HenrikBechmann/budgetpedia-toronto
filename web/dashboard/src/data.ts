@@ -61,6 +61,17 @@ export interface TrendNote {
 /** A code's name for people (the display name of its latest year), and whether it is only a placeholder that never shows. */
 export interface CodeInfo { name: string; hidden?: boolean }
 
+/**
+ * A program's staffing in a year, from output/staffing.csv (cbrief-042). n: operating positions, or null;
+ * source: city, estimate or none; note and mnote: places in StaffingFile.notes, or -1. Dollars are of the year.
+ */
+export interface StaffEntry {
+  n: number | null; source: 'city' | 'estimate' | 'none'; method: string; note: number
+  pay: number | null; off: number | null; support: number | null; ppp: number | null; spp: number | null
+  measure: boolean; in_totals: boolean; mnote: number; sources: string
+}
+export interface StaffingFile { file: string; produced_on: string; notes: string[]; by_year: Record<string, Record<string, StaffEntry>> }
+
 export interface Common {
   years: number[]
   base_year: number
@@ -74,6 +85,7 @@ export interface Common {
   statements: Record<string, StatementLine[]>
   display: Partial<Record<Col, Record<string, string>>>  // published label -> label shown
   codes: Record<string, Record<string, CodeInfo>>         // "program", "service", "category", "sub_category" -> code -> its name
+  staffing: StaffingFile
   lensFile: LensFile
 }
 

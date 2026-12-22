@@ -13,6 +13,9 @@ import { Outliner } from './Outliner'
 import { Panel } from './Panel'
 import { Metrics } from './Metrics'
 import { Trend } from './Trend'
+import { StaffBlock } from './Staff'
+import { staffCodes, staffFor } from './staffing'
+import type { StaffMeasure } from './staffing'
 import { Splitter } from './Splitter'
 import { CiteDialog, RowsDialog } from './Dialogs'
 import { About } from './About'
@@ -177,6 +180,8 @@ export default function App() {
     },
     /** Trends with many rows: the rows charted (cbrief-039) */
     tick: (ticked: string[]) => go({ ...s, ticked }),
+    /** Trends: amounts (null) or a staffing measure (cbrief-042) */
+    staff: (staff: StaffMeasure | null) => go({ ...s, staff, ticked: null }),
     year: (w: Which, year: number) => setSide(w, { ...sideOf(w), year }),
     drill: (w: Which, step: Step) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: [...f.drill, step] }, s.mode === 'compare' ? { active: w } : {}) },
     trail: (w: Which, n: number) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: f.drill.slice(0, n) }, s.mode === 'compare' ? { active: w } : {}) },
@@ -195,7 +200,10 @@ export default function App() {
     const bd = breakdown(d, L, side.path, m, s.rlens, side.drill)
     // Each other lens is offered only if it has something to split here
     const others = Object.fromEntries(LENSES.filter(l => l.id !== s.rlens).map(l => [l.id, breakdown(d, L, side.path, m, l.id, side.drill)]))
-    return { w, side, d, m, bd, others, notes: placementNotes(d, L, side.path, m), f: factor(c, side.year, scale) }
+    // Staffing measures, only for whole programs, groups of programs and the whole City (cbrief-042)
+    const codes = staffCodes(d, L, side.path, side.drill)
+    const staff = codes ? staffFor(c, side.year, codes) : null
+    return { w, side, d, m, bd, others, notes: placementNotes(d, L, side.path, m), f: factor(c, side.year, scale), staff }
   })
   const ready = figures.every(Boolean) && s.mode !== 'trend'
   const figs = figures.filter(Boolean) as NonNullable<(typeof figures)[number]>[]
@@ -298,6 +306,10 @@ export default function App() {
         level={A.bd.level && A.bd.level === B.bd.level ? A.bd.level : null}
         levelName={A.bd.level && A.bd.level === B.bd.level ? LEVEL_NAMES[A.bd.level] ?? null : null}
         measureName={MEASURE_NAMES[A.m]}
+        staff={{ c, scale, a: A.staff, b: B.staff }}
+        fileName={fileBase(A.side, [], `${A.side.year}-and-${B.side.year}`)}
+        csvHead={`Measurements, A: ${A.side.year}, ${selectionName(A.side)}; B: ${B.side.year}, ${selectionName(B.side)}. ${MEASURE_NAMES[A.m]}, ${scaleWords(c, scale)}. ` +
+          `Source: Budgetpedia Toronto, from City of Toronto budgets.${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`}
       />
     )
   }
@@ -383,7 +395,7 @@ export default function App() {
           )}
           {s.mode === 'trend' && (
             <Trend c={c} year={s.a.year} lens={L} path={s.a.path} measure={s.measure} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
-              ticked={s.ticked} onTick={actions.tick}
+              ticked={s.ticked} onTick={actions.tick} staff={s.staff} onStaff={actions.staff}
               groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
               onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
           )}
@@ -397,6 +409,11 @@ export default function App() {
               </div>
               {!ready && <p className="loading">Loading…</p>}
               {ready && s.mode === 'single' && panelFor(figs[0])}
+              {ready && s.mode === 'single' && figs[0].staff && (
+                <StaffBlock c={c} f={figs[0].staff} scale={scale} groupings={groupings}
+                  selection={[selectionName(figs[0].side), ...figs[0].side.drill.map(st => display(st.col, st.value))].join(' › ')}
+                  onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite the staffing measures' })} />
+              )}
               {ready && s.mode === 'compare' && (
                 <div className="cmp">
                   <div className="pair" style={{ gridTemplateColumns: `minmax(0, ${layout.split}fr) 8px minmax(0, ${1 - layout.split}fr)`, height: layout.pairH }}>

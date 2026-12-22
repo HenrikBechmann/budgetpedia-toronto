@@ -178,7 +178,7 @@ const distinct = (d: YearData, s: Selected, col: Col) => {
  * A looked-up level that is blank takes the next level's value (data.ts, addLookup): under an area with no agencies,
  * the "agency" of each row is its program. Such a level adds nothing, and naming it would mislead, so it is passed over.
  */
-function copiesNext(d: YearData, s: Selected, lens: Lens, i: number): boolean {
+export function copiesNext(d: YearData, s: Selected, lens: Lens, i: number): boolean {
   const levels = LEVELS[lens]
   if (i >= (LENS_INFO[lens]?.lookups ?? 0) || i + 1 >= levels.length) return false
   const a = levels[i], b = levels[i + 1]
@@ -591,7 +591,7 @@ export function tickRow(rows: Series[], ticked: string[] | null, name: string): 
 
 /** A code's name for people, from common.json, or undefined. */
 export const codeName = (c: Common, cc: Col, code: string) => c.codes?.[codeKind(cc)]?.[code]?.name
-const hiddenCode = (c: Common, cc: Col, code: string) => !!c.codes?.[codeKind(cc)]?.[code]?.hidden
+export const hiddenCode = (c: Common, cc: Col, code: string) => !!c.codes?.[codeKind(cc)]?.[code]?.hidden
 
 /** "2019 to 2021 and 2023": years, with runs of consecutive years joined. */
 export function yearsWords(years: number[]): string {
@@ -615,17 +615,13 @@ export interface CodeLines {
 }
 
 /**
- * A trend below the statement's lines, or under a lens that doesn't start with them: the selection and the level
- * under it, year by year. A coded level (programs, services, categories, sub-categories) is followed by its codes, so a
- * renamed unit or category stays one line: the selection is the codes that the year shown has under the path. Other
- * levels are followed by name. A level that every year passes over (a copied lookup, activities with fewer than two
- * named ones, one line only) is skipped. $0 placeholder codes never show as lines.
+ * A trend's selection, year by year: a coded level is followed by the codes that the year shown has under the path,
+ * other levels by name. Used by codeTrend and by the staffing trend (staffTrend), so that the two always select alike.
  */
-export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure): CodeLines {
-  const levels = LEVELS[lens], depth = levels.length, lookups = LENS_INFO[lens]?.lookups ?? 0
-  while (path.length && path[path.length - 1] === ANY) path = path.slice(0, -1)
+export function trendSelection(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], m: RowMeasure):
+  { sel: Selected[]; named: string[]; codes: Set<string> } {
+  const levels = LEVELS[lens]
   const ref = ds.find(d => d.year === year) ?? ds[ds.length - 1]
-  const m = effectiveMeasure(lens, path, measure)
   const conds: { col: Col; values: Set<string> }[] = []
   const named = [...path], codes = new Set<string>()
   path.forEach((v, i) => {
@@ -655,6 +651,20 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
     }
     return { idx, val }
   })
+  return { sel, named, codes }
+}
+
+/**
+ * A trend below the statement's lines, or under a lens that doesn't start with them: the selection and the level
+ * under it, year by year. A coded level (programs, services, categories, sub-categories) is followed by its codes, so a
+ * renamed unit or category stays one line: the selection is the codes that the year shown has under the path. Other
+ * levels are followed by name. A level that every year passes over (a copied lookup, activities with fewer than two
+ * named ones, one line only) is skipped. $0 placeholder codes never show as lines.
+ */
+export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure): CodeLines {
+  const levels = LEVELS[lens], depth = levels.length, lookups = LENS_INFO[lens]?.lookups ?? 0
+  while (path.length && path[path.length - 1] === ANY) path = path.slice(0, -1)
+  const { sel, named, codes } = trendSelection(c, ds, year, lens, path, effectiveMeasure(lens, path, measure))
   // The lines: grouped by code where the level has one, else by name, with the names each year's budget uses
   const gather = (col: Col, cc: Col | null) => {
     const nameCol = cc === 'program_code' ? 'program' : col

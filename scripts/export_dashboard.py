@@ -22,6 +22,11 @@ Writes into web/dashboard/public/data/:
   code's placement in the last year, for trends in that year's structure.
   mappings/filters.csv and program-filters.csv give the filters. Each file's last
   commit date is recorded, as "Groupings as of".
+- common.json also gets "staffing", from output/staffing.csv (cbrief-042): for
+  each year and program code, the operating positions and where the count comes
+  from, pay and support, and the figures per position. The long notes are stored
+  once, in a list. Nothing is added up here: the dashboard adds up groups.
+  Checks, and stops on failure: every code in it has rows in that year.
 
 The year files keep the City's labels as published. mappings/display-labels.csv
 says how the dashboard shows a few of them, such as names with a stray "z" or "x"
@@ -452,6 +457,34 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list, codes
     return len(out), sums, st, changed, byf, set(labels["program_code"]), {lv: len(labels[c]) for lv, c in CODED.items()}
 
 
+def staffing(with_rows):
+    """output/staffing.csv by year and code, as the dashboard reads it. See the docstring."""
+    notes, at = [], {}
+
+    def note(t):
+        if not t:
+            return -1
+        if t not in at:
+            at[t] = len(notes)
+            notes.append(t)
+        return at[t]
+
+    num = lambda v: float(v) if v else None
+    by_year, produced = {}, set()
+    for r in read("output/staffing.csv"):
+        y = int(r["year"])
+        if r["code"] not in with_rows[y]:
+            raise SystemExit(f"output/staffing.csv: {r['code']} has no rows in {y}")
+        by_year.setdefault(str(y), {})[r["code"]] = {
+            "n": num(r["operating_positions"]), "source": r["count_source"], "method": r["count_method"],
+            "note": note(r["count_note"]), "pay": num(r["pay"]), "off": num(r["capital_recoveries_off_pay"]),
+            "support": num(r["support"]), "ppp": num(r["pay_per_position"]), "spp": num(r["support_per_position"]),
+            "measure": r["measure"] == "yes", "in_totals": r["in_group_totals"] == "yes",
+            "mnote": note(r["measure_note"]), "sources": r["sources"]}
+        produced.add(r["produced_on"])
+    return {"file": "output/staffing.csv", "produced_on": max(produced), "notes": notes, "by_year": by_year}
+
+
 def front_page_links():
     """The explanation page, Google Sheet and .ods links for each year, from the front page."""
     html = (repo / "web/public/index.html").read_text()
@@ -529,8 +562,11 @@ def main():
     common = {"years": list(YEARS), "base_year": 2026, "statement_base": "City of Toronto budgets",
               "price_index": {y: float(idx[y]) for y in YEARS}, "population": {y: pop[y] for y in YEARS},
               "estimates": est, "trend_notes": notes, "revision": rev, "links": links, "statements": statements,
-              "display": table, "codes": code_info}
+              "display": table, "codes": code_info, "staffing": staffing(with_rows)}
     (OUT / "common.json").write_text(json.dumps(common, indent=1, ensure_ascii=False))
+    st = common["staffing"]
+    print(f"common.json: staffing from {st['file']} ({st['produced_on']}), "
+          + ", ".join(f"{y} {len(c)} codes" for y, c in st["by_year"].items()))
     as_of = groupings_as_of(lens_files | filter_files)
     (OUT / "lenses.json").write_text(json.dumps({"groupings_as_of": as_of, "lenses": lens_list, "filters": filter_list},
                                                 indent=1, ensure_ascii=False))

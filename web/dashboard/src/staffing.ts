@@ -1,0 +1,259 @@
+// Staffing measures (cbrief-042): operating positions, pay per position and support per position, from
+// output/staffing.csv, which scripts/export_dashboard.py writes into common.json. The arithmetic is here, as in model.ts.
+//
+// They are given only for whole programs, groups of programs and the whole City: never for a service, an activity, a
+// category or a commitment item. A group adds first, then divides. Programs without a measure are left out of both the
+// positions and the dollars, and are listed. The 394 positions in parking tag operations (Non-Program Expenditures, P30)
+// have no measure: they show on a line of their own (Henrik, 2026-12-22, choice A).
+
+import type { Col, Common, StaffEntry, YearData } from './data'
+import { label } from './data'
+import type { Lens, Scale, Step } from './model'
+import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, codeName, copiesNext, factor, hiddenCode, select, trendSelection } from './model'
+
+/** Non-Program Expenditures: its staff are parking tag operations, counted but with no figures per position. */
+export const TAGS = 'P30'
+
+/** Why nothing shows for a selection below the program. */
+export const STAFF_WHERE = 'Staffing measures are given for whole programs and groups of programs only.'
+
+export type StaffMeasure = 'positions' | 'pay' | 'support'
+export const STAFF_NAMES: Record<StaffMeasure, string> = {
+  positions: 'Operating positions', pay: 'Pay per position', support: 'Support per position',
+}
+
+/** The methods of estimating a count, in words for readers (output/staffing.csv, count_method). */
+export const METHOD_WORDS: Record<string, string> = {
+  'all operating': 'all positions taken as operating',
+  'TTC split by pay': "the TTC's count split between its two programs by pay",
+  'book total less capital': "the budget book's total less the capital positions",
+  'book total less capital share': "the budget book's total less an estimated capital share",
+}
+
+const isProgramCol = (col: Col) => col === 'program' || col.startsWith('program@')
+
+/** The columns at or above the program in any lens: the levels a staffing measure may be selected by. */
+let wholeCols: Set<Col> | null = null
+function programLevels(): Set<Col> {
+  if (wholeCols) return wholeCols
+  wholeCols = new Set()
+  for (const levels of Object.values(LEVELS)) {
+    const at = levels.findIndex(isProgramCol)
+    if (at >= 0) levels.slice(0, at + 1).forEach(c => wholeCols!.add(c))
+  }
+  return wholeCols
+}
+
+/** Whether a trend's selection can have a staffing measure: each level of its path at or above the program. */
+export const staffPathOk = (lens: Lens, path: string[]) => path.every((_v, i) => programLevels().has(LEVELS[lens][i]))
+
+/** Each program code's number of rows in a year (after the filter). */
+const rowCounts = new WeakMap<YearData, Map<string, number>>()
+function countsOf(d: YearData): Map<string, number> {
+  let m = rowCounts.get(d)
+  if (!m) {
+    m = new Map()
+    for (let r = 0; r < d.n; r++) { const k = label(d, 'program_code', r); m.set(k, (m.get(k) ?? 0) + 1) }
+    rowCounts.set(d, m)
+  }
+  return m
+}
+
+/**
+ * The program codes a selection holds, if it holds only whole programs, or null. Each level of the path and each
+ * drill step must be a program or a level above it, and each program's rows must all be in the selection.
+ * Under By inputs that leaves only the root.
+ */
+export function staffCodes(d: YearData, lens: Lens, path: string[], drill: Step[] = []): string[] | null {
+  const ok = programLevels(), levels = LEVELS[lens]
+  if (path.some((_v, i) => !ok.has(levels[i]))) return null
+  if (drill.some(s => !ok.has(s.col))) return null
+  const s = select(d, lens, path, 'all', drill)
+  const here = new Map<string, number>()
+  for (const r of s.idx) { const k = label(d, 'program_code', r); here.set(k, (here.get(k) ?? 0) + 1) }
+  const all = countsOf(d)
+  for (const [k, n] of here) if (all.get(k) !== n) return null
+  return [...here.keys()]
+}
+
+/** A program's staffing in a year, or undefined. */
+export const staffEntry = (c: Common, year: number, code: string): StaffEntry | undefined => c.staffing?.by_year[String(year)]?.[code]
+export const staffNote = (c: Common, i: number) => (i >= 0 ? c.staffing.notes[i] ?? '' : '')
+
+export interface StaffFigures {
+  year: number
+  n: number | null           // operating positions of the programs with a measure, or null if none has one
+  pay: number; support: number   // their pay (capital recoveries taken off) and support, in dollars of the year
+  ppp: number | null; spp: number | null   // per position, in dollars of the year
+  count: number               // programs with a measure
+  single: string | null       // the code, where one program has a measure
+  estimated: { code: string; name: string; method: string; n: number; note: string }[]
+  estimatedN: number
+  left: { code: string; name: string; reason: string }[]   // programs with pay but no measure
+  tags: number | null         // positions in parking tag operations, shown on their own line
+  notes: string[]             // notes on how a figure is given (the TTC, parking tag operations)
+  none: string                // where nothing can be given, why
+}
+
+const programName = (c: Common, code: string) => codeName(c, 'program_code', code) ?? code
+
+/** The staffing of a set of programs in a year: added up first, then divided. */
+export function staffFor(c: Common, year: number, codes: Iterable<string>): StaffFigures {
+  const by = c.staffing?.by_year[String(year)] ?? {}
+  const f: StaffFigures = {
+    year, n: null, pay: 0, support: 0, ppp: null, spp: null, count: 0, single: null,
+    estimated: [], estimatedN: 0, left: [], tags: null, notes: [], none: '',
+  }
+  let n = 0
+  const measured: string[] = [], reasons: string[] = []
+  for (const code of codes) {
+    const e = by[code]
+    if (!e || hiddenCode(c, 'program_code', code)) continue
+    if (code === TAGS) {
+      if (e.n) f.tags = e.n
+      continue
+    }
+    if (e.in_totals && e.n !== null) {
+      n += e.n; f.pay += e.pay ?? 0; f.support += e.support ?? 0; f.count++
+      measured.push(code)
+      if (e.source === 'estimate') {
+        f.estimated.push({ code, name: programName(c, code), method: e.method, n: e.n, note: staffNote(c, e.note) })
+        f.estimatedN += e.n
+      }
+    } else if ((e.pay ?? 0) > 0) {
+      f.left.push({ code, name: programName(c, code), reason: staffNote(c, e.note) || e.method })
+    } else reasons.push(staffNote(c, e.note))
+  }
+  if (f.count) {
+    f.n = n
+    const one = f.count === 1 ? by[measured[0]] : null
+    f.single = one ? measured[0] : null
+    // One program keeps its own figures: the TTC's two programs share the TTC's pay per position
+    f.ppp = one ? one.ppp : f.pay / n
+    f.spp = one ? one.spp : f.support / n
+    if (one && one.mnote >= 0) f.notes.push(staffNote(c, one.mnote))
+  } else if (f.tags !== null) {
+    f.notes.push(staffNote(c, by[TAGS].mnote))
+  } else {
+    f.none = f.left.map(x => x.reason)[0] ?? (reasons.find(Boolean) || 'No staff are budgeted here.')
+  }
+  return f
+}
+
+/** The file the measures come from, on GitHub. */
+export const staffFileLink = (c: Common) => `https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/${c.staffing.file}`
+
+/** "in 2026 dollars" or "in dollars of 2024": per 100,000 population never applies to these. */
+export const staffDollars = (c: Common, year: number, s: Scale) => (s.real ? `in ${c.base_year} dollars` : `in dollars of ${year}`)
+
+/** What pay and support are, in one sentence. */
+export const STAFF_TERMS = 'Pay is salaries and benefits, less what is recovered from capital projects; support is the rest of direct service costs, such as materials, equipment and utilities, but not contracted services. A group adds up first, then divides.'
+
+/** The figures per position in the dollars chosen: 2026 dollars convert them; per 100,000 never applies. */
+export const perPosition = (c: Common, f: StaffFigures, scale: Scale) => {
+  const k = factor(c, f.year, { real: scale.real, per100k: false })
+  return { ppp: f.ppp === null ? null : f.ppp * k, spp: f.spp === null ? null : f.spp * k }
+}
+
+export const positions = (v: number) => v.toLocaleString('en-CA', { maximumFractionDigits: 1 })
+export const dollars = (v: number) => `$${Math.round(v).toLocaleString('en-CA')}`
+
+/** "plus 394 in parking tag operations, which have no measure" */
+export const tagsLine = (n: number) => `plus ${positions(n)} in parking tag operations, which have no measure`
+
+/** Why the figures are marked as estimated: for one program its own note, for a group the programs and methods. */
+export function estimateWords(f: StaffFigures): string {
+  if (!f.estimated.length || f.n === null) return ''
+  if (f.single) return `Estimated count: ${f.estimated[0].note || METHOD_WORDS[f.estimated[0].method] || f.estimated[0].method}`
+  const byMethod = new Map<string, string[]>()
+  for (const e of f.estimated) byMethod.set(e.method, [...(byMethod.get(e.method) ?? []), e.name])
+  const share = f.estimatedN / f.n
+  return `${positions(f.estimatedN)} of the ${positions(f.n)} positions (${(share * 100).toFixed(0)}%) are our estimates: ` +
+    [...byMethod].map(([m, names]) => `${METHOD_WORDS[m] ?? m} (${names.join(', ')})`).join('; ') + '.'
+}
+
+/** "Left out, with no measure: City Council (the count appears to cover elected officials only …)" */
+export function leftWords(f: StaffFigures): string {
+  if (!f.left.length) return ''
+  return `Left out of both the positions and the dollars, with no measure: ${f.left.map(x => x.name).join(', ')}.`
+}
+
+// The staffing trend: the selection's parts, year by year
+
+export interface StaffLine { name: string; figs: StaffFigures[] }
+export interface StaffTrend {
+  ok: boolean
+  level: Col | null       // the level of the lines, or null for one line
+  levelName: string
+  total: StaffLine
+  parts: StaffLine[]      // all of them, largest first by positions in any year
+  charted: StaffLine[]    // the five largest, or all of up to six
+  rest: StaffLine | null  // the others, added up first, then divided
+  codes: string[]         // every code in the selection, in any year
+}
+
+/**
+ * A staffing trend: the selection's programs or groups of programs, each followed by code through the years,
+ * as the amounts' trend selects them (trendSelection). Only for selections of whole programs: the path's levels at
+ * or above the program. The rule of five applies, ranked by positions in any year.
+ */
+export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[]): StaffTrend {
+  const levels = LEVELS[lens], ok = programLevels()
+  const empty: StaffTrend = { ok: false, level: null, levelName: '', total: { name: '', figs: [] }, parts: [], charted: [], rest: null, codes: [] }
+  if (!staffPathOk(lens, path)) return empty
+  const { sel, named } = trendSelection(c, ds, year, lens, path, 'all')
+  const codesIn = (i: number, keep: (r: number) => boolean = () => true) => {
+    const s = new Set<string>()
+    for (const r of sel[i].idx) if (keep(r)) s.add(label(ds[i], 'program_code', r))
+    return s
+  }
+  const all = new Set<string>()
+  ds.forEach((_d, i) => codesIn(i).forEach(k => all.add(k)))
+  const total: StaffLine = { name: named[named.length - 1] ?? '', figs: ds.map((d, i) => staffFor(c, d.year, codesIn(i))) }
+  // The level of the lines: the next one at or above the program that splits the selection
+  let level: Col | null = null
+  let groups = new Map<string, Set<string>[]>()
+  const lookups = LENS_INFO[lens]?.lookups ?? 0
+  for (let at = path.length; at < levels.length && ok.has(levels[at]); at++) {
+    const col = levels[at], program = isProgramCol(col)
+    if (!program && at < lookups && ds.every((d, i) => copiesNext(d, sel[i], lens, at))) continue
+    const g = new Map<string, Set<string>[]>()
+    ds.forEach((d, i) => sel[i].idx.forEach(r => {
+      const code = label(d, 'program_code', r)
+      if (hiddenCode(c, 'program_code', code)) return
+      const k = program ? code : label(d, col, r)
+      let v = g.get(k)
+      if (!v) { v = ds.map(() => new Set<string>()); g.set(k, v) }
+      v[i].add(code)
+    }))
+    if (g.size <= 1 && !program) continue
+    if (g.size > 1) { level = col; groups = g }
+    break
+  }
+  const keyed = [...groups].map(([k, sets]) => ({
+    k, sets, line: { name: level && isProgramCol(level) ? programName(c, k) : k, figs: ds.map((d, i) => staffFor(c, d.year, sets[i])) } as StaffLine,
+  }))
+  // Two programs of the same name would share a line's name: add the code
+  const seen = new Map<string, number>()
+  keyed.forEach(p => seen.set(p.line.name, (seen.get(p.line.name) ?? 0) + 1))
+  keyed.forEach(p => { if ((seen.get(p.line.name) ?? 0) > 1) p.line.name = `${p.line.name} (${p.k})` })
+  const peak = (l: StaffLine) => Math.max(0, ...l.figs.map(f => f.n ?? 0))
+  keyed.sort((a, b) => peak(b.line) - peak(a.line))
+  const parts = keyed.map(p => p.line)
+  let charted = parts, rest: StaffLine | null = null
+  if (keyed.length > MAX_LINES) {
+    charted = parts.slice(0, TOP_LINES)
+    const others = keyed.slice(TOP_LINES)
+    rest = { name: 'The rest', figs: ds.map((d, i) => staffFor(c, d.year, others.flatMap(p => [...p.sets[i]]))) }
+  }
+  return { ok: true, level, levelName: level ? LEVEL_NAMES[level] ?? level : '', total, parts, charted, rest, codes: [...all] }
+}
+
+/** A staffing line's values for a measure, in the dollars chosen (positions are never scaled). */
+export function staffValues(c: Common, l: StaffLine, m: StaffMeasure, scale: Scale): (number | null)[] {
+  return l.figs.map(f => {
+    if (m === 'positions') return f.n
+    const p = perPosition(c, f, scale)
+    return m === 'pay' ? p.ppp : p.spp
+  })
+}

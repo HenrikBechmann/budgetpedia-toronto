@@ -13,6 +13,8 @@ import { Lines, OTHER, SaveChart, SERIES } from './Chart'
 import { CiteLine, download } from './Dialogs'
 import { unitWords } from './Panel'
 import { VERSION_WORDS } from './version'
+import type { StaffFigures, StaffLine, StaffMeasure } from './staffing'
+import { dollars, METHOD_WORDS, positions, STAFF_NAMES, STAFF_TERMS, staffPathOk, staffTrend, staffValues } from './staffing'
 
 interface Props {
   c: Common
@@ -29,6 +31,8 @@ interface Props {
   groupings: string      // "Groupings as of …", or '' when none are used
   fileName: string       // without the extension
   onCite: (c: Citation) => void
+  staff: StaffMeasure | null           // a staffing measure, or null for amounts (cbrief-042)
+  onStaff: (m: StaffMeasure | null) => void
 }
 
 /** What a trend's footer needs: the table as shown, in dollars (not rounded to the unit), and how to name it. */
@@ -46,6 +50,8 @@ interface Foot {
   groupings: string
   fileName: string
   onCite: (c: Citation) => void
+  staffing?: boolean     // the staffing measures: another source and citation (cbrief-042)
+  extra?: string[]       // more comment lines at the end of the downloaded table
 }
 
 /** "revision 3 (2019 to 2025) and revision 4 (2026)": the published revision of each year's figures. */
@@ -79,6 +85,15 @@ function LineName({ s }: { s: Series }) {
 }
 
 function trendCitation(f: Foot): Citation {
+  if (f.staffing) {
+    return {
+      text: `Budgetpedia Toronto, Henrik Bechmann, staffing measures from the City of Toronto's approved operating budgets, ${span(f.c)}. ` +
+        `${f.title}. ${f.sub}${chartedWords(f)} From ${f.c.staffing.file} (${f.c.staffing.produced_on}), from the City's counts of positions and its detailed budgets.` +
+        `${f.groupings ? ` ${f.groupings}.` : ''} ${VERSION_WORDS}.`,
+      url: location.href,
+      after: retrieved(),
+    }
+  }
   return {
     text: `Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statements of the City of Toronto's approved operating budgets, ${span(f.c)}, ${revisions(f.c)}. ` +
       `${f.title}. ${f.sub}${chartedWords(f)} Statement base: ${f.c.statement_base}.${f.groupings ? ` ${f.groupings}.` : ''} ${VERSION_WORDS}.`,
@@ -99,11 +114,13 @@ function TrendFoot(f: Foot) {
     const line = (s: Series, row = true) => [q(s.name), ...s.values.map(v => (v === null ? '' : cents(v))), ...mark(s, row), ...names(s)].join(',')
     // In the file a missing year is a blank cell, not a dash
     const blank = f.dash ? ` ${f.dash.replace('A dash means', 'A blank cell means')}` : ''
+    const source = f.staffing ? `Source: Budgetpedia Toronto, ${f.c.staffing.file} (${f.c.staffing.produced_on}).` : 'Source: Budgetpedia Toronto, from City of Toronto budgets.'
     return [
-      q(`# ${f.title}. ${f.sub}${blank}${chartedWords(f)} Source: Budgetpedia Toronto, from City of Toronto budgets.${f.groupings ? ` ${f.groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`),
+      q(`# ${f.title}. ${f.sub}${blank}${chartedWords(f)} ${source}${f.groupings ? ` ${f.groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`),
       [q(f.head), ...f.c.years, ...(f.charted ? ['charted'] : []), ...(pub ? ['published names'] : [])].join(','),
       ...f.rows.map(r => line(r)),
       ...(f.total ? [line(f.total, false)] : []),
+      ...(f.extra ?? []).map(x => q(`# ${x}`)),
     ].join('\n') + '\n'
   }
   const citation = trendCitation(f)
@@ -136,7 +153,153 @@ function useYears(c: Common, filter: string, needed: boolean): YearData[] | null
 
 const span = (c: Common) => `${c.years[0]} to ${c.years[c.years.length - 1]}`
 
-export function Trend({ c, year, lens, path, measure, filter, rootName, scale, chart, ticked, onTick, groupings, fileName, onCite }: Props) {
+/**
+ * A trend: amounts, or where the selection is a whole program, a group of programs or the whole City, a choice of
+ * staffing measures instead (cbrief-042).
+ */
+export function Trend(p: Props) {
+  const { c, lens, path, filter, staff, onStaff } = p
+  const ok = staffPathOk(lens, path)
+  const ds = useYears(c, filter, ok && staff !== null)
+  const choice = ok && (
+    <div className="rhead">
+      <Choice label="Chart" value={staff ? 'staff' : 'amounts'} onChange={v => onStaff(v === 'staff' ? staff ?? 'positions' : null)}
+        options={[['amounts', 'Amounts'], ['staff', 'Staffing']]} />
+      {staff && (
+        <Choice label="Staffing" value={staff} onChange={onStaff}
+          options={(Object.keys(STAFF_NAMES) as StaffMeasure[]).map(m => [m, STAFF_NAMES[m]])} />
+      )}
+    </div>
+  )
+  if (!ok || !staff) return <>{choice}<AmountsTrend {...p} /></>
+  if (ds === 'failed') return <>{choice}<p className="loading">Could not load the years.</p></>
+  if (!ds) return <>{choice}<p className="loading">Loading {span(c)}…</p></>
+  return <>{choice}<StaffTrendView {...p} m={staff} ds={ds} /></>
+}
+
+/** A segmented choice, as in the settings bar. */
+function Choice<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
+  return (
+    <div className="ctl seg" role="radiogroup" aria-label={label}>
+      <span>{label}</span>
+      <div>
+        {options.map(([v, text]) => (
+          <button key={v} role="radio" aria-checked={v === value} className={v === value ? 'on' : ''} onClick={() => onChange(v)}>{text}</button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/**
+ * Staffing measures over the years: operating positions, pay per position or support per position, for the
+ * selection's programs or groups of programs, ranked by positions, by the rule of five; a group adds up first, then
+ * divides. A count we estimated is marked * and explained.
+ */
+function StaffTrendView({ c, ds, year, lens, path, rootName, scale, chart, groupings, fileName, onCite, m }: Props & { m: StaffMeasure; ds: YearData[] }) {
+  const [view, setView] = useState<View | null>(null)
+  const t = staffTrend(c, ds, year, lens, path)
+  // Lenses with an “In the 2026 structure” choice
+  const R = LENS_INFO[lens]?.def.restated
+  const many = t.parts.length > 1
+  const name = pathName(lens, path, rootName)
+  const title = `${name}: ${STAFF_NAMES[m].toLowerCase()}${many ? `, by ${t.levelName}` : ''}, ${span(c)}`
+  const money = m !== 'positions'
+  const fmt = money ? dollars : positions
+  const sub = `Approved budgets: the positions they pay for, not actual staffing.${money ? ` Per position, ${scale.real ? `in ${c.base_year} dollars` : 'in dollars of each year'}. ${STAFF_TERMS}` : " A group adds up its programs' positions."}`
+  const est = (f: StaffFigures) => f.n !== null && f.estimated.length > 0
+  const vals = (l: StaffLine) => staffValues(c, l, m, scale)
+  const cell = (l: StaffLine, i: number) => {
+    const v = vals(l)[i], f = l.figs[i]
+    return v === null ? '–' : <>{fmt(v)}{est(f) && <abbr className="est" title={estimateOf(f)}>*</abbr>}</>
+  }
+  const line = (l: StaffLine, color: string, rest = false) => ({
+    name: l.name, color, rest,
+    values: vals(l).map((v, i) => ({ year: c.years[i], value: v, text: v === null ? '–' : `${fmt(v)}${est(l.figs[i]) ? ' (count partly estimated)' : ''}` })),
+  })
+  // A part with no measure in any year, such as the corporate accounts, has no line; the table still lists it
+  const lines = (many
+    ? [...t.charted.map((l, i) => line(l, SERIES[i])), ...(t.rest ? [line(t.rest, OTHER, true)] : [])]
+    : [line(t.total, SERIES[0])]).filter(l => l.values.some(v => v.value !== null))
+  const anyValue = lines.length > 0
+  const tags = m === 'positions' && t.total.figs.some(f => f.tags !== null)
+  const dash = t.total.figs.some(f => f.n === null) || t.parts.some(l => l.figs.some(f => f.n === null))
+    ? 'A dash means no measure that year: the reasons are in the notes.' : ''
+
+  // The notes: estimated counts, programs left out, how a figure is given, and why nothing shows, each with its years
+  const gather = (pick: (f: StaffFigures) => string[]) => {
+    const by = new Map<string, number[]>()
+    t.total.figs.forEach(f => pick(f).forEach(k => by.set(k, [...(by.get(k) ?? []), f.year])))
+    return [...by].map(([text, years]) => ({ text, years }))
+  }
+  const estimated = gather(f => f.estimated.map(e => `${e.name}: ${e.note || METHOD_WORDS[e.method] || e.method}`))
+  const left = gather(f => f.left.map(x => `${x.name}: ${x.reason}`))
+  const how = gather(f => f.notes)
+  const none = gather(f => (f.n === null && f.tags === null && f.none ? [f.none] : []))
+  const tagNote = tags ? 'Parking tag operations (Non-Program Expenditures) have positions but no figures per position, so they are left out of the totals and shown on a line of their own.' : ''
+  const notes = codeNotes(c, lens, path, t.codes)
+  const extra = [
+    ...(tags ? [`Plus parking tag operations, which have no measure: ${t.total.figs.map(f => `${f.year} ${f.tags ?? '–'}`).join('; ')}`] : []),
+    ...estimated.map(e => `Estimated count, ${yearsWords(e.years)}: ${e.text}`),
+    ...left.map(e => `Left out of both the positions and the dollars, ${yearsWords(e.years)}: ${e.text}`),
+    ...how.map(e => `${yearsWords(e.years)}: ${e.text}`),
+  ]
+  const head = many ? cap(t.levelName) : ''
+  const series = (l: StaffLine): Series => ({ name: l.name, values: vals(l) })
+  const charted = many && t.rest ? t.charted.map(l => l.name) : null
+  return (
+    <section className="panel">
+      {(!chart || !anyValue) && <div className="ptitle"><h2>{title}</h2><p className="sub">{sub}{dash && ` ${dash}`}</p></div>}
+      {chart && anyValue && (
+        <Lines title={title} subtitle={[sub, `Source: Budgetpedia Toronto, ${c.staffing.file}.`]} lines={lines}
+          unit={money ? 'Dollars per position' : 'Operating positions'} onView={setView} />
+      )}
+      {chart && t.rest && (
+        <p className="sub manynote">Too many items to read in one chart. It shows the five with the most positions in any year, and {t.rest.name.toLowerCase()} added up first, then divided.</p>
+      )}
+      <div className="hscroll">
+        <table className="fig">
+          <thead><tr><th>{head}</th>{c.years.map(y => <th key={y} className="n">{y}</th>)}</tr></thead>
+          <tbody>
+            {many && t.parts.map(l => <tr key={l.name}><th>{l.name}</th>{c.years.map((_y, i) => <td key={i} className="n">{cell(l, i)}</td>)}</tr>)}
+          </tbody>
+          <tfoot>
+            <tr><th>{many ? 'Total' : name}</th>{c.years.map((_y, i) => <td key={i} className="n">{cell(t.total, i)}</td>)}</tr>
+            {tags && (
+              <tr className="other"><th>Plus parking tag operations, which have no measure</th>
+                {t.total.figs.map((f, i) => <td key={i} className="n">{f.tags === null ? '–' : positions(f.tags)}</td>)}</tr>
+            )}
+          </tfoot>
+        </table>
+      </div>
+      <ul className="notes">
+        {estimated.length > 0 && <li>* Estimated counts: {estimated.map(e => `${e.text} (${yearsWords(e.years)})`).join(' ')}</li>}
+        {left.length > 0 && <li>Left out of both the positions and the dollars, with no measure: {left.map(e => `${e.text} (${yearsWords(e.years)})`).join(' ')}</li>}
+        {how.map(e => <li key={e.text}><strong>{yearsWords(e.years)}:</strong> {e.text}</li>)}
+        {none.map(e => <li key={e.text}><strong>No staffing measure, {yearsWords(e.years)}:</strong> {e.text}</li>)}
+        {tagNote && <li>{tagNote}</li>}
+        {money && scale.per100k && <li>Per 100,000 population doesn't apply to figures per position.</li>}
+      </ul>
+      <YearNotes c={c} notes={notes} />
+      {(notes.length > 0 || R) && (
+        <ul className="notes">
+          {notes.length > 0 && <li>Staff counts follow each program's code. Where a note above says that services moved between units, their positions moved with them.</li>}
+          {R && <li>Staff counts are by program, so “As published” and “In the {R.year} structure” give the same line for each program; a group's line changes only where a program moved between groups.</li>}
+        </ul>
+      )}
+      <TrendFoot c={c} groupings={groupings} fileName={`${fileName}-staffing-${m}`} onCite={onCite} staffing extra={extra}
+        title={title} sub={sub} dash={dash} head={head} rows={many ? t.parts.map(series) : []} total={{ ...series(t.total), name: many ? 'Total' : name }}
+        view={chart && anyValue ? view : undefined} charted={charted} other={t.rest?.name} />
+    </section>
+  )
+}
+
+/** Why a figure is marked: each program estimated and how. */
+function estimateOf(f: StaffFigures): string {
+  return f.estimated.map(e => `${e.name}, ${positions(e.n)} positions: ${e.note || METHOD_WORDS[e.method] || e.method}`).join(' ')
+}
+
+function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, chart, ticked, onTick, groupings, fileName, onCite }: Props) {
   // The statement's lines: for the City as a whole and for each type, under the type lens. Everything else follows codes.
   const statement = isTypeLens(lens) && path.length < 2
   const ds = useYears(c, filter, !statement || !!filter)

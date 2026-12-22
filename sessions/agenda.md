@@ -6,7 +6,7 @@ Last updated: 2026-12-22
 
 ## Carryforward from Tuesday, December 22, 2026
 
-For the next planner session, whose name should start with "Budgetpedia Agenda". Read this first. The carryforward from December 21 below still holds where this doesn't replace it, and its paragraphs from "Matching names across years" to "Alex Freeman's analysis" are today's decisions in full.
+For the next planner session, whose name should start with "Budgetpedia Agenda" (the first is "Budgetpedia agenda for Tuesday December 22 (2)", which took over the same afternoon because the first planner session had grown long). Read this first. The carryforward from December 21 below still holds where this doesn't replace it, and its paragraphs from "Matching names across years" to "Alex Freeman's analysis" are today's decisions in full.
 
 **Where things stand.** The dashboard isn't deployed: deploy only when Henrik says. Today:
 - cbrief-039 finished (built from 4cae0f7), and its fresh review was running at the close (session "Cbrief-039 review and About text caveats"). The review also compares the About text's weak points with Alex Freeman's `registry/caveats.csv`, and reports that to Henrik and the planner.
@@ -22,7 +22,11 @@ For the next planner session, whose name should start with "Budgetpedia Agenda".
    - the About wording;
    - pbrief-013's data problems.
    
-   Its Report brings the wording of four service notes to Henrik.
+   **Running** since the afternoon of 2026-12-22, in session "Cbrief-040 budgetpedia". Its start reading: 53% weekly, 77% Fable. The planner's jobs while it runs:
+   - When it asks about its click-through (one vite preview, not on 8080 or 5182, and one headless browser, closed by process id), check the machine first: swap, free memory, any other headless browser, and any Workboxes hold. Then give the OK.
+   - When it reports, check its commits and push, and that `program-scope-changes.csv` only gained rows, with its columns unchanged.
+   - Bring Henrik the wording in its Report: the four service notes, the Conservation Authority note, the break label "Between 2019 and 2020:", the About text's "Our estimates and judgements", and the special levies sentence.
+   - Then a fresh review of cbrief-040, in a prompt that names files only and gives no expected results.
 3. A fresh review of cbrief-040.
 4. The deploy, when Henrik says, with:
    - the licence notices;
@@ -33,7 +37,7 @@ For the next planner session, whose name should start with "Budgetpedia Agenda".
 **After the deploy:** a planning brief that answers every point in Alex Freeman's caveats list (agreed). Start from the cbrief-039 Review's comparison. Reserve contributions that work like costs ($154.7M to $209.7M; his K19) aren't discussed on any of our pages and could move the surplus by 1% or more. Take that one first. Then the seven smaller caveats (K06 to K09, K11, K15, K20); K09, the $250.3M of 2024 Other Recoveries treated as federal shelter money, may be above 1% of the Federal support line. Then the "By functions" lens, the staffing measures, activity matching, small multiples and the combined table.
 
 **Loose ends:**
-- **Henrik's dev server on port 5182** (started by the planner, task bj7vp4mk0) may still be running. It stops when this planner session closes, or Henrik can stop it.
+- **Henrik's dev server on port 5182** was started by the first planner session, and stops when that session closes. To start it again: `cd web/dashboard && npx vite --port 5182 --strictPort --host 127.0.0.1`, then open http://127.0.0.1:5182/dashboard/.
 - **Alex's page** reads `codes.programs.csv` and `program-scope-changes.csv` from GitHub. Keep their columns and the `approved` wording stable (the CLAUDE.md rule). cbrief-040 adds rows to the second file only.
 - **Usage:** 53% of the weekly limit and 77% of the Fable limit at the close, resetting Sunday 27 December. No cap this week. Budgetpedia runs on Opus.
 

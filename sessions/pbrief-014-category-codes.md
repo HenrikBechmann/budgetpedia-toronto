@@ -1,6 +1,6 @@
 ---
 title: Propose codes for the City's categories and sub-categories, 2019 to 2026, so trends can follow them
-status: waiting (codes approved by Henrik, 2026-12-22; the trend notes are being redrafted from output/)
+status: done 2026-12-22 (codes and the ten notes approved by Henrik, 2026-12-22)
 written: 2026-12-22
 depends_on: Henrik's decision of 2026-12-22 below; each year's approved mappings in mappings/{year}.groups.csv
 ---
@@ -72,6 +72,7 @@ depends_on: Henrik's decision of 2026-12-22 below; each year's approved mappings
 - **Produced:** `mappings/codes.categories.csv` (22 codes, 23 rows) and `mappings/codes.sub-categories.csv` (64 codes, 85 rows), every row `proposed (pbrief-014)`. They were drafted by a one-off script (in the session's scratch folder, not kept) and checked with pbrief-013's `ai-scripts/check_codes.py`. No other file changed, apart from this brief and its line in the queue.
 - **Decisions still needed from Henrik:** the ten notes, redrafted from `output/` (see "Notes redrafted from output/"). Lists A and B and questions 1 to 4 are approved.
 - **What the skill should learn:** see the end of this Report.
+- **After approval (2026-12-22):** nothing more to apply here. The code rows were marked approved by the planner. The ten notes go into `mappings/trend-notes.csv` as recorded under Approval: note 4 as `water-waste-capital-2022`, and note 5 as `internal-charges-2020`, a break, with its added sentence. cbrief-039 makes those changes, and the codes column comes in the next coding brief. This session didn't touch that file.
 
 ### The check
 

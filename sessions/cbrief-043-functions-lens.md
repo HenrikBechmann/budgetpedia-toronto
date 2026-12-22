@@ -1,6 +1,6 @@
 ---
 title: The "By functions" lens in the dashboard, with its two groupings, 2019 to 2026, before the deploy
-status: running (approved by Henrik 2026-12-22; started 2026-12-22; all but the build and click-through done, which wait for the Workboxes "clear")
+status: done (approved by Henrik 2026-12-22; run 2026-12-22; built and clicked through in the Workboxes gap; Report has wording for Henrik)
 written: 2026-12-22
 depends_on: pbrief-012 (approved 2026-12-22); pbrief-015 (placements approved 2026-12-22); cbrief-042 (runs first, in the same files)
 ---
@@ -89,7 +89,7 @@ depends_on: pbrief-012 (approved 2026-12-22); pbrief-015 (placements approved 20
 
 ## Report
 
-Run on 2026-12-22 by Claude Opus 5.5 (Claude Code). Commits: 9466447 (mappings) and 2cd187c (code), then this Report; see the end. **Not built yet:** the Workboxes hold was still on when the work was done (planner, 2026-12-22), so there has been no `vite build`, no preview and no click-through. Everything else is done and checked. Not pushed, not deployed.
+Run on 2026-12-22 by Claude Opus 5.5 (Claude Code). Commits: 9466447 (mappings), 2cd187c (code), fe8bbbd (this Report, first version), a6d5620 (`lenses.json`), then the narrow-layout fix and this Report's last version; see the end. The build and the click-through ran in the Workboxes gap (15:23 to 15:26 EST), with the preview on port 5191 and a headless Chromium, both closed by 15:26. Everything is done and checked. Not pushed, not deployed.
 
 **Usage:** start reading 57% weekly, 84% Fable (from the planner). End reading: to come.
 
@@ -140,7 +140,7 @@ Run on 2026-12-22 by Claude Opus 5.5 (Claude Code). Commits: 9466447 (mappings) 
 9. **Internal charges:** rows are counted as in the other lenses, so every total matches the statement. The dashboard shows internal charges only as a statement line, under By inputs and in Break down by inputs. Nothing separate was built. See the proposal below.
 10. **About:** the draft wording is below. It is not in `about.md`, which holds approved wording only.
     - **The proposed lens note** is in `mappings/lens-notes.csv` as `functions,two-groupings`, with status "proposed (cbrief-043, 2026-12-22)". The exporter leaves unapproved notes out, so readers don't see it yet.
-11. **Rebuilt** with `export_dashboard.py`. The dashboard build and the click-through wait for the planner's "clear".
+11. **Rebuilt** with `export_dashboard.py`, after the mapping files were committed, so that `lenses.json` dates them from commits (a6d5620). Then `npm run build` (`tsc -b && vite build`) wrote the built copy to `web/public/dashboard/`, which git doesn't track. Not deployed.
 
 ### Checks
 
@@ -164,15 +164,13 @@ Run on 2026-12-22 by Claude Opus 5.5 (Claude Code). Commits: 9466447 (mappings) 
 - **Mapping files:** `lenses.csv` and the City file changed only as items 1 and 2 say, checked by parsing. `lens-notes.csv` gained one proposed row, and its earlier bytes are unchanged.
 - **Code checks:** `tsc` is clean on both configs, and oxlint stays at its baseline of 15 warnings.
 - **Addresses:** round trips pass for both groupings on either side; with a drill on the service level of either grouping (`drill=service@functions.city:…`); and in Compare. Old links open as before: `left=org`, `left=inputs&right=org`, and a 2026 `select=` link. `grouping=nonsense` opens the default, and so does the internal id `left=functions.city`, which isn't offered.
-- **Pending the "clear":** the build, and the click-through in a browser on port 5191:
-  - both groupings in One panel, Compare and Trend;
-  - the Grouping select appearing and disappearing;
-  - the corporate accounts section;
-  - S165 under 311;
-  - staffing at and below the root;
-  - the narrowest layout.
-
-  At the narrowest width (240 px), the four lens buttons under Select may now be wider than the pane. That's a fourth button, not the new select. Check it then.
+- **Click-through** in a headless Chromium on the built copy (vite preview on port 5191). No page errors and no console errors on any page.
+  - **Grouping select:** absent on By program. Clicking By functions shows it, set to Budgetpedia groupings, with the address `left=functions`. Choosing City service groupings gives `left=functions&grouping=city`. Clicking By program removes it and the address drops `grouping`. On the Break down side, `right=functions&right_grouping=city` shows its own select beside the lenses.
+  - **One panel, both groupings:** Budgetpedia shows Support, Common, Administration services and Corporate accounts. City shows its six sections, with Corporate accounts (not services) at $705.0M, holding Capital & Corporate Financing, Non-Program Expenditures and Non-Program Revenues. Its staffing shows the 394 parking tag positions, with no measure, as cbrief-042 does at programs.
+  - **Compare** (City, 2026 against 2019) and **Trend** (Budgetpedia, at the root) open with the right totals and wording. Not placed doesn't appear in the trend.
+  - **S165 under 311,** 2021, in a trend: 311 Toronto (now Customer Experience) has four lines, including 311 Information & Business Processing, $1.26M, $1.29M and $1.41M in 2019 to 2021, then dashes. The total line matches the tree's $10.82M in 2021.
+  - **Staffing:** at the root, 61,224.2 positions in 2026, as in the other lenses. Below it, Administration services › Permits, licensing and standards (whole programs) shows 1,344.5 positions. Administration services itself holds parts of programs, so it shows no staffing block, as in cbrief-042 for a single year. The staffing trend by domain shows Support services for 2019 to 2021 only, and dashes elsewhere, as the counts below predict.
+  - **The narrowest layout** (selection pane 240 px): the four lens buttons under Select didn't fit; "By org units" was cut and "By functions" hidden. Fixed in `index.css`: below 300 px the pane's lens buttons wrap in rows (a container query), so the default layout (340 px) keeps its single row. Rebuilt and checked again at both widths. The Grouping select fits in both.
 
 ### Beyond the letter of the brief (for Henrik)
 
@@ -187,7 +185,7 @@ Run on 2026-12-22 by Claude Opus 5.5 (Claude Code). Commits: 9466447 (mappings) 
   - **Other lenses:** unchanged in practice, because By program and By org units place whole programs anyway.
   - **A node of $0 rows only** shows no staffing, with cbrief-042's line.
 - **C. Addresses** show `@` as itself, not `%40`, like `|` and `:`. Only a drill on a grouped service level has one.
-- **D. Spacing and wrapping:** the Grouping select gets spacing below the lens buttons, and wraps in a narrow pane (`index.css`).
+- **D. Spacing and wrapping:** the Grouping select gets spacing below the lens buttons, and wraps in a narrow pane. The lens buttons wrap in rows when the pane is narrower than 300 px, because a fourth button no longer fits at 240 px (`index.css`).
 - **E. The exporter's summary lines** name both groupings, "By functions (Budgetpedia groupings)" and "By functions (City service groupings)", and list the not-placed codes for each year.
 
 ### Wording for Henrik
@@ -220,7 +218,7 @@ Internal services such as Fleet, Facilities and Technology charge much of their 
 
 ### Placements
 
-None looked wrong in the trees checked here. The click-through may show more.
+None looked wrong in the trees checked here or in the click-through.
 
 ### For the skill and later briefs
 
@@ -234,6 +232,8 @@ None looked wrong in the trees checked here. The click-through may show more.
 - **9466447:** the mapping files (`lenses.csv`, `service-functions.city.csv`, the proposed row in `lens-notes.csv`).
 - **2cd187c:** the exporter and the dashboard's code.
 - **This Report.**
-- **To come in the gap:** `lenses.json`, rebuilt after 9466447 so that it records the mapping files' commit dates, then the build and the click-through.
+- **fe8bbbd:** this Report, first version, and the queue status.
+- **a6d5620:** `lenses.json`, rebuilt after 9466447 so that it records the mapping files' commit dates.
+- **The last commit:** the narrow-layout fix in `index.css`, and this Report's last version.
 
 ## Review

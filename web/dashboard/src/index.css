@@ -143,6 +143,12 @@ table.rows { border-collapse: collapse; font-size: .8rem; }
 .lhead .seg + .ctl:not(.seg), .lhead .ctl:not(.seg) + .seg { margin-top: .5rem; }
 .lhead .ctl:not(.seg) { flex-wrap: wrap; row-gap: .25rem; }
 .lhead .ctl select, .rhead .ctl select { max-width: 100%; }
+/* Four lenses don't fit in one row of a narrow selection pane (from 240px): there, and only there, the buttons wrap in rows */
+.lhead { container-type: inline-size; }
+@container (max-width: 300px) {
+  .lhead .seg > div { flex-wrap: wrap; min-width: 0; }
+  .lhead .seg button { flex: 1 1 auto; }
+}
 .node .mark { color: var(--band); font-weight: 700; margin-left: .15rem; }
 .lnote { color: var(--soft); margin: .75rem .75rem 1rem; padding-top: .6rem; border-top: 1px solid var(--line); line-height: 1.45; }
 .pnotes { color: var(--soft); margin: 0 0 .75rem; padding: 0; list-style: none; line-height: 1.45; }

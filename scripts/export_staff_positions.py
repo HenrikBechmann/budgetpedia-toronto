@@ -6,7 +6,8 @@ Usage: export_staff_positions.py YEAR
 Reads the City Council agenda items that approve the budget, in data/budget agendas/
       (for 2023, staff's budget notes in data/budget notes/ instead), and the table of
       positions in the year's budget book, in data/budget books/
-Writes data/summaries/{year}.staff-positions.csv, one row per sentence about positions
+Writes data/summaries/{year}.staff-positions.csv, one row per sentence about positions, and
+      after them a row for each split that a program's budget note gives (BUDGET_NOTES)
 
 A split is copied, never worked out. A program that has no sentence gets the budget book's
 total, marked as an estimate. Nothing is written unless every check passes.
@@ -279,6 +280,74 @@ CITED = [
         "$1.729 19 Toronto Building $0.694 9 Parks, Forestry and Recreation $2.069 24 Legal Services $0.740 4 "
         "Toronto Water $1.674 15 Total $14.148 150"),
 ]
+
+# The City's own split for a program-year that the agenda item and the budget book give only as a total, from the
+# program's budget note (cbrief-042, item 1). Each becomes a row of kind "budget note", after the others, so that
+# no row number changes. These rows aren't added up: the program's "book only" row already counts its positions.
+# For the TTC in 2022 the note gives operating positions only, for the two lines together.
+NOTE_2020_SW = ("Staff's version of the budget note, from before Council's decision. Its total is the same as the "
+                "budget book's approved figure, 1,128.3.")
+NOTE_TTC_2022 = ("The 2023 budget note's figure for the 2022 Budget, for the TTC as a whole: it gives operating positions "
+                 "only (its footnote: \"YoY comparison based on approved positions\"). The budget book's two TTC lines add "
+                 "to 16,467.1 positions, so about 2,626 of them are probably capital positions. The note gives no 2022 split "
+                 "between the two lines.")
+BUDGET_NOTES = {
+    2020: [
+        dict(program="Solid Waste Management Services", total=1128.3, op=1077.9, cap=50.4, page=6, basis="recommended",
+             file="2020.Solid Waste Management Services.900a-SWMS-2020-Public-Book-V2.pdf", note=NOTE_2020_SW,
+             quote="City Council approve the 2020 staff complement for Solid Waste Management Services of 1,128.3 "
+                   "positions, comprising 50.4 capital positions and 1,077.9 operating positions"),
+        dict(program="Toronto Parking Authority", total=326.5, op=326.5, cap=0.0, page=5,
+             file="2020.Toronto Parking Authority.974f-TPA-2020-Public-Book-V3.pdf",
+             quote="City Council approve the 2020 staff complement for Toronto Parking Authority of 326.5 operating positions"),
+        dict(program="Toronto Water", total=1820.3, op=1725.3, cap=95.0, page=5,
+             file="2020.Toronto Water.904f-TW-2020-Public-Book-V2.pdf",
+             quote="City Council approve the 2020 staff complement of 1,820.3 positions, comprising of 95 capital "
+                   "positions and 1,725.3 operating positions"),
+    ],
+    2021: [
+        dict(program="Solid Waste Management Services", total=1125.3, op=1077.7, cap=47.6, page=9,
+             file="2021.Solid Waste Management Services.96e1-SWM-2021-Public-Book.pdf",
+             quote="City Council approve the 2021 staff complement for Solid Waste Management Services of 1,125.3 "
+                   "positions comprised of 47.6 capital position and 1,077.7 operating positions"),
+        dict(program="Toronto Parking Authority", total=326.5, op=326.5, cap=0.0, page=6,
+             file="2021.Toronto Parking Authority.8f03-TPA-2021-Public-Book.pdf",
+             quote="City Council approve the 2021 staff complement for Toronto Parking Authority of 326.5 operating positions"),
+        dict(program="Toronto Water", total=1841.3, op=1725.3, cap=116.0, page=7,
+             file="2021.Toronto Water.96f5-TW-2021-Public-Book.pdf",
+             quote="City Council approve the 2021 staff complement for Toronto Water of 1,841.3 positions comprised of "
+                   "116.0 capital position and 1,725.3 operating positions"),
+    ],
+    2022: [
+        dict(program="Toronto Transit Commission", total=None, op=13841.0, cap=None, page=11,
+             file="2023.Toronto Transit Commission.backgroundfile-231069.pdf", note=NOTE_TTC_2022,
+             quote="Approved Operating Positions** 12,838 13,841"),
+    ],
+}
+
+
+def note_rows(year, problems, check=True):
+    """The year's rows from budget notes. With check, the quote and its figures must be on the page cited."""
+    rows = []
+    for n in BUDGET_NOTES.get(year, []):
+        path = DATA / "budget notes" / n["file"]
+        if check:
+            if not path.exists():
+                problems.append(f"budget note missing: {n['file']}")
+                continue
+            page = tight(pdfium.PdfDocument(path)[n["page"] - 1].get_textpage().get_text_range())
+            if tight(n["quote"]) not in page:
+                problems.append(f"{n['file']} p. {n['page']}: quote not found: {n['quote'][:80]}")
+            said = {number(x) for x in re.findall(r"(?<![\w.])" + NUMBER + r"(?![\w])", n["quote"])}
+            for value in (n["total"], n["op"], n["cap"]):
+                if value and value not in said:
+                    problems.append(f"{n['file']} p. {n['page']}: {value} isn't in the quote")
+        split = ("operating only" if n["total"] is None else "all operating" if n["op"] == n["total"] else "stated")
+        rows.append(dict(program=n["program"], kind="budget note", total=n["total"], op=n["op"], cap=n["cap"], split=split,
+                         total_source="" if n["total"] is None else "stated", basis=n.get("basis", "approved"),
+                         notes=[n["note"]] if n.get("note") else [], item="", quote=n["quote"], page=n["page"],
+                         file=str(path.relative_to(ROOT)), on_top=False))
+    return rows
 
 
 def tight(text):
@@ -566,7 +635,7 @@ def splits(every):
     found = {}
     for year, rows in every.items():
         for r in rows:
-            if r["kind"] == "total" and r["split"] != "not stated":
+            if r["kind"] in ("total", "budget note") and r["split"] in ("stated", "all operating"):
                 found.setdefault(key(r["program"]), {})[year] = (r["cap"] or 0, r["total"])
     return found
 
@@ -609,12 +678,14 @@ def main(year):
     if problems:
         sys.exit("\n".join(problems[:40]) + f"\n{len(problems)} problems. Nothing was written.")
     tidy(year, rows)
-    every = {year: rows}
+    notes_ = note_rows(year, problems)
+    every = {year: rows + notes_}
     for other in YEARS:
         if other != year:
             every[other] = build(other, problems, [])
             if not problems:
                 tidy(other, every[other])
+                every[other] += note_rows(other, problems, check=False)
     known = splits(every)
     path, column, lines = read_book(year, problems)
 
@@ -687,6 +758,32 @@ def main(year):
                          split="not stated", total_source="stated", book=line["label"], book_value=line["value"],
                          gap=0.0, notes=[note], item="", quote=line["line"], page=line["page"],
                          file=str(path.relative_to(ROOT))))
+    # The budget notes' rows come last. A "book only" row that one of them covers points to it.
+    first = len(rows) + 1
+    for i, n in enumerate(notes_):
+        at, k = first + i, key(n["program"])
+        lines_ = [l for l in lines if key(l["label"]) == k or key(l["label"]).startswith(k + " ")]
+        covered = [r for r in rows if r["kind"] == "book only" and r["book"] in [l["label"] for l in lines_]]
+        if not covered:
+            problems.append(f"{n['program']}: no book only row for the budget note's figure")
+            continue
+        n["book"] = " + ".join(r["book"] for r in covered)
+        n["book_value"] = sum(r["book_value"] for r in covered)
+        if n["total"] is not None:
+            n["gap"] = n["total"] - n["book_value"]
+            if abs(n["gap"]) > 0.05:
+                problems.append(f"{n['program']}: the budget note's total {n['total']} isn't the book's {n['book_value']}")
+        for r in covered:
+            if len(covered) > 1:
+                r["notes"].append(f"Row {at}, from a budget note, gives {n['op']:,g} operating positions "
+                                  "for the TTC's lines together.")
+            elif n["op"] == n["total"]:
+                r["notes"][0] = (r["notes"][0].split(" May include")[0] + f" The program's budget note (row {at}) says all "
+                                 f"{n['op']:,g} are operating positions: no capital positions.")
+            else:
+                r["notes"][0] = (r["notes"][0].split(" May include")[0] + f" The program's budget note (row {at}) splits it: "
+                                 f"{n['cap']:,g} capital positions and {n['op']:,g} operating positions.")
+    rows += notes_
     for row in rows:
         if row["split"] == "not stated" and "capital positions" not in " ".join(row["notes"]) and row["total"]:
             problems.append(f"{row['program']}: no note about capital positions")
@@ -707,7 +804,8 @@ def main(year):
             writer.writerow(dict(
                 year=year, row=n, program=r["program"], kind=r["kind"], total_positions=show(r["total"]),
                 operating_positions=show(r["op"]), capital_positions=show(r["cap"]), split=r["split"],
-                total_source=r["total_source"], basis="book estimate" if only else "recommended" if year == 2023 else "approved",
+                total_source=r["total_source"],
+                basis=r.get("basis") or ("book estimate" if only else "recommended" if year == 2023 else "approved"),
                 book_program=r.get("book", ""), book_positions=show(r.get("book_value")), difference=show(r.get("gap")),
                 note=" ".join(r["notes"]), item=r["item"], quote=r["quote"].strip(), source_file=r["file"], pdf_page=r["page"]))
     report(year, rows, skipped, gaps, lines, out)

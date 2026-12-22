@@ -247,6 +247,17 @@ Found while coding the services (pbrief-013), and checked in `output/` against t
 - **Housing Development and Revitalization, 2025.** $286.3M in 2024, of which $255.5M is Other Expenditures, and $2.9M in 2025. The grants left the operating budget, but the service stayed; the 2025 book's $5.2M gross is for it and Housing Development and Improvement together ($2.9M and $2.3M in the detailed budget; `2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf` p.166). Its 2023 name was New Affordable Housing Development ($175.5M).
 - **Environment & Energy, 2020.** It moved to a division of its own with the same four activities, but falls from $55.1M to $17.1M, $35.3M of it in Energy Management & Programs. In the same year Facilities Maintenance rises by $45.0M. The files don't show a move between them; that is a guess from the amounts.
 
+## Staff counts are incomplete or don't fit the dollars
+
+Found while settling the staffing measures (pbrief-011, approved 2026-12-22). The City counts positions by program only, in its budget decisions, budget notes and budget books, and the counts don't always give what the measures need:
+
+- Some years give a program's total without the split into operating and capital, such as Toronto Police Service from 2021, and from 2020 one count for the whole TTC rather than for its two programs.
+- Some staff tables give a total from before changes made later in the same item, or in 2023 by Council, so the budget book's total differs.
+- Some counts don't fit the pay beside them: City Council and the Mayor's Office appear to count elected officials only, the Housing Secretariat's 2022 count leaves out a service that moved in that year, and the TRCA's 2019 count is for an outside authority.
+- Non-Program Expenditures counts the staff of parking tag operations, but its pay also holds accounts for the whole City that the detailed budget doesn't separate.
+
+Each estimate, its method and its source, and the reason for each program-year with no measure, are in pbrief-011's Report and in `output/staffing.csv` (columns `count_method`, `count_note` and `measure_note`), which cbrief-042 writes.
+
 ## Row-level defects
 
 - 2022: until 2026-12-19, our workbook was an earlier copy with the same 19,714 rows in a different order. It was replaced that day, so 2022 row numbers in older commits don't match. All eight workbooks are now identical to the City's downloads.

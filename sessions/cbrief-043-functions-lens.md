@@ -1,6 +1,6 @@
 ---
 title: The "By functions" lens in the dashboard, with its two groupings, 2019 to 2026, before the deploy
-status: waiting (for Henrik's approval)
+status: queued (approved by Henrik 2026-12-22; runs after cbrief-042)
 written: 2026-12-22
 depends_on: pbrief-012 (approved 2026-12-22); pbrief-015 (placements approved 2026-12-22); cbrief-042 (runs first, in the same files)
 ---
@@ -21,7 +21,7 @@ depends_on: pbrief-012 (approved 2026-12-22); pbrief-015 (placements approved 20
 - `scripts/export_dashboard.py` and `web/dashboard/src/` (`App.tsx`, `model.ts`, `url.ts`, `Outliner.tsx`, `Panel.tsx`, `Trend.tsx`, `Metrics.tsx`, `about.md` and the rest), as cbrief-042 leaves them. Read cbrief-042's Report first.
 - `output/{year}.normalized-budget.csv` and `output/{year}.statement.csv`, 2019 to 2026.
 
-**Approval:** Henrik asked for this brief on 2026-12-22 ("agreed, write the By functions coding brief"), to run before the deploy, after cbrief-042. Waiting for his approval of the brief. New wording shown to readers goes to Henrik in the Report.
+**Approval:** Henrik asked for this brief on 2026-12-22 ("agreed, write the By functions coding brief"), to run before the deploy, after cbrief-042. Approved by Henrik on 2026-12-22 ("agreed, cbrief-043 approved"). New wording shown to readers goes to Henrik in the Report.
 
 **Output**
 

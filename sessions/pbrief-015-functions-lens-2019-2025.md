@@ -28,7 +28,7 @@ depends_on: pbrief-012 (2026 groupings, approved 2026-12-22); pbrief-013 (servic
 - `output/{year}.normalized-budget.csv` and `output/{year}.statement.csv`, 2019 to 2025.
 - `ai-scripts/check_function_groupings.py`.
 
-**Approval:** Henrik asked for this brief on 2026-12-22 ("yes, write the planning brief for the 36 services"). He approved the brief with its four recommendations the same day ("agreed, pbrief-015 approved"). The placements themselves need his approval again when they're proposed.
+**Approval:** Henrik asked for this brief on 2026-12-22 ("yes, write the planning brief for the 36 services"). He approved the brief with its four recommendations the same day ("agreed, pbrief-015 approved"). The placements themselves need his approval again when they're proposed. **Placements approved** (Henrik, 2026-12-22, "agreed to all, approve the placements"): questions A to D as recommended. A: the 21 placements and the widened years, every row now `approved` (the planner changed the `status` column only, and the `--approved-only` check passes for 2019 to 2026). B: S172 in City Government › Accountability. C: S167 stays one row. D: the two renamed toronto.ca categories ("Garbage, Organics & Recycling", "Taxes & Utilities") are fixed in the coding brief for the lens.
 
 **Questions, with recommendations** (approved by Henrik 2026-12-22):
 

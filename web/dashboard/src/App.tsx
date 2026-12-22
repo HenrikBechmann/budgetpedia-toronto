@@ -243,7 +243,7 @@ export default function App() {
           options={[['nominal', 'Of each year'], ['real', `${c.base_year} dollars`]]} />
         <label className="ctl check">
           <input type="checkbox" checked={s.per100k} onChange={e => go({ ...s, per100k: e.target.checked })} />
-          <span>Per 100,000 people</span>
+          <span>Per 100,000 population</span>
         </label>
         <label className="ctl">
           <span>Programs</span>
@@ -325,7 +325,7 @@ export default function App() {
               )
             })}
             {(s.real || s.per100k) && <ul>{c.estimates.map(e => <li key={e}>{e}</li>)}</ul>}
-            {groupings && <p className="soft">{groupings}: {groupingWords()}, from the mapping files, and can change.</p>}
+            {groupings && <p className="soft">{groupingWords()}, from the mapping files, and can change. {groupings}.</p>}
             <p className="soft">
               <strong>It's a draft, made with an AI assistant.</strong> Separate AI sessions have checked it, but no separate person has.
               Made by <a href="https://bsky.app/profile/henrikbechmann.bsky.social">Henrik Bechmann</a>. Budgetpedia isn't part of the City of Toronto.
@@ -344,11 +344,11 @@ export default function App() {
   )
 }
 
-/** "the “By org units” lens and the filters are our groupings", with the lens names from lenses.json. */
+/** "Groupings by org units and the filters are ours", with the lens names from lenses.json (in_sentence). */
 function groupingWords(): string {
   const names = lookupLensNames()
-  if (!names.length) return 'the filters are our groupings'
-  return `the ${listWords(names)} ${names.length > 1 ? 'lenses' : 'lens'} and the filters are our groupings`
+  if (!names.length) return 'The filters are ours'
+  return `Groupings by ${listWords(names)} and the filters are ours`
 }
 
 function Header() {

@@ -20,7 +20,7 @@ export interface Restated {
   moves: { year: number; service: string; from: string; to: string }[]
 }
 export interface LensDef {
-  id: string; label: string; levels: LensLevel[]; notes: LensNote[]
+  id: string; label: string; in_sentence: string; levels: LensLevel[]; notes: LensNote[]
   lookup?: Record<string, Record<string, string[]>>         // year -> code -> the lookup levels
   notes_by_code?: Record<string, Record<string, string>>    // year -> code -> note on the placement
   ours?: Record<string, Record<string, boolean>>            // year -> code -> placed by us, not by the City

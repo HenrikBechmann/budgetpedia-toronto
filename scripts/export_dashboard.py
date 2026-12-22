@@ -156,7 +156,9 @@ def lenses(name_of, display):
         for x in lv:
             if (x["column"] in LABELLED) == bool(x["lookup_column"]):
                 raise SystemExit(f"lens-levels.csv: {r['lens']} {x['column']}: a row column, or a new column from a lookup")
-        lens = {"id": r["lens"], "label": r["label"],
+        if not r.get("in_sentence"):
+            raise SystemExit(f"lenses.csv: {r['lens']} has no in_sentence name")
+        lens = {"id": r["lens"], "label": r["label"], "in_sentence": r["in_sentence"],
                 "levels": [{"column": x["column"], "name": x["name"], "lookup": bool(x["lookup_column"])} for x in lv],
                 "notes": notes.get(r["lens"], [])}
         if r["lookup_file"]:

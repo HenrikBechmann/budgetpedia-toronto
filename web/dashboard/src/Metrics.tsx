@@ -41,7 +41,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
       name: shareName, av: shares ? pct(a.share) : '–', bv: shares ? pct(b.share) : '–',
       dv: shares && a.share !== null && b.share !== null ? `${a.share - b.share < 0 ? '−' : ''}${Math.abs((a.share - b.share) * 100).toFixed(1)} points` : '–', pv: '',
     },
-    { name: 'Per 100,000 people', av: money(a.per100k, small), bv: money(b.per100k, small), dv: money(a.per100k - b.per100k, small), pv: change(a.per100k, b.per100k, b.amount) },
+    { name: 'Per 100,000 population', av: money(a.per100k, small), bv: money(b.per100k, small), dv: money(a.per100k - b.per100k, small), pv: change(a.per100k, b.per100k, b.amount) },
   ]
   let matched: { value: string; label: string; a: number | null; b: number | null }[] = []
   if (a.groups && b.groups && level) {

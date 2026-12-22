@@ -15,7 +15,7 @@ export interface Step { col: Col; value: string }
  * in their order; LEVELS has the levels of each lens from the top, restated variants included. The outliner
  * goes down each branch as far as its rows split: its edges are ragged.
  */
-export interface LensInfo { id: Lens; label: string; def: LensDef; lookups: number; restated?: Lens; restatedOf?: Lens }
+export interface LensInfo { id: Lens; label: string; sentence: string; def: LensDef; lookups: number; restated?: Lens; restatedOf?: Lens }
 export const LENSES: LensInfo[] = []
 export const LENS_INFO: Record<Lens, LensInfo> = {}
 export const LEVELS: Record<Lens, Col[]> = {}
@@ -26,7 +26,7 @@ export function registerLenses(f: LensFile) {
   for (const def of f.lenses) {
     const cols = def.levels.map(v => v.column), lookups = def.levels.filter(v => v.lookup).length
     def.levels.forEach(v => { LEVEL_NAMES[v.column] ??= v.name })
-    const info: LensInfo = { id: def.id, label: def.label, def, lookups }
+    const info: LensInfo = { id: def.id, label: def.label, sentence: def.in_sentence, def, lookups }
     LEVELS[def.id] = cols
     LENS_INFO[def.id] = info
     LENSES.push(info)
@@ -36,7 +36,7 @@ export function registerLenses(f: LensFile) {
       const rcols = cols.map((c, i) => (i <= lookups ? c + sfx : c))   // the lookup levels and the program
       rcols.forEach((c, i) => { LEVEL_NAMES[c] = def.levels[i].name })
       LEVELS[R.id] = rcols
-      LENS_INFO[R.id] = { id: R.id, label: `${def.label}, in the ${R.year} structure`, def, lookups, restatedOf: def.id }
+      LENS_INFO[R.id] = { id: R.id, label: `${def.label}, in the ${R.year} structure`, sentence: `${def.in_sentence}, in the ${R.year} structure`, def, lookups, restatedOf: def.id }
       info.restated = R.id
     }
   }
@@ -273,7 +273,7 @@ export function placementNotes(d: YearData, lens: Lens, path: string[], m: Measu
   return out
 }
 
-// Scaling: nominal or base-year dollars, total or per 100,000 people
+// Scaling: nominal or base-year dollars, total or per 100,000 population
 
 export interface Scale { real: boolean; per100k: boolean }
 
@@ -287,7 +287,7 @@ export function factor(c: Common, year: number, s: Scale): number {
 export function scaleWords(c: Common, s: Scale): string {
   const parts = []
   parts.push(s.real ? `in ${c.base_year} dollars` : 'in dollars of each year')
-  if (s.per100k) parts.push('per 100,000 people')
+  if (s.per100k) parts.push('per 100,000 population')
   return parts.join(', ')
 }
 
@@ -316,13 +316,13 @@ export function pct(v: number | null, digits = 1): string {
  * and a percentage change means nothing from a negative or very small amount (Henrik, 2026-12-22).
  */
 export const sharesShown = (m: Measure) => m === 'expenses' || m === 'revenues'
-export const NO_SHARES = 'Not shown: the total is near zero, so shares would mislead.'
+export const NO_SHARES = 'Not shown: amounts here can be negative, so shares would mislead.'
 /** The smallest earlier amount, in dollars of its own year, that a percentage change is shown from. */
 export const MIN_BASE = 1e6
-export const NO_CHANGE = 'Not shown: the earlier amount is negative or under $1 million.'
+export const NO_CHANGE = 'Not shown: the amount in B is negative or under $1 million.'
 
-/** The lenses that place programs by their code, named as on their buttons, in quotes: ["“By org units”"]. */
-export const lookupLensNames = () => LENSES.filter(l => l.lookups).map(l => `“${l.label}”`)
+/** The lenses that place programs by their code, named as in a sentence: ["org units"] (mappings/lenses.csv, in_sentence). */
+export const lookupLensNames = () => LENSES.filter(l => l.lookups).map(l => l.sentence)
 
 /** "a", "a and b", "a, b and c" (or "or"). */
 export function listWords(items: string[], word = 'and'): string {

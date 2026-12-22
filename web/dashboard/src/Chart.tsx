@@ -30,10 +30,11 @@ interface BarsProps {
   domain: [number, number]
   unit: string
   onPick?: (key: string) => void
+  onView?: (view: View | null) => void
 }
 
 /** Horizontal bars in the order given, each with its amount. */
-export function Bars({ title, subtitle, bars, domain, unit, onPick }: BarsProps) {
+export function Bars({ title, subtitle, bars, domain, unit, onPick, onView }: BarsProps) {
   const spec: VisualizationSpec = {
     $schema: 'https://vega.github.io/schema/vega-lite/v6.json',
     usermeta: { extent: domain },
@@ -55,7 +56,7 @@ export function Bars({ title, subtitle, bars, domain, unit, onPick }: BarsProps)
     ],
     config,
   } as VisualizationSpec
-  return <Vega spec={spec} onPick={onPick} />
+  return <Vega spec={spec} onPick={onPick} onView={onView} />
 }
 
 export interface Line { name: string; values: { year: number; value: number | null; text: string }[] }
@@ -70,7 +71,7 @@ const fieldName = (name: string) => name.replace(/([.[\]\\])/g, '\\$1')
  * clears it, and so does a click in an empty part of the plot. More than one line can be picked.
  * The tooltip shows each line's colour beside its name.
  */
-export function Lines({ title, subtitle, lines, unit }: { title: string; subtitle: string[]; lines: Line[]; unit: string }) {
+export function Lines({ title, subtitle, lines, unit, onView }: { title: string; subtitle: string[]; lines: Line[]; unit: string; onView?: (view: View | null) => void }) {
   const names = lines.map(l => l.name)
   const values = lines.flatMap(l => l.values.filter(v => v.value !== null).map(v => ({ ...v, series: l.name })))
   const many = names.length > 1
@@ -120,7 +121,7 @@ export function Lines({ title, subtitle, lines, unit }: { title: string; subtitl
     config,
   } as VisualizationSpec
   const swatches = Object.fromEntries(names.map((n, i) => [n, SERIES[i]]))
-  return <Vega spec={spec} swatches={swatches} picker={many ? lines : undefined} />
+  return <Vega spec={spec} swatches={swatches} picker={many ? lines : undefined} onView={onView} />
 }
 
 /**
@@ -249,8 +250,12 @@ function textWidth(text: string, font: string): number {
   return ctx.measureText(text).width
 }
 
-function Vega({ spec, onPick, swatches, picker }: { spec: VisualizationSpec; onPick?: (key: string) => void; swatches?: Record<string, string>; picker?: Line[] }) {
+function Vega({ spec, onPick, swatches, picker, onView }: {
+  spec: VisualizationSpec; onPick?: (key: string) => void; swatches?: Record<string, string>; picker?: Line[]; onView?: (view: View | null) => void
+}) {
   const ref = useRef<HTMLDivElement>(null)
+  const viewTo = useRef(onView)
+  viewTo.current = onView
   const pick = useRef(onPick)
   pick.current = onPick
   const lines = useRef(picker)
@@ -274,6 +279,7 @@ function Vega({ spec, onPick, swatches, picker }: { spec: VisualizationSpec; onP
       if (done) { r.finalize(); return }
       finalize = r.finalize
       const view = r.view
+      viewTo.current?.(view)
       if (lines.current) {
         const names = lines.current.map(l => l.name)
         chosen.current = chosen.current.filter(n => names.includes(n))
@@ -295,7 +301,34 @@ function Vega({ spec, onPick, swatches, picker }: { spec: VisualizationSpec; onP
         view.signal('pick', chosen.current).runAsync()
       })
     })
-    return () => { done = true; finalize?.() }
+    return () => { done = true; viewTo.current?.(null); finalize?.() }
   }, [fitted, colours, width])
   return <div className="vega" ref={ref} />
+}
+
+/**
+ * "Save the chart": the chart as drawn, with its title, subtitle and source, as a PNG (at twice the size,
+ * for print) or an SVG. The chart's own menu stays too.
+ */
+export function SaveChart({ view, fileName }: { view: View | null; fileName: string }) {
+  const save = async (kind: 'png' | 'svg', e: React.MouseEvent) => {
+    e.stopPropagation()
+    ;(e.currentTarget.closest('details') as HTMLDetailsElement | null)?.removeAttribute('open')
+    if (!view) return
+    const url = kind === 'png'
+      ? await view.toImageURL('png', 2)
+      : URL.createObjectURL(new Blob([await view.toSVG()], { type: 'image/svg+xml' }))
+    const a = document.createElement('a')
+    a.href = url; a.download = `${fileName}.${kind}`; a.click()
+    if (kind === 'svg') setTimeout(() => URL.revokeObjectURL(url), 1000)
+  }
+  return (
+    <details className="menu" onClick={e => e.stopPropagation()}>
+      <summary aria-disabled={!view}>Save the chart</summary>
+      <div role="menu">
+        <button role="menuitem" disabled={!view} onClick={e => save('png', e)}>As a picture (PNG)</button>
+        <button role="menuitem" disabled={!view} onClick={e => save('svg', e)}>As a drawing (SVG)</button>
+      </div>
+    </details>
+  )
 }

@@ -43,7 +43,7 @@ depends_on: cbrief-036 (lenses and filters from mapping files), and its review; 
 **Deliverable** (every file marked `proposed` until Henrik approves it):
 
 - `mappings/codes.services.csv`: a code for each 2026 service, with its program code and published name.
-- A list of the lens's groupings (id, label, source, note), in a new mapping file or as rows added to `lenses.csv`, as the design under question 2 needs.
+- A list of the lens's groupings (id, label, source, note), in a new mapping file. Don't edit `lenses.csv`: cbrief-038 is adding a column to it. If the design needs a change there, describe it in the Report for the coding brief.
 - `mappings/service-functions.budgetpedia.csv` and `mappings/service-functions.city.csv`: service code, year range, the parent levels, `ours` (yes where the placement is our judgement), reason and source.
 - The functions lens's levels for `lens-levels.csv`.
 - In the Report: the 2026 approved gross expenses, revenues and net for each grouping's top level, checked against the statement's totals; the services whose placement was hardest; and the MRM findings.

@@ -76,8 +76,7 @@ export function Lines({ title, subtitle, lines, unit }: { title: string; subtitl
   const many = names.length > 1
   // The picked lines are a list of names, set by the click handler in Vega below.
   const shown = (f: string) => `length(pick) == 0 || indexof(pick, ${f}) >= 0`
-  const legendItem = { update: { opacity: { signal: `${shown('datum.value')} ? 1 : 0.35` }, cursor: { value: 'pointer' } } }
-  const legend = many ? { symbolType: 'circle', encode: { symbols: legendItem, labels: legendItem } } : null
+  const legend = many ? { symbolType: 'circle' } : null
   const color = { field: 'series', type: 'nominal', scale: { domain: names, range: SERIES.slice(0, names.length) }, legend }
   const faded = { condition: { test: shown('datum.series'), value: 1 }, value: 0.35 }
   const weight = { condition: { test: 'indexof(pick, datum.series) >= 0', value: 3.5 }, value: 2 }
@@ -122,6 +121,23 @@ export function Lines({ title, subtitle, lines, unit }: { title: string; subtitl
   } as VisualizationSpec
   const swatches = Object.fromEntries(names.map((n, i) => [n, SERIES[i]]))
   return <Vega spec={spec} swatches={swatches} picker={many ? lines : undefined} />
+}
+
+/**
+ * Vega-Lite has no way to make legend items clickable without its own selections, so the Vega spec it
+ * compiles to is patched: legend symbols and names take clicks, show a pointer, and fade when not picked.
+ */
+function pickableLegends(vg: any) {
+  const opacity = { signal: 'length(pick) == 0 || indexof(pick, datum.value) >= 0 ? 1 : 0.35' }
+  for (const legend of vg.legends ?? []) {
+    legend.encode ??= {}
+    for (const part of ['symbols', 'labels']) {
+      const e = (legend.encode[part] ??= {})
+      e.interactive = true
+      e.update = { ...e.update, opacity, cursor: { value: 'pointer' } }
+    }
+  }
+  return vg
 }
 
 /**
@@ -254,7 +270,7 @@ function Vega({ spec, onPick, swatches, picker }: { spec: VisualizationSpec; onP
     let done = false
     let finalize: (() => void) | undefined
     const tooltip = colours !== '{}' ? { formatTooltip: tooltipWith(JSON.parse(colours)) } : undefined
-    embed(ref.current, JSON.parse(fitted), { actions, renderer: 'svg', ...(tooltip && { tooltip }) }).then(r => {
+    embed(ref.current, JSON.parse(fitted), { actions, renderer: 'svg', ...(tooltip && { tooltip }), ...(lines.current && { patch: pickableLegends }) }).then(r => {
       if (done) { r.finalize(); return }
       finalize = r.finalize
       const view = r.view

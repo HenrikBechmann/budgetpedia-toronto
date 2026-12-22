@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import type { YearData } from './data'
 import type { Lens, Measure, Node } from './model'
-import { children, display, isTypeLens, LENS_INFO, LEVELS, money } from './model'
+import { ANY, children, display, isTypeLens, LENS_INFO, LEVELS, money } from './model'
 
 const key = (p: string[]) => p.join('|')
 
@@ -53,7 +53,8 @@ export function Outliner({ d, lens, measure, selected, factor, rootName, onSelec
 
   const name = (from: number, n: Node) => {
     const levels = LEVELS[lens]
-    const parts = n.path.slice(from).map((v, i) => display(levels[from + i], v))
+    // A level the outliner passes over (ANY) has no name
+    const parts = n.path.slice(from).map((v, i) => (v === ANY ? '' : display(levels[from + i], v))).filter(v => v !== '')
     return parts.filter((v, i) => i === 0 || (v !== parts[i - 1] && v !== 'Not assigned')).join(' › ')
   }
 

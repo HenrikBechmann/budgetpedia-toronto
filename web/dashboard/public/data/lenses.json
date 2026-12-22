@@ -10,7 +10,7 @@
    "lenses.csv": "2026-12-22",
    "program-filters.csv": "2026-12-21",
    "program-organization.csv": "2026-12-21",
-   "program-scope-changes.csv": "2026-12-21"
+   "program-scope-changes.csv": "2026-12-22"
   }
  },
  "lenses": [
@@ -3051,6 +3051,18 @@
       "service": "Real Estate",
       "from": "Facilities, Real Estate, Environment and Energy",
       "to": "Corporate Real Estate Management"
+     },
+     {
+      "year": 2020,
+      "service": "Office of Emergency Management",
+      "from": "Policy, Planning, Finance and Administration",
+      "to": "Office of Emergency Management"
+     },
+     {
+      "year": 2020,
+      "service": "Strategic Partnership",
+      "from": "Social Development, Finance and Administration",
+      "to": "City Manager's Office"
      },
      {
       "year": 2022,

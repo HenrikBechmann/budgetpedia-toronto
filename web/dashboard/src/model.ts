@@ -7,6 +7,8 @@ import { label } from './data'
 /** A lens's id, from mappings/lenses.csv: "structure", "inputs", "organization", or a restated variant such as "organization@2026". */
 export type Lens = string
 export type Measure = 'expenses' | 'revenues' | 'transfers' | 'net'
+/** A measure, or every row whatever its type: for finding what a link names, which doesn't depend on the measure. */
+export type RowMeasure = Measure | 'all'
 export type Mode = 'single' | 'compare' | 'trend'
 export interface Step { col: Col; value: string }
 
@@ -70,10 +72,11 @@ export function effectiveMeasure(lens: Lens, path: string[], m: Measure): Measur
 }
 
 /** A row's value under a measure, or null if the measure leaves it out. Revenues are shown as positive amounts. */
-export function rowValue(d: YearData, r: number, m: Measure): number | null {
+export function rowValue(d: YearData, r: number, m: RowMeasure): number | null {
   const t = label(d, 'type', r)
   const a = d.amount[r]
   switch (m) {
+    case 'all': return a
     case 'expenses': return t === 'expense' ? a : null
     case 'revenues': return t === 'revenue' ? -a : null
     case 'transfers': return t === 'transfer' ? a : null
@@ -83,11 +86,48 @@ export function rowValue(d: YearData, r: number, m: Measure): number | null {
 
 export interface Selected { idx: number[]; val: number[] }
 
+/**
+ * A level that the outliner skips has ANY in its place in a path, and every row matches it. So far only activities
+ * are skipped: a service shows its activities only where it has two or more named ones, other than "Not assigned"
+ * (Henrik, 2026-12-22). No label is "*" (checked on 2019 to 2026).
+ */
+export const ANY = '*'
+const NOT_ASSIGNED = 'Not assigned'
+
+/** Whether the rows have two or more named activities. */
+function namedActivities(d: YearData, s: Selected): boolean {
+  const c = d.cols.activity, l = d.labels.activity, seen = new Set<number>()
+  if (!c) return false
+  for (const r of s.idx) {
+    if (l[c[r]].trim() === NOT_ASSIGNED) continue
+    seen.add(c[r])
+    if (seen.size > 1) return true
+  }
+  return false
+}
+
+/** Whether a lens's level i is skipped for these rows. */
+const skips = (d: YearData, lens: Lens, s: Selected, i: number) => LEVELS[lens][i] === 'activity' && !namedActivities(d, s)
+
+/**
+ * The column that holds a level's code, where the level is coded (mappings/codes.*.csv, written into the year files
+ * by scripts/export_dashboard.py), or null. A code follows a unit or category across renames.
+ */
+export function codeCol(col: Col | null): Col | null {
+  if (!col) return null
+  if (col === 'program' || col.startsWith('program@')) return 'program_code'
+  if (col === 'service' || col === 'category' || col === 'sub_category') return `${col}_code`
+  return null
+}
+/** The key of a code column in common.json's codes: "program", "service", "category" or "sub_category". */
+const codeKind = (cc: Col) => cc.replace(/_code$/, '')
+
 /** The rows of a selection: the left lens's path, the measure, and any drill steps. */
-export function select(d: YearData, lens: Lens, path: string[], m: Measure, drill: Step[] = []): Selected {
+export function select(d: YearData, lens: Lens, path: string[], m: RowMeasure, drill: Step[] = []): Selected {
   const conds: [Int32Array, number][] = []
   const levels = LEVELS[lens]
   for (let i = 0; i < path.length; i++) {
+    if (path[i] === ANY) continue
     const k = d.labels[levels[i]].indexOf(path[i])
     if (k < 0) return { idx: [], val: [] }
     conds.push([d.cols[levels[i]], k])
@@ -163,13 +203,14 @@ export function breakdown(d: YearData, leftLens: Lens, path: string[], m: Measur
   for (const s of drill) start = Math.max(start, levels.indexOf(s.col) + 1)
   if (rows.idx.length === 0) {
     const lv = LEVELS[leftLens]
-    const missing = path.findIndex((v, i) => !d.labels[lv[i]].includes(v))
+    const missing = path.findIndex((v, i) => v !== ANY && !d.labels[lv[i]].includes(v))
     const reason = missing >= 0
       ? `${display(lv[missing], path[missing])} isn't in the ${d.year} budget under this name. Names change between years, and matching them is still to come.`
       : 'Nothing in this selection for this measure.'
     return { level: null, groups: [], total, rows, reason }
   }
   for (let i = start; i < levels.length; i++) {
+    if (skips(d, rightLens, rows, i)) continue
     if (distinct(d, rows, levels[i]) > 1 && !copiesNext(d, rows, rightLens, i)) return { level: levels[i], groups: groupBy(d, rows, levels[i]), total, rows }
   }
   const last = levels[Math.min(Math.max(start, 0), levels.length - 1)]
@@ -193,11 +234,30 @@ export function keepDrill(d: YearData, leftLens: Lens, path: string[], m: Measur
 export interface Node { path: string[]; label: string; amount: number; hasChildren: boolean; code?: string }
 
 /**
+ * A path made longer by the levels it passes over: a skipped level (ANY), and with singles, a level with a single item.
+ */
+function extend(d: YearData, lens: Lens, path: string[], m: RowMeasure, singles: boolean): { p: string[]; sub: Selected } {
+  const levels = LEVELS[lens], depth = levels.length
+  const sel = (p: string[]) => select(d, lens, p, m === 'all' ? m : effectiveMeasure(lens, p, m))
+  let p = path, sub = sel(p)
+  while (p.length < depth) {
+    if (skips(d, lens, sub, p.length)) p = [...p, ANY]
+    else if (singles && sub.idx.length && distinct(d, sub, levels[p.length]) === 1) {
+      p = [...p, label(d, levels[p.length], sub.idx[0])]
+      sub = sel(p)
+    } else break
+  }
+  return { p, sub }
+}
+
+/**
  * The outliner's children of a path, down to the commitment items. A level with a single item is skipped,
  * and a branch ends where its rows no longer split, so the outliner is ragged, as the City's structure is.
+ * A service's activities are skipped unless it has two or more named ones (ANY).
  */
-export function children(d: YearData, lens: Lens, path: string[], m: Measure): Node[] {
+export function children(d: YearData, lens: Lens, path: string[], m: RowMeasure): Node[] {
   const levels = LEVELS[lens], depth = levels.length
+  path = extend(d, lens, path, m, false).p
   if (path.length >= depth) return []
   if (isTypeLens(lens) && path.length === 0) {
     // All three types are listed whatever the measure: picking one sets the measure
@@ -206,15 +266,11 @@ export function children(d: YearData, lens: Lens, path: string[], m: Measure): N
   }
   // Under a lens that looks up its top levels by program code, a node that has reached the program knows its code
   const lookups = LENS_INFO[lens]?.lookups ?? 0
-  const sel = select(d, lens, path, effectiveMeasure(lens, path, m))
+  const eff = (p: string[]) => (m === 'all' ? m : effectiveMeasure(lens, p, m))
+  const sel = select(d, lens, path, eff(path))
   const out: Node[] = []
   for (const g of groupBy(d, sel, levels[path.length])) {
-    let p = [...path, g.value]
-    let sub = select(d, lens, p, effectiveMeasure(lens, p, m))
-    while (p.length < depth && distinct(d, sub, levels[p.length]) === 1) {
-      p = [...p, label(d, levels[p.length], sub.idx[0])]
-    }
-    if (p.length > path.length + 1) sub = select(d, lens, p, effectiveMeasure(lens, p, m))
+    const { p, sub } = extend(d, lens, [...path, g.value], m, true)
     const more = p.length < depth && distinct(d, sub, levels[p.length]) > 1
     const code = lookups && p.length > lookups && sub.idx.length ? label(d, 'program_code', sub.idx[0]) : undefined
     out.push({ path: p, label: display(levels[path.length], g.value), amount: g.amount, hasChildren: more, code })
@@ -222,11 +278,57 @@ export function children(d: YearData, lens: Lens, path: string[], m: Measure): N
   return out
 }
 
+/**
+ * What a link's path selects in a year (cbrief-040, item 4). A path whose rows exist is kept, in the outliner's own form
+ * where it can be found there (a level it passes over is ANY). A path with no rows gives the nearest level above it
+ * that exists, and the element that wasn't found. Rows are found whatever the measure.
+ */
+export function resolvePath(d: YearData, lens: Lens, path: string[]): { path: string[]; missing: string | null } {
+  const levels = LEVELS[lens]
+  const rows = (p: string[]) => select(d, lens, p, 'all').idx.length
+  const exists = rows(path) > 0
+  // A kid's ANY stands for a requested value with the same rows
+  const fits = (k: string[], at: number): 'yes' | 'prefix' | 'no' => {
+    for (let j = at; j < k.length; j++) {
+      const want = path[j]
+      if (want === undefined) return 'prefix'
+      if (k[j] === want) continue
+      if (k[j] === ANY && (want === ANY || rows([...k.slice(0, j), want]) === rows(k.slice(0, j + 1)))) continue
+      return 'no'
+    }
+    return 'yes'
+  }
+  let cur: string[] = []
+  while (cur.length < path.length) {
+    const kids = children(d, lens, cur, 'all').map(k => k.path).filter(p => p.length > cur.length)
+    const full = kids.find(k => fits(k, cur.length) === 'yes')
+    if (full) { cur = full; continue }
+    const pre = kids.filter(k => fits(k, cur.length) === 'prefix')
+    if (pre.length === 1) cur = pre[0]
+    else if (exists) cur = path
+    break
+  }
+  if (exists) return { path: cur.length >= path.length ? cur : path, missing: null }
+  const i = cur.length < path.length ? cur.length : path.findIndex((v, j) => v !== ANY && !d.labels[levels[j]]?.includes(v))
+  return { path: cur, missing: i >= 0 && path[i] !== undefined ? display(levels[i], path[i]) : null }
+}
+
+/** The codes that rows carry in the given columns: for finding the trend notes on a selection and its breakdown. */
+export function rowCodes(d: YearData, s: Selected, cols: (Col | null)[]): string[] {
+  const out = new Set<string>()
+  for (const col of cols) {
+    const cc = codeCol(col)
+    if (!cc || !d.cols[cc]) continue
+    for (const r of s.idx) out.add(label(d, cc, r))
+  }
+  return [...out]
+}
+
 /** A readable name for a selection path. With a filter on, its name comes first: "Rate-supported programs › Toronto Water". */
 export function pathName(lens: Lens, path: string[], filterName = ''): string {
   if (path.length === 0) return filterName || 'City of Toronto'
   const levels = LEVELS[lens]
-  const shown = path.map((v, i) => display(levels[i], v)).filter(v => v !== 'Not assigned')
+  const shown = path.map((v, i) => display(levels[i], v)).filter(v => v !== NOT_ASSIGNED && v !== ANY)
   // Repeated names, such as a program with one service of the same name, are shown once
   const name = shown.filter((v, i) => v !== shown[i - 1]).join(' › ')
   return filterName ? `${filterName} › ${name}` : name
@@ -301,14 +403,20 @@ export function unitFor(max: number): { div: number; suffix: string; digits: num
 }
 
 export function money(v: number, u = unitFor(v)): string {
-  const n = v / u.div
+  // Rounded first, so that a tiny negative amount isn't shown as "−$0.0M" (cbrief-039 review, follow-up 5)
+  const n = Number((v / u.div).toFixed(u.digits))
   const s = Math.abs(n).toLocaleString('en-CA', { minimumFractionDigits: u.digits, maximumFractionDigits: u.digits })
   return `${n < 0 ? '−' : ''}$${s}${u.suffix}`
 }
 
+/** Dollars to the cent for a CSV file, never "-0.00". */
+export const cents = (v: number) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(2)
+
 export function pct(v: number | null, digits = 1): string {
   if (v === null || !isFinite(v)) return '–'
-  return `${v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(digits)}%`
+  // Rounded first, as in money(), so that a tiny negative share isn't shown as "−0.0%"
+  const n = Number((v * 100).toFixed(digits))
+  return `${n < 0 ? '−' : ''}${Math.abs(n).toFixed(digits)}%`
 }
 
 /**
@@ -338,7 +446,12 @@ export function cityTotal(d: YearData, m: Measure): number {
 
 // Trends: the statement's lines over the years, for the whole City
 
-export interface Series { name: string; values: (number | null)[] }
+export interface Series {
+  name: string
+  values: (number | null)[]
+  aliases?: string[]                          // other names that find it, such as a ticked name in a link from before codes
+  published?: { years: number[]; name: string }[]  // the years whose budget names it otherwise
+}
 
 export function trendSeries(c: Common, path: string[]): { series: Series[]; reason?: string } {
   const years = c.years
@@ -354,7 +467,6 @@ export function trendSeries(c: Common, path: string[]): { series: Series[]; reas
       { name: 'Operating surplus', values: pick(y => neg(find(y, 'Operating', 'Operating surplus', ''))) },
     ] }
   }
-  if (path.length > 2) return { series: [], reason: BY_NAME.inputs }
   const [type, line] = path
   const names = new Set<string>()
   for (const y of years) for (const s of stmt(y)) {
@@ -373,11 +485,11 @@ export function trendSeries(c: Common, path: string[]): { series: Series[]; reas
 
 /**
  * Why a trend is a table and not a chart: its rows are matched across years by name only, and names change.
- * The levels named here are the ones the About text says are still to be matched.
+ * These are the levels that have no codes; the About text says which will be matched.
  */
-export const BY_NAME = {
-  inputs: "The City's categories and sub-categories aren't matched across years yet, so this trend is a table, not a chart. It shows what each year's budget has under the same name.",
-  programs: "Services and activities aren't matched across years yet, so this trend is a table, not a chart. It shows what each year's budget has under the same name.",
+export const UNMATCHED: Record<string, string> = {
+  activity: "Activities aren't matched across years yet, so this trend is a table, not a chart. It shows what each year's budget has under the same name.",
+  commitment_item: "Commitment items aren't matched across years, so this trend is a table, not a chart. It shows what each year's budget has under the same name.",
 }
 
 // Trends with many rows: which ones are charted
@@ -393,18 +505,22 @@ function largest(rows: Series[], n: number): string[] {
     .slice(0, n).map(x => x.s.name)
 }
 
-/** The ticked rows as a list of places, each with a row's name or ''. A name that isn't among the rows, or comes twice, is dropped. */
+/**
+ * The ticked rows as a list of places, each with a row's name or ''. A name that isn't among the rows, or comes twice, is dropped.
+ * A row is also found by its other names, so that a link made before the rows followed codes still finds it.
+ */
 function places(rows: Series[], ticked: string[] | null): string[] {
   const seen = new Set<string>()
   return (ticked ?? largest(rows, TOP_LINES)).slice(0, MAX_LINES).map(n => {
-    if (seen.has(n) || !rows.some(r => r.name === n)) return ''
-    seen.add(n)
-    return n
+    const name = (rows.find(r => r.name === n) ?? rows.find(r => r.aliases?.includes(n)))?.name
+    if (!name || seen.has(name)) return ''
+    seen.add(name)
+    return name
   })
 }
 
 export interface Charted {
-  many: boolean                 // more rows than a chart has room for: some are added up as "Other"
+  many: boolean                 // more rows than a chart has room for: some are added up as "Other" (OTHER_NAME)
   slots: (Series | null)[]      // the rows charted; a row's place in the list gives its colour
   other: Series | null          // the rest, added up
 }
@@ -423,13 +539,20 @@ export function chartedRows(rows: Series[], ticked: string[] | null): Charted {
     const vs = rest.map(r => r.values[i]).filter((v): v is number => v !== null)
     return vs.length ? vs.reduce((a, b) => a + b, 0) : null
   })
-  const name = rows.some(r => r.name.trim().toLowerCase() === 'other') ? 'All other rows' : 'Other'
-  return { many: true, slots, other: rest.length ? { name, values } : null }
+  return { many: true, slots, other: rest.length ? { name: otherName(rows), values } : null }
 }
+
+/**
+ * The name of the rows not charted, added up: "Other", unless a row's own name has "other" in it, such as the City's
+ * "All other revenue", when it is "Rows not charted" (cbrief-039 review, follow-up 4).
+ */
+export const OTHER_NAME = 'Other', REST_NAME = 'Rows not charted'
+const otherName = (rows: Series[]) => (rows.some(r => /\bother\b/i.test(r.name)) ? REST_NAME : OTHER_NAME)
 
 /** Ticks or unticks a row. A newly ticked row takes the first free place; with six ticked, nothing changes. */
 export function tickRow(rows: Series[], ticked: string[] | null, name: string): string[] {
   const at = places(rows, ticked)
+  while (at.length && at[at.length - 1] === '') at.pop()
   const i = at.indexOf(name)
   if (i >= 0) at[i] = ''
   else {
@@ -441,31 +564,117 @@ export function tickRow(rows: Series[], ticked: string[] | null, name: string): 
   return at
 }
 
+/** A code's name for people, from common.json, or undefined. */
+export const codeName = (c: Common, cc: Col, code: string) => c.codes?.[codeKind(cc)]?.[code]?.name
+const hiddenCode = (c: Common, cc: Col, code: string) => !!c.codes?.[codeKind(cc)]?.[code]?.hidden
+
+/** "2019 to 2021 and 2023": years, with runs of consecutive years joined. */
+export function yearsWords(years: number[]): string {
+  const runs: number[][] = []
+  for (const y of years) {
+    const r = runs[runs.length - 1]
+    if (r && r[r.length - 1] === y - 1) r.push(y)
+    else runs.push([y])
+  }
+  return listWords(runs.map(r => (r.length > 1 ? `${r[0]} to ${r[r.length - 1]}` : String(r[0]))))
+}
+
+export interface CodeLines {
+  level: Col | null      // the level of the lines, or null where nothing splits
+  charted: boolean       // the lines follow codes or the lens's placements, so they can be charted
+  total: Series
+  parts: Series[]
+  named: string[]        // the path, with each coded level under its code's name
+  codes: string[]        // the codes of the selection and of its lines: a trend note on any of them is shown
+  reason?: string        // why the trend is a table, not a chart
+}
+
 /**
- * Below the statement's lines: the selection and the level under it, year by year,
- * matched by the City's labels as shown. A label missing from a year gives null.
+ * A trend below the statement's lines, or under a lens that doesn't start with them: the selection and the level
+ * under it, year by year. A coded level (programs, services, categories, sub-categories) is followed by its codes, so a
+ * renamed unit or category stays one line: the selection is the codes that the year shown has under the path. Other
+ * levels are followed by name. A level that every year passes over (a copied lookup, activities with fewer than two
+ * named ones, one line only) is skipped. $0 placeholder codes never show as lines.
  */
-export function labelTrend(ds: YearData[], lens: Lens, path: string[], measure: Measure = 'expenses'): { level: Col | null; total: Series; parts: Series[] } {
+export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure): CodeLines {
+  const levels = LEVELS[lens], depth = levels.length, lookups = LENS_INFO[lens]?.lookups ?? 0
+  while (path.length && path[path.length - 1] === ANY) path = path.slice(0, -1)
+  const ref = ds.find(d => d.year === year) ?? ds[ds.length - 1]
   const m = effectiveMeasure(lens, path, measure)
-  const sel = ds.map(d => select(d, lens, path, m))
-  let at = path.length
-  while (at < LEVELS[lens].length - 1 && ds.every((d, i) => copiesNext(d, sel[i], lens, at))) at++
-  const level = LEVELS[lens][at] ?? null
-  const total: Series = { name: path[path.length - 1] ?? '', values: [] }
-  const sums = new Map<string, (number | null)[]>()
-  ds.forEach((d, i) => {
-    const s = sel[i]
-    total.values.push(s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)
-    if (level) for (const g of groupBy(d, s, level)) {
-      let v = sums.get(g.value)
-      if (!v) { v = ds.map(() => null); sums.set(g.value, v) }
-      v[i] = g.amount
+  const conds: { col: Col; values: Set<string> }[] = []
+  const named = [...path], codes = new Set<string>()
+  path.forEach((v, i) => {
+    if (v === ANY) return
+    const cc = codeCol(levels[i])
+    if (cc) {
+      const s = select(ref, lens, path.slice(0, i + 1), 'all')
+      const set = new Set(s.idx.map(r => label(ref, cc, r)))
+      if (set.size) {
+        conds.push({ col: cc, values: set })
+        set.forEach(x => codes.add(x))
+        if (set.size === 1) named[i] = codeName(c, cc, [...set][0]) ?? v
+        return
+      }
     }
+    conds.push({ col: levels[i], values: new Set([v]) })
   })
+  const sel: Selected[] = ds.map(d => {
+    const cs = conds.map(k => ({ col: d.cols[k.col], ks: new Set(d.labels[k.col]?.flatMap((l, x) => (k.values.has(l) ? [x] : [])) ?? []) }))
+    const idx: number[] = [], val: number[] = []
+    if (cs.some(k => !k.col || !k.ks.size)) return { idx, val }
+    outer: for (let r = 0; r < d.n; r++) {
+      for (const k of cs) if (!k.ks.has(k.col[r])) continue outer
+      const v = rowValue(d, r, m)
+      if (v === null) continue
+      idx.push(r); val.push(v)
+    }
+    return { idx, val }
+  })
+  // The lines: grouped by code where the level has one, else by name, with the names each year's budget uses
+  const gather = (col: Col, cc: Col | null) => {
+    const nameCol = cc === 'program_code' ? 'program' : col
+    const sums = new Map<string, { values: (number | null)[]; names: Set<string>[] }>()
+    ds.forEach((d, i) => sel[i].idx.forEach((r, j) => {
+      const k = label(d, cc ?? col, r)
+      if (cc && hiddenCode(c, cc, k)) return
+      let g = sums.get(k)
+      if (!g) { g = { values: ds.map(() => null), names: ds.map(() => new Set<string>()) }; sums.set(k, g) }
+      g.values[i] = (g.values[i] ?? 0) + sel[i].val[j]
+      g.names[i].add(display(col, label(d, nameCol, r)))
+    }))
+    return sums
+  }
+  let level: Col | null = null, groups = new Map<string, { values: (number | null)[]; names: Set<string>[] }>()
+  for (let at = path.length; at < depth; at++) {
+    const col = levels[at]
+    if (col === 'activity' && !ds.some((d, i) => namedActivities(d, sel[i]))) continue
+    if (at < depth - 1 && ds.every((d, i) => copiesNext(d, sel[i], lens, at))) continue
+    const g = gather(col, codeCol(col))
+    if (g.size <= 1 && at < depth - 1) continue    // one line, the same as the total: the level below says more
+    level = col; groups = g
+    break
+  }
+  const cc = codeCol(level)
   const last = (v: (number | null)[]) => [...v].reverse().find(x => x !== null) ?? 0
-  const parts = [...sums.entries()].map(([name, values]) => ({ name, values }))
-    .sort((a, b) => Math.abs(last(b.values)) - Math.abs(last(a.values)))
-  return { level, total, parts }
+  const base = [...groups].map(([k, g]) => ({ k, g, name: cc ? codeName(c, cc, k) ?? k : k }))
+  const seen = new Map<string, number>()
+  base.forEach(b => seen.set(b.name, (seen.get(b.name) ?? 0) + 1))
+  const parts: Series[] = base.map(({ k, g, name }) => {
+    const shown = (seen.get(name) ?? 0) > 1 ? `${name} (${k})` : name
+    const byName = new Map<string, number[]>()
+    g.names.forEach((ns, i) => {
+      if (!ns.size) return
+      const n = [...ns].sort().join(' / ')
+      if (n !== name) byName.set(n, [...(byName.get(n) ?? []), ds[i].year])
+    })
+    const aliases = [...new Set(g.names.flatMap(ns => [...ns]))].filter(n => n !== shown)
+    return { name: shown, values: g.values, aliases, published: [...byName].map(([n, years]) => ({ name: n, years })) }
+  }).sort((a, b) => Math.abs(last(b.values)) - Math.abs(last(a.values)))
+  if (cc) groups.forEach((_g, k) => codes.add(k))
+  const total: Series = { name: named[named.length - 1] ?? '', values: sel.map(s => (s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)) }
+  const charted = !!level && (!!cc || levels.indexOf(level) < lookups)
+  const reason = level && !charted ? UNMATCHED[level] ?? UNMATCHED.commitment_item : undefined
+  return { level, charted, total, parts, named, codes: [...codes], reason }
 }
 
 /** The statement's lines from the rows, for when a filter is on: the same as trendSeries for the whole City. */

@@ -4,6 +4,7 @@
 
 import { useEffect, useRef } from 'react'
 import text from './about.md?raw'
+import { COMMIT, VERSION_LINE } from './version'
 
 type Block = { kind: 'h'; text: string } | { kind: 'p'; text: string } | { kind: 'ul'; items: string[] }
 
@@ -54,6 +55,7 @@ export function About({ onClose }: { onClose: () => void }) {
         {BLOCKS.map((b, i) => b.kind === 'h' ? <h3 key={i}>{b.text}</h3>
           : b.kind === 'p' ? <p key={i}>{inline(b.text)}</p>
           : <ul key={i}>{b.items.map((it, j) => <li key={j}>{inline(it)}</li>)}</ul>)}
+        <p className="soft small">{VERSION_LINE}, from commit {COMMIT}.</p>
       </div>
     </dialog>
   )

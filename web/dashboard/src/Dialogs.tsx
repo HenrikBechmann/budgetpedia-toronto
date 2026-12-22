@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { Col, YearData } from './data'
 import { label, published } from './data'
 import type { Citation, Selected } from './model'
-import { citationString } from './model'
+import { cents, citationString } from './model'
 
 function Dialog({ title, onClose, children, wide }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -47,7 +47,7 @@ export function rowsCsv(d: YearData, s: Selected): string {
       d.year, label(d, 'source_file', r), label(d, 'source_sheet', r), d.sourceRow[r] || '', label(d, 'row_kind', r), label(d, 'entry_id', r),
       label(d, 'program_code', r), published(d, 'program', r), published(d, 'service', r), published(d, 'activity', r), published(d, 'category', r), published(d, 'sub_category', r),
       published(d, 'commitment_item', r), label(d, 'type', r), label(d, 'line', r), label(d, 'adj_category', r), d.isOffset[r],
-      label(d, 'flag', r), d.amount[r].toFixed(2),
+      label(d, 'flag', r), cents(d.amount[r]),
     ].map(csvCell).join(','))
   }
   return lines.join('\n') + '\n'

@@ -85,6 +85,7 @@ header.top .brand a { color: #fff; text-decoration: none; }
 .ptitle .big { font-variant-numeric: tabular-nums; }
 .ptitle .sub, .sub { color: var(--soft); font-size: .88rem; margin: 0 0 .6rem; }
 .reason { color: var(--soft); font-style: italic; }
+.published { display: block; font-size: .8rem; color: var(--soft); font-weight: 400; }
 .hint { background: #fff7e0; border-left: 3px solid var(--focus); padding: .4rem .6rem; font-size: .88rem; }
 
 table.fig { width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -134,6 +135,7 @@ table.rows { border-collapse: collapse; font-size: .8rem; }
 .lnote { color: var(--soft); margin: .75rem .75rem 1rem; padding-top: .6rem; border-top: 1px solid var(--line); line-height: 1.45; }
 .pnotes { color: var(--soft); margin: 0 0 .75rem; padding: 0; list-style: none; line-height: 1.45; }
 .pnotes li + li { margin-top: .35rem; }
+.linknote { border-left: 3px solid var(--band); padding: .4rem .8rem; margin: 0 0 1rem; font-size: .9rem; }
 .fnote { border-left: 3px solid var(--band); padding: .4rem .8rem; margin-bottom: 1rem; font-size: .9rem; line-height: 1.45; }
 .fnote p { margin: 0 0 .3rem; }
 .fnote summary { cursor: pointer; color: var(--soft); font-size: .85rem; }
@@ -192,6 +194,7 @@ dialog.drawer .dhead { position: sticky; top: 0; background: #fff; }
   .app { min-width: 0; min-height: 0; display: block; }
   header.top, .controls, aside.left, .splitter, .rhead, .pfoot, .vega details, dialog { display: none !important; }
   .printonly { display: block; }
+  .noprint { display: none; }
   .printhead { margin-bottom: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
   .printhead p { margin: .15rem 0; }
   .printhead .ptop { font-size: 1.05rem; }

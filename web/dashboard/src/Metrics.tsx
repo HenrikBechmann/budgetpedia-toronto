@@ -3,6 +3,7 @@
 import type { Group } from './model'
 import type { Col } from './data'
 import { display, money, NO_CHANGE, NO_SHARES, pct, unitFor } from './model'
+import type { TrendNote } from './data'
 import type { Unit } from './Panel'
 import { cap } from './Panel'
 
@@ -26,7 +27,7 @@ interface Props {
   shareName?: string    // "Share of the City's total", or of the filter's programs
   shares: boolean       // false under net cost and internal transfers
   changeFrom: (b: number) => boolean   // whether a percentage change from B's amount (scaled) is shown
-  yearNotes: { years: number[]; text: string; link?: string; linkYear?: string }[]   // years that can't be compared simply
+  yearNotes: { kind: TrendNote['kind']; years: number[]; text: string; link?: string; linkYear?: string }[]   // years that can't be compared simply
 }
 
 const diffPct = (a: number, b: number) => (b === 0 ? null : (a - b) / Math.abs(b))
@@ -39,7 +40,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
     { name: measureName, av: money(a.amount, unit), bv: money(b.amount, unit), dv: money(a.amount - b.amount, unit), pv: change(a.amount, b.amount, b.amount) },
     {
       name: shareName, av: shares ? pct(a.share) : '–', bv: shares ? pct(b.share) : '–',
-      dv: shares && a.share !== null && b.share !== null ? `${a.share - b.share < 0 ? '−' : ''}${Math.abs((a.share - b.share) * 100).toFixed(1)} points` : '–', pv: '',
+      dv: shares && a.share !== null && b.share !== null ? points(a.share - b.share) : '–', pv: '',
     },
     { name: 'Per 100,000 population', av: money(a.per100k, small), bv: money(b.per100k, small), dv: money(a.per100k - b.per100k, small), pv: change(a.per100k, b.per100k, b.amount) },
   ]
@@ -94,10 +95,16 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
           {!shares && <li>{NO_SHARES}</li>}
           {hidden && <li>{NO_CHANGE}</li>}
           {yearNotes.map(n => (
-            <li key={n.text}><strong>{n.years.join(', ')}:</strong> {n.text} {n.link && <span className="soft">Source: <a href={n.link}>the {n.linkYear} explanation page</a>.</span>}</li>
+            <li key={n.text}><strong>{n.kind === 'break' ? `Between ${n.years[0]} and ${n.years[1]}` : n.years.join(', ')}:</strong> {n.text} {n.link && <span className="soft">Source: <a href={n.link}>the {n.linkYear} explanation page</a>.</span>}</li>
           ))}
         </ul>
       )}
     </section>
   )
+}
+
+/** A difference of shares in points, rounded before its sign is decided, so never "−0.0 points". */
+function points(d: number): string {
+  const v = Number((d * 100).toFixed(1))
+  return `${v < 0 ? '−' : ''}${Math.abs(v).toFixed(1)} points`
 }

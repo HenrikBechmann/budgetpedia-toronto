@@ -4,8 +4,8 @@ import { filtered, loadCommon, loadYear } from './data'
 import type { Citation, Lens, Measure, Mode, Step } from './model'
 import {
   retrieved, today, breakdown, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, groupingsAsOf, keepDrill,
-  isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, otherLens, pathName, placementNotes,
-  registerLenses, scaleWords, select, sharesShown, unitFor,
+  isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, otherLens, pathName, placementNotes,
+  registerLenses, resolvePath, rowCodes, scaleWords, select, sharesShown, unitFor,
 } from './model'
 import type { Side, State } from './url'
 import { fromQuery, LENS_FILTERS, toQuery } from './url'
@@ -16,6 +16,7 @@ import { Trend } from './Trend'
 import { Splitter } from './Splitter'
 import { CiteDialog, RowsDialog } from './Dialogs'
 import { About } from './About'
+import { VERSION_LINE, VERSION_WORDS } from './version'
 
 const LAYOUT_KEY = 'budgetpedia-dashboard-layout'
 /** left: the selection's width; split: panel A's share of the width; pairH: the compare panels' height, above the measurements. */
@@ -35,6 +36,33 @@ function useLayout() {
 
 type Which = 'a' | 'b'
 
+/** The years a state shows. */
+const sidesOf = (st: State) => [st.a.year, ...(st.mode === 'compare' ? [st.b.year] : [])]
+
+/** A state from an address, with each side's selection and drill steps as they exist in its year, and what changed. */
+function checkLink(st: State, data: Record<number, YearData>): { next: State; said: string } {
+  const L = lensIn(st), said: string[] = []
+  const fix = (side: Side): Side => {
+    const d = filtered(data[side.year], st.filter)
+    const r = resolvePath(d, L, side.path)
+    if (r.missing !== null) {
+      const above = r.path.length ? `the nearest level above it, ${pathName(L, r.path)}` : 'the whole City'
+      said.push(`This link asked for “${r.missing}”, which isn't in the ${side.year} budget, so this shows ${above}.`)
+    }
+    const drill = keepDrill(d, L, r.path, effectiveMeasure(L, r.path, st.measure), side.drill)
+    if (drill.length < side.drill.length && r.missing === null) {
+      said.push(`This link asked for a breakdown that isn't in the ${side.year} budget under “${pathName(L, r.path)}”, so this shows it without one.`)
+    }
+    return { ...side, path: r.path, drill }
+  }
+  const a = fix(st.a)
+  const next: State = { ...st, a, b: st.mode === 'compare' ? fix(st.b) : { ...st.b, path: a.path, drill: [] } }
+  return { next, said: [...new Set(said)].join(' ') }
+}
+
+/** The left lens in use: in trends, a lens that places programs by code can be restated in its last year's structure. */
+const lensIn = (st: State): Lens => (st.mode === 'trend' && st.restate && LENS_INFO[st.lens]?.restated) || st.lens
+
 export default function App() {
   const [c, setC] = useState<Common | null>(null)
   const [state, setState] = useState<State | null>(null)
@@ -43,6 +71,8 @@ export default function App() {
   const [dialog, setDialog] = useState<{ kind: 'rows'; side: Which } | { kind: 'cite'; c: Citation; title?: string } | null>(null)
   const [layout, setLayout] = useLayout()
   const [about, setAbout] = useState(false)
+  // The line saying that a link's selection no longer exists (cbrief-040, item 4)
+  const [notice, setNotice] = useState('')
   // The header and the settings bar stay in view while the page scrolls: their height places what sticks below them
   const [stickH, setStickH] = useState(0)
   const stick = useCallback((el: HTMLDivElement | null) => {
@@ -57,17 +87,29 @@ export default function App() {
     return () => ro.disconnect()
   }, [])
 
+  /**
+   * A state read from the address is shown once its years have loaded, checked: a selection that no longer exists
+   * opens the nearest level above it, and the address is corrected in place, with one line saying so.
+   */
+  const arrive = (st: State) => Promise.all(sidesOf(st).map(loadYear)).then(ds => {
+    const { next, said } = checkLink(st, Object.fromEntries(ds.map(d => [d.year, d])))
+    if (JSON.stringify(next) !== JSON.stringify(st)) history.replaceState(null, '', location.pathname + toQuery(next))
+    setData(p => ({ ...p, ...Object.fromEntries(ds.map(d => [d.year, d])) }))
+    setState(next)
+    setNotice(said)
+  })
+
   useEffect(() => {
     loadCommon().then(common => {
       registerLenses(common.lensFile)
       if (!LENS_FILTERS.length) LENS_FILTERS.push(...common.lensFile.filters.map(f => ({ id: f.id, values: f.values.map(v => v.value) })))
       setC(common)
-      setState(fromQuery(location.search, common.years))
+      return arrive(fromQuery(location.search, common.years))
     }).catch(e => setError(e.message))
   }, [])
   useEffect(() => {
     if (!c) return
-    const back = () => setState(fromQuery(location.search, c.years))
+    const back = () => { arrive(fromQuery(location.search, c.years)).catch(e => setError(e.message)) }
     window.addEventListener('popstate', back)
     return () => window.removeEventListener('popstate', back)
   }, [c])
@@ -77,7 +119,6 @@ export default function App() {
       if (!data[y]) loadYear(y).then(d => setData(p => ({ ...p, [y]: d }))).catch(e => setError(e.message))
     }
   }, [needed.join()])
-
   const header = <Header onAbout={() => setAbout(true)} />
   const drawer = about && <About onClose={() => setAbout(false)} />
   if (error) return <div className="app">{header}<p className="loading">{error}. Try reloading the page.</p>{drawer}</div>
@@ -86,11 +127,10 @@ export default function App() {
   const go = (next: State) => {
     history.pushState(null, '', location.pathname + toQuery(next))
     setState(next)
+    setNotice('')
   }
   const s = state
   const scale = { real: s.real, per100k: s.per100k }
-  /** The left lens in use: in trends, a lens that places programs by code can be restated in its last year's structure. */
-  const lensIn = (st: State): Lens => (st.mode === 'trend' && st.restate && LENS_INFO[st.lens]?.restated) || st.lens
   const L = lensIn(s)
   /** A year's rows, after the filter. */
   const rowsOf = (y: number, filter = s.filter) => (data[y] ? filtered(data[y], filter) : undefined)
@@ -142,8 +182,9 @@ export default function App() {
     trail: (w: Which, n: number) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: f.drill.slice(0, n) }, s.mode === 'compare' ? { active: w } : {}) },
   }
 
-  // Trends follow the statement's lines, except under a lens that looks programs up, where they follow its groups
-  const trendFixed = s.mode === 'trend' && !LENS_INFO[L]?.lookups
+  // Under the type lens, trends follow the statement's lines, and the type selected sets the measure. Under the other
+  // lenses a trend shows the measure chosen.
+  const trendFixed = s.mode === 'trend' && isTypeLens(L)
   const leftData = rowsOf(sideOf(active).year)
   const leftMeasure = isTypeLens(L) && sideOf(active).path.length > 0
   const shown: Which[] = s.mode === 'compare' ? ['a', 'b'] : ['a']
@@ -188,7 +229,7 @@ export default function App() {
     return {
       text: `Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statement of the City of Toronto's ${x.side.year} approved operating budget, revision ${rev}. ` +
         `${MEASURE_NAMES[x.m]}, ${selectionName(x.side)}${trail ? ' › ' + trail : ''}: ${money(x.bd.total * x.f, unitFor(x.bd.total * x.f))}, ${scaleWords(c, scale)}. ` +
-        `Statement base: ${c.statement_base}.${groupings ? ` ${groupings}.` : ''}`,
+        `Statement base: ${c.statement_base}.${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}.`,
       url: location.href,
       after: retrieved(),
     }
@@ -234,10 +275,16 @@ export default function App() {
       const first = Math.min(...n.years), last = Math.max(...n.years)
       return n.kind === 'break' ? y0 <= first && y1 >= last : [y0, y1].some(y => first <= y && y <= last)
     }
-    const yearNotes = y0 === y1 ? [] : c.trend_notes.filter(applies)
+    // A note on codes only (no statement line) shows when the selection or its breakdown, in A or B, has one of its codes.
+    // A note on codes that repeats a statement note shown (its id ends "-codes") is left out.
+    const codes = new Set([A, B].flatMap(x => rowCodes(x.d, x.bd.rows, [...LEVELS[L].slice(0, x.side.path.length), ...x.side.drill.map(st => st.col), x.bd.level])))
+    const onCodes = (n: (typeof c.trend_notes)[number]) => n.lines.length > 0 || n.below.length > 0 || (n.codes ?? []).some(k => codes.has(k))
+    const picked = y0 === y1 ? [] : c.trend_notes.filter(n => applies(n) && onCodes(n))
+    const ids = new Set(picked.map(n => n.id))
+    const yearNotes = picked.filter(n => !(n.id.endsWith('-codes') && ids.has(n.id.replace(/-codes$/, ''))))
       .map(n => {
         const ly = /(\d{4})-budget-restated/.exec(n.source)?.[1]
-        return { years: n.years, text: n.text, link: ly ? c.links[ly]?.explanation : undefined, linkYear: ly }
+        return { kind: n.kind, years: n.years, text: n.text, link: ly ? c.links[ly]?.explanation : undefined, linkYear: ly }
       })
     const hint = A.side.year !== B.side.year && !s.real
       ? `The two years are in dollars of each year, so the difference includes inflation. Choose ${c.base_year} dollars to take it out.`
@@ -283,7 +330,7 @@ export default function App() {
         <Seg label="View" value={s.mode} onChange={actions.mode} options={[['single', 'One panel'], ['compare', 'Compare A and B'], ['trend', 'Trend']]} />
         <label className="ctl">
           <span>Measure</span>
-          <select value={s.measure} disabled={leftMeasure || trendFixed} title={trendFixed ? 'Trends show the lines of the statement' : leftMeasure ? 'Set by the type selected on the left' : undefined}
+          <select value={s.measure} disabled={leftMeasure || trendFixed} title={trendFixed ? `Under “${LENS_INFO[L]?.label ?? L}”, a trend shows the statement's lines, and the type selected sets the measure` : leftMeasure ? 'Set by the type selected on the left' : undefined}
             onChange={e => go({ ...s, measure: e.target.value as Measure })}>
             {(Object.keys(MEASURE_NAMES) as Measure[]).map(m => <option key={m} value={m}>{MEASURE_NAMES[m]}</option>)}
           </select>
@@ -327,6 +374,7 @@ export default function App() {
         <Splitter label="Resize the selection" value={layout.left} min={240} max={640} dflt={LAYOUT_DEFAULT.left}
           onChange={v => setLayout({ left: v })} measure={(x, r) => x - r.left} />
         <main className="right">
+          {notice && <p className="linknote" role="status">{notice}</p>}
           {fv && (
             <div className="fnote">
               <p><strong>{fname}.</strong> {fv.value.note}</p>
@@ -334,9 +382,9 @@ export default function App() {
             </div>
           )}
           {s.mode === 'trend' && (
-            <Trend c={c} lens={L} path={s.a.path} measure={s.measure} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
+            <Trend c={c} year={s.a.year} lens={L} path={s.a.path} measure={s.measure} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
               ticked={s.ticked} onTick={actions.tick}
-              onLens={actions.lens} groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
+              groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
               onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
           )}
           {s.mode !== 'trend' && (
@@ -384,6 +432,7 @@ export default function App() {
               <strong>It's a draft, made with an AI assistant.</strong> Separate AI sessions have checked it, but no separate person has.
               Made by <a href="https://bsky.app/profile/henrikbechmann.bsky.social">Henrik Bechmann</a>. Budgetpedia isn't part of the City of Toronto.
             </p>
+            <p className="soft small">{VERSION_LINE}</p>
           </footer>
         </main>
       </div>
@@ -418,10 +467,27 @@ function Header({ onAbout }: { onAbout: () => void }) {
     return () => clearTimeout(t)
   }, [copied])
   const [address, setAddress] = useState('')
-  const copy = () => navigator.clipboard.writeText(location.href).then(() => setCopied('yes'), () => {
+  const copy = () => {
     // Copying failed: the address is shown selected, to copy by hand (038-7)
-    setAddress(location.href); setCopied('failed')
-  })
+    const failed = () => { setAddress(location.href); setCopied('failed') }
+    // Over plain http (not localhost) the browser has no clipboard API: the older way of copying still works there
+    // (cbrief-039 review, follow-up 6)
+    if (!navigator.clipboard?.writeText) {
+      const t = document.createElement('textarea')
+      t.value = location.href
+      t.setAttribute('readonly', '')
+      t.style.position = 'fixed'; t.style.opacity = '0'
+      document.body.appendChild(t)
+      t.select()
+      let ok = false
+      try { ok = document.execCommand('copy') } catch { ok = false }
+      t.remove()
+      if (ok) setCopied('yes')
+      else failed()
+      return
+    }
+    navigator.clipboard.writeText(location.href).then(() => setCopied('yes'), failed)
+  }
   return (
     <header className="top">
       <div className="brand"><a href={home}>Budgetpedia Toronto</a></div>

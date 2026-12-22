@@ -1,4 +1,5 @@
 import react from '@vitejs/plugin-react'
+import { execSync } from 'node:child_process'
 import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 
@@ -19,10 +20,24 @@ function committedGroupings(): Plugin {
   }
 }
 
+// The dashboard's version, from package.json only (cbrief-040): the first deploy is 1.0; new features raise the minor
+// number (1.1); fixes alone raise the patch number (1.0.1). The build adds its date and the commit it was built from,
+// with "+" when the dashboard's or the scripts' files had changes not yet committed. The version stays out of the
+// address: v=1 there is the link format (url.ts), a different thing.
+const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
+const git = (cmd: string) => { try { return execSync(cmd, { cwd: new URL('.', import.meta.url) }).toString().trim() } catch { return '' } }
+const commit = git('git rev-parse --short HEAD') + (git('git status --porcelain -- . ../../scripts ../../mappings') ? '+' : '')
+const built = new Date().toISOString().slice(0, 10)
+
 // Served at budgetpedia.ca/dashboard/. The build goes into the Firebase site's folder.
 // The dev server avoids 8080, which the Workboxes project uses.
 export default defineConfig({
   plugins: [react(), committedGroupings()],
+  define: {
+    __DASHBOARD_VERSION__: JSON.stringify(pkg.version),
+    __DASHBOARD_BUILT__: JSON.stringify(built),
+    __DASHBOARD_COMMIT__: JSON.stringify(commit),
+  },
   base: '/dashboard/',
   build: { outDir: '../public/dashboard', emptyOutDir: true, chunkSizeWarningLimit: 2000 },
   server: { port: 5181, strictPort: true },

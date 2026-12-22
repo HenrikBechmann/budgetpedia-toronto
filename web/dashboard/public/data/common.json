@@ -47,6 +47,14 @@
     "Internal charges"
    ],
    "below": [],
+   "codes": [
+    "C09",
+    "C10",
+    "C17",
+    "C20",
+    "SC48",
+    "SC62"
+   ],
    "text": "Charges between City programs, and the recoveries that offset them, are about twice as large in 2019 ($316.1 million) as in 2020 ($157.0 million of charges, $157.3 million of recoveries): in 2020 the City stopped charging between most of its tax-supported divisions. In 2021 the City puts them under Other Expenditures ($162.4 million) and Other Revenue ($163.6 million), so their own categories have no 2021 figure, but the sub-categories carry on. From 2022 to 2025 they include a $150.0 million charge and recovery between two corporate accounts, Non-Program Revenues and Capital & Corporate Financing, and in 2026 one of $60.0 million. Without it, the charges are $162.5 million in 2022 and $195.7 million in 2025. For the City as a whole, charges and recoveries net to almost nothing. But a program's costs in 2019 aren't comparable with later years.",
    "source": "docs/2019-budget-restated.md; 2020 budget book, PDF p. 136; output/ (pbrief-014 Report, Where the figures come from, note 5)"
   },
@@ -62,6 +70,7 @@
     "Contributions to reserves"
    ],
    "below": [],
+   "codes": [],
    "text": "Before 2022 the City labels the money that Toronto Water and Solid Waste put aside for capital as contributions to reserves ($963.6 million in 2021). From 2022 on, it shows here as money to capital. Add the two lines together before comparing. The surplus doesn't change.",
    "source": "docs/2021-budget-restated.md"
   },
@@ -77,6 +86,7 @@
     "Contributions to reserves"
    ],
    "below": [],
+   "codes": [],
    "text": "In 2023 the City labels almost all of the money it sets aside from operating revenues for capital (capital from current) as a contribution to capital, and from 2024 on as a contribution to reserve funds. Add the capital and reserve lines together before comparing.",
    "source": "docs/2023-budget-restated.md"
   },
@@ -92,6 +102,7 @@
     "Expected COVID-19 support"
    ],
    "below": [],
+   "codes": [],
    "text": "From 2021 to 2023 the approved budgets count on COVID-19 support that the City expected from the federal and provincial governments. It is revenue, on a line of its own.",
    "source": "docs/2021-budget-restated.md"
   },
@@ -107,8 +118,172 @@
     "Direct service costs",
     "Outsourcing"
    ],
+   "codes": [],
    "text": "Before 2026 the City lists the money its programs recover from the capital budget as revenue, in its category Transfers From Capital ($308.6 million in 2025). In 2026 it lists it as negative expenses instead ($337.5 million), inside Salaries and Service And Rent. Our statements take it off expenses in every year, so expenses as a whole can be compared. The City's own totals, and its categories, can't. Between our lines there is one small difference: in 2026, $10.4 million of it comes off outsourcing, and before 2026 it comes off direct service costs, apart from $78.1 million in 2020 that comes off grants and transfers.",
    "source": "docs/2026-budget-restated.md; docs/2025-budget-restated.md; docs/2020-budget-restated.md"
+  },
+  {
+   "id": "salaries-benefits-split",
+   "kind": "break",
+   "years": [
+    2020,
+    2021
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "C01",
+    "C02",
+    "C03"
+   ],
+   "text": "Until 2020 the City shows salaries and benefits as one category. From 2021 it splits them into Salaries and Benefits. To compare across the change, add the two: $6,092.5 million in 2020, and $4,781.9 million of salaries plus $1,450.7 million of benefits, $6,232.6 million together, in 2021.",
+   "source": "output/2020 and 2021.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/"
+  },
+  {
+   "id": "revenue-categories-2021",
+   "kind": "break",
+   "years": [
+    2020,
+    2021
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17"
+   ],
+   "text": "The City reorganized its revenue categories in 2021. Sundry and Other Revenues ($7,630.3 million in 2020) and Other Subsidies ($18.1 million) became Other Revenue ($7,724.6 million in 2021, including $163.6 million of recoveries from other City divisions, which have a category of their own in other years). Licences & Permits Revenue ($141.6 million in 2020) became part of User Fees & Donations ($125.8 million in 2021). The sub-categories didn't change, so they can be followed across 2021.",
+   "source": "output/2020 and 2021.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/"
+  },
+  {
+   "id": "capital-from-current-2024-codes",
+   "kind": "break",
+   "years": [
+    2023,
+    2024
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "C07",
+    "C08",
+    "SC42",
+    "SC43"
+   ],
+   "text": "Until 2023 the City labels the money it sets aside from operating revenues for capital (capital from current) as a contribution to capital ($343.7 million in 2023). From 2024 on it labels it as a contribution to reserve funds ($287.0 million in 2024, $281.0 million in 2025, $156.9 million in 2026). So in 2024 Contribution To Capital falls from $1,365.8 million to $1,067.6 million, and Contribution To Reserves/Reserve Funds rises from $817.7 million to $1,147.3 million. Most of what is left in Contribution To Capital is money we add: what Toronto Water, Solid Waste and the Parking Authority put aside for capital ($1,065.9 million in 2024), which the City's detailed budgets leave out. Add the two lines together before comparing.",
+   "source": "output/2023 and 2024.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/"
+  },
+  {
+   "id": "water-waste-capital-2022-codes",
+   "kind": "break",
+   "years": [
+    2021,
+    2022
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "C07",
+    "C08",
+    "SC42",
+    "SC43"
+   ],
+   "text": "Before 2022 the City labels the money that Toronto Water and Solid Waste put aside for capital as contributions to reserves ($963.6 million in 2021). From 2022 on, its detailed budgets leave this money out. Our statements add it, with the Parking Authority's, as money moved inside the City, under Contribution To Capital ($996.3 million in 2022). So in 2022 Contribution To Reserves/Reserve Funds falls from $1,569.5 million to $679.1 million, and Contribution To Capital rises from $349.5 million to $1,344.0 million. Add the two lines together before comparing: $1,919.0 million in 2021, $2,023.1 million in 2022.",
+   "source": "output/2021 and 2022.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/; docs/2021-budget-restated.md (change 2)"
+  },
+  {
+   "id": "capital-recoveries-2026-codes",
+   "kind": "break",
+   "years": [
+    2025,
+    2026
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "C02",
+    "C06",
+    "C18",
+    "SC05",
+    "SC37",
+    "SC60"
+   ],
+   "text": "Before 2026 the City lists the money its programs recover from the capital budget as revenue, in its category Transfers From Capital ($308.6 million in 2025). In 2026 it lists it as negative expenses instead ($337.5 million): $327.1 million in Salaries, under Other, and $10.4 million in Service And Rent, under Services. So Transfers From Capital ends in 2025, and Other turns negative in 2026 (−$302.5 million). The City's categories can't be compared across the change. Our statements take the recoveries off expenses in every year, so expenses as a whole can.",
+   "source": "output/2025 and 2026.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/"
+  },
+  {
+   "id": "vacancy-reductions",
+   "kind": "period",
+   "years": [
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "SC04",
+    "SC07",
+    "SC09"
+   ],
+   "text": "Gapping and vacancy adjustments both reduce the salary budget for positions expected to be vacant part of the year. The detailed budget shows $195.7 million of gapping in 2019, almost none from 2020 to 2023, and vacancy adjustments from 2024 ($155.7 million that year). In many programs the 2024 adjustments come with a rise in Permanent Salaries of about the same size, which suggests that from 2020 to 2023 the reductions were taken off Permanent Salaries without being shown. This is our reading, not something the City states.",
+   "source": "output/2019 to 2024.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/"
+  },
+  {
+   "id": "police-2020",
+   "kind": "period",
+   "years": [
+    2019,
+    2020
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "SC04",
+    "SC07",
+    "SC10",
+    "SC44"
+   ],
+   "text": "In 2020 the detailed budget shows no allowances or gapping for the Toronto Police Service; its Permanent Salaries rise by $170.4 million that year, and its allowances return in 2021 ($224.7 million). From 2020 the Toronto and Region Conservation Authority appears as a $9.5 million grant, under Contributions And Transfers, instead of line by line ($51.4 million of expenses in 2019, including $41.6 million of salaries and allowances).",
+   "source": "output/2019 to 2021.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/"
+  },
+  {
+   "id": "wsib-2021",
+   "kind": "break",
+   "years": [
+    2020,
+    2021
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "SC03",
+    "SC11"
+   ],
+   "text": "Workers' compensation (WSIB) costs moved from Disability to Benefits in 2021: $21.6 million in 2020, $24.2 million in 2021. So Disability falls to about $1.4 million from 2021.",
+   "source": "output/2020 and 2021.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/"
+  },
+  {
+   "id": "parking-dividend",
+   "kind": "break",
+   "years": [
+    2021,
+    2022
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "C09",
+    "SC44",
+    "C99",
+    "SC99"
+   ],
+   "text": "In 2019 and 2020 the City's detailed budget holds the Toronto Parking Authority's whole surplus in one row, under Other Expenditures and Contributions And Transfers ($66.5 million in 2019, $70.1 million in 2020). Our statements split it into the dividend paid to the City ($51.7 million and $54.7 million) and the rest, kept for the Authority's capital, but both stay in that row's category. In 2021 the Authority budgeted a deficit, and no row pays a dividend. From 2022 on the City's detailed budgets leave the surplus out. Our statements add it, as money moved inside the City: the dividend under a label of our own, Dividend To City (added), from $7.1 million in 2022 to $59.4 million in 2026, and the rest under Contribution To Capital.",
+   "source": "output/2019 to 2026.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/; docs/2021-budget-restated.md (adjustment 4)"
   }
  ],
  "revision": {
@@ -1571,5 +1746,1077 @@
    "xPR-Parks Access": "PR-Parks Access"
   },
   "program": {}
+ },
+ "codes": {
+  "program": {
+   "P00": {
+    "name": "(filler rows, no program)",
+    "hidden": true
+   },
+   "P01": {
+    "name": "Customer Experience"
+   },
+   "P02": {
+    "name": "Housing Secretariat"
+   },
+   "P03": {
+    "name": "Arena Boards of Management"
+   },
+   "P04": {
+    "name": "Association of Community Centres"
+   },
+   "P05": {
+    "name": "Auditor General's Office"
+   },
+   "P06": {
+    "name": "Capital and Corporate Financing"
+   },
+   "P07": {
+    "name": "Children's Services"
+   },
+   "P08": {
+    "name": "City Clerk's Office"
+   },
+   "P09": {
+    "name": "City Council"
+   },
+   "P10": {
+    "name": "City Manager Services"
+   },
+   "P11": {
+    "name": "City Planning"
+   },
+   "P12": {
+    "name": "Corporate Real Estate Management"
+   },
+   "P13": {
+    "name": "Facilities, Real Estate, Environment and Energy"
+   },
+   "P14": {
+    "name": "Court Services"
+   },
+   "P15": {
+    "name": "CreateTO"
+   },
+   "P16": {
+    "name": "Development Review"
+   },
+   "P17": {
+    "name": "Economic Development and Culture"
+   },
+   "P18": {
+    "name": "Engineering and Construction Services"
+   },
+   "P19": {
+    "name": "Environment, Climate and Forestry"
+   },
+   "P20": {
+    "name": "Exhibition Place"
+   },
+   "P21": {
+    "name": "Toronto Fire Services"
+   },
+   "P22": {
+    "name": "Fleet Services"
+   },
+   "P23": {
+    "name": "Heritage Toronto"
+   },
+   "P24": {
+    "name": "Technology Services"
+   },
+   "P25": {
+    "name": "Office of the Integrity Commissioner"
+   },
+   "P26": {
+    "name": "Legal Services"
+   },
+   "P27": {
+    "name": "Seniors Services and Long-Term Care"
+   },
+   "P28": {
+    "name": "Mayor's Office"
+   },
+   "P29": {
+    "name": "Municipal Licensing and Standards"
+   },
+   "P30": {
+    "name": "Non-Program Expenditures"
+   },
+   "P31": {
+    "name": "Non-Program Revenues"
+   },
+   "P32": {
+    "name": "Non-Program Taxation Tax Levy"
+   },
+   "P33": {
+    "name": "Toronto Emergency Management"
+   },
+   "P34": {
+    "name": "Office of the Chief Financial Officer and Treasurer"
+   },
+   "P35": {
+    "name": "Toronto Cyber Security"
+   },
+   "P36": {
+    "name": "Financial Operations and Control"
+   },
+   "P37": {
+    "name": "Office of the Lobbyist Registrar"
+   },
+   "P38": {
+    "name": "Office of the Ombudsman"
+   },
+   "P39": {
+    "name": "Parks and Recreation"
+   },
+   "P40": {
+    "name": "Policy, Planning, Finance and Administration"
+   },
+   "P41": {
+    "name": "Sankofa Square"
+   },
+   "P42": {
+    "name": "Toronto Shelter and Support Services"
+   },
+   "P43": {
+    "name": "Social Development"
+   },
+   "P44": {
+    "name": "Solid Waste Management Services"
+   },
+   "P45": {
+    "name": "TO Live"
+   },
+   "P46": {
+    "name": "Toronto and Region Conservation Authority"
+   },
+   "P47": {
+    "name": "Toronto Atmospheric Fund"
+   },
+   "P48": {
+    "name": "Toronto Building"
+   },
+   "P49": {
+    "name": "Toronto Employment and Social Services"
+   },
+   "P50": {
+    "name": "Toronto Paramedic Services"
+   },
+   "P51": {
+    "name": "Toronto Parking Authority"
+   },
+   "P52": {
+    "name": "Toronto Police Service"
+   },
+   "P53": {
+    "name": "Toronto Police Service Board"
+   },
+   "P54": {
+    "name": "Toronto Public Health"
+   },
+   "P55": {
+    "name": "Toronto Public Library"
+   },
+   "P56": {
+    "name": "TTC Conventional"
+   },
+   "P57": {
+    "name": "TTC Wheel-Trans"
+   },
+   "P58": {
+    "name": "Toronto Water"
+   },
+   "P59": {
+    "name": "Toronto Zoo"
+   },
+   "P60": {
+    "name": "Transit Expansion"
+   },
+   "P61": {
+    "name": "Transportation Services"
+   }
+  },
+  "service": {
+   "S000": {
+    "name": "0",
+    "hidden": true
+   },
+   "S001": {
+    "name": "CX Development"
+   },
+   "S002": {
+    "name": "CX Service Delivery"
+   },
+   "S003": {
+    "name": "Housing Development and Improvement"
+   },
+   "S004": {
+    "name": "Housing Development and Revitalization"
+   },
+   "S005": {
+    "name": "Housing Stability Services"
+   },
+   "S006": {
+    "name": "Housing System Policy & Strategy"
+   },
+   "S007": {
+    "name": "Tenant Access & Support"
+   },
+   "S008": {
+    "name": "Community Ice & Facility Booking"
+   },
+   "S009": {
+    "name": "Social Economic & Neighbourhood Development"
+   },
+   "S010": {
+    "name": "Strategic Partnership & Resource Development"
+   },
+   "S011": {
+    "name": "Auditor General's Office"
+   },
+   "S012": {
+    "name": "Corporate Accounts"
+   },
+   "S013": {
+    "name": "Child Care Delivery"
+   },
+   "S014": {
+    "name": "Child Care System Management"
+   },
+   "S015": {
+    "name": "Elect Government"
+   },
+   "S016": {
+    "name": "Make Government Work"
+   },
+   "S017": {
+    "name": "Open Government"
+   },
+   "S018": {
+    "name": "City Council"
+   },
+   "S019": {
+    "name": "Executive Administration"
+   },
+   "S020": {
+    "name": "FIFA"
+   },
+   "S021": {
+    "name": "Governance and Corporate Strategy"
+   },
+   "S022": {
+    "name": "Intergovernmental & Agency Relations"
+   },
+   "S023": {
+    "name": "People & Equity"
+   },
+   "S024": {
+    "name": "Performance, Partnerships & Public Engagement"
+   },
+   "S025": {
+    "name": "Strategic Public & Employee Communications"
+   },
+   "S026": {
+    "name": "City Building & Policy Development"
+   },
+   "S027": {
+    "name": "Development Review, Decision & Implementation"
+   },
+   "S028": {
+    "name": "Facilities Management"
+   },
+   "S029": {
+    "name": "Real Estate"
+   },
+   "S030": {
+    "name": "Court Case Management"
+   },
+   "S031": {
+    "name": "Default Fine Collection Management"
+   },
+   "S032": {
+    "name": "Provincial Offences & Tribunal Dispute Resolution"
+   },
+   "S033": {
+    "name": "CreateTO"
+   },
+   "S034": {
+    "name": "DG Development Review"
+   },
+   "S035": {
+    "name": "Arts Services"
+   },
+   "S036": {
+    "name": "Business Services"
+   },
+   "S037": {
+    "name": "Entertainment Industries Services"
+   },
+   "S038": {
+    "name": "Museums & Heritage Services"
+   },
+   "S039": {
+    "name": "Engineering Information"
+   },
+   "S040": {
+    "name": "Engineering Transit Review & Acceptance"
+   },
+   "S041": {
+    "name": "Municipal Infrastructure Construction"
+   },
+   "S042": {
+    "name": "Environment & Energy"
+   },
+   "S043": {
+    "name": "Facilities Management"
+   },
+   "S044": {
+    "name": "Urban Forestry"
+   },
+   "S045": {
+    "name": "Conventions, Conferences & Meetings"
+   },
+   "S046": {
+    "name": "Exhibition Place Asset Management"
+   },
+   "S047": {
+    "name": "Exhibition Place Parking Access"
+   },
+   "S048": {
+    "name": "Exhibitions & Events"
+   },
+   "S049": {
+    "name": "FIFA World Cup"
+   },
+   "S050": {
+    "name": "Fire Prevention, Inspection, & Enforcement"
+   },
+   "S051": {
+    "name": "Fire Rescue & Emergency Response"
+   },
+   "S052": {
+    "name": "Fire Safety Education"
+   },
+   "S053": {
+    "name": "Ferry Management"
+   },
+   "S054": {
+    "name": "Fleet Management"
+   },
+   "S055": {
+    "name": "Fuel Management"
+   },
+   "S056": {
+    "name": "Heritage Fundraising & Partnership Development"
+   },
+   "S057": {
+    "name": "Heritage Promotion & Education"
+   },
+   "S058": {
+    "name": "Digital Business and Enterprise Applications"
+   },
+   "S059": {
+    "name": "Enterprise Services and Operations"
+   },
+   "S060": {
+    "name": "Enterprise Strategy and Program Delivery"
+   },
+   "S061": {
+    "name": "Integrity Commissioner's Office"
+   },
+   "S062": {
+    "name": "Civil Litigation"
+   },
+   "S063": {
+    "name": "Prosecution"
+   },
+   "S064": {
+    "name": "Solicitor"
+   },
+   "S065": {
+    "name": "Community & Seniors Services"
+   },
+   "S066": {
+    "name": "Long-Term Care Homes"
+   },
+   "S067": {
+    "name": "Mayor's Office"
+   },
+   "S068": {
+    "name": "Animal Services"
+   },
+   "S069": {
+    "name": "Bylaw Compliance & Enforcement"
+   },
+   "S070": {
+    "name": "Licences & Permits"
+   },
+   "S071": {
+    "name": "Corporate Accounts"
+   },
+   "S072": {
+    "name": "Corporate Accounts"
+   },
+   "S073": {
+    "name": "Corporate Accounts"
+   },
+   "S074": {
+    "name": "FIFA World Cup"
+   },
+   "S075": {
+    "name": "Office of Emergency Management"
+   },
+   "S076": {
+    "name": "CM - Investment & Debt Management"
+   },
+   "S077": {
+    "name": "F&A-Executive Leadershp"
+   },
+   "S078": {
+    "name": "F&A-Financial Management & Program Support"
+   },
+   "S079": {
+    "name": "F&A-Organizational Management Consulting"
+   },
+   "S080": {
+    "name": "F&A-Special Initiatives"
+   },
+   "S081": {
+    "name": "FPD-Financial Planning & Management"
+   },
+   "S082": {
+    "name": "FPD-Financial Reporting & Control"
+   },
+   "S083": {
+    "name": "IRM - Risk Management & Insurance"
+   },
+   "S084": {
+    "name": "Internal Audit"
+   },
+   "S085": {
+    "name": "PMM-Materials Management Stores & Distribution"
+   },
+   "S086": {
+    "name": "PMM-Purchasing"
+   },
+   "S087": {
+    "name": "Toronto Cyber Security"
+   },
+   "S088": {
+    "name": "ASD-Financial Reporting & Control"
+   },
+   "S089": {
+    "name": "ASD-Payment Processing"
+   },
+   "S090": {
+    "name": "ASD-Tax & Financial System Support"
+   },
+   "S091": {
+    "name": "PPEB-Corporate Leadership"
+   },
+   "S092": {
+    "name": "PPEB-Employee & Retiree Benefit & OMERS Pension Compensation"
+   },
+   "S093": {
+    "name": "PPEB-Non – OMERS Pension Plans"
+   },
+   "S094": {
+    "name": "PPEB-Payroll"
+   },
+   "S095": {
+    "name": "RS-Parking Ticket"
+   },
+   "S096": {
+    "name": "RS-Property Tax Billing"
+   },
+   "S097": {
+    "name": "RS-Revenue Accounting & Collection"
+   },
+   "S098": {
+    "name": "RS-Tax, Utility & Parking Ticket Client Services"
+   },
+   "S099": {
+    "name": "RS-Utility Billing"
+   },
+   "S100": {
+    "name": "Office of the Lobbyist Registrar"
+   },
+   "S101": {
+    "name": "Office of the Ombudsman"
+   },
+   "S102": {
+    "name": "Community Recreation"
+   },
+   "S103": {
+    "name": "FIFA World Cup"
+   },
+   "S104": {
+    "name": "Parks"
+   },
+   "S105": {
+    "name": "Corporate Leadership"
+   },
+   "S106": {
+    "name": "DG – Corporate Leadership"
+   },
+   "S107": {
+    "name": "Financial Management"
+   },
+   "S108": {
+    "name": "Organizational Effectiveness"
+   },
+   "S109": {
+    "name": "Program Support"
+   },
+   "S110": {
+    "name": "Public Square And Event Venue"
+   },
+   "S111": {
+    "name": "Homeless and Housing First Solutions"
+   },
+   "S112": {
+    "name": "Community & Neighbourhood Development"
+   },
+   "S113": {
+    "name": "Community Partnership Investment Program"
+   },
+   "S114": {
+    "name": "Community Safety and Wellbeing"
+   },
+   "S115": {
+    "name": "Corporate Leadership (DCM)"
+   },
+   "S116": {
+    "name": "FIFA World Cup"
+   },
+   "S117": {
+    "name": "Financial Management & Program Support"
+   },
+   "S118": {
+    "name": "Human Services Integration"
+   },
+   "S119": {
+    "name": "Social Policy & Planning"
+   },
+   "S120": {
+    "name": "(2021) SW-Program Admin Contribution for Surplus / Deficit"
+   },
+   "S121": {
+    "name": "City Beautification"
+   },
+   "S122": {
+    "name": "Residual Management"
+   },
+   "S123": {
+    "name": "Solid Waste Collection & Transfer"
+   },
+   "S124": {
+    "name": "Solid Waste Education & Enforcement"
+   },
+   "S125": {
+    "name": "Solid Waste Processing & Transport"
+   },
+   "S126": {
+    "name": "TO Live"
+   },
+   "S127": {
+    "name": "Toronto & Region Conservation Authority"
+   },
+   "S128": {
+    "name": "Toronto Atmospheric Fund"
+   },
+   "S129": {
+    "name": "Building Compliance"
+   },
+   "S130": {
+    "name": "Building Permission & Information"
+   },
+   "S131": {
+    "name": "Employment Services"
+   },
+   "S132": {
+    "name": "Financial Supports"
+   },
+   "S133": {
+    "name": "Integrated Case Management and Service Planning"
+   },
+   "S134": {
+    "name": "Community Paramedicine & Emergency Call Mitigation"
+   },
+   "S135": {
+    "name": "Emergency Medical Care"
+   },
+   "S136": {
+    "name": "Emergency Medical Dispatch & Preliminary Care"
+   },
+   "S137": {
+    "name": "FIFA World Cup"
+   },
+   "S138": {
+    "name": "(2021) PK-Program Admin Contribution for Surplus / Deficit"
+   },
+   "S139": {
+    "name": "Bike Share"
+   },
+   "S140": {
+    "name": "Off-Street Parking"
+   },
+   "S141": {
+    "name": "On-Street Parking"
+   },
+   "S142": {
+    "name": "FIFA World Cup"
+   },
+   "S143": {
+    "name": "Toronto Police Service"
+   },
+   "S144": {
+    "name": "Toronto Police Service Governance & Oversight"
+   },
+   "S145": {
+    "name": "Community Health & Well-being"
+   },
+   "S146": {
+    "name": "Environmental Health"
+   },
+   "S147": {
+    "name": "Infectious Diseases Prevention & Control"
+   },
+   "S148": {
+    "name": "Public Health Foundations"
+   },
+   "S149": {
+    "name": "Substance Use & Harm Reduction"
+   },
+   "S150": {
+    "name": "Toronto Public Library"
+   },
+   "S151": {
+    "name": "FIFA World Cup"
+   },
+   "S152": {
+    "name": "Toronto Transit Commission - Conventional Service"
+   },
+   "S153": {
+    "name": "Toronto Transit Commission - Wheel-Trans Service"
+   },
+   "S154": {
+    "name": "(2021) TW-Program Admin Contribution for Surplus / Deficit"
+   },
+   "S155": {
+    "name": "Stormwater Management"
+   },
+   "S156": {
+    "name": "Wastewater Collection & Treatment"
+   },
+   "S157": {
+    "name": "Water Treatment & Supply"
+   },
+   "S158": {
+    "name": "Zoo Conservation & Science"
+   },
+   "S159": {
+    "name": "Zoo Visitor Services"
+   },
+   "S160": {
+    "name": "Capital Implementation Coordination"
+   },
+   "S161": {
+    "name": "Program Management and Planning"
+   },
+   "S162": {
+    "name": "Permits & Applications"
+   },
+   "S163": {
+    "name": "Road & Sidewalk Management"
+   },
+   "S164": {
+    "name": "Transportation Safety & Operations"
+   },
+   "S165": {
+    "name": "311 Information & Business Processing"
+   },
+   "S166": {
+    "name": "311 Performance Reporting"
+   },
+   "S167": {
+    "name": "Finance and Business Strategic Support"
+   },
+   "S168": {
+    "name": "Community & Neighbourhood Development",
+    "hidden": true
+   },
+   "S169": {
+    "name": "Public Space - Community Access",
+    "hidden": true
+   },
+   "S170": {
+    "name": "Equity, Diversity & Human Rights"
+   },
+   "S171": {
+    "name": "Strategic & Corporate Policy"
+   },
+   "S172": {
+    "name": "Strategic Partnership"
+   },
+   "S173": {
+    "name": "Indigenous Affairs"
+   },
+   "S174": {
+    "name": "CM-Allocable Service",
+    "hidden": true
+   },
+   "S176": {
+    "name": "Business Technology Solutions"
+   },
+   "S177": {
+    "name": "Computer & Communications Technology Infrastructure"
+   },
+   "S178": {
+    "name": "Enterprise Technology Services Planning & Client Services"
+   },
+   "S179": {
+    "name": "Not assigned",
+    "hidden": true
+   },
+   "S180": {
+    "name": "Animal Care, Control & Sheltering",
+    "hidden": true
+   },
+   "S181": {
+    "name": "Business Licensing, Enforcement, & Permitting",
+    "hidden": true
+   },
+   "S182": {
+    "name": "By-Law Enforcement",
+    "hidden": true
+   },
+   "S183": {
+    "name": "Property Standards, Inspection & Compliance",
+    "hidden": true
+   },
+   "S184": {
+    "name": "CONVID-19 Virus",
+    "hidden": true
+   },
+   "S185": {
+    "name": "TR-Corporate Financial Strategies & Policy"
+   },
+   "S186": {
+    "name": "F&A-Allocable Service",
+    "hidden": true
+   },
+   "S187": {
+    "name": "IRM - Allocable Service",
+    "hidden": true
+   },
+   "S188": {
+    "name": "TR-Financial Control & Process Improvement"
+   },
+   "S189": {
+    "name": "TR-Office of the Controller"
+   },
+   "S190": {
+    "name": "Not assigned",
+    "hidden": true
+   },
+   "S191": {
+    "name": "CD-Allocable Service",
+    "hidden": true
+   },
+   "S192": {
+    "name": "SS-Allocable Service",
+    "hidden": true
+   },
+   "S193": {
+    "name": "Chronic Diseases & Injuries"
+   },
+   "S194": {
+    "name": "Emergency Preparedness"
+   },
+   "S195": {
+    "name": "Family Health"
+   },
+   "S196": {
+    "name": "Covid 19 - School Reopening"
+   },
+   "S197": {
+    "name": "Library Collections Access & Borrowing"
+   },
+   "S198": {
+    "name": "Library In-Branch & Virtual Services"
+   },
+   "S199": {
+    "name": "Library Partnerships, Outreach & Cust. Engagement"
+   },
+   "S200": {
+    "name": "Zoo Fundraising & Strategic Partnerships"
+   }
+  },
+  "category": {
+   "C00": {
+    "name": "(filler rows)",
+    "hidden": true
+   },
+   "C01": {
+    "name": "Salaries And Benefits"
+   },
+   "C02": {
+    "name": "Salaries"
+   },
+   "C03": {
+    "name": "Benefits"
+   },
+   "C04": {
+    "name": "Materials & Supplies"
+   },
+   "C05": {
+    "name": "Equipment"
+   },
+   "C06": {
+    "name": "Service And Rent"
+   },
+   "C07": {
+    "name": "Contribution To Capital"
+   },
+   "C08": {
+    "name": "Contribution To Reserves/Reserve Funds"
+   },
+   "C09": {
+    "name": "Other Expenditures"
+   },
+   "C10": {
+    "name": "Inter-Divisional Charges"
+   },
+   "C11": {
+    "name": "Provincial Subsidies"
+   },
+   "C12": {
+    "name": "Federal Subsidies"
+   },
+   "C13": {
+    "name": "Other Subsidies"
+   },
+   "C14": {
+    "name": "User Fees & Donations"
+   },
+   "C15": {
+    "name": "Licences & Permits Revenue"
+   },
+   "C16": {
+    "name": "Sundry and Other Revenues"
+   },
+   "C17": {
+    "name": "Other Revenue"
+   },
+   "C18": {
+    "name": "Transfers From Capital"
+   },
+   "C19": {
+    "name": "Contribution From Reserves/Reserve Funds"
+   },
+   "C20": {
+    "name": "Inter-Divisional Recoveries"
+   },
+   "C99": {
+    "name": "Dividend To City (added)"
+   }
+  },
+  "sub_category": {
+   "SC00": {
+    "name": "(filler rows)",
+    "hidden": true
+   },
+   "SC01": {
+    "name": "Casual Salaries"
+   },
+   "SC02": {
+    "name": "Craft Trades Salaries"
+   },
+   "SC03": {
+    "name": "Disability"
+   },
+   "SC04": {
+    "name": "Gapping"
+   },
+   "SC05": {
+    "name": "Other"
+   },
+   "SC06": {
+    "name": "Part Time Salaries"
+   },
+   "SC07": {
+    "name": "Permanent Salaries"
+   },
+   "SC08": {
+    "name": "Temporary Salaries"
+   },
+   "SC09": {
+    "name": "Vacancy Adjustments"
+   },
+   "SC10": {
+    "name": "Allowances"
+   },
+   "SC11": {
+    "name": "Benefits"
+   },
+   "SC12": {
+    "name": "Chemicals"
+   },
+   "SC13": {
+    "name": "Commodities"
+   },
+   "SC14": {
+    "name": "Construction Materials"
+   },
+   "SC15": {
+    "name": "Energy"
+   },
+   "SC16": {
+    "name": "Food & Beverage"
+   },
+   "SC17": {
+    "name": "Materials"
+   },
+   "SC18": {
+    "name": "Medical Supplies"
+   },
+   "SC19": {
+    "name": "Office Supplies"
+   },
+   "SC20": {
+    "name": "Parts"
+   },
+   "SC21": {
+    "name": "Salt"
+   },
+   "SC22": {
+    "name": "Supplies"
+   },
+   "SC23": {
+    "name": "Computers"
+   },
+   "SC24": {
+    "name": "Equipment"
+   },
+   "SC25": {
+    "name": "Furniture & Fixtures"
+   },
+   "SC26": {
+    "name": "Vehicles"
+   },
+   "SC27": {
+    "name": "Business Travel"
+   },
+   "SC28": {
+    "name": "Conference"
+   },
+   "SC29": {
+    "name": "Contracted Services"
+   },
+   "SC30": {
+    "name": "General Travel"
+   },
+   "SC31": {
+    "name": "Insurance"
+   },
+   "SC32": {
+    "name": "Meetings"
+   },
+   "SC33": {
+    "name": "Postage"
+   },
+   "SC34": {
+    "name": "Professional & Consulting"
+   },
+   "SC35": {
+    "name": "Rentals"
+   },
+   "SC36": {
+    "name": "Repair & Maintenance"
+   },
+   "SC37": {
+    "name": "Services"
+   },
+   "SC38": {
+    "name": "Taxes Realty"
+   },
+   "SC39": {
+    "name": "Telecommunication"
+   },
+   "SC40": {
+    "name": "Training"
+   },
+   "SC41": {
+    "name": "Zero Based Consulting"
+   },
+   "SC42": {
+    "name": "Contribution To Capital"
+   },
+   "SC43": {
+    "name": "Contribution To Reserves/Reserve Funds"
+   },
+   "SC44": {
+    "name": "Contributions And Transfers"
+   },
+   "SC45": {
+    "name": "Debt Charges"
+   },
+   "SC46": {
+    "name": "Miscellaneous Expenditures"
+   },
+   "SC47": {
+    "name": "Tax Write Offs"
+   },
+   "SC48": {
+    "name": "Inter-Divisional Charges"
+   },
+   "SC49": {
+    "name": "Provincial Subsidies"
+   },
+   "SC50": {
+    "name": "Federal Subsidies"
+   },
+   "SC51": {
+    "name": "Donations"
+   },
+   "SC52": {
+    "name": "Licences & Permits Revenue"
+   },
+   "SC53": {
+    "name": "User Fees"
+   },
+   "SC54": {
+    "name": "Fines & Penalty"
+   },
+   "SC55": {
+    "name": "Interest & Investment Income"
+   },
+   "SC56": {
+    "name": "Miscellaneous Revenues"
+   },
+   "SC57": {
+    "name": "Other Subsidies"
+   },
+   "SC58": {
+    "name": "Payments In Lieu Of Tax"
+   },
+   "SC59": {
+    "name": "Taxation"
+   },
+   "SC60": {
+    "name": "Transfers From Capital"
+   },
+   "SC61": {
+    "name": "Contribution From Reserves/Reserve Funds"
+   },
+   "SC62": {
+    "name": "Inter-Divisional Recoveries"
+   },
+   "SC99": {
+    "name": "Dividend To City (added)"
+   }
+  }
  }
 }

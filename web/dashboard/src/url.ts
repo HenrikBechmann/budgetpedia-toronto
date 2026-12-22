@@ -4,6 +4,22 @@
 import type { Col } from './data'
 import type { Lens, Measure, Mode, Step } from './model'
 import { LENS_INFO, LENSES, LEVELS, otherLens } from './model'
+import RENAMES from './link-renames.json'
+
+/**
+ * The link format: v=1 in every address made from cbrief-040 on. It is not the dashboard's version (version.ts), which
+ * stays out of the address. A link without v was made before; it reads the same. A later format that reads links
+ * differently raises the number and keeps reading the old ones.
+ */
+export const LINK_FORMAT = '1'
+
+/**
+ * Names that a link may still use for something renamed since: { level, old, new }, where level is a lens's column
+ * (such as "service"), or "" for any level. Read for the path, the drill steps and the ticked rows. Empty so far.
+ */
+const renames = RENAMES as { level: string; old: string; new: string }[]
+const renamed = (level: string | null, v: string) =>
+  renames.find(r => r.old === v && (!r.level || level === null || r.level === level.replace(/@.*$/, '')))?.new ?? v
 
 export interface Side { year: number; path: string[]; drill: Step[] }
 
@@ -52,6 +68,7 @@ const decDrill = (s: string | null): Step[] =>
 export function toQuery(s: State): string {
   const q = new URLSearchParams()
   const d = defaultState()
+  q.set('v', LINK_FORMAT)
   if (s.lens !== d.lens) q.set('left', s.lens)
   if (s.rlens !== otherLens(s.lens)) q.set('right', s.rlens)
   if (s.filter) q.set('filter', s.filter)
@@ -112,5 +129,13 @@ export function fromQuery(search: string, years: number[]): State {
     s.b = { year: years.includes(s.a.year - 1) ? s.a.year - 1 : s.a.year + 1, path: s.a.path, drill: s.a.drill }
   }
   if (s.mode !== 'compare') s.b = { ...s.b, path: s.a.path, drill: [] }
+  if (renames.length) {
+    const levels = LEVELS[s.restate ? LENS_INFO[s.lens].restated! : s.lens] ?? []
+    for (const side of [s.a, s.b]) {
+      side.path = side.path.map((v, i) => renamed(levels[i] ?? '', v))
+      side.drill = side.drill.map(x => ({ ...x, value: renamed(x.col, x.value) }))
+    }
+    s.ticked = s.ticked?.map(v => renamed(null, v)) ?? null
+  }
   return s
 }

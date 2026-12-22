@@ -4,7 +4,8 @@
 import { useState } from 'react'
 import type { View } from 'vega'
 import type { Breakdown, Citation, Step } from './model'
-import { display, LEVEL_NAMES, money, NO_SHARES, pct, unitFor } from './model'
+import { cents, display, LEVEL_NAMES, money, NO_SHARES, pct, unitFor } from './model'
+import { VERSION_WORDS } from './version'
 import { Bars, SaveChart } from './Chart'
 import { CiteLine, download } from './Dialogs'
 
@@ -56,11 +57,11 @@ export function Panel(p: Props) {
   const titleLine = level ? `${head}, by ${levelName}` : head
   const tableCsv = () => {
     const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
-    const head = [q(`# ${titleLine}. ${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets.${p.groupings ? ` ${p.groupings}.` : ''} ${location.href}`)]
+    const head = [q(`# ${titleLine}. ${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets.${p.groupings ? ` ${p.groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`)]
     const share = (v: number) => (p.shares ? [total ? (v / total).toFixed(6) : ''] : [])
     const lines = [cap(levelName), 'amount', ...(p.shares ? ['share'] : [])].join(',')
-    const body = groups.map(g => [q(display(level!, g.value)), g.scaled.toFixed(2), ...share(g.scaled)].join(','))
-    return [...head, lines, ...body, ['Total', total.toFixed(2), ...share(total)].join(',')].join('\n') + '\n'
+    const body = groups.map(g => [q(display(level!, g.value)), cents(g.scaled), ...share(g.scaled)].join(','))
+    return [...head, lines, ...body, ['Total', cents(total), ...share(total)].join(',')].join('\n') + '\n'
   }
 
   return (

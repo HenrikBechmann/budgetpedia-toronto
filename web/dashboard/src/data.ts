@@ -52,7 +52,14 @@ export interface StatementLine { section: string; item: string; group: string; a
  * A break lasts: it applies when two years fall on either side of it (years holds the year before and the year after).
  * A period applies when a year falls within it. lines: the statement lines it is shown with; below: lines it is shown below.
  */
-export interface TrendNote { id: string; kind: 'break' | 'period'; years: number[]; lines: string[]; below: string[]; text: string; source: string }
+export interface TrendNote {
+  id: string; kind: 'break' | 'period'; years: number[]; lines: string[]; below: string[]
+  codes: string[]     // the program, service, category and sub-category codes it is shown on (cbrief-040)
+  text: string; source: string
+}
+
+/** A code's name for people (the display name of its latest year), and whether it is only a placeholder that never shows. */
+export interface CodeInfo { name: string; hidden?: boolean }
 
 export interface Common {
   years: number[]
@@ -66,6 +73,7 @@ export interface Common {
   links: Record<string, { explanation: string; sheet: string; ods: string }>
   statements: Record<string, StatementLine[]>
   display: Partial<Record<Col, Record<string, string>>>  // published label -> label shown
+  codes: Record<string, Record<string, CodeInfo>>         // "program", "service", "category", "sub_category" -> code -> its name
   lensFile: LensFile
 }
 

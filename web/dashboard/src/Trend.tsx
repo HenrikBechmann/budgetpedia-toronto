@@ -71,7 +71,8 @@ function TrendFoot(f: Foot) {
     const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
     const line = (s: Series) => [q(s.name), ...s.values.map(v => (v === null ? '' : v.toFixed(2)))].join(',')
     return [
-      q(`# ${f.title}. ${f.sub} Source: Budgetpedia Toronto, from City of Toronto budgets.${f.groupings ? ` ${f.groupings}.` : ''} ${location.href}`),
+      // In the file a missing year is a blank cell, not a dash
+      q(`# ${f.title}. ${f.sub.replace('A dash means', 'A blank cell means')} Source: Budgetpedia Toronto, from City of Toronto budgets.${f.groupings ? ` ${f.groupings}.` : ''} ${location.href}`),
       [q(f.head), ...f.c.years].join(','),
       ...f.rows.map(line),
       ...(f.total ? [line(f.total)] : []),
@@ -181,7 +182,7 @@ export function Trend({ c, lens, path, measure, filter, rootName, scale, chart, 
           })}
         </ul>
       )}
-      {!reason && <TrendFoot {...foot} title={title} sub={`Approved budgets, ${words}.${surplus}`} head="" rows={scaled} view={chart ? view : undefined} />}
+      {!reason && <TrendFoot {...foot} title={title} sub={`Approved budgets, ${words}.${surplus}`} head="Statement line" rows={scaled} view={chart ? view : undefined} />}
     </section>
   )
 }
@@ -308,7 +309,7 @@ function ByLabel({ c, ds, lens, path, measure, scale, title, foot }: {
         </table>
       </div>
       <TrendFoot {...foot} title={title} head={level ? cap(LEVEL_NAMES[level] ?? level) : ''}
-        sub={`Approved budgets, ${scaleWords(c, scale)}. As each year's detailed budget labels it; a blank means the label isn't in that year's budget.`}
+        sub={`Approved budgets, ${scaleWords(c, scale)}. As each year's detailed budget labels it. A dash means the label isn't in that year's budget.`}
         rows={rows.map(r => ({ ...r, name: display(col, r.name) }))} total={{ ...sum, name: display(col, sum.name) }} />
     </>
   )

@@ -209,4 +209,10 @@ dialog.drawer .dhead { position: sticky; top: 0; background: #fff; }
   .fig th { white-space: normal; overflow-wrap: anywhere; }
   .vega svg { max-width: 100%; height: auto; }
   a { color: var(--link); }
+  /* Backgrounds don't print: the tag and the year are drawn as plain text */
+  .phead .tag, .panel.tinted .phead .tag { background: none !important; color: var(--ink); border: 1px solid var(--ink); }
+  .phead select { appearance: none; border: 0; padding: 0; background: none; }
+  h2, .ptitle { break-after: avoid; }
+  h3, .metrics > .hint, .metrics > .sub { break-after: avoid; }
+  .metrics > table:first-of-type { break-inside: avoid; }
 }

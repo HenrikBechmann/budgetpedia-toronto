@@ -28,7 +28,7 @@ For the next planner session, whose name should start with "Budgetpedia Agenda" 
 **Loose ends:**
 - **Henrik's dev server on port 5182** was started by the first planner session, and stops when that session closes. To start it again: `cd web/dashboard && npx vite --port 5182 --strictPort --host 127.0.0.1`, then open http://127.0.0.1:5182/dashboard/.
 - **Alex's page** reads `codes.programs.csv` and `program-scope-changes.csv` from GitHub. Keep their columns and the `approved` wording stable (the CLAUDE.md rule). cbrief-040 adds rows to the second file only.
-- **Usage:** 53% of the weekly limit and 77% of the Fable limit at the first planner session's close; 56% and 83% in the afternoon (Henrik's reading, after the cbrief-041 check, before cbrief-042). Both reset Sunday 27 December. No cap this week. Budgetpedia runs on Opus.
+- **Usage:** 53% of the weekly limit and 77% of the Fable limit at the first planner session's close; 56% and 83% in the afternoon (Henrik's reading, after the cbrief-041 check, before cbrief-042). 57% and 84% after cbrief-042. Both reset Sunday 27 December. No cap this week. Budgetpedia runs on Opus.
 
 ## Carryforward from Monday, December 21, 2026 (and that night)
 

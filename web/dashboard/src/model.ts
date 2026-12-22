@@ -4,7 +4,10 @@
 import type { Col, Common, LensDef, LensFile, YearData } from './data'
 import { label } from './data'
 
-/** A lens's id, from mappings/lenses.csv: "structure", "inputs", "organization", or a restated variant such as "organization@2026". */
+/**
+ * A lens's id, from mappings/lenses.csv: "structure", "inputs", "organization", or a restated variant such as
+ * "organization@2026", or one of a lens's groupings: "functions" (its default grouping) or "functions.city".
+ */
 export type Lens = string
 export type Measure = 'expenses' | 'revenues' | 'transfers' | 'net'
 /** A measure, or every row whatever its type: for finding what a link names, which doesn't depend on the measure. */
@@ -17,7 +20,15 @@ export interface Step { col: Col; value: string }
  * in their order; LEVELS has the levels of each lens from the top, restated variants included. The outliner
  * goes down each branch as far as its rows split: its edges are ragged.
  */
-export interface LensInfo { id: Lens; label: string; sentence: string; def: LensDef; lookups: number; restated?: Lens; restatedOf?: Lens }
+/**
+ * lookups: how many levels come from the lens's lookup. key: the code column the lookup is by, and keyAt the level that
+ * holds it (the program under the Organization lens, the service under By functions): a node at or below it knows its code.
+ * base: the lens offered, for a lens with groupings; groupings lists them, on the lens offered.
+ */
+export interface LensInfo {
+  id: Lens; label: string; sentence: string; def: LensDef; lookups: number; key: Col; keyAt: number
+  restated?: Lens; restatedOf?: Lens; base: Lens; groupings?: { id: Lens; label: string }[]
+}
 export const LENSES: LensInfo[] = []
 export const LENS_INFO: Record<Lens, LensInfo> = {}
 export const LEVELS: Record<Lens, Col[]> = {}
@@ -26,19 +37,32 @@ export const LEVEL_NAMES: Record<Col, string> = {}
 export function registerLenses(f: LensFile) {
   if (LENSES.length) return
   for (const def of f.lenses) {
-    const cols = def.levels.map(v => v.column), lookups = def.levels.filter(v => v.lookup).length
-    def.levels.forEach(v => { LEVEL_NAMES[v.column] ??= v.name })
-    const info: LensInfo = { id: def.id, label: def.label, sentence: def.in_sentence, def, lookups }
+    const lookups = def.levels.filter(v => v.lookup).length, key = def.key ?? 'program_code'
+    // A lens looked up by service code has its own service column, which names a repeated service with its program (data.ts)
+    const cols = def.levels.map(v => (def.key_level === 'service' && v.column === 'service' ? `service@${def.id}` : v.column))
+    def.levels.forEach((v, i) => { LEVEL_NAMES[cols[i]] ??= v.name })
+    const keyAt = lookups ? cols.findIndex(c => codeCol(c) === key) : 0
+    const base = def.base ?? def.id
+    const info: LensInfo = {
+      id: def.id, label: def.label, def, lookups, key, keyAt, base,
+      sentence: def.grouping_label ? `${def.in_sentence} (${def.grouping_label})` : def.in_sentence,
+    }
     LEVELS[def.id] = cols
     LENS_INFO[def.id] = info
-    LENSES.push(info)
+    // A lens is offered once, by its default grouping, which lists the others
+    const offered = LENSES.find(l => l.base === base)
+    if (offered) offered.groupings!.push({ id: def.id, label: def.grouping_label ?? def.label })
+    else {
+      if (def.grouping_label) info.groupings = [{ id: def.id, label: def.grouping_label }]
+      LENSES.push(info)
+    }
     const R = def.restated
     if (R) {
       const sfx = `@${R.year}`
       const rcols = cols.map((c, i) => (i <= lookups ? c + sfx : c))   // the lookup levels and the program
       rcols.forEach((c, i) => { LEVEL_NAMES[c] = def.levels[i].name })
       LEVELS[R.id] = rcols
-      LENS_INFO[R.id] = { id: R.id, label: `${def.label}, in the ${R.year} structure`, sentence: `${def.in_sentence}, in the ${R.year} structure`, def, lookups, restatedOf: def.id }
+      LENS_INFO[R.id] = { id: R.id, label: `${def.label}, in the ${R.year} structure`, sentence: `${def.in_sentence}, in the ${R.year} structure`, def, lookups, key, keyAt, base, restatedOf: def.id }
       info.restated = R.id
     }
   }
@@ -47,8 +71,17 @@ export function registerLenses(f: LensFile) {
 /** The lens that starts with our statement's types: picking a type there sets the measure. */
 export const isTypeLens = (lens: Lens) => LEVELS[lens]?.[0] === 'type'
 
-/** The first lens offered that isn't the given one: the right side's default. */
-export const otherLens = (lens: Lens) => LENSES.find(l => l.id !== lens)?.id ?? lens
+/** The first lens offered that isn't the given one, in any grouping: the right side's default. */
+export const otherLens = (lens: Lens) => LENSES.find(l => l.base !== baseOf(lens))?.id ?? lens
+
+/** The lens offered that a lens id belongs to: "functions" for "functions.city". */
+export const baseOf = (lens: Lens) => LENS_INFO[lens]?.base ?? lens
+
+/** A lens's groupings, where it has two or more, or []. Each grouping is a lens of its own here. */
+export const groupingsOf = (lens: Lens) => {
+  const g = LENSES.find(l => l.base === baseOf(lens))?.groupings ?? []
+  return g.length > 1 ? g : []
+}
 
 export const MEASURE_NAMES: Record<Measure, string> = {
   expenses: 'Expenses', revenues: 'Revenues', transfers: 'Internal transfers', net: 'Net cost (expenses less revenues)',
@@ -119,7 +152,7 @@ const skips = (d: YearData, lens: Lens, s: Selected, i: number) => LEVELS[lens][
 export function codeCol(col: Col | null): Col | null {
   if (!col) return null
   if (col === 'program' || col.startsWith('program@')) return 'program_code'
-  if (col === 'service' || col === 'category' || col === 'sub_category') return `${col}_code`
+  if (col === 'service' || col.startsWith('service@') || col === 'category' || col === 'sub_category') return col.replace(/@.*$/, '') + '_code'
   return null
 }
 /** The key of a code column in common.json's codes: "program", "service", "category" or "sub_category". */
@@ -282,8 +315,8 @@ export function children(d: YearData, lens: Lens, path: string[], m: RowMeasure)
     return TYPE_ORDER.map(t => ({ t, sel: select(d, lens, [t], TYPE_MEASURE[t]) })).filter(x => x.sel.idx.length > 0).map(({ t, sel }) =>
       ({ path: [t], full: [t], label: TYPE_NAMES[t], amount: sel.val.reduce((a, b) => a + b, 0), hasChildren: true }))
   }
-  // Under a lens that looks up its top levels by program code, a node that has reached the program knows its code
-  const lookups = LENS_INFO[lens]?.lookups ?? 0
+  // Under a lens that looks up its top levels by code, a node that has reached the code's level knows its code
+  const info = LENS_INFO[lens], lookups = info?.lookups ?? 0
   const eff = (p: string[]) => (m === 'all' ? m : effectiveMeasure(lens, p, m))
   const sel = select(d, lens, path, eff(path))
   const out: Node[] = []
@@ -291,7 +324,7 @@ export function children(d: YearData, lens: Lens, path: string[], m: RowMeasure)
     const own = [...path, g.value]
     const { p, sub } = extend(d, lens, own, m, true)
     const more = p.length < depth && distinct(d, sub, levels[p.length]) > 1
-    const code = lookups && p.length > lookups && sub.idx.length ? label(d, 'program_code', sub.idx[0]) : undefined
+    const code = lookups && p.length > info.keyAt && sub.idx.length ? label(d, info.key, sub.idx[0]) : undefined
     out.push({ path: own, full: p, label: display(levels[path.length], g.value), amount: g.amount, hasChildren: more, code })
   }
   return out
@@ -380,15 +413,15 @@ export function groupingsAsOf(c: Common): string {
   return `Groupings as of ${d}${g.complete ? '' : ', with changes not yet committed'}`
 }
 
-/** The notes for a selection under a lens that looks up by program code: the placement's note, and the lens's notes on that code. */
+/** The notes for a selection under a lens that looks up by code: the placement's note, and the lens's notes on that code. */
 export function placementNotes(d: YearData, lens: Lens, path: string[], m: Measure): { mark: boolean; ours: boolean; text: string }[] {
   const info = LENS_INFO[lens]
   // A row that passes over single items down to a program knows its program (cbrief-041, item 4)
   if (info?.lookups) path = fullPath(d, lens, path, m)
-  if (!info?.lookups || path.length <= info.lookups) return []
+  if (!info?.lookups || path.length <= info.keyAt) return []
   const s = select(d, lens, path, effectiveMeasure(lens, path, m))
   if (!s.idx.length) return []
-  const code = label(d, 'program_code', s.idx[0])
+  const code = label(d, info.key, s.idx[0])
   const y = String(info.restatedOf ? info.def.restated!.year : d.year)
   const out = []
   const note = info.def.notes_by_code?.[y]?.[code], ours = !!info.def.ours?.[y]?.[code]
@@ -452,7 +485,7 @@ export const MIN_BASE = 1e6
 export const NO_CHANGE = 'Not shown: the amount in B is negative or under $1 million.'
 
 /** The lenses that place programs by their code, named as in a sentence: ["org units"] (mappings/lenses.csv, in_sentence). */
-export const lookupLensNames = () => LENSES.filter(l => l.lookups).map(l => l.sentence)
+export const lookupLensNames = () => LENSES.filter(l => l.lookups).map(l => l.def.in_sentence)
 
 /** "a", "a and b", "a, b and c" (or "or"). */
 export function listWords(items: string[], word = 'and'): string {
@@ -665,13 +698,17 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
   const levels = LEVELS[lens], depth = levels.length, lookups = LENS_INFO[lens]?.lookups ?? 0
   while (path.length && path[path.length - 1] === ANY) path = path.slice(0, -1)
   const { sel, named, codes } = trendSelection(c, ds, year, lens, path, effectiveMeasure(lens, path, measure))
+  // A looked-up level has no codes of its own: its rows' key codes are checked, so the $0 placeholders that a
+  // grouping doesn't place ("Not placed", cbrief-043) don't show as a line either
+  const key = lookups ? LENS_INFO[lens].key : null
   // The lines: grouped by code where the level has one, else by name, with the names each year's budget uses
-  const gather = (col: Col, cc: Col | null) => {
+  const gather = (col: Col, cc: Col | null, looked: boolean) => {
     const nameCol = cc === 'program_code' ? 'program' : col
     const sums = new Map<string, { values: (number | null)[]; names: Set<string>[] }>()
     ds.forEach((d, i) => sel[i].idx.forEach((r, j) => {
       const k = label(d, cc ?? col, r)
       if (cc && hiddenCode(c, cc, k)) return
+      if (looked && key && hiddenCode(c, key, label(d, key, r))) return
       let g = sums.get(k)
       if (!g) { g = { values: ds.map(() => null), names: ds.map(() => new Set<string>()) }; sums.set(k, g) }
       g.values[i] = (g.values[i] ?? 0) + sel[i].val[j]
@@ -684,7 +721,7 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
     const col = levels[at]
     if (col === 'activity' && !ds.some((d, i) => namedActivities(d, sel[i]))) continue
     if (at < depth - 1 && ds.every((d, i) => copiesNext(d, sel[i], lens, at))) continue
-    const g = gather(col, codeCol(col))
+    const g = gather(col, codeCol(col), at < lookups)
     if (g.size <= 1 && at < depth - 1) continue    // one line, the same as the total: the level below says more
     level = col; groups = g
     break

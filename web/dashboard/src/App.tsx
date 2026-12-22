@@ -4,7 +4,7 @@ import { filtered, loadCommon, loadYear } from './data'
 import type { Citation, Lens, Measure, Mode, Step } from './model'
 import {
   retrieved, today, breakdown, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, groupingsAsOf, keepDrill,
-  isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, otherLens, pathName, placementNotes,
+  baseOf, groupingsOf, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, otherLens, pathName, placementNotes,
   registerLenses, resolvePath, rowCodes, scaleWords, select, sharesShown, unitFor,
 } from './model'
 import type { Side, State } from './url'
@@ -199,7 +199,7 @@ export default function App() {
     const m = measureOf(side)
     const bd = breakdown(d, L, side.path, m, s.rlens, side.drill)
     // Each other lens is offered only if it has something to split here
-    const others = Object.fromEntries(LENSES.filter(l => l.id !== s.rlens).map(l => [l.id, breakdown(d, L, side.path, m, l.id, side.drill)]))
+    const others = Object.fromEntries(LENSES.filter(l => l.base !== baseOf(s.rlens)).map(l => [l.id, breakdown(d, L, side.path, m, l.id, side.drill)]))
     // Staffing measures, only for whole programs, groups of programs and the whole City (cbrief-042)
     const codes = staffCodes(d, L, side.path, side.drill)
     const staff = codes ? staffFor(c, side.year, codes) : null
@@ -217,7 +217,7 @@ export default function App() {
   const domain: [number, number] = [lo, hi]
 
   // A lens on the right is turned off when it splits nothing in any panel shown
-  const offLenses = LENSES.filter(l => l.id !== s.rlens && figs.length > 0 && figs.every(x => x.others[l.id]?.level === null)).map(l => l.id)
+  const offLenses = LENSES.filter(l => l.base !== baseOf(s.rlens) && figs.length > 0 && figs.every(x => x.others[l.id]?.level === null)).map(l => l.id)
   const offReasons = Object.fromEntries(offLenses.map(id => [id, figs.find(x => x.others[id])?.others[id].reason ?? '']))
 
   const selectionName = (side: Side) => pathName(L, side.path, fname)
@@ -371,7 +371,8 @@ export default function App() {
       <div className="work" style={{ gridTemplateColumns: `${layout.left}px 8px minmax(0, 1fr)` }}>
         <aside className={'left' + tintLeft}>
           <div className="lhead">
-            <Seg label="Select" value={s.lens} onChange={actions.lens} options={LENSES.map(l => [l.id, l.label])} />
+            <Seg label="Select" value={baseOf(s.lens)} onChange={v => v !== baseOf(s.lens) && actions.lens(v)} options={LENSES.map(l => [l.id, l.label])} />
+            <Grouping lens={s.lens} onChange={actions.lens} />
             {s.mode === 'trend' && LENS_INFO[s.lens]?.restated && (
               <Seg label="Years" value={s.restate ? 'restated' : 'published'} onChange={v => actions.restate(v === 'restated')}
                 options={[['published', 'As published'], ['restated', `In the ${LENS_INFO[s.lens].def.restated!.year} structure`]]} />
@@ -402,9 +403,10 @@ export default function App() {
           {s.mode !== 'trend' && (
             <>
               <div className="rhead">
-                <Seg label="Break down" value={s.rlens} onChange={actions.rlens}
+                <Seg label="Break down" value={baseOf(s.rlens)} onChange={v => v !== baseOf(s.rlens) && actions.rlens(v)}
                   options={LENSES.map(l => [l.id, l.label])}
                   disabled={offLenses} reasons={offReasons} />
+                <Grouping lens={s.rlens} onChange={actions.rlens} />
                 {offLenses.map(id => <span key={id} className="soft small">{LENS_INFO[id].label}: {offReasons[id]}</span>)}
               </div>
               {!ready && <p className="loading">Loading…</p>}
@@ -544,6 +546,20 @@ interface SegProps<T extends string> {
   onChange: (v: T) => void
   disabled?: T[]
   reasons?: Partial<Record<T, string>>
+}
+
+/** The choice of grouping, beside a lens that has two or more (mappings/lens-groupings.csv), or nothing. */
+function Grouping({ lens, onChange }: { lens: Lens; onChange: (lens: Lens) => void }) {
+  const options = groupingsOf(lens)
+  if (!options.length) return null
+  return (
+    <label className="ctl">
+      <span>Grouping</span>
+      <select value={lens} onChange={e => onChange(e.target.value)}>
+        {options.map(g => <option key={g.id} value={g.id}>{g.label}</option>)}
+      </select>
+    </label>
+  )
 }
 
 function Seg<T extends string>({ label, value, options, onChange, disabled = [], reasons = {} }: SegProps<T>) {

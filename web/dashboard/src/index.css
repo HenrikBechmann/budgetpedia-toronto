@@ -139,6 +139,10 @@ table.rows { border-collapse: collapse; font-size: .8rem; }
 
 /* Lenses that place programs by code, and filters (cbrief-036) */
 .lhead .seg + .seg { margin-top: .5rem; }
+/* A lens's Grouping select (cbrief-043): below the lenses, wrapping in a narrow selection pane */
+.lhead .seg + .ctl:not(.seg), .lhead .ctl:not(.seg) + .seg { margin-top: .5rem; }
+.lhead .ctl:not(.seg) { flex-wrap: wrap; row-gap: .25rem; }
+.lhead .ctl select, .rhead .ctl select { max-width: 100%; }
 .node .mark { color: var(--band); font-weight: 700; margin-left: .15rem; }
 .lnote { color: var(--soft); margin: .75rem .75rem 1rem; padding-top: .6rem; border-top: 1px solid var(--line); line-height: 1.45; }
 .pnotes { color: var(--soft); margin: 0 0 .75rem; padding: 0; list-style: none; line-height: 1.45; }

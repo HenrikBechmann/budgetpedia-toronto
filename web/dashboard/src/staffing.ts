@@ -2,7 +2,8 @@
 // output/staffing.csv, which scripts/export_dashboard.py writes into common.json. The arithmetic is here, as in model.ts.
 //
 // They are given only for whole programs, groups of programs and the whole City: never for a service, an activity, a
-// category or a commitment item. A group adds first, then divides. Programs without a measure are left out of both the
+// category or a commitment item. Under By functions, whose groups are of services, a group shows them only where it
+// holds every service of each of its programs in that year (cbrief-043, item 8). A group adds first, then divides. Programs without a measure are left out of both the
 // positions and the dollars, and are listed. The 394 positions in parking tag operations (Non-Program Expenditures, P30)
 // have no measure: they show on a line of their own (Henrik, 2026-12-22, choice A).
 
@@ -32,14 +33,19 @@ export const METHOD_WORDS: Record<string, string> = {
 
 const isProgramCol = (col: Col) => col === 'program' || col.startsWith('program@')
 
-/** The columns at or above the program in any lens: the levels a staffing measure may be selected by. */
+/**
+ * The levels a staffing measure may be selected by: the columns at or above the program in any lens, and the levels a
+ * lens looks up (such as the City's sections and categories under By functions, which has no program level). Whether a
+ * selection then holds whole programs is found from its rows.
+ */
 let wholeCols: Set<Col> | null = null
 function programLevels(): Set<Col> {
   if (wholeCols) return wholeCols
   wholeCols = new Set()
-  for (const levels of Object.values(LEVELS)) {
+  for (const [lens, levels] of Object.entries(LEVELS)) {
     const at = levels.findIndex(isProgramCol)
     if (at >= 0) levels.slice(0, at + 1).forEach(c => wholeCols!.add(c))
+    levels.slice(0, LENS_INFO[lens]?.lookups ?? 0).forEach(c => wholeCols!.add(c))
   }
   return wholeCols
 }
@@ -47,13 +53,20 @@ function programLevels(): Set<Col> {
 /** Whether a trend's selection can have a staffing measure: each level of its path at or above the program. */
 export const staffPathOk = (lens: Lens, path: string[]) => path.every((_v, i) => programLevels().has(LEVELS[lens][i]))
 
-/** Each program code's number of rows in a year (after the filter). */
+/**
+ * Each program code's number of rows with an amount in a year (after the filter). Rows of $0 are left out: they hold no
+ * money, and under By functions the $0 placeholders the groupings don't place sit apart from their programs (cbrief-043).
+ */
 const rowCounts = new WeakMap<YearData, Map<string, number>>()
 function countsOf(d: YearData): Map<string, number> {
   let m = rowCounts.get(d)
   if (!m) {
     m = new Map()
-    for (let r = 0; r < d.n; r++) { const k = label(d, 'program_code', r); m.set(k, (m.get(k) ?? 0) + 1) }
+    for (let r = 0; r < d.n; r++) {
+      if (d.amount[r] === 0) continue
+      const k = label(d, 'program_code', r)
+      m.set(k, (m.get(k) ?? 0) + 1)
+    }
     rowCounts.set(d, m)
   }
   return m
@@ -68,12 +81,33 @@ export function staffCodes(d: YearData, lens: Lens, path: string[], drill: Step[
   const ok = programLevels(), levels = LEVELS[lens]
   if (path.some((_v, i) => !ok.has(levels[i]))) return null
   if (drill.some(s => !ok.has(s.col))) return null
-  const s = select(d, lens, path, 'all', drill)
+  return wholePrograms(d, select(d, lens, path, 'all', drill).idx)
+}
+
+/**
+ * The program codes of some rows of a year (all measures), if they are every row with an amount of each of those programs,
+ * or null. Rows of $0 only give null; no rows give none.
+ */
+function wholePrograms(d: YearData, rows: Iterable<number>): string[] | null {
   const here = new Map<string, number>()
-  for (const r of s.idx) { const k = label(d, 'program_code', r); here.set(k, (here.get(k) ?? 0) + 1) }
+  let any = false
+  for (const r of rows) {
+    any = true
+    if (d.amount[r] === 0) continue
+    const k = label(d, 'program_code', r)
+    here.set(k, (here.get(k) ?? 0) + 1)
+  }
+  if (any && !here.size) return null
   const all = countsOf(d)
   for (const [k, n] of here) if (all.get(k) !== n) return null
   return [...here.keys()]
+}
+
+/** A year's staffing for some rows: their programs' figures where the rows hold whole programs, or else none, with STAFF_WHERE. */
+function staffForRows(c: Common, d: YearData, rows: number[]): StaffFigures {
+  const codes = wholePrograms(d, rows)
+  if (codes) return staffFor(c, d.year, codes)
+  return { ...staffFor(c, d.year, []), none: STAFF_WHERE }
 }
 
 /** A program's staffing in a year, or undefined. */
@@ -202,36 +236,37 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
   const empty: StaffTrend = { ok: false, level: null, levelName: '', total: { name: '', figs: [] }, parts: [], charted: [], rest: null, codes: [] }
   if (!staffPathOk(lens, path)) return empty
   const { sel, named } = trendSelection(c, ds, year, lens, path, 'all')
-  const codesIn = (i: number, keep: (r: number) => boolean = () => true) => {
-    const s = new Set<string>()
-    for (const r of sel[i].idx) if (keep(r)) s.add(label(ds[i], 'program_code', r))
-    return s
-  }
   const all = new Set<string>()
-  ds.forEach((_d, i) => codesIn(i).forEach(k => all.add(k)))
-  const total: StaffLine = { name: named[named.length - 1] ?? '', figs: ds.map((d, i) => staffFor(c, d.year, codesIn(i))) }
+  ds.forEach((d, i) => sel[i].idx.forEach(r => all.add(label(d, 'program_code', r))))
+  // Each year's figures only where its rows are whole programs (under By functions a group can hold part of one)
+  const total: StaffLine = { name: named[named.length - 1] ?? '', figs: ds.map((d, i) => staffForRows(c, d, sel[i].idx)) }
   // The level of the lines: the next one at or above the program that splits the selection
   let level: Col | null = null
-  let groups = new Map<string, Set<string>[]>()
-  const lookups = LENS_INFO[lens]?.lookups ?? 0
+  let groups = new Map<string, Set<string>[]>(), groupRows = new Map<string, number[][]>()
+  const lookups = LENS_INFO[lens]?.lookups ?? 0, key = lookups ? LENS_INFO[lens].key : null
   for (let at = path.length; at < levels.length && ok.has(levels[at]); at++) {
     const col = levels[at], program = isProgramCol(col)
     if (!program && at < lookups && ds.every((d, i) => copiesNext(d, sel[i], lens, at))) continue
-    const g = new Map<string, Set<string>[]>()
+    const g = new Map<string, Set<string>[]>(), gr = new Map<string, number[][]>()
     ds.forEach((d, i) => sel[i].idx.forEach(r => {
+      // A $0 placeholder that a grouping doesn't place ("Not placed", cbrief-043) is no line, as in codeTrend
+      if (at < lookups && key && hiddenCode(c, key, label(d, key, r))) return
       const code = label(d, 'program_code', r)
-      if (hiddenCode(c, 'program_code', code)) return
       const k = program ? code : label(d, col, r)
+      let rs = gr.get(k)
+      if (!rs) { rs = ds.map(() => []); gr.set(k, rs) }
+      rs[i].push(r)
+      if (hiddenCode(c, 'program_code', code)) return
       let v = g.get(k)
       if (!v) { v = ds.map(() => new Set<string>()); g.set(k, v) }
       v[i].add(code)
     }))
     if (g.size <= 1 && !program) continue
-    if (g.size > 1) { level = col; groups = g }
+    if (g.size > 1) { level = col; groups = g; groupRows = gr }
     break
   }
   const keyed = [...groups].map(([k, sets]) => ({
-    k, sets, line: { name: level && isProgramCol(level) ? programName(c, k) : k, figs: ds.map((d, i) => staffFor(c, d.year, sets[i])) } as StaffLine,
+    k, sets, line: { name: level && isProgramCol(level) ? programName(c, k) : k, figs: ds.map((d, i) => staffForRows(c, d, groupRows.get(k)![i])) } as StaffLine,
   }))
   // Two programs of the same name would share a line's name: add the code
   const seen = new Map<string, number>()
@@ -244,7 +279,7 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
   if (keyed.length > MAX_LINES) {
     charted = parts.slice(0, TOP_LINES)
     const others = keyed.slice(TOP_LINES)
-    rest = { name: 'The rest', figs: ds.map((d, i) => staffFor(c, d.year, others.flatMap(p => [...p.sets[i]]))) }
+    rest = { name: 'The rest', figs: ds.map((d, i) => staffForRows(c, d, others.flatMap(p => groupRows.get(p.k)![i]))) }
   }
   return { ok: true, level, levelName: level ? LEVEL_NAMES[level] ?? level : '', total, parts, charted, rest, codes: [...all] }
 }

@@ -490,9 +490,11 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
   const what = isTypeLens(lens) ? '' : `: ${MEASURE_NAMES[measure].replace(/ \(.*\)$/, '').toLowerCase()}`
   const title = `${name}${what}${level ? `, by ${levelName}` : ''}, ${span(c)}`
   const coded = !!codeCol(level)
-  const how = info?.lookups
-    ? R ? ` In the ${R.year} structure: each year's figures under the ${R.year} placement of their program's code.` : ` As published: each year's figures under that year's own placement.`
-    : ''
+  // A lens with groupings places each service code the same way in every year: as published and restated are the same (cbrief-043, item 7)
+  const grouped = !!info?.def.grouping
+  const how = !info?.lookups ? ''
+    : grouped ? ` Each service is in the same place in every year, so there is no choice of structure here.`
+    : R ? ` In the ${R.year} structure: each year's figures under the ${R.year} placement of their program's code.` : ` As published: each year's figures under that year's own placement.`
   const follow = coded ? ` Each ${levelName} is one line for all years, under its latest name.` : level && !t.charted ? " As each year's detailed budget labels it." : ''
   const sub = `Approved budgets, ${words}.${how}${follow}`
   // 038-5: dashes explained where there are any
@@ -535,7 +537,12 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
       <YearNotes c={c} notes={notes} />
       {info?.lookups ? (
         <ul className="notes">
-          {R ? (
+          {grouped ? (
+            <li>
+              {info.def.grouping_label}: each service is placed by its code, the same way in every year. An earlier year's service sits with the
+              service that took its place, or in a place of our own. An asterisk in the list marks a placement of our own, and its note gives the reason.
+            </li>
+          ) : R ? (
             <>
               <li>
                 Placing earlier years in the {R.year} structure works by unit: each program code is placed where the {R.year} structure has it. Services that moved

@@ -89,8 +89,12 @@ def mread(name):
 
 
 def span(years):
-    a, _, b = years.partition("-")
-    return range(int(a), int(b or a) + 1)
+    """ "2019-2026", "2024", or several such joined by ";" ("2019;2021-2023")."""
+    out = []
+    for part in years.split(";"):
+        a, _, b = part.strip().partition("-")
+        out += range(int(a), int(b or a) + 1)
+    return out
 
 
 def approved(r):
@@ -256,8 +260,80 @@ def lenses(name_of, display):
                 files.add("program-scope-changes.csv")
             elif r["restate"]:
                 raise SystemExit(f"lenses.csv: {r['lens']}: unknown restate {r['restate']!r}")
+        groupings = [g for g in mread("lens-groupings.csv") if g["lens"] == r["lens"]]
+        if groupings:
+            if r["lookup_file"] or lv:
+                raise SystemExit(f"lenses.csv: {r['lens']} has groupings (lens-groupings.csv), so its own lookup file and levels must be blank")
+            out += grouping_variants(r, groupings, notes.get(r["lens"], []), files)
+            continue
         out.append(lens)
     return out, files
+
+
+# The label of a placeholder service code with no place in a grouping: it has only $0 rows in that year
+# (as ai-scripts/check_function_groupings.py skips it), and so holds nothing at any level
+NOT_PLACED = "Not placed: $0 placeholders"
+NOT_PLACED_NOTE = "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping."
+
+
+def grouping_variants(r, groupings, notes, files):
+    """A lens with groupings (mappings/lens-groupings.csv) gives one lens for each grouping, with that grouping's
+    levels (lens-grouping-levels.csv) and its lookup file by its key and year: the default grouping keeps the lens's
+    id, and each other one gets "lens.grouping". The dashboard offers the lens once, with a choice of grouping where
+    there are two or more. Adding a grouping needs no code."""
+    files |= {"lens-groupings.csv", "lens-grouping-levels.csv", "codes.services.csv"}
+    glevels = defaultdict(list)
+    for x in mread("lens-grouping-levels.csv"):
+        if x["lens"] == r["lens"]:
+            if not approved(x):
+                raise SystemExit(f"lens-grouping-levels.csv: {x['lens']} {x['grouping']} {x['column']} is {x['status']!r}")
+            glevels[x["grouping"]].append((int(x["position"]), x))
+    groupings = [g for g in groupings if approved(g) or print(f"lens-groupings.csv: {g['lens']} {g['grouping']} is {g['status']!r}; left out")]
+    groupings.sort(key=lambda g: int(g["order"]))
+    if [g["default"] for g in groupings].count("yes") != 1:
+        raise SystemExit(f"lens-groupings.csv: {r['lens']} needs exactly one default grouping")
+    out = []
+    for g in groupings:
+        name = f"{r['lens']} {g['grouping']}"
+        lv = [x for _, x in sorted(glevels[g["grouping"]], key=lambda t: t[0])]
+        if [p for p, _ in sorted(glevels[g["grouping"]], key=lambda t: t[0])] != list(range(1, len(lv) + 1)) or not lv:
+            raise SystemExit(f"lens-grouping-levels.csv: the positions of {name} aren't 1 to {len(lv)}")
+        looked = [x for x in lv if x["lookup_column"]]
+        if not looked or lv[:len(looked)] != looked:
+            raise SystemExit(f"lens-grouping-levels.csv: {name}: the levels from a lookup must come first")
+        key_level = {"program_code": "program", "service_code": "service"}.get(g["key"])
+        rest = [x["column"] for x in lv[len(looked):]]
+        if key_level is None or key_level not in rest or any(c not in ("program", "service") for c in rest[:rest.index(key_level)]):
+            raise SystemExit(f"lens-grouping-levels.csv: {name}: the key {g['key']!r} needs its level ({key_level}) after the "
+                             f"looked-up levels, with only the program before it")
+        for x in lv:
+            if (x["column"] in LABELLED) == bool(x["lookup_column"]):
+                raise SystemExit(f"lens-grouping-levels.csv: {name} {x['column']}: a row column, or a new column from a lookup")
+        files.add(g["lookup_file"])
+        lookup, ours, why = defaultdict(dict), defaultdict(dict), defaultdict(dict)
+        for i, row in enumerate(mread(g["lookup_file"]), start=2):
+            if not approved(row):
+                raise SystemExit(f"{g['lookup_file']} line {i}: status is {row['status']!r}")
+            code = row[g["key"]]
+            for y in span(row["years"]):
+                if code in lookup[y]:
+                    raise SystemExit(f"{g['lookup_file']} line {i}: {code} is placed twice in {y}")
+                place = [row[x["lookup_column"]] for x in looked]
+                if not all(place) or NOT_PLACED in place:
+                    raise SystemExit(f"{g['lookup_file']} line {i}: {code} has a blank level in {y}")
+                lookup[y][code] = place
+                # Only our own placements are marked: every row of a grouping file gives a reason
+                if row[g["ours_column"]] == "yes":
+                    ours[y][code] = True
+                    why[y][code] = row[g["note_column"]]
+        out.append({"id": r["lens"] if g["default"] == "yes" else f"{r['lens']}.{g['grouping']}",
+                    "label": r["label"], "in_sentence": r["in_sentence"],
+                    "base": r["lens"], "grouping": g["grouping"], "grouping_label": g["label"],
+                    "grouping_default": g["default"] == "yes", "grouping_source": g["source"],
+                    "key": g["key"], "key_level": key_level,
+                    "levels": [{"column": x["column"], "name": x["name"], "lookup": bool(x["lookup_column"])} for x in lv],
+                    "notes": notes, "lookup": lookup, "notes_by_code": why, "ours": ours, "not_placed": defaultdict(list)})
+    return out
 
 
 def filters(name_of):
@@ -356,10 +432,17 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list, codes
             by_code[lv, v[col]] += a
         for L in lens_list:
             if "lookup" in L:
-                place = L["lookup"][y].get(code)
-                if place is None:
-                    raise SystemExit(f"{y}: {code} has no place in the {L['label']} lens")
-                for p in prefixes(place, code):
+                kc = v[L.get("key", "program_code")]
+                place = L["lookup"][y].get(kc)
+                if place is None and "not_placed" in L and a == 0:
+                    # A $0 row of a code the grouping doesn't place: under NOT_PLACED, at every looked-up level
+                    place = L["lookup"][y][kc] = [NOT_PLACED] * sum(x["lookup"] for x in L["levels"])
+                    L["not_placed"][y].append(kc)
+                    L["notes_by_code"][y][kc] = NOT_PLACED_NOTE
+                elif place is None or kc in L.get("not_placed", {}).get(y, ()) and a != 0:
+                    raise SystemExit(f"{y}: row {r['source_row']}: {kc} has no place in the {L['label']} lens"
+                                     + (f" ({L['grouping_label']}), and holds money" if "grouping" in L else ""))
+                for p in prefixes(place, kc):
                     placed[L["id"], p, v["type"], v["line"]] += a
                 if "restated" in L:
                     R = L["restated"]
@@ -404,6 +487,24 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list, codes
     # at every looked-up level (group, then area, then agency) and at the code itself.
     for L in lens_list:
         if "lookup" not in L:
+            continue
+        if L.get("key") == "service_code":
+            # By service: from each code to its program's and service's published names, then the rows with those names
+            names = defaultdict(set)
+            for (pc, service), sc in codes["service"].items():
+                if sc in L["lookup"][y]:   # a code with no rows this year has no place, and no rows to find
+                    names[name_of[pc][y], service].add((tuple(L["lookup"][y][sc]), sc))
+            again, n = defaultdict(D), 0
+            for r in rows:
+                for full, c in names.get((r["program"].strip(), r["service"]), ()):
+                    for p in prefixes(full, c):
+                        again[p, r["adj_type"], line_of(r)] += D(r["amount"])
+                    n += 1
+            first = {k[1:]: v for k, v in placed.items() if k[0] == L["id"]}
+            wrong = sorted(k for k in set(first) | set(again) if first.get(k, D(0)) != again.get(k, D(0)))
+            if n != len(rows) or wrong:
+                raise SystemExit(f"{y}: under {L['id']}, found again by published names: {n} rows of {len(rows)}; "
+                                 f"{len(wrong)} places differ, such as: {[(k, first.get(k), again.get(k)) for k in wrong[:5]]}")
             continue
         ways = [(L["id"], lambda c: L["lookup"][y][c])]
         if "restated" in L:
@@ -543,7 +644,12 @@ def main():
               f" transfers {sums['transfer', '']/1000000:,.1f}M; matches the statement; {changed} labels shown differently")
         print(f"  every row has a code at each coded level, and they add up to the total: "
               + ", ".join(f"{k} codes {v}" for k, v in used.items()))
-        lens_names = ", ".join(L["label"] + (" (also in the last year's structure)" if "restated" in L else "") for L in lens_list if "lookup" in L)
+        lens_names = ", ".join(L["label"] + (f" ({L['grouping_label']})" if "grouping" in L else "")
+                               + (" (also in the last year's structure)" if "restated" in L else "") for L in lens_list if "lookup" in L)
+        for L in lens_list:
+            if L.get("not_placed", {}).get(y):
+                print(f"  {L['label']} ({L['grouping_label']}): {len(L['not_placed'][y])} codes with $0 only and no place, "
+                      f"under {NOT_PLACED!r}: {', '.join(sorted(L['not_placed'][y]))}")
         print(f"  every row has a program code; {lens_names} add up again by published name, at every looked-up level and for each code; "
               + "; ".join(f"{f} {x}: {k:,} rows, expenses {e/1000000:,.1f}M" for (f, x), (k, e) in sorted(byf.items())))
     # The units with no place in the last year's structure, listed only for the years they have rows in
@@ -570,7 +676,7 @@ def main():
     as_of = groupings_as_of(lens_files | filter_files)
     (OUT / "lenses.json").write_text(json.dumps({"groupings_as_of": as_of, "lenses": lens_list, "filters": filter_list},
                                                 indent=1, ensure_ascii=False))
-    print(f"lenses.json: {', '.join(L['label'] for L in lens_list)}; filters: {', '.join(F['name'] for F in filter_list) or 'none'}; "
+    print(f"lenses.json: {', '.join(L['label'] + (f' ({L["grouping_label"]})' if 'grouping' in L else '') for L in lens_list)}; filters: {', '.join(F['name'] for F in filter_list) or 'none'}; "
           f"groupings as of {as_of['date']}{'' if as_of['complete'] else ' (some files not committed: ' + ', '.join(f for f, d in as_of['files'].items() if not d[:1].isdigit()) + ')'}")
     print(f"common.json: {len(notes)} notes on years that can't be compared ({sum(n['kind'] == 'break' for n in notes)} breaks, "
           f"{sum(n['kind'] == 'period' for n in notes)} periods)" + (f"; waiting for Henrik: {'; '.join(waiting)}" if waiting else ""))

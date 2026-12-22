@@ -45,9 +45,10 @@ export function Outliner({ d, lens, measure, selected, factor, rootName, onSelec
   // A lens that looks programs up marks a placement that has a note with an asterisk; the note shows on hover
   const info = LENS_INFO[lens], def = info?.def
   const y = String(info?.restatedOf ? def?.restated?.year : d.year)
-  // The node that first reaches a program (its parent is above the program level) carries the mark
+  // The node that first reaches the lens's code (its parent is above the program, or under By functions the service)
+  // carries the mark
   const mark = (n: Node, from: number) => {
-    const note = n.code && from <= info.lookups ? def?.notes_by_code?.[y]?.[n.code] : undefined
+    const note = n.code && from <= info.keyAt ? def?.notes_by_code?.[y]?.[n.code] : undefined
     return note ? `${def?.ours?.[y]?.[n.code!] ? 'Our placement. ' : ''}${note}` : ''
   }
 

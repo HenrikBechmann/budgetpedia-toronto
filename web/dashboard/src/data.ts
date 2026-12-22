@@ -5,7 +5,8 @@
 // example). The City's labels, as published, stay beside them for the rows and their sources.
 
 // The lenses and filters come from lenses.json, which the exporter builds from the mapping files.
-// Their columns are added here, from each row's program code: nothing about a lens's groups is in the code.
+// Their columns are added here, from each row's program code (or service code, for a lens with groupings): nothing
+// about a lens's groups is in the code.
 
 /** A column: one of the row's own (program, category, ...), or one added from a lens or filter. */
 export type Col = string
@@ -21,6 +22,11 @@ export interface Restated {
 }
 export interface LensDef {
   id: string; label: string; in_sentence: string; levels: LensLevel[]; notes: LensNote[]
+  // A lens with groupings (mappings/lens-groupings.csv) comes once for each grouping: base is the lens offered, and the
+  // default grouping's id is the base's. key is the code column its lookup is by, and key_level the level that holds it.
+  base?: string; grouping?: string; grouping_label?: string; grouping_default?: boolean; grouping_source?: string
+  key?: Col; key_level?: Col
+  not_placed?: Record<string, string[]>                     // year -> the $0 placeholder codes with no place
   lookup?: Record<string, Record<string, string[]>>         // year -> code -> the lookup levels
   notes_by_code?: Record<string, Record<string, string>>    // year -> code -> note on the placement
   ours?: Record<string, Record<string, boolean>>            // year -> code -> placed by us, not by the City
@@ -141,10 +147,12 @@ function decode(raw: RawYear, c: Common): YearData {
   const y = String(raw.year)
   for (const L of c.lensFile.lenses) {
     if (!L.lookup) continue
-    const looked = L.levels.filter(v => v.lookup).map(v => v.column)
-    addLookup(cols, labels, n, looked, '', code => L.lookup![y]?.[code] ?? [], (_code, p) => p, add)
+    const looked = L.levels.filter(v => v.lookup).map(v => v.column), key = L.key ?? 'program_code'
+    const fill = L.levels[looked.length].column
+    addLookup(cols, labels, n, looked, '', key, fill, code => L.lookup![y]?.[code] ?? [], (_code, p) => p, add)
     const R = L.restated
-    if (R) addLookup(cols, labels, n, looked, `@${R.year}`, code => R.lookup[code] ?? [R.missing], (code, p) => R.program[code] ?? p, add)
+    if (R) addLookup(cols, labels, n, looked, `@${R.year}`, key, fill, code => R.lookup[code] ?? [R.missing], (code, p) => R.program[code] ?? p, add)
+    if (L.key_level === 'service') addServices(cols, labels, n, L, add)
   }
   for (const F of c.lensFile.filters) {
     const dflt = F.values.find(v => v.default)!.value
@@ -158,14 +166,15 @@ function decode(raw: RawYear, c: Common): YearData {
 }
 
 /**
- * Adds a lens's levels that come from a lookup by program code. A blank level takes the value of the
- * level below it, and the lowest the program's name: an area with no agencies lists its programs.
+ * Adds a lens's levels that come from a lookup by code (the program code, or the lens's key). A blank level takes the
+ * value of the level below it, and the lowest the value of the level after the lookups (fill), the program's name
+ * under the Organization lens: an area with no agencies lists its programs.
  * With a suffix, the levels and the program are the last year's (the "2026 structure"), as "org_area@2026".
  */
 function addLookup(cols: Record<Col, Int32Array>, labels: Record<Col, string[]>, n: number, looked: Col[], suffix: string,
-  place: (code: string) => string[], program: (code: string, p: string) => string,
+  key: Col, fill: Col, place: (code: string) => string[], program: (code: string, p: string) => string,
   add: (col: Col, a: Int32Array, l: string[]) => void) {
-  const pc = cols.program_code, codes = labels.program_code, pg = cols.program, progs = labels.program
+  const pc = cols[key], codes = labels[key], pg = cols[fill], progs = labels[fill]
   const names = [...looked.map(x => x + suffix), ...(suffix ? ['program' + suffix] : [])]
   const arrays = names.map(() => new Int32Array(n)), lists = names.map(() => [] as string[]), index = names.map(() => new Map<string, number>())
   const at = (j: number, v: string) => {
@@ -189,6 +198,35 @@ function addLookup(cols: Record<Col, Int32Array>, labels: Record<Col, string[]>,
     for (let j = 0; j < ks.length; j++) arrays[j][r] = ks[j]
   }
   names.forEach((c, j) => add(c, arrays[j], lists[j]))
+}
+
+/**
+ * The service level of a lens looked up by service code, as its own column, "service@" and the lens's id: where two
+ * programs have a service of the same name under the same parent (as each corporate program's "Corporate Accounts" under
+ * the City's groupings), each is named with its program after it, "Corporate Accounts (Non-Program Expenditures)", so
+ * that they stay apart (pbrief-012). Other names are as in the service column.
+ */
+function addServices(cols: Record<Col, Int32Array>, labels: Record<Col, string[]>, n: number, L: LensDef,
+  add: (col: Col, a: Int32Array, l: string[]) => void) {
+  const at = L.levels.findIndex(v => v.column === 'service')
+  const above = L.levels.slice(0, at).map(v => cols[v.column])
+  const sv = cols.service, pc = cols.program_code, pg = cols.program
+  const parent = (r: number) => above.map(c => c[r]).join(',') + '|' + sv[r]
+  const programs = new Map<string, Set<number>>()
+  for (let r = 0; r < n; r++) {
+    const k = parent(r)
+    let s = programs.get(k)
+    if (!s) { s = new Set(); programs.set(k, s) }
+    s.add(pc[r])
+  }
+  const a = new Int32Array(n), list: string[] = [], index = new Map<string, number>()
+  for (let r = 0; r < n; r++) {
+    const name = labels.service[sv[r]], v = (programs.get(parent(r))?.size ?? 0) > 1 ? `${name.trim()} (${labels.program[pg[r]].trim()})` : name
+    let k = index.get(v)
+    if (k === undefined) { k = list.length; list.push(v); index.set(v, k) }
+    a[r] = k
+  }
+  add(`service@${L.id}`, a, list)
 }
 
 /** The rows of a year that a filter keeps, as a year of their own, so that everything downstream works unchanged. */

@@ -3,7 +3,7 @@
 
 import type { Col } from './data'
 import type { Lens, Measure, Mode, Step } from './model'
-import { LENS_INFO, LENSES, LEVELS, otherLens } from './model'
+import { baseOf, LENS_INFO, LENSES, LEVELS, otherLens } from './model'
 import type { StaffMeasure } from './staffing'
 import RENAMES from './link-renames.json'
 
@@ -25,7 +25,7 @@ const renamed = (level: string | null, v: string) =>
 export interface Side { year: number; path: string[]; drill: Step[] }
 
 export interface State {
-  lens: Lens            // the left side's lens
+  lens: Lens            // the left side's lens, with its grouping: "functions.city" (model.ts, Lens)
   rlens: Lens           // the right side's lens, shared by both panels
   filter: string        // "funding:rate-supported", or '' for all rows
   restate: boolean      // trends: the left lens's lookup in its last year's structure, not as each year published it
@@ -71,8 +71,13 @@ export function toQuery(s: State): string {
   const q = new URLSearchParams()
   const d = defaultState()
   q.set('v', LINK_FORMAT)
-  if (s.lens !== d.lens) q.set('left', s.lens)
-  if (s.rlens !== otherLens(s.lens)) q.set('right', s.rlens)
+  // A lens with groupings is named by the lens, and the grouping, unless it is the default: left=functions&grouping=city
+  if (baseOf(s.lens) !== d.lens) q.set('left', baseOf(s.lens))
+  if (groupingOf(s.lens)) q.set('grouping', groupingOf(s.lens))
+  if (s.rlens !== otherLens(s.lens)) {
+    q.set('right', baseOf(s.rlens))
+    if (groupingOf(s.rlens)) q.set('right_grouping', groupingOf(s.rlens))
+  }
   if (s.filter) q.set('filter', s.filter)
   if (s.restate && LENS_INFO[s.lens]?.restated) q.set('structure', String(LENS_INFO[s.lens].def.restated!.year))
   if (s.mode !== d.mode) q.set('mode', s.mode)
@@ -92,11 +97,21 @@ export function toQuery(s: State): string {
     if (s.b.drill.length) q.set('drill2', encDrill(s.b.drill))
   }
   const t = q.toString()
-  return t ? '?' + t.replace(/%7C/g, '|').replace(/%3A/g, ':') : ''
+  return t ? '?' + t.replace(/%7C/g, '|').replace(/%3A/g, ':').replace(/%40/g, '@') : ''
 }
 
 const pick = <T extends string>(v: string | null, ok: readonly T[], dflt: T): T =>
   (ok as readonly string[]).includes(v ?? '') ? (v as T) : dflt
+
+/** A lens's grouping for the address, or '' for the default grouping and for a lens without groupings. */
+const groupingOf = (lens: Lens) => {
+  const def = LENS_INFO[lens]?.def
+  return def?.grouping && !def.grouping_default ? def.grouping : ''
+}
+
+/** The lens id for a lens offered and a grouping named in an address: an unknown grouping gives the default. */
+const withGrouping = (base: Lens, grouping: string | null) =>
+  LENSES.find(l => l.id === base)?.groupings?.find(g => LENS_INFO[g.id].def.grouping === grouping)?.id ?? base
 
 export function fromQuery(search: string, years: number[]): State {
   const q = new URLSearchParams(search)
@@ -106,14 +121,14 @@ export function fromQuery(search: string, years: number[]): State {
     return years.includes(n) ? n : dflt
   }
   const ids = LENSES.map(l => l.id)
-  const lens = pick(q.get('left'), ids, d.lens)
+  const lens = withGrouping(pick(q.get('left'), ids, d.lens), q.get('grouping'))
   const filter = q.get('filter') ?? ''
   const fi = filter.indexOf(':')
   const knownFilter = fi > 0 && LENS_FILTERS.some(f => f.id === filter.slice(0, fi) && f.values.includes(filter.slice(fi + 1)))
   const mode = pick(q.get('mode'), ['single', 'compare', 'trend'] as const, d.mode)
   const s: State = {
     lens,
-    rlens: pick(q.get('right'), ids, otherLens(lens)),
+    rlens: q.has('right') ? withGrouping(pick(q.get('right'), ids, otherLens(lens)), q.get('right_grouping')) : otherLens(lens),
     filter: knownFilter ? filter : '',
     restate: !!LENS_INFO[lens]?.restated && q.get('structure') === String(LENS_INFO[lens].def.restated!.year),
     mode,

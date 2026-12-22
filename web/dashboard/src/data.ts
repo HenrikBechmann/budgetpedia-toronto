@@ -47,7 +47,12 @@ export interface YearData {
 }
 
 export interface StatementLine { section: string; item: string; group: string; amount: number; rows: number }
-export interface TrendNote { years: number[]; lines: string[]; text: string; source: string }
+/**
+ * A note on years that can't be compared simply, from mappings/trend-notes.csv.
+ * A break lasts: it applies when two years fall on either side of it (years holds the year before and the year after).
+ * A period applies when a year falls within it. lines: the statement lines it is shown with; below: lines it is shown below.
+ */
+export interface TrendNote { id: string; kind: 'break' | 'period'; years: number[]; lines: string[]; below: string[]; text: string; source: string }
 
 export interface Common {
   years: number[]

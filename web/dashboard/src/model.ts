@@ -354,7 +354,7 @@ export function trendSeries(c: Common, path: string[]): { series: Series[]; reas
       { name: 'Operating surplus', values: pick(y => neg(find(y, 'Operating', 'Operating surplus', ''))) },
     ] }
   }
-  if (path.length > 2) return { series: [], reason: "Charts go down to the statement's lines. Below them, the City's categories change between years, so here is a table of what each year's budget shows." }
+  if (path.length > 2) return { series: [], reason: BY_NAME.inputs }
   const [type, line] = path
   const names = new Set<string>()
   for (const y of years) for (const s of stmt(y)) {
@@ -369,6 +369,76 @@ export function trendSeries(c: Common, path: string[]): { series: Series[]; reas
   }
   const list = line ? [line] : [...names]
   return { series: list.map(n => ({ name: n, values: pick(y => value(y, n)) })) }
+}
+
+/**
+ * Why a trend is a table and not a chart: its rows are matched across years by name only, and names change.
+ * The levels named here are the ones the About text says are still to be matched.
+ */
+export const BY_NAME = {
+  inputs: "The City's categories and sub-categories aren't matched across years yet, so this trend is a table, not a chart. It shows what each year's budget has under the same name.",
+  programs: "Services and activities aren't matched across years yet, so this trend is a table, not a chart. It shows what each year's budget has under the same name.",
+}
+
+// Trends with many rows: which ones are charted
+
+/** A chart has room for this many lines with names; with more rows, it shows this many of the largest, and adds up the rest. */
+export const MAX_LINES = 6, TOP_LINES = 5
+
+/** The largest rows by the latest year's amount, as names. Rows with no amount that year come last. */
+function largest(rows: Series[], n: number): string[] {
+  const latest = (s: Series) => s.values[s.values.length - 1]
+  return rows.map((s, i) => ({ s, i, v: latest(s) }))
+    .sort((a, b) => (b.v === null ? -1 : Math.abs(b.v)) - (a.v === null ? -1 : Math.abs(a.v)) || a.i - b.i)
+    .slice(0, n).map(x => x.s.name)
+}
+
+/** The ticked rows as a list of places, each with a row's name or ''. A name that isn't among the rows, or comes twice, is dropped. */
+function places(rows: Series[], ticked: string[] | null): string[] {
+  const seen = new Set<string>()
+  return (ticked ?? largest(rows, TOP_LINES)).slice(0, MAX_LINES).map(n => {
+    if (seen.has(n) || !rows.some(r => r.name === n)) return ''
+    seen.add(n)
+    return n
+  })
+}
+
+export interface Charted {
+  many: boolean                 // more rows than a chart has room for: some are added up as "Other"
+  slots: (Series | null)[]      // the rows charted; a row's place in the list gives its colour
+  other: Series | null          // the rest, added up
+}
+
+/**
+ * The rows a trend charts. Up to six rows: all of them. Seven or more: the ticked rows, or the five largest by the
+ * latest year's amount if none have been chosen, and "Other" for the rest added up.
+ * A ticked row keeps its place, and so its colour, when other rows are ticked or unticked.
+ */
+export function chartedRows(rows: Series[], ticked: string[] | null): Charted {
+  if (rows.length <= MAX_LINES) return { many: false, slots: rows, other: null }
+  const at = places(rows, ticked)
+  const slots = at.map(n => rows.find(r => r.name === n) ?? null)
+  const rest = rows.filter(r => !at.includes(r.name))
+  const values = rows[0].values.map((_, i) => {
+    const vs = rest.map(r => r.values[i]).filter((v): v is number => v !== null)
+    return vs.length ? vs.reduce((a, b) => a + b, 0) : null
+  })
+  const name = rows.some(r => r.name.trim().toLowerCase() === 'other') ? 'All other rows' : 'Other'
+  return { many: true, slots, other: rest.length ? { name, values } : null }
+}
+
+/** Ticks or unticks a row. A newly ticked row takes the first free place; with six ticked, nothing changes. */
+export function tickRow(rows: Series[], ticked: string[] | null, name: string): string[] {
+  const at = places(rows, ticked)
+  const i = at.indexOf(name)
+  if (i >= 0) at[i] = ''
+  else {
+    const free = at.indexOf('')
+    if (free >= 0) at[free] = name
+    else if (at.length < MAX_LINES) at.push(name)
+  }
+  while (at.length && at[at.length - 1] === '') at.pop()
+  return at
 }
 
 /**

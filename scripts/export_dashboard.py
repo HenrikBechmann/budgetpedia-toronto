@@ -8,8 +8,11 @@ Writes into web/dashboard/public/data/:
 - year-{year}.json: every row of the year, with its labels stored once in lists
   and the rows as lists of numbers. Nothing is added up or dropped.
 - common.json: the statement lines for every year, the price index and
-  population, the latest revision and the links for each year, and the display
-  labels from mappings/display-labels.csv.
+  population, the latest revision and the links for each year, the display
+  labels from mappings/display-labels.csv, and the notes on years that can't be
+  compared, from mappings/trend-notes.csv. Each note is a lasting break between
+  two years in a row, or a period of years; the file says which, so changing it
+  changes no code. Notes still waiting for Henrik are written too, and listed.
 - lenses.json: the lenses and filters, from the mapping files, and nothing about
   them is written here. mappings/lenses.csv lists the lenses and
   mappings/lens-levels.csv their levels. A lens whose top levels come from a
@@ -32,7 +35,8 @@ program code (from mappings/codes.programs.csv, by year and published name), and
 under each lens a place. Each place's total, by statement line, is then found a
 second way, from the lookup's codes to their published names and the rows with
 those names, and must be the same, with every row in exactly one place; in each
-year and in the last year's structure. Under each filter, every row has one
+year and in the last year's structure, at every level that is looked up (group,
+area and agency) and for each code by itself. Under each filter, every row has one
 value, and the rows with a listed value are exactly those of the programs listed
 for it, found the same second way. First it runs
 scripts/check_organization.py on the program codes, the Organization lens and the
@@ -60,23 +64,6 @@ MAPPINGS = repo / "mappings"
 YEARS = range(2019, 2027)
 GROWTH_2026 = D("1.02")
 
-# Notes shown beside trends, where a line changes between years for reasons that aren't
-# the budget's. Each comes from a published page. Henrik approves the wording.
-TREND_NOTES = [
-    {"years": [2019, 2020], "lines": ["Internal charges"],
-     "text": "Programs' internal charges, and the recoveries that offset them, are about twice as large in 2019 ($316.1 million) as in 2020 ($157.3 million): in 2020 the City stopped charging between most of its tax-supported divisions. For the City as a whole they net to almost nothing, so this line and the surplus barely change, but a program's costs in 2019 aren't comparable with 2020.",
-     "source": "docs/2019-budget-restated.md"},
-    {"years": [2021, 2022], "lines": ["To capital", "Contributions to reserves"],
-     "text": "Before 2022 the City labels the money that Toronto Water and Solid Waste put aside for capital as contributions to reserves ($963.6 million in 2021). From 2022 on, it shows here as money to capital. Add the two lines together before comparing. The surplus doesn't change.",
-     "source": "docs/2021-budget-restated.md"},
-    {"years": [2023, 2024], "lines": ["To capital", "Contributions to reserves"],
-     "text": "In 2023 the City labels almost all of the money it sets aside from operating revenues for capital (capital from current) as a contribution to capital, and from 2024 on as a contribution to reserve funds. Add the capital and reserve lines together before comparing.",
-     "source": "docs/2023-budget-restated.md"},
-    {"years": [2021, 2022, 2023], "lines": ["Expected COVID-19 support"],
-     "text": "From 2021 to 2023 the approved budgets count on COVID-19 support that the City expected from the federal and provincial governments. It is revenue, on a line of its own.",
-     "source": "docs/2021-budget-restated.md"},
-]
-
 read = lambda p: csv.DictReader(open(repo / p, encoding="utf-8-sig"))
 
 # The columns kept for each row. Those with labels are stored once per year in "labels".
@@ -100,6 +87,40 @@ def span(years):
 
 def approved(r):
     return r["status"].startswith("approved")
+
+
+def trend_notes():
+    """The notes on years that can't be compared, from mappings/trend-notes.csv, and those still waiting for Henrik.
+
+    A break is between two years in a row: it shows when the years compared are on either side of it.
+    A period shows when either year is within it. Which one a note is, is data: the kind column."""
+    out, waiting, seen = [], [], set()
+    for i, r in enumerate(mread("trend-notes.csv"), start=2):
+        where = f"trend-notes.csv line {i} ({r['note_id']})"
+        years = list(span(r["years"]))
+        if r["note_id"] in seen or not r["note_id"]:
+            raise SystemExit(f"{where}: the note_id is missing or used twice")
+        seen.add(r["note_id"])
+        if r["kind"] not in ("break", "period"):
+            raise SystemExit(f"{where}: kind is {r['kind']!r}, not break or period")
+        if not years or years[0] not in YEARS or years[-1] not in YEARS:
+            raise SystemExit(f"{where}: years {r['years']!r} aren't within {YEARS[0]} to {YEARS[-1]}")
+        if r["kind"] == "break" and len(years) != 2:
+            raise SystemExit(f"{where}: a break names the two years on either side of it, not {r['years']!r}")
+        if not r["text"].strip() or not r["source"].strip():
+            raise SystemExit(f"{where}: the text or the source is missing")
+        for c in ("status", "kind_status"):
+            if r[c].startswith("withdrawn"):
+                break
+            if not r[c].startswith(("approved", "proposed", "draft")):
+                raise SystemExit(f"{where}: {c} is {r[c]!r}")
+            if not approved({"status": r[c]}):
+                waiting.append(f"{r['note_id']}: {'the wording' if c == 'status' else 'the kind, ' + r['kind']}")
+        else:
+            out.append({"id": r["note_id"], "kind": r["kind"], "years": years,
+                        "lines": [x for x in r["lines"].split("|") if x], "below": [x for x in r["below_lines"].split("|") if x],
+                        "text": r["text"], "source": r["source"]})
+    return out, waiting
 
 
 def program_codes():
@@ -257,12 +278,25 @@ def line_of(r):
     return r["group"] if r["adj_type"] in ("revenue", "expense") else r["adj_category"]
 
 
+def prefixes(place, code):
+    """A code's places under a lens, one for each looked-up level from the top, and last the code itself:
+    ("Agencies",), ("Agencies", "Other agencies"), ("Agencies", "Other agencies", ""), (..., "P20")."""
+    full = tuple(place) + (code,)
+    return [full[:i] for i in range(1, len(full) + 1)]
+
+
+def restated_place(R, code):
+    """A code's place in the last year's structure; a code with no place there goes under the "missing" label at every level."""
+    return R["lookup"][code] if code in R["lookup"] else [R["missing"]] * len(next(iter(R["lookup"].values())))
+
+
 def export_year(y, table, years, code_of, name_of, lens_list, filter_list):
     rows = list(read(f"output/{y}.normalized-budget.csv"))
     labels = {c: {} for c in LABELLED}
     out = []
     sums = defaultdict(D)
-    under = defaultdict(D)    # (lens, top value, type, line), and (filter, value, type, line)
+    under = defaultdict(D)    # (filter, value, type, line)
+    placed = defaultdict(D)   # (lens, place, type, line): the place is the looked-up levels from the top, as far as each goes, then the code
     counts = defaultdict(int)
     for r in rows:
         code = code_of.get((y, r["program"].strip()))
@@ -275,11 +309,12 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list):
                 place = L["lookup"][y].get(code)
                 if place is None:
                     raise SystemExit(f"{y}: {code} has no place in the {L['label']} lens")
-                under[L["id"], place[0] or "-", v["type"], v["line"]] += a
+                for p in prefixes(place, code):
+                    placed[L["id"], p, v["type"], v["line"]] += a
                 if "restated" in L:
                     R = L["restated"]
-                    top = R["lookup"][code][0] if code in R["lookup"] else R["missing"]
-                    under[R["id"], top, v["type"], v["line"]] += a
+                    for p in prefixes(restated_place(R, code), code):
+                        placed[R["id"], p, v["type"], v["line"]] += a
         for F in filter_list:
             dflt = next(x["value"] for x in F["values"] if x["default"])
             val = F["by_year"].get(y, {}).get(code, dflt)
@@ -315,29 +350,31 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list):
         raise SystemExit(f"{y}: {len(out)} rows, but the statement's balance counts {balance}")
 
     # Each lens's places, added up a second way: from the lookup's codes to their published names
-    # (codes.programs.csv), then the rows with those names. Each row must fall in exactly one place.
+    # (codes.programs.csv), then the rows with those names. Each row must fall in exactly one place,
+    # at every looked-up level (group, then area, then agency) and at the code itself.
     for L in lens_list:
         if "lookup" not in L:
             continue
-        ways = [(L["id"], lambda c: L["lookup"][y][c][0] or "-")]
+        ways = [(L["id"], lambda c: L["lookup"][y][c])]
         if "restated" in L:
             R = L["restated"]
-            ways.append((R["id"], lambda c: R["lookup"][c][0] if c in R["lookup"] else R["missing"]))
+            ways.append((R["id"], lambda c: restated_place(R, c)))
         for g, place in ways:
             names = defaultdict(set)
             for c, ys in name_of.items():
                 if y in ys:
-                    names[ys[y]].add(place(c))
+                    names[ys[y]].add((tuple(place(c)), c))
             again, n = defaultdict(D), 0
             for r in rows:
-                for p in names.get(r["program"].strip(), ()):
-                    again[p, r["adj_type"], line_of(r)] += D(r["amount"])
+                for full, c in names.get(r["program"].strip(), ()):
+                    for p in prefixes(full, c):
+                        again[p, r["adj_type"], line_of(r)] += D(r["amount"])
                     n += 1
-            first = {k[1:]: v for k, v in under.items() if k[0] == g}
+            first = {k[1:]: v for k, v in placed.items() if k[0] == g}
             wrong = sorted(k for k in set(first) | set(again) if first.get(k, D(0)) != again.get(k, D(0)))
             if n != len(rows) or wrong:
                 raise SystemExit(f"{y}: under {g}, found again by published name: {n} rows of {len(rows)}; "
-                                 f"places that differ: {[(k, first.get(k), again.get(k)) for k in wrong[:5]]}")
+                                 f"{len(wrong)} places differ, such as: {[(k, first.get(k), again.get(k)) for k in wrong[:5]]}")
     # The rows given a filter value are those of the programs listed for it, found again by published name
     for F in filter_list:
         listed = F["by_year"].get(y, {})
@@ -405,6 +442,7 @@ def main():
     code_of, name_of = program_codes()
     lens_list, lens_files = lenses(name_of, table)
     filter_list, filter_files = filters(name_of)
+    notes, waiting = trend_notes()
     statements, with_rows = {}, {}
     for y in YEARS:
         n, sums, st, changed, byf, codes = export_year(y, table, years, code_of, name_of, lens_list, filter_list)
@@ -414,7 +452,7 @@ def main():
         print(f"{y}: {n} rows, revenues {-sums['revenue', '']/1000000:,.1f}M, expenses {sums['expense', '']/1000000:,.1f}M,"
               f" transfers {sums['transfer', '']/1000000:,.1f}M; matches the statement; {changed} labels shown differently")
         lens_names = ", ".join(L["label"] + (" (also in the last year's structure)" if "restated" in L else "") for L in lens_list if "lookup" in L)
-        print(f"  every row has a program code; {lens_names} add up again by published name; "
+        print(f"  every row has a program code; {lens_names} add up again by published name, at every looked-up level and for each code; "
               + "; ".join(f"{f} {x}: {k:,} rows, expenses {e/1000000:,.1f}M" for (f, x), (k, e) in sorted(byf.items())))
     # The units with no place in the last year's structure, listed only for the years they have rows in
     # (the 2021 filler rows, code P00, are left out of output/, so they aren't listed)
@@ -423,9 +461,15 @@ def main():
             R = L["restated"]
             R["gone"] = [{"code": g["code"], "names": sorted({name_of[g["code"]][y] for y in ys}), "years": ys}
                          for g in R["gone"] if (ys := [y for y in g["years"] if g["code"] in with_rows[y]])]
+    # Every line a note names is a line of the statement in one of the note's years: a renamed line would leave its note behind
+    for n in notes:
+        there = {s["group"] or s["item"] for y in n["years"] for s in statements[y]}
+        lost = [x for x in n["lines"] + n["below"] if x not in there]
+        if lost:
+            raise SystemExit(f"trend-notes.csv: {n['id']} names {lost}, not a line of the statement in {n['years'][0]} to {n['years'][-1]}")
     common = {"years": list(YEARS), "base_year": 2026, "statement_base": "City of Toronto budgets",
               "price_index": {y: float(idx[y]) for y in YEARS}, "population": {y: pop[y] for y in YEARS},
-              "estimates": est, "trend_notes": TREND_NOTES, "revision": rev, "links": links, "statements": statements,
+              "estimates": est, "trend_notes": notes, "revision": rev, "links": links, "statements": statements,
               "display": table}
     (OUT / "common.json").write_text(json.dumps(common, indent=1, ensure_ascii=False))
     as_of = groupings_as_of(lens_files | filter_files)
@@ -433,6 +477,8 @@ def main():
                                                 indent=1, ensure_ascii=False))
     print(f"lenses.json: {', '.join(L['label'] for L in lens_list)}; filters: {', '.join(F['name'] for F in filter_list) or 'none'}; "
           f"groupings as of {as_of['date']}{'' if as_of['complete'] else ' (some files not committed: ' + ', '.join(f for f, d in as_of['files'].items() if not d[:1].isdigit()) + ')'}")
+    print(f"common.json: {len(notes)} notes on years that can't be compared ({sum(n['kind'] == 'break' for n in notes)} breaks, "
+          f"{sum(n['kind'] == 'period' for n in notes)} periods)" + (f"; waiting for Henrik: {'; '.join(waiting)}" if waiting else ""))
     for f in sorted(OUT.iterdir()):
         print(f"{f.name}: {f.stat().st_size/1e6:.2f} MB")
 

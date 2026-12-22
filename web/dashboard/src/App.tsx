@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { Common, YearData } from './data'
 import { filtered, loadCommon, loadYear } from './data'
 import type { Citation, Lens, Measure, Mode, Step } from './model'
@@ -43,6 +43,14 @@ export default function App() {
   const [dialog, setDialog] = useState<{ kind: 'rows'; side: Which } | { kind: 'cite'; c: Citation; title?: string } | null>(null)
   const [layout, setLayout] = useLayout()
   const [about, setAbout] = useState(false)
+  // The header and the settings bar stay in view while the page scrolls: their height places what sticks below them
+  const [stickH, setStickH] = useState(0)
+  const stick = useCallback((el: HTMLDivElement | null) => {
+    if (!el) return
+    const ro = new ResizeObserver(() => setStickH(Math.ceil(el.getBoundingClientRect().height)))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   useEffect(() => {
     loadCommon().then(common => {
@@ -106,22 +114,24 @@ export default function App() {
       const side = sideOf(active)
       const d = rowsOf(side.year)
       const drill = d ? keepDrill(d, L, path, effectiveMeasure(L, path, s.measure), side.drill) : side.drill
-      setSide(active, { ...side, path, drill })
+      setSide(active, { ...side, path, drill }, { ticked: null })
     },
     lens: (lens: Lens) => {
       if (lens === s.lens) return
-      go({ ...s, lens, rlens: s.rlens === lens ? otherLens(lens) : s.rlens, restate: false, a: { ...s.a, path: [], drill: [] }, b: { ...s.b, path: [], drill: [] } })
+      go({ ...s, lens, rlens: s.rlens === lens ? otherLens(lens) : s.rlens, restate: false, ticked: null, a: { ...s.a, path: [], drill: [] }, b: { ...s.b, path: [], drill: [] } })
     },
     rlens: (rlens: Lens) => go({ ...s, rlens, a: fit(s.a), b: fit(s.b) }),
-    filter: (filter: string) => goRefit({ ...s, filter }),
-    restate: (restate: boolean) => goRefit({ ...s, restate }),
+    filter: (filter: string) => goRefit({ ...s, filter, ticked: null }),
+    restate: (restate: boolean) => goRefit({ ...s, restate, ticked: null }),
     mode: (mode: Mode) => {
       if (mode === 'compare' && s.mode !== 'compare') {
         const prev = c.years.includes(s.a.year - 1) ? s.a.year - 1 : s.a.year + 1
-        goRefit({ ...s, mode, active: 'a', b: { year: prev, path: s.a.path, drill: s.a.drill } })
-      } else if (lensIn({ ...s, mode }) !== L) goRefit({ ...s, mode })
-      else go({ ...s, mode })
+        goRefit({ ...s, mode, ticked: null, active: 'a', b: { year: prev, path: s.a.path, drill: s.a.drill } })
+      } else if (lensIn({ ...s, mode }) !== L) goRefit({ ...s, mode, ticked: null })
+      else go({ ...s, mode, ticked: null })
     },
+    /** Trends with many rows: the rows charted (cbrief-039) */
+    tick: (ticked: string[]) => go({ ...s, ticked }),
     year: (w: Which, year: number) => setSide(w, { ...sideOf(w), year }),
     drill: (w: Which, step: Step) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: [...f.drill, step] }, s.mode === 'compare' ? { active: w } : {}) },
     trail: (w: Which, n: number) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: f.drill.slice(0, n) }, s.mode === 'compare' ? { active: w } : {}) },
@@ -158,7 +168,8 @@ export default function App() {
 
   const selectionName = (side: Side) => pathName(L, side.path, fname)
   // Lenses that look programs up, and filters, are our groupings: the citation and downloads say which version
-  const usesGroupings = !!s.filter || !!LENS_INFO[L]?.lookups || !!LENS_INFO[s.rlens]?.lookups
+  // A trend has no breakdown, so the lens on the right doesn't count there (038-6)
+  const usesGroupings = !!s.filter || !!LENS_INFO[L]?.lookups || (s.mode !== 'trend' && !!LENS_INFO[s.rlens]?.lookups)
   const groupings = usesGroupings ? groupingsAsOf(c) : ''
   const fileBase = (side: Side, extra: string[] = [], years = String(side.year)) => {
     const slug = [pathName(L, side.path), ...extra].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
@@ -211,9 +222,14 @@ export default function App() {
       per100k: x.bd.total * factor(c, x.side.year, { real: s.real, per100k: true }),
       groups: x.bd.level && A.bd.level === B.bd.level ? x.bd.groups.map(g => ({ ...g, amount: g.amount * x.f })) : null,
     })
-    // Follow-up 8: the notes on years that can't be compared, where the two years fall in a note's range
+    // The notes on years that can't be compared simply (mappings/trend-notes.csv). A break applies when the two years
+    // fall on either side of it, a period when either year falls within it (037-1)
     const [y0, y1] = [A.side.year, B.side.year].sort()
-    const yearNotes = y0 === y1 ? [] : c.trend_notes.filter(n => Math.min(...n.years) <= y0 && y1 <= Math.max(...n.years))
+    const applies = (n: (typeof c.trend_notes)[number]) => {
+      const first = Math.min(...n.years), last = Math.max(...n.years)
+      return n.kind === 'break' ? y0 <= first && y1 >= last : [y0, y1].some(y => first <= y && y <= last)
+    }
+    const yearNotes = y0 === y1 ? [] : c.trend_notes.filter(applies)
       .map(n => {
         const ly = /(\d{4})-budget-restated/.exec(n.source)?.[1]
         return { years: n.years, text: n.text, link: ly ? c.links[ly]?.explanation : undefined, linkYear: ly }
@@ -250,13 +266,14 @@ export default function App() {
   const tintLeft = s.mode === 'compare' ? ` tinted tint-${active}` : ''
 
   return (
-    <div className="app">
-      {header}
+    <div className="app" style={{ '--stick-h': `${stickH}px` } as React.CSSProperties}>
       <div className="printonly printhead">
         <p className="ptop"><strong>Budgetpedia Toronto</strong> · Dashboard · {today()}</p>
         <p>{printed}</p>
         <p className="small">This view: <a href={location.href}>{location.href}</a></p>
       </div>
+      <div className="stick" ref={stick}>
+      {header}
       <div className="controls" role="toolbar" aria-label="Settings">
         <Seg label="View" value={s.mode} onChange={actions.mode} options={[['single', 'One panel'], ['compare', 'Compare A and B'], ['trend', 'Trend']]} />
         <label className="ctl">
@@ -285,6 +302,7 @@ export default function App() {
         </label>
         <Seg label="Show" value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
       </div>
+      </div>
 
       <div className="work" style={{ gridTemplateColumns: `${layout.left}px 8px minmax(0, 1fr)` }}>
         <aside className={'left' + tintLeft}>
@@ -312,6 +330,7 @@ export default function App() {
           )}
           {s.mode === 'trend' && (
             <Trend c={c} lens={L} path={s.a.path} measure={s.measure} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
+              ticked={s.ticked} onTick={actions.tick}
               onLens={actions.lens} groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
               onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
           )}
@@ -387,12 +406,17 @@ const PAIR_MIN = 240, PAIR_MAX = 1200
 
 function Header({ onAbout }: { onAbout: () => void }) {
   const home = import.meta.env.DEV ? 'http://127.0.0.1:5183/' : '/'
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState<'' | 'yes' | 'failed'>('')
   useEffect(() => {
-    if (!copied) return
-    const t = setTimeout(() => setCopied(false), 2000)
+    if (copied !== 'yes') return
+    const t = setTimeout(() => setCopied(''), 2000)
     return () => clearTimeout(t)
   }, [copied])
+  const [address, setAddress] = useState('')
+  const copy = () => navigator.clipboard.writeText(location.href).then(() => setCopied('yes'), () => {
+    // Copying failed: the address is shown selected, to copy by hand (038-7)
+    setAddress(location.href); setCopied('failed')
+  })
   return (
     <header className="top">
       <div className="brand"><a href={home}>Budgetpedia Toronto</a></div>
@@ -401,9 +425,13 @@ function Header({ onAbout }: { onAbout: () => void }) {
         <a href="./" aria-current="page">Dashboard</a>
       </nav>
       <div className="hbtns">
-        <button onClick={() => navigator.clipboard.writeText(location.href).then(() => setCopied(true))}
-          title="Copies this page's address, which opens the dashboard on this same view">
-          <span aria-live="polite">{copied ? 'Copied' : 'Copy link to this view'}</span>
+        {copied === 'failed' && (
+          <input className="addr" readOnly value={address} aria-label="This view's address" size={28}
+            ref={el => { if (el && document.activeElement !== el) { el.focus(); el.select() } }}
+            onBlur={() => setCopied('')} />
+        )}
+        <button onClick={copy} title="Copies this page's address, which opens the dashboard on this same view">
+          <span aria-live="polite">{copied === 'yes' ? 'Copied' : copied === 'failed' ? "Couldn't copy" : 'Copy link to this view'}</span>
         </button>
         <button onClick={() => window.print()} title="Opens the print dialog: choose Save as PDF there">Save as PDF</button>
         <button onClick={onAbout} aria-haspopup="dialog">About</button>

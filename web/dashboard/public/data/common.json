@@ -37,6 +37,8 @@
  ],
  "trend_notes": [
   {
+   "id": "internal-charges-2020",
+   "kind": "period",
    "years": [
     2019,
     2020
@@ -44,10 +46,13 @@
    "lines": [
     "Internal charges"
    ],
+   "below": [],
    "text": "Programs' internal charges, and the recoveries that offset them, are about twice as large in 2019 ($316.1 million) as in 2020 ($157.3 million): in 2020 the City stopped charging between most of its tax-supported divisions. For the City as a whole they net to almost nothing, so this line and the surplus barely change, but a program's costs in 2019 aren't comparable with 2020.",
    "source": "docs/2019-budget-restated.md"
   },
   {
+   "id": "water-waste-capital-2022",
+   "kind": "break",
    "years": [
     2021,
     2022
@@ -56,10 +61,13 @@
     "To capital",
     "Contributions to reserves"
    ],
+   "below": [],
    "text": "Before 2022 the City labels the money that Toronto Water and Solid Waste put aside for capital as contributions to reserves ($963.6 million in 2021). From 2022 on, it shows here as money to capital. Add the two lines together before comparing. The surplus doesn't change.",
    "source": "docs/2021-budget-restated.md"
   },
   {
+   "id": "capital-from-current-2024",
+   "kind": "break",
    "years": [
     2023,
     2024
@@ -68,10 +76,13 @@
     "To capital",
     "Contributions to reserves"
    ],
+   "below": [],
    "text": "In 2023 the City labels almost all of the money it sets aside from operating revenues for capital (capital from current) as a contribution to capital, and from 2024 on as a contribution to reserve funds. Add the capital and reserve lines together before comparing.",
    "source": "docs/2023-budget-restated.md"
   },
   {
+   "id": "covid-support-2021-2023",
+   "kind": "period",
    "years": [
     2021,
     2022,
@@ -80,8 +91,24 @@
    "lines": [
     "Expected COVID-19 support"
    ],
+   "below": [],
    "text": "From 2021 to 2023 the approved budgets count on COVID-19 support that the City expected from the federal and provincial governments. It is revenue, on a line of its own.",
    "source": "docs/2021-budget-restated.md"
+  },
+  {
+   "id": "capital-recoveries-2026",
+   "kind": "break",
+   "years": [
+    2025,
+    2026
+   ],
+   "lines": [],
+   "below": [
+    "Direct service costs",
+    "Outsourcing"
+   ],
+   "text": "Before 2026 the City lists the money its programs recover from the capital budget as revenue, in its category Transfers From Capital ($308.6 million in 2025). In 2026 it lists it as negative expenses instead ($337.5 million), inside Salaries and Service And Rent. Our statements take it off expenses in every year, so expenses as a whole can be compared. The City's own totals, and its categories, can't. Between our lines there is one small difference: in 2026, $10.4 million of it comes off outsourcing, and before 2026 it all comes off direct service costs.",
+   "source": "docs/2026-budget-restated.md; docs/2025-budget-restated.md"
   }
  ],
  "revision": {

@@ -17,6 +17,7 @@ export interface State {
   real: boolean
   per100k: boolean
   chart: boolean
+  ticked: string[] | null   // trends with many rows: the rows charted, by colour (a freed colour is ''); null for the five largest
   active: 'a' | 'b'     // which panel the outliner selects for, when comparing
   a: Side
   b: Side
@@ -30,7 +31,7 @@ export const LENS_FILTERS: { id: string; values: string[] }[] = []
 export function defaultState(): State {
   return {
     lens: 'structure', rlens: otherLens('structure'), filter: '', restate: false, mode: 'single', measure: 'expenses',
-    real: false, per100k: false, chart: false, active: 'a',
+    real: false, per100k: false, chart: false, ticked: null, active: 'a',
     a: { year: BASE_YEAR, path: [], drill: [] },
     b: { year: BASE_YEAR - 1, path: [], drill: [] },
   }
@@ -63,6 +64,7 @@ export function toQuery(s: State): string {
   if (s.a.year !== d.a.year) q.set('year', String(s.a.year))
   if (s.a.path.length) q.set('select', encPath(s.a.path))
   if (s.a.drill.length) q.set('drill', encDrill(s.a.drill))
+  if (s.mode === 'trend' && s.ticked) q.set('lines', encPath(s.ticked))
   if (s.mode === 'compare') {
     if (s.active === 'b') q.set('selecting', 'b')
     q.set('year2', String(s.b.year))
@@ -88,16 +90,19 @@ export function fromQuery(search: string, years: number[]): State {
   const filter = q.get('filter') ?? ''
   const fi = filter.indexOf(':')
   const knownFilter = fi > 0 && LENS_FILTERS.some(f => f.id === filter.slice(0, fi) && f.values.includes(filter.slice(fi + 1)))
+  const mode = pick(q.get('mode'), ['single', 'compare', 'trend'] as const, d.mode)
   const s: State = {
     lens,
     rlens: pick(q.get('right'), ids, otherLens(lens)),
     filter: knownFilter ? filter : '',
     restate: !!LENS_INFO[lens]?.restated && q.get('structure') === String(LENS_INFO[lens].def.restated!.year),
-    mode: pick(q.get('mode'), ['single', 'compare', 'trend'] as const, d.mode),
+    mode,
     measure: pick(q.get('measure'), ['expenses', 'revenues', 'transfers', 'net'] as const, d.measure),
     real: q.has('dollars'),
     per100k: q.get('per') === '100000',
     chart: q.get('show') === 'chart',
+    // "lines=" with nothing after it means that no row is ticked
+    ticked: mode === 'trend' && q.has('lines') ? decPath(q.get('lines')) : null,
     active: q.get('selecting') === 'b' ? 'b' : 'a',
     a: { year: year(q.get('year'), d.a.year), path: decPath(q.get('select')), drill: decDrill(q.get('drill')) },
     b: { year: year(q.get('year2'), d.b.year), path: decPath(q.get('select2')), drill: decDrill(q.get('drill2')) },

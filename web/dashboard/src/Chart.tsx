@@ -59,34 +59,47 @@ export function Bars({ title, subtitle, bars, domain, unit, onPick, onView }: Ba
   return <Vega spec={spec} onPick={onPick} onView={onView} />
 }
 
-export interface Line { name: string; values: { year: number; value: number | null; text: string }[] }
+export interface Line { name: string; values: { year: number; value: number | null; text: string }[]; color?: string }
+
+/** The colour of a line that adds up the rows not charted: a neutral grey, never a series colour. */
+export const OTHER = '#8a96a1'
 
 /** Field names that hold dots or brackets have to be escaped in Vega-Lite. */
 const fieldName = (name: string) => name.replace(/([.[\]\\])/g, '\\$1')
 
+const HEIGHT = 320, LABEL_LH = 14
+
 /**
- * Lines over the years, one colour for each, in a fixed order.
+ * Lines over the years, each in its own colour: the line's own, or the next of SERIES in order.
+ * With two or more lines, each is named at its end, in ink, with a dot of its colour; there is no legend.
  * Hovering anywhere shows a rule at the nearest year, with every line's amount for that year in the tooltip.
- * Clicking a line, or its name in the legend, makes the line heavier and fades the others a little; clicking it again
+ * Clicking a line, or its name, makes the line heavier and fades the others a little; clicking it again
  * clears it, and so does a click in an empty part of the plot. More than one line can be picked.
  * The tooltip shows each line's colour beside its name.
  */
 export function Lines({ title, subtitle, lines, unit, onView }: { title: string; subtitle: string[]; lines: Line[]; unit: string; onView?: (view: View | null) => void }) {
   const names = lines.map(l => l.name)
+  const colours = lines.map((l, i) => l.color ?? SERIES[i % SERIES.length])
   const values = lines.flatMap(l => l.values.filter(v => v.value !== null).map(v => ({ ...v, series: l.name })))
   const many = names.length > 1
   // The picked lines are a list of names, set by the click handler in Vega below.
   const shown = (f: string) => `length(pick) == 0 || indexof(pick, ${f}) >= 0`
-  const legend = many ? { symbolType: 'circle' } : null
-  const color = { field: 'series', type: 'nominal', scale: { domain: names, range: SERIES.slice(0, names.length) }, legend }
+  const color = { field: 'series', type: 'nominal', scale: { domain: names, range: colours }, legend: null }
   const faded = { condition: { test: shown('datum.series'), value: 1 }, value: 0.35 }
   const weight = { condition: { test: 'indexof(pick, datum.series) >= 0', value: 3.5 }, value: 2 }
-  const y = { field: 'value', type: 'quantitative', title: unit, axis: { tickCount: 5, format: ',~f' } }
+  // The scale is worked out here, not by Vega, so that the names at the lines' ends can be kept apart in pixels
+  const domain = niceDomain(values.map(v => v.value as number))
+  const y = { field: 'value', type: 'quantitative', title: unit, scale: { domain, nice: false, zero: false }, axis: { tickCount: 5, format: ',~f' } }
+  const ends = many ? lines.flatMap(l => {
+    const last = [...l.values].reverse().find(v => v.value !== null)
+    return last ? [{ series: l.name, year: last.year, value: last.value as number }] : []
+  }) : []
   const spec: VisualizationSpec = {
     $schema: 'https://vega.github.io/schema/vega-lite/v6.json',
+    usermeta: { ends, domain },
     title: { text: title, subtitle },
     width: 'container',
-    height: 320,
+    height: HEIGHT,
     data: { values },
     params: [{ name: 'pick', value: [] }],
     encoding: {
@@ -120,25 +133,77 @@ export function Lines({ title, subtitle, lines, unit, onView }: { title: string;
     ],
     config,
   } as VisualizationSpec
-  const swatches = Object.fromEntries(names.map((n, i) => [n, SERIES[i]]))
+  const swatches = Object.fromEntries(names.map((n, i) => [n, colours[i]]))
   return <Vega spec={spec} swatches={swatches} picker={many ? lines : undefined} onView={onView} />
 }
 
+/** A y scale's range that takes in every value and zero, rounded out to about five even steps. */
+function niceDomain(vs: number[]): [number, number] {
+  let lo = Math.min(0, ...vs), hi = Math.max(0, ...vs)
+  if (lo === hi) hi = lo + 1
+  const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw))
+  const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) ?? raw
+  lo = Math.floor(lo / step + 1e-9) * step
+  hi = Math.ceil(hi / step - 1e-9) * step
+  return [lo, hi]
+}
+
 /**
- * Vega-Lite has no way to make legend items clickable without its own selections, so the Vega spec it
- * compiles to is patched: legend symbols and names take clicks, show a pointer, and fade when not picked.
+ * The names at the lines' ends: wrapped to at most two lines within the room allowed, and moved apart
+ * where they would overlap, then drawn as a dot of the line's colour and the name in ink.
+ * Adds a right padding as wide as the widest name.
  */
-function pickableLegends(vg: any) {
-  const opacity = { signal: 'length(pick) == 0 || indexof(pick, datum.value) >= 0 ? 1 : 0.35' }
-  for (const legend of vg.legends ?? []) {
-    legend.encode ??= {}
-    for (const part of ['symbols', 'labels']) {
-      const e = (legend.encode[part] ??= {})
-      e.interactive = true
-      e.update = { ...e.update, opacity, cursor: { value: 'pointer' } }
+function endLabels(out: any, width: number) {
+  const ends: { series: string; year: number; value: number }[] = out.usermeta?.ends ?? []
+  if (!ends.length) return out
+  const [lo, hi] = out.usermeta.domain as [number, number]
+  const room = Math.max(90, Math.min(190, Math.round(width * 0.24)))
+  const font = `12px ${FONT}`
+  const toPx = (v: number) => HEIGHT * (1 - (v - lo) / (hi - lo))
+  const toValue = (px: number) => lo + (1 - px / HEIGHT) * (hi - lo)
+  const labels = ends.map(e => {
+    let text = wrap(e.series, font, room)
+    if (text.length > 2) text = [text[0], text.slice(1).join(' ')]
+    return { ...e, text, h: text.length * LABEL_LH, c: toPx(e.value) }
+  })
+  // Names at the same year are kept apart: from the top, each starts below the one above it;
+  // then, if the last runs off the bottom, from the bottom up, each ends above the one below it
+  const GAP = 2, FLOOR = HEIGHT + 8
+  for (const year of new Set(labels.map(l => l.year))) {
+    const col = labels.filter(l => l.year === year).sort((a, b) => a.c - b.c)
+    let bottom = -Infinity
+    for (const l of col) { l.c = Math.max(l.c, bottom + GAP + l.h / 2); bottom = l.c + l.h / 2 }
+    let top = FLOOR + GAP
+    for (let i = col.length - 1; i >= 0; i--) {
+      const l = col[i]
+      l.c = Math.min(l.c, top - GAP - l.h / 2)
+      top = l.c - l.h / 2
     }
   }
-  return vg
+  const data = labels.map(l => ({
+    series: l.series, year: l.year, text: l.text,
+    // The first line is drawn at this value, so that the block of lines is centred where the name belongs
+    at: toValue(l.c - (l.text.length - 1) * LABEL_LH / 2),
+  }))
+  const opacity = { condition: { test: 'length(pick) == 0 || indexof(pick, datum.series) >= 0', value: 1 }, value: 0.35 }
+  const y = { field: 'at', type: 'quantitative', scale: { domain: [lo, hi], nice: false, zero: false }, axis: null }
+  const colours = out.layer[0].encoding.color
+  const widest = Math.max(...labels.flatMap(l => l.text.map(x => textWidth(x, font))))
+  out.layer = [
+    ...out.layer,
+    {
+      data: { values: data },
+      mark: { type: 'text', text: '\u25cf', align: 'left', baseline: 'middle', dx: 9, fontSize: 10, cursor: 'pointer' },
+      encoding: { y, color: colours, opacity },
+    },
+    {
+      data: { values: data },
+      mark: { type: 'text', align: 'left', baseline: 'middle', dx: 21, fontSize: 12, lineHeight: LABEL_LH, color: INK, cursor: 'pointer' },
+      encoding: { y, text: { field: 'text' }, opacity },
+    },
+  ]
+  out.padding = { left: 5, top: 5, bottom: 5, right: Math.ceil(widest) + 26 }
+  return out
 }
 
 /**
@@ -210,7 +275,7 @@ function fitTitle(spec: VisualizationSpec, width: number): VisualizationSpec {
   const subtitle = (t.subtitle ?? []).flatMap(x => wrap(x, `12px ${FONT}`, room))
   const out: any = { ...spec, title: { ...t, text, subtitle } }
   const extent: [number, number] | undefined = out.usermeta?.extent
-  if (!extent) return fitLegend(out, width)
+  if (!extent) return endLabels(out, width)
   // Bars. In a narrow panel, long names would leave no room for the bars: give them at most 40% of the width.
   const labelLimit = Math.max(90, Math.min(260, Math.round(width * 0.4)))
   const names = (out.data.values as { label: string }[]).map(v => textWidth(v.label, `12px ${FONT}`))
@@ -227,19 +292,6 @@ function fitTitle(spec: VisualizationSpec, width: number): VisualizationSpec {
     y: { ...y, axis: { ...y.axis, labelLimit } },
     x: { ...x, scale: { ...x.scale, domain }, axis: { ...x.axis, tickCount: Math.max(2, Math.floor(plot / 90)), labelOverlap: true } },
   }
-  return out
-}
-
-/** Lines: the legend wraps into as many columns as fit the width, each as wide as the longest name allows. */
-function fitLegend(out: any, width: number) {
-  const color = out.layer?.[0]?.encoding?.color
-  if (!color?.legend) return out
-  const names: string[] = color.scale.domain
-  const limit = Math.max(120, Math.round(width * 0.45))
-  const col = Math.min(limit, Math.max(...names.map(n => textWidth(n, `12px ${FONT}`)))) + 34 // symbol, gap and padding
-  const columns = Math.max(1, Math.min(names.length, Math.floor((width - 20) / col)))
-  const legend = { ...color.legend, columns, labelLimit: limit, columnPadding: 14, rowPadding: 6 }
-  out.layer = out.layer.map((l: any) => l.encoding?.color ? { ...l, encoding: { ...l.encoding, color: { ...l.encoding.color, legend } } } : l)
   return out
 }
 
@@ -275,7 +327,7 @@ function Vega({ spec, onPick, swatches, picker, onView }: {
     let done = false
     let finalize: (() => void) | undefined
     const tooltip = colours !== '{}' ? { formatTooltip: tooltipWith(JSON.parse(colours)) } : undefined
-    embed(ref.current, JSON.parse(fitted), { actions, renderer: 'svg', ...(tooltip && { tooltip }), ...(lines.current && { patch: pickableLegends }) }).then(r => {
+    embed(ref.current, JSON.parse(fitted), { actions, renderer: 'svg', ...(tooltip && { tooltip }) }).then(r => {
       if (done) { r.finalize(); return }
       finalize = r.finalize
       const view = r.view
@@ -291,10 +343,9 @@ function Vega({ spec, onPick, swatches, picker, onView }: {
         if (!lines.current) return
         const it = item as any
         let name: string | undefined | null
-        if (String(it?.mark?.role ?? '').includes('legend')) {
-          name = it.datum?.value ?? it.items?.[0]?.items?.[0]?.datum?.value
-          if (name === undefined) return
-        } else name = nearestLine(view, e as MouseEvent, lines.current)
+        // A name at a line's end, or its dot, picks that line
+        if (it?.mark?.marktype === 'text' && typeof it.datum?.series === 'string') name = it.datum.series
+        else name = nearestLine(view, e as MouseEvent, lines.current)
         if (name === null) return
         const cur = chosen.current
         chosen.current = name === undefined ? [] : cur.includes(name) ? cur.filter(n => n !== name) : [...cur, name]

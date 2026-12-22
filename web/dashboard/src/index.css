@@ -37,7 +37,9 @@ header.top .brand a { color: #fff; text-decoration: none; }
 
 .controls { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding: .6rem 1.25rem; border-bottom: 1px solid var(--line); }
 .ctl { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
-.ctl > span { color: var(--soft); }
+/* Every control group's prompt is semibold, in ink; a checkbox's label stays plain (cbrief-039) */
+.ctl > span { color: var(--ink); font-weight: 600; }
+.ctl.check > span { font-weight: 400; }
 .ctl select { padding: .25rem .4rem; border: 1px solid var(--line); border-radius: 5px; background: #fff; }
 .ctl.check { cursor: pointer; }
 .seg > div { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
@@ -48,7 +50,7 @@ header.top .brand a { color: #fff; text-decoration: none; }
 .seg button:disabled { color: #aab4bd; background: #f6f8fa; }
 
 .work { flex: 1; display: grid; min-height: 0; }
-.left { border-right: 1px solid var(--line); overflow: auto; max-height: calc(var(--screen-h) - 6.5rem); position: sticky; top: 0; }
+.left { border-right: 1px solid var(--line); overflow: auto; max-height: calc(var(--screen-h) - var(--stick-h, 0px)); position: sticky; top: var(--stick-h, 0px); }
 .lhead { position: sticky; top: 0; background: #fff; padding: .6rem .75rem .5rem; border-bottom: 1px solid var(--line); z-index: 1; }
 .lhead .for { margin: .5rem 0 0; font-size: .85rem; color: var(--soft); }
 .splitter { cursor: col-resize; background: transparent; position: relative; touch-action: none; }
@@ -215,4 +217,28 @@ dialog.drawer .dhead { position: sticky; top: 0; background: #fff; }
   h2, .ptitle { break-after: avoid; }
   h3, .metrics > .hint, .metrics > .sub { break-after: avoid; }
   .metrics > table:first-of-type { break-inside: avoid; }
+}
+
+/* Sticky controls (cbrief-039): the header and the settings bar stay at the top while the page scrolls, and the
+   "Break down" row stays below them. The outliner sticks below them too. At the fixed phone size nothing sticks:
+   zoomed in, the bars would cover much of a small screen. Nothing sticks in print. */
+.stick { position: sticky; top: 0; z-index: 10; background: var(--bg); }
+.rhead { position: sticky; top: var(--stick-h, 0px); z-index: 5; background: var(--bg); padding: .5rem 0; margin-top: -.5rem; }
+html.fixed .app { --stick-h: 0px !important; }
+html.fixed .stick, html.fixed .rhead { position: static; }
+html.fixed .rhead { padding: 0; margin-top: 0; }
+
+/* Copy link, when copying fails: the address, selected, to copy by hand */
+.hbtns .addr { font: inherit; font-size: .85rem; padding: .15rem .4rem; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; color: var(--ink); }
+
+/* Trends with many rows: a box to tick on each row, and a dot of the line's colour beside a row that is charted */
+.manynote { margin: .5rem 0 .4rem; }
+.fig .tick { width: 3.2rem; white-space: nowrap; padding-right: .25rem; }
+.fig .tick input { vertical-align: -2px; margin: 0 .35rem 0 0; }
+.fig .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: 0; }
+.fig tr.other th { font-weight: 500; color: var(--soft); }
+
+@media print {
+  .stick, .rhead { position: static !important; }
+  .fig .tick input { display: none; }
 }

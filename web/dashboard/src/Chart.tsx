@@ -255,7 +255,7 @@ function Vega({ spec, onPick, swatches, picker, onView }: {
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const viewTo = useRef(onView)
-  viewTo.current = onView
+  useEffect(() => { viewTo.current = onView })
   const pick = useRef(onPick)
   pick.current = onPick
   const lines = useRef(picker)

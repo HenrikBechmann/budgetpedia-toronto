@@ -3,12 +3,14 @@
 import { useEffect, useState } from 'react'
 import type { Common, YearData } from './data'
 import { filtered, loadYear } from './data'
-import type { Lens, Measure, Scale, Series } from './model'
+import type { View } from 'vega'
+import type { Citation, Lens, Measure, Scale, Series } from './model'
 import {
-  LENS_INFO, LENSES, LEVEL_NAMES, MEASURE_NAMES, display, factor, isTypeLens, labelTrend, listWords, lookupLensNames, money, pathName, rowTrendSeries,
-  scaleWords, trendSeries, unitFor,
+  LENS_INFO, LENSES, LEVEL_NAMES, MEASURE_NAMES, display, factor, isTypeLens, labelTrend, listWords, lookupLensNames, money, pathName, retrieved,
+  rowTrendSeries, scaleWords, trendSeries, unitFor,
 } from './model'
-import { Lines, SERIES } from './Chart'
+import { Lines, SaveChart, SERIES } from './Chart'
+import { CiteLine, download } from './Dialogs'
 import { unitWords } from './Panel'
 
 interface Props {
@@ -21,6 +23,72 @@ interface Props {
   scale: Scale
   chart: boolean
   onLens: (lens: Lens) => void
+  groupings: string      // "Groupings as of …", or '' when none are used
+  fileName: string       // without the extension
+  onCite: (c: Citation) => void
+}
+
+/** What a trend's footer needs: the table as shown, in dollars (not rounded to the unit), and how to name it. */
+interface Foot {
+  c: Common
+  title: string
+  sub: string            // the sentences under the title
+  head: string           // the first column's heading
+  rows: Series[]
+  total?: Series
+  view?: View | null     // the chart, when one is shown
+  groupings: string
+  fileName: string
+  onCite: (c: Citation) => void
+}
+
+/** "revision 3 (2019 to 2025) and revision 4 (2026)": the published revision of each year's figures. */
+function revisions(c: Common): string {
+  const runs: { rev: string; years: number[] }[] = []
+  for (const y of c.years) {
+    const rev = String(c.revision[String(y)] ?? '')
+    const last = runs[runs.length - 1]
+    if (last && last.rev === rev) last.years.push(y)
+    else runs.push({ rev, years: [y] })
+  }
+  const yrs = (ys: number[]) => (ys.length > 1 ? `${ys[0]} to ${ys[ys.length - 1]}` : String(ys[0]))
+  if (runs.length === 1) return `revision ${runs[0].rev}`
+  return listWords(runs.map(r => `revision ${r.rev} (${yrs(r.years)})`))
+}
+
+function trendCitation(f: Foot): Citation {
+  return {
+    text: `Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statements of the City of Toronto's approved operating budgets, ${span(f.c)}, ${revisions(f.c)}. ` +
+      `${f.title}. ${f.sub} Statement base: ${f.c.statement_base}.${f.groupings ? ` ${f.groupings}.` : ''}`,
+    url: location.href,
+    after: retrieved(),
+  }
+}
+
+/** Download the table (years as columns, with the same comment line as the other downloads), Save the chart, Cite. */
+function TrendFoot(f: Foot) {
+  const csv = () => {
+    const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
+    const line = (s: Series) => [q(s.name), ...s.values.map(v => (v === null ? '' : v.toFixed(2)))].join(',')
+    return [
+      q(`# ${f.title}. ${f.sub} Source: Budgetpedia Toronto, from City of Toronto budgets.${f.groupings ? ` ${f.groupings}.` : ''} ${location.href}`),
+      [q(f.head), ...f.c.years].join(','),
+      ...f.rows.map(line),
+      ...(f.total ? [line(f.total)] : []),
+    ].join('\n') + '\n'
+  }
+  const citation = trendCitation(f)
+  return (
+    <>
+      <div className="pfoot">
+        <span />
+        <button onClick={() => download(`${f.fileName}-table.csv`, csv())}>Download the table</button>
+        {f.view !== undefined && <SaveChart view={f.view} fileName={`${f.fileName}-chart`} />}
+        <button onClick={() => f.onCite(citation)}>Cite</button>
+      </div>
+      <CiteLine c={citation} />
+    </>
+  )
 }
 
 /** All the years, after the filter, or null while they load. */
@@ -39,10 +107,12 @@ function useYears(c: Common, filter: string, needed: boolean): YearData[] | null
 
 const span = (c: Common) => `${c.years[0]} to ${c.years[c.years.length - 1]}`
 
-export function Trend({ c, lens, path, measure, filter, rootName, scale, chart, onLens }: Props) {
+export function Trend({ c, lens, path, measure, filter, rootName, scale, chart, onLens, groupings, fileName, onCite }: Props) {
   const info = LENS_INFO[lens]
   const byLookup = !!info?.lookups
   const ds = useYears(c, filter, byLookup || !!filter || path.length > 2)
+  const [view, setView] = useState<View | null>(null)
+  const foot = { c, groupings, fileName, onCite }
   if (!byLookup && !isTypeLens(lens) && path.length > 0) {
     const others = LENSES.filter(l => l.id !== lens)
     return (
@@ -59,7 +129,7 @@ export function Trend({ c, lens, path, measure, filter, rootName, scale, chart, 
   if (ds === 'failed') return <p className="loading">Could not load the years.</p>
   if (byLookup) {
     if (!ds) return <p className="loading">Loading {span(c)}…</p>
-    return <LensTrend c={c} ds={ds} lens={lens} path={path} measure={measure} rootName={rootName} scale={scale} chart={chart} />
+    return <LensTrend c={c} ds={ds} lens={lens} path={path} measure={measure} rootName={rootName} scale={scale} chart={chart} foot={foot} />
   }
   if (filter && !ds) return <p className="loading">Loading {span(c)}…</p>
   const { series, reason } = filter && ds
@@ -81,13 +151,14 @@ export function Trend({ c, lens, path, measure, filter, rootName, scale, chart, 
         <p className="sub">Approved budgets, {words}.{surplus}</p>
       </div>}
       {reason && <p className="reason">{reason}</p>}
-      {reason && path.length > 2 && ds && <ByLabel c={c} ds={ds} lens={lens} path={path} measure="expenses" scale={scale} />}
+      {reason && path.length > 2 && ds && <ByLabel c={c} ds={ds} lens={lens} path={path} measure="expenses" scale={scale} title={title} foot={foot} />}
       {!reason && chart && (
         <Lines
           title={title}
           subtitle={[`Approved budgets, ${words}.${surplus}`, `Source: Budgetpedia Toronto, from City of Toronto budgets.`]}
           lines={scaled.map(s => ({ name: s.name, values: s.values.map((v, i) => ({ year: c.years[i], value: v === null ? null : v / unit.div, text: v === null ? '–' : money(v, unit) })) }))}
           unit={unitWords(unit)}
+          onView={setView}
         />
       )}
       {!reason && !chart && (
@@ -110,6 +181,7 @@ export function Trend({ c, lens, path, measure, filter, rootName, scale, chart, 
           })}
         </ul>
       )}
+      {!reason && <TrendFoot {...foot} title={title} sub={`Approved budgets, ${words}.${surplus}`} head="" rows={scaled} view={chart ? view : undefined} />}
     </section>
   )
 }
@@ -119,9 +191,12 @@ export function Trend({ c, lens, path, measure, filter, rootName, scale, chart, 
  * Charts go down to the second level (the areas); below it, and with more lines than colours, a table.
  * As published, each year is under its own placement; restated, under the last year's placement of each code.
  */
-function LensTrend({ c, ds, lens, path, measure, rootName, scale, chart }: {
-  c: Common; ds: YearData[]; lens: Lens; path: string[]; measure: Measure; rootName: string; scale: Scale; chart: boolean
+type FootBase = Pick<Foot, 'c' | 'groupings' | 'fileName' | 'onCite'>
+
+function LensTrend({ c, ds, lens, path, measure, rootName, scale, chart, foot }: {
+  c: Common; ds: YearData[]; lens: Lens; path: string[]; measure: Measure; rootName: string; scale: Scale; chart: boolean; foot: FootBase
 }) {
+  const [view, setView] = useState<View | null>(null)
   const info = LENS_INFO[lens], R = info.restatedOf ? info.def.restated : undefined
   const { level, total, parts } = labelTrend(ds, lens, path, measure)
   const sc = (s: Series) => ({ name: s.name, values: s.values.map((v, i) => (v === null ? null : v * factor(c, c.years[i], scale))) })
@@ -153,6 +228,7 @@ function LensTrend({ c, ds, lens, path, measure, rootName, scale, chart }: {
           subtitle={[sub, 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
           lines={rows.map(s => ({ name: display(col, s.name), values: s.values.map((v, i) => ({ year: c.years[i], value: v === null ? null : v / unit.div, text: cell(v) })) }))}
           unit={unitWords(unit)}
+          onView={setView}
         />
       )}
       {!charted && (
@@ -191,6 +267,9 @@ function LensTrend({ c, ds, lens, path, measure, rootName, scale, chart }: {
           <li>Each year is grouped as that year's summary tables of net expenditures group it, with a few placements of our own, marked * in the tree.</li>
         )}
       </ul>
+      <TrendFoot {...foot} title={title} sub={sub} head={level ? cap(levelName) : ''}
+        rows={level ? rows.map(r => ({ ...r, name: display(col, r.name) })) : []} total={{ ...sum, name: 'Total' }}
+        view={charted ? view : undefined} />
     </section>
   )
 }
@@ -199,7 +278,9 @@ function LensTrend({ c, ds, lens, path, measure, rootName, scale, chart }: {
  * Below the statement's lines there is no chart: the City's categories change between years.
  * The table shows what each year's detailed budget has under the same labels, and a dash where a label is missing.
  */
-function ByLabel({ c, ds, lens, path, measure, scale }: { c: Common; ds: YearData[]; lens: Lens; path: string[]; measure: Measure; scale: Scale }) {
+function ByLabel({ c, ds, lens, path, measure, scale, title, foot }: {
+  c: Common; ds: YearData[]; lens: Lens; path: string[]; measure: Measure; scale: Scale; title: string; foot: FootBase
+}) {
   const { level, total, parts } = labelTrend(ds, lens, path, measure)
   const scaled = (s: Series) => ({ name: s.name, values: s.values.map((v, i) => (v === null ? null : v * factor(c, c.years[i], scale))) })
   const sum = scaled(total), rows = parts.map(scaled)
@@ -226,6 +307,9 @@ function ByLabel({ c, ds, lens, path, measure, scale }: { c: Common; ds: YearDat
           </tfoot>
         </table>
       </div>
+      <TrendFoot {...foot} title={title} head={level ? cap(LEVEL_NAMES[level] ?? level) : ''}
+        sub={`Approved budgets, ${scaleWords(c, scale)}. As each year's detailed budget labels it; a blank means the label isn't in that year's budget.`}
+        rows={rows.map(r => ({ ...r, name: display(col, r.name) }))} total={{ ...sum, name: display(col, sum.name) }} />
     </>
   )
 }

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Col, YearData } from './data'
 import { label, published } from './data'
-import type { Selected } from './model'
+import type { Citation, Selected } from './model'
+import { citationString } from './model'
 
 function Dialog({ title, onClose, children, wide }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -93,10 +94,11 @@ export function RowsDialog({ d, s, name, fileName, onClose }: { d: YearData; s: 
   )
 }
 
-export function CiteDialog({ text, onClose }: { text: string; onClose: () => void }) {
+export function CiteDialog({ c, title = 'Cite this figure', onClose }: { c: Citation; title?: string; onClose: () => void }) {
   const [copied, setCopied] = useState(false)
+  const text = citationString(c)
   return (
-    <Dialog title="Cite this figure" onClose={onClose}>
+    <Dialog title={title} onClose={onClose}>
       <p className="cite">{text}</p>
       <p>
         <button onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true))}>{copied ? 'Copied' : 'Copy'}</button>
@@ -104,4 +106,9 @@ export function CiteDialog({ text, onClose }: { text: string; onClose: () => voi
       <p className="soft">The link opens the dashboard on this same view. The revision number names the published version of the year's figures; earlier revisions stay public.</p>
     </Dialog>
   )
+}
+
+/** The citation as printed (Save as PDF), with the address as a live link. Hidden on screen. */
+export function CiteLine({ c }: { c: Citation }) {
+  return <p className="printonly pcite"><strong>Cite as:</strong> {c.text} <a href={c.url}>{c.url}</a>{c.after}</p>
 }

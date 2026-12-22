@@ -17,6 +17,7 @@
   {
    "id": "structure",
    "label": "By program",
+   "in_sentence": "program",
    "levels": [
     {
      "column": "program",
@@ -44,6 +45,7 @@
   {
    "id": "inputs",
    "label": "By inputs",
+   "in_sentence": "inputs",
    "levels": [
     {
      "column": "type",
@@ -76,6 +78,7 @@
   {
    "id": "organization",
    "label": "By org units",
+   "in_sentence": "org units",
    "levels": [
     {
      "column": "org_group",

@@ -2,6 +2,8 @@
 :root {
   --ink: #1c2733; --soft: #55636f; --line: #d5dce2; --link: #1f5a94; --band: #2f5f8f; --bg: #fff;
   --tint: #eef3f8; --pick: #dce8f4; --focus: #e0a100;
+  /* The height the layout is built for. Phones get a fixed desktop size (see index.html), so no height there depends on the screen. */
+  --screen-h: 100vh;
   color-scheme: light;
   font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
@@ -21,8 +23,9 @@ h3 { font-size: .95rem; margin: 1.25rem 0 .25rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .loading { padding: 2rem; color: var(--soft); }
 
-/* Phones scroll sideways: the dashboard needs a desk-sized screen. */
-.app { min-width: 1100px; min-height: 100vh; display: flex; flex-direction: column; }
+/* Phones get a fixed desktop size, about 1,000 × 700 px, and scroll around it and zoom (index.html). */
+html.fixed { --screen-h: 700px; }
+.app { min-width: 1000px; min-height: var(--screen-h); display: flex; flex-direction: column; }
 
 header.top { background: var(--band); color: #fff; display: flex; align-items: flex-end; gap: 2rem; padding: .6rem 1.25rem 0; }
 header.top .brand { font-weight: 650; font-size: 1.15rem; padding-bottom: .55rem; }
@@ -45,12 +48,14 @@ header.top .brand a { color: #fff; text-decoration: none; }
 .seg button:disabled { color: #aab4bd; background: #f6f8fa; }
 
 .work { flex: 1; display: grid; min-height: 0; }
-.left { border-right: 1px solid var(--line); overflow: auto; max-height: calc(100vh - 6.5rem); position: sticky; top: 0; }
+.left { border-right: 1px solid var(--line); overflow: auto; max-height: calc(var(--screen-h) - 6.5rem); position: sticky; top: 0; }
 .lhead { position: sticky; top: 0; background: #fff; padding: .6rem .75rem .5rem; border-bottom: 1px solid var(--line); z-index: 1; }
 .lhead .for { margin: .5rem 0 0; font-size: .85rem; color: var(--soft); }
 .splitter { cursor: col-resize; background: transparent; position: relative; touch-action: none; }
 .splitter::after { content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: transparent; }
 .splitter:hover::after, .splitter:focus-visible::after { background: var(--band); }
+.splitter.rows { cursor: row-resize; height: 10px; }
+.splitter.rows::after { top: 4px; bottom: auto; left: 0; right: 0; width: auto; height: 2px; }
 .right { padding: .75rem 1.25rem 2rem; min-width: 0; }
 
 .tree { padding: .3rem 0 1rem; font-size: .9rem; }
@@ -112,7 +117,7 @@ dialog::backdrop { background: rgba(28, 39, 51, .35); }
 .dhead { display: flex; justify-content: space-between; align-items: center; padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
 .dhead h2 { margin: 0; }
 .dbody { padding: .75rem 1rem 1rem; font-size: .9rem; }
-.rowscroll { overflow: auto; max-height: 60vh; border: 1px solid var(--line); border-radius: 6px; }
+.rowscroll { overflow: auto; max-height: calc(var(--screen-h) * .6); border: 1px solid var(--line); border-radius: 6px; }
 table.rows { border-collapse: collapse; font-size: .8rem; }
 .rows th, .rows td { padding: .25rem .5rem; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
 .rows thead th { position: sticky; top: 0; background: #f6f8fa; }
@@ -130,3 +135,78 @@ table.rows { border-collapse: collapse; font-size: .8rem; }
 .fnote { border-left: 3px solid var(--band); padding: .4rem .8rem; margin-bottom: 1rem; font-size: .9rem; line-height: 1.45; }
 .fnote p { margin: 0 0 .3rem; }
 .fnote summary { cursor: pointer; color: var(--soft); font-size: .85rem; }
+
+/* Header buttons: Copy link to this view, Save as PDF, About (cbrief-038) */
+.hbtns { margin-left: auto; display: flex; gap: .5rem; align-self: center; padding-bottom: .5rem; }
+.hbtns button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; padding: .2rem .7rem; font-size: .88rem; }
+.hbtns button:hover { background: rgba(255,255,255,.14); }
+
+/* Compare: panel A pale yellow, panel B pale blue. Only the frame and heading are tinted; the figures stay on white.
+   The list on the left takes the colour of the panel it selects for. Text on every tint is at least 4.5:1. */
+.tint-a { --tbg: #fff9e0; --thover: #fbefc0; --tpick: #f5e19a; --tedge: #b08600; --ttag: #7a5a00; --tline: #eadc9f; }
+.tint-b { --tbg: #eef5fd; --thover: #dfeaf7; --tpick: #cddff3; --tedge: #2f5f8f; --ttag: #2f5f8f; --tline: #bcd2ea; }
+.panel.tinted { background: var(--tbg); border-color: var(--tline); }
+.panel.tinted .phead .tag { background: var(--ttag); }
+.pair .panel.tinted.active { border-color: var(--tedge); box-shadow: 0 0 0 2px var(--tedge); }
+.panel.tinted .pbody { background: #fff; border: 1px solid var(--tline); border-radius: 6px; padding: .6rem .75rem; }
+.left.tinted, .left.tinted .lhead { background: var(--tbg); }
+.left.tinted .lhead { border-bottom-color: var(--tline); }
+.left.tinted .node .pick:hover { background: var(--thover); }
+.left.tinted .node.on .pick { background: var(--tpick); }
+.left.tinted .lhead .for strong { background: var(--ttag); color: #fff; border-radius: 3px; padding: 0 .35rem; }
+
+/* Compare: the two panels have a height set by the divider below them, and scroll inside themselves. */
+.cmp { display: flex; flex-direction: column; }
+.cmp .pair { align-items: stretch; min-height: 0; }
+.cmp .pair .panel { margin-bottom: 0; display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+.cmp .pair .phead, .cmp .pair .ptitle, .cmp .pair .pfoot { flex: none; }
+.cmp .pair .pbody { flex: 1; min-height: 0; overflow: auto; }
+.cmp .pair .pfoot { margin-top: .5rem; }
+.cmp > .metrics, .cmp > section { margin-top: .25rem; }
+
+/* "Save the chart": a small menu */
+details.menu { position: relative; }
+details.menu summary { list-style: none; cursor: pointer; border: 1px solid var(--line); background: #fff; border-radius: 5px; padding: .2rem .65rem; }
+details.menu summary::-webkit-details-marker { display: none; }
+details.menu summary:hover { background: var(--tint); }
+details.menu [role="menu"] { position: absolute; right: 0; bottom: calc(100% + 4px); z-index: 5; background: #fff; border: 1px solid var(--line); border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(28,39,51,.15); display: flex; flex-direction: column; min-width: 12rem; padding: .25rem; }
+details.menu [role="menu"] button { border: 0; text-align: left; padding: .35rem .6rem; border-radius: 4px; }
+
+/* The About drawer, from the right */
+dialog.drawer { margin: 0 0 0 auto; height: 100%; max-height: none; width: min(36rem, 92vw); max-width: none; border: 0; border-left: 1px solid var(--line); border-radius: 0; }
+dialog.drawer .dhead { position: sticky; top: 0; background: #fff; }
+.about { font-size: .92rem; line-height: 1.55; }
+.about h3:first-child { margin-top: .25rem; }
+.about ul { padding-left: 1.2rem; }
+.about li { margin: .35rem 0; }
+
+/* Shown only when printed (Save as PDF) */
+.printonly { display: none; }
+
+@media print {
+  @page { margin: 14mm 12mm; }
+  :root { --screen-h: auto; font-size: 13px; }
+  .app { min-width: 0; min-height: 0; display: block; }
+  header.top, .controls, aside.left, .splitter, .rhead, .pfoot, .vega details, dialog { display: none !important; }
+  .printonly { display: block; }
+  .printhead { margin-bottom: 1rem; border-bottom: 1px solid var(--line); padding-bottom: .5rem; }
+  .printhead p { margin: .15rem 0; }
+  .printhead .ptop { font-size: 1.05rem; }
+  .pcite { font-size: .82rem; color: var(--ink); margin: .6rem 0 0; overflow-wrap: anywhere; }
+
+  /* Everything at full length: no inner scrolling, no fixed heights. Compare prints A, then B, then the measurements. */
+  .work, .pair, .cmp { display: block !important; height: auto !important; }
+  .right { padding: 0; }
+  .panel, .cmp .pair .panel { height: auto; overflow: visible; display: block; margin: 0 0 1rem; box-shadow: none !important; }
+  .pbody, .cmp .pair .pbody, .hscroll, .rowscroll { overflow: visible !important; max-height: none !important; }
+
+  /* Tables: header rows repeat on each page, rows don't break, wide tables wrap to the page */
+  table.fig { width: 100%; table-layout: auto; font-size: .85rem; }
+  thead { display: table-header-group; }
+  tfoot { display: table-row-group; }
+  tr, .vega, .ptitle, .phead { break-inside: avoid; }
+  .fig th { white-space: normal; overflow-wrap: anywhere; }
+  .vega svg { max-width: 100%; height: auto; }
+  a { color: var(--link); }
+}

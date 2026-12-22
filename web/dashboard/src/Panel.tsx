@@ -1,10 +1,12 @@
 // A panel on the right: the selection broken down by the right lens.
 // Clicking a row drills down; the trail steps back.
 
-import type { Breakdown, Step } from './model'
+import { useState } from 'react'
+import type { View } from 'vega'
+import type { Breakdown, Citation, Step } from './model'
 import { display, LEVEL_NAMES, money, NO_SHARES, pct, unitFor } from './model'
-import { Bars } from './Chart'
-import { download } from './Dialogs'
+import { Bars, SaveChart } from './Chart'
+import { CiteLine, download } from './Dialogs'
 
 export type Unit = ReturnType<typeof unitFor>
 export const unitWords = (u: Unit) => (u.suffix === 'M' ? 'Millions of dollars' : u.suffix === 'K' ? 'Thousands of dollars' : 'Dollars')
@@ -32,11 +34,15 @@ interface Props {
   onActivate?: () => void
   notes: { mark: boolean; ours: boolean; text: string }[]
   groupings: string
-  fileName: string
+  fileName: string      // without the extension: "-table.csv" or "-chart.png" is added
+  citation: Citation | null
+  /** Compare mode: the panel's colour, "a" (pale yellow) or "b" (pale blue). The frame and heading take it; the figures stay white. */
+  tint?: 'a' | 'b'
 }
 
 export function Panel(p: Props) {
   const { bd, factor, unit } = p
+  const [view, setView] = useState<View | null>(null)
   const level = bd.level
   const groups = bd.groups.map(g => ({ ...g, scaled: g.amount * factor }))
   const total = bd.total * factor
@@ -58,7 +64,7 @@ export function Panel(p: Props) {
   }
 
   return (
-    <section className={'panel' + (p.active ? ' active' : '')} onClick={p.onActivate} aria-label={p.tag ? `Panel ${p.tag}` : 'Analysis'}>
+    <section className={'panel' + (p.active ? ' active' : '') + (p.tint ? ` tinted tint-${p.tint}` : '')} onClick={p.onActivate} aria-label={p.tag ? `Panel ${p.tag}` : 'Analysis'}>
       <div className="phead">
         {p.tag && <span className="tag" title={p.active ? 'The outliner selects for this panel' : 'Click to select for this panel'}>{p.tag}</span>}
         <label className="year">
@@ -78,6 +84,7 @@ export function Panel(p: Props) {
         <h2>{p.measureName}: <span className="big">{money(total, unit)}</span></h2>
         <p className="sub">{p.year} approved budget, {p.scaleText}.{level ? ` By ${levelName}; click a row to look inside it.` : ''}</p>
       </div>
+      <div className="pbody">
       {p.notes.length > 0 && (
         <ul className="pnotes small">
           {p.notes.map(n => <li key={n.text}>{n.mark ? '* ' : ''}{n.ours ? 'Our placement. ' : ''}{n.text}</li>)}
@@ -108,14 +115,18 @@ export function Panel(p: Props) {
           domain={p.domain}
           unit={unitWords(unit)}
           onPick={v => p.onDrill({ col: level, value: v })}
+          onView={setView}
         />
       )}
+      </div>
       <div className="pfoot">
         <span className="soft">{bd.rows.idx.length.toLocaleString('en-CA')} rows</span>
         <button onClick={e => { e.stopPropagation(); p.onRows() }}>See the rows</button>
-        {level && <button onClick={e => { e.stopPropagation(); download(p.fileName, tableCsv()) }}>Download the table</button>}
+        {level && <button onClick={e => { e.stopPropagation(); download(`${p.fileName}-table.csv`, tableCsv()) }}>Download the table</button>}
+        {level && p.chart && <SaveChart view={view} fileName={`${p.fileName}-chart`} />}
         {bd.rows.idx.length > 0 && <button onClick={e => { e.stopPropagation(); p.onCite() }}>Cite</button>}
       </div>
+      {p.citation && <CiteLine c={p.citation} />}
     </section>
   )
 }

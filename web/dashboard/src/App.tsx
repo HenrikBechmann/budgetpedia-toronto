@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react'
 import type { Common, YearData } from './data'
 import { filtered, loadCommon, loadYear } from './data'
-import type { Lens, Measure, Mode, Step } from './model'
+import type { Citation, Lens, Measure, Mode, Step } from './model'
 import {
-  breakdown, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, groupingsAsOf, keepDrill,
+  retrieved, today, breakdown, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, groupingsAsOf, keepDrill,
   isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, otherLens, pathName, placementNotes,
   registerLenses, scaleWords, select, sharesShown, unitFor,
 } from './model'
@@ -15,9 +15,11 @@ import { Metrics } from './Metrics'
 import { Trend } from './Trend'
 import { Splitter } from './Splitter'
 import { CiteDialog, RowsDialog } from './Dialogs'
+import { About } from './About'
 
 const LAYOUT_KEY = 'budgetpedia-dashboard-layout'
-const LAYOUT_DEFAULT = { left: 340, split: 0.5 }
+/** left: the selection's width; split: panel A's share of the width; pairH: the compare panels' height, above the measurements. */
+const LAYOUT_DEFAULT = { left: 340, split: 0.5, pairH: 480 }
 
 function useLayout() {
   const [layout, set] = useState(() => {
@@ -38,8 +40,9 @@ export default function App() {
   const [state, setState] = useState<State | null>(null)
   const [data, setData] = useState<Record<number, YearData>>({})
   const [error, setError] = useState('')
-  const [dialog, setDialog] = useState<{ kind: 'rows' | 'cite'; side: Which } | null>(null)
+  const [dialog, setDialog] = useState<{ kind: 'rows'; side: Which } | { kind: 'cite'; c: Citation; title?: string } | null>(null)
   const [layout, setLayout] = useLayout()
+  const [about, setAbout] = useState(false)
 
   useEffect(() => {
     loadCommon().then(common => {
@@ -62,8 +65,10 @@ export default function App() {
     }
   }, [needed.join()])
 
-  if (error) return <div className="app"><Header /><p className="loading">{error}. Try reloading the page.</p></div>
-  if (!c || !state) return <div className="app"><Header /><p className="loading">Loading…</p></div>
+  const header = <Header onAbout={() => setAbout(true)} />
+  const drawer = about && <About onClose={() => setAbout(false)} />
+  if (error) return <div className="app">{header}<p className="loading">{error}. Try reloading the page.</p>{drawer}</div>
+  if (!c || !state) return <div className="app">{header}<p className="loading">Loading…</p>{drawer}</div>
 
   const go = (next: State) => {
     history.pushState(null, '', location.pathname + toQuery(next))
@@ -155,19 +160,22 @@ export default function App() {
   // Lenses that look programs up, and filters, are our groupings: the citation and downloads say which version
   const usesGroupings = !!s.filter || !!LENS_INFO[L]?.lookups || !!LENS_INFO[s.rlens]?.lookups
   const groupings = usesGroupings ? groupingsAsOf(c) : ''
-  const fileBase = (side: Side, extra: string[] = []) => {
+  const fileBase = (side: Side, extra: string[] = [], years = String(side.year)) => {
     const slug = [pathName(L, side.path), ...extra].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
-    return `budgetpedia-toronto-${side.year}${filterSlug(s.filter)}${side.path.length || extra.length ? '-' + slug : ''}`
+    return `budgetpedia-toronto-${years}${filterSlug(s.filter)}${side.path.length || extra.length ? '-' + slug : ''}`
   }
-  const citeText = (w: Which) => {
+  const citation = (w: Which): Citation | null => {
     const x = figs.find(f => f.w === w)
-    if (!x) return ''
+    if (!x || !x.bd.rows.idx.length) return null
     const trail = x.side.drill.map(st => display(st.col, st.value)).join(' › ')
     const rev = c.revision[String(x.side.year)]
-    const when = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
-    return `Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statement of the City of Toronto's ${x.side.year} approved operating budget, revision ${rev}. ` +
-      `${MEASURE_NAMES[x.m]}, ${selectionName(x.side)}${trail ? ' › ' + trail : ''}: ${money(x.bd.total * x.f, unitFor(x.bd.total * x.f))}, ${scaleWords(c, scale)}. ` +
-      `Statement base: ${c.statement_base}.${groupings ? ` ${groupings}.` : ''} ${location.href} (retrieved ${when}).`
+    return {
+      text: `Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statement of the City of Toronto's ${x.side.year} approved operating budget, revision ${rev}. ` +
+        `${MEASURE_NAMES[x.m]}, ${selectionName(x.side)}${trail ? ' › ' + trail : ''}: ${money(x.bd.total * x.f, unitFor(x.bd.total * x.f))}, ${scaleWords(c, scale)}. ` +
+        `Statement base: ${c.statement_base}.${groupings ? ` ${groupings}.` : ''}`,
+      url: location.href,
+      after: retrieved(),
+    }
   }
   document.title = `${selectionName(s.a)} · Dashboard · Budgetpedia Toronto`
 
@@ -183,10 +191,12 @@ export default function App() {
       trail={x.side.drill} onTrail={n => actions.trail(x.w, n)}
       bd={x.bd} factor={x.f} unit={unit} chart={s.chart} domain={domain} shares={sharesShown(x.m)}
       notes={x.notes} groupings={groupings}
-      fileName={`${fileBase(x.side, x.side.drill.map(st => st.value))}-table.csv`}
+      fileName={fileBase(x.side, x.side.drill.map(st => st.value))}
+      citation={citation(x.w)}
+      tint={s.mode === 'compare' ? x.w : undefined}
       onDrill={st => actions.drill(x.w, st)}
       onRows={() => setDialog({ kind: 'rows', side: x.w })}
-      onCite={() => setDialog({ kind: 'cite', side: x.w })}
+      onCite={() => { const ct = citation(x.w); if (ct) setDialog({ kind: 'cite', c: ct }) }}
     />
   )
 
@@ -224,12 +234,29 @@ export default function App() {
     )
   }
 
-  const dlg = dialog && figs.find(f => f.w === dialog.side)
+  const dlg = dialog?.kind === 'rows' ? figs.find(f => f.w === dialog.side) : undefined
   const fv = filterValue(c, s.filter)
+  const span = `${c.years[0]} to ${c.years[c.years.length - 1]}`
+
+  // Printed (Save as PDF) in place of the settings bar and the selection, which aren't printed
+  const by = (l: Lens) => LENS_INFO[l]?.sentence ?? l
+  const printed = [
+    s.mode === 'trend' ? `Trend, ${span}, ${scaleWords(c, scale)}.` : `${MEASURE_NAMES[s.measure]}, ${scaleWords(c, scale)}.`,
+    `Programs: ${fname || 'all'}.`,
+    s.mode === 'compare'
+      ? `Selected by ${by(L)}: A, ${s.a.year}, ${selectionName(s.a)}; B, ${s.b.year}, ${selectionName(s.b)}. Broken down by ${by(s.rlens)}.`
+      : s.mode === 'trend' ? `Selected by ${by(L)}: ${selectionName(s.a)}.` : `Selected by ${by(L)}: ${selectionName(s.a)}. Broken down by ${by(s.rlens)}.`,
+  ].join(' ')
+  const tintLeft = s.mode === 'compare' ? ` tinted tint-${active}` : ''
 
   return (
     <div className="app">
-      <Header />
+      {header}
+      <div className="printonly printhead">
+        <p className="ptop"><strong>Budgetpedia Toronto</strong> · Dashboard · {today()}</p>
+        <p>{printed}</p>
+        <p className="small">This view: <a href={location.href}>{location.href}</a></p>
+      </div>
       <div className="controls" role="toolbar" aria-label="Settings">
         <Seg label="View" value={s.mode} onChange={actions.mode} options={[['single', 'One panel'], ['compare', 'Compare A and B'], ['trend', 'Trend']]} />
         <label className="ctl">
@@ -260,7 +287,7 @@ export default function App() {
       </div>
 
       <div className="work" style={{ gridTemplateColumns: `${layout.left}px 8px minmax(0, 1fr)` }}>
-        <aside className="left">
+        <aside className={'left' + tintLeft}>
           <div className="lhead">
             <Seg label="Select" value={s.lens} onChange={actions.lens} options={LENSES.map(l => [l.id, l.label])} />
             {s.mode === 'trend' && LENS_INFO[s.lens]?.restated && (
@@ -285,7 +312,8 @@ export default function App() {
           )}
           {s.mode === 'trend' && (
             <Trend c={c} lens={L} path={s.a.path} measure={s.measure} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
-              onLens={actions.lens} />
+              onLens={actions.lens} groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
+              onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
           )}
           {s.mode !== 'trend' && (
             <>
@@ -298,15 +326,17 @@ export default function App() {
               {!ready && <p className="loading">Loading…</p>}
               {ready && s.mode === 'single' && panelFor(figs[0])}
               {ready && s.mode === 'compare' && (
-                <>
-                  <div className="pair" style={{ gridTemplateColumns: `minmax(0, ${layout.split}fr) 8px minmax(0, ${1 - layout.split}fr)` }}>
+                <div className="cmp">
+                  <div className="pair" style={{ gridTemplateColumns: `minmax(0, ${layout.split}fr) 8px minmax(0, ${1 - layout.split}fr)`, height: layout.pairH }}>
                     {panelFor(figs[0])}
                     <Splitter label="Resize the panels" value={layout.split} min={0.25} max={0.75} dflt={LAYOUT_DEFAULT.split}
                       onChange={v => setLayout({ split: v })} measure={(x, r) => (x - r.left) / r.width} />
                     {panelFor(figs[1])}
                   </div>
+                  <Splitter axis="y" label="Resize the panels and the measurements" value={layout.pairH} min={PAIR_MIN} max={PAIR_MAX} dflt={LAYOUT_DEFAULT.pairH}
+                    onChange={v => setLayout({ pairH: v })} measure={(y, r) => y - r.top} />
                   {metrics}
-                </>
+                </div>
               )}
             </>
           )}
@@ -339,7 +369,8 @@ export default function App() {
           name={[selectionName(dlg.side), ...dlg.side.drill.map(st => display(st.col, st.value))].join(' › ') + `, ${MEASURE_NAMES[dlg.m].toLowerCase()}`}
           fileName={`${fileBase(dlg.side, dlg.side.drill.map(st => st.value))}-rows.csv`} />
       )}
-      {dlg && dialog?.kind === 'cite' && <CiteDialog text={citeText(dialog.side)} onClose={() => setDialog(null)} />}
+      {dialog?.kind === 'cite' && <CiteDialog c={dialog.c} title={dialog.title} onClose={() => setDialog(null)} />}
+      {drawer}
     </div>
   )
 }
@@ -351,8 +382,17 @@ function groupingWords(): string {
   return `Groupings by ${listWords(names)} and the filters are ours`
 }
 
-function Header() {
+/** The compare panels' height, in pixels, within which the divider below them moves. */
+const PAIR_MIN = 240, PAIR_MAX = 1200
+
+function Header({ onAbout }: { onAbout: () => void }) {
   const home = import.meta.env.DEV ? 'http://127.0.0.1:5183/' : '/'
+  const [copied, setCopied] = useState(false)
+  useEffect(() => {
+    if (!copied) return
+    const t = setTimeout(() => setCopied(false), 2000)
+    return () => clearTimeout(t)
+  }, [copied])
   return (
     <header className="top">
       <div className="brand"><a href={home}>Budgetpedia Toronto</a></div>
@@ -360,6 +400,14 @@ function Header() {
         <a href={home}>Overview</a>
         <a href="./" aria-current="page">Dashboard</a>
       </nav>
+      <div className="hbtns">
+        <button onClick={() => navigator.clipboard.writeText(location.href).then(() => setCopied(true))}
+          title="Copies this page's address, which opens the dashboard on this same view">
+          <span aria-live="polite">{copied ? 'Copied' : 'Copy link to this view'}</span>
+        </button>
+        <button onClick={() => window.print()} title="Opens the print dialog: choose Save as PDF there">Save as PDF</button>
+        <button onClick={onAbout} aria-haspopup="dialog">About</button>
+      </div>
     </header>
   )
 }

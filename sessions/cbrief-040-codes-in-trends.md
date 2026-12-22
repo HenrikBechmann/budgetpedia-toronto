@@ -200,9 +200,90 @@ Henrik's answers, through the planner: "agreed to all".
 
 ## Review
 
-_(added by a fresh session)_
+_(added by a fresh session, 2026-12-22, Opus 5.5. Reviewed at c82278c. The commit made since then, aa9e6a5, touches only the agenda. No figure changed, every code is right, the notes are as approved and their figures are right, and the built copy is current. One display problem, older than this brief, hides whole years on some trends, including the Land transfer tax and To capital lines. Fix it before the deploy (follow-up 1). Two sentences in `notes/known-data-problems.md` need fixing (2 and 3). The rest are small.)_
 
 - **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
+  - **`working/` against `output/`:** the sums of the published rows match in every year. 2019–2021 sum to zero; 2022 −$1,003,351,699.34, 2023 −$1,036,817,808.94, 2024 −$1,087,830,164.08, 2025 −$1,142,211,259.53, 2026 −$1,179,002,313.35. In 2021, `output/` leaves out 3,689 of the 20,816 rows in `working/`. All of them are the known filler rows.
+  - **The dashboard's year files:** totals by type, in millions (revenues, expenses, transfers): 2019 12,139.0, 10,447.1, 1,691.9; 2020 12,410.0, 10,588.8, 1,821.3; 2021 13,104.5, 11,151.1, 1,953.5; 2022 13,908.4, 11,900.8, 2,007.6; 2023 14,976.0, 12,852.8, 2,123.2; 2024 15,392.7, 13,753.8, 1,638.9; 2025 16,938.8, 15,121.6, 1,817.2; 2026 16,945.3, 15,696.2, 1,249.1. These are the same as in the cbrief-039 review. Rows: 19,434, 17,788, 17,133, 19,724, 20,137, 18,595, 20,562 and 18,044, also the same.
+  - **No figure changed:** I ran `export_dashboard.py` with `--out` from scratch worktrees of 4cae0f7 (the cbrief-039 review) and c82278c. The c82278c export is byte-identical to the committed `web/dashboard/public/data/` (all ten files). Against 4cae0f7, every year file is row for row identical, except for the three added columns (`service_code`, `category_code`, `sub_category_code`). No column was dropped and the metadata is the same. The worktrees were removed afterwards.
+  - **The codes:** I checked them independently against `mappings/codes.services.csv`, `codes.categories.csv` and `codes.sub-categories.csv`, matching on the exact published name and the years. Services, categories and sub-categories have 0 mismatches in all eight years. I joined categories to `output/` by source row, for the City's own Expense/Revenue. No code is blank, and no row carries a hidden code (S000, C00, SC00). Summed by each code column, every year adds up to its total; the differences are rounding, under $0.50. The journal rows carry sensible codes, such as J04 S012/C09/SC45, and J03 in 2026, C99/SC99, "(added) Dividend To City".
+  - **The activity level:** the counts of services showing it, and of services with exactly one named activity, match the Report in every year. For example, 2019 has 69 of 149 and 80; 2026 has 63 of 164 and 9.
+  - **The five new notes' figures,** recomputed from the year files and `working/`, are all right:
+    - Conservation Authority: expenses $46.3M (2019) and $4.3M (2020); revenue $42.5M; gross as published $51.4M; grant $9.5M = $4.3M + $5.2M.
+    - Engineering: S040 $12.2M to −$0.7M; S034 $9.7M to $57.0M.
+    - Environment & Energy: S042 $42.5M to $16.8M; Energy Management $33.0M to $9.2M (−$23.8M); the Facilities Maintenance activity in S028 $39.9M to $95.3M (+$55.4M).
+    - Technology Services: $29.8M, $126.8M and $10.2M on the dashboard; gross in `working/` $33.2M, $137.9M and $10.3M, which add up to $181.4M.
+    - Public Health: $103.7M, $56.2M and $2.8M (2025); $165.4M and $13.2M (2026).
+  - **The figures in `notes/known-data-problems.md`** are all right, apart from the FIFA amount (follow-up 2):
+    - Environment & Energy: $55.1M to $17.1M; Energy Management $44.77M to $9.45M; Facilities Maintenance $64.3M to $109.3M.
+    - Engineering: $21.4M and $3.2M; DG Development Review: $9.7M to $58.3M.
+    - Technology Services 2025: $77.6M, $83.1M and $39.1M.
+    - Housing: $286.3M, of which $255.5M is Other Expenditures, then $2.9M.
+    - Internal charges: City Manager Services $8.7M to $74.1M; Police $56.3M, EMS $7.9M, Fire $3.7M, four others $6.3M; the other programs net +$1.5M; Shelter $18.4M to $8.3M.
+  - **PDF citations** checked against the pages:
+    - CMS budget note p.17 ("Inter-Divisional Charges … 74,132 63,972");
+    - 2025 book p.145 (the quote, with $21.4M);
+    - 2026 book p.135 ($62.1M, $79.7M, $39.6M, $181.4M);
+    - 2026 book p.165 (Engineering Transit Review and Acceptance, $3.2M);
+    - 2026 book p.232 (Substance Use & Harm Reduction, $13.2M, with the Smoke-Free Ontario Act enforcement; the Community Health and Well-being description).
+- **Dropped rows, double counting, unexplained jumps:** No rows were dropped and nothing was double counted. The counts and sums match at every step, and the new code columns add no rows. Four of the five service changes in the new section of `notes/known-data-problems.md` now have a trend note. **One doesn't:** Housing Development and Revitalization, $286.3M in 2024 and $2.9M in 2025. The trend shows the drop with no explanation. It's below the 1% line for the surplus, but readers will see it (follow-up 9). The display problem in follow-up 1 makes some years look empty. The figures behind it are right.
 - **Mappings applied as approved:**
-- **Problems and follow-ups:**
+  - `mappings/trend-notes.csv`: all 19 rows are approved, in both `status` and `kind_status`.
+    - pbrief-014's nine notes are word for word. `internal-charges-2020` differs only by the sentence Henrik approved: "But a program's costs in 2019 aren't comparable with later years."
+    - Each note's codes match pbrief-014's lists. Notes 3, 4 and 6 are filed as `-codes` rows, as the brief said. pbrief-014's approval had put note 4 under `water-waste-capital-2022`, but the later brief, which Henrik approved, files it separately.
+    - The existing statement notes are unchanged, apart from the new `codes` column and the codes added to `internal-charges-2020`.
+    - A `-codes` note is dropped where its statement note shows (`codeNotes()` in `Trend.tsx`), so note 4's $349.5M never sits on the To capital line beside its statement note.
+    - The five new notes are word for word as approved.
+  - `mappings/program-scope-changes.csv`: the two new rows (Emergency Management P40 to P33; Strategic Partnership P43 to P10; both 2020) have their reasons and sources.
+- **About text:**
+  - "Names change" is word for word item 6.
+  - The citations line, the retitled estimates bullet, the By program activity sentence and the special levies sentence are as the Report gives them.
+  - Every figure was checked against `output/2026.statement.csv` (surplus $1,249,120,858.94) and the year pages:
+    - $458.8M and 42% (2026 page);
+    - $190.2M;
+    - $45.4M (2019 page, book p.109);
+    - $76.9M (2020 page, book p.199);
+    - $1,519.0M and $1,578.3M (2021);
+    - $1,399.1M and $850.3M (2022);
+    - $932.8M and $109.9M (2023).
+  - The drawer has no "spend". The footer reads "Dashboard 1.0 · built December 22, 2026, from commit 8b45c58."
+- **Code and checks:**
+  - `npx tsc --noEmit` on both configs: 0 errors. `npx oxlint src`: 15 warnings, as before.
+  - A fresh `vite build` into a scratch folder differs from `web/public/dashboard/` only in the commit string (aa9e6a5 against 8b45c58), and so in the asset names. The built copy is current with the source.
+- **Click-through** (headless Chromium on `vite preview` of the build, port 4319, with the planner's OK; both closed by process id afterwards; 8080 and 5182 untouched; swap steady at 1.64 GB; no script errors):
+  - **Across renames:** Customer Experience by service shows CX Service Delivery "Published as 311 Service Delivery (2019 to 2023)" as one line. So do Engineering Transit Review & Acceptance ("Published as Engineering Review & Acceptance (2019 to 2024)"), Business Technology Solutions and Infectious Diseases Prevention & Control. The City's total by program has one line per program across its renames.
+  - **The new notes** show where they belong: Engineering (on the program and the service), the Conservation Authority (on its program, and on the City's total, as the approved rule gives), Technology Services and Public Health.
+    - Technology Services' 2019–2025 services end in 2025, and its 2026 services start new lines, as the note says.
+    - The Conservation Authority opens straight at its commitment items (one service, no named activity), with $46.29M and then $4.27M.
+  - **Salaries across 2021** (By inputs › Expenses › Direct service costs): Salaries And Benefits runs 2019–2020, then Salaries and Benefits from 2021, with the 2020–2021 note giving $6,232.6M together.
+  - **Activities:** a service with several named activities (Engineering Transit Review & Acceptance) shows them. Environmental Health has none, so it goes to the commitment items (`*` in the address).
+  - **Links:**
+    - A missing program opens the City with the line. A missing service opens its program with the line. A missing activity under City Clerk's Office › Make Government Work opens the service and names the activity.
+    - Under a service with no named activities, a missing activity misbehaves (follow-up 4).
+    - `select=Expenses` under By inputs opens the City with the line (follow-up 5).
+    - `?select=Toronto Water` with no `v` opens Toronto Water. `lines=` opens a chart with nothing ticked.
+  - **About and print:** the drawer has the new text and the version. A PDF of a trend printed.
+- **Problems and follow-ups** (for cbrief-041 or the deploy, as the planner sees fit):
+  1. **A trend that passes over single-item levels can end at a commitment item and lose whole years** (older than this brief; fix before the deploy, under rule 8).
+     - **Where it comes from:** `children()` in `model.ts` extends a node's path through every level that has one item in the base year (since f7af57a; the Report notes it: "a trend goes to the next level down"). Clicking a statement line in By inputs can therefore open the trend of one commitment item. Commitment items are matched by label, and their labels changed in 2022 and 2023.
+     - **What cbrief-040 adds:** `resolvePath()` now writes a link in the outliner's form, so `select=revenue|Land transfer tax` also lands on `…|Other Revenue|Taxation|Mun Land Transfer Ta`.
+     - **Land transfer tax:** shows "–" for 2019, 2020, 2022 and 2023. The line itself is $729.5M, $794.0M, $694.0M, $944.0M, $944.0M, $880.1M, $986.1M and $849.9M. 2019–2020 are a different category code; in 2022–2023 the item is labelled "Municipal Land Transfer Tax".
+     - **To capital:** shows "–" for 2022 and 2023, which have $1,344.0M and $1,365.8M under "Contribution To Capital". In 2019 it shows $343.5M of the line's $358.3M. Right below the table, the 2021–2022 note says "From 2022 on, it shows here as money to capital".
+     - **How the table reads:** with only a Total row, it has no sentence explaining the dashes.
+     - **How many:** of the 27 sub-categories with a single commitment item in 2026, 16 lose money in at least one other year. Others include Federal support ($287.6M and $915.5M missing in 2022–2023), payments in lieu of taxes, property assessment services and the Parking Authority dividend.
+     - **Suggested fix:** in a trend, chart the node as it was clicked: the highest level with the same rows in the base year (here, the statement line). Or stop the descent at the last coded level. Either way, the outliner can still show the pair as one row.
+  2. **The FIFA figure and page** (fix; the rule is to always fix quotes and figures). `notes/known-data-problems.md`, under "The 2026 rise is FIFA", says: "They expect the FIFA recoveries and expenses, $189.9M, to fall away in 2027 (PDF p. 15)."
+     - The budget note gives FIFA's 2026 budget as $189,997.3K, which is $190.0M (PDF pp. 10 and 12).
+     - Page 15 gives the 2027 outlook's fall in gross expenditures, $188.5M, with the reversal of the FIFA funding as its first reason.
+     - Suggested wording: "They expect the FIFA budget, $190.0M (PDF pp. 10 and 12), to fall away in 2027: the 2027 outlook's gross expenditures fall by $188.5M, mainly for that reason (PDF p. 15)."
+     - The Report (item 7) repeats $189.9M. It's a record, so leave it.
+  3. **Stale wording** in the same file's new section: "All but Housing have a trend note proposed in `mappings/trend-notes.csv`". They are approved now; say "approved".
+  4. **A missing activity under a service with no named activities.** `select=Toronto Public Health|Environmental Health|No Such Activity` opens Toronto Public Health and says "Environmental Health" isn't in the 2026 budget. It should open Environmental Health and name "No Such Activity". Only hand-made links do this, because the dashboard writes `*` for that level. Small fix in `resolvePath()`.
+  5. **`select=Expenses` under By inputs** says "“Expenses”, which isn't in the 2026 budget", while the outliner shows Expenses. The type level's values are `expense`, `revenue` and `transfer`. The Report expected this result. Accepting the type names would be kinder. Optional.
+  6. **"Matching them is still to come"** (`breakdown()` in `model.ts`, shown in Compare). This is now half true: trends match by code, and Compare still matches by name. New wording is for Henrik, for example: "Trend follows it across names; Compare doesn't yet."
+  7. **The order of notes.** Under Expenses › Direct service costs, the four notes come in the order 2019–2020, 2025–2026, 2020–2021, 2021–2022: the statement notes first, then the code notes. Sort them by year.
+  8. **The build date is in UTC** (`vite.config.ts`, `toISOString()`), so a build after 7 p.m. in Toronto shows the next day. Use the local date.
+  9. **A note for Housing Development and Revitalization's 2025 drop** ($286.3M to $2.9M; the grants left the operating budget, and the 2025 book gives the service's gross budget as $5.2M, p.166). The wording goes to Henrik, through the `codes` column like the other five.
+  10. **The Report's two points for the review:**
+      - The crowded names in City Manager Services are covered by the formatting agreed for cbrief-041 (aa9e6a5).
+      - "It shows the five largest" doesn't say in which year. Since decision 5, it means the largest in any year shown. Saying so is new wording, for Henrik.

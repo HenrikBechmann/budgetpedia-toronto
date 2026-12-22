@@ -1,6 +1,6 @@
 # Dashboard wording for Henrik's approval
 
-Every sentence and label that a reader sees on the dashboard, as of commit 97ec1e1 (2026-12-22). None of it is approved yet (cbrief-035 decision 10, cbrief-036 decision 7). Words in `{braces}` are filled in on the screen. The place in the code is given so the change is easy to find.
+Every sentence and label that a reader sees on the dashboard, as of commit 97ec1e1 (2026-12-22). **Approved by Henrik on 2026-12-22 ("all agreed"), with every ⚑ suggestion as written** (cbrief-035 decision 10, cbrief-036 decision 7). The changes are made by [cbrief-037](../sessions/cbrief-037-dashboard-before-deploying.md). Words in `{braces}` are filled in on the screen. The place in the code is given so the change is easy to find.
 
 **How to mark it:** say "ok" for a whole section, or give a number and the new words. ⚑ marks Claude's concerns, each with a suggestion.
 

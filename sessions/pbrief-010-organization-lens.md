@@ -1,6 +1,6 @@
 ---
 title: Propose the dashboard's Organization lens, 2019 to 2026
-status: queued
+status: approved (Henrik, 2026-12-21); the note on the mayor's powers and the coding brief still to come
 written: 2026-12-21
 depends_on: cbrief-035 (the dashboard's first version)
 ---
@@ -22,6 +22,9 @@ depends_on: cbrief-035 (the dashboard's first version)
   4. **Corporate accounts,** "its own beast". They're accounts, not organizations.
 - **Toronto Water and Solid Waste Management Services are divisions,** under Infrastructure Services, even though the budget book's net table puts them under "Non levy operation".
 - **The City's organization charts show divisions only** (Henrik's memory, confirmed for 2026). Agencies come from a separate list of agencies and boards.
+- **Large and small agencies,** as a convenience (Henrik: "we're making taxonomies. In a perfect world users would be able to make their own. If the user can select Agencies as a distinct category, then we can have large agencies and small agencies as a convenience"). The line is drawn by agency, not by budget line. The TTC (Conventional and Wheel-Trans) and Police (the Service and its Board) each count as one agency. The large ones are those over $200 million of gross approved expenses in every year from 2019 to 2026: the TTC, Police, Public Health and the Library. The next largest, the Parking Authority, is at most $172 million (2020). Membership is fixed for all years, and the rule is stated in the dashboard.
+- **An agency level** between the size group and the program, so that the TTC's two lines and Police's two lines each sit under one agency.
+- **Codes, not names** (Henrik's suggestion of a common dictionary). Every program gets a code that means "the same thing over time". A pure rename keeps its code. A reorganization gets a new code, linked to the one it came from. Our own classifications are keyed by code and year, never by name. This brief does the program level only; services, activities, categories and sub-categories come in later briefs.
 - **Caveat:** "with recent legislation the Mayor is able to fire and appoint executives." The lens needs a note about this.
 
 **Inputs**
@@ -39,15 +42,15 @@ depends_on: cbrief-035 (the dashboard's first version)
 3. **The arena boards and the community centre boards (AOCCs).** The 2020 list calls them "community-based boards". The budget puts them in its Corporate Accounts section. *Recommendation:* put them under Agencies, as the list does.
 4. **The Toronto and Region Conservation Authority** is called a "partnered agency". It's a conservation authority under provincial law, which the City helps fund. *Recommendation:* put it under Agencies, with a note.
 5. **The Police Service Board** has a line of its own, separate from the Police Service. *Recommendation:* put both under Agencies, as two programs.
-6. **Splitting the agencies by size,** for example at $200 million. *Recommendation:* don't split them. The bars already show the size, and a split would be our invention, not the City's.
-7. **When a division moves to another area between years.** *Recommendation:* follow each year's own chart, so a division can change area between years. The trend view matches by program name, so it isn't affected. List every move in the report.
-8. **The note on the mayor's powers.** *Recommendation:* one sentence under the lens, with the year the powers began and a citation of the Act. Draft the wording for Henrik's approval.
+6. **When a division moves to another area between years.** *Recommendation:* follow each year's own chart, so a division can change area between years. The trend view matches by program name, so it isn't affected. List every move in the report.
+7. **The note on the mayor's powers.** *Recommendation:* one sentence under the lens, with the year the powers began and a citation of the Act. Draft the wording for Henrik's approval.
 
 **Deliverable**
 
+- **`mappings/codes.programs.csv`,** the program level of the dictionary, with one row per code and published name: code (P001 and on), published name, years used, name to show, change (same, pure rename, reorganization), the code it came from, reason and source, status.
 - **`mappings/program-organization.csv`,** with one row per program per year. The columns are:
-  - year and program, as published
-  - group (one of the four)
+  - year, program code, and program as published
+  - group (one of the four), size group for agencies, and agency
   - area (the Deputy City Manager's area, or blank)
   - note (for example, the asterisk for Public Health)
   - reason and source (the file and PDF page)
@@ -59,7 +62,7 @@ depends_on: cbrief-035 (the dashboard's first version)
 - **A draft of the note on the mayor's powers.**
 - **A draft coding brief for the lens,** queued and waiting on this approval.
 
-**Out of scope:** any change to the dashboard's code, the exporter or `output/`. City corporations with no line in the detailed budget, such as Toronto Hydro and Toronto Community Housing. The 83 BIA boards, unless one of them has a line.
+**Out of scope:** the other levels of the dictionary. Any change to the dashboard's code, the exporter or `output/`. City corporations with no line in the detailed budget, such as Toronto Hydro and Toronto Community Housing. The 83 BIA boards, unless one of them has a line.
 
 **Done when:**
 
@@ -69,14 +72,52 @@ depends_on: cbrief-035 (the dashboard's first version)
 
 ## Approval
 
-_(Henrik's decision on each proposal, with the date)_
+Henrik, 2026-12-21:
+
+- **The groups:** Council and its officers, including the City Manager; Divisions, by Deputy City Manager area; Agencies, with the Parking Authority, and Public Health with an asterisk; Corporate accounts, "its own beast". Large and small agencies are a convenience inside Agencies.
+- **The rule for codes:** codes follow units, not names, and moves of services are listed separately ("yea"). "Unit" is the word for what a program code stands for.
+- **City Manager Services** stays with Council and its officers.
+- **Financial Operations and Control (2025)** is the Office of the Controller renamed, "probably with revised responsibilities". It keeps the Controller's code, P36. Purchasing's move to the CFO's office stays in the scope changes list.
+- **Court Services in 2026** goes with the Clerk and City Solicitor, as the 2026 chart draws it (2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf p. 43). Henrik first wondered whether it was a police service. It isn't: its services are court case management, default fine collection, and provincial offences and tribunal dispute resolution, the City's Provincial Offences courts. He agreed ("ok"). From 2019 to 2025 it stays under the Community and Social Services Deputy City Manager, as those years' charts show.
+- **Questions 1 to 5:** as recommended ("yes").
+- **Still open:** the wording of the note on the mayor's powers (question 7). Question 6 (follow each year's chart) is applied as recommended.
+- **On the Municipal Reference Model:** "conceptually sound".
+
+The four mapping files are marked approved.
 
 ## Report
 
-- **Model and usage:** model used, `/usage` at start and end if taken
-- **Produced:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+- **Model and usage:** Claude Opus 5.5, run in the session that wrote the brief, on 2026-12-21. No `/usage` reading was taken.
+- **Produced** (approved by Henrik on 2026-12-21, see Approval; nothing reads them yet):
+  - `mappings/codes.programs.csv`: 62 program codes (P00 to P61) for the 89 published names. (The first draft had 63; Financial Operations and Control was folded into the Controller's code at approval, and the codes after it moved down by one.) P00 is the 2021 filler rows (program "0", 3,689 rows, no amount).
+  - `mappings/codes.org-areas.csv`: 15 area codes:
+    - the Deputy City Manager areas, with links where an area split (A02 into A05 and A06 in 2024; A01 into A07 and A08 in 2026)
+    - "Reporting to the City Manager"
+    - four areas inside Council and its officers
+    - our two agency size groups
+  - `mappings/program-organization.csv`: 469 rows, one for each program in each year. A check against `working/` found no program missing and no extra one.
+  - `mappings/program-scope-changes.csv`: 11 services that moved from one program code to another, found by matching service names between years. Amounts aren't stored (Henrik, 2026-12-21: "Might be better to make the amount a lookup"). Four "FIFA World Cup" lines were dropped, because that service name is used in several programs at once. The first draft had 22 rows; the 11 that moved from the Controller to Financial Operations and Control went when that became a rename.
+  - `ai-scripts/pdf_page_image.js`: saves PDF pages as images through macOS's PDF reader. The charts' text comes out flattened, which loses the columns.
+- **Corrections to the brief:**
+  - **Court Services** sits under the Community and Social Services Deputy City Manager from 2019 to 2025. In 2026 it's drawn beside Legal Services. It was first placed under "Reporting to the City Manager" for 2026, then with the Clerk and City Solicitor at approval.
+  - **Codes follow the City's units, not names.** Scope changes often happen without a name change: social housing moved from Shelter, Support & Housing Administration to the Housing Secretariat in 2022, and both kept their names. So a new code is given only when a unit is created, split or merged (P12 and P19). Renames keep the code, and every move of services goes in the scope changes list. Question 6's "matches by program name" becomes "by program code".
+  - **Fire Services** moved from Infrastructure and Development Services to Community and Social Services in the 2023 chart.
+- **2026 gross expenses by group,** as published in the detailed budget, before our adjustments. These are a lookup from `working/`, not stored:
+  - Divisions: $9,435.8M
+  - Agencies: $5,732.3M (large $5,339.0M, other $393.3M)
+  - Corporate accounts: $2,457.6M
+  - Council and its officers: $517.8M (City Manager $274.6M, Clerk and City Solicitor with Court Services $190.8M, Council and the Mayor $36.7M, accountability officers $15.7M)
+  - Total: $18,143.5M. Court Services ($42.0M) moved from Divisions to Council and its officers at approval.
+- **Decisions still needed from Henrik:** the wording of the note on the mayor's powers, once drafted from the Act on e-Laws.
+- **Not done:**
+  - Only the 2020 agencies list (p. 36) was read for the agencies, and every agency in the detailed budget is on it. The other years' lists weren't checked.
+  - The draft coding brief for the lens isn't written yet.
+- **What the skill should learn** (for a later dictionary skill):
+  - A code means the same unit over time.
+  - Name changes and scope changes are separate facts, recorded separately.
+  - Mapping files hold judgements, never amounts; amounts are looked up from the data.
+  - "Unit" is the word for a division, agency or office that a program code stands for (Henrik, 2026-12-21: "'units' is a good term").
+  - **A service can cross units.** Henrik (2026-12-21): the City's "service" level was first meant as a matrix across programs, so that a service such as children's services could take in education, health and parks. The City couldn't agree on a list, and the bookkeeping was heavy. He recalls a Municipal Reference Model built along those lines, which most who tried it found too complicated. The detailed budget has one case: "FIFA World Cup" is a service in seven programs in 2025 and 2026 (Parks, Social Development, Emergency Management, Fire, Paramedics, Police and the TTC), and City Manager Services has a FIFA service of its own. So service codes in the dictionary should stand on their own, not inside a program code, so that one service code can appear under several units. That keeps a later Services lens possible. It is still a strict tree within that lens and year, because each row has one service.
 
 ## Review
 

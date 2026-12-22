@@ -205,7 +205,7 @@ export default function App() {
       <div className="work" style={{ gridTemplateColumns: `${layout.left}px 8px minmax(0, 1fr)` }}>
         <aside className="left">
           <div className="lhead">
-            <Seg label="Select by" value={s.lens} onChange={actions.lens} options={[['structure', 'Program'], ['inputs', 'Type']]} />
+            <Seg label="Select by" value={s.lens} onChange={actions.lens} options={[['structure', 'Program'], ['inputs', 'Inputs']]} />
             {s.mode === 'compare' && <p className="for">Selecting for panel <strong>{active.toUpperCase()}</strong>. Click a panel to select for it.</p>}
           </div>
           {leftData
@@ -223,7 +223,7 @@ export default function App() {
             <>
               <div className="rhead">
                 <Seg label="Break down by" value={s.rlens} onChange={actions.rlens}
-                  options={[['inputs', 'Type'], ['structure', 'Program']]}
+                  options={[['inputs', 'Inputs'], ['structure', 'Program']]}
                   disabled={otherOk ? [] : [otherLens]} reasons={{ [otherLens]: otherReason ?? '' }} />
                 {!otherOk && <span className="soft small">{cap(LENS_SHORT[otherLens])}: {otherReason}</span>}
               </div>

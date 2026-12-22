@@ -17,7 +17,7 @@ export const LEVELS: Record<Lens, Col[]> = {
 export const OUTLINER_DEPTH: Record<Lens, number> = { inputs: 4, structure: 3 }
 
 export const LENS_NAMES: Record<Lens, string> = { inputs: 'Inputs (type of revenue or expense)', structure: 'Structure (program, service, activity)' }
-export const LENS_SHORT: Record<Lens, string> = { inputs: 'type', structure: 'program' }
+export const LENS_SHORT: Record<Lens, string> = { inputs: 'inputs', structure: 'program' }
 
 export const LEVEL_NAMES: Partial<Record<Col, string>> = {
   type: 'type', line: 'statement line', category: "City's category", sub_category: 'sub-category',

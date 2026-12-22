@@ -23,7 +23,7 @@ export function Trend({ c, path, scale, chart, onInputs }: Props) {
           Trends follow the statement's lines for the whole City. Trends for programs come later:
           program names and structures change between years, and they need to be matched first.
         </p>
-        <p><button onClick={onInputs}>Select by type instead</button></p>
+        <p><button onClick={onInputs}>Select by inputs instead</button></p>
       </section>
     )
   }

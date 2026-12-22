@@ -71,9 +71,10 @@ Everything in the Brief's list for the first version is there: the two left lens
 3. Comparisons match items by the City's exact names. A renamed item shows twice, once on each side, and the page says so. Comparing years for one program works when its name is the same in both years; when it isn't, the panel says the name isn't in that year's budget. The Brief put comparisons across years for programs out of scope; this much came free with the compare mode, so it was kept, with that message.
 4. Net cost is expenses less revenues for the selection; for the whole City it is minus the operating surplus. Revenues are shown as positive amounts.
 5. Under the inputs lens, the type selected fixes the measure (revenues for revenue lines, and so on), and the measure control is disabled.
-6. The trend covers the whole City and its statement lines only; under the structure lens with a program selected it explains why and offers "Select by type instead".
+6. The trend covers the whole City and its statement lines only; under the structure lens with a program selected it explains why and offers "Select by inputs instead".
 7. Light mode only, and a minimum width of 1,100 pixels: not for phones yet.
-8. All wording on the dashboard is this session's and needs Henrik's approval, like any page for outside readers.
+8. The lens of types, lines and categories is called "Inputs" on its buttons (Henrik, 2026-12-21, "we'll see"); it was "Type" at first.
+9. All wording on the dashboard is this session's and needs Henrik's approval, like any page for outside readers.
 
 **Not done:** notes on years that aren't comparable appear in the trend but not yet in compare mode; dark mode; a layout for phones. Not deployed.
 

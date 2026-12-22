@@ -46,7 +46,7 @@ export function Panel(p: Props) {
   const titleLine = level ? `${head}, by ${levelName}` : head
   const tableCsv = () => {
     const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
-    const head = [`# ${titleLine}. ${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets. ${location.href}`]
+    const head = [q(`# ${titleLine}. ${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets. ${location.href}`)]
     const lines = [cap(levelName), 'amount', 'share'].join(',')
     const body = groups.map(g => [q(display(level!, g.value)), g.scaled.toFixed(2), total ? (g.scaled / total).toFixed(6) : ''].join(','))
     return [...head, lines, ...body, ['Total', total.toFixed(2), '1'].join(',')].join('\n') + '\n'
@@ -103,7 +103,7 @@ export function Panel(p: Props) {
         <span className="soft">{bd.rows.idx.length.toLocaleString('en-CA')} rows</span>
         <button onClick={e => { e.stopPropagation(); p.onRows() }}>See the rows</button>
         {level && <button onClick={e => { e.stopPropagation(); download(`budgetpedia-toronto-${p.year}-table.csv`, tableCsv()) }}>Download the table</button>}
-        <button onClick={e => { e.stopPropagation(); p.onCite() }}>Cite</button>
+        {bd.rows.idx.length > 0 && <button onClick={e => { e.stopPropagation(); p.onCite() }}>Cite</button>}
       </div>
     </section>
   )

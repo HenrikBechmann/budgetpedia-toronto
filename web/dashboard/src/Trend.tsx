@@ -36,18 +36,19 @@ export function Trend({ c, path, scale, chart, onInputs }: Props) {
   const words = scaleWords(c, scale)
   const name = pathName('inputs', path)
   const notes = c.trend_notes.filter(n => n.lines.some(l => series.some(s => s.name === l)))
+  const surplus = series.some(s => s.name === 'Operating surplus') ? ' The operating surplus is outside revenues less outside expenses.' : ''
   return (
     <section className="panel">
       {!(chart && !reason) && <div className="ptitle">
         <h2>{name === 'City of Toronto' ? 'City of Toronto: revenues, expenses and operating surplus' : name}, {c.years[0]} to {c.years[c.years.length - 1]}</h2>
-        <p className="sub">Approved budgets, {words}. The operating surplus is outside revenues less outside expenses.</p>
+        <p className="sub">Approved budgets, {words}.{surplus}</p>
       </div>}
       {reason && <p className="reason">{reason}</p>}
       {reason && path.length > 2 && <ByLabel c={c} path={path} scale={scale} />}
       {!reason && chart && (
         <Lines
           title={`${name === 'City of Toronto' ? 'City of Toronto: revenues, expenses and operating surplus' : name}, ${c.years[0]} to ${c.years[c.years.length - 1]}`}
-          subtitle={[`Approved budgets, ${words}. The operating surplus is outside revenues less outside expenses.`, `Source: Budgetpedia Toronto, from City of Toronto budgets.`]}
+          subtitle={[`Approved budgets, ${words}.${surplus}`, `Source: Budgetpedia Toronto, from City of Toronto budgets.`]}
           lines={scaled.map(s => ({ name: s.name, values: s.values.map((v, i) => ({ year: c.years[i], value: v === null ? null : v / unit.div, text: v === null ? '–' : money(v, unit) })) }))}
           unit={unitWords(unit)}
         />
@@ -66,7 +67,10 @@ export function Trend({ c, path, scale, chart, onInputs }: Props) {
       )}
       {notes.length > 0 && (
         <ul className="notes">
-          {notes.map(n => <li key={n.text}><strong>{n.years.join(', ')}:</strong> {n.text}</li>)}
+          {notes.map(n => {
+            const y = /(\d{4})-budget-restated/.exec(n.source)?.[1], link = y ? c.links[y]?.explanation : undefined
+            return <li key={n.text}><strong>{n.years.join(', ')}:</strong> {n.text} {link && <span className="soft">Source: <a href={link}>the {y} explanation page</a>.</span>}</li>
+          })}
         </ul>
       )}
     </section>
@@ -98,7 +102,7 @@ function ByLabel({ c, path, scale }: { c: Common; path: string[]; scale: Scale }
     <>
       <p className="sub">
         As each year's detailed budget labels it. A dash means the label isn't in that year's budget: the amount may be
-        under another name{level ? `, and the list of ${LEVEL_NAMES[level] ?? level}s changes too` : ''}.
+        under another name{level ? `, and the list of ${plural(LEVEL_NAMES[level] ?? level)} changes too` : ''}.
       </p>
       <div className="hscroll">
         <table className="fig">
@@ -118,3 +122,4 @@ function ByLabel({ c, path, scale }: { c: Common; path: string[]; scale: Scale }
 }
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
+const plural = (s: string) => (/y$/.test(s) ? s.slice(0, -1) + 'ies' : /s$/.test(s) ? s : s + 's')

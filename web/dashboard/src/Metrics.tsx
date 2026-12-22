@@ -1,7 +1,8 @@
 // The measurements panel below a comparison: the same measures for both sides, and the difference.
 
 import type { Group } from './model'
-import { money, pct, unitFor } from './model'
+import type { Col } from './data'
+import { display, money, pct, unitFor } from './model'
 import type { Unit } from './Panel'
 import { cap } from './Panel'
 
@@ -18,6 +19,7 @@ interface Props {
   a: SideFigures
   b: SideFigures
   unit: Unit
+  level: Col | null
   levelName: string | null
   measureName: string
   hint?: string
@@ -25,24 +27,26 @@ interface Props {
 
 const diffPct = (a: number, b: number) => (b === 0 ? null : (a - b) / Math.abs(b))
 
-export function Metrics({ a, b, unit, levelName, measureName, hint }: Props) {
+export function Metrics({ a, b, unit, level, levelName, measureName, hint }: Props) {
   const small = unitFor(Math.max(Math.abs(a.per100k), Math.abs(b.per100k)))
   const rows: { name: string; av: string; bv: string; dv: string; pv: string }[] = [
     { name: measureName, av: money(a.amount, unit), bv: money(b.amount, unit), dv: money(a.amount - b.amount, unit), pv: pct(diffPct(a.amount, b.amount)) },
     {
       name: "Share of the City's total", av: pct(a.share), bv: pct(b.share),
-      dv: a.share !== null && b.share !== null ? `${((a.share - b.share) * 100).toFixed(1)} points` : '–', pv: '',
+      dv: a.share !== null && b.share !== null ? `${a.share - b.share < 0 ? '−' : ''}${Math.abs((a.share - b.share) * 100).toFixed(1)} points` : '–', pv: '',
     },
     { name: 'Per 100,000 people', av: money(a.per100k, small), bv: money(b.per100k, small), dv: money(a.per100k - b.per100k, small), pv: pct(diffPct(a.per100k, b.per100k)) },
   ]
   let matched: { value: string; label: string; a: number | null; b: number | null }[] = []
-  if (a.groups && b.groups) {
+  if (a.groups && b.groups && level) {
+    // Matched by the label as shown, so that a stray space in one year doesn't split an item in two
     const m = new Map<string, { value: string; label: string; a: number | null; b: number | null }>()
-    for (const g of a.groups) m.set(g.value, { value: g.value, label: g.value, a: g.amount, b: null })
+    const shown = (v: string) => display(level, v).replace(/\s+/g, ' ').trim()
+    for (const g of a.groups) m.set(shown(g.value), { value: shown(g.value), label: shown(g.value), a: g.amount, b: null })
     for (const g of b.groups) {
-      const e = m.get(g.value)
+      const e = m.get(shown(g.value))
       if (e) e.b = g.amount
-      else m.set(g.value, { value: g.value, label: g.value, a: null, b: g.amount })
+      else m.set(shown(g.value), { value: shown(g.value), label: shown(g.value), a: null, b: g.amount })
     }
     matched = [...m.values()].sort((x, y) => Math.abs((y.a ?? 0) - (y.b ?? 0)) - Math.abs((x.a ?? 0) - (x.b ?? 0)))
   }
@@ -67,7 +71,7 @@ export function Metrics({ a, b, unit, levelName, measureName, hint }: Props) {
             <tbody>
               {matched.map(x => (
                 <tr key={x.value}>
-                  <td>{x.label.trim()}</td>
+                  <td>{x.label}</td>
                   <td className="n">{x.a === null ? '–' : money(x.a, unit)}</td>
                   <td className="n">{x.b === null ? '–' : money(x.b, unit)}</td>
                   <td className="n">{money((x.a ?? 0) - (x.b ?? 0), unit)}</td>

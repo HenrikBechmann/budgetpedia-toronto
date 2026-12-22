@@ -94,8 +94,8 @@ export default function App() {
       } else go({ ...s, mode })
     },
     year: (w: Which, year: number) => setSide(w, { ...sideOf(w), year }),
-    drill: (w: Which, step: Step) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: [...f.drill, step] }) },
-    trail: (w: Which, n: number) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: f.drill.slice(0, n) }) },
+    drill: (w: Which, step: Step) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: [...f.drill, step] }, s.mode === 'compare' ? { active: w } : {}) },
+    trail: (w: Which, n: number) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: f.drill.slice(0, n) }, s.mode === 'compare' ? { active: w } : {}) },
   }
 
   const leftData = data[sideOf(active).year]
@@ -138,7 +138,6 @@ export default function App() {
   document.title = `${selectionName(s.a)} · Dashboard · Budgetpedia Toronto`
 
   const year = s.a.year
-  const links = c.links[String(year)]
   const panelFor = (x: (typeof figs)[number]) => (
     <Panel
       key={x.w}
@@ -172,6 +171,7 @@ export default function App() {
     metrics = (
       <Metrics
         a={side(A)} b={side(B)} unit={unit} hint={hint}
+        level={A.bd.level && A.bd.level === B.bd.level ? A.bd.level : null}
         levelName={A.bd.level && A.bd.level === B.bd.level ? LEVEL_NAMES[A.bd.level] ?? null : null}
         measureName={MEASURE_NAMES[A.m]}
       />
@@ -245,13 +245,16 @@ export default function App() {
             <p>
               <strong>These are approved budgets, not what was actually spent.</strong> The figures are pro forma normalized statements:
               our rearrangement of the City of Toronto's approved operating budgets into ordinary income statements, partly estimated.
-              Statement base: {c.statement_base}. Revenues are shown as positive amounts. Net cost is expenses less revenues.
+              Statement base: {c.statement_base}. Revenues are shown as positive amounts, except in net cost, which is expenses less revenues, so revenues count there as negative.
             </p>
-            {links && (
-              <p>
-                {year}: <a href={links.explanation}>how the figures were made</a> · <a href={links.sheet}>the statement as a Google Sheet</a> · <a href={links.ods}>as an .ods file</a> (revision {c.revision[String(year)]})
-              </p>
-            )}
+            {[...new Set([year, ...(s.mode === 'compare' ? [s.b.year] : [])])].sort().map(y => {
+              const l = c.links[String(y)]
+              return l && (
+                <p key={y}>
+                  {y}: <a href={l.explanation}>how the figures were made</a> · <a href={l.sheet}>the statement as a Google Sheet</a> · <a href={l.ods}>as an .ods file</a> (revision {c.revision[String(y)]})
+                </p>
+              )
+            })}
             {(s.real || s.per100k) && <ul>{c.estimates.map(e => <li key={e}>{e}</li>)}</ul>}
           </footer>
         </main>

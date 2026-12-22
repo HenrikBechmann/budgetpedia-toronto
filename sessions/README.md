@@ -50,7 +50,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | Brief | Title | Status |
 |---|---|---|
 | [pbrief-012](pbrief-012-functions-lens.md) | Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026 | approved 2026-12-22 ("Common services"; corporate accounts get their own City section); next: a coding brief once cbrief-038 is reviewed, and a planning brief to code the 2019–2025 services |
-| [pbrief-011](pbrief-011-staffing-measures.md) | Staffing measures: pay and support per operating position, 2019 to 2026 | waiting (2026-12-22: method, trial and two proposed mapping files done; Henrik's approval, and questions 1 to 5 and A to E in the Report) |
+| [pbrief-011](pbrief-011-staffing-measures.md) | Staffing measures: pay and support per operating position, 2019 to 2026 | approved 2026-12-22 (all recommendations); next: a coding brief for the staff-table additions (question D) and the measures in the dashboard |
 
 ## Done
 

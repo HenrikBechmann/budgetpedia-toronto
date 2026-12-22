@@ -1,6 +1,6 @@
 ---
 title: Staffing measures: pay and support per operating position, 2019 to 2026
-status: waiting
+status: done (approved by Henrik, 2026-12-22)
 written: 2026-12-22
 depends_on: cbrief-013 and cbrief-015 (the staff position tables); pbrief-010 (program codes); Henrik's decisions of 2026-12-19 and 2026-12-21 on staffing measures
 ---
@@ -79,7 +79,8 @@ This is step 6 of the order in `agenda.md` ("Average direct cost per staff posit
 
 ## Approval
 
-_(Henrik's decision on each proposal, with the date)_
+- **Questions 1 to 5, further questions A to E, and both mapping files** (Henrik, 2026-12-22: "agreed to all"): the Report's recommendations as written. Police counted all operating for 2021–26, marked as an estimate. The TTC's combined count split by pay share, with the City's 13,841 for 2022. The budget notes' splits for Water, Solid Waste and Parking in 2020–21, and the mean capital share for 2022. Measures shown for whole programs and groups only, with estimates marked. The support weighting shown only for the whole City or a group, with a sentence on why it differs from the article's 27.87%. No measure for City Council, the Mayor's Office, the TRCA, or the Housing Secretariat in 2022. The "book total less capital" rule. A coding brief later adds the six budget-note figures and the TTC's 2022 count to the staff tables.
+- The planner marked every row of `staff-positions.program-codes.csv` and `staff-positions.estimates.csv` `approved (Henrik, 2026-12-22; proposed by pbrief-011)`.
 
 ## Report
 

@@ -1,8 +1,8 @@
 ---
 title: Trends that follow codes (services, categories, sub-categories, and programs in the program view), the activity level hidden where it adds nothing, links that keep working, and the trend notes for codes
-status: queued (approved by Henrik 2026-12-22; runs after the cbrief-039 review, whose follow-ups may be added)
+status: queued (approved by Henrik 2026-12-22, with items 9 to 11 added after the cbrief-039 review)
 written: 2026-12-22
-depends_on: cbrief-039 (done) and its Review; pbrief-013 and pbrief-014 (codes approved 2026-12-22); Henrik's decisions of 2026-12-22 in sessions/agenda.md
+depends_on: cbrief-039 (done) and its Review (a4d717a); pbrief-013 and pbrief-014 (codes approved 2026-12-22); Henrik's decisions of 2026-12-22 in sessions/agenda.md
 ---
 
 # cbrief-040: Trends that follow codes, before the deploy
@@ -20,7 +20,7 @@ depends_on: cbrief-039 (done) and its Review; pbrief-013 and pbrief-014 (codes a
 - `sessions/agenda.md`: the paragraphs "Matching names across years", "Activities" and "Before the deploy, too".
 - `web/dashboard/src/url.ts`: the address state.
 
-**Approval:** Henrik, 2026-12-22 ("agreed to all"), item by item as below, including the filing of notes 3, 4 and 6 and the wording in item 6. Only the service notes' wording in item 5 still goes to Henrik, in the Report.
+**Approval:** Henrik, 2026-12-22 ("agreed to all"), item by item as below, including the filing of notes 3, 4 and 6 and the wording in item 6. Items 9 to 11 were added the same day (Henrik, 2026-12-22: "yes"), after the cbrief-039 review. Wording that still goes to Henrik, in the Report: the service notes in item 5, the Conservation Authority note in item 10, the break label in item 10, and the About sentences in item 11.
 
 **Output**
 
@@ -55,7 +55,22 @@ depends_on: cbrief-039 (done) and its Review; pbrief-013 and pbrief-014 (codes a
    - Add two rows to `mappings/program-scope-changes.csv`: Emergency Management, P40 to P33, 2020; Toronto Office of Partnerships, P43 to P10, 2020. New rows only, with the same columns, and a reason and source for each. Others read this file from GitHub.
    - Add to `notes/known-data-problems.md`: the Technology Services 2026 split; the Engineering Review timing; the Housing Development grants (pbrief-013 Report, "Data problems found"); and the 2026 rise in internal charges, $262.6M without the corporate pair, $74.1M of it in City Manager Services (pbrief-014 Report, note 5). Trace that rise if a page or two of the 2026 budget notes explains it. Otherwise list it as not traced.
 8. **Small items from the cbrief-039 Report:** in print, hide "Tick rows in the table to choose others."
-9. **Rebuild** `web/public/dashboard/`, and say which commit it was built from.
+9. **A dashboard version** (Henrik, 2026-12-22).
+   - Show "Dashboard 1.0 · built {date}" at the foot of the page and in the About drawer. The About drawer also gives the commit the build came from.
+   - The number lives in one place, `web/dashboard/package.json`. The build date and commit are added at build time.
+   - The first deploy is 1.0. A deploy with new features goes up a minor number (1.1), one with only fixes a patch number (1.0.1). Each year's data keeps its own revision numbers.
+   - Cite and the CSV's comment line add "Budgetpedia dashboard {version}".
+   - The version stays out of the address. `v=1` (item 4) is the link format, a different thing; say so in a code comment.
+10. **The cbrief-039 review's follow-ups** (its Review section, items 1 to 7):
+    - 1: wherever a panel quotes the lens, say "By org units", as approved, not "org units". Item 2 rewrites the By program panel anyway.
+    - 2: a trend note for the Toronto and Region Conservation Authority, 2019 to 2020 ($46.3M of expenses in 2019, $4.3M in 2020, now visible on the Other agencies chart). Draft it from `docs/2019-budget-restated.md` and `output/`, with its kind. **Wording for Henrik.**
+    - 3 to 7: no negative zero ("–$0.0M"); "Other" beside the City's own "All other revenue" made clear (the cbrief-039 Report already uses "All other rows" when a row is named Other); Copy link over plain http; and a break's label "Between 2019 and 2020:" in place of "2019, 2020:" (**wording for Henrik**). Changing the measure keeping the ticks is by design: no change.
+11. **The About text's weak points** (Henrik, 2026-12-22; from the cbrief-039 review's comparison with Alex Freeman's `registry/caveats.csv`). **Wording for Henrik**, each sentence with its source page:
+    - A new weak point, "**Our estimates and judgements**", naming in a sentence each, with a link to the year pages that explain it: the split of debt charges between interest and principal (our estimate, every year); revenue with no named payer counted as outside revenue; the 2019 and 2020 federal refugee money, requested but not confirmed; and the expected COVID-19 support of 2021 to 2023, against what was received (for 2023, the variance report's figures). Take every amount from `output/` and the pages; give none that they don't.
+    - "Two estimates" becomes accurate: it names the price index and population only, so either retitle it or fold it into the new weak point.
+    - The special levies: say that they raise the operating surplus by their full amount ($458.8M of $1,249.1M in 2026), and check the figures in `output/2026.statement.csv`.
+    - Not here: reserve contributions that work like costs, and the smaller caveats. They go to a planning brief after the deploy.
+12. **Rebuild** `web/public/dashboard/`, and say which commit it was built from.
 
 **Checks**
 
@@ -69,7 +84,7 @@ depends_on: cbrief-039 (done) and its Review; pbrief-013 and pbrief-014 (codes a
   - a program trend in the program view across a rename;
   - a service with one named activity, and one with two;
   - the link tests in item 4;
-  - the About drawer;
+  - the About drawer, and the version at the foot of the page;
   - a print preview.
 - No "spending" or "spend" on screen. All new wording is listed in the Report.
 

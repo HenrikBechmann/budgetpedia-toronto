@@ -13,7 +13,7 @@ For the next planner session, whose name should start with "Budgetpedia Agenda".
 - pbrief-013 (service codes) and pbrief-014 (category and sub-category codes, and ten trend notes) were approved and are done. Every row of the four code files is approved.
 
 **The order to the deploy:**
-1. The cbrief-039 review. Bring its follow-ups to Henrik. Those he approves go into cbrief-040 as Henrik's addition, by message if it's running, or into its Brief if it hasn't started.
+1. The cbrief-039 review: done (a4d717a), no figure changed. Its follow-ups, a dashboard version number (Henrik's idea), and a new About weak point, "Our estimates and judgements", are added to cbrief-040 (Henrik, 2026-12-22). That weak point comes from comparing the About text with Alex Freeman's caveats: four that could move the surplus by 1% or more are explained on our year pages but not in About.
 2. [cbrief-040](cbrief-040-codes-in-trends.md), approved and queued:
    - trends that follow codes, and programs by code in the program view;
    - the activity level hidden where it adds nothing;
@@ -30,7 +30,7 @@ For the next planner session, whose name should start with "Budgetpedia Agenda".
    - the front page's "Last updated" date;
    - the "What's next" text held from cbrief-037.
 
-**After the deploy:** a planning brief that answers every point in Alex Freeman's caveats list (agreed). Then the "By functions" lens, the staffing measures, activity matching, small multiples and the combined table.
+**After the deploy:** a planning brief that answers every point in Alex Freeman's caveats list (agreed). Start from the cbrief-039 Review's comparison. Reserve contributions that work like costs ($154.7M to $209.7M; his K19) aren't discussed on any of our pages and could move the surplus by 1% or more. Take that one first. Then the seven smaller caveats (K06 to K09, K11, K15, K20); K09, the $250.3M of 2024 Other Recoveries treated as federal shelter money, may be above 1% of the Federal support line. Then the "By functions" lens, the staffing measures, activity matching, small multiples and the combined table.
 
 **Loose ends:**
 - **Henrik's dev server on port 5182** (started by the planner, task bj7vp4mk0) may still be running. It stops when this planner session closes, or Henrik can stop it.

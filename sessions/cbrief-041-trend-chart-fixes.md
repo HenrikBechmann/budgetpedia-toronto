@@ -253,4 +253,4 @@ _(added by a fresh session, 2026-12-22, Opus 5.5. Reviewed at b16919c. The commi
 
 **Questions for Henrik:** should findings 1 and 2 go into the deploy, or into a later brief? I'd recommend fixing 2 before the deploy, since it's one line of CSS, and leaving 1 for later.
 
-**Usage:** I asked Henrik for a `/usage` reading at the start and at the end. Neither had been given when this was written.
+**Usage:** no reading was given at the start. At the end, 56% of the week and 83% of Fable, both resetting Sunday December 27 (Henrik, through the planner).

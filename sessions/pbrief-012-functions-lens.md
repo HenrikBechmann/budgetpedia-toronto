@@ -60,7 +60,7 @@ depends_on: cbrief-036 (lenses and filters from mapping files), and its review; 
 
 ## Approval
 
-_(Henrik's decision on each proposal, with the date)_
+- **Questions 1 to 6** (Henrik, 2026-12-22: "agreed to all"): the recommendations as written. The assignments themselves still need approval when the tables are proposed.
 
 ## Report
 

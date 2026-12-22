@@ -223,7 +223,7 @@ export default function App() {
             <>
               <div className="rhead">
                 <Seg label="Break down by" value={s.rlens} onChange={actions.rlens}
-                  options={[['inputs', 'Inputs'], ['structure', 'Program']]}
+                  options={[['structure', 'Program'], ['inputs', 'Inputs']]}
                   disabled={otherOk ? [] : [otherLens]} reasons={{ [otherLens]: otherReason ?? '' }} />
                 {!otherOk && <span className="soft small">{cap(LENS_SHORT[otherLens])}: {otherReason}</span>}
               </div>

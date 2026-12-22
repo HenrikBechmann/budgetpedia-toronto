@@ -1,0 +1,1517 @@
+{
+ "years": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "base_year": 2026,
+ "statement_base": "City of Toronto budgets",
+ "price_index": {
+  "2019": 139.9,
+  "2020": 140.3,
+  "2021": 144.3,
+  "2022": 153.7,
+  "2023": 160.2,
+  "2024": 164.7,
+  "2025": 167.7,
+  "2026": 171.054
+ },
+ "population": {
+  "2019": 2939364,
+  "2020": 2952366,
+  "2021": 2917666,
+  "2022": 2988742,
+  "2023": 3134010,
+  "2024": 3280417,
+  "2025": 3271830,
+  "2026": 3271830
+ },
+ "estimates": [
+  "The 2026 price index isn't published yet: 2% inflation over 2025 is assumed, as on the front page.",
+  "The 2026 population isn't published yet: the 2025 figure is used."
+ ],
+ "trend_notes": [
+  {
+   "years": [
+    2019,
+    2020
+   ],
+   "lines": [
+    "Internal charges"
+   ],
+   "text": "In 2020 the City stopped charging between most of its tax-supported divisions, so internal charges are much larger in 2019. This doesn't change the surplus.",
+   "source": "docs/2019-budget-restated.md"
+  },
+  {
+   "years": [
+    2023,
+    2024
+   ],
+   "lines": [
+    "To capital",
+    "Contributions to reserves"
+   ],
+   "text": "In 2023 the City labels almost all of its capital from current as a contribution to capital, and from 2024 on as a contribution to reserve funds. Add the capital and reserve lines together before comparing.",
+   "source": "docs/2023-budget-restated.md"
+  },
+  {
+   "years": [
+    2021,
+    2022,
+    2023
+   ],
+   "lines": [
+    "Expected COVID-19 support"
+   ],
+   "text": "From 2021 to 2023 the approved budgets count on COVID-19 support that the City expected from the federal and provincial governments. It is revenue, on a line of its own.",
+   "source": "docs/2021-budget-restated.md"
+  }
+ ],
+ "revision": {
+  "2019": 3,
+  "2020": 3,
+  "2021": 3,
+  "2022": 3,
+  "2023": 3,
+  "2024": 3,
+  "2025": 3,
+  "2026": 4
+ },
+ "links": {
+  "2026": {
+   "explanation": "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/docs/2026-budget-restated.md",
+   "sheet": "https://docs.google.com/spreadsheets/d/1YIa7lubQfg36DBt5-vixsyQWl-N-anQ-fCRAPEfdke8/edit",
+   "ods": "https://drive.google.com/file/d/1RcDQIeiQKgiYKH_o4_R-T4EW2IYKQZ48/view"
+  },
+  "2025": {
+   "explanation": "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/docs/2025-budget-restated.md",
+   "sheet": "https://docs.google.com/spreadsheets/d/1eBqGepcrFloYQdkfgdPuhMsVWWs80qR9tR01v3q5B1w/edit",
+   "ods": "https://drive.google.com/file/d/1hkODqTble6hsAEMrB_5C38AUZ4Mo3yh6/view"
+  },
+  "2024": {
+   "explanation": "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/docs/2024-budget-restated.md",
+   "sheet": "https://docs.google.com/spreadsheets/d/1D5BNN5udoQ6uMVz9oAsehq2hds1k2fIbuW3EDnBp9Tw/edit",
+   "ods": "https://drive.google.com/file/d/1czoxZkWsILBiMOE75stR7rG10EaBkDPI/view"
+  },
+  "2023": {
+   "explanation": "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/docs/2023-budget-restated.md",
+   "sheet": "https://docs.google.com/spreadsheets/d/1E2Gnu6-cWAlO_vFIKEokBFKldeJdi3heJWFgkAY74tc/edit",
+   "ods": "https://drive.google.com/file/d/1Ypd_IdTG89-icJlaOjD2eZ3735g2gTVf/view"
+  },
+  "2022": {
+   "explanation": "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/docs/2022-budget-restated.md",
+   "sheet": "https://docs.google.com/spreadsheets/d/1Cq38S1YF0NwD3osFO75rC6sDy-X-wZvmHN-m5JtwrCc/edit",
+   "ods": "https://drive.google.com/file/d/1lqbZ-xq6SY19Si6HHFGcWG7pFXnvoC6x/view"
+  },
+  "2021": {
+   "explanation": "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/docs/2021-budget-restated.md",
+   "sheet": "https://docs.google.com/spreadsheets/d/11oVoxGJAQLD-V-BHa8014C5qplfXGsyyatfEMM7AcEc/edit",
+   "ods": "https://drive.google.com/file/d/11oralqITmPV6nnh-TEULtllhkxY_bnly/view"
+  },
+  "2020": {
+   "explanation": "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/docs/2020-budget-restated.md",
+   "sheet": "https://docs.google.com/spreadsheets/d/1YBaRmVmataoIaWhtlu6DYJFaYFCBOh0rs-q-4vxOpBo/edit",
+   "ods": "https://drive.google.com/file/d/16soi6yUvHOQ4e3cC28VkCc4SJ1YT5U1a/view"
+  },
+  "2019": {
+   "explanation": "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/docs/2019-budget-restated.md",
+   "sheet": "https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit",
+   "ods": "https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view"
+  }
+ },
+ "statements": {
+  "2019": [
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "",
+    "amount": -12138953147.74,
+    "rows": 612
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Property tax and special levies",
+    "amount": -4351174028.65,
+    "rows": 5
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Provincial support",
+    "amount": -2511681626.04,
+    "rows": 71
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Federal support",
+    "amount": -214313587.34,
+    "rows": 26
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "User fees and licences",
+    "amount": -2403876901.4,
+    "rows": 281
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Sale of water",
+    "amount": -1254410929.99,
+    "rows": 4
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Land transfer tax",
+    "amount": -729520546.98,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "All other revenue",
+    "amount": -673975527.34,
+    "rows": 224
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "",
+    "amount": 10447066536.25,
+    "rows": 18343
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Direct service costs",
+    "amount": 6719418486.37,
+    "rows": 11747
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Outsourcing",
+    "amount": 1805077033.1,
+    "rows": 3643
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Grants and transfers",
+    "amount": 1805450279.69,
+    "rows": 208
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Debt interest",
+    "amount": 274084531.57,
+    "rows": 3
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Offsets",
+    "amount": -156963761.27,
+    "rows": 157
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Internal charges",
+    "amount": -33.21,
+    "rows": 2585
+   },
+   {
+    "section": "Operating",
+    "item": "Operating surplus",
+    "group": "",
+    "amount": -1691886611.49,
+    "rows": 18955
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions to reserves",
+    "group": "",
+    "amount": 1374325816.63,
+    "rows": 361
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions from reserves",
+    "group": "",
+    "amount": -404040656.97,
+    "rows": 105
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net reserves",
+    "group": "",
+    "amount": 970285159.66,
+    "rows": 466
+   },
+   {
+    "section": "Internal transfers",
+    "item": "To capital",
+    "group": "",
+    "amount": 358280096.02,
+    "rows": 10
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Parking Authority dividend",
+    "group": "",
+    "amount": 0.0,
+    "rows": 2
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Debt principal",
+    "group": "",
+    "amount": 363321355.81,
+    "rows": 1
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net internal transfers",
+    "group": "",
+    "amount": 1691886611.49,
+    "rows": 479
+   },
+   {
+    "section": "Balance",
+    "item": "Balance",
+    "group": "",
+    "amount": 0.0,
+    "rows": 19434
+   }
+  ],
+  "2020": [
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "",
+    "amount": -12410026499.41,
+    "rows": 633
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Property tax and special levies",
+    "amount": -4522459902.05,
+    "rows": 5
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Provincial support",
+    "amount": -2314365163.57,
+    "rows": 71
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Federal support",
+    "amount": -251397727.65,
+    "rows": 29
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "User fees and licences",
+    "amount": -2497335750.03,
+    "rows": 303
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Sale of water",
+    "amount": -1308071866.46,
+    "rows": 4
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Land transfer tax",
+    "amount": -794020547.41,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "All other revenue",
+    "amount": -722375542.24,
+    "rows": 220
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "",
+    "amount": 10588750456.72,
+    "rows": 16659
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Direct service costs",
+    "amount": 6904416742.93,
+    "rows": 11532
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Outsourcing",
+    "amount": 1907812141.32,
+    "rows": 3641
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Grants and transfers",
+    "amount": 1638469706.72,
+    "rows": 213
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Debt interest",
+    "amount": 299999245.67,
+    "rows": 3
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Offsets",
+    "amount": -160786347.36,
+    "rows": 135
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Internal charges",
+    "amount": -1161032.56,
+    "rows": 1135
+   },
+   {
+    "section": "Operating",
+    "item": "Operating surplus",
+    "group": "",
+    "amount": -1821276042.69,
+    "rows": 17292
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions to reserves",
+    "group": "",
+    "amount": 1492208008.17,
+    "rows": 357
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions from reserves",
+    "group": "",
+    "amount": -391904021.21,
+    "rows": 125
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net reserves",
+    "group": "",
+    "amount": 1100303986.96,
+    "rows": 482
+   },
+   {
+    "section": "Internal transfers",
+    "item": "To capital",
+    "group": "",
+    "amount": 354306311.02,
+    "rows": 11
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Parking Authority dividend",
+    "group": "",
+    "amount": 0.0,
+    "rows": 2
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Debt principal",
+    "group": "",
+    "amount": 366665744.71,
+    "rows": 1
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net internal transfers",
+    "group": "",
+    "amount": 1821276042.69,
+    "rows": 496
+   },
+   {
+    "section": "Balance",
+    "item": "Balance",
+    "group": "",
+    "amount": 0.0,
+    "rows": 17788
+   }
+  ],
+  "2021": [
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "",
+    "amount": -13104521588.09,
+    "rows": 640
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Property tax and special levies",
+    "amount": -4652601218.05,
+    "rows": 5
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Provincial support",
+    "amount": -2420621403.8,
+    "rows": 83
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Federal support",
+    "amount": -288350830.93,
+    "rows": 30
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "User fees and licences",
+    "amount": -1540247231.07,
+    "rows": 308
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Sale of water",
+    "amount": -1322085412.11,
+    "rows": 4
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Land transfer tax",
+    "amount": -694020547.41,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "All other revenue",
+    "amount": -667619948.22,
+    "rows": 208
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Expected COVID-19 support",
+    "amount": -1518974996.5,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "",
+    "amount": 11151064946.53,
+    "rows": 16027
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Direct service costs",
+    "amount": 7140215532.08,
+    "rows": 10984
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Outsourcing",
+    "amount": 2075685121.97,
+    "rows": 3499
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Grants and transfers",
+    "amount": 1802342323.39,
+    "rows": 220
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Debt interest",
+    "amount": 293394572.14,
+    "rows": 3
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Offsets",
+    "amount": -159050270.86,
+    "rows": 140
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Internal charges",
+    "amount": -1522332.19,
+    "rows": 1181
+   },
+   {
+    "section": "Operating",
+    "item": "Operating surplus",
+    "group": "",
+    "amount": -1953456641.56,
+    "rows": 16667
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions to reserves",
+    "group": "",
+    "amount": 1569495247.16,
+    "rows": 344
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions from reserves",
+    "group": "",
+    "amount": -381086482.0,
+    "rows": 112
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net reserves",
+    "group": "",
+    "amount": 1188408765.16,
+    "rows": 456
+   },
+   {
+    "section": "Internal transfers",
+    "item": "To capital",
+    "group": "",
+    "amount": 339193018.43,
+    "rows": 7
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Parking Authority dividend",
+    "group": "",
+    "amount": -12000000.0,
+    "rows": 1
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Parking Authority earlier earnings",
+    "group": "",
+    "amount": -2237000.24,
+    "rows": 1
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Debt principal",
+    "group": "",
+    "amount": 440091858.21,
+    "rows": 1
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net internal transfers",
+    "group": "",
+    "amount": 1953456641.56,
+    "rows": 466
+   },
+   {
+    "section": "Balance",
+    "item": "Balance",
+    "group": "",
+    "amount": 0.0,
+    "rows": 17133
+   }
+  ],
+  "2022": [
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "",
+    "amount": -13908401803.36,
+    "rows": 738
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Property tax and special levies",
+    "amount": -4873791334.05,
+    "rows": 5
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Provincial support",
+    "amount": -2498238330.85,
+    "rows": 93
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Federal support",
+    "amount": -287581982.32,
+    "rows": 37
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "User fees and licences",
+    "amount": -1889486311.82,
+    "rows": 343
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Sale of water",
+    "amount": -1354168530.16,
+    "rows": 11
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Land transfer tax",
+    "amount": -944020547.41,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "All other revenue",
+    "amount": -662043766.75,
+    "rows": 247
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Expected COVID-19 support",
+    "amount": -1399071000.0,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "",
+    "amount": 11900790971.66,
+    "rows": 18436
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Direct service costs",
+    "amount": 7507814323.48,
+    "rows": 12504
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Outsourcing",
+    "amount": 2355940410.75,
+    "rows": 4105
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Grants and transfers",
+    "amount": 1922569441.8,
+    "rows": 249
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Debt interest",
+    "amount": 292048492.14,
+    "rows": 3
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Offsets",
+    "amount": -177584531.03,
+    "rows": 161
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Internal charges",
+    "amount": 2834.52,
+    "rows": 1414
+   },
+   {
+    "section": "Operating",
+    "item": "Operating surplus",
+    "group": "",
+    "amount": -2007610831.7,
+    "rows": 19174
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions to reserves",
+    "group": "",
+    "amount": 679057231.63,
+    "rows": 396
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions from reserves",
+    "group": "",
+    "amount": -453687369.05,
+    "rows": 139
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net reserves",
+    "group": "",
+    "amount": 225369862.58,
+    "rows": 535
+   },
+   {
+    "section": "Internal transfers",
+    "item": "To capital",
+    "group": "",
+    "amount": 1344030731.03,
+    "rows": 11
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Parking Authority dividend",
+    "group": "",
+    "amount": 0.0,
+    "rows": 2
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Debt principal",
+    "group": "",
+    "amount": 438210238.21,
+    "rows": 2
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net internal transfers",
+    "group": "",
+    "amount": 2007610831.82,
+    "rows": 550
+   },
+   {
+    "section": "Balance",
+    "item": "Balance",
+    "group": "",
+    "amount": 0.12,
+    "rows": 19724
+   }
+  ],
+  "2023": [
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "",
+    "amount": -14976029142.16,
+    "rows": 779
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Property tax and special levies",
+    "amount": -5207658876.83,
+    "rows": 5
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Provincial support",
+    "amount": -2516701683.56,
+    "rows": 105
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Federal support",
+    "amount": -915504106.1,
+    "rows": 43
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "User fees and licences",
+    "amount": -2153321421.45,
+    "rows": 350
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Sale of water",
+    "amount": -1388083103.17,
+    "rows": 11
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Land transfer tax",
+    "amount": -944020547.41,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "All other revenue",
+    "amount": -917962575.74,
+    "rows": 263
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Expected COVID-19 support",
+    "amount": -932776827.9,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "",
+    "amount": 12852800659.14,
+    "rows": 18908
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Direct service costs",
+    "amount": 7825136354.1,
+    "rows": 12876
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Outsourcing",
+    "amount": 2793129770.9,
+    "rows": 4210
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Grants and transfers",
+    "amount": 2108375181.79,
+    "rows": 259
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Debt interest",
+    "amount": 341631011.94,
+    "rows": 5
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Offsets",
+    "amount": -215302759.44,
+    "rows": 174
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Internal charges",
+    "amount": -168900.15,
+    "rows": 1384
+   },
+   {
+    "section": "Operating",
+    "item": "Operating surplus",
+    "group": "",
+    "amount": -2123228483.02,
+    "rows": 19687
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions to reserves",
+    "group": "",
+    "amount": 817736256.6,
+    "rows": 281
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions from reserves",
+    "group": "",
+    "amount": -551962217.07,
+    "rows": 154
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net reserves",
+    "group": "",
+    "amount": 265774039.53,
+    "rows": 435
+   },
+   {
+    "section": "Internal transfers",
+    "item": "To capital",
+    "group": "",
+    "amount": 1365839084.82,
+    "rows": 12
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Parking Authority dividend",
+    "group": "",
+    "amount": 0.0,
+    "rows": 2
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Debt principal",
+    "group": "",
+    "amount": 491615358.64,
+    "rows": 1
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net internal transfers",
+    "group": "",
+    "amount": 2123228482.99,
+    "rows": 450
+   },
+   {
+    "section": "Balance",
+    "item": "Balance",
+    "group": "",
+    "amount": -0.03,
+    "rows": 20137
+   }
+  ],
+  "2024": [
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "",
+    "amount": -15392657854.78,
+    "rows": 694
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Property tax and special levies",
+    "amount": -5678521620.13,
+    "rows": 5
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Provincial support",
+    "amount": -2945974772.37,
+    "rows": 86
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Federal support",
+    "amount": -1160078807.81,
+    "rows": 33
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "User fees and licences",
+    "amount": -2317710938.61,
+    "rows": 339
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Sale of water",
+    "amount": -1453566079.54,
+    "rows": 11
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Land transfer tax",
+    "amount": -880085000.0,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "All other revenue",
+    "amount": -956720636.32,
+    "rows": 219
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "",
+    "amount": 13753756428.24,
+    "rows": 17510
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Direct service costs",
+    "amount": 8311874651.46,
+    "rows": 11922
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Outsourcing",
+    "amount": 2961708887.31,
+    "rows": 3862
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Grants and transfers",
+    "amount": 2333096572.42,
+    "rows": 238
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Debt interest",
+    "amount": 380813400.98,
+    "rows": 3
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Offsets",
+    "amount": -233016064.93,
+    "rows": 167
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Internal charges",
+    "amount": -721019.0,
+    "rows": 1318
+   },
+   {
+    "section": "Operating",
+    "item": "Operating surplus",
+    "group": "",
+    "amount": -1638901426.54,
+    "rows": 18204
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions to reserves",
+    "group": "",
+    "amount": 1147332517.92,
+    "rows": 259
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions from reserves",
+    "group": "",
+    "amount": -1101942321.23,
+    "rows": 123
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net reserves",
+    "group": "",
+    "amount": 45390196.69,
+    "rows": 382
+   },
+   {
+    "section": "Internal transfers",
+    "item": "To capital",
+    "group": "",
+    "amount": 1067626056.67,
+    "rows": 6
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Parking Authority dividend",
+    "group": "",
+    "amount": 0.0,
+    "rows": 2
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Debt principal",
+    "group": "",
+    "amount": 525885172.77,
+    "rows": 1
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net internal transfers",
+    "group": "",
+    "amount": 1638901426.13,
+    "rows": 391
+   },
+   {
+    "section": "Balance",
+    "item": "Balance",
+    "group": "",
+    "amount": -0.41,
+    "rows": 18595
+   }
+  ],
+  "2025": [
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "",
+    "amount": -16938773823.6,
+    "rows": 748
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Property tax and special levies",
+    "amount": -6088347041.58,
+    "rows": 5
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Provincial support",
+    "amount": -3256606971.84,
+    "rows": 98
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Federal support",
+    "amount": -1530779665.09,
+    "rows": 38
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "User fees and licences",
+    "amount": -2534005069.62,
+    "rows": 351
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Sale of water",
+    "amount": -1518455904.05,
+    "rows": 11
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Land transfer tax",
+    "amount": -986058563.0,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "All other revenue",
+    "amount": -1024520608.42,
+    "rows": 244
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "",
+    "amount": 15121555473.84,
+    "rows": 19394
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Direct service costs",
+    "amount": 8970020757.14,
+    "rows": 13110
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Outsourcing",
+    "amount": 3631111307.59,
+    "rows": 4369
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Grants and transfers",
+    "amount": 2338018296.9,
+    "rows": 280
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Debt interest",
+    "amount": 416468536.96,
+    "rows": 3
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Offsets",
+    "amount": -233807344.33,
+    "rows": 191
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Internal charges",
+    "amount": -256080.42,
+    "rows": 1441
+   },
+   {
+    "section": "Operating",
+    "item": "Operating surplus",
+    "group": "",
+    "amount": -1817218349.76,
+    "rows": 20142
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions to reserves",
+    "group": "",
+    "amount": 1402224049.19,
+    "rows": 270
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions from reserves",
+    "group": "",
+    "amount": -1254768288.31,
+    "rows": 140
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net reserves",
+    "group": "",
+    "amount": 147455760.88,
+    "rows": 410
+   },
+   {
+    "section": "Internal transfers",
+    "item": "To capital",
+    "group": "",
+    "amount": 1117699644.66,
+    "rows": 7
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Parking Authority dividend",
+    "group": "",
+    "amount": 0.0,
+    "rows": 2
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Debt principal",
+    "group": "",
+    "amount": 552062944.35,
+    "rows": 1
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net internal transfers",
+    "group": "",
+    "amount": 1817218349.89,
+    "rows": 420
+   },
+   {
+    "section": "Balance",
+    "item": "Balance",
+    "group": "",
+    "amount": 0.13,
+    "rows": 20562
+   }
+  ],
+  "2026": [
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "",
+    "amount": -16945286194.34,
+    "rows": 674
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Property tax and special levies",
+    "amount": -6280741668.83,
+    "rows": 5
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Provincial support",
+    "amount": -3224752973.05,
+    "rows": 83
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Federal support",
+    "amount": -1261811470.02,
+    "rows": 26
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "User fees and licences",
+    "amount": -2645712542.41,
+    "rows": 327
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Sale of water",
+    "amount": -1575414945.35,
+    "rows": 11
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "Land transfer tax",
+    "amount": -849938024.0,
+    "rows": 1
+   },
+   {
+    "section": "Operating",
+    "item": "Revenues",
+    "group": "All other revenue",
+    "amount": -1106914570.68,
+    "rows": 221
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "",
+    "amount": 15696165335.4,
+    "rows": 17014
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Direct service costs",
+    "amount": 9511443410.67,
+    "rows": 11543
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Outsourcing",
+    "amount": 3683137384.23,
+    "rows": 3758
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Grants and transfers",
+    "amount": 2230395547.52,
+    "rows": 246
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Debt interest",
+    "amount": 427565572.98,
+    "rows": 3
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Offsets",
+    "amount": -156120499.55,
+    "rows": 148
+   },
+   {
+    "section": "Operating",
+    "item": "Expenses",
+    "group": "Internal charges",
+    "amount": -256080.45,
+    "rows": 1316
+   },
+   {
+    "section": "Operating",
+    "item": "Operating surplus",
+    "group": "",
+    "amount": -1249120858.94,
+    "rows": 17688
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions to reserves",
+    "group": "",
+    "amount": 1214318096.54,
+    "rows": 256
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Contributions from reserves",
+    "group": "",
+    "amount": -1676532640.01,
+    "rows": 92
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net reserves",
+    "group": "",
+    "amount": -462214543.47,
+    "rows": 348
+   },
+   {
+    "section": "Internal transfers",
+    "item": "To capital",
+    "group": "",
+    "amount": 1120887706.16,
+    "rows": 5
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Parking Authority dividend",
+    "group": "",
+    "amount": 0.0,
+    "rows": 2
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Debt principal",
+    "group": "",
+    "amount": 590447696.01,
+    "rows": 1
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Net internal transfers",
+    "group": "",
+    "amount": 1249120858.7,
+    "rows": 356
+   },
+   {
+    "section": "Balance",
+    "item": "Balance",
+    "group": "",
+    "amount": -0.24,
+    "rows": 18044
+   }
+  ]
+ }
+}

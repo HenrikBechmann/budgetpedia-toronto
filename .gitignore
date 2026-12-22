@@ -32,3 +32,6 @@ dist/
 # Firebase
 .firebase/
 firebase-debug.log
+
+# The dashboard's build (npm run build in web/dashboard/). Rebuild before deploying.
+web/public/dashboard/

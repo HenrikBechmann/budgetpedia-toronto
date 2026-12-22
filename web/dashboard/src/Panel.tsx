@@ -1,0 +1,108 @@
+// A panel on the right: the selection broken down by the right lens.
+// Clicking a row drills down; the trail steps back.
+
+import type { Breakdown, Step } from './model'
+import { display, LEVEL_NAMES, money, pct, unitFor } from './model'
+import { Bars } from './Chart'
+import { download } from './Dialogs'
+
+export type Unit = ReturnType<typeof unitFor>
+export const unitWords = (u: Unit) => (u.suffix === 'M' ? 'Millions of dollars' : u.suffix === 'K' ? 'Thousands of dollars' : 'Dollars')
+
+interface Props {
+  tag?: string
+  year: number
+  years: number[]
+  onYear: (y: number) => void
+  selection: string
+  measureName: string
+  scaleText: string
+  trail: Step[]
+  onTrail: (n: number) => void
+  bd: Breakdown
+  factor: number
+  unit: Unit
+  chart: boolean
+  domain: [number, number]
+  onDrill: (s: Step) => void
+  onRows: () => void
+  onCite: () => void
+  active?: boolean
+  onActivate?: () => void
+}
+
+export function Panel(p: Props) {
+  const { bd, factor, unit } = p
+  const level = bd.level
+  const groups = bd.groups.map(g => ({ ...g, scaled: g.amount * factor }))
+  const total = bd.total * factor
+  const levelName = level ? LEVEL_NAMES[level] ?? level : ''
+  const title = `${p.measureName}, ${p.selection}`
+  const titleLine = level ? `${title}, by ${levelName}` : title
+  const crumbs = p.trail.map(s => display(s.col, s.value))
+  const tableCsv = () => {
+    const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
+    const head = [`# ${titleLine}. ${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets. ${location.href}`]
+    const lines = [cap(levelName), 'amount', 'share'].join(',')
+    const body = groups.map(g => [q(display(level!, g.value)), g.scaled.toFixed(2), total ? (g.scaled / total).toFixed(6) : ''].join(','))
+    return [...head, lines, ...body, ['Total', total.toFixed(2), '1'].join(',')].join('\n') + '\n'
+  }
+
+  return (
+    <section className={'panel' + (p.active ? ' active' : '')} onClick={p.onActivate} aria-label={p.tag ? `Panel ${p.tag}` : 'Analysis'}>
+      <div className="phead">
+        {p.tag && <span className="tag" title={p.active ? 'The outliner selects for this panel' : 'Click to select for this panel'}>{p.tag}</span>}
+        <label className="year">
+          <span className="sr">Year</span>
+          <select value={p.year} onChange={e => p.onYear(Number(e.target.value))}>
+            {p.years.map(y => <option key={y} value={y}>{y}</option>)}
+          </select>
+        </label>
+        <div className="trail">
+          <button className="crumb" disabled={p.trail.length === 0} onClick={e => { e.stopPropagation(); p.onTrail(0) }}>{p.selection}</button>
+          {crumbs.map((c, i) => (
+            <span key={i}> › <button className="crumb" disabled={i === crumbs.length - 1} onClick={e => { e.stopPropagation(); p.onTrail(i + 1) }}>{c}</button></span>
+          ))}
+        </div>
+      </div>
+      <div className="ptitle">
+        <h2>{p.measureName}: <span className="big">{money(total, unit)}</span></h2>
+        <p className="sub">{p.year} approved budget, {p.scaleText}.{level ? ` By ${levelName}; click a row to look inside it.` : ''}</p>
+      </div>
+      {!level && <p className="reason">{bd.reason}</p>}
+      {level && !p.chart && (
+        <table className="fig">
+          <thead><tr><th>{cap(levelName)}</th><th className="n">Amount</th><th className="n">Share</th></tr></thead>
+          <tbody>
+            {groups.map(g => (
+              <tr key={g.value} className="click" onClick={e => { e.stopPropagation(); p.onDrill({ col: level, value: g.value }) }}>
+                <td><button className="rowbtn">{display(level, g.value)}</button></td>
+                <td className="n">{money(g.scaled, unit)}</td>
+                <td className="n soft">{pct(total ? g.scaled / total : null)}</td>
+              </tr>
+            ))}
+          </tbody>
+          <tfoot><tr><th>Total</th><td className="n">{money(total, unit)}</td><td className="n soft">{pct(1, 0)}</td></tr></tfoot>
+        </table>
+      )}
+      {level && p.chart && (
+        <Bars
+          title={titleLine}
+          subtitle={[`${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets.`]}
+          bars={groups.map(g => ({ key: g.value, label: display(level, g.value), value: g.scaled / unit.div, text: money(g.scaled, unit) }))}
+          domain={p.domain}
+          unit={unitWords(unit)}
+          onPick={v => p.onDrill({ col: level, value: v })}
+        />
+      )}
+      <div className="pfoot">
+        <span className="soft">{bd.rows.idx.length.toLocaleString('en-CA')} rows</span>
+        <button onClick={e => { e.stopPropagation(); p.onRows() }}>See the rows</button>
+        {level && <button onClick={e => { e.stopPropagation(); download(`budgetpedia-toronto-${p.year}-table.csv`, tableCsv()) }}>Download the table</button>}
+        <button onClick={e => { e.stopPropagation(); p.onCite() }}>Cite</button>
+      </div>
+    </section>
+  )
+}
+
+export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)

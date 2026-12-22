@@ -42,7 +42,7 @@ The City of Toronto's approved operating budgets for each year from 2019 to 2026
 - **Names change.** Only 32 of the 88 program names appear in all eight years. Some changes are new spelling, others are reorganizations. Trends by program name come later, once the names are matched.
 - **2021 and 2022 aren't comparable as totals.** From 2022, the City's detailed budgets show $1.0 to $1.2 billion more revenue than expenses, all of it in Toronto Water, Solid Waste Management Services and the Toronto Parking Authority.
 - **The detailed budgets' totals are higher than the budget books' totals.** Most of the difference is the special levies, such as the City Building Fund: property taxes set aside for capital costs. The detailed budgets include them; the budget books' totals leave them out.
-- **The City's categories change between years,** most of all salaries and benefits, charges between divisions, and transfers to capital. In 2026, money recovered from the capital budget moved from revenues to negative expenses. Our statement lines treat it the same way in every year, but the City's own categories don't.
+- **The City's categories change between years,** most of all salaries and benefits, charges between divisions, and transfers to capital. In 2026, money recovered from the capital budget moved from revenues to negative expenses, so the City's own totals for 2025 and 2026 aren't comparable. Our 2025 statement moves it the same way, so our two years match.
 
 ## Who made this
 

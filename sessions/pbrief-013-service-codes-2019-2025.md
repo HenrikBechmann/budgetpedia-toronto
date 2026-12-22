@@ -62,7 +62,11 @@ depends_on: pbrief-012 (the 2026 service codes, approved 2026-12-22); pbrief-010
 
 ## Approval
 
-_(Henrik's decision on each proposal, with the date)_
+- **The codes** (Henrik, 2026-12-22: "I agree to your assessments", recorded by the planner): list A in bulk (137 rows), list B as proposed (94 rows), and decisions 1 to 13 as recommended in the Report, with one change:
+  - **Decision 8 changed:** Engineering Transit Review & Acceptance keeps code **S040** back to 2019, under both names ("Engineering Review & Acceptance" 2019–2024, renamed in 2025). No new code S175 and no `from_code` on the 2026 row. The 2026 drop gets a trend note instead. This follows the approved rule, "a code follows the name; a note follows the contents", and matches decisions 9 and 13. S175 is left unused.
+  - **Decision 10 approved as recommended:** add `from_code` to the approved 2026 rows S145 (from S195 and S193) and S149 (from S193), citing the 2026 budget book's descriptions (p.232). Those two rows' status gains "; from_code added by pbrief-013 (Henrik, 2026-12-22)".
+  - Every proposed row is then marked `approved (Henrik, 2026-12-22; proposed by pbrief-013)`.
+- **The data problems found:** to `notes/known-data-problems.md` (Technology Services 2026 split, the Engineering Review timing, Housing Development grants), and the two missing moves to `mappings/program-scope-changes.csv` (Emergency Management P40 to P33, Toronto Office of Partnerships P43 to P10, 2020), in the coding brief after cbrief-039.
 
 ## Report
 

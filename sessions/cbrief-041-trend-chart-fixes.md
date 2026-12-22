@@ -1,6 +1,6 @@
 ---
 title: The trend chart's names in one column at the right, trends charted as clicked, and the cbrief-040 review's follow-ups, before the deploy
-status: done 2026-12-22 (approved by Henrik 2026-12-22, with item 9's About section); the Housing note waits for Henrik
+status: done 2026-12-22 (approved by Henrik 2026-12-22, with item 9's About section); the Housing note approved by Henrik 2026-12-22
 written: 2026-12-22
 depends_on: cbrief-040 (done) and its Review (533f018); Henrik's decisions of 2026-12-22 in sessions/agenda.md ("Trend chart formatting") and below
 ---
@@ -186,3 +186,16 @@ Run 2026-12-22 on Opus 5.5. Commits: `5f04841` (items 1 to 9 and the version wor
 **For the skill:** nothing in this brief changes `prepare-budget-year`. A general rule for citing budget books, which could go into the skill or the notes: a budget book's line for a service can combine two services of the detailed budget. Before quoting it as one service's figure, check it against the services' sum.
 
 **Usage:** at the start, 55% of the week and 80% of Fable (resets Sunday December 27). The end reading is asked of Henrik when the run finishes.
+
+**Henrik's answers** (2026-12-22, through the planner: "agreed to all"):
+
+- **The Housing note is approved as worded.** Only its `status` and `kind_status` changed, to "approved (Henrik, 2026-12-22; cbrief-041)". No other column or row changed.
+  - The status sentence in `notes/known-data-problems.md` now says all five have an approved note: four from cbrief-040, and the Housing note from cbrief-041.
+  - `export_dashboard.py` passed: 20 notes (17 breaks, 3 periods). Only `common.json` changed; the year files are unchanged.
+  - The dashboard is rebuilt from `6b74c42`, and About shows that commit with no "+".
+  - Quick check, with one `vite preview` on 4319 and one headless browser, both closed by process id. Swap stayed at 1.6 GB, and no page had an error. The note shows between 2024 and 2025 on Housing Secretariat › Housing Development and Revitalization, and on Housing Secretariat by service. It doesn't show on Toronto Police Service by service. Not deployed.
+- **Q1:** the Housing Secretariat's program-wide 2025 outlook figures stay out of the note.
+- **Q2:** the title going under the sticky bars only on scrolling is fine as it is.
+- The "Seen, not changed" items stay as they are.
+
+**Usage at the end:** waiting for Henrik's reading.

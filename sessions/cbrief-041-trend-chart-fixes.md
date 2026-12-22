@@ -199,3 +199,58 @@ Run 2026-12-22 on Opus 5.5. Commits: `5f04841` (items 1 to 9 and the version wor
 - The "Seen, not changed" items stay as they are.
 
 **Usage at the end:** waiting for Henrik's reading.
+
+## Review
+
+_(added by a fresh session, 2026-12-22, Opus 5.5. Reviewed at b16919c. The commits made since then, a3d4473, eac45f8 and 6faa660, touch only `sessions/`, `mappings/service-functions.*.csv` and `ai-scripts/check_function_groupings.py`, none of which the dashboard or its exporter reads. Every item, and the two added items, is done as the brief says. No figure changed. The figures and quotes in the new text agree with their sources. The trend charts read well at every size the brief names. Nothing found blocks the deploy. The small findings are below.)_
+
+- **No figure changed:**
+  - `git diff 954aac9 -- web/dashboard/public/` shows only `common.json`, with the 15 lines of the Housing note. The eight year files are unchanged.
+  - `export_dashboard.py --out` into a scratch folder, with a copy of the committed mappings, gives the committed year files and `common.json` byte for byte: 20 notes, 17 breaks and 3 periods. `lenses.json` differs only in its `groupings_as_of` dates, as expected for a copy outside git.
+  - `check_organization.py`, on the same copy, passes: 62 codes, 469 name-years, 469 placements.
+  - **The dashboard's year files against `output/`:** the row counts match in all eight years: 19,434, 17,788, 17,133, 19,724, 20,137, 18,595, 20,562 and 18,044. Every expense and revenue line matches `output/{year}.statement.csv`, and so do the transfer lines (contributions to and from reserves, to capital, debt principal, the Parking Authority's dividend and earlier earnings).
+  - **The built copy is current.** `web/public/dashboard/data/` is byte-identical to `web/dashboard/public/data/`. A scratch build from the same sources gives the same JavaScript and CSS once the commit string is the same; `index.html` differs only in the script's file name. About shows "from commit 6b74c42" with no "+".
+- **Item 4, trends charted as clicked:** Land transfer tax, To capital and Federal support each have an amount in all eight years, and every amount matches `output/{year}.statement.csv` and the Report ($ millions, 2019 to 2026):
+  - Land transfer tax: 729.5, 794.0, 694.0, 944.0, 944.0, 880.1, 986.1, 849.9;
+  - To capital: 358.3, 354.3, 339.2, 1,344.0, 1,365.8, 1,067.6, 1,117.7, 1,120.9;
+  - Federal support: 214.3, 251.4, 288.4, 287.6, 915.5, 1,160.1, 1,530.8, 1,261.8.
+  - On screen, each breaks down by the City's category, with no "–" year: Land transfer tax is Sundry and Other Revenues "(to 2020)" and Other Revenue from 2021; To capital's Contribution To Capital has a point in every year, including $1,344.0M and $1,365.8M in 2022 and 2023; Federal support is Federal Subsidies, plus Other Revenue "(to 2024)".
+  - The old long-form link `select=revenue|Land transfer tax|Other Revenue|Taxation|Mun Land Transfer Ta` opens `select=revenue|Land+transfer+tax`.
+  - **Links there and back:** I walked the outliner in 2019, 2021, 2023 and 2026, in all four lenses (counting the 2026 structure) and under all four measures plus all rows together, down to the level above commitment items: 24,542 rows. For every row, the link written for it (`resolvePath()` of its `path`) opens the same row. Long-form links are covered in finding 6.
+  - I traced `resolvePath()` and `breakdown()` in the code. A short path breaks down past single and skipped levels as before, and the outliner's open and selected states work with it.
+- **Item 6, the Housing note,** recomputed from `output/2023` to `output/2025` and the year files:
+  - Other Expenditures: $172.18M in 2023 and $255.49M in 2024. Expenses as published: $286.34M in 2024 and $2.87M in 2025. The dashboard's expenses: $281.03M and $2.08M. The series, 2019 to 2026: 8.3, 11.8, 40.1, 67.2, 174.8, 281.0, 2.1, 5.3.
+  - The 2024 revenues are federal $177.86M, reserve funds $68.35M and provincial $26.10M, and all three are near zero in 2025: "the federal, provincial and reserve fund money" is right.
+  - The 2025 book, p.166, gives "Housing Development, Revitalization and Improvement … $5.2 million". In the detailed budget, S004 is $2.87M and S003 $2.35M, together $5.22M. The other services on that page match the detailed budget: $7.35M, $808.61M and $19.24M against $7.4M, $808.6M and $19.2M.
+  - The note shows between 2024 and 2025 on Housing Secretariat › Housing Development and Revitalization, and on Housing Secretariat by service. It doesn't show on Toronto Police Service.
+- **Item 5:** the FIFA sentence agrees with `2026.City Manager Services.backgroundfile-261682.pdf`: $189,997.3K on pp. 10 and 12, "$190.0 million" on p. 3, and on p. 15 gross expenditures of $188,462.3K with "Reduced expenditures for FIFA (189,944.3)". "All five have an approved note" is right.
+- **Item 9, About:** the section is in place and its text is as approved. "Only 32 of the 88 program names appear in all eight years" is right (`working/` has 89, counting the 2021 filler "0"). The six links go to `…/blob/main/mappings/<file>`, and all six files are in git. The new "Names change" is as approved.
+- **Items 7 and 8, and added item A,** on screen:
+  - Under By inputs, `select=Expenses`, `Revenues` and `Transfers` open `expense`, `revenue` and `transfer`. Under By program, `select=Expenses` gives the usual notice.
+  - `select=Toronto Public Health|Environmental Health|No Such Activity` gives the notice naming "No Such Activity" and opens Toronto Public Health › Environmental Health.
+  - Compare shows the approved wording. Under Direct service costs, the notes come in the order 2019–20, 2020–21, 2021–22, 2025–26. The build date is Toronto's (`vite.config.ts`).
+  - The busy chart's text reads "It shows the five largest in any year shown, and adds up the rest as …".
+  - The foot and About say "Dashboard version 1 (beta) · built December 22, 2026", and the trend's printed citation "Budgetpedia dashboard version 1 (beta)". Downloads and the Cite text use the same constant (`App.tsx`, `Panel.tsx`, `Trend.tsx`).
+- **Code checks:** both tsc runs give 0 errors. oxlint gives 15 warnings, none on lines from this brief's commits. On screen, "spent" appears only in "not what was actually spent".
+- **Click-through** (the planner's OK): one `vite preview` on 4321 and one headless Chrome, a new context per page, both stopped by process id. Ports 8080 and 5182 were left alone. Swap stayed at about 1.55 to 1.58 GB, and no page had an error. 26 pages:
+  - **Henrik's case, at 1400×1000:** no text overlaps and nothing runs past the chart. The title is at y 160, below the sticky bars (y 132). "Community and Social Services (to 2025)" and "Infrastructure and Development Services (to 2023)". In the 2026 structure, no "(to …)".
+  - **The narrowest splitter:** at 1280×720 the chart is 525 px wide and the axis shows '19 to '26, titled "Years ('19 is 2019)"; at 1400×1000, 645 px with the full years. At 390×844 the page keeps its 1,000 px minimum and scrolls sideways, as before; the chart is 545 px, with short years. No overlaps.
+  - **City Manager Services by service:** FIFA sets the scale; the names are spaced in the column, and "Strategic & Corporate Policy (to 2025)". One end dot touches the "2026" axis label by 6×2 px (see below).
+  - **Direct service costs by City's category:** "Salaries And Benefits (to 2020)" and "Transfers From Capital (to 2025)".
+  - **Few lines, all ending in the last year:** Toronto Police Service by service, two lines; Federal support, one line to 2026 and one "(to 2024)".
+  - **After a 60 px scroll,** the title goes under the sticky bars, as Henrik accepted (Q2).
+  - **Print preview of a trend:** chart, table, citation and foot.
+  - **Compare at 1,000 px,** Police against TTC Conventional, as a table and as a chart: the Measurements box and its headings fit, the buttons keep their words on one line, and the page doesn't scroll sideways. The bar charts still cut their amounts, as the Report says ("$1,592.8M" runs 8 px past its chart).
+
+**Small findings** (none blocks the deploy):
+
+1. **A single-year line can hide under another line's dot.** In Henrik's case, Community and Emergency Services exists only in 2026 ($2,304.9M), so it's one dot, and it sits almost on the Rows not charted dot ($2,243.9M). Its name is in the column and its amount is in the table, but on the chart it's barely visible. Community Development and Social Services, also 2026 only, is visible because it stands apart. Possible fix later: draw single-year lines' dots larger, or on top.
+2. **The chart's "…" menu button shows over the sticky settings bar after scrolling** (at about x 1350, y 111 at 1400×1000). Vega-embed gives the button `z-index: 1000`, and the sticky bars (`.stick`, `.rhead` in `index.css`) have 10 and 5. This is older than this brief. A rule such as `.vega-embed summary { z-index: 4 }` would put it under the bars.
+3. **One end dot touches the "2026" axis label** in City Manager Services by service: Executive Administration's dot, near zero, overlaps the label by 6×2 px. Hard to see.
+4. **The Housing note says "the grants it gave in 2023 and 2024".** In 2023 the service was named New Affordable Housing Development. It is the same code, S004, and the trend's "Published as …" gives the earlier name, so the wording is fair. No change needed.
+5. **For the deploy:** the next build will show a later commit than 6b74c42, from the pbrief-015 and agenda commits. Its data and code are the same, since nothing the dashboard reads has changed since.
+6. **Some long-form links open the lower level, not the row.** In the same walk, a row's long form (its `full`) resolves back to the row itself under all rows together. Under one measure it doesn't always: 1,858 of the rows (12 under Expenses, the default, 15 under Net cost, and the rest under Revenues and Transfers) resolve to the long form itself. `resolvePath()` compares rows over all measures, while the outliner passes over levels that are single under the chosen measure. Example: under Revenues, Non-Program Taxation Tax Levy's long form is `…|Corporate Accounts|*|Tax Levy`. That link opens the Tax Levy commitment item, which is a real node, with no notice. Only links saved from builds before this brief have the long form, and the dashboard was never deployed, so only Henrik's own saved links could be affected. The Report's example, under By inputs, works. No change needed unless Henrik has such links.
+
+**Questions for Henrik:** should findings 1 and 2 go into the deploy, or into a later brief? I'd recommend fixing 2 before the deploy, since it's one line of CSS, and leaving 1 for later.
+
+**Usage:** I asked Henrik for a `/usage` reading at the start and at the end. Neither had been given when this was written.

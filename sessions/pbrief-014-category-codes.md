@@ -68,7 +68,7 @@ depends_on: Henrik's decision of 2026-12-22 below; each year's approved mappings
 
 ## Report
 
-- **Model and usage:** Claude Opus 5.5. `/usage` at the start (relayed by the planner, 2026-12-22): weekly 52%, Fable 77%, resetting Sun Dec 27, with cbrief-039 and pbrief-013 running too. End: not taken yet.
+- **Model and usage:** Claude Opus 5.5. `/usage` at the start (relayed by the planner, 2026-12-22): weekly 52%, Fable 77%, resetting Sun Dec 27, with cbrief-039 and pbrief-013 running too. End (relayed by the planner, 2026-12-22): weekly 53%, Fable 77%, resetting Sun Dec 27. These are figures for the whole account.
 - **Produced:** `mappings/codes.categories.csv` (22 codes, 23 rows) and `mappings/codes.sub-categories.csv` (64 codes, 85 rows), every row `proposed (pbrief-014)`. They were drafted by a one-off script (in the session's scratch folder, not kept) and checked with pbrief-013's `ai-scripts/check_codes.py`. No other file changed, apart from this brief and its line in the queue.
 - **Decisions still needed from Henrik:** the ten notes, redrafted from `output/` (see "Notes redrafted from output/"). Lists A and B and questions 1 to 4 are approved.
 - **What the skill should learn:** see the end of this Report.

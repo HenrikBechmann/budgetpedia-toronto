@@ -38,6 +38,24 @@ For the next planner session, whose name should start with "Budgetpedia Agenda".
 
 **Sticky controls** (Henrik, 2026-12-22, while reading the About drawer): the header, the settings bar and the "Break down" row stay in view while the page scrolls, as the outliner already does. Also, the prompts of the control groups in bold: View, Measure, Dollars, Programs, Show, Select, Years, Break down, and the compare panels' own prompts. Use semibold (600), in the ink colour, not the soft grey. The checkbox's "Per 100,000 population" is an option, not a prompt, so it stays plain. Also, in the About text (Henrik, 2026-12-22: the 2021/2022 break is "bogus", so say we've fixed it): take "2021 and 2022 aren't comparable as totals" out of Weak points, and add to "Where the figures come from": "**What our statements fix.** From 2022, the City's detailed budgets show $1.0 to $1.2 billion more revenue than expenses, all of it in Toronto Water, Solid Waste Management Services and the Toronto Parking Authority. They show these programs' surpluses, but not where the money goes. We add it as money moved inside the City, so every year balances and 2021 and 2022 can be compared. One difference remains: before 2022, the City called the money Toronto Water and Solid Waste set aside for capital contributions to reserves, so in those years it sits on a different line." (Source: the 2022 explanation page, change 1 and "Money moved between the City's own accounts".) Do it in the fix pass after the review of cbrief-037 and cbrief-038, not while the review is reading the working folder, and rebuild afterwards.
 
+**Matching names across years** (agreed, Henrik, 2026-12-22). The plan is to match every level of the City's classification across 2019–2026 except commitment items, as programs already are by code. The About text says so (relayed to cbrief-039). Labels in `working/`, counted within their program after small clean-ups (case, "&", spaces):
+
+| Level | Per year | Distinct, 8 years | Same in all 8 |
+|---|---|---|---|
+| Categories | 15–17 | 22 | 10 |
+| Sub-categories | 60–61 | 64 | 59 |
+| Services | 149–167 | 306 | 70 (2026 coded by pbrief-012) |
+| Activities | 306–337 | 709 | 96 |
+| Commitment items | 653–709 | 1,243 | 180 (not planned) |
+
+The order of the planning briefs, after cbrief-039 and the "By functions" lens:
+
+1. **Services**, 2019–2025, against the 2026 codes. The judgement calls are splits, merges and moves, some already in `program-scope-changes.csv`.
+2. **Categories and sub-categories**, in one short brief. The names are easy. Some categories change meaning (salaries and benefits, inter-divisional charges, capital transfers), so those matches need a note, or a trend shows a jump that isn't real. This makes the "By inputs" trends chartable.
+3. **Activities**, after services, split by group of programs over two or three briefs.
+
+Each brief sorts its proposals into two lists: names that are the same or differ only in spelling, for approval in bulk, and the real judgement calls, for Henrik to read. A name with no partner in other years gets its own code, marked as starting or ending, and its line starts or stops in the chart. Nothing is guessed. When that happens, the About text needs a sentence saying so.
+
 **pbrief-012 approved** (70df890), with "Common services" and a City section of its own for the corporate accounts. **pbrief-011 approved**, with every recommendation. Next for each: a coding brief once the dashboard review is done (the functions lens; the staff-table additions and the staffing measures), and a planning brief to code the 2019–2025 services.
 
 **The combined table of all eight years stays** (Henrik, 2026-12-22): the dashboard shows the figures, but people working in their own tools need every row of every year in one file. The front page will say "Next: all eight years in one table to download, for your own analysis."

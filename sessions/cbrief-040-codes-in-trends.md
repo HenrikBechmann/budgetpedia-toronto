@@ -1,6 +1,6 @@
 ---
 title: Trends that follow codes (services, categories, sub-categories, and programs in the program view), the activity level hidden where it adds nothing, links that keep working, and the trend notes for codes
-status: waiting on Henrik (approval of this brief; the cbrief-039 review's follow-ups may be added)
+status: queued (approved by Henrik 2026-12-22; runs after the cbrief-039 review, whose follow-ups may be added)
 written: 2026-12-22
 depends_on: cbrief-039 (done) and its Review; pbrief-013 and pbrief-014 (codes approved 2026-12-22); Henrik's decisions of 2026-12-22 in sessions/agenda.md
 ---
@@ -20,7 +20,7 @@ depends_on: cbrief-039 (done) and its Review; pbrief-013 and pbrief-014 (codes a
 - `sessions/agenda.md`: the paragraphs "Matching names across years", "Activities" and "Before the deploy, too".
 - `web/dashboard/src/url.ts`: the address state.
 
-**Approval:** Henrik, 2026-12-22, item by item as below, except where it says "for Henrik".
+**Approval:** Henrik, 2026-12-22 ("agreed to all"), item by item as below, including the filing of notes 3, 4 and 6 and the wording in item 6. Only the service notes' wording in item 5 still goes to Henrik, in the Report.
 
 **Output**
 
@@ -39,7 +39,7 @@ depends_on: cbrief-039 (done) and its Review; pbrief-013 and pbrief-014 (codes a
 5. **The trend notes for codes.**
    - Add a `codes` column to `mappings/trend-notes.csv` (codes separated by `|`). A note shows on a trend of any code it names, with the same break or period rule as now.
    - Add pbrief-014's approved notes word for word. Notes 1, 2, 7, 8, 9 and 10 are new rows, with the ids pbrief-014 gave. Note 5 is already the `internal-charges-2020` text: add its codes.
-   - Notes 3, 4 and 6 share their subject with a statement note. Filing is **for Henrik** (see "Open for Henrik").
+   - Notes 3, 4 and 6 share their subject with a statement note. Keep the statement notes as they are, and give the three code notes rows of their own, with ids ending `-codes`, each shown only on the codes it names (Henrik, 2026-12-22). Note 4 quotes Contribution To Capital as $349.5M in 2021, where the statement's To capital line shows $339.2M, so it mustn't show on the statement's lines.
    - Each note's `kind` and `years`: propose them in the Report from the figures in all eight years, as cbrief-039 did. Mark them `proposed`.
    - Service notes, **wording for Henrik**, drafted from `output/` with every amount checked:
      - Engineering Transit Review & Acceptance (S040), 2026: part of the service moved to Development Review (2025 book p.145).
@@ -47,19 +47,15 @@ depends_on: cbrief-039 (done) and its Review; pbrief-013 and pbrief-014 (codes a
      - Technology Services, 2025 to 2026: three services end and three begin, and the detailed budget's 2026 split differs from the budget book's.
      - Public Health, 2026: three services end and others take over their work (the 2026 book p.232).
    - The exporter shows only notes whose `status` starts with `approved`, and reports the others. Before the deploy every note must be approved.
-6. **The About text.** Once trends follow codes, "Names change" is out of date. Proposed wording, **for Henrik**, in place of everything after "Some changes are new spelling, others are reorganizations.":
+6. **The About text.** Once trends follow codes, "Names change" is out of date. Approved wording (Henrik, 2026-12-22), in place of everything after "Some changes are new spelling, others are reorganizations.":
    > We give each program, service, category and sub-category one code for all years, so a renamed one stays one line in the trends, and we list the services that moved between units. Where a line keeps its name but what goes into it changes, its trend carries a note. We plan to match the activities that carry real detail later, such as winter road maintenance. From 2021 the City leaves most activities "Not assigned". Until activities are matched, their trends show a table instead of a chart. We don't plan to match commitment items, the lowest level, which change too often.
 
-   Also add, under the citations (wording **for Henrik**): "Links show the latest revision. Earlier revisions stay downloadable from each year's page." Update the By program text and the other reasons that say a level "isn't matched yet". List every changed sentence in the Report.
+   Also add, under the citations (approved, Henrik, 2026-12-22): "Links show the latest revision. Earlier revisions stay downloadable from each year's page." Update the By program text and the other reasons that say a level "isn't matched yet". List every changed sentence in the Report.
 7. **Data files** (Henrik, 2026-12-22, pbrief-013's approval):
    - Add two rows to `mappings/program-scope-changes.csv`: Emergency Management, P40 to P33, 2020; Toronto Office of Partnerships, P43 to P10, 2020. New rows only, with the same columns, and a reason and source for each. Others read this file from GitHub.
    - Add to `notes/known-data-problems.md`: the Technology Services 2026 split; the Engineering Review timing; the Housing Development grants (pbrief-013 Report, "Data problems found"); and the 2026 rise in internal charges, $262.6M without the corporate pair, $74.1M of it in City Manager Services (pbrief-014 Report, note 5). Trace that rise if a page or two of the 2026 budget notes explains it. Otherwise list it as not traced.
 8. **Small items from the cbrief-039 Report:** in print, hide "Tick rows in the table to choose others."
 9. **Rebuild** `web/public/dashboard/`, and say which commit it was built from.
-
-**Open for Henrik (the planner brings these before this brief runs):**
-
-- **Filing notes 3, 4 and 6.** Note 3 (`capital-from-current-2024`) quotes figures that equal the statement lines. Note 4 quotes Contribution To Capital as $349.5M in 2021, but the statement's To capital line shows $339.2M that year. Note 6 describes the City's categories, not our lines. The planner's recommendation is to keep the statement notes as they are and give the three code notes rows of their own (ids ending `-codes`), each showing only on the codes it names.
 
 **Checks**
 

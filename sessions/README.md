@@ -49,7 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-040](cbrief-040-codes-in-trends.md) | Trends that follow codes, programs in the program view, the activity level hidden where it adds nothing, links that keep working, and the trend notes for codes | waiting on Henrik (approval of the brief, the filing of notes 3, 4 and 6, and the About wording); then after the cbrief-039 review |
+| [cbrief-040](cbrief-040-codes-in-trends.md) | Trends that follow codes, programs in the program view, the activity level hidden where it adds nothing, links that keep working, and the trend notes for codes | queued (approved by Henrik 2026-12-22); runs after the cbrief-039 review |
 | [pbrief-013](pbrief-013-service-codes-2019-2025.md) | Propose service codes for 2019 to 2025, matched to the 2026 codes, so trends can follow services | done 2026-12-22, approved by Henrik 2026-12-22 (decision 8 changed: S040 back to 2019; from_code added to S145 and S149); data problems go to the coding brief after cbrief-039 |
 | [pbrief-014](pbrief-014-category-codes.md) | Propose codes for the City's categories and sub-categories, 2019 to 2026, so trends can follow them | done 2026-12-22, approved by Henrik 2026-12-22 (22 category and 64 sub-category codes, check ok in all years; ten trend notes redrafted from output/ and approved, notes 4 and 5 filed under cbrief-039's note_ids) |
 | [pbrief-012](pbrief-012-functions-lens.md) | Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026 | approved 2026-12-22 ("Common services"; corporate accounts get their own City section); next: a coding brief after cbrief-039, and a planning brief to code the 2019–2025 services |

@@ -497,11 +497,14 @@ export const UNMATCHED: Record<string, string> = {
 /** A chart has room for this many lines with names; with more rows, it shows this many of the largest, and adds up the rest. */
 export const MAX_LINES = 6, TOP_LINES = 5
 
-/** The largest rows by the latest year's amount, as names. Rows with no amount that year come last. */
+/**
+ * The largest rows by their largest amount in any year shown, as names, so that a line that has ended can still be
+ * among them (Henrik, 2026-12-22: cbrief-040, decision 5). Rows with no amount in any year come last.
+ */
 function largest(rows: Series[], n: number): string[] {
-  const latest = (s: Series) => s.values[s.values.length - 1]
-  return rows.map((s, i) => ({ s, i, v: latest(s) }))
-    .sort((a, b) => (b.v === null ? -1 : Math.abs(b.v)) - (a.v === null ? -1 : Math.abs(a.v)) || a.i - b.i)
+  const peak = (s: Series) => s.values.reduce<number>((m, v) => (v === null ? m : Math.max(m, Math.abs(v))), -1)
+  return rows.map((s, i) => ({ s, i, v: peak(s) }))
+    .sort((a, b) => b.v - a.v || a.i - b.i)
     .slice(0, n).map(x => x.s.name)
 }
 
@@ -526,8 +529,8 @@ export interface Charted {
 }
 
 /**
- * The rows a trend charts. Up to six rows: all of them. Seven or more: the ticked rows, or the five largest by the
- * latest year's amount if none have been chosen, and "Other" for the rest added up.
+ * The rows a trend charts. Up to six rows: all of them. Seven or more: the ticked rows, or the five largest by their
+ * largest amount in any year shown if none have been chosen, and "Other" for the rest added up.
  * A ticked row keeps its place, and so its colour, when other rows are ticked or unticked.
  */
 export function chartedRows(rows: Series[], ticked: string[] | null): Charted {

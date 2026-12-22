@@ -125,7 +125,7 @@ depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrie
 
 Run on 2026-12-22 by Claude Opus 5.5 (Claude Code). Commits: **8d931bb** (the data and `output/staffing.csv`) and **0ba700a** (the dashboard), then this Report. Built, not pushed, not deployed.
 
-**Usage:** start reading 56% weekly, 83% Fable (from the planner). End reading: asked for through the planner.
+**Usage:** start reading 56% weekly, 83% Fable (from the planner); end reading 57% weekly, 84% Fable (Henrik, 2026-12-22).
 
 **Added by Henrik, 2026-12-22 (parking tag operations).** Through the planner, Henrik chose (A): the positions in Non-Program Expenditures (P30) show as parking tag operations, with no figure per position. That's 394 positions (407 in 2019, 397 in 2020). They're left out of every group's total, and wherever a count shows, a separate line reads "Plus 394 in parking tag operations, which have no measure." **Point 4 corrected by Henrik's choice of (A):** these positions are a count with no measure, which item 4 didn't foresee.
 

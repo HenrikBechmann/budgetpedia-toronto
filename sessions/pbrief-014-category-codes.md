@@ -1,6 +1,6 @@
 ---
 title: Propose codes for the City's categories and sub-categories, 2019 to 2026, so trends can follow them
-status: waiting (on Henrik's approval of lists A and B and the notes)
+status: waiting (codes approved by Henrik, 2026-12-22; the trend notes are being redrafted from output/)
 written: 2026-12-22
 depends_on: Henrik's decision of 2026-12-22 below; each year's approved mappings in mappings/{year}.groups.csv
 ---
@@ -59,7 +59,9 @@ depends_on: Henrik's decision of 2026-12-22 below; each year's approved mappings
 
 ## Approval
 
-_(Henrik's decision on each proposal, with the date)_
+- **The codes** (Henrik, 2026-12-22: "agreed to all", recorded by the planner): the rule (a code follows the name, a note follows the contents), list A in bulk (5 categories, 48 sub-categories, 7 display names), questions 1 to 4 as recommended, and list B as proposed, B1 to B12, including B2 (a new code C17 for Other Revenue). Every row of `mappings/codes.categories.csv` and `codes.sub-categories.csv` is marked `approved (Henrik, 2026-12-22; proposed by pbrief-014)`.
+- **The ten notes: sent back** (Henrik, 2026-12-22). They were drafted from `working/`, but the dashboard shows `output/`, where journal entries J01 to J03 add rows from 2022. For example, Contribution To Reserves/Reserve Funds is $1,569.5M (2021), $679.1M (2022), $817.7M (2023) in `output/`, and Contribution To Capital $349.5M, $1,344.0M, $1,365.8M. So notes 3 and 4 describe the City's file, not what readers see, and notes 5 and 10 may too. Redraft all ten from `output/` figures, checking each amount there, and bring them back for approval word for word.
+- **For the coding brief:** keep the notes in one file with cbrief-039's trend notes (`mappings/trend-notes.csv`), with a codes column, and keep their wording consistent.
 
 ## Report
 

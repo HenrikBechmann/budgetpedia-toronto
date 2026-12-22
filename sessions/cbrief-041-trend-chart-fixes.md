@@ -1,6 +1,6 @@
 ---
 title: The trend chart's names in one column at the right, trends charted as clicked, and the cbrief-040 review's follow-ups, before the deploy
-status: waiting (for Henrik's approval of the brief and of item 9's About section)
+status: queued (approved by Henrik 2026-12-22, with item 9's About section)
 written: 2026-12-22
 depends_on: cbrief-040 (done) and its Review (533f018); Henrik's decisions of 2026-12-22 in sessions/agenda.md ("Trend chart formatting") and below
 ---
@@ -19,7 +19,7 @@ depends_on: cbrief-040 (done) and its Review (533f018); Henrik's decisions of 20
 - `notes/known-data-problems.md`: the section cbrief-040 added.
 - For the Housing note: `output/2024` and `output/2025`, the year files in `web/dashboard/public/data/`, and the 2025 budget book, PDF p.166.
 
-**Approval:** Henrik, 2026-12-22. The chart formatting was agreed ("agreed, one column at the right"). The review's follow-ups and the answers to its questions (a) to (d) were approved with the planner's recommendations ("agreed to all"). Item 9, the About section on continuity, was Henrik's idea the same day; its text is the planner's draft, waiting for his approval. Wording that still goes to Henrik, in the Report: the Housing note (item 6).
+**Approval:** Henrik, 2026-12-22. The chart formatting was agreed ("agreed, one column at the right"). The review's follow-ups and the answers to its questions (a) to (d) were approved with the planner's recommendations ("agreed to all"). Item 9, the About section on continuity, was Henrik's idea the same day; its text, as drafted by the planner, was approved with the brief (Henrik, 2026-12-22: "agreed, cbrief-041 approved with the About section"). Wording that still goes to Henrik, in the Report: the Housing note (item 6).
 
 **Output**
 
@@ -54,7 +54,7 @@ depends_on: cbrief-040 (done) and its Review (533f018); Henrik's decisions of 20
    - Trend notes are listed by year, earliest first, whatever kind or file row they come from.
    - The build date is Toronto's local date, not UTC (`vite.config.ts`).
 8. **The text under a busy chart** (question (d): approved): "It shows the five largest in any year shown, and adds up the rest as …". Keep the rest of the sentence as it is.
-9. **About: a section "How we follow names across years"** (Henrik's idea, 2026-12-22), after "Where the figures come from". It explains the method, which is now spread over "Names change" in Weak points and the trend subtitles. Weak points then keeps only what is still weak. Check every figure and claim against the files before using it, and list any change of wording in the Report. The text (the planner's draft, for Henrik's approval):
+9. **About: a section "How we follow names across years"** (Henrik's idea, 2026-12-22), after "Where the figures come from". It explains the method, which is now spread over "Names change" in Weak points and the trend subtitles. Weak points then keeps only what is still weak. Check every figure and claim against the files before using it, and list any change of wording in the Report. The text (approved by Henrik 2026-12-22):
 
    > ## How we follow names across years
    >

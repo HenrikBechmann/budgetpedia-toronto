@@ -1,6 +1,6 @@
 ---
 title: Propose service codes for 2019 to 2025, matched to the 2026 codes, so trends can follow services
-status: waiting on Henrik
+status: done
 written: 2026-12-22
 depends_on: pbrief-012 (the 2026 service codes, approved 2026-12-22); pbrief-010 (program codes); Henrik's decision of 2026-12-22 below
 ---
@@ -70,6 +70,11 @@ depends_on: pbrief-012 (the 2026 service codes, approved 2026-12-22); pbrief-010
 
 ## Report
 
+- **After approval (2026-12-22):** applied as recorded under Approval.
+  - Decision 8 changed: the two S175 rows now carry S040, with no `from_code`, and S175 is left unused. The tables below still show S175 as proposed.
+  - Decision 10: `from_code` was added to the approved 2026 rows S145 (S195;S193) and S149 (S193), citing the 2026 book p.232. Their status says so.
+  - All 231 rows are now `approved (Henrik, 2026-12-22; proposed by pbrief-013)`. No other approved row changed.
+  - `check_codes.py --level service` and `--approved-only` both give "all years ok", for 2019 to 2026 in working/ and output/.
 - **Model and usage:** Claude Opus 5.5. At the start, Henrik's `/usage` read 52% of the weekly limit and 77% of the Fable limit (resetting Sunday 27 December), shared with two other Budgetpedia sessions. `ai-scripts/session_usage.py f2ca8107` gives 56 replies, 71,099 output tokens, 5.56 million cache reads and 248,383 cache writes. Those are the figures since the conversation was compacted; the earlier part isn't counted there. No `/usage` reading at the end yet.
 - **Produced:**
   - 231 proposed rows in `mappings/codes.services.csv`, all marked `proposed (pbrief-013, 2026-12-22)`. No approved 2026 row was changed: the diff only adds lines.

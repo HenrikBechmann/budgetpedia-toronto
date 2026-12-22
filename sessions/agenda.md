@@ -9,25 +9,13 @@ Last updated: 2026-12-22
 For the next planner session, whose name should start with "Budgetpedia Agenda" (the first is "Budgetpedia agenda for Tuesday December 22 (2)", which took over the same afternoon because the first planner session had grown long). Read this first. The carryforward from December 21 below still holds where this doesn't replace it, and its paragraphs from "Matching names across years" to "Alex Freeman's analysis" are today's decisions in full.
 
 **Where things stand.** The dashboard isn't deployed: deploy only when Henrik says. Today:
-- cbrief-039 finished (built from 4cae0f7), and its fresh review was running at the close (session "Cbrief-039 review and About text caveats"). The review also compares the About text's weak points with Alex Freeman's `registry/caveats.csv`, and reports that to Henrik and the planner.
+- cbrief-039 and its fresh review are done (a4d717a), and their sessions are archived (Henrik, 2026-12-22).
 - pbrief-013 (service codes) and pbrief-014 (category and sub-category codes, and ten trend notes) were approved and are done. Every row of the four code files is approved.
 
 **The order to the deploy:**
-1. The cbrief-039 review: done (a4d717a), no figure changed. Its follow-ups, a dashboard version number (Henrik's idea), and a new About weak point, "Our estimates and judgements", are added to cbrief-040 (Henrik, 2026-12-22). That weak point comes from comparing the About text with Alex Freeman's caveats: four that could move the surplus by 1% or more are explained on our year pages but not in About.
-2. [cbrief-040](cbrief-040-codes-in-trends.md), approved and queued:
-   - trends that follow codes, and programs by code in the program view;
-   - the activity level hidden where it adds nothing;
-   - links that keep working;
-   - the trend notes for codes;
-   - the About wording;
-   - pbrief-013's data problems.
-   
-   **Running** since the afternoon of 2026-12-22, in session "Cbrief-040 budgetpedia". Its start reading: 53% weekly, 77% Fable. The planner's jobs while it runs:
-   - When it asks about its click-through (one vite preview, not on 8080 or 5182, and one headless browser, closed by process id), check the machine first: swap, free memory, any other headless browser, and any Workboxes hold. Then give the OK.
-   - When it reports, check its commits and push, and that `program-scope-changes.csv` only gained rows, with its columns unchanged.
-   - Bring Henrik the wording in its Report: the four service notes, the Conservation Authority note, the break label "Between 2019 and 2020:", the About text's "Our estimates and judgements", and the special levies sentence.
-   - Then a fresh review of cbrief-040, in a prompt that names files only and gives no expected results.
-3. A fresh review of cbrief-040.
+1. The cbrief-039 review: done (a4d717a), no figure changed. Its follow-ups, a dashboard version number (Henrik's idea), and a new About weak point, "Our estimates and judgements", went into cbrief-040.
+2. [cbrief-040](cbrief-040-codes-in-trends.md): **done** (commits 79c2ef7 to 954aac9, pushed by the planner; built from 8b45c58, not deployed). The planner checked that `program-scope-changes.csv` only gained two rows, and that `trend-notes.csv` gained the approved `codes` column with no other change of columns. Henrik approved all its decisions (2026-12-22, "agreed to all"): the five service and Conservation Authority notes, the kinds of all 19 trend notes, the break label "Between 2019 and 2020:", the new on-screen wording, the About sentences (including "Our estimates and judgements" and the special levies), and charts that show the five lines that are largest in any year shown, not only the latest. Henrik gives its end `/usage` reading directly. Noted for the review: on City Manager Services, FIFA sets the scale, so the small lines' names crowd near zero; "It shows the five largest" doesn't say in which year (approved wording, left).
+3. A fresh review of cbrief-040: **next.** The prompt names files only, with no expected results, and asks the reviewer to get the planner's OK before its click-through.
 4. The deploy, when Henrik says, with:
    - the licence notices;
    - the credit to Alex Freeman, worded as agreed;

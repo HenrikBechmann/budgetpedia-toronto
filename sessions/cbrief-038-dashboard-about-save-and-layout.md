@@ -1,6 +1,6 @@
 ---
 title: The dashboard's About drawer, saving and sharing, compare layout and phone size
-status: done
+status: done 2026-12-22, reviewed 2026-12-22 (fresh session, with cbrief-037) with follow-ups for the fix pass (not deployed)
 written: 2026-12-22
 written_at: cf7ceca
 depends_on: cbrief-037 (done 2026-12-22); Henrik's decisions of 2026-12-22, below
@@ -176,9 +176,37 @@ _(added by the session that ran it, 2026-12-22)_
 
 ## Review
 
-_(added by a fresh session)_
+_(added by a fresh session, 2026-12-22, Claude Fable 5.2, with Claude Haiku 5.5 for one web page. One review covers cbrief-037 and cbrief-038. The recomputed totals and the tests of the checks are in cbrief-037's Review. The About text, the layout, saving, printing and the phone size are here. Reviewed at fdb8441. The built copy in `web/public/dashboard/` is from 6dcef81, and is the same, file for file, as a build of fdb8441. The later commit faebb6a changes only the agenda. No `/usage` readings were taken. Scripts and copies are in the scratchpad only. Nothing in the repository was changed except the two Review sections, the two briefs' status lines and the queue.)_
 
 - **Totals recomputed from the original files:**
+  - **This brief changes no amounts.** The ten data files are byte for byte what the exporter writes, and no year file has changed since b8be8f7. The recomputation from `output/` and the mapping files is in cbrief-037's Review: no differences.
+  - **The trend's download and citation,** in a browser: the CSV's figures equal the dashboard's model, which equals `output/`'s statements. By org units, City operations in 2019 is $6,001.9M as published and $5,867.7M in the 2026 structure. The $134.2M between them is "Not in the 2026 structure", in 2019 only. Citations start "Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statements of the City of Toronto's approved operating budgets, 2019 to 2026, revision 3 (2019 to 2025) and revision 4 (2026)" and end with the date retrieved. The revisions are the latest listed in `data/products/revisions.csv`.
 - **Dropped rows, double counting, unexplained jumps:**
+  - **None.** Nothing in this brief touches rows or amounts.
+  - **The built copy is current:** a build in the scratchpad is the same, file for file, as `web/public/dashboard/` (`index-D7LvND-x.js`, 1,143,355 bytes; `index-XGGw8mGj.css`, 11,284 bytes). `tsc` passes, and `oxlint` gives 15 warnings, as before.
 - **Mappings applied as approved:**
+  - **`lenses.csv`'s `in_sentence`** (program, inputs, org units) is used in the sentences, as approved for item 1. No other mapping changed for this brief.
+  - **Henrik's answers to questions 2 to 5** (37c924a) match what is built: the tints #fff9e0 for A and #eef5fd for B, the divider's default of 480 px, the trend citation's form, and "A blank cell means" in the trend's CSV.
+  - **The wording of items 1 and 2:** "Not shown: amounts here can be negative, so shares would mislead." under net and transfers. "Not shown: the amount in B is negative or under $1 million." "Per 100,000 population" everywhere. The footer's "Groupings by org units and the filters are ours, from the mapping files, and can change. Groupings as of December 22, 2026."
+  - **The About text against its sources,** sentence by sentence. Confirmed: 88 program names, 32 of them in all eight years (from `working/`, leaving out the 2021 filler rows' "0"). "$1.0 to $1.2 billion" ($1,003.4M to $1,179.0M). The operating surplus's definition, as on the 2026 page and the front page. The estimates, as in `common.json`. The 2025–2026 capital recoveries, as on the 2025 page. The lenses' levels, as in `lens-levels.csv`. Both links open in a new tab. Three sentences need changes: follow-ups 1 to 3.
+  - **In a browser** (headless Chrome on a scratch build, two short runs, no script errors, server and browser closed after each):
+    - **Tints:** in compare mode the list and the active panel take A's or B's tint, with "Selecting for panel A. Click a panel to select for it." A click on panel B switches the list's tint and puts `selecting=b` in the address. One panel alone has no tint (read in the code).
+    - **Divider:** the arrow keys move it (480 to 528 px), a double click resets it, and it's remembered. With long tables each panel scrolls inside itself.
+    - **About:** the drawer opens at the right, and closes by Escape, the ✕ and a click outside it.
+    - **Copy link:** shows "Copied" for two seconds, and the clipboard holds the address.
+    - **Save the chart:** offers PNG and SVG. The SVG file downloads. I read the PNG path in the code and didn't capture a file.
+    - **Save as PDF:** the print layout hides the header, list and dividers, and adds the date, the selection sentence, "This view:" with the address, and "Cite as:" for each panel. Chrome's PDFs of three views keep their links (16, 6 and 7) and keep the charts as drawings.
+    - **Phone:** at a phone's width the layout stays 1,000 px wide and at least 700 px high.
+  - **Contrast,** computed from the style sheet: the lowest for text on any tint is 4.54 to 1 (grey text on B's selected row), as the Report says. White on the A and B tags is 6.38 and 6.66. The active panel's border is 3.36 on white for A and 6.66 for B.
 - **Problems and follow-ups:**
+  1. **About, wrong: "The amounts Council approved before the year began."** (`about.md` line 15). None of the named sources says it, and the project's own pages say otherwise: Council approved the budget on March 7, 2019, February 19, 2020, February 18, 2021 and February 17, 2022 (the pages for 2019 to 2022; the later pages give no date). **Recommendation:** "The amounts Council approved for the year. They aren't what was actually spent." For Henrik.
+  2. **About and the trend, loose: "a few placements of our own, marked * in the list"** (`about.md` line 22; "marked * in the tree" in `Trend.tsx` line 268). The asterisk marks every placement that has a note: 9 to 12 a year. Of those, 3 to 6 are ours. The other 6 or 7 follow the City's table and carry a note for another reason (P08, P10, P26, P32, P46 and P54 every year, and P14 in 2026). The note itself says "Our placement." only for ours. **Recommendation:** "An asterisk in the list marks a placement with a note. A few are placements of our own, and their notes say so." For Henrik.
+  3. **About, true but with one exception: "Most of the difference is the special levies"** (line 44). Against the books' tax and rate supported totals it holds every year. In 2021 it doesn't hold against the book's table of expenditures by program (PDF p. 103): the detailed budget is $1,153.5M higher, and $963.6M of that is what Toronto Water and Solid Waste put aside for capital (`notes/known-data-problems.md`). **Recommendation:** Henrik decides whether to add a sentence for 2021. The agenda's planned change to the weak points (faebb6a) rewrites the lines beside this one, so settle them together.
+  4. **A citation carries a sentence about the table.** The citation of a By org units trend, as published, includes "A dash means the group wasn't there that year." (`Trend.tsx` line 61 takes the whole subtitle). **Recommendation:** leave that sentence out of citations, in the fix pass. Henrik approved the citation's form (question 4), so tell him.
+  5. **Dashes with no explanation.** The statement-line trend (for example Expected COVID-19 support, blank in 2019, 2020 and 2024 to 2026) and the trend in the 2026 structure show dashes, and blank cells in the CSV, with no sentence saying what they mean. The other two trends have one. **Recommendation:** add one line to each. New wording, for Henrik.
+  6. **"Groupings as of December 22, 2026" on a trend that uses no grouping.** Switching to Trend while "Break down" is By org units leaves `right=organization` in the address, and the statement-line trend then carries the groupings line in its footer, CSV and citation. **Recommendation:** show the line only when the trend uses a grouping of ours, in the fix pass.
+  7. **Copy link says nothing if copying fails** (no handler for a refused clipboard, `App.tsx` lines 404 to 409). **Recommendation:** show "Couldn't copy" and leave the address selected, in the fix pass.
+  8. **Notes only.** With "Per 100,000 population" on, the measurements' "Per 100,000 population" row repeats the amount row. The "not yet committed" strings are still in the bundle, but a built copy can't show them.
+  9. **Still Henrik's, as the Report says:** the About text, links in a PDF saved from Safari, a look on a real phone, and the deploy.
+
+  By rule 8: nothing here moves a statement line or the surplus. Follow-up 1 is a wrong statement, to correct before the deploy. Follow-ups 2 and 3 are loose wording in the same text. The rest are small.

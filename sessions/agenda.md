@@ -4,6 +4,39 @@ What the daily planner session works from: open questions, what comes next, and 
 
 Last updated: 2026-12-22
 
+## Carryforward from Tuesday, December 22, 2026
+
+For the next planner session, whose name should start with "Budgetpedia Agenda". Read this first. The carryforward from December 21 below still holds where this doesn't replace it, and its paragraphs from "Matching names across years" to "Alex Freeman's analysis" are today's decisions in full.
+
+**Where things stand.** The dashboard isn't deployed: deploy only when Henrik says. Today:
+- cbrief-039 finished (built from 4cae0f7), and its fresh review was running at the close (session "Cbrief-039 review and About text caveats"). The review also compares the About text's weak points with Alex Freeman's `registry/caveats.csv`, and reports that to Henrik and the planner.
+- pbrief-013 (service codes) and pbrief-014 (category and sub-category codes, and ten trend notes) were approved and are done. Every row of the four code files is approved.
+
+**The order to the deploy:**
+1. The cbrief-039 review. Bring its follow-ups to Henrik. Those he approves go into cbrief-040 as Henrik's addition, by message if it's running, or into its Brief if it hasn't started.
+2. [cbrief-040](cbrief-040-codes-in-trends.md), approved and queued:
+   - trends that follow codes, and programs by code in the program view;
+   - the activity level hidden where it adds nothing;
+   - links that keep working;
+   - the trend notes for codes;
+   - the About wording;
+   - pbrief-013's data problems.
+   
+   Its Report brings the wording of four service notes to Henrik.
+3. A fresh review of cbrief-040.
+4. The deploy, when Henrik says, with:
+   - the licence notices;
+   - the credit to Alex Freeman, worded as agreed;
+   - the front page's "Last updated" date;
+   - the "What's next" text held from cbrief-037.
+
+**After the deploy:** a planning brief that answers every point in Alex Freeman's caveats list (agreed). Then the "By functions" lens, the staffing measures, activity matching, small multiples and the combined table.
+
+**Loose ends:**
+- **Henrik's dev server on port 5182** (started by the planner, task bj7vp4mk0) may still be running. It stops when this planner session closes, or Henrik can stop it.
+- **Alex's page** reads `codes.programs.csv` and `program-scope-changes.csv` from GitHub. Keep their columns and the `approved` wording stable (the CLAUDE.md rule). cbrief-040 adds rows to the second file only.
+- **Usage:** 53% of the weekly limit and 77% of the Fable limit at the close, resetting Sunday 27 December. No cap this week. Budgetpedia runs on Opus.
+
 ## Carryforward from Monday, December 21, 2026 (and that night)
 
 For the next planner session, whose name should start with "Budgetpedia Agenda". Read this first; the carryforward from December 20 below still holds where this doesn't replace it.

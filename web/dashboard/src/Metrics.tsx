@@ -62,19 +62,20 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
     <section className="panel metrics" aria-label="Measurements">
       <h2>Measurements: A compared with B</h2>
       {hint && <p className="hint">{hint}</p>}
-      <table className="fig">
+      {/* The A and B headings wrap; a table still too wide scrolls inside its own box (cbrief-041, added item) */}
+      <div className="hscroll"><table className="fig">
         <thead>
-          <tr><th></th><th className="n">A: {a.title}</th><th className="n">B: {b.title}</th><th className="n">A less B</th><th className="n">Change</th></tr>
+          <tr><th></th><th className="n wrap">A: {a.title}</th><th className="n wrap">B: {b.title}</th><th className="n">A less B</th><th className="n">Change</th></tr>
         </thead>
         <tbody>
           {rows.map(r => <tr key={r.name}><th>{r.name}</th><td className="n">{r.av}</td><td className="n">{r.bv}</td><td className="n">{r.dv}</td><td className="n">{r.pv}</td></tr>)}
         </tbody>
-      </table>
+      </table></div>
       {matched.length > 0 && (
         <>
           <h3>By {levelName}, largest differences first</h3>
           <p className="sub">Compare matches items by name, so a renamed item shows up twice. Trend follows it as one line.</p>
-          <table className="fig">
+          <div className="hscroll"><table className="fig">
             <thead><tr><th>{cap(levelName ?? '')}</th><th className="n">A</th><th className="n">B</th><th className="n">A less B</th><th className="n">Change</th></tr></thead>
             <tbody>
               {matched.map(x => (
@@ -87,7 +88,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </>
       )}
       {(!shares || hidden || yearNotes.length > 0) && (

@@ -92,6 +92,7 @@ table.fig { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .fig th, .fig td { text-align: left; padding: .35rem .5rem .35rem 0; border-bottom: 1px solid var(--line); }
 .fig thead th { font-size: .82rem; font-weight: 600; color: var(--soft); }
 .fig .n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fig thead th.wrap { white-space: normal; min-width: 7rem; }   /* long headings, such as Compare's A and B */
 .fig tfoot th, .fig tfoot td { font-weight: 600; border-bottom: 0; border-top: 2px solid var(--line); }
 .fig tbody th { font-weight: 500; }
 .fig tr.click { cursor: pointer; }
@@ -99,7 +100,9 @@ table.fig { width: 100%; border-collapse: collapse; font-size: .9rem; }
 .rowbtn { border: 0; background: none; padding: 0; text-align: left; color: var(--link); }
 .hscroll { overflow-x: auto; }
 
-.pfoot { display: flex; align-items: center; gap: .6rem; margin-top: .75rem; font-size: .85rem; }
+/* The footer's buttons keep their words on one line; the row wraps instead when the panel is narrow. */
+.pfoot { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem; margin-top: .75rem; font-size: .85rem; }
+.pfoot > * { white-space: nowrap; }
 .pfoot span { margin-right: auto; }
 .pfoot button, dialog button { border: 1px solid var(--line); background: #fff; border-radius: 5px; padding: .2rem .65rem; }
 .pfoot button:hover, dialog button:hover { background: var(--tint); }

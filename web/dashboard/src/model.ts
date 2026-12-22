@@ -35,8 +35,8 @@ const TYPE_ORDER = ['revenue', 'expense', 'transfer']
 /** A label for people. The City's own label stays in the data and in the rows view. */
 export function display(col: Col, v: string): string {
   if (col === 'type') return TYPE_NAMES[v] ?? v
-  // In 2026 some service names start with a stray "z", such as "zInfectious Diseases".
-  return v.trim().replace(/^z(?=[A-Z])/, '')
+  // Labels with a stray prefix are already corrected on loading, from mappings/display-labels.csv
+  return v.trim()
 }
 
 /** The measure that applies: an inputs selection below the top fixes it. */

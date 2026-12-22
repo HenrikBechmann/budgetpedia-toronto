@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import type { Col, YearData } from './data'
-import { label } from './data'
+import { label, published } from './data'
 import type { Selected } from './model'
 
 function Dialog({ title, onClose, children, wide }: { title: string; onClose: () => void; children: React.ReactNode; wide?: boolean }) {
@@ -44,8 +44,8 @@ export function rowsCsv(d: YearData, s: Selected): string {
   for (const r of s.idx) {
     lines.push([
       d.year, label(d, 'source_file', r), label(d, 'source_sheet', r), d.sourceRow[r] || '', label(d, 'row_kind', r), label(d, 'entry_id', r),
-      label(d, 'program', r), label(d, 'service', r), label(d, 'activity', r), label(d, 'category', r), label(d, 'sub_category', r),
-      label(d, 'commitment_item', r), label(d, 'type', r), label(d, 'line', r), label(d, 'adj_category', r), d.isOffset[r],
+      published(d, 'program', r), published(d, 'service', r), published(d, 'activity', r), published(d, 'category', r), published(d, 'sub_category', r),
+      published(d, 'commitment_item', r), label(d, 'type', r), label(d, 'line', r), label(d, 'adj_category', r), d.isOffset[r],
       label(d, 'flag', r), d.amount[r].toFixed(2),
     ].map(csvCell).join(','))
   }
@@ -69,7 +69,7 @@ export function RowsDialog({ d, s, name, onClose }: { d: YearData; s: Selected; 
     <Dialog title={`The rows: ${name}, ${d.year}`} onClose={onClose} wide>
       <p>
         {s.idx.length.toLocaleString('en-CA')} rows, largest first{s.idx.length > SHOWN ? `; the first ${SHOWN} are shown here, and the download has them all` : ''}.
-        Amounts are in dollars, as in the City's detailed budget: expenses positive, revenues negative.
+        Amounts and labels are as in the City's detailed budget: amounts in dollars, expenses positive, revenues negative, and names as published, even where the dashboard tidies them (a stray "z" in front, for example).
         Rows from the City's file give the file, sheet and row number. Rows marked as our journal entries are our adjustments, each explained on the year's explanation page.
       </p>
       <p><button onClick={() => download(`budgetpedia-toronto-${d.year}-${slug || 'city'}.csv`, rowsCsv(d, s))}>Download all {s.idx.length.toLocaleString('en-CA')} rows (CSV)</button></p>
@@ -82,7 +82,7 @@ export function RowsDialog({ d, s, name, onClose }: { d: YearData; s: Selected; 
               return (
                 <tr key={r} className={label(d, 'row_kind', r) === 'journal' ? 'journal' : ''}>
                   <td className="src">{source(d, r)}</td>
-                  {ROW_COLS.map(([c]) => <td key={c}>{label(d, c, r)}</td>)}
+                  {ROW_COLS.map(([c]) => <td key={c}>{published(d, c, r)}</td>)}
                   <td className="n">{d.amount[r].toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
                 </tr>
               )

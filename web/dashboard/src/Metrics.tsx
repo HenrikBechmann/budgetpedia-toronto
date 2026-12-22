@@ -61,13 +61,13 @@ export function Metrics({ a, b, unit, levelName, measureName, hint }: Props) {
       {matched.length > 0 && (
         <>
           <h3>By {levelName}, largest differences first</h3>
-          <p className="sub">Items are matched by the City's names, so a renamed item shows up twice, once on each side.</p>
+          <p className="sub">Items are matched by name, so a renamed item shows up twice, once on each side.</p>
           <table className="fig">
             <thead><tr><th>{cap(levelName ?? '')}</th><th className="n">A</th><th className="n">B</th><th className="n">A less B</th><th className="n">Change</th></tr></thead>
             <tbody>
               {matched.map(x => (
                 <tr key={x.value}>
-                  <td>{x.label.trim().replace(/^z(?=[A-Z])/, '')}</td>
+                  <td>{x.label.trim()}</td>
                   <td className="n">{x.a === null ? '–' : money(x.a, unit)}</td>
                   <td className="n">{x.b === null ? '–' : money(x.b, unit)}</td>
                   <td className="n">{money((x.a ?? 0) - (x.b ?? 0), unit)}</td>

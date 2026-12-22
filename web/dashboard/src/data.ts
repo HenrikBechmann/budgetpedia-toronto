@@ -1,6 +1,8 @@
 // Loading the data written by scripts/export_dashboard.py.
 // Each year comes as labels stored once, and rows as lists of numbers.
 // Here the rows become columns, so that filtering and adding up stay fast.
+// The labels are shown as mappings/display-labels.csv says (a stray "z" taken off, for
+// example). The City's labels, as published, stay beside them for the rows and their sources.
 
 export type Col =
   | 'source_file' | 'source_sheet' | 'program' | 'service' | 'activity' | 'category'
@@ -11,7 +13,8 @@ export interface YearData {
   year: number
   producedOn: string
   n: number
-  labels: Record<Col, string[]>
+  labels: Record<Col, string[]>      // as shown
+  published: Record<Col, string[]>   // as in the City's detailed budget
   cols: Record<Col, Int32Array>
   sourceRow: Int32Array
   isOffset: Uint8Array
@@ -32,6 +35,7 @@ export interface Common {
   revision: Record<string, number>
   links: Record<string, { explanation: string; sheet: string; ods: string }>
   statements: Record<string, StatementLine[]>
+  display: Partial<Record<Col, Record<string, string>>>  // published label -> label shown
 }
 
 const base = import.meta.env.BASE_URL + 'data/'
@@ -49,10 +53,10 @@ const yearCache = new Map<number, Promise<YearData>>()
 export function loadYear(year: number): Promise<YearData> {
   let p = yearCache.get(year)
   if (!p) {
-    p = fetch(`${base}year-${year}.json`).then(r => {
+    p = Promise.all([loadCommon(), fetch(`${base}year-${year}.json`).then(r => {
       if (!r.ok) throw new Error(`Could not load ${year}`)
       return r.json()
-    }).then(decode)
+    })]).then(([c, raw]) => decode(raw, c.display ?? {}))
     yearCache.set(year, p)
   }
   return p
@@ -60,7 +64,7 @@ export function loadYear(year: number): Promise<YearData> {
 
 interface RawYear { year: number; produced_on: string; columns: string[]; labels: Record<Col, string[]>; rows: number[][] }
 
-function decode(raw: RawYear): YearData {
+function decode(raw: RawYear, display: Common['display']): YearData {
   const n = raw.rows.length
   const cols = {} as Record<Col, Int32Array>
   const index = (name: string) => raw.columns.indexOf(name)
@@ -77,8 +81,13 @@ function decode(raw: RawYear): YearData {
     isOffset[r] = raw.rows[r][iOff]
     amount[r] = raw.rows[r][iAmt]
   }
-  return { year: raw.year, producedOn: raw.produced_on, n, labels: raw.labels, cols, sourceRow, isOffset, amount }
+  const labels = {} as Record<Col, string[]>
+  for (const c of Object.keys(raw.labels) as Col[]) labels[c] = raw.labels[c].map(v => display[c]?.[v] ?? v)
+  return { year: raw.year, producedOn: raw.produced_on, n, labels, published: raw.labels, cols, sourceRow, isOffset, amount }
 }
 
-/** The label of a row in a column. */
+/** The label of a row in a column, as shown. */
 export const label = (d: YearData, c: Col, r: number) => d.labels[c][d.cols[c][r]]
+
+/** The label of a row in a column, as the City published it. */
+export const published = (d: YearData, c: Col, r: number) => d.published[c][d.cols[c][r]]

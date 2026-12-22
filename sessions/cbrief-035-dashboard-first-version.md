@@ -74,7 +74,8 @@ Everything in the Brief's list for the first version is there: the two left lens
 6. The trend covers the whole City and its statement lines only; under the structure lens with a program selected it explains why and offers "Select by inputs instead".
 7. Light mode only, and a minimum width of 1,100 pixels: not for phones yet.
 8. The lens of types, lines and categories is called "Inputs" on its buttons (Henrik, 2026-12-21, "we'll see"); it was "Type" at first.
-9. All wording on the dashboard is this session's and needs Henrik's approval, like any page for outside readers.
+9. Labels with a stray "z" or "x" in front (eight, in 2021, 2025 and 2026) are shown without it, from a lookup table, `mappings/display-labels.csv` (Henrik, 2026-12-21). The exporter checks the table against every year and stops on a new stray prefix or a label the table would merge with another. The data files and the rows view keep the City's labels as published. Comparisons match items by the names shown, so 2026's "zEnvironmental Health" now matches 2025's "Environmental Health".
+10. All wording on the dashboard is this session's and needs Henrik's approval, like any page for outside readers.
 
 **Not done:** notes on years that aren't comparable appear in the trend but not yet in compare mode; dark mode; a layout for phones. Not deployed.
 

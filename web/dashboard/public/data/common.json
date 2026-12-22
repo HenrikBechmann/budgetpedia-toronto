@@ -1513,5 +1513,23 @@
     "rows": 18044
    }
   ]
+ },
+ "display": {
+  "service": {
+   "zCommunity Health & Well-being": "Community Health & Well-being",
+   "zEnvironmental Health": "Environmental Health",
+   "zInfectious Diseases Prevention & Control": "Infectious Diseases Prevention & Control",
+   "zPublic Health Foundations": "Public Health Foundations",
+   "zSubstance Use & Harm Reduction": "Substance Use & Harm Reduction"
+  },
+  "category": {
+   "xTransfers From Capital": "Transfers From Capital"
+  },
+  "sub_category": {
+   "xTransfers From Capital": "Transfers From Capital"
+  },
+  "activity": {
+   "xPR-Parks Access": "PR-Parks Access"
+  }
  }
 }

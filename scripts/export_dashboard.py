@@ -8,7 +8,14 @@ Writes into web/dashboard/public/data/:
 - year-{year}.json: every row of the year, with its labels stored once in lists
   and the rows as lists of numbers. Nothing is added up or dropped.
 - common.json: the statement lines for every year, the price index and
-  population, the latest revision and the links for each year.
+  population, the latest revision and the links for each year, and the display
+  labels from mappings/display-labels.csv.
+
+The year files keep the City's labels as published. mappings/display-labels.csv
+says how the dashboard shows a few of them, such as names with a stray "z" or "x"
+in front. Checks, and stops on failure: every label in that table is in the
+years it names; no other label starts with a stray prefix; and no display label
+is the same as another label of the same column and year, which would merge them.
 
 Checks, and stops on failure: each year's rows add up to every line of its
 statement, to the cent, and the row count equals the file's.
@@ -51,12 +58,45 @@ LABELLED = ["source_file", "source_sheet", "program", "service", "activity", "ca
 COLUMNS = LABELLED + ["source_row", "is_offset", "amount"]
 
 
+STRAY_PREFIX = re.compile(r"^[xz](?=[A-Z])")
+
+
+def display_labels():
+    """The table of display labels: {column: {published label: display label}}, and its years."""
+    table, years = defaultdict(dict), {}
+    for r in read("mappings/display-labels.csv"):
+        if not r["status"].startswith("approved"):
+            continue
+        table[r["column"]][r["published_label"]] = r["display_label"]
+        years[r["column"], r["published_label"]] = {int(y) for y in r["years"].split(";")}
+    return table, years
+
+
+def check_display(y, labels, table, years):
+    """Stops if the table doesn't fit this year's labels. Returns how many labels it changes."""
+    used = 0
+    for c, d in labels.items():
+        present = set(d)
+        for v in present:
+            if STRAY_PREFIX.match(v.strip()) and v not in table.get(c, {}):
+                raise SystemExit(f"{y}: {c} {v!r} starts with a stray prefix and isn't in mappings/display-labels.csv")
+        for v, shown in table.get(c, {}).items():
+            if (y in years[c, v]) != (v in present):
+                raise SystemExit(f"{y}: {c} {v!r} is {'missing' if v not in present else 'present'}, "
+                                 f"but mappings/display-labels.csv says {sorted(years[c, v])}")
+            if v in present:
+                used += 1
+                if shown in present:
+                    raise SystemExit(f"{y}: {c} {shown!r} is already a label, so showing {v!r} as it would merge them")
+    return used
+
+
 def line_of(r):
     """The statement line a row belongs to: its group, or for transfers its category."""
     return r["group"] if r["adj_type"] in ("revenue", "expense") else r["adj_category"]
 
 
-def export_year(y):
+def export_year(y, table, years):
     rows = list(read(f"output/{y}.normalized-budget.csv"))
     labels = {c: {} for c in LABELLED}
     out = []
@@ -92,10 +132,11 @@ def export_year(y):
     if len(out) != len(rows):
         raise SystemExit(f"{y}: row count changed")
 
+    changed = check_display(y, labels, table, years)
     data = {"year": y, "produced_on": produced, "columns": COLUMNS,
             "labels": {c: list(d) for c, d in labels.items()}, "rows": out}
     (OUT / f"year-{y}.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
-    return len(out), sums, st
+    return len(out), sums, st, changed
 
 
 def front_page_links():
@@ -129,16 +170,18 @@ def main():
         if r["published_on"] and int(r["revision"]) > rev.get(int(r["year"]), 0):
             rev[int(r["year"])] = int(r["revision"])
     links = front_page_links()
+    table, years = display_labels()
     statements = {}
     for y in YEARS:
-        n, sums, st = export_year(y)
+        n, sums, st, changed = export_year(y, table, years)
         statements[y] = [{"section": s["section"], "item": s["item"], "group": s["group"],
                           "amount": float(s["amount"]), "rows": int(s["rows"])} for s in st]
         print(f"{y}: {n} rows, revenues {-sums['revenue', '']/1000000:,.1f}M, expenses {sums['expense', '']/1000000:,.1f}M,"
-              f" transfers {sums['transfer', '']/1000000:,.1f}M; matches the statement")
+              f" transfers {sums['transfer', '']/1000000:,.1f}M; matches the statement; {changed} labels shown differently")
     common = {"years": list(YEARS), "base_year": 2026, "statement_base": "City of Toronto budgets",
               "price_index": {y: float(idx[y]) for y in YEARS}, "population": {y: pop[y] for y in YEARS},
-              "estimates": est, "trend_notes": TREND_NOTES, "revision": rev, "links": links, "statements": statements}
+              "estimates": est, "trend_notes": TREND_NOTES, "revision": rev, "links": links, "statements": statements,
+              "display": table}
     (OUT / "common.json").write_text(json.dumps(common, indent=1, ensure_ascii=False))
     for f in sorted(OUT.iterdir()):
         print(f"{f.name}: {f.stat().st_size/1e6:.2f} MB")

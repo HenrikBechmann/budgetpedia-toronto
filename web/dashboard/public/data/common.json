@@ -373,6 +373,21 @@
    ],
    "text": "In 2026 Toronto Public Health reorganized its services. Family Health, Chronic Diseases & Injuries and Emergency Preparedness end in 2025 ($103.7 million, $56.2 million and $2.8 million of expenses). Community Health & Well-being ($165.4 million in 2026) and Substance Use & Harm Reduction ($13.2 million) are new. From the budget book's descriptions, most of Family Health and Chronic Diseases & Injuries went into Community Health & Well-being, the enforcement of the Smoke-Free Ontario Act into Substance Use & Harm Reduction, and Emergency Preparedness into Public Health Foundations. That is our reading of the descriptions; the files don't show the moves.",
    "source": "2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf p.232; output/2025 and 2026.normalized-budget.csv (expense rows as published); mappings/codes.services.csv (from_code of S145 and S149)"
+  },
+  {
+   "id": "housing-revitalization-2025",
+   "kind": "break",
+   "years": [
+    2024,
+    2025
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "S004"
+   ],
+   "text": "In 2025 Housing Development and Revitalization keeps its name, but the grants it gave in 2023 and 2024 ($172.2 million and $255.5 million in the detailed budget), and the federal, provincial and reserve fund money that paid for them, aren't in the 2025 operating budget. Its expenses fall from $281.0 million in 2024 to $2.1 million in 2025, once the recoveries we count against its costs are taken off and contributions to reserves left out ($286.3 million and $2.9 million as published). The 2025 budget book gives $5.2 million for it and Housing Development and Improvement together. The files don't say where the grants went.",
+   "source": "output/2023, 2024 and 2025.normalized-budget.csv (expense and revenue rows as published); 2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf p.166"
   }
  ],
  "revision": {

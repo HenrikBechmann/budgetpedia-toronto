@@ -1,0 +1,4 @@
+lens,label,order,lookup_file,ours_column,note_column,restate,source,status
+structure,Program,1,,,,,"cbrief-035: the City's own program, service and activity","approved (Henrik, 2026-12-21: the order Program, then Inputs, on both sides)"
+inputs,Inputs,2,,,,,"cbrief-035: our statement's types and lines, then the City's categories","approved (Henrik, 2026-12-21: the name Inputs)"
+organization,Organization,3,program-organization.csv,our_placement,note,latest,"pbrief-010: group, area and agency for each program code, by year range, from each year's summary table","approved (Henrik, 2026-12-21: pbrief-010, and its trends both as published and back-classified by code, cbrief-036)"

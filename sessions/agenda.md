@@ -2,7 +2,31 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill. Older versions, with the settled items in full, are in this file's git history.
 
-Last updated: 2026-12-21
+Last updated: 2026-12-22
+
+## Carryforward from Monday, December 21, 2026 (and that night)
+
+For the next planner session, whose name should start with "Budgetpedia Agenda". Read this first; the carryforward from December 20 below still holds where this doesn't replace it.
+
+**Where things stand.** Henrik asked for builds with few questions on 2026-12-21. The dashboard runs locally but isn't deployed: "go, but wait for deployment" (Henrik). Deploy only when Henrik says so. To see it, start the dev server from `web/dashboard/`: `npx vite --port 5181 --strictPort --host 127.0.0.1`, then open http://127.0.0.1:5181/dashboard/. Never use port 8080, which Workboxes uses.
+
+- [cbrief-035](cbrief-035-dashboard-first-version.md), the first version: built, and reviewed by a fresh session on 2026-12-22. Its figures all match `output/`. Follow-up 3 and the wording wait for Henrik.
+- [pbrief-010](pbrief-010-organization-lens.md), the Organization lens: approved 2026-12-21, with the Funding filter (tax- or rate-supported).
+- [cbrief-036](cbrief-036-organization-lens-and-filters.md), the Organization lens, lenses and filters from mapping files, and trends by organization: built overnight on 2026-12-22, every check passing, flexibility tested on copies. **Next: a review in a fresh session.**
+- [pbrief-011](pbrief-011-staffing-measures.md), staffing measures (pay and support per operating position): written 2026-12-22 as Henrik asked, queued, not run. It brings the questions on Police (no operating split, 2021 to 2026) and the TTC, and gives the five cbrief-015 lessons a home.
+
+**Decisions waiting for Henrik,** each with its recommendation in the brief named:
+
+1. cbrief-036: confirm the status of `mappings/lenses.csv` and `lens-levels.csv`, which restate his 2026-12-21 decisions.
+2. cbrief-036: an asterisk on every program with a note, not only our own placements (Toronto Public Health gets one).
+3. cbrief-036: under a filter, shares are of the filtered programs' total ("Share of all rate-supported programs"), and per 100,000 people uses the whole population.
+4. cbrief-036: the address `?left=inputs` alone now shows Program on the right, not Inputs.
+5. cbrief-036: in the trend "as published", a renamed program is two lines; the 2026 structure joins them. Leave it, or use 2026 names?
+6. cbrief-036: the 2021 filler rows show as a unit named "0" among those not in the 2026 structure. Hide or label it?
+7. cbrief-035 and cbrief-036: all the wording shown to readers, listed in their Reports, and cbrief-035's follow-up 3.
+8. When to deploy the dashboard.
+
+**Ideas raised, not yet briefs** (also below): where a label appears, sub-totals of picked lines, the function lens, moving services back between units in trends (each move in `program-scope-changes.csv` is a judgement), and small multiples when an area has more than 8 lines.
 
 ## Carryforward from Sunday, December 20, 2026
 
@@ -10,7 +34,7 @@ For the next planner session, which should have a name that starts with "Budgetp
 
 **Where things stand.** The update of all years is done and published (2026-12-20). All eight years have the same rules, output, page and spreadsheet form, and one joint review passed them (in [cbrief-033](cbrief-033-update-pages.md)). On 2026-12-21, [cbrief-034](cbrief-034-special-levies-line-name.md) renamed the property tax line "Property tax and special levies" in all eight years, with no figure changed, and it was reviewed and published. The latest revisions are 2026 revision 4, and revision 3 of 2019 to 2025. budgetpedia.ca links to them and has the inflation-adjusted chart.
 
-**Next: the dashboard.** Henrik and Claude had the design conversation on 2026-12-21. The result is under "Dashboard design", below. Don't build anything before the week of December 28 (Henrik). Nothing in the first version needs names matched across years. Still to do first: write the brief, and choose the chart package.
+**Next: the dashboard.** Built from 2026-12-21; see the carryforward from December 21, above.
 
 **In January: redraw the chart** when Statistics Canada publishes the 2026 price index. `scripts/export_chart.py` stops until its 2% estimate is taken out, there and in the note on inflation. The words next to the chart are in that script, and Henrik approves changes to them. The chart's figures and the reasons for them:
 
@@ -70,7 +94,7 @@ This repository is public too, and [linked from Bluesky](https://bsky.app/profil
 - **Offsets.** Offset a corporate item only if it's a cost of raising that revenue, or a recovery of that expense. The City's heading doesn't decide it (Henrik, 2026-12-19).
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, and say that it's a draft prepared with an AI assistant.
 - **Source files on Drive.** All 325 were there on 2026-12-20. Henrik uploads files over about 7 MB, which are too large for the planner's connection. Run `python3 ai-scripts/check_drive_sources.py` after saving a source file and at the close of the day. Henrik uploads new ones, or the planner does when Henrik asks. The explanation pages link to the City's copies. They could also link to ours, most usefully for the council agenda items.
-- **Staff positions.** [cbrief-015](cbrief-015-staff-position-notes.md) has five lessons to add when the skill covers them.
+- **Staff positions.** [cbrief-015](cbrief-015-staff-position-notes.md) has five lessons to add when the skill covers them. [pbrief-011](pbrief-011-staffing-measures.md) proposes where each goes.
 - **Usage.** Ask before larger work, because Workboxes shares the allowance. As a guide, cbrief-018 (a whole year's output and page) took 28 minutes of working time, 43 replies and about 105,000 output tokens. A small correction like cbrief-017 took 8 minutes and 18 replies.
 
 ## Scope for now
@@ -256,6 +280,8 @@ To explore once the yearly normalized statements are done (Henrik, 2026-12-20): 
 
 - **Where a label appears** (Henrik, 2026-12-21). A search box that lists every place a label is used: in each tree, under each parent, in each year. Henrik's earlier prototype found it handy for commitment items. In 2026, 438 of 657 commitment items are in more than one program, and 14 are split between statement lines by our rules. In the City's own categories they nest almost strictly (one exception, in 2019). The trees now go down to the commitment items, so for one year, selecting an item and breaking down by Program already shows where it is.
 - **Sub-totals of picked lines** (Henrik, 2026-12-21, for later). In the trend chart, more than one line can be picked by clicking it or its name in the legend. The picked lines could also show their sum, as one more line or in the tooltip, so a reader can follow, say, provincial and federal support together.
+- **Moving services back between units in trends** (out of scope in cbrief-036). Each move in `mappings/program-scope-changes.csv` is a judgement.
+- **Small multiples** for an area with more than 8 lines, which the trend now shows as a table (cbrief-036).
 - **A view by function (outputs).** Mobility, utilities, health and so on, as a second way to see the same totals. Internal services is a group of its own, under Administration services as in the 2021 model: "small, but functionally unique" (Henrik, 2026-12-21). Some of its units are small, but together they are large: roughly $0.85 to $1.1 billion of approved gross expenses in 2026, about 5 to 6% of the total, depending on whether City Manager Services counts. Much of that is charged on to other programs, so it is partly counted twice in the City's gross total. The function lens should show that. It isn't the same as the Organization lens's Corporate Services area, which also runs public services such as 311 and Environment and Climate. May the row assignments in Henrik's 2021 spreadsheet be the starting point? They are later than the original Budgetpedia site and Henrik's own, but would need approval for 2026.
 - **Other years against their budget books.** 2023 to 2026 are reconciled; 2019 to 2022 aren't. The 2026 summary tables are in `data/summaries/`; the other years' aren't extracted yet. `scripts/export_summaries.py` stops on 2025, because some printed totals don't match the lines that it reads, mostly the corporate accounts' expenditures. Find out whether the book or the script is at fault. Henrik may be able to find the City's original spreadsheets for them.
 - **Reconcile to the City's own converted budget.** Henrik pointed out that a note in the financial statements turns the approved budgets into a budget comparable with the actuals (2026-12-18, for another day). It is note 21 in the 2025 report (PDF p. 73; also pp. 10 to 12). It starts from the operating (17,034), capital (6,149) and non-levy (2,240) budgets and the consolidated entities (4,075), in $ millions, then adjusts expenses down by 11,319 to 18,179. Henrik's reading is that much of the capital budget ends up in operating. The note doesn't show how much: its capital adjustment (3,163) combines capitalized spending and amortization. Two figures already help:
@@ -267,7 +293,7 @@ To explore once the yearly normalized statements are done (Henrik, 2026-12-20): 
   - **Population is for the City itself,** every July 1 from 2001 to 2025. Earlier years, from 1976, come from two archived tables for the same area. The tables don't join exactly: the newer one is 5% higher in 1986 and 0.3% lower in 2001. The 2022 to 2025 figures can still be revised.
   - **Prices are for the Toronto metropolitan area,** because Statistics Canada publishes no price index for the City alone. Say so wherever it's used.
   - **The base year is 2026** (Henrik, 2026-12-19). **Still to settle:** what to use until the 2026 figures are out. The 2026 population and yearly price index should come out in January 2027. The price index measures household costs, not the City's own costs, so the pages should say that too.
-- **Staffing measures for direct service costs** (Henrik, 2026-12-18). Source: Henrik's article, [A general performance metric for tracking City of Toronto staff operations](https://medium.com/@henrikbechmann/a-general-performance-metric-for-tracking-city-of-toronto-staff-operations-734f54922fb5), November 2021, read 2026-12-19 from the PDF in `data/articles/`. The council agenda items in `data/budget agendas/` give full-time equivalent staff, which could support measures such as direct service cost per position. [cbrief-013](cbrief-013-staff-positions.md) puts them in tables, finished 2026-12-19. Compare yearly totals, not the operating or capital columns, because the number of programs with a split changes every year. Next: match the 58 program rows whose names differ in their words from the detailed budget's, which needs Henrik's approval, and decide whether a measure counts capital positions. The City puts their cost in the operating budget and recovers it from capital projects (2023 budget book, PDF p. 150).
+- **Staffing measures for direct service costs** (Henrik, 2026-12-18). Now planned in [pbrief-011](pbrief-011-staffing-measures.md), queued 2026-12-22. Source: Henrik's article, [A general performance metric for tracking City of Toronto staff operations](https://medium.com/@henrikbechmann/a-general-performance-metric-for-tracking-city-of-toronto-staff-operations-734f54922fb5), November 2021, read 2026-12-19 from the PDF in `data/articles/`. The council agenda items in `data/budget agendas/` give full-time equivalent staff, which could support measures such as direct service cost per position. [cbrief-013](cbrief-013-staff-positions.md) puts them in tables, finished 2026-12-19. Compare yearly totals, not the operating or capital columns, because the number of programs with a split changes every year. Next: match the 58 program rows whose names differ in their words from the detailed budget's, which needs Henrik's approval, and decide whether a measure counts capital positions. The City puts their cost in the operating budget and recovers it from capital projects (2023 budget book, PDF p. 150).
   - **The article's metric** is the support weighting: the direct costs that support staff, divided by the salaries and benefits of those staff. It was 27.87% for the whole City in 2021. It leaves out outsourced services, grants, financing, internal charges and corporate accounts. It needs dollars only. The article's table also shows positions, and salaries and benefits per position, which do need the name matches.
   - **Trial, 2026-12-19, on those choices, not published.** Direct service costs other than salaries and benefits, divided by salaries and benefits: 16.9% in 2024, 16.4% in 2025, 14.5% in 2026. With corporate accounts: 17.3%, 16.6%, 15.1%. These aren't comparable with 27.87%, because the article counts minor contracted services as support. Fleet Services went from 160% to 97% in 2026, when its positions went from 211 to 410.2.
   - **One assumption:** 2026 takes the recoveries off salaries (`Contra-Cap-S&B`, −$327.1M). 2024 and 2025 have them in a category of their own (−$250.2M and −$308.6M), which doesn't say what cost they recover. The trial takes them off salaries too. Most programs' amounts are close to their 2026 ones, which supports this.

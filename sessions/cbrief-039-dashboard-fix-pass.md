@@ -154,9 +154,49 @@ depends_on: cbrief-037 and cbrief-038 (done), their Review (c64c9fd); Henrik's d
 
 ## Review
 
-_(added by a fresh session)_
+_(added by a fresh session, 2026-12-22, Opus. Reviewed at 4cae0f7. The commits made since then, up to 0a9322b, touch only the sessions folder. No figure changes, every check passes, and the built copy is current. Seven small follow-ups, none of them blocking the deploy except the wording in 1.)_
 
 - **Totals recomputed from the original files:**
-- **Dropped rows, double counting, unexplained jumps:**
-- **Mappings applied as approved:**
-- **Problems and follow-ups:**
+  - **`working/` against `output/`:** each year's published rows in `output/{year}.normalized-budget.csv` are the rows in `working/`, row for row by source row, with the same sum. 2019–2021 sum to zero; 2022 −$1,003,351,699.34, 2023 −$1,036,817,808.94, 2024 −$1,087,830,164.08, 2025 −$1,142,211,259.53, 2026 −$1,179,002,313.35, all matching `working/`. The only exception is 2021, where `output/` leaves out 3,689 rows. All of them are the known filler rows (`0` in every column, so a sum of 0), as in `notes/known-data-problems.md`.
+  - **`output/` against the dashboard's year files:** the totals by type, from all rows of `output/` (published and added) and from the `year-*.json` files, agree in every year. Revenues, expenses and transfers in millions: 2019 12,139.0, 10,447.1, 1,691.9; 2020 12,410.0, 10,588.8, 1,821.3; 2021 13,104.5, 11,151.1, 1,953.5; 2022 13,908.4, 11,900.8, 2,007.6; 2023 14,976.0, 12,852.8, 2,123.2; 2024 15,392.7, 13,753.8, 1,638.9; 2025 16,938.8, 15,121.6, 1,817.2; 2026 16,945.3, 15,696.2, 1,249.1. The rows in the year files are 19,434, 17,788, 17,133, 19,724, 20,137, 18,595, 20,562 and 18,044. In each year, revenues less expenses equal transfers.
+  - **No figure changes:** I ran `export_dashboard.py` from a scratch worktree of 6dcef81 and from 4cae0f7, both with `--out` to scratch folders. The eight year files and `lenses.json` are byte-identical. `common.json` differs only in the notes' new fields (`id`, `kind`, `below`), the internal charges note's new text and source, and the new capital recoveries note. The files committed in `web/dashboard/public/data/` are byte-identical to the 4cae0f7 export. The worktree was removed afterwards.
+  - **The figures in the trend notes,** recomputed from `output/{year}.normalized-budget.csv`:
+    - Internal charges: Inter-Divisional Charges and Recoveries $316.1M in 2019; $157.0M and $157.3M in 2020. In 2021 the sub-categories are $162.4M (Other Expenditures) and $163.6M (Other Revenue). Charges are $312.5M in 2022 and $345.7M in 2025. Non-Program Revenues' charge is $150.0M (2022), $150.1M (2023–2025) and $60.1M (2026), against Capital & Corporate Financing's recovery of $151.5M, $150.0M and $60.0M. Less $150.0M, the 2022 and 2025 charges are $162.5M and $195.7M.
+    - Capital recoveries: Transfers From Capital is −$308.6M in 2025, all of it off direct service costs. In 2020 it is −$200.7M off direct service costs and −$78.1M off grants and transfers. In 2019 and 2021–2024 it all comes off direct service costs. In 2026, the `Contra-Cap` rows are 142 Salaries rows (−$327.1M, direct service costs) and 25 Service And Rent rows (−$10.4M, outsourcing): 167 rows, $337.5M.
+    - Every figure in both notes is right.
+- **Dropped rows, double counting, unexplained jumps:** No rows were dropped and nothing was double counted. The counts and sums above match at every step. **One unexplained jump is now visible on a chart:** Toronto and Region Conservation Authority, $46.3M of expenses in 2019 and $4.3M in 2020. It appears in By org units › Agencies › Other agencies, once that agency is ticked. The cause is known: the 2019 page says the 2019 detailed budget shows the authority's whole budget (`docs/2019-budget-restated.md`, "shown with its whole budget"). The trend gives no note for it, though. It is below the 1% line, but readers see it. See follow-up 2.
+- **Mappings applied as approved:** the only mapping file this brief added is `mappings/trend-notes.csv`. Its five rows match Henrik's decisions word for word: kinds as in decision 1; the internal charges text is pbrief-014's note 5, a break between 2019 and 2020 (decision 2); the capital recoveries text includes the 2020 exception (decision 3). No other mapping changed.
+- **About text:** `web/dashboard/src/about.md` is word for word the brief's four changes (the agenda's "Sticky controls" paragraph, 038-1, 038-2, 038-3) plus Henrik's further changes as the Report quotes them. "2021 and 2022 aren't comparable as totals" is gone from Weak points. "Our statements take it off expenses in every year from 2019" is borne out by `output/` (above). No "spend" in the drawer.
+- **Code and checks:**
+  - `npx tsc --noEmit -p tsconfig.app.json` and `-p tsconfig.node.json`: 0 errors. `npx oxlint src`: 15 warnings, as before.
+  - A fresh `vite build` into a scratch folder is identical, file for file, to `web/public/dashboard/`, so the built copy matches the source at 4cae0f7 (the dashboard source is unchanged since).
+  - Read the diff of `App.tsx`, `Trend.tsx`, `Chart.tsx`, `model.ts`, `url.ts`, `data.ts` and `index.css` since 6dcef81. The break and period rule in Compare (`y0 <= first && y1 >= last` for a break; either year within for a period) is right. The ticks keep their places, an empty `lines=` means nothing ticked, and unknown or repeated names are dropped. I found no bugs that change a figure.
+- **Click-through** (headless Chromium on `vite preview` of the build, port 4319, with the planner's OK; both closed by pid afterwards; 5182 untouched; no script errors):
+  - **Other agencies** (11 agencies): the five largest and Other, with names apart at the line ends.
+    - After unticking the Parking Authority and ticking the Atmospheric Fund and the Conservation Authority, the address became `lines=Toronto Atmospheric Fund|…|Toronto and Region Conservation Authority`. The freed blue was reused, and the other five boxes were disabled.
+    - Cite and the CSV name the six charted rows. The CSV has the `charted` column.
+  - **Shared link with a gap:** the three rows came back in their colours. `lines=` with nothing after it opens with nothing ticked.
+  - **Revenues statement lines** (8 lines): five and Other. **Expenses** (6 lines): all named. **City total:** three lines.
+  - **Compare** shows these notes:
+    - 2019 with 2026: the 2019–2020, 2021–2022, 2023–2024 and 2025–2026 notes, not COVID-19;
+    - 2025 with 2026: only capital recoveries;
+    - 2021 with 2022: the 2021–2022 break and the COVID-19 period;
+    - 2019 with 2020: only internal charges;
+    - 2023 with 2024: capital from current and COVID-19.
+    
+    All follow the rule.
+  - **Sticky:** after scrolling 1,500 px of a long table, the bars (132 px) stay at the top, and the Break down row and the outliner sit just below them.
+  - **Prompts:** View, Measure, Dollars, Programs, Show, Select and Break down are 600 in ink. "Per 100,000 population" is 400.
+  - **2026 structure:** the dash sentence is right, and so is "This unit has no place in the 2026 structure." (one unit).
+  - **Below the lines and below programs:** the plain reasons show. Below an agency, the programs are charted.
+  - **Copy link,** with copying made to fail: "Couldn't copy", and the address box focused and fully selected.
+  - **Print** (print media and PDF) of a ticked trend: the chart as on screen, dots without boxes, the Other row, and "Charted: …" in the citation. "spent" appears only in the approved footer sentence.
+- **Problems and follow-ups** (for cbrief-040 or the deploy, as the planner sees fit):
+  1. **On-screen wording differs from the approved wording** (fix; the rule is to always fix quotes). The By program trend shows "…by its code, such as org units." and "…select it by org units." The Report's wording, which Henrik approved, is "such as "By org units"" and "select it by "By org units"". `lookupLensNames()` returns the lens's `sentence` ("org units"), not its label. cbrief-040 item 2 rewrites this panel, so fix it there, using the lens label in quotes.
+  2. **A note for the Conservation Authority's 2019 jump.** Use cbrief-040's new `codes` column in `trend-notes.csv`: a break between 2019 and 2020 on its program code, citing `docs/2019-budget-restated.md`. The wording goes to Henrik.
+  3. **Changing the measure keeps the ticked rows.** The Report's list of resets doesn't include it, so this is by design. The rows stay the same agencies, so it's harmless. A ticked row with no amount under the new measure leaves its colour unused. No change recommended.
+  4. **"Other" beside "All other revenue".** On the revenues chart, the grey Other (land transfer tax, all other revenue and COVID-19 support added up) sits next to a statement line called "All other revenue", which is inside it. The table's "Other, the rows not charted" makes it clear. The chart's own label could say the same, but the label is approved wording, so this is for Henrik only if he wants it.
+  5. **Negative zero** (older than this brief): CreateTO 2025 shows "–$0.0M" in the table and "-0.00" in the CSV. Round before formatting.
+  6. **Copy link over plain http:** if `navigator.clipboard` is missing, as on a non-secure page, `writeText` throws before the promise, and "Couldn't copy" never shows. budgetpedia.ca is https, so this doesn't happen there. Optional fix: `navigator.clipboard?.writeText(…) ?? Promise.reject()`.
+  7. **How a break's years are labelled** (older than this brief): Compare and trends label a break "2019, 2020:", like a list of years. "Between 2019 and 2020:" would say what a break is. This is new wording, for Henrik.
+- **The About text and the independent caveats** (Henrik's request; the full list is in the review message to Henrik and the planner). Of the 20 caveats in Alex Freeman's `registry/caveats.csv`, the About text covers K01, K02, K10 and K12. It covers K13 and K14 in part. It doesn't mention the rest: K05, K06, K07, K08, K09, K11, K15, K16, K17, K18, K19 and K20. Five of those can move the operating surplus by 1% or more: the debt interest/principal split (K16), reserve contributions that work like costs (K19), revenue with no named payer (K17), federal refugee money that was requested but not confirmed (K18), and expected COVID-19 support against what was received (K05). The About text's "Two estimates" names only the price index and population. Weak points are a judgement for Henrik; no change made.

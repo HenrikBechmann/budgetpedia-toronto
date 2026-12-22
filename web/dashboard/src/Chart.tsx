@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import embed from 'vega-embed'
 import type { VisualizationSpec } from 'vega-embed'
+import type { View } from 'vega'
 
 export const INK = '#1c2733', SOFT = '#55636f', GRID = '#e6eaee', LINE = '#d5dce2'
 export const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647']
@@ -59,29 +60,112 @@ export function Bars({ title, subtitle, bars, domain, unit, onPick }: BarsProps)
 
 export interface Line { name: string; values: { year: number; value: number | null; text: string }[] }
 
-/** Lines over the years, one colour for each, in a fixed order. */
+/** Field names that hold dots or brackets have to be escaped in Vega-Lite. */
+const fieldName = (name: string) => name.replace(/([.[\]\\])/g, '\\$1')
+
+/**
+ * Lines over the years, one colour for each, in a fixed order.
+ * Hovering anywhere shows a rule at the nearest year, with every line's amount for that year in the tooltip.
+ * Clicking a line, or its name in the legend, makes the line heavier and fades the others a little; clicking it again
+ * clears it, and so does a click in an empty part of the plot. More than one line can be picked.
+ * The tooltip shows each line's colour beside its name.
+ */
 export function Lines({ title, subtitle, lines, unit }: { title: string; subtitle: string[]; lines: Line[]; unit: string }) {
   const names = lines.map(l => l.name)
   const values = lines.flatMap(l => l.values.filter(v => v.value !== null).map(v => ({ ...v, series: l.name })))
+  const many = names.length > 1
+  // The picked lines are a list of names, set by the click handler in Vega below.
+  const shown = (f: string) => `length(pick) == 0 || indexof(pick, ${f}) >= 0`
+  const legendItem = { update: { opacity: { signal: `${shown('datum.value')} ? 1 : 0.35` }, cursor: { value: 'pointer' } } }
+  const legend = many ? { symbolType: 'circle', encode: { symbols: legendItem, labels: legendItem } } : null
+  const color = { field: 'series', type: 'nominal', scale: { domain: names, range: SERIES.slice(0, names.length) }, legend }
+  const faded = { condition: { test: shown('datum.series'), value: 1 }, value: 0.35 }
+  const weight = { condition: { test: 'indexof(pick, datum.series) >= 0', value: 3.5 }, value: 2 }
+  const y = { field: 'value', type: 'quantitative', title: unit, axis: { tickCount: 5, format: ',~f' } }
   const spec: VisualizationSpec = {
     $schema: 'https://vega.github.io/schema/vega-lite/v6.json',
     title: { text: title, subtitle },
     width: 'container',
     height: 320,
     data: { values },
+    params: [{ name: 'pick', value: [] }],
     encoding: {
       x: { field: 'year', type: 'ordinal', title: null, axis: { labelAngle: 0 } },
-      y: { field: 'value', type: 'quantitative', title: unit, axis: { tickCount: 5, format: ',~f' } },
-      color: { field: 'series', type: 'nominal', scale: { domain: names, range: SERIES.slice(0, names.length) }, legend: names.length > 1 ? {} : null },
-      tooltip: [{ field: 'series', title: 'Line' }, { field: 'year', title: 'Year' }, { field: 'text', title: 'Amount' }],
     },
     layer: [
-      { mark: { type: 'line', strokeWidth: 2 } },
-      { mark: { type: 'point', filled: true, size: 64, stroke: '#fff', strokeWidth: 2, opacity: 1 } },
+      {
+        mark: { type: 'line' },
+        encoding: { y, color, opacity: faded, strokeWidth: weight },
+      },
+      {
+        mark: { type: 'point', filled: true, size: 64, stroke: '#fff', strokeWidth: 2 },
+        encoding: { y, color, opacity: faded },
+      },
+      {
+        // One invisible rule a year, holding every line's amount; the nearest one shows on hover.
+        transform: [{ pivot: 'series', value: 'text', groupby: ['year'], op: 'max' }],
+        params: [{ name: 'hover', select: { type: 'point', fields: ['year'], nearest: true, on: 'pointerover', clear: 'pointerout' } }],
+        mark: { type: 'rule', color: SOFT, strokeWidth: 1 },
+        encoding: {
+          opacity: { condition: { param: 'hover', empty: false, value: 0.5 }, value: 0 },
+          tooltip: [{ field: 'year', type: 'ordinal', title: 'Year' }, ...names.map(n => ({ field: fieldName(n), type: 'nominal', title: n }))],
+        },
+      },
+      {
+        // The points of the hovered year, drawn larger.
+        transform: [{ filter: { param: 'hover', empty: false } }],
+        mark: { type: 'point', filled: true, size: 110, stroke: '#fff', strokeWidth: 2 },
+        encoding: { y, color },
+      },
     ],
     config,
   } as VisualizationSpec
-  return <Vega spec={spec} />
+  const swatches = Object.fromEntries(names.map((n, i) => [n, SERIES[i]]))
+  return <Vega spec={spec} swatches={swatches} picker={many ? lines : undefined} />
+}
+
+/**
+ * The line nearest a click in the plot, if one is within a few pixels; undefined if none is;
+ * null if the click was outside the plot. The hover layer lies over the lines, so this is worked out from the scales.
+ */
+function nearestLine(view: View, e: MouseEvent, lines: Line[]): string | undefined | null {
+  const svg = view.container()?.querySelector('svg')
+  if (!svg) return null
+  const box = svg.getBoundingClientRect()
+  const [ox, oy] = view.origin()
+  const px = e.clientX - box.left - ox, py = e.clientY - box.top - oy
+  if (px < 0 || py < 0 || px > view.signal('width') || py > view.signal('height')) return null
+  const xs = view.scale('x'), ys = view.scale('y')
+  const half = xs.bandwidth ? xs.bandwidth() / 2 : 0
+  let best: string | undefined, bestD = 10
+  for (const l of lines) {
+    const pts = l.values.filter(v => v.value !== null).map(v => [xs(v.year) + half, ys(v.value)] as [number, number])
+    pts.forEach((a, i) => {
+      const b = pts[i + 1] ?? a
+      const dx = b[0] - a[0], dy = b[1] - a[1], len = dx * dx + dy * dy
+      const t = len ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / len)) : 0
+      const d = Math.hypot(px - (a[0] + t * dx), py - (a[1] + t * dy))
+      if (d < bestD) { bestD = d; best = l.name }
+    })
+  }
+  return best
+}
+
+/**
+ * The tooltip, as vega-tooltip draws it, with a dot of the line's colour before each line's name.
+ * Lines with no amount that year are left out.
+ */
+function tooltipWith(swatches: Record<string, string>) {
+  return (value: any, toHtml: (v: any) => string) => {
+    if (value === null || typeof value !== 'object' || Array.isArray(value)) return toHtml(value)
+    const rows = Object.entries(value)
+      .filter(([, v]) => v !== undefined && v !== null && v !== 'undefined' && v !== 'null' && v !== '')
+      .map(([k, v]) => {
+        const dot = swatches[k] ? `<span class="swatch" style="background:${swatches[k]}"></span>` : ''
+        return `<tr><td class="key">${dot}${toHtml(k)}</td><td class="value">${toHtml(v)}</td></tr>`
+      })
+    return `<table>${rows.join('')}</table>`
+  }
 }
 
 /** Breaks text into lines that fit the width, measured in the chart's own font. */
@@ -109,7 +193,7 @@ function fitTitle(spec: VisualizationSpec, width: number): VisualizationSpec {
   const subtitle = (t.subtitle ?? []).flatMap(x => wrap(x, `12px ${FONT}`, room))
   const out: any = { ...spec, title: { ...t, text, subtitle } }
   const extent: [number, number] | undefined = out.usermeta?.extent
-  if (!extent) return out
+  if (!extent) return fitLegend(out, width)
   // Bars. In a narrow panel, long names would leave no room for the bars: give them at most 40% of the width.
   const labelLimit = Math.max(90, Math.min(260, Math.round(width * 0.4)))
   const names = (out.data.values as { label: string }[]).map(v => textWidth(v.label, `12px ${FONT}`))
@@ -129,6 +213,19 @@ function fitTitle(spec: VisualizationSpec, width: number): VisualizationSpec {
   return out
 }
 
+/** Lines: the legend wraps into as many columns as fit the width, each as wide as the longest name allows. */
+function fitLegend(out: any, width: number) {
+  const color = out.layer?.[0]?.encoding?.color
+  if (!color?.legend) return out
+  const names: string[] = color.scale.domain
+  const limit = Math.max(120, Math.round(width * 0.45))
+  const col = Math.min(limit, Math.max(...names.map(n => textWidth(n, `12px ${FONT}`)))) + 34 // symbol, gap and padding
+  const columns = Math.max(1, Math.min(names.length, Math.floor((width - 20) / col)))
+  const legend = { ...color.legend, columns, labelLimit: limit, columnPadding: 14, rowPadding: 6 }
+  out.layer = out.layer.map((l: any) => l.encoding?.color ? { ...l, encoding: { ...l.encoding, color: { ...l.encoding.color, legend } } } : l)
+  return out
+}
+
 function textWidth(text: string, font: string): number {
   ctx ??= document.createElement('canvas').getContext('2d')
   if (!ctx) return text.length * 7
@@ -136,10 +233,13 @@ function textWidth(text: string, font: string): number {
   return ctx.measureText(text).width
 }
 
-function Vega({ spec, onPick }: { spec: VisualizationSpec; onPick?: (key: string) => void }) {
+function Vega({ spec, onPick, swatches, picker }: { spec: VisualizationSpec; onPick?: (key: string) => void; swatches?: Record<string, string>; picker?: Line[] }) {
   const ref = useRef<HTMLDivElement>(null)
   const pick = useRef(onPick)
   pick.current = onPick
+  const lines = useRef(picker)
+  lines.current = picker
+  const chosen = useRef<string[]>([]) // the picked lines, kept when the chart is redrawn
   const [width, setWidth] = useState(0)
   useEffect(() => {
     if (!ref.current) return
@@ -148,19 +248,38 @@ function Vega({ spec, onPick }: { spec: VisualizationSpec; onPick?: (key: string
     return () => ro.disconnect()
   }, [])
   const fitted = JSON.stringify(fitTitle(spec, width))
+  const colours = JSON.stringify(swatches ?? {})
   useEffect(() => {
     if (!ref.current || !width) return
     let done = false
     let finalize: (() => void) | undefined
-    embed(ref.current, JSON.parse(fitted), { actions, renderer: 'svg' }).then(r => {
+    const tooltip = colours !== '{}' ? { formatTooltip: tooltipWith(JSON.parse(colours)) } : undefined
+    embed(ref.current, JSON.parse(fitted), { actions, renderer: 'svg', ...(tooltip && { tooltip }) }).then(r => {
       if (done) { r.finalize(); return }
       finalize = r.finalize
-      r.view.addEventListener('click', (_e, item) => {
+      const view = r.view
+      if (lines.current) {
+        const names = lines.current.map(l => l.name)
+        chosen.current = chosen.current.filter(n => names.includes(n))
+        if (chosen.current.length) view.signal('pick', chosen.current).runAsync()
+      }
+      view.addEventListener('click', (e, item) => {
         const key = (item as { datum?: { key?: string } } | null)?.datum?.key
         if (key !== undefined && pick.current) pick.current(key)
+        if (!lines.current) return
+        const it = item as any
+        let name: string | undefined | null
+        if (String(it?.mark?.role ?? '').includes('legend')) {
+          name = it.datum?.value ?? it.items?.[0]?.items?.[0]?.datum?.value
+          if (name === undefined) return
+        } else name = nearestLine(view, e as MouseEvent, lines.current)
+        if (name === null) return
+        const cur = chosen.current
+        chosen.current = name === undefined ? [] : cur.includes(name) ? cur.filter(n => n !== name) : [...cur, name]
+        view.signal('pick', chosen.current).runAsync()
       })
     })
     return () => { done = true; finalize?.() }
-  }, [fitted, width])
+  }, [fitted, colours, width])
   return <div className="vega" ref={ref} />
 }

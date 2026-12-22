@@ -103,6 +103,7 @@ footer.notes { border-top: 1px solid var(--line); padding-top: .75rem; }
 .vega { width: 100%; }
 .vega .vega-embed { width: 100%; }
 .vega details summary { color: var(--soft); }
+#vg-tooltip-element .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 0; }
 
 dialog { border: 1px solid var(--line); border-radius: 10px; padding: 0; max-width: min(40rem, 94vw); width: 100%; color: var(--ink); }
 dialog.wide { max-width: 96vw; width: 96vw; }

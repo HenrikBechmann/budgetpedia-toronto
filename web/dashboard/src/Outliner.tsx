@@ -67,7 +67,7 @@ export function Outliner({ d, lens, measure, selected, factor, rootName, onSelec
               {n.hasChildren
                 ? <button className="twist" aria-label={opened ? 'Close' : 'Open'} onClick={() => toggle(n.path)}>{opened ? '▾' : '▸'}</button>
                 : <span className="twist" />}
-              <button className="pick" onClick={() => onSelect(n.path)} title={note ? `${name(from, n)}\n\n* ${note}` : name(from, n)}>
+              <button className="pick" onClick={() => { onSelect(n.path); if (n.hasChildren) toggle(n.path) }} title={note ? `${name(from, n)}\n\n* ${note}` : name(from, n)}>
                 <span className="nm">{name(from, n)}{note && <sup className="mark" aria-label=" (see note)">*</sup>}</span>
                 <span className="amt">{money(n.amount * factor)}</span>
               </button>

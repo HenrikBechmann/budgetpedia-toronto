@@ -1,6 +1,6 @@
 ---
 title: Staffing measures in the dashboard (operating positions, pay and support per position), before the deploy; with three small fixes
-status: queued (approved by Henrik 2026-12-22); starts after the cbrief-041 check commits its Review
+status: done 2026-12-22 (approved by Henrik 2026-12-22; parking tag operations added by Henrik the same day); commits 8d931bb, 0ba700a; built, not deployed; click-through partly pending (Workboxes hold)
 written: 2026-12-22
 depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrief-041 check (its Review committed first); Henrik's decisions of 2026-12-22 below
 ---
@@ -122,5 +122,155 @@ depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrie
 **Usage:** large. Ask Henrik for a `/usage` reading at the start and end. Run on Opus. Let scripts do the arithmetic and print summaries; don't read rows one by one. Stage files by name, never `git commit -a` or a folder. Other sessions share the working folder. Don't push: the planner pushes. When finished, message the planner (the session named "Budgetpedia agenda for Tuesday December 22 (2)") with the commits, the wording for Henrik and any questions.
 
 ## Report
+
+Run on 2026-12-22 by Claude Opus 5.5 (Claude Code). Commits: **8d931bb** (the data and `output/staffing.csv`) and **0ba700a** (the dashboard), then this Report. Built, not pushed, not deployed.
+
+**Usage:** start reading 56% weekly, 83% Fable (from the planner). End reading: asked for through the planner.
+
+**Added by Henrik, 2026-12-22 (parking tag operations).** Through the planner, Henrik chose (A): the positions in Non-Program Expenditures (P30) show as parking tag operations, with no figure per position. That's 394 positions (407 in 2019, 397 in 2020). They're left out of every group's total, and wherever a count shows, a separate line reads "Plus 394 in parking tag operations, which have no measure." **Point 4 corrected by Henrik's choice of (A):** these positions are a count with no measure, which item 4 didn't foresee.
+
+### What was done, item by item
+
+1. **The City's figures in the staff tables.** `export_staff_positions.py` adds seven budget-note rows, each with its quote, file and PDF page, and checks that the words are on that page:
+   - 2020 rows 76 to 78 (Solid Waste 50.4 capital and 1,077.9 operating; Parking Authority 326.5, all operating; Toronto Water 95 capital and 1,725.3 operating);
+   - 2021 rows 61 to 63 (the same three programs: 47.6 and 1,077.7; 326.5; 116.0 and 1,725.3);
+   - 2022 row 63 (the TTC's 13,841 operating positions for its lines together, 2023 TTC budget note, p. 11).
+
+   The count kind for these rows is `budget note`. The notes on the existing rows for those programs now point to the new rows. One 2023 note changed as a result: the Parking Authority's nearest year with a split is now 2021, not 2026. No column changed in either file.
+
+   **Rows removed from `staff-positions.estimates.csv`:** 2020 P44, P51 and P58, and 2021 P44, P51 and P58. These are six rows. The TTC's 2022 rows (P56, P57) stay, because the split between Conventional and Wheel-Trans is still our estimate. Only the total they split is now a City figure. That's why the brief's "seven City figures" removed six rows.
+2. **`output/staffing.csv` is a new file**, written by the new `scripts/export_staffing.py`. It has 468 rows, one per program code and year, 2019 to 2026. No existing file in `output/` or `mappings/` changed its columns. Its columns are:
+   - `year`, `code`, `program`;
+   - `operating_positions`, `count_source` (`city`, `estimate` or `none`), `count_method`, `count_note`;
+   - `pay`, `capital_recoveries_off_pay`, `support`;
+   - `pay_per_position`, `support_per_position`;
+   - `measure`, `in_group_totals`, `measure_note`;
+   - `sources`, `produced_on`.
+
+   The method is pbrief-011's. The TTC's two programs share one pay per position (`pair_pay`). The Toronto Atmospheric Fund has no row for 2019, because it isn't in that year's detailed budget. P30 has `count_source` `city`, `in_group_totals` `no`, and the parking tag note.
+3. **The dashboard's data.** `export_dashboard.py` adds a `staffing` key to `common.json`, by code and year. It carries:
+   - the positions, pay and support in dollars of each year;
+   - the estimate method and note;
+   - the reason where there's no measure;
+   - the parking tag line, with `method` "parking tag operations", `n` and `mnote`.
+
+   cbrief-043's Corporate accounts node can read P30 from there. The year files are unchanged.
+4. **Where a measure shows**, as in the brief, with the parking tag correction above:
+   - only at whole programs, groups of programs, and the root of any lens or filter;
+   - nothing for a service, an activity, a category or By inputs below its root;
+   - a group adds first, then divides;
+   - estimates are marked with an asterisk, and the reason shows on hover and in the notes;
+   - the measures follow Dollars, and are never shown per 100,000.
+5. **Compare:** staffing rows for positions, pay and support, with the difference and the percentage change, and a row for parking tag positions. Where either side can't show a measure, one line says "Staffing measures are given for whole programs and groups of programs only."
+6. **One panel:** a Staff block below the panel, with the three figures, the marks, the notes, the source, and a Cite.
+7. **Trend:** the choices "Chart: Amounts / Staffing" and "Staffing: Operating positions / Pay per position / Support per position".
+   - The lines are the selection's parts, with the rule of five; the rest adds up first, then divides.
+   - Estimated years have an asterisk in the table, explained in the notes.
+   - The code notes and the moves sentence still show.
+   - "As published" and "In the 2026 structure" have one sentence about the staffing lines (see correction 2).
+8. **The support weighting** is in About: 17.0, 16.7, 17.5, 17.1, 16.6, 16.9, 16.4 and 14.6%, from 2019 to 2026, with the sentence on the 27.87%.
+9. **About:** a "Staffing measures" section, for Henrik's approval (below).
+10. **Downloads and citations:** "Download the table" in Compare includes the staffing rows. The Staff block's Cite names `output/staffing.csv`. "Where the figures come from" lists it. In Trend, the staffing view's download and citation name the same file.
+11. **Three small fixes:** see corrections 1 and 4.
+12. **`notes/known-data-problems.md`:** one entry, "Staff counts are incomplete or don't fit the dollars". It has no new figures, and points to pbrief-011 and `output/staffing.csv`.
+13. **Rebuilt:** `export_dashboard.py`, then the dashboard build. The built copy is current, including the CSS fix found in the click-through.
+
+### Corrections to the Brief
+
+1. **The disabled-name rule is `.ctl:not(.seg):has(:disabled) > span`**, not `.ctl:has(:disabled) > span`. The broader rule would grey "Break down" whenever one of its buttons is disabled.
+2. **"As published" and "In the 2026 structure" don't always give the same lines.** The programs' figures are the same, but where a program moved between groups the grouping differs. The sentence near the chart says so.
+3. **Compare had no "Download the table" before.** I added one: `{name}-measurements.csv`, with the measures, the staffing rows and the notes as comment lines.
+4. **`.vega-embed summary { z-index: 4 }` had no effect.** vega-embed adds its own style sheet when it runs, after ours, with `z-index: 1000`, and it puts the `vega-embed` class on our `div.vega` itself. The rule is now `.vega.vega-embed summary, .vega.vega-embed .vega-actions { z-index: 4; }`. The menu itself is lowered too, so an open menu also passes under the bars. Checked in the browser.
+   - The older rule `.vega .vega-embed { width: 100%; }` (index.css, line 118) has never matched, for the same reason. The charts are full width anyway, so I left it.
+5. **Support leaves out contracted services** (pbrief-011's method). The brief's About list says so. An early draft of the dashboard's wording got it wrong, and it was corrected before the commit.
+
+### Checks
+
+- **Against pbrief-011's trial:** the whole City's positions, pay and support are the same in every year, and so are the pay and support per position.
+  - The "estimated positions" column differs only by the "book total less capital" counts, which are now marked as estimates (Further question C).
+  - The differences are 11,807 in 2020 and 10,347 in 2023, the figures the trial lists separately, and smaller in other years.
+  - Moving the City's figures out of the estimates file changed no count.
+- **Every program-year with pay has a count, an estimate or a "none" with its reason:**
+  - 328 City counts and 83 estimates, all in the group totals;
+  - 49 with no measure;
+  - 8 parking tag rows.
+- **The estimates files:** no column changed, and only the six rows above were removed. `staff-positions.program-codes.csv` is unchanged.
+- **The dashboard's figures, checked by a script that runs the dashboard's own code** against `output/staffing.csv`. All match:
+  - all 411 single program-years, in dollars of each year and in 2026 dollars, with their marks;
+  - the whole City, every year and every lens root, with the tags 407, 397 and 394, and the programs left out;
+  - Police: 2019 7,881 positions, $129,373 pay per position ($158,182 in 2026 dollars) and $3,640 support per position; 2026 8,419\*, $184,503 and $4,687;
+  - the TTC in 2022: Conventional 13,274.6\*, $113,434 and $28,653; Wheel-Trans 566.4\*, $113,434 and $26,554;
+  - Fleet Services: 2025 207, $116,710 and $186,542; 2026 341.1, $119,597 and $115,899;
+  - Infrastructure Services in 2024: 8 programs, 5,293.5\*, $101,736 and $43,403;
+  - rate-supported 2019: 3,130.4, $96,632 and $61,037; 2026: 3,306.1, $112,156 and $63,772;
+  - a service, a drill by category and By inputs › Expenses all give no measure. A trend under a service isn't offered.
+- **Unchanged amounts:** the eight year files are byte-identical; only `common.json` gained `staffing`.
+- **`check_organization.py` and `export_dashboard.py` pass.** `tsc -b` gives no errors (both configs). oxlint is at its baseline of 15 warnings.
+- **Click-through**, with the planner's OK: `vite preview` on port 5191 (pid 78636) and one headless Chromium at a time, one page at a time.
+  - Checked and as expected:
+    - Police in One panel 2026 (the Staff block, its marks and notes);
+    - a service under Police (no block);
+    - the City root, and the By inputs root (the block, the parking tag line, the estimates note and the programs left out);
+    - By inputs › Expenses (no block; Measure's name greys out, and the segment labels stay dark);
+    - Infrastructure Services in the By org units lens, 2024;
+    - rate-supported 2019;
+    - the chart's "…" menu: only "Save as SVG" and "Save as PNG"; the button and the open menu pass under the sticky "Break down" bar when scrolling (after correction 4).
+  - **Stopped at 14:47 for the Workboxes hold.** I closed the server by its pid. Each Chromium closed itself at the end of its run, the last one being pid 79347, and port 5191 is free.
+  - **Still to click through,** after the planner's "clear" or in Henrik's own browsing. These figures are already checked by script; what remains is how they show:
+    - Compare, Police 2026 against 2019: the staffing rows, and the new download;
+    - Trend for Police: the "Chart" and "Staffing" choices, and positions;
+    - Trend for Police, pay in 2026 dollars;
+    - Trend, By org units root, positions (by group);
+    - Trend under a service: no "Chart" choice.
+
+### New wording for Henrik
+
+The About section is in `web/dashboard/src/about.md`, under "## Staffing measures", with a new source bullet in "Where the figures come from" and a new weak point. It covers, in order:
+- three measures, for whole programs only;
+- approved budgets, not actual staffing;
+- what they count;
+- a group adds up first, then divides;
+- where the counts come from;
+- our estimates;
+- who has no measure, and why, including parking tag operations;
+- better over time than between programs;
+- the support weighting;
+- how to check them.
+
+In the dashboard:
+- **Staff block:** "Staff, {year}: {selection}". Rows "Operating positions", "Pay per position" and "Support per position". "Plus {n} in parking tag operations, which have no measure."
+- **Notes:**
+  - "\* {share} of the {n} positions ({%}) are our estimates: {methods with programs}";
+  - "Left out of both the positions and the dollars, with no measure: {programs}.";
+  - "Approved budgets, not actual staffing: positions the budget pays for, in dollars of {year}. Pay is salaries and benefits, less what is recovered from capital projects; support is the rest of direct service costs, such as materials, equipment and utilities, but not contracted services. A group adds up first, then divides.";
+  - "Source: output/staffing.csv ({date}). About this dashboard explains the measures and their weak points."
+- **Estimate methods:**
+  - "all positions taken as operating";
+  - "the TTC's count split between its two programs by pay";
+  - "the budget book's total less the capital positions";
+  - "the budget book's total less an estimated capital share".
+- **Where no measure can show** (Compare): "Staffing measures are given for whole programs and groups of programs only."
+- **Trend:**
+  - the title "{selection}: {measure}, by {level}, 2019 to 2026";
+  - "A dash means no measure that year: the reasons are in the notes.";
+  - "Plus parking tag operations, which have no measure";
+  - "Parking tag operations (Non-Program Expenditures) have positions but no figures per position, so they are left out of the totals and shown on a line of their own."
+
+### Proposals (not done)
+
+- **CLAUDE.md, Data layers:** a row for `output/staffing.csv`: "Staffing measures by program code and year, 2019–2026: operating positions, pay and support, with each count's source; written by `scripts/export_staffing.py` from the staff tables, the estimates file and `output/`."
+- **CLAUDE.md, Known problems:** a new kind of problem, for one line: "**Staff counts are incomplete.** Many are totals without an operating and capital split, or from before later changes; a large share from 2020 on are our estimates."
+- **The parking tag positions** need no new column or file: `output/staffing.csv` already carries them, with `in_group_totals` = `no`.
+
+### Questions for Henrik
+
+1. Is the About section's wording approved, including the paragraph on parking tag operations and the sentence on the 27.87%?
+2. Should the two CLAUDE.md lines above be added?
+
+### For the skill (`prepare-staff-positions`, later)
+
+- When a program's budget note splits positions that the agenda item gives only as a total, take the note's split as a City figure, and record its quote and page. Estimate only where no City document gives the figure.
+- When an estimate splits a City total between programs, the total moves to the staff table and the split stays in the estimates file.
+- When a ratio needs a count and dollars, a count with no matching dollars, such as parking tag operations inside a corporate account, gets its own line and stays out of every total. It doesn't get a ratio.
 
 ## Review

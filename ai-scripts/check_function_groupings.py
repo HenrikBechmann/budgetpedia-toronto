@@ -5,10 +5,20 @@ through the program codes) and one place in each grouping listed in mappings/len
 The totals of each grouping's top level must add up to the statement's (output/{year}.statement.csv),
 in rows and dollars. It prints, for each top-level group and its groups below: rows, revenues, gross
 expenses, internal charges (inside the expenses, shown on their own because they count some costs twice),
-operating net and internal transfers. It reads proposed mappings too, and changes nothing.
+operating net and internal transfers.
+
+A placement row covers the years in its `years` column, so any year from 2019 to 2026 can be checked.
+A service code that has no place in a grouping, and only $0 rows in that year (a placeholder), is skipped:
+its rows are counted in the check against the statement but shown in no group, and the number skipped is
+printed. A code without a place that has money in that year fails the check.
+
+Proposed rows are read too, unless --approved-only is given. It changes nothing.
 
     .venv/bin/python ai-scripts/check_function_groupings.py 2026
+    .venv/bin/python ai-scripts/check_function_groupings.py            # every year, 2019 to 2026
+    .venv/bin/python ai-scripts/check_function_groupings.py 2025 --approved-only
 """
+import argparse
 import csv
 import sys
 from collections import defaultdict
@@ -17,6 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 M = ROOT / "mappings"
+YEARS = range(2019, 2027)
 
 
 def span(s):
@@ -36,14 +47,17 @@ def read(path):
         return list(csv.DictReader(f))
 
 
-def main(year):
+def main(year, approved_only=False):
+    def ok_status(r):
+        return not approved_only or r["status"].startswith("approved")
+
     program = {}
     for r in read(M / "codes.programs.csv"):
         if year in span(r["years"]):
             program[r["published_name"]] = r["code"]
     service = {}
     for r in read(M / "codes.services.csv"):
-        if year in span(r["years"]):
+        if year in span(r["years"]) and ok_status(r):
             k = (r["program_code"], r["published_name"])
             if k in service:
                 sys.exit(f"codes.services.csv: {k} has two codes in {year}")
@@ -58,7 +72,8 @@ def main(year):
             coded.append((service[k], r))
         else:
             missing[(r["program"], r["service"])] += 1
-    print(f"{year}: {len(rows)} rows, {len(service)} service codes, {len(coded)} rows coded")
+    print(f"{year}: {len(rows)} rows, {len(service)} service codes, {len(coded)} rows coded"
+          f"{' (approved rows only)' if approved_only else ''}")
     if missing:
         for k, n in sorted(missing.items()):
             print(f"  NO CODE: {k} ({n} rows)")
@@ -82,13 +97,20 @@ def main(year):
         cols = [r["lookup_column"] for r in levels]
         place = {}
         for i, r in enumerate(read(M / g["lookup_file"]), start=2):
-            if year in span(r["years"]):
+            if year in span(r["years"]) and ok_status(r):
                 if r[g["key"]] in place:
                     sys.exit(f"{g['lookup_file']} line {i}: {r[g['key']]} is placed twice in {year}")
                 place[r[g["key"]]] = tuple(r[c] for c in cols)
-        unplaced = sorted(set(service.values()) - set(place))
+        unplaced = set(service.values()) - set(place)
+        # a code with no place and only $0 rows this year is a placeholder: skipped, not a failure
+        has_money = {code for code, r in coded if Decimal(r["amount"]) != 0}
+        skipped = sorted(unplaced - has_money)
+        unplaced = sorted(unplaced & has_money)
         extra = sorted(set(place) - set(service.values()))
         print(f"\n== {g['lens']} / {g['grouping']} ({g['label']}): {len(place)} services placed")
+        if skipped:
+            n = sum(1 for code, _ in coded if code in skipped)
+            print(f"  skipped {len(skipped)} codes with no place and $0 only in {year} ({n} rows): {skipped}")
         if unplaced:
             failed = True
             print(f"  NOT PLACED: {unplaced}")
@@ -97,13 +119,13 @@ def main(year):
             print(f"  PLACED BUT NO CODE: {extra}")
 
         agg = defaultdict(lambda: defaultdict(Decimal))
+        skip = defaultdict(Decimal)  # the skipped placeholders' rows, for the check only
         for code, r in coded:
             p = place.get(code)
-            if p is None:
+            if p is None and code not in skipped:
                 continue
             a = Decimal(r["amount"])
-            for depth in (1, 2):
-                t = agg[p[:depth]]
+            for t in ([skip] if p is None else [agg[p[:depth]] for depth in (1, 2)]):
                 t["rows"] += 1
                 t[r["adj_type"]] += a
                 t[r["adj_type"] + "_rows"] += 1
@@ -119,7 +141,7 @@ def main(year):
             label = ("" if len(k) == 1 else "    ") + k[-1]
             print(f"  {label[:52]:52} {int(t['rows']):6d} {m(t['revenue'])} {m(t['expense'])} {m(t['internal'])}"
                   f" {m(t['revenue'] + t['expense'])} {m(t['transfer'])}")
-        tops = [agg[k] for k in agg if len(k) == 1]
+        tops = [agg[k] for k in agg if len(k) == 1] + [skip]
         got = {
             "Revenues": (sum(t["revenue_rows"] for t in tops), sum(t["revenue"] for t in tops)),
             "Expenses": (sum(t["expense_rows"] for t in tops), sum(t["expense"] for t in tops)),
@@ -145,4 +167,15 @@ def place_order(agg, k):
 
 
 if __name__ == "__main__":
-    sys.exit(main(int(sys.argv[1]) if len(sys.argv) > 1 else 2026))
+    a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    a.add_argument("years", nargs="*", type=int, default=list(YEARS))
+    a.add_argument("--approved-only", action="store_true", help="ignore rows not marked approved")
+    a = a.parse_args()
+    results = {}
+    for y in a.years:
+        if len(a.years) > 1:
+            print(f"\n######## {y}\n")
+        results[y] = main(y, a.approved_only)
+    if len(a.years) > 1:
+        print("\nSummary: " + ", ".join(f"{y} {'ok' if not f else 'FAILED'}" for y, f in results.items()))
+    sys.exit(1 if any(results.values()) else 0)

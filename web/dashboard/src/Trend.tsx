@@ -1,11 +1,11 @@
-// Trends, 2019 to 2026: the statement's lines, or the groups of a lens that places programs by code (Organization).
+// Trends, 2019 to 2026: the statement's lines, or the groups of a lens that places programs by code.
 
 import { useEffect, useState } from 'react'
 import type { Common, YearData } from './data'
 import { filtered, loadYear } from './data'
 import type { Lens, Measure, Scale, Series } from './model'
 import {
-  LENS_INFO, LENSES, LEVEL_NAMES, MEASURE_NAMES, display, factor, isTypeLens, labelTrend, money, pathName, rowTrendSeries,
+  LENS_INFO, LENSES, LEVEL_NAMES, MEASURE_NAMES, display, factor, isTypeLens, labelTrend, listWords, lookupLensNames, money, pathName, rowTrendSeries,
   scaleWords, trendSeries, unitFor,
 } from './model'
 import { Lines, SERIES } from './Chart'
@@ -49,10 +49,10 @@ export function Trend({ c, lens, path, measure, filter, rootName, scale, chart, 
       <section className="panel">
         <h2>Trends</h2>
         <p className="reason">
-          Trends follow the statement's lines, or the groups of a lens that places each program by its code, such as Organization.
+          Trends follow the statement's lines, or the groups of a lens that places each program by its code, such as {listWords(lookupLensNames(), 'or')}.
           Trends by program name come later: program names and structures change between years, and they need to be matched first.
         </p>
-        <p>{others.map(l => <button key={l.id} onClick={() => onLens(l.id)} style={{ marginRight: '0.5rem' }}>Select by {l.label.toLowerCase()} instead</button>)}</p>
+        <p>{others.map(l => <button key={l.id} onClick={() => onLens(l.id)} style={{ marginRight: '0.5rem' }}>Select {l.label.toLowerCase()} instead</button>)}</p>
       </section>
     )
   }
@@ -115,7 +115,7 @@ export function Trend({ c, lens, path, measure, filter, rootName, scale, chart, 
 }
 
 /**
- * Trends under a lens that places programs by code (Organization): the selection's groups year by year.
+ * Trends under a lens that places programs by code: the selection's groups year by year.
  * Charts go down to the second level (the areas); below it, and with more lines than colours, a table.
  * As published, each year is under its own placement; restated, under the last year's placement of each code.
  */
@@ -174,7 +174,7 @@ function LensTrend({ c, ds, lens, path, measure, rootName, scale, chart }: {
         {R ? (
           <>
             <li>
-              Back-classifying works by unit: each program code is placed where the {R.year} structure has it. Services that moved
+              Placing earlier years in the {R.year} structure works by unit: each program code is placed where the {R.year} structure has it. Services that moved
               from one unit to another stay with the unit that had them that year: they are not moved back.
               <details><summary>The {R.moves.length} moves between units recorded so far</summary>
                 <ul>{R.moves.map((m, i) => <li key={i}>{m.year}: {m.service}, from {m.from} to {m.to}</li>)}</ul>

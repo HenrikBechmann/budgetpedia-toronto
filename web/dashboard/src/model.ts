@@ -311,6 +311,24 @@ export function pct(v: number | null, digits = 1): string {
   return `${v < 0 ? '−' : ''}${Math.abs(v * 100).toFixed(digits)}%`
 }
 
+/**
+ * Shares mean nothing where amounts of both signs are added up, as in net cost and internal transfers,
+ * and a percentage change means nothing from a negative or very small amount (Henrik, 2026-12-22).
+ */
+export const sharesShown = (m: Measure) => m === 'expenses' || m === 'revenues'
+export const NO_SHARES = 'Not shown: the total is near zero, so shares would mislead.'
+/** The smallest earlier amount, in dollars of its own year, that a percentage change is shown from. */
+export const MIN_BASE = 1e6
+export const NO_CHANGE = 'Not shown: the earlier amount is negative or under $1 million.'
+
+/** The lenses that place programs by their code, named as on their buttons, in quotes: ["“By org units”"]. */
+export const lookupLensNames = () => LENSES.filter(l => l.lookups).map(l => `“${l.label}”`)
+
+/** "a", "a and b", "a, b and c" (or "or"). */
+export function listWords(items: string[], word = 'and'): string {
+  return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${word} ${items[items.length - 1]}`
+}
+
 /** The City's total for a measure, to give a selection's share. */
 export function cityTotal(d: YearData, m: Measure): number {
   let t = 0

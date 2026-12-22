@@ -4,7 +4,8 @@ import { filtered, loadCommon, loadYear } from './data'
 import type { Lens, Measure, Mode, Step } from './model'
 import {
   breakdown, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, groupingsAsOf, keepDrill,
-  isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, MEASURE_NAMES, money, otherLens, pathName, placementNotes, registerLenses, scaleWords, select, unitFor,
+  isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, otherLens, pathName, placementNotes,
+  registerLenses, scaleWords, select, sharesShown, unitFor,
 } from './model'
 import type { Side, State } from './url'
 import { fromQuery, LENS_FILTERS, toQuery } from './url'
@@ -70,7 +71,7 @@ export default function App() {
   }
   const s = state
   const scale = { real: s.real, per100k: s.per100k }
-  /** The left lens in use: in trends, an Organization lens can be restated in its last year's structure. */
+  /** The left lens in use: in trends, a lens that places programs by code can be restated in its last year's structure. */
   const lensIn = (st: State): Lens => (st.mode === 'trend' && st.restate && LENS_INFO[st.lens]?.restated) || st.lens
   const L = lensIn(s)
   /** A year's rows, after the filter. */
@@ -164,7 +165,7 @@ export default function App() {
     const trail = x.side.drill.map(st => display(st.col, st.value)).join(' › ')
     const rev = c.revision[String(x.side.year)]
     const when = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
-    return `Budgetpedia Toronto, pro forma normalized statement of the City of Toronto's ${x.side.year} approved operating budget, revision ${rev}. ` +
+    return `Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statement of the City of Toronto's ${x.side.year} approved operating budget, revision ${rev}. ` +
       `${MEASURE_NAMES[x.m]}, ${selectionName(x.side)}${trail ? ' › ' + trail : ''}: ${money(x.bd.total * x.f, unitFor(x.bd.total * x.f))}, ${scaleWords(c, scale)}. ` +
       `Statement base: ${c.statement_base}.${groupings ? ` ${groupings}.` : ''} ${location.href} (retrieved ${when}).`
   }
@@ -180,7 +181,7 @@ export default function App() {
       year={x.side.year} years={c.years} onYear={y => actions.year(x.w, y)}
       selection={selectionName(x.side)} measureName={MEASURE_NAMES[x.m]} scaleText={scaleWords(c, scale)}
       trail={x.side.drill} onTrail={n => actions.trail(x.w, n)}
-      bd={x.bd} factor={x.f} unit={unit} chart={s.chart} domain={domain}
+      bd={x.bd} factor={x.f} unit={unit} chart={s.chart} domain={domain} shares={sharesShown(x.m)}
       notes={x.notes} groupings={groupings}
       fileName={`${fileBase(x.side, x.side.drill.map(st => st.value))}-table.csv`}
       onDrill={st => actions.drill(x.w, st)}
@@ -196,16 +197,25 @@ export default function App() {
       tag: x.w.toUpperCase(),
       title: `${x.side.year}, ${selectionName(x.side)}`,
       amount: x.bd.total * x.f,
-      share: (() => { const t = cityTotal(x.d, x.m); return t ? x.bd.total / t : null })(),
+      share: sharesShown(x.m) ? (() => { const t = cityTotal(x.d, x.m); return t ? x.bd.total / t : null })() : null,
       per100k: x.bd.total * factor(c, x.side.year, { real: s.real, per100k: true }),
       groups: x.bd.level && A.bd.level === B.bd.level ? x.bd.groups.map(g => ({ ...g, amount: g.amount * x.f })) : null,
     })
+    // Follow-up 8: the notes on years that can't be compared, where the two years fall in a note's range
+    const [y0, y1] = [A.side.year, B.side.year].sort()
+    const yearNotes = y0 === y1 ? [] : c.trend_notes.filter(n => Math.min(...n.years) <= y0 && y1 <= Math.max(...n.years))
+      .map(n => {
+        const ly = /(\d{4})-budget-restated/.exec(n.source)?.[1]
+        return { years: n.years, text: n.text, link: ly ? c.links[ly]?.explanation : undefined, linkYear: ly }
+      })
     const hint = A.side.year !== B.side.year && !s.real
       ? `The two years are in dollars of each year, so the difference includes inflation. Choose ${c.base_year} dollars to take it out.`
       : A.m !== B.m ? 'A and B measure different things, so the difference has no meaning by itself.' : undefined
     metrics = (
       <Metrics
-        a={side(A)} b={side(B)} unit={unit} hint={hint}
+        a={side(A)} b={side(B)} unit={unit} hint={hint} shares={sharesShown(A.m) && sharesShown(B.m)}
+        changeFrom={(scaled: number) => scaled / B.f >= MIN_BASE}
+        yearNotes={yearNotes}
         shareName={fname ? `Share of all ${fname.charAt(0).toLowerCase()}${fname.slice(1)}` : undefined}
         level={A.bd.level && A.bd.level === B.bd.level ? A.bd.level : null}
         levelName={A.bd.level && A.bd.level === B.bd.level ? LEVEL_NAMES[A.bd.level] ?? null : null}
@@ -252,7 +262,7 @@ export default function App() {
       <div className="work" style={{ gridTemplateColumns: `${layout.left}px 8px minmax(0, 1fr)` }}>
         <aside className="left">
           <div className="lhead">
-            <Seg label="Select by" value={s.lens} onChange={actions.lens} options={LENSES.map(l => [l.id, l.label])} />
+            <Seg label="Select" value={s.lens} onChange={actions.lens} options={LENSES.map(l => [l.id, l.label])} />
             {s.mode === 'trend' && LENS_INFO[s.lens]?.restated && (
               <Seg label="Years" value={s.restate ? 'restated' : 'published'} onChange={v => actions.restate(v === 'restated')}
                 options={[['published', 'As published'], ['restated', `In the ${LENS_INFO[s.lens].def.restated!.year} structure`]]} />
@@ -280,7 +290,7 @@ export default function App() {
           {s.mode !== 'trend' && (
             <>
               <div className="rhead">
-                <Seg label="Break down by" value={s.rlens} onChange={actions.rlens}
+                <Seg label="Break down" value={s.rlens} onChange={actions.rlens}
                   options={LENSES.map(l => [l.id, l.label])}
                   disabled={offLenses} reasons={offReasons} />
                 {offLenses.map(id => <span key={id} className="soft small">{LENS_INFO[id].label}: {offReasons[id]}</span>)}
@@ -315,7 +325,11 @@ export default function App() {
               )
             })}
             {(s.real || s.per100k) && <ul>{c.estimates.map(e => <li key={e}>{e}</li>)}</ul>}
-            {groupings && <p className="soft">{groupings}: the Organization lens and the filters are our groupings, from the mapping files, and can change.</p>}
+            {groupings && <p className="soft">{groupings}: {groupingWords()}, from the mapping files, and can change.</p>}
+            <p className="soft">
+              <strong>It's a draft, made with an AI assistant.</strong> Separate AI sessions have checked it, but no separate person has.
+              Made by <a href="https://bsky.app/profile/henrikbechmann.bsky.social">Henrik Bechmann</a>. Budgetpedia isn't part of the City of Toronto.
+            </p>
           </footer>
         </main>
       </div>
@@ -328,6 +342,13 @@ export default function App() {
       {dlg && dialog?.kind === 'cite' && <CiteDialog text={citeText(dialog.side)} onClose={() => setDialog(null)} />}
     </div>
   )
+}
+
+/** "the “By org units” lens and the filters are our groupings", with the lens names from lenses.json. */
+function groupingWords(): string {
+  const names = lookupLensNames()
+  if (!names.length) return 'the filters are our groupings'
+  return `the ${listWords(names)} ${names.length > 1 ? 'lenses' : 'lens'} and the filters are our groupings`
 }
 
 function Header() {

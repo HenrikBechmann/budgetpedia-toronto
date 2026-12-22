@@ -2,7 +2,7 @@
 // Clicking a row drills down; the trail steps back.
 
 import type { Breakdown, Step } from './model'
-import { display, LEVEL_NAMES, money, pct, unitFor } from './model'
+import { display, LEVEL_NAMES, money, NO_SHARES, pct, unitFor } from './model'
 import { Bars } from './Chart'
 import { download } from './Dialogs'
 
@@ -24,6 +24,7 @@ interface Props {
   unit: Unit
   chart: boolean
   domain: [number, number]
+  shares: boolean   // false under net cost and internal transfers, where shares would mislead
   onDrill: (s: Step) => void
   onRows: () => void
   onCite: () => void
@@ -50,9 +51,10 @@ export function Panel(p: Props) {
   const tableCsv = () => {
     const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
     const head = [q(`# ${titleLine}. ${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets.${p.groupings ? ` ${p.groupings}.` : ''} ${location.href}`)]
-    const lines = [cap(levelName), 'amount', 'share'].join(',')
-    const body = groups.map(g => [q(display(level!, g.value)), g.scaled.toFixed(2), total ? (g.scaled / total).toFixed(6) : ''].join(','))
-    return [...head, lines, ...body, ['Total', total.toFixed(2), '1'].join(',')].join('\n') + '\n'
+    const share = (v: number) => (p.shares ? [total ? (v / total).toFixed(6) : ''] : [])
+    const lines = [cap(levelName), 'amount', ...(p.shares ? ['share'] : [])].join(',')
+    const body = groups.map(g => [q(display(level!, g.value)), g.scaled.toFixed(2), ...share(g.scaled)].join(','))
+    return [...head, lines, ...body, ['Total', total.toFixed(2), ...share(total)].join(',')].join('\n') + '\n'
   }
 
   return (
@@ -84,19 +86,20 @@ export function Panel(p: Props) {
       {!level && <p className="reason">{bd.reason}</p>}
       {level && !p.chart && (
         <table className="fig">
-          <thead><tr><th>{cap(levelName)}</th><th className="n">Amount</th><th className="n">Share</th></tr></thead>
+          <thead><tr><th>{cap(levelName)}</th><th className="n">Amount</th>{p.shares && <th className="n">Share</th>}</tr></thead>
           <tbody>
             {groups.map(g => (
               <tr key={g.value} className="click" onClick={e => { e.stopPropagation(); p.onDrill({ col: level, value: g.value }) }}>
                 <td><button className="rowbtn">{display(level, g.value)}</button></td>
                 <td className="n">{money(g.scaled, unit)}</td>
-                <td className="n soft">{pct(total ? g.scaled / total : null)}</td>
+                {p.shares && <td className="n soft">{pct(total ? g.scaled / total : null)}</td>}
               </tr>
             ))}
           </tbody>
-          <tfoot><tr><th>Total</th><td className="n">{money(total, unit)}</td><td className="n soft">{pct(1, 0)}</td></tr></tfoot>
+          <tfoot><tr><th>Total</th><td className="n">{money(total, unit)}</td>{p.shares && <td className="n soft">{pct(1, 0)}</td>}</tr></tfoot>
         </table>
       )}
+      {level && !p.chart && !p.shares && <p className="small soft">{NO_SHARES}</p>}
       {level && p.chart && (
         <Bars
           title={titleLine}

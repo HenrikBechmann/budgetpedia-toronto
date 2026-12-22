@@ -29,10 +29,12 @@ is the same as another label of the same column and year, which would merge them
 Checks, and stops on failure: each year's rows add up to every line of its
 statement, to the cent, and the row count equals the file's. Every row has a
 program code (from mappings/codes.programs.csv, by year and published name), and
-under each lens a place, so each lens adds up to the statement too, in each year
-and in the last year's structure. Under each filter, every row has one value, and
-the rows with a listed value are exactly those of the programs listed for it,
-found a second way, by their published names. First it runs
+under each lens a place. Each place's total, by statement line, is then found a
+second way, from the lookup's codes to their published names and the rows with
+those names, and must be the same, with every row in exactly one place; in each
+year and in the last year's structure. Under each filter, every row has one
+value, and the rows with a listed value are exactly those of the programs listed
+for it, found the same second way. First it runs
 scripts/check_organization.py on the program codes, the Organization lens and the
 filters.
 
@@ -68,7 +70,7 @@ TREND_NOTES = [
      "text": "Before 2022 the City labels the money that Toronto Water and Solid Waste put aside for capital as contributions to reserves ($963.6 million in 2021). From 2022 on, it shows here as money to capital. Add the two lines together before comparing. The surplus doesn't change.",
      "source": "docs/2021-budget-restated.md"},
     {"years": [2023, 2024], "lines": ["To capital", "Contributions to reserves"],
-     "text": "In 2023 the City labels almost all of its capital from current as a contribution to capital, and from 2024 on as a contribution to reserve funds. Add the capital and reserve lines together before comparing.",
+     "text": "In 2023 the City labels almost all of the money it sets aside from operating revenues for capital (capital from current) as a contribution to capital, and from 2024 on as a contribution to reserve funds. Add the capital and reserve lines together before comparing.",
      "source": "docs/2023-budget-restated.md"},
     {"years": [2021, 2022, 2023], "lines": ["Expected COVID-19 support"],
      "text": "From 2021 to 2023 the approved budgets count on COVID-19 support that the City expected from the federal and provincial governments. It is revenue, on a line of its own.",
@@ -310,15 +312,30 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list):
     if len(out) != balance:
         raise SystemExit(f"{y}: {len(out)} rows, but the statement's balance counts {balance}")
 
-    # Each lens, and each filter, adds up to every line of the statement
-    keys = {k for k in sums if k[1]}
-    groupings = [L["id"] for L in lens_list if "lookup" in L] + [L["restated"]["id"] for L in lens_list if "restated" in L]
-    groupings += [F["id"] for F in filter_list]
-    for g in groupings:
-        for k in keys:
-            got = sum((v for (g2, _, t, ln), v in under.items() if g2 == g and (t, ln) == k), D(0))
-            if got != sums[k]:
-                raise SystemExit(f"{y}: under {g}, {k} adds up to {got}, not {sums[k]}")
+    # Each lens's places, added up a second way: from the lookup's codes to their published names
+    # (codes.programs.csv), then the rows with those names. Each row must fall in exactly one place.
+    for L in lens_list:
+        if "lookup" not in L:
+            continue
+        ways = [(L["id"], lambda c: L["lookup"][y][c][0] or "-")]
+        if "restated" in L:
+            R = L["restated"]
+            ways.append((R["id"], lambda c: R["lookup"][c][0] if c in R["lookup"] else R["missing"]))
+        for g, place in ways:
+            names = defaultdict(set)
+            for c, ys in name_of.items():
+                if y in ys:
+                    names[ys[y]].add(place(c))
+            again, n = defaultdict(D), 0
+            for r in rows:
+                for p in names.get(r["program"].strip(), ()):
+                    again[p, r["adj_type"], line_of(r)] += D(r["amount"])
+                    n += 1
+            first = {k[1:]: v for k, v in under.items() if k[0] == g}
+            wrong = sorted(k for k in set(first) | set(again) if first.get(k, D(0)) != again.get(k, D(0)))
+            if n != len(rows) or wrong:
+                raise SystemExit(f"{y}: under {g}, found again by published name: {n} rows of {len(rows)}; "
+                                 f"places that differ: {[(k, first.get(k), again.get(k)) for k in wrong[:5]]}")
     # The rows given a filter value are those of the programs listed for it, found again by published name
     for F in filter_list:
         listed = F["by_year"].get(y, {})
@@ -339,7 +356,7 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list):
     (OUT / f"year-{y}.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
     byf = {(f, x): (counts[f, x], sum((v for (g2, x2, t, _), v in under.items() if g2 == f and x2 == x and t == "expense"), D(0)))
            for f, x in counts}
-    return len(out), sums, st, changed, byf
+    return len(out), sums, st, changed, byf, set(labels["program_code"])
 
 
 def front_page_links():
@@ -386,16 +403,24 @@ def main():
     code_of, name_of = program_codes()
     lens_list, lens_files = lenses(name_of, table)
     filter_list, filter_files = filters(name_of)
-    statements = {}
+    statements, with_rows = {}, {}
     for y in YEARS:
-        n, sums, st, changed, byf = export_year(y, table, years, code_of, name_of, lens_list, filter_list)
+        n, sums, st, changed, byf, codes = export_year(y, table, years, code_of, name_of, lens_list, filter_list)
+        with_rows[y] = codes
         statements[y] = [{"section": s["section"], "item": s["item"], "group": s["group"],
                           "amount": float(s["amount"]), "rows": int(s["rows"])} for s in st]
         print(f"{y}: {n} rows, revenues {-sums['revenue', '']/1000000:,.1f}M, expenses {sums['expense', '']/1000000:,.1f}M,"
               f" transfers {sums['transfer', '']/1000000:,.1f}M; matches the statement; {changed} labels shown differently")
         lens_names = ", ".join(L["label"] + (" (also in the last year's structure)" if "restated" in L else "") for L in lens_list if "lookup" in L)
-        print(f"  every row has a program code; {lens_names} add up to the statement; "
+        print(f"  every row has a program code; {lens_names} add up again by published name; "
               + "; ".join(f"{f} {x}: {k:,} rows, expenses {e/1000000:,.1f}M" for (f, x), (k, e) in sorted(byf.items())))
+    # The units with no place in the last year's structure, listed only for the years they have rows in
+    # (the 2021 filler rows, code P00, are left out of output/, so they aren't listed)
+    for L in lens_list:
+        if "restated" in L:
+            R = L["restated"]
+            R["gone"] = [{"code": g["code"], "names": sorted({name_of[g["code"]][y] for y in ys}), "years": ys}
+                         for g in R["gone"] if (ys := [y for y in g["years"] if g["code"] in with_rows[y]])]
     common = {"years": list(YEARS), "base_year": 2026, "statement_base": "City of Toronto budgets",
               "price_index": {y: float(idx[y]) for y in YEARS}, "population": {y: pop[y] for y in YEARS},
               "estimates": est, "trend_notes": TREND_NOTES, "revision": rev, "links": links, "statements": statements,

@@ -1,6 +1,6 @@
 ---
 title: Trends that follow codes (services, categories, sub-categories, and programs in the program view), the activity level hidden where it adds nothing, links that keep working, and the trend notes for codes
-status: done 2026-12-22 (approved by Henrik 2026-12-22, with items 9 to 11 added after the cbrief-039 review); wording and decisions waiting for Henrik
+status: done 2026-12-22 (approved by Henrik 2026-12-22, with items 9 to 11 added after the cbrief-039 review); Henrik's decisions applied the same day; built from 8b45c58, not deployed; ready for review
 written: 2026-12-22
 depends_on: cbrief-039 (done) and its Review (a4d717a); pbrief-013 and pbrief-014 (codes approved 2026-12-22); Henrik's decisions of 2026-12-22 in sessions/agenda.md
 ---
@@ -101,7 +101,7 @@ depends_on: cbrief-039 (done) and its Review (a4d717a); pbrief-013 and pbrief-01
 
 ## Report
 
-- **Model and usage:** Opus 5.5. Henrik's `/usage` at the start: weekly limit 53%, Fable limit 77%, resetting Sunday, December 27. End reading: asked for (see the last decision).
+- **Model and usage:** Opus 5.5. Henrik's `/usage` at the start: weekly limit 53%, Fable limit 77%, resetting Sunday, December 27. End reading: Henrik gives it himself (decision 6).
 - **Built** (commits 79c2ef7, c8a9a0b and c63caf6, and the closing commit; none pushed by this session):
   1. **Trends follow codes.** The exporter (`scripts/export_dashboard.py`) puts `service_code`, `category_code` and `sub_category_code` on every row, using `ai-scripts/check_codes.py`'s matching, and stops if a row has no code or the codes don't add up to the year's total. `common.json` gets each code's display name and published names by year. Under By inputs (categories, sub-categories), under By org units below programs, and under By program (item 2), a trend's rows are grouped by code, charted as before (up to 6 lines, or the five largest and Other, with ticks), and named by the latest display name. The table gives "Published as {name} ({years})" under a line wherever a year's name differs. S000, C00 and SC00 never show. Activities and commitment items keep the table. A ticked name in a link from before codes still finds its line (by its published names).
   2. **By program:** below the City's total, each program is one line by its program code. The City's total shows the programs as lines, as By org units shows its groups.
@@ -171,6 +171,32 @@ depends_on: cbrief-039 (done) and its Review (a4d717a); pbrief-013 and pbrief-01
   - Round before choosing a sign, for every format: amounts, shares, points.
   - When trends follow codes, a ranking by the latest year drops every line that has ended. Check a chart across a code's start and end.
   - A link that names something missing should land somewhere and say where. Test a missing name at each level.
+
+### Henrik's decisions, applied (2026-12-22)
+
+Henrik's answers, through the planner: "agreed to all".
+
+1. **The five draft notes:** approved as worded above. Their `status` is now `approved (Henrik, 2026-12-22; cbrief-040)`.
+2. **The kinds:** approved as proposed, for the nine pbrief-014 notes and the five drafts. Their `kind_status` is now `approved (Henrik, 2026-12-22; cbrief-040)`. All 19 rows of `mappings/trend-notes.csv` are approved in both columns.
+3. **The break label and the new on-screen wording:** approved, unchanged.
+4. **The About sentences:** approved, unchanged.
+5. **The five largest** are now ranked by each line's largest amount in any year shown, not by the latest year (`largest()` in `web/dashboard/src/model.ts`). The checkboxes and "Rows not charted" are as they were. Checked in the browser:
+   - **Direct service costs by City's category** charts Salaries, Salaries And Benefits (2019 to 2020), Benefits, Materials & Supplies and Transfers From Capital (2019 to 2025, shown as −$207.0M to −$308.6M). Service And Rent ($282.0M in 2026), Equipment and Other Expenditures are in "Rows not charted". Before, Salaries And Benefits and Transfers From Capital were left out, and Service And Rent and Equipment were charted.
+   - **City Manager Services by service** charts FIFA, People & Equity, Strategic Public & Employee Communications, Executive Administration ($13.5M in 2022) and Strategic & Corporate Policy (2019 to 2025). Performance, Partnerships & Public Engagement ($2.6M, 2026 only) is now in Other, with Indigenous Affairs and the others.
+6. **`/usage`:** Henrik gives the end reading himself.
+
+**Commits:** 5ab5598 (the approvals in `mappings/trend-notes.csv`), 8b45c58 (the ranking in `model.ts`, and `common.json` with the five approved notes), and the commit of this Report. None pushed by this session.
+
+**Checks, rerun:**
+- `scripts/export_dashboard.py`: every year matches the statement, as before (2026: revenues $16,945.3M, expenses $15,696.2M, transfers $1,249.1M). The codes add up. **19 notes shown (16 breaks, 3 periods)**, and none waiting. Only `common.json` changed among the data files.
+- `scripts/check_organization.py`: 62 codes, 469 placements, all match `working/`.
+- `npx tsc -b`: 0 errors. `npx oxlint`: 15 warnings, the same 15 as before, and no errors.
+- `npm run build`: OK. **`web/public/dashboard/` is rebuilt from commit 8b45c58**, with no "+". Not deployed.
+- Browser (port 4319 and one headless browser, both closed by process id; swap 1.14 GB): the two charts above, with no script errors.
+
+**For the review to look at:**
+- In City Manager Services, FIFA ($190.0M in 2026) sets the scale, so the names at the ends of the small lines crowd together near zero ("Other", "Strategic & Corporate Policy", "Executive Administration"). They can be read, but only just. This is how the chart already places its names; nothing new was added.
+- The on-screen sentence still says "It shows the five largest", without saying in which year. It's the approved wording, so it was left as it is.
 
 ## Review
 

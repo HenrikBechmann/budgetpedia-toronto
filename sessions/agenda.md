@@ -30,7 +30,7 @@ For the next planner session, whose name should start with "Budgetpedia Agenda".
 7. cbrief-035 and cbrief-036: all the wording shown to readers, listed in their Reports, and cbrief-035's follow-up 3.
 8. When to deploy the dashboard.
 
-**After cbrief-037** (Henrik, 2026-12-22): in compare mode, panel A has a very pale yellow background and panel B a very pale blue (blue, not green, for colour-blind readers). The outliner takes the colour of the panel it is selecting for. The chart and table areas stay white; only the frame and heading are tinted. One panel: no tint. The active panel is also marked by its border. A small change for the planner or a short brief.
+**After cbrief-037** (Henrik, 2026-12-22): in compare mode, panel A has a very pale yellow background and panel B a very pale blue (blue, not green, for colour-blind readers). The outliner takes the colour of the panel it is selecting for. The chart and table areas stay white; only the frame and heading are tinted. One panel: no tint. The active panel is also marked by its border. Also (Henrik, 2026-12-22): a divider between the two compare panels and the measurements below them, which the reader can drag up and down; the two panels scroll inside themselves when they don't fit. Like the other dividers: within limits, double-click resets, the browser remembers it. `Splitter.tsx` only works side to side today, so it needs an up-and-down form. A small change for the planner or a short brief.
 
 **Ideas raised, not yet briefs** (also below): where a label appears, sub-totals of picked lines, the function lens, moving services back between units in trends (each move in `program-scope-changes.csv` is a judgement), and small multiples when an area has more than 8 lines.
 

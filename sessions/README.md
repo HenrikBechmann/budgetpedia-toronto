@@ -51,7 +51,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 |---|---|---|
 | [cbrief-039](cbrief-039-dashboard-fix-pass.md) | The dashboard's fix pass before deploying: the review's follow-ups, sticky controls, bold prompts, About changes, and trend charts with many items | running (started 2026-12-22; a short fresh review follows, then the deploy when Henrik says) |
 | [pbrief-013](pbrief-013-service-codes-2019-2025.md) | Propose service codes for 2019 to 2025, matched to the 2026 codes, so trends can follow services | queued (before the deploy; can run beside cbrief-039 and pbrief-014) |
-| [pbrief-014](pbrief-014-category-codes.md) | Propose codes for the City's categories and sub-categories, 2019 to 2026, so trends can follow them | queued (before the deploy; can run beside cbrief-039 and pbrief-013) |
+| [pbrief-014](pbrief-014-category-codes.md) | Propose codes for the City's categories and sub-categories, 2019 to 2026, so trends can follow them | waiting on Henrik (Report done 2026-12-22: 22 category and 64 sub-category codes proposed, check ok in all years; lists A and B and ten notes to approve) |
 | [pbrief-012](pbrief-012-functions-lens.md) | Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026 | approved 2026-12-22 ("Common services"; corporate accounts get their own City section); next: a coding brief after cbrief-039, and a planning brief to code the 2019–2025 services |
 | [pbrief-011](pbrief-011-staffing-measures.md) | Staffing measures: pay and support per operating position, 2019 to 2026 | approved 2026-12-22 (all recommendations); next: a coding brief for the staff-table additions (question D) and the measures in the dashboard |
 

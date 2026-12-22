@@ -51,7 +51,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 |---|---|---|
 | [cbrief-038](cbrief-038-dashboard-about-save-and-layout.md) | The dashboard's About drawer, saving and sharing, compare layout and phone size | running (2026-12-22) |
 | [pbrief-012](pbrief-012-functions-lens.md) | Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026 | waiting (2026-12-22: tables proposed; Henrik's approval, and decisions 1 to 8 in the Report) |
-| [pbrief-011](pbrief-011-staffing-measures.md) | Staffing measures: pay and support per operating position, 2019 to 2026 | queued (written 2026-12-22, as Henrik asked; not run) |
+| [pbrief-011](pbrief-011-staffing-measures.md) | Staffing measures: pay and support per operating position, 2019 to 2026 | waiting (2026-12-22: method, trial and two proposed mapping files done; Henrik's approval, and questions 1 to 5 and A to E in the Report) |
 
 ## Done
 

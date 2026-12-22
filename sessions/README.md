@@ -49,7 +49,8 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [pbrief-012](pbrief-012-functions-lens.md) | Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026 | approved 2026-12-22 ("Common services"; corporate accounts get their own City section); next: a coding brief once cbrief-038 is reviewed, and a planning brief to code the 2019–2025 services |
+| [cbrief-039](cbrief-039-dashboard-fix-pass.md) | The dashboard's fix pass before deploying: the review's follow-ups, sticky controls, bold prompts, About changes, and trend charts with many items | queued (written 2026-12-22, as Henrik asked; a short fresh review follows, then the deploy when Henrik says) |
+| [pbrief-012](pbrief-012-functions-lens.md) | Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026 | approved 2026-12-22 ("Common services"; corporate accounts get their own City section); next: a coding brief after cbrief-039, and a planning brief to code the 2019–2025 services |
 | [pbrief-011](pbrief-011-staffing-measures.md) | Staffing measures: pay and support per operating position, 2019 to 2026 | approved 2026-12-22 (all recommendations); next: a coding brief for the staff-table additions (question D) and the measures in the dashboard |
 
 ## Done

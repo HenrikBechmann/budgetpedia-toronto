@@ -37,9 +37,13 @@ export function Panel(p: Props) {
   const groups = bd.groups.map(g => ({ ...g, scaled: g.amount * factor }))
   const total = bd.total * factor
   const levelName = level ? LEVEL_NAMES[level] ?? level : ''
-  const title = `${p.measureName}, ${p.selection}`
-  const titleLine = level ? `${title}, by ${levelName}` : title
+  // "Toronto Public Health: expenses, by service". When the selection already names the
+  // measure (under the inputs lens), it isn't said twice: "Expenses › Grants, by program".
   const crumbs = p.trail.map(s => display(s.col, s.value))
+  const sel = [p.selection, ...crumbs].join(' › ')
+  const m = p.measureName.replace(/ \(.*\)$/, '')
+  const head = sel === m || sel.startsWith(`${m} › `) ? sel : `${sel}: ${m.toLowerCase()}`
+  const titleLine = level ? `${head}, by ${levelName}` : head
   const tableCsv = () => {
     const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
     const head = [`# ${titleLine}. ${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets. ${location.href}`]
@@ -88,7 +92,7 @@ export function Panel(p: Props) {
       {level && p.chart && (
         <Bars
           title={titleLine}
-          subtitle={[`${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets.`]}
+          subtitle={[`${p.year} approved budget, ${p.scaleText}.`, 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
           bars={groups.map(g => ({ key: g.value, label: display(level, g.value), value: g.scaled / unit.div, text: money(g.scaled, unit) }))}
           domain={p.domain}
           unit={unitWords(unit)}

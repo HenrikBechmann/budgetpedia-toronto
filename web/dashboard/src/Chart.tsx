@@ -1,7 +1,7 @@
 // The translating layer: the dashboard hands over finished figures, and this turns them into
 // Vega-Lite specs. Only simple displays: sorted bars with their amounts, and lines over the years.
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import embed from 'vega-embed'
 import type { VisualizationSpec } from 'vega-embed'
 
@@ -25,6 +25,7 @@ interface BarsProps {
   title: string
   subtitle: string[]
   bars: Bar[]
+  /** The range of the values, shared by the panels; room for the amounts is added here. */
   domain: [number, number]
   unit: string
   onPick?: (key: string) => void
@@ -34,6 +35,7 @@ interface BarsProps {
 export function Bars({ title, subtitle, bars, domain, unit, onPick }: BarsProps) {
   const spec: VisualizationSpec = {
     $schema: 'https://vega.github.io/schema/vega-lite/v6.json',
+    usermeta: { extent: domain },
     title: { text: title, subtitle },
     width: 'container',
     height: { step: 24 },
@@ -82,15 +84,75 @@ export function Lines({ title, subtitle, lines, unit }: { title: string; subtitl
   return <Vega spec={spec} />
 }
 
+/** Breaks text into lines that fit the width, measured in the chart's own font. */
+let ctx: CanvasRenderingContext2D | null = null
+function wrap(text: string, font: string, width: number): string[] {
+  ctx ??= document.createElement('canvas').getContext('2d')
+  if (!ctx || width <= 0) return [text]
+  ctx.font = font
+  const lines: string[] = []
+  let line = ''
+  for (const word of text.split(' ')) {
+    const next = line ? `${line} ${word}` : word
+    if (line && ctx.measureText(next).width > width) { lines.push(line); line = word } else line = next
+  }
+  if (line) lines.push(line)
+  return lines
+}
+
+/** Vega doesn't wrap titles, so the title and subtitle are broken into lines for the width available. */
+function fitTitle(spec: VisualizationSpec, width: number): VisualizationSpec {
+  const t = (spec as { title?: { text: string | string[]; subtitle?: string[] } }).title
+  if (!t || !width) return spec
+  const room = width - 40 // the actions button sits at the top right
+  const text = (Array.isArray(t.text) ? t.text : [t.text]).flatMap(x => wrap(x, `600 14px ${FONT}`, room))
+  const subtitle = (t.subtitle ?? []).flatMap(x => wrap(x, `12px ${FONT}`, room))
+  const out: any = { ...spec, title: { ...t, text, subtitle } }
+  const extent: [number, number] | undefined = out.usermeta?.extent
+  if (!extent) return out
+  // Bars. In a narrow panel, long names would leave no room for the bars: give them at most 40% of the width.
+  const labelLimit = Math.max(90, Math.min(260, Math.round(width * 0.4)))
+  const names = (out.data.values as { label: string }[]).map(v => textWidth(v.label, `12px ${FONT}`))
+  const plot = width - Math.min(labelLimit, Math.max(0, ...names)) - 24
+  // Room for the amounts beside the bars, in pixels: the widest amount, plus a little.
+  const gap = Math.max(...(out.data.values as { text: string }[]).map(v => textWidth(v.text, `12px ${FONT}`))) + 10
+  const [lo, hi] = extent
+  const L = lo < 0 ? gap : 0, R = hi > 0 ? gap : 0
+  const per = (hi - lo || 1) / Math.max(40, plot - L - R)
+  const domain = [lo - L * per, hi + R * per]
+  const y = out.encoding.y, x = out.encoding.x
+  out.encoding = {
+    ...out.encoding,
+    y: { ...y, axis: { ...y.axis, labelLimit } },
+    x: { ...x, scale: { ...x.scale, domain }, axis: { ...x.axis, tickCount: Math.max(2, Math.floor(plot / 90)), labelOverlap: true } },
+  }
+  return out
+}
+
+function textWidth(text: string, font: string): number {
+  ctx ??= document.createElement('canvas').getContext('2d')
+  if (!ctx) return text.length * 7
+  ctx.font = font
+  return ctx.measureText(text).width
+}
+
 function Vega({ spec, onPick }: { spec: VisualizationSpec; onPick?: (key: string) => void }) {
   const ref = useRef<HTMLDivElement>(null)
   const pick = useRef(onPick)
   pick.current = onPick
+  const [width, setWidth] = useState(0)
   useEffect(() => {
     if (!ref.current) return
+    const ro = new ResizeObserver(([e]) => setWidth(Math.round(e.contentRect.width / 10) * 10))
+    ro.observe(ref.current)
+    return () => ro.disconnect()
+  }, [])
+  const fitted = JSON.stringify(fitTitle(spec, width))
+  useEffect(() => {
+    if (!ref.current || !width) return
     let done = false
     let finalize: (() => void) | undefined
-    embed(ref.current, spec, { actions, renderer: 'svg' }).then(r => {
+    embed(ref.current, JSON.parse(fitted), { actions, renderer: 'svg' }).then(r => {
       if (done) { r.finalize(); return }
       finalize = r.finalize
       r.view.addEventListener('click', (_e, item) => {
@@ -99,6 +161,6 @@ function Vega({ spec, onPick }: { spec: VisualizationSpec; onPick?: (key: string
       })
     })
     return () => { done = true; finalize?.() }
-  }, [JSON.stringify(spec)])
+  }, [fitted, width])
   return <div className="vega" ref={ref} />
 }

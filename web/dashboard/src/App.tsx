@@ -117,9 +117,8 @@ export default function App() {
   const unit = unitFor(Math.max(0, ...amounts.map(Math.abs)))
   const gv = figs.flatMap(x => x.bd.groups.map(g => (g.amount * x.f) / unit.div))
   const lo = Math.min(0, ...gv), hi = Math.max(0, ...gv)
-  // Room for the amounts beside the bars: more on the left, where labels meet the names
-  const span = hi - lo || 1
-  const domain: [number, number] = [lo < 0 ? lo - span * 0.3 : 0, hi > 0 ? hi + span * 0.2 : 0]
+  // The range of the bars; the chart adds room for the amounts, in pixels, once it knows its width
+  const domain: [number, number] = [lo, hi]
 
   const otherLens: Lens = s.rlens === 'inputs' ? 'structure' : 'inputs'
   const otherOk = figs.some(x => x.other.level !== null)

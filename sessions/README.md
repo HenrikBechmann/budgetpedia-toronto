@@ -49,6 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [pbrief-012](pbrief-012-functions-lens.md) | Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026 | queued (written 2026-12-22, as Henrik asked; not run; after cbrief-036's review) |
 | [pbrief-011](pbrief-011-staffing-measures.md) | Staffing measures: pay and support per operating position, 2019 to 2026 | queued (written 2026-12-22, as Henrik asked; not run) |
 | [cbrief-036](cbrief-036-organization-lens-and-filters.md) | The dashboard's Organization lens, lenses and filters from data, and trends by organization | done locally 2026-12-22, waiting for review and for Henrik (decisions and wording in the Report); not deployed |
 

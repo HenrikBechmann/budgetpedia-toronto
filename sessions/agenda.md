@@ -15,6 +15,8 @@ For the next planner session, whose name should start with "Budgetpedia Agenda".
 - [cbrief-036](cbrief-036-organization-lens-and-filters.md), the Organization lens, lenses and filters from mapping files, and trends by organization: built overnight on 2026-12-22, every check passing, flexibility tested on copies. **Next: a review in a fresh session.**
 - [pbrief-011](pbrief-011-staffing-measures.md), staffing measures (pay and support per operating position): written 2026-12-22 as Henrik asked, queued, not run. It brings the questions on Police (no operating split, 2021 to 2026) and the TTC, and gives the five cbrief-015 lessons a home.
 
+- [pbrief-012](pbrief-012-functions-lens.md), the "By functions" lens: written 2026-12-22, queued, not run. Henrik decided that day: the Program lens stays; the others are "by inputs", "by org units" and "by functions"; functions offers Budgetpedia groupings, the City's service list with parent levels we add, and MRM if useful.
+
 **Decisions waiting for Henrik,** each with its recommendation in the brief named:
 
 1. cbrief-036: confirm the status of `mappings/lenses.csv` and `lens-levels.csv`, which restate his 2026-12-21 decisions.

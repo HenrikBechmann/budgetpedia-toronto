@@ -91,7 +91,7 @@ depends_on: pbrief-012 (approved 2026-12-22); pbrief-015 (placements approved 20
 
 Run on 2026-12-22 by Claude Opus 5.5 (Claude Code). Commits: 9466447 (mappings), 2cd187c (code), fe8bbbd (this Report, first version), a6d5620 (`lenses.json`), then the narrow-layout fix and this Report's last version; see the end. The build and the click-through ran in the Workboxes gap (15:23 to 15:26 EST), with the preview on port 5191 and a headless Chromium, both closed by 15:26. Everything is done and checked. Not pushed, not deployed.
 
-**Usage:** start reading 57% weekly, 84% Fable (from the planner). End reading: to come.
+**Usage:** start reading 57% weekly, 84% Fable; end reading 58% weekly, 85% Fable, both resetting Sunday, December 27 at 12:00 AM (from Henrik's panel, via the planner). The run took about 1% of each.
 
 ### What was done, item by item
 

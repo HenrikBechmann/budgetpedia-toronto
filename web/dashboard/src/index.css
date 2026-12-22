@@ -41,6 +41,7 @@ header.top .brand a { color: #fff; text-decoration: none; }
 .seg button { border: 0; background: #fff; padding: .25rem .7rem; border-left: 1px solid var(--line); font-size: .9rem; }
 .seg button:first-child { border-left: 0; }
 .seg button.on { background: var(--band); color: #fff; }
+.seg .glyph { vertical-align: -2px; margin-right: .35rem; }
 .seg button:disabled { color: #aab4bd; background: #f6f8fa; }
 
 .work { flex: 1; display: grid; min-height: 0; }

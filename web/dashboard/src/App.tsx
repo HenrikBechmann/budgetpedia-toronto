@@ -246,7 +246,7 @@ export default function App() {
             ))}
           </select>
         </label>
-        <Seg label="Show" value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', 'Table'], ['chart', 'Chart']]} />
+        <Seg label="Show" value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
       </div>
 
       <div className="work" style={{ gridTemplateColumns: `${layout.left}px 8px minmax(0, 1fr)` }}>
@@ -343,10 +343,19 @@ function Header() {
   )
 }
 
+// Small glyphs for the Show buttons; they take the button's text colour
+const glyph = { width: 14, height: 14, viewBox: '0 0 14 14', fill: 'none', stroke: 'currentColor', strokeWidth: 1.3, 'aria-hidden': true, className: 'glyph' } as const
+function TableGlyph() {
+  return <svg {...glyph}><rect x="1.5" y="2" width="11" height="10" rx="1" /><path d="M1.5 5.5h11M1.5 8.8h11M5.5 2v10" /></svg>
+}
+function ChartGlyph() {
+  return <svg {...glyph}><path d="M1.5 12.5h11" /><rect x="2.5" y="7" width="2" height="5.5" /><rect x="6" y="3" width="2" height="9.5" /><rect x="9.5" y="5.5" width="2" height="7" /></svg>
+}
+
 interface SegProps<T extends string> {
   label: string
   value: T
-  options: [T, string][]
+  options: [T, React.ReactNode][]
   onChange: (v: T) => void
   disabled?: T[]
   reasons?: Partial<Record<T, string>>

@@ -1,8 +1,10 @@
 // Trends: the statement's lines for the whole City, 2019 to 2026.
 
-import type { Common } from './data'
-import type { Scale } from './model'
-import { factor, money, pathName, scaleWords, trendSeries, unitFor } from './model'
+import { useEffect, useState } from 'react'
+import type { Common, YearData } from './data'
+import { loadYear } from './data'
+import type { Scale, Series } from './model'
+import { LEVEL_NAMES, display, factor, labelTrend, money, pathName, scaleWords, trendSeries, unitFor } from './model'
 import { Lines } from './Chart'
 import { unitWords } from './Panel'
 
@@ -41,6 +43,7 @@ export function Trend({ c, path, scale, chart, onInputs }: Props) {
         <p className="sub">Approved budgets, {words}. The operating surplus is outside revenues less outside expenses.</p>
       </div>}
       {reason && <p className="reason">{reason}</p>}
+      {reason && path.length > 2 && <ByLabel c={c} path={path} scale={scale} />}
       {!reason && chart && (
         <Lines
           title={`${name === 'City of Toronto' ? 'City of Toronto: revenues, expenses and operating surplus' : name}, ${c.years[0]} to ${c.years[c.years.length - 1]}`}
@@ -69,3 +72,49 @@ export function Trend({ c, path, scale, chart, onInputs }: Props) {
     </section>
   )
 }
+
+/**
+ * Below the statement's lines there is no chart: the City's categories change between years.
+ * The table shows what each year's detailed budget has under the same labels, and a dash where a label is missing.
+ */
+function ByLabel({ c, path, scale }: { c: Common; path: string[]; scale: Scale }) {
+  const [ds, setDs] = useState<YearData[] | null>(null)
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    let live = true
+    Promise.all(c.years.map(loadYear)).then(v => { if (live) setDs(v) }, () => { if (live) setFailed(true) })
+    return () => { live = false }
+  }, [c])
+  if (failed) return <p className="loading">Could not load the years.</p>
+  if (!ds) return <p className="loading">Loading {c.years[0]} to {c.years[c.years.length - 1]}…</p>
+  const { level, total, parts } = labelTrend(ds, path)
+  const scaled = (s: Series) => ({ name: s.name, values: s.values.map((v, i) => (v === null ? null : v * factor(c, c.years[i], scale))) })
+  const sum = scaled(total), rows = parts.map(scaled)
+  const max = Math.max(0, ...[sum, ...rows].flatMap(r => r.values.map(v => Math.abs(v ?? 0))))
+  const unit = unitFor(max)
+  const cell = (v: number | null) => (v === null ? '–' : money(v, unit))
+  const col = level ?? 'category'
+  return (
+    <>
+      <p className="sub">
+        As each year's detailed budget labels it. A dash means the label isn't in that year's budget: the amount may be
+        under another name{level ? `, and the list of ${LEVEL_NAMES[level] ?? level}s changes too` : ''}.
+      </p>
+      <div className="hscroll">
+        <table className="fig">
+          <thead><tr><th>{level ? cap(LEVEL_NAMES[level] ?? level) : ''}</th>{c.years.map(y => <th key={y} className="n">{y}</th>)}</tr></thead>
+          <tbody>
+            {rows.map(r => (
+              <tr key={r.name}><th>{display(col, r.name)}</th>{r.values.map((v, i) => <td key={i} className="n">{cell(v)}</td>)}</tr>
+            ))}
+          </tbody>
+          <tfoot>
+            <tr><th>{display(col, sum.name)}</th>{sum.values.map((v, i) => <td key={i} className="n">{cell(v)}</td>)}</tr>
+          </tfoot>
+        </table>
+      </div>
+    </>
+  )
+}
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)

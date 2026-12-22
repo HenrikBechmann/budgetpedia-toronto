@@ -9,12 +9,11 @@ export type Measure = 'expenses' | 'revenues' | 'transfers' | 'net'
 export type Mode = 'single' | 'compare' | 'trend'
 export interface Step { col: Col; value: string }
 
-/** The levels of each lens, from the top. Commitment items are only listed, never in the outliner. */
+/** The levels of each lens, from the top. The outliner goes down each branch as far as its rows split: its edges are ragged. */
 export const LEVELS: Record<Lens, Col[]> = {
   inputs: ['type', 'line', 'category', 'sub_category', 'commitment_item'],
   structure: ['program', 'service', 'activity', 'commitment_item'],
 }
-export const OUTLINER_DEPTH: Record<Lens, number> = { inputs: 4, structure: 3 }
 
 export const LENS_NAMES: Record<Lens, string> = { inputs: 'Inputs (type of revenue or expense)', structure: 'Structure (program, service, activity)' }
 export const LENS_SHORT: Record<Lens, string> = { inputs: 'inputs', structure: 'program' }
@@ -157,11 +156,11 @@ export function keepDrill(d: YearData, leftLens: Lens, path: string[], m: Measur
 export interface Node { path: string[]; label: string; amount: number; hasChildren: boolean }
 
 /**
- * The outliner's children of a path. A level with a single item is skipped,
- * so the outliner is ragged, as the City's structure is.
+ * The outliner's children of a path, down to the commitment items. A level with a single item is skipped,
+ * and a branch ends where its rows no longer split, so the outliner is ragged, as the City's structure is.
  */
 export function children(d: YearData, lens: Lens, path: string[], m: Measure): Node[] {
-  const levels = LEVELS[lens], depth = OUTLINER_DEPTH[lens]
+  const levels = LEVELS[lens], depth = levels.length
   if (path.length >= depth) return []
   if (lens === 'inputs' && path.length === 0) {
     // All three types are listed whatever the measure: picking one sets the measure
@@ -257,7 +256,7 @@ export function trendSeries(c: Common, path: string[]): { series: Series[]; reas
       { name: 'Operating surplus', values: pick(y => neg(find(y, 'Operating', 'Operating surplus', ''))) },
     ] }
   }
-  if (path.length > 2) return { series: [], reason: "Trends go down to the statement's lines. Below them, the City's categories change between years." }
+  if (path.length > 2) return { series: [], reason: "Charts go down to the statement's lines. Below them, the City's categories change between years, so here is a table of what each year's budget shows." }
   const [type, line] = path
   const names = new Set<string>()
   for (const y of years) for (const s of stmt(y)) {
@@ -272,4 +271,28 @@ export function trendSeries(c: Common, path: string[]): { series: Series[]; reas
   }
   const list = line ? [line] : [...names]
   return { series: list.map(n => ({ name: n, values: pick(y => value(y, n)) })) }
+}
+
+/**
+ * Below the statement's lines: the selection and the level under it, year by year,
+ * matched by the City's labels as shown. A label missing from a year gives null.
+ */
+export function labelTrend(ds: YearData[], path: string[]): { level: Col | null; total: Series; parts: Series[] } {
+  const m = effectiveMeasure('inputs', path, 'expenses')
+  const level = LEVELS.inputs[path.length] ?? null
+  const total: Series = { name: path[path.length - 1], values: [] }
+  const sums = new Map<string, (number | null)[]>()
+  ds.forEach((d, i) => {
+    const s = select(d, 'inputs', path, m)
+    total.values.push(s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)
+    if (level) for (const g of groupBy(d, s, level)) {
+      let v = sums.get(g.value)
+      if (!v) { v = ds.map(() => null); sums.set(g.value, v) }
+      v[i] = g.amount
+    }
+  })
+  const last = (v: (number | null)[]) => [...v].reverse().find(x => x !== null) ?? 0
+  const parts = [...sums.entries()].map(([name, values]) => ({ name, values }))
+    .sort((a, b) => Math.abs(last(b.values)) - Math.abs(last(a.values)))
+  return { level, total, parts }
 }

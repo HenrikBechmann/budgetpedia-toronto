@@ -107,8 +107,8 @@
     "Direct service costs",
     "Outsourcing"
    ],
-   "text": "Before 2026 the City lists the money its programs recover from the capital budget as revenue, in its category Transfers From Capital ($308.6 million in 2025). In 2026 it lists it as negative expenses instead ($337.5 million), inside Salaries and Service And Rent. Our statements take it off expenses in every year, so expenses as a whole can be compared. The City's own totals, and its categories, can't. Between our lines there is one small difference: in 2026, $10.4 million of it comes off outsourcing, and before 2026 it all comes off direct service costs.",
-   "source": "docs/2026-budget-restated.md; docs/2025-budget-restated.md"
+   "text": "Before 2026 the City lists the money its programs recover from the capital budget as revenue, in its category Transfers From Capital ($308.6 million in 2025). In 2026 it lists it as negative expenses instead ($337.5 million), inside Salaries and Service And Rent. Our statements take it off expenses in every year, so expenses as a whole can be compared. The City's own totals, and its categories, can't. Between our lines there is one small difference: in 2026, $10.4 million of it comes off outsourcing, and before 2026 it comes off direct service costs, apart from $78.1 million in 2020 that comes off grants and transfers.",
+   "source": "docs/2026-budget-restated.md; docs/2025-budget-restated.md; docs/2020-budget-restated.md"
   }
  ],
  "revision": {

@@ -68,7 +68,10 @@ read = lambda p: csv.DictReader(open(repo / p, encoding="utf-8-sig"))
 
 # The columns kept for each row. Those with labels are stored once per year in "labels".
 LABELLED = ["source_file", "source_sheet", "program_code", "program", "service", "activity", "category", "sub_category",
-            "commitment_item", "type", "line", "adj_category", "flag", "row_kind", "entry_id"]
+            "commitment_item", "type", "line", "adj_category", "flag", "row_kind", "entry_id",
+            "service_code", "category_code", "sub_category_code"]
+# The coded levels below the program, and their files, from ai-scripts/check_codes.py, which matches the names
+CODED = {"service": "service_code", "category": "category_code", "sub_category": "sub_category_code"}
 COLUMNS = LABELLED + ["source_row", "is_offset", "amount"]
 
 
@@ -95,6 +98,8 @@ def trend_notes():
     A break is between two years in a row: it shows when the years compared are on either side of it.
     A period shows when either year is within it. Which one a note is, is data: the kind column."""
     out, waiting, seen = [], [], set()
+    known = {r["code"] for f in ("codes.programs.csv", "codes.services.csv", "codes.categories.csv", "codes.sub-categories.csv")
+             for r in mread(f)}
     for i, r in enumerate(mread("trend-notes.csv"), start=2):
         where = f"trend-notes.csv line {i} ({r['note_id']})"
         years = list(span(r["years"]))
@@ -109,17 +114,25 @@ def trend_notes():
             raise SystemExit(f"{where}: a break names the two years on either side of it, not {r['years']!r}")
         if not r["text"].strip() or not r["source"].strip():
             raise SystemExit(f"{where}: the text or the source is missing")
+        codes = [x for x in r["codes"].split("|") if x]
+        unknown = [x for x in codes if x not in known]
+        if unknown:
+            raise SystemExit(f"{where}: {unknown} aren't codes in mappings/codes.*.csv")
+        if not (codes or r["lines"] or r["below_lines"]):
+            raise SystemExit(f"{where}: the note names no line and no code")
         for c in ("status", "kind_status"):
             if r[c].startswith("withdrawn"):
                 break
             if not r[c].startswith(("approved", "proposed", "draft")):
                 raise SystemExit(f"{where}: {c} is {r[c]!r}")
             if not approved({"status": r[c]}):
-                waiting.append(f"{r['note_id']}: {'the wording' if c == 'status' else 'the kind, ' + r['kind']}")
+                waiting.append(f"{r['note_id']}: {'the wording (not shown)' if c == 'status' else 'the kind, ' + r['kind']}")
         else:
-            out.append({"id": r["note_id"], "kind": r["kind"], "years": years,
-                        "lines": [x for x in r["lines"].split("|") if x], "below": [x for x in r["below_lines"].split("|") if x],
-                        "text": r["text"], "source": r["source"]})
+            # Only notes whose wording is approved are shown; a proposed kind or years is shown and listed
+            if approved(r):
+                out.append({"id": r["note_id"], "kind": r["kind"], "years": years,
+                            "lines": [x for x in r["lines"].split("|") if x], "below": [x for x in r["below_lines"].split("|") if x],
+                            "codes": codes, "text": r["text"], "source": r["source"]})
     return out, waiting
 
 
@@ -131,6 +144,30 @@ def program_codes():
             code_of[y, r["published_name"]] = r["code"]
             name_of[r["code"]][y] = r["published_name"]
     return code_of, name_of
+
+
+def level_codes():
+    """Each year's code tables for the coded levels below the program, {year: {level: {key: code}}}, from
+    ai-scripts/check_codes.py (approved rows only), and every code's name and whether it is hidden:
+    {level: {code: {"name": ..., "hidden": ...}}}, programs included.
+
+    A code's name is its display name in the latest year it has. A code is hidden when every row of it is a
+    placeholder with $0 only, or not a unit at all (the 2021 filler rows): those never show as lines."""
+    import check_codes
+    check_codes.M = MAPPINGS
+    tables = {y: {lv: check_codes.codes_for(lv, y, True)[0] for lv in CODED} for y in YEARS}
+    info = {}
+    for lv, f in [("program", "codes.programs.csv")] + [(lv, check_codes.LEVELS[lv][0]) for lv in CODED]:
+        latest, hidden = {}, defaultdict(lambda: True)
+        for r in mread(f):
+            if not approved(r):
+                continue
+            last = max(check_codes.span(r["years"]))
+            if r["code"] not in latest or last > latest[r["code"]][0]:
+                latest[r["code"]] = (last, r["display_name"])
+            hidden[r["code"]] &= r["change"].startswith(("placeholder", "not a"))
+        info[lv] = {c: {"name": n, **({"hidden": True} if hidden[c] else {})} for c, (_, n) in sorted(latest.items())}
+    return tables, info
 
 
 def groupings_as_of(files):
@@ -290,7 +327,7 @@ def restated_place(R, code):
     return R["lookup"][code] if code in R["lookup"] else [R["missing"]] * len(next(iter(R["lookup"].values())))
 
 
-def export_year(y, table, years, code_of, name_of, lens_list, filter_list):
+def export_year(y, table, years, code_of, name_of, lens_list, filter_list, codes, code_info):
     rows = list(read(f"output/{y}.normalized-budget.csv"))
     labels = {c: {} for c in LABELLED}
     out = []
@@ -298,12 +335,20 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list):
     under = defaultdict(D)    # (filter, value, type, line)
     placed = defaultdict(D)   # (lens, place, type, line): the place is the looked-up levels from the top, as far as each goes, then the code
     counts = defaultdict(int)
+    by_code = defaultdict(D)  # (level, code)
     for r in rows:
         code = code_of.get((y, r["program"].strip()))
         if code is None:
             raise SystemExit(f"{y}: row {r['source_row']} {r['program']!r} has no program code")
         v = dict(r, type=r["adj_type"], line=line_of(r), program_code=code)
+        for lv, col in CODED.items():
+            k = (code, r["service"]) if lv == "service" else (r["expense_revenue"], r[lv])
+            if k not in codes[lv]:
+                raise SystemExit(f"{y}: row {r['source_row']} {k} has no {lv} code (ai-scripts/check_codes.py --level {lv})")
+            v[col] = codes[lv][k]
         a = D(r["amount"])
+        for lv, col in CODED.items():
+            by_code[lv, v[col]] += a
         for L in lens_list:
             if "lookup" in L:
                 place = L["lookup"][y].get(code)
@@ -389,13 +434,22 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list):
         if sum(n for (f, _), n in counts.items() if f == F["id"]) != len(rows):
             raise SystemExit(f"{y}: filter {F['id']} doesn't give every row one value")
 
-    changed = check_display(y, {c: d for c, d in labels.items() if c != "program_code"}, table, years)
+    # Each coded level's codes add up to the year's total, and the hidden codes (placeholders, filler) hold $0 only
+    total = sum(sums[t, ""] for t in ("revenue", "expense", "transfer"))
+    for lv in CODED:
+        if sum(a for (l2, _), a in by_code.items() if l2 == lv) != total:
+            raise SystemExit(f"{y}: the {lv} codes don't add up to the year's total")
+    money_hidden = [(lv, c, a) for (lv, c), a in by_code.items() if code_info[lv][c].get("hidden") and a != 0]
+    if money_hidden:
+        raise SystemExit(f"{y}: hidden codes hold money: {money_hidden}")
+
+    changed = check_display(y, {c: d for c, d in labels.items() if c not in ("program_code", *CODED.values())}, table, years)
     data = {"year": y, "produced_on": produced, "columns": COLUMNS,
             "labels": {c: list(d) for c, d in labels.items()}, "rows": out}
     (OUT / f"year-{y}.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
     byf = {(f, x): (counts[f, x], sum((v for (g2, x2, t, _), v in under.items() if g2 == f and x2 == x and t == "expense"), D(0)))
            for f, x in counts}
-    return len(out), sums, st, changed, byf, set(labels["program_code"])
+    return len(out), sums, st, changed, byf, set(labels["program_code"]), {lv: len(labels[c]) for lv, c in CODED.items()}
 
 
 def front_page_links():
@@ -418,6 +472,7 @@ def main():
     if "--mappings" in sys.argv:
         MAPPINGS = Path(sys.argv[sys.argv.index("--mappings") + 1]).resolve()
     sys.path.insert(0, str(repo / "scripts"))
+    sys.path.insert(0, str(repo / "ai-scripts"))
     import check_organization
     check_organization.MAPPINGS = MAPPINGS
     check_organization.check()
@@ -443,14 +498,18 @@ def main():
     lens_list, lens_files = lenses(name_of, table)
     filter_list, filter_files = filters(name_of)
     notes, waiting = trend_notes()
+    level_tables, code_info = level_codes()
     statements, with_rows = {}, {}
     for y in YEARS:
-        n, sums, st, changed, byf, codes = export_year(y, table, years, code_of, name_of, lens_list, filter_list)
+        n, sums, st, changed, byf, codes, used = export_year(y, table, years, code_of, name_of, lens_list, filter_list,
+                                                           level_tables[y], code_info)
         with_rows[y] = codes
         statements[y] = [{"section": s["section"], "item": s["item"], "group": s["group"],
                           "amount": float(s["amount"]), "rows": int(s["rows"])} for s in st]
         print(f"{y}: {n} rows, revenues {-sums['revenue', '']/1000000:,.1f}M, expenses {sums['expense', '']/1000000:,.1f}M,"
               f" transfers {sums['transfer', '']/1000000:,.1f}M; matches the statement; {changed} labels shown differently")
+        print(f"  every row has a code at each coded level, and they add up to the total: "
+              + ", ".join(f"{k} codes {v}" for k, v in used.items()))
         lens_names = ", ".join(L["label"] + (" (also in the last year's structure)" if "restated" in L else "") for L in lens_list if "lookup" in L)
         print(f"  every row has a program code; {lens_names} add up again by published name, at every looked-up level and for each code; "
               + "; ".join(f"{f} {x}: {k:,} rows, expenses {e/1000000:,.1f}M" for (f, x), (k, e) in sorted(byf.items())))
@@ -470,7 +529,7 @@ def main():
     common = {"years": list(YEARS), "base_year": 2026, "statement_base": "City of Toronto budgets",
               "price_index": {y: float(idx[y]) for y in YEARS}, "population": {y: pop[y] for y in YEARS},
               "estimates": est, "trend_notes": notes, "revision": rev, "links": links, "statements": statements,
-              "display": table}
+              "display": table, "codes": code_info}
     (OUT / "common.json").write_text(json.dumps(common, indent=1, ensure_ascii=False))
     as_of = groupings_as_of(lens_files | filter_files)
     (OUT / "lenses.json").write_text(json.dumps({"groupings_as_of": as_of, "lenses": lens_list, "filters": filter_list},

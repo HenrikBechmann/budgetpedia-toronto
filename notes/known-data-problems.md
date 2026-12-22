@@ -137,7 +137,9 @@ The 2021 mappings follow this (C27, C28 and C29). Since the update of all years 
 
 Checked in all eight years, on the rows with inter-divisional labels. They cancel to within $34 in 2019 and from 2022 to 2026. Recoveries are higher than charges by $286,975.58 in 2020 and $1,173,183.00 in 2021 (mostly Solid Waste; see C06 in `mappings/2021.classification.csv`). Adding the rows labelled "from current" and "to current", without row 217, widens the gap to $1,161,032.56 in 2020 and $1,522,332.19 in 2021.
 
-The labelled charges were $316.1M in 2019, $157.0M in 2020, $162.4M in 2021 and $312.5M in 2022. The 2020 drop is explained: the 2020 budget book says that the 2019 figures were "adjusted retroactively to remove interdepartmental charges and recoveries" (2020 book, PDF p. 136). Nothing found says why 2022 is high again.
+The labelled charges were $316.1M in 2019, $157.0M in 2020, $162.4M in 2021 and $312.5M in 2022. The 2020 drop is explained: the 2020 budget book says that the 2019 figures were "adjusted retroactively to remove interdepartmental charges and recoveries" (2020 book, PDF p. 136). The 2022 rise is a charge and recovery of $150.0M between two corporate accounts, Non-Program Revenues and Capital & Corporate Financing, from 2022 to 2025 ($60.0M in 2026), which the budget books show as revenue against capital from current (pbrief-014). Without that pair, the charges are $162.5M in 2022, $169.7M in 2023, $163.9M in 2024, $195.7M in 2025 and $262.6M in 2026.
+
+**The 2026 rise is FIFA.** City Manager Services' charges go from $8.7M in 2025 to $74.1M in 2026, all of them in its FIFA service: $56.3M from the Police (`IDC-Police Dept`), $7.9M from Paramedic Services (`IDC-EMS`), $3.7M from Fire Services, and $6.3M from four others. The 2026 budget notes for City Manager Services show Inter-Divisional Charges rising by $63,972K to $74,132K (`2026.City Manager Services.backgroundfile-261682.pdf`, PDF p. 17). They expect the FIFA recoveries and expenses, $189.9M, to fall away in 2027 (PDF p. 15). The other programs' charges, taken together, change by only $1.5M (some up, some down, such as Toronto Shelter and Support Services, from $18.4M to $8.3M).
 
 ## Revenue rows that equal an expense row at Exhibition Place
 
@@ -235,6 +237,15 @@ The City's list of corporate reserve draws (staff report's Appendix 3, PDF p. 1)
 ## Names change
 
 Only 32 of the 88 program names appear in all eight years. Some changes are spelling, such as `Fire Services` to `Toronto Fire Services`. Others are reorganizations, such as `Parks, Forestry & Recreation`, then `Parks, Recreation and Forestry` (2025), then `Parks and Recreation` plus `Environment, Climate and Forestry` (2026). Commitment items vary most: 180 of about 1,250 labels appear in every year.
+
+## Services whose contents change without a new name
+
+Found while coding the services (pbrief-013), and checked in `output/` against the expense rows as published. Each one has a trend note proposed in `mappings/trend-notes.csv`.
+
+- **Technology Services, 2026.** The three 2026 services ($33.2M, $137.9M and $10.3M) add up to the budget book's total of $181.4M, but the book splits it $62.1M, $79.7M and $39.6M, and names one of them "Digital and Enterprise Business Solutions" (`2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf` p.135). The book's split is close to 2025's three services ($77.6M, $83.1M and $39.1M in the detailed budget). The 2019–2025 services end in 2025 (S176 to S178), and the 2026 ones aren't linked to them.
+- **Engineering Review & Acceptance, 2025 and 2026.** The 2025 book says "A portion of the 2025 Operating Budget for Engineering Review and Acceptance will move to the Development Review Division in 2025" (`2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf` p.145). The detailed budget still has $21.4M in it in 2025, under its new name Engineering Transit Review & Acceptance, and $3.2M in 2026 (`2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf` p.165). DG Development Review goes from $9.7M to $58.3M in 2026. So the move shows in 2026, not 2025. The service keeps one code (S040).
+- **Housing Development and Revitalization, 2025.** $286.3M in 2024, of which $255.5M is Other Expenditures, and $2.9M in 2025. The grants left the operating budget, but the service stayed; the 2025 book gives its gross budget as $5.2M (`2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf` p.166). Its 2023 name was New Affordable Housing Development ($175.5M).
+- **Environment & Energy, 2020.** It moved to a division of its own with the same four activities, but falls from $55.1M to $17.1M, $35.3M of it in Energy Management & Programs. In the same year Facilities Maintenance rises by $45.0M. The files don't show a move between them; that is a guess from the amounts.
 
 ## Row-level defects
 

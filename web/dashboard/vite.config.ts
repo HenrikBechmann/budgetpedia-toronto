@@ -27,7 +27,8 @@ function committedGroupings(): Plugin {
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 const git = (cmd: string) => { try { return execSync(cmd, { cwd: new URL('.', import.meta.url) }).toString().trim() } catch { return '' } }
 const commit = git('git rev-parse --short HEAD') + (git('git status --porcelain -- . ../../scripts ../../mappings') ? '+' : '')
-const built = new Date().toISOString().slice(0, 10)
+// The date in Toronto, not UTC, so that a build after 7 p.m. isn't dated the next day (cbrief-041, item 7)
+const built = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' })
 
 // Served at budgetpedia.ca/dashboard/. The build goes into the Firebase site's folder.
 // The dev server avoids 8080, which the Workboxes project uses.

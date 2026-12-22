@@ -158,7 +158,7 @@ export function Trend({ c, year, lens, path, measure, filter, rootName, scale, c
   const name = pathName(lens, path, rootName)
   const title = `${name === root ? `${root}: revenues, expenses and operating surplus` : name}, ${span(c)}`
   // A note shows with the lines it names. A note on codes only shows below the statement's lines.
-  const notes = c.trend_notes.filter(n => n.lines.some(l => series.some(s => s.name === l)))
+  const notes = byYear(c.trend_notes.filter(n => n.lines.some(l => series.some(s => s.name === l))))
   const surplus = series.some(s => s.name === 'Operating surplus') ? ' The operating surplus is outside revenues less outside expenses.' : ''
   const sub = `Approved budgets, ${words}.${surplus}`
   // 038-5: dashes explained where there are any
@@ -226,7 +226,7 @@ function ManyLines({ c, title, subtitle, rows, many, ticked, onTick, unit, cell,
   })
   const lines = [
     ...many.slots.flatMap((s, i) => (s ? [line(s, SERIES[i])] : [])),
-    ...(many.other ? [line(many.other, OTHER)] : []),
+    ...(many.other ? [{ ...line(many.other, OTHER), rest: true }] : []),
   ]
   const colourOf = (name: string) => { const i = many.slots.findIndex(s => s?.name === name); return i >= 0 ? SERIES[i] : null }
   const full = many.slots.filter(Boolean).length >= MAX_LINES
@@ -238,7 +238,7 @@ function ManyLines({ c, title, subtitle, rows, many, ticked, onTick, unit, cell,
         <>
           <p className="sub manynote">
             {ticked === null
-              ? <>Too many items to read in one chart. It shows the five largest, and adds up the rest as {other}.<span className="noprint"> Tick rows in the table to choose others.</span></>
+              ? <>Too many items to read in one chart. It shows the five largest in any year shown, and adds up the rest as {other}.<span className="noprint"> Tick rows in the table to choose others.</span></>
               : `${other} adds up the rows not ticked.`}
             {dash && ` ${dash}`}
           </p>
@@ -294,8 +294,11 @@ function codeNotes(c: Common, lens: Lens, path: string[], codes: string[]): Tren
   const has = new Set(codes)
   const shown = c.trend_notes.filter(n => (line !== undefined && (n.lines.includes(line) || n.below.includes(line))) || (n.codes ?? []).some(k => has.has(k)))
   const ids = new Set(shown.map(n => n.id))
-  return shown.filter(n => !(n.id.endsWith('-codes') && ids.has(n.id.replace(/-codes$/, ''))))
+  return byYear(shown.filter(n => !(n.id.endsWith('-codes') && ids.has(n.id.replace(/-codes$/, '')))))
 }
+
+/** Notes in the order of their years, earliest first, whatever their kind or file row (cbrief-041, item 7). */
+const byYear = (ns: TrendNote[]) => [...ns].sort((a, b) => a.years[0] - b.years[0] || (a.years[1] ?? a.years[0]) - (b.years[1] ?? b.years[0]))
 
 /**
  * Trends below the statement's lines, and under the lenses that don't start with them: the selection's lines year by

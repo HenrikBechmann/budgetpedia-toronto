@@ -59,7 +59,8 @@ export function Bars({ title, subtitle, bars, domain, unit, onPick, onView }: Ba
   return <Vega spec={spec} onPick={onPick} onView={onView} />
 }
 
-export interface Line { name: string; values: { year: number; value: number | null; text: string }[]; color?: string }
+/** A line over the years. rest: the rows not charted, added up ("Other"), whose name never gets an end year. */
+export interface Line { name: string; values: { year: number; value: number | null; text: string }[]; color?: string; rest?: boolean }
 
 /** The colour of a line that adds up the rows not charted: a neutral grey, never a series colour. */
 export const OTHER = '#8a96a1'
@@ -67,7 +68,7 @@ export const OTHER = '#8a96a1'
 /** Field names that hold dots or brackets have to be escaped in Vega-Lite. */
 const fieldName = (name: string) => name.replace(/([.[\]\\])/g, '\\$1')
 
-const HEIGHT = 320, LABEL_LH = 14
+const HEIGHT = 320, LABEL_LH = 14, LABEL_LINES = 3
 
 /**
  * Lines over the years, each in its own colour: the line's own, or the next of SERIES in order.
@@ -90,13 +91,17 @@ export function Lines({ title, subtitle, lines, unit, onView }: { title: string;
   // The scale is worked out here, not by Vega, so that the names at the lines' ends can be kept apart in pixels
   const domain = niceDomain(values.map(v => v.value as number))
   const y = { field: 'value', type: 'quantitative', title: unit, scale: { domain, nice: false, zero: false }, axis: { tickCount: 5, format: ',~f' } }
+  // Each line's name goes in one column at the right, level with its last amount; a line that ended early says when
+  const years = [...new Set(lines.flatMap(l => l.values.map(v => v.year)))].sort((a, b) => a - b)
+  const lastYear = years[years.length - 1]
   const ends = many ? lines.flatMap(l => {
     const last = [...l.values].reverse().find(v => v.value !== null)
-    return last ? [{ series: l.name, year: last.year, value: last.value as number }] : []
+    const label = last && last.year < lastYear && !l.rest ? `${l.name} (to ${last.year})` : l.name
+    return last ? [{ series: l.name, label, value: last.value as number }] : []
   }) : []
   const spec: VisualizationSpec = {
     $schema: 'https://vega.github.io/schema/vega-lite/v6.json',
-    usermeta: { ends, domain },
+    usermeta: { ends, domain, lastYear, years: years.length },
     title: { text: title, subtitle },
     width: 'container',
     height: HEIGHT,
@@ -149,39 +154,67 @@ function niceDomain(vs: number[]): [number, number] {
 }
 
 /**
- * The names at the lines' ends: wrapped to at most two lines within the room allowed, and moved apart
- * where they would overlap, then drawn as a dot of the line's colour and the name in ink.
- * Adds a right padding as wide as the widest name.
+ * The names at the lines' ends (Henrik, 2026-12-22: "one column at the right"): every line's name in one column to the
+ * right of the last year, level with its line's last amount, the column kept apart as a whole. Each name is wrapped to
+ * the room allowed, in at most three lines; a longer one ends with "…" and gives the whole name in a tooltip. A dot of
+ * the line's colour goes before each name. The room is counted once: Vega's fit to the container takes in the names,
+ * so no padding is added for them, and the years are placed so that the fit comes out exact. The plot keeps about 60% of the width: in a narrow panel the names wrap narrower.
+ * Where the full years don't fit, they are shown as '19 to '26, and the axis says so.
  */
 function endLabels(out: any, width: number) {
-  const ends: { series: string; year: number; value: number }[] = out.usermeta?.ends ?? []
-  if (!ends.length) return out
-  const [lo, hi] = out.usermeta.domain as [number, number]
-  const room = Math.max(90, Math.min(190, Math.round(width * 0.24)))
+  const ends: { series: string; label: string; value: number }[] = out.usermeta?.ends ?? []
+  const nYears: number = out.usermeta?.years ?? 8
   const font = `12px ${FONT}`
+  const AXIS = 52, DOT = 21
+  // The names' column: at most 190 pixels of text, and at most 40% of the width with the dot and the axis taken off
+  const room = ends.length ? Math.max(56, Math.min(190, Math.round(width * 0.4) - DOT - 8)) : 0
+  const labels = ends.map(e => {
+    let text = wrap(e.label, font, room)
+    let tip: string | null = null
+    if (text.length > LABEL_LINES) {
+      text = [...text.slice(0, LABEL_LINES - 1), ellipsis(text.slice(LABEL_LINES - 1).join(' '), font, room)]
+      tip = e.label
+    }
+    return { ...e, text, tip, h: text.length * LABEL_LH, c: 0 }
+  })
+  const widest = labels.length ? Math.max(...labels.flatMap(l => l.text.map(x => textWidth(x, font)))) + DOT + 4 : 0
+  // Year labels: '19 where the full years wouldn't have room between them
+  const plot = width - AXIS - widest - 10
+  const short = plot / Math.max(1, nYears) < textWidth('2026', font) + 10
+  const x = out.encoding.x
+  // Vega fits the chart to the panel in one pass, measuring the names where they stood before the fit. On the usual
+  // band scale the last year sits half a step in from the edge, and that half step shrinks with the plot, so the
+  // names ended a few pixels past the edge. A fixed margin after the last year (half a step before the first, as
+  // usual) keeps the fit exact.
+  const scale = labels.length ? { type: 'point', padding: 0, range: [{ expr: `width / ${2 * nYears}` }, { expr: 'width - 12' }] } : {}
+  out.encoding = {
+    ...out.encoding,
+    x: {
+      ...x,
+      scale: { ...x.scale, ...scale },
+      ...(short && { title: "Years ('19 is 2019)" }),
+      axis: { ...x.axis, labelOverlap: false, ...(short && { labelExpr: `"'" + substring(toString(datum.value), 2)` }) },
+    },
+  }
+  if (!labels.length) return out
+  const [lo, hi] = out.usermeta.domain as [number, number]
   const toPx = (v: number) => HEIGHT * (1 - (v - lo) / (hi - lo))
   const toValue = (px: number) => lo + (1 - px / HEIGHT) * (hi - lo)
-  const labels = ends.map(e => {
-    let text = wrap(e.series, font, room)
-    if (text.length > 2) text = [text[0], text.slice(1).join(' ')]
-    return { ...e, text, h: text.length * LABEL_LH, c: toPx(e.value) }
-  })
-  // Names at the same year are kept apart: from the top, each starts below the one above it;
-  // then, if the last runs off the bottom, from the bottom up, each ends above the one below it
+  labels.forEach(l => { l.c = toPx(l.value) })
+  // One column: from the top, each name starts below the one above it; then, if the last runs off the bottom,
+  // from the bottom up, each ends above the one below it
   const GAP = 2, FLOOR = HEIGHT + 8
-  for (const year of new Set(labels.map(l => l.year))) {
-    const col = labels.filter(l => l.year === year).sort((a, b) => a.c - b.c)
-    let bottom = -Infinity
-    for (const l of col) { l.c = Math.max(l.c, bottom + GAP + l.h / 2); bottom = l.c + l.h / 2 }
-    let top = FLOOR + GAP
-    for (let i = col.length - 1; i >= 0; i--) {
-      const l = col[i]
-      l.c = Math.min(l.c, top - GAP - l.h / 2)
-      top = l.c - l.h / 2
-    }
+  const col = [...labels].sort((a, b) => a.c - b.c)
+  let bottom = -Infinity
+  for (const l of col) { l.c = Math.max(l.c, bottom + GAP + l.h / 2); bottom = l.c + l.h / 2 }
+  let top = FLOOR + GAP
+  for (let i = col.length - 1; i >= 0; i--) {
+    const l = col[i]
+    l.c = Math.min(l.c, top - GAP - l.h / 2)
+    top = l.c - l.h / 2
   }
   const data = labels.map(l => ({
-    series: l.series, year: l.year, text: l.text,
+    series: l.series, year: out.usermeta.lastYear, text: l.text, tip: l.tip,
     // The first line is drawn at this value, so that the block of lines is centred where the name belongs
     at: toValue(l.c - (l.text.length - 1) * LABEL_LH / 2),
   }))
@@ -189,7 +222,6 @@ function endLabels(out: any, width: number) {
   // The lines' own y, title and axis included: a layer with no axis would take the shared axis away
   const y = { ...out.layer[0].encoding.y, field: 'at' }
   const colours = out.layer[0].encoding.color
-  const widest = Math.max(...labels.flatMap(l => l.text.map(x => textWidth(x, font))))
   out.layer = [
     ...out.layer,
     {
@@ -199,12 +231,19 @@ function endLabels(out: any, width: number) {
     },
     {
       data: { values: data },
-      mark: { type: 'text', align: 'left', baseline: 'middle', dx: 21, fontSize: 12, lineHeight: LABEL_LH, color: INK, cursor: 'pointer' },
-      encoding: { y, text: { field: 'text' }, opacity },
+      mark: { type: 'text', align: 'left', baseline: 'middle', dx: DOT, fontSize: 12, lineHeight: LABEL_LH, color: INK, cursor: 'pointer' },
+      encoding: { y, text: { field: 'text' }, opacity, tooltip: { field: 'tip', type: 'nominal' } },
     },
   ]
-  out.padding = { left: 5, top: 5, bottom: 5, right: Math.ceil(widest) + 26 }
   return out
+}
+
+/** A line of text cut to the width, ending with "…". */
+function ellipsis(text: string, font: string, width: number): string {
+  if (textWidth(text, font) <= width) return text
+  let t = text
+  while (t.length > 1 && textWidth(t + '…', font) > width) t = t.slice(0, -1)
+  return t.trimEnd() + '…'
 }
 
 /**

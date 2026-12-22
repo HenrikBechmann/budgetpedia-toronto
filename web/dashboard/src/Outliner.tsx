@@ -54,7 +54,7 @@ export function Outliner({ d, lens, measure, selected, factor, rootName, onSelec
   const name = (from: number, n: Node) => {
     const levels = LEVELS[lens]
     // A level the outliner passes over (ANY) has no name
-    const parts = n.path.slice(from).map((v, i) => (v === ANY ? '' : display(levels[from + i], v))).filter(v => v !== '')
+    const parts = n.full.slice(from).map((v, i) => (v === ANY ? '' : display(levels[from + i], v))).filter(v => v !== '')
     return parts.filter((v, i) => i === 0 || (v !== parts[i - 1] && v !== 'Not assigned')).join(' › ')
   }
 
@@ -73,7 +73,7 @@ export function Outliner({ d, lens, measure, selected, factor, rootName, onSelec
                 <span className="amt">{money(n.amount * factor)}</span>
               </button>
             </div>
-            {opened && render(kids(n.path), n.path.length)}
+            {opened && render(kids(n.path), n.full.length)}
           </li>
         )
       })}

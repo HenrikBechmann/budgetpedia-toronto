@@ -73,7 +73,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
       {matched.length > 0 && (
         <>
           <h3>By {levelName}, largest differences first</h3>
-          <p className="sub">Items are matched by name, so a renamed item shows up twice, once on each side.</p>
+          <p className="sub">Compare matches items by name, so a renamed item shows up twice. Trend follows it as one line.</p>
           <table className="fig">
             <thead><tr><th>{cap(levelName ?? '')}</th><th className="n">A</th><th className="n">B</th><th className="n">A less B</th><th className="n">Change</th></tr></thead>
             <tbody>

@@ -57,6 +57,9 @@ export const MEASURE_NAMES: Record<Measure, string> = {
 const TYPE_NAMES: Record<string, string> = { expense: 'Expenses', revenue: 'Revenues', transfer: 'Internal transfers' }
 const TYPE_MEASURE: Record<string, Measure> = { expense: 'expenses', revenue: 'revenues', transfer: 'transfers' }
 const TYPE_ORDER = ['revenue', 'expense', 'transfer']
+const TYPE_BY_NAME: Record<string, string> = {
+  ...Object.fromEntries(Object.entries(TYPE_NAMES).map(([k, v]) => [v.toLowerCase(), k])), transfers: 'transfer',
+}
 
 /** A label for people. The City's own label stays in the data and in the rows view. */
 export function display(col: Col, v: string): string {
@@ -205,7 +208,7 @@ export function breakdown(d: YearData, leftLens: Lens, path: string[], m: Measur
     const lv = LEVELS[leftLens]
     const missing = path.findIndex((v, i) => v !== ANY && !d.labels[lv[i]].includes(v))
     const reason = missing >= 0
-      ? `${display(lv[missing], path[missing])} isn't in the ${d.year} budget under this name. Names change between years, and matching them is still to come.`
+      ? `${display(lv[missing], path[missing])} isn't in the ${d.year} budget under this name. Compare matches items by name, so a renamed item shows up twice. Trend follows it as one line.`
       : 'Nothing in this selection for this measure.'
     return { level: null, groups: [], total, rows, reason }
   }
@@ -231,7 +234,12 @@ export function keepDrill(d: YearData, leftLens: Lens, path: string[], m: Measur
   return kept
 }
 
-export interface Node { path: string[]; label: string; amount: number; hasChildren: boolean; code?: string }
+/**
+ * An outliner row. path is the level the reader clicks, which a selection, a link and a trend use (cbrief-041, item 4);
+ * full is that path made longer by the levels the row passes over (a level with a single item, a skipped level), which
+ * the row's name and its children use. A row and its single child show as one row, named "Service › Category".
+ */
+export interface Node { path: string[]; full: string[]; label: string; amount: number; hasChildren: boolean; code?: string }
 
 /**
  * A path made longer by the levels it passes over: a skipped level (ANY), and with singles, a level with a single item.
@@ -251,18 +259,28 @@ function extend(d: YearData, lens: Lens, path: string[], m: RowMeasure, singles:
 }
 
 /**
+ * A row's full path: its own path made longer by the levels the outliner passes over, as children() uses it. The root,
+ * and a type alone under the type lens, pass over nothing: their children are listed as they are.
+ */
+export function fullPath(d: YearData, lens: Lens, path: string[], m: RowMeasure): string[] {
+  const top = path.length === 0 || (isTypeLens(lens) && path.length === 1)
+  return extend(d, lens, path, m, !top).p
+}
+
+/**
  * The outliner's children of a path, down to the commitment items. A level with a single item is skipped,
  * and a branch ends where its rows no longer split, so the outliner is ragged, as the City's structure is.
- * A service's activities are skipped unless it has two or more named ones (ANY).
+ * A service's activities are skipped unless it has two or more named ones (ANY). The path is a row's own (its path or
+ * its full path): the levels it passes over are added here. The type lens's top rows are each type alone.
  */
 export function children(d: YearData, lens: Lens, path: string[], m: RowMeasure): Node[] {
   const levels = LEVELS[lens], depth = levels.length
-  path = extend(d, lens, path, m, false).p
+  path = fullPath(d, lens, path, m)
   if (path.length >= depth) return []
   if (isTypeLens(lens) && path.length === 0) {
     // All three types are listed whatever the measure: picking one sets the measure
     return TYPE_ORDER.map(t => ({ t, sel: select(d, lens, [t], TYPE_MEASURE[t]) })).filter(x => x.sel.idx.length > 0).map(({ t, sel }) =>
-      ({ path: [t], label: TYPE_NAMES[t], amount: sel.val.reduce((a, b) => a + b, 0), hasChildren: true }))
+      ({ path: [t], full: [t], label: TYPE_NAMES[t], amount: sel.val.reduce((a, b) => a + b, 0), hasChildren: true }))
   }
   // Under a lens that looks up its top levels by program code, a node that has reached the program knows its code
   const lookups = LENS_INFO[lens]?.lookups ?? 0
@@ -270,47 +288,49 @@ export function children(d: YearData, lens: Lens, path: string[], m: RowMeasure)
   const sel = select(d, lens, path, eff(path))
   const out: Node[] = []
   for (const g of groupBy(d, sel, levels[path.length])) {
-    const { p, sub } = extend(d, lens, [...path, g.value], m, true)
+    const own = [...path, g.value]
+    const { p, sub } = extend(d, lens, own, m, true)
     const more = p.length < depth && distinct(d, sub, levels[p.length]) > 1
     const code = lookups && p.length > lookups && sub.idx.length ? label(d, 'program_code', sub.idx[0]) : undefined
-    out.push({ path: p, label: display(levels[path.length], g.value), amount: g.amount, hasChildren: more, code })
+    out.push({ path: own, full: p, label: display(levels[path.length], g.value), amount: g.amount, hasChildren: more, code })
   }
   return out
 }
 
 /**
- * What a link's path selects in a year (cbrief-040, item 4). A path whose rows exist is kept, in the outliner's own form
- * where it can be found there (a level it passes over is ANY). A path with no rows gives the nearest level above it
- * that exists, and the element that wasn't found. Rows are found whatever the measure.
+ * What a link's path selects in a year (cbrief-040, item 4; cbrief-041, items 4 and 7). A path whose rows exist gives the
+ * outliner's row with the same rows, in the row's own form: the level clicked, not the levels it passes over. So a link
+ * written in the longer form, down through single items, opens the row it was made from. A path with no rows gives
+ * the nearest row above it that exists, and the element that wasn't found. Rows are found whatever the measure.
  */
 export function resolvePath(d: YearData, lens: Lens, path: string[]): { path: string[]; missing: string | null } {
   const levels = LEVELS[lens]
+  // A type as the outliner names it, such as "Expenses", or "Transfers" for internal transfers (cbrief-041, item 7)
+  if (levels[0] === 'type' && path.length) path = [TYPE_BY_NAME[path[0].toLowerCase()] ?? path[0], ...path.slice(1)]
   const rows = (p: string[]) => select(d, lens, p, 'all').idx.length
-  const exists = rows(path) > 0
-  // A kid's ANY stands for a requested value with the same rows
-  const fits = (k: string[], at: number): 'yes' | 'prefix' | 'no' => {
+  const n = rows(path), exists = n > 0
+  // Whether the path goes through a row: it gives each of the row's steps after at. ANY in the row stands for a
+  // value in the path with the same rows.
+  const through = (k: string[], at: number) => {
     for (let j = at; j < k.length; j++) {
       const want = path[j]
-      if (want === undefined) return 'prefix'
+      if (want === undefined) return false
       if (k[j] === want) continue
       if (k[j] === ANY && (want === ANY || rows([...k.slice(0, j), want]) === rows(k.slice(0, j + 1)))) continue
-      return 'no'
+      return false
     }
-    return 'yes'
+    return true
   }
   let cur: string[] = []
-  while (cur.length < path.length) {
-    const kids = children(d, lens, cur, 'all').map(k => k.path).filter(p => p.length > cur.length)
-    const full = kids.find(k => fits(k, cur.length) === 'yes')
-    if (full) { cur = full; continue }
-    const pre = kids.filter(k => fits(k, cur.length) === 'prefix')
-    if (pre.length === 1) cur = pre[0]
-    else if (exists) cur = path
-    break
+  // Down the outliner, until a row has the path's rows, or no row goes further
+  while (cur.length < path.length && !(exists && cur.length && rows(cur) === n)) {
+    const next = children(d, lens, cur, 'all').find(k => k.path.length > cur.length && through(k.path, cur.length))
+    if (!next) break
+    cur = next.path
   }
-  if (exists) return { path: cur.length >= path.length ? cur : path, missing: null }
-  const i = cur.length < path.length ? cur.length : path.findIndex((v, j) => v !== ANY && !d.labels[levels[j]]?.includes(v))
-  return { path: cur, missing: i >= 0 && path[i] !== undefined ? display(levels[i], path[i]) : null }
+  if (exists) return { path: cur.length && rows(cur) === n ? cur : path, missing: null }
+  const i = path.findIndex((v, j) => j >= cur.length && v !== ANY)
+  return { path: cur, missing: i >= 0 ? display(levels[i], path[i]) : null }
 }
 
 /** The codes that rows carry in the given columns: for finding the trend notes on a selection and its breakdown. */
@@ -363,6 +383,8 @@ export function groupingsAsOf(c: Common): string {
 /** The notes for a selection under a lens that looks up by program code: the placement's note, and the lens's notes on that code. */
 export function placementNotes(d: YearData, lens: Lens, path: string[], m: Measure): { mark: boolean; ours: boolean; text: string }[] {
   const info = LENS_INFO[lens]
+  // A row that passes over single items down to a program knows its program (cbrief-041, item 4)
+  if (info?.lookups) path = fullPath(d, lens, path, m)
   if (!info?.lookups || path.length <= info.lookups) return []
   const s = select(d, lens, path, effectiveMeasure(lens, path, m))
   if (!s.idx.length) return []

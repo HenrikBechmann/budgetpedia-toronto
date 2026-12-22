@@ -48,7 +48,7 @@ For the next planner session, whose name should start with "Budgetpedia Agenda".
 | Activities | 306–337 | 709 | 96 |
 | Commitment items | 653–709 | 1,243 | 180 (not planned) |
 
-The order of the planning briefs, after cbrief-039 and the "By functions" lens:
+**Before the deploy** (Henrik, 2026-12-22: "I'd like the name continuity issue addressed before deploy"; scope chosen: all but activities): [pbrief-013](pbrief-013-service-codes-2019-2025.md) for services and [pbrief-014](pbrief-014-category-codes.md) for categories and sub-categories, queued, can run beside cbrief-039. Then a coding brief that makes the trends use the codes, after cbrief-039, then a review, then the deploy. Activities: open (Henrik asked whether they are useful; from 2021 about 62% of gross expenses are "Not assigned"). The order first proposed:
 
 1. **Services**, 2019–2025, against the 2026 codes. The judgement calls are splits, merges and moves, some already in `program-scope-changes.csv`.
 2. **Categories and sub-categories**, in one short brief. The names are easy. Some categories change meaning (salaries and benefits, inter-divisional charges, capital transfers), so those matches need a note, or a trend shows a jump that isn't real. This makes the "By inputs" trends chartable.

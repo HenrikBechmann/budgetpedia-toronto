@@ -18,7 +18,9 @@ years it names; no other label starts with a stray prefix; and no display label
 is the same as another label of the same column and year, which would merge them.
 
 Checks, and stops on failure: each year's rows add up to every line of its
-statement, to the cent, and the row count equals the file's.
+statement, to the cent, and the row count equals the file's. First it runs
+scripts/check_organization.py on the program codes and the Organization lens
+mappings, which the dashboard doesn't read yet.
 
 Estimates, labelled as such in common.json:
 - The 2026 price index isn't published: 2% over 2025, as on the front page.
@@ -26,6 +28,7 @@ Estimates, labelled as such in common.json:
 """
 import csv
 import json
+import sys
 import re
 from collections import defaultdict
 from decimal import Decimal as D
@@ -153,6 +156,9 @@ def front_page_links():
 
 
 def main():
+    sys.path.insert(0, str(repo / "scripts"))
+    from check_organization import check
+    check()
     OUT.mkdir(parents=True, exist_ok=True)
     idx = {int(r["year"]): D(r["index_2002_100"]) for r in read("data/summaries/toronto.price-index.csv")}
     pop = {int(r["year"]): int(r["population"]) for r in read("data/summaries/toronto.population.csv")}

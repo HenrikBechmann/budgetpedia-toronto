@@ -1,6 +1,6 @@
 ---
 title: Propose the dashboard's Organization lens, 2019 to 2026
-status: approved (Henrik, 2026-12-21); the note on the mayor's powers and the coding brief still to come
+status: approved (Henrik, 2026-12-21), including the regrouping by the summary tables and the note on the mayor's powers; the coding brief still to come
 written: 2026-12-21
 depends_on: cbrief-035 (the dashboard's first version)
 ---
@@ -108,7 +108,7 @@ The four mapping files are marked approved.
   - Corporate accounts: $2,457.6M
   - Council and its officers: $517.8M (City Manager $274.6M, Clerk and City Solicitor with Court Services $190.8M, Council and the Mayor $36.7M, accountability officers $15.7M)
   - Total: $18,143.5M. Court Services ($42.0M) moved from Divisions to Council and its officers at approval.
-- **Decisions still needed from Henrik:** the wording of the note on the mayor's powers, once drafted from the Act on e-Laws.
+- **Decisions still needed from Henrik:** none. The note on the mayor's powers was approved later the same day (see below).
 - **Not done:**
   - Only the 2020 agencies list (p. 36) was read for the agencies, and every agency in the detailed budget is on it. The other years' lists weren't checked.
   - The draft coding brief for the lens isn't written yet.
@@ -118,6 +118,14 @@ The four mapping files are marked approved.
   - Mapping files hold judgements, never amounts; amounts are looked up from the data.
   - "Unit" is the word for a division, agency or office that a program code stands for (Henrik, 2026-12-21: "'units' is a good term").
   - **A service can cross units.** Henrik (2026-12-21): the City's "service" level was first meant as a matrix across programs, so that a service such as children's services could take in education, health and parks. The City couldn't agree on a list, and the bookkeeping was heavy. He recalls a Municipal Reference Model built along those lines, which most who tried it found too complicated. The detailed budget has one case: "FIFA World Cup" is a service in seven programs in 2025 and 2026 (Parks, Social Development, Emergency Management, Fire, Paramedics, Police and the TTC), and City Manager Services has a FIFA service of its own. So service codes in the dictionary should stand on their own, not inside a program code, so that one service code can appear under several units. That keeps a later Services lens possible. It is still a strict tree within that lens and year, because each row has one service.
+
+### Regrouped by the City's summary tables (2026-12-21, later the same day)
+
+- **Henrik:** "most of the org questions can be answered by the summary spreadsheet groupings, and that's what's most familiar inside City hall I think", "But I think we should take some leeway to get a clean result". He liked the top level (City operations, Agencies, Corporate accounts), then approved the regrouping, the note on the mayor's powers, and year ranges with the check in `scripts/` ("yes to all three, go ahead").
+- **Source:** each budget book's table of net expenditures by program (Appendix 1.1.1; 2019: Appendix 1.5.1), listed with PDF pages in `mappings/organization-sources.csv`. Its sections are the areas: the Deputy City Manager areas, (Internal) Corporate Services, Finance and Treasury, City Manager, Other City Programs, Accountability Offices, then Agencies, Corporate Accounts and a separate Non Levy Operation section.
+- **Changes to the area codes:** A03 is named "Internal Corporate Services" for 2019–22 and "Corporate Services" from 2023 (a rename, one code). A14 "Other City Programs" (Clerk, Legal, Mayor, Council, and Court Services in 2026) replaces A10 and A12. Toronto Cyber Security moves to A03, as in the tables. A09, A10 and A12 are withdrawn, kept so they aren't reused. The groups "Divisions" and "Council and its officers" become "City operations".
+- **Our own placements,** marked `our_placement = yes`, each with a note: Toronto Water and Solid Waste stay in their Deputy City Manager's area, and the Parking Authority with the agencies, rather than in Non Levy (the rate-supported filter will give that view); the Arena Boards and the Association of Community Centres stay with the agencies from 2023, when the tables move them to Corporate Accounts; the Toronto Atmospheric Fund is placed with the agencies in 2020–23, before the tables list it. Public Health is under Agencies in every table, so the asterisk is now only about the org chart.
+- **Files:** `program-organization.csv` now has one row per code and year range (94 rows for 469 program-years), and the program column lists the unit's names over the range. `lens-notes.csv` holds the approved note on the mayor's powers. `scripts/check_organization.py` replaces the scratch generator's check and runs on every dashboard build.
 
 ## Review
 

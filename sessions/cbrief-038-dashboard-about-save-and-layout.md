@@ -157,7 +157,7 @@ _(added by the session that ran it, 2026-12-22)_
     - **No "spend" or "spending"** on any of the views captured, nor in the About text. The footer's "not what was actually spent" was approved earlier and stays.
     - No script errors.
 - **What the brief got wrong:**
-  - My first edits were committed by another session: pbrief-012's commit a275510 took in my uncommitted work of the time (`lenses.csv`'s new column, the exporter, the brief's status, and early changes to `App.tsx`, `Chart.tsx`, `Metrics.tsx`, `Splitter.tsx`, `data.ts`, `model.ts`). Nothing was lost and history wasn't rewritten, but that commit's message doesn't describe them. Sessions working in the same folder at the same time should stage only their own files.
+  - My first edits were committed by another session: the planner's commit a275510 (made with `git commit -am`) took in my uncommitted work of the time (`lenses.csv`'s new column, the exporter, the brief's status, and early changes to `App.tsx`, `Chart.tsx`, `Metrics.tsx`, `Splitter.tsx`, `data.ts`, `model.ts`). Nothing was lost and history wasn't rewritten, but that commit's message doesn't describe them. The planner has since made it a rule to stage only named files.
   - Item 8's "check in Safari" can't be done here: the headless browser is Chrome. Left to Henrik.
 - **Left out, and why:**
   - The Safari PDF check, as above.

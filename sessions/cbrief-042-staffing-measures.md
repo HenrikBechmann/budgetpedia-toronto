@@ -1,5 +1,5 @@
 ---
-title: Staffing measures in the dashboard (operating positions, pay and support per position), before the deploy; with two small fixes
+title: Staffing measures in the dashboard (operating positions, pay and support per position), before the deploy; with three small fixes
 status: queued (approved by Henrik 2026-12-22); starts after the cbrief-041 check commits its Review
 written: 2026-12-22
 depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrief-041 check (its Review committed first); Henrik's decisions of 2026-12-22 below
@@ -9,7 +9,7 @@ depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrie
 
 ## Brief
 
-**Goal:** put the staffing measures that pbrief-011 settled into the dashboard, before the deploy (Henrik, 2026-12-22: "before the deploy would be better"). The measures are operating positions, pay per operating position and support per operating position. They're shown for whole programs, groups of whole programs and the whole City. The figures go first into a file in `output/` that anyone can download and trace, and the dashboard reads them from there. This brief also makes two small fixes that Henrik asked for on 2026-12-22. It doesn't deploy. A fresh review follows, then the deploy when Henrik says.
+**Goal:** put the staffing measures that pbrief-011 settled into the dashboard, before the deploy (Henrik, 2026-12-22: "before the deploy would be better"). The measures are operating positions, pay per operating position and support per operating position. They're shown for whole programs, groups of whole programs and the whole City. The figures go first into a file in `output/` that anyone can download and trace, and the dashboard reads them from there. This brief also makes three small fixes that Henrik asked for on 2026-12-22. It doesn't deploy. A fresh review follows, then the deploy when Henrik says.
 
 **Inputs**
 
@@ -78,9 +78,10 @@ depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrie
    
    The weak points get one line for the estimates.
 10. **Downloads and citations:** "Download the table" in Compare includes the staffing rows when they're shown. The block in One panel has a Cite that names the source file. `output/staffing.csv` is listed in "Where the figures come from".
-11. **Two small fixes** (Henrik, 2026-12-22):
+11. **Three small fixes** (Henrik, 2026-12-22):
     - **Remove "View Fullscreen" from the charts' "…" menu:** `fullscreen: false` in `actions` in `Chart.tsx`. vega-embed 8 added the item. Going full screen resizes the chart's box, the ResizeObserver then redraws the chart, and Chrome leaves full screen at once. "Save as SVG" and "Save as PNG" stay.
     - **Grey a disabled control's name,** as its list is greyed. Measure's name stays dark today when its list is disabled. Use one rule in `index.css`, such as `.ctl:has(:disabled) > span`, in the colour of the disabled segment buttons (`#aab4bd`).
+    - **Keep the charts' "…" button under the sticky bars** (the cbrief-041 check's finding 2, added by Henrik 2026-12-22 before this brief started). vega-embed gives the button `z-index: 1000`, so it shows over the sticky settings bars after scrolling. One rule in `index.css`, such as `.vega-embed summary { z-index: 4 }`, below the bars. Check that the menu still opens and is usable.
 12. **`notes/known-data-problems.md`:** add one entry for the staff counts. Point to pbrief-011 and `output/staffing.csv` for the estimates, and give no new figures.
 13. **Rebuild without deploying:** `export_dashboard.py`, then the dashboard build.
 
@@ -104,6 +105,7 @@ depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrie
   - that nothing shows for a service, an activity or By inputs below the root;
   - that the full-screen item is gone;
   - that Measure's name greys out when its list is disabled.
+  - that the charts' "…" button stays under the sticky bars when scrolling, and its menu still works.
 
 **Out of scope:**
 - the new `prepare-staff-positions` skill and the five lessons of cbrief-015 (a later brief);

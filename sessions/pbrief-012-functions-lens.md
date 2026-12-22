@@ -1,6 +1,6 @@
 ---
 title: Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026
-status: waiting (Henrik's approval of the proposed tables and decisions 1 to 8 in the Report)
+status: done (approved by Henrik, 2026-12-22)
 written: 2026-12-22
 depends_on: cbrief-036 (lenses and filters from mapping files), and its review; Henrik's decisions of 2026-12-20, 2026-12-21 and 2026-12-22 below
 ---
@@ -61,6 +61,10 @@ depends_on: cbrief-036 (lenses and filters from mapping files), and its review; 
 ## Approval
 
 - **Questions 1 to 6** (Henrik, 2026-12-22: "agreed to all"): the recommendations as written. The assignments themselves still need approval when the tables are proposed.
+- **The tables and decisions 1 to 8** (Henrik, 2026-12-22: "agreed to all, with your change to 6"): the Report's recommendations, with two changes:
+  - **Decision 6, changed by the planner's suggestion:** the four corporate programs' "Corporate Accounts" services (S012, S071, S072, S073) don't go into toronto.ca's menu sections. They form their own section, "Corporate accounts (not services)", with one category, "Corporate accounts". This stops the property tax levy giving "Services & Payments" a net of −$5.6 billion. Finance's own services stay in City Government › Budget & Finances and in Property Taxes & Utilities.
+  - **"Common services", not "Basic services"** (Henrik): the domain of Mobility, Public commons and Utilities. The code stays BS, because a rename keeps its code.
+  The planner made both changes in the mapping files and marked every row `approved (Henrik, 2026-12-22; proposed by pbrief-012)`. `ai-scripts/check_function_groupings.py 2026` still passes for both groupings.
 
 ## Report
 

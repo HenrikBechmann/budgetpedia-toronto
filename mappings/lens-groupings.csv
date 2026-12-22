@@ -1,3 +1,3 @@
 lens,grouping,label,order,default,lookup_file,key,ours_column,note_column,source,status
-functions,budgetpedia,Budgetpedia groupings,1,yes,service-functions.budgetpedia.csv,service_code,ours,reason,"Henrik's domains and groups from his 2021 model (notes/2026-12-18-integrated-budget-model.md), applied to each service","proposed (pbrief-012, 2026-12-22)"
-functions,city,City service groupings,2,,service-functions.city.csv,service_code,ours,reason,"The City's services, under the sections and categories of toronto.ca's main menu, read 2026-12-22","proposed (pbrief-012, 2026-12-22)"
+functions,budgetpedia,Budgetpedia groupings,1,yes,service-functions.budgetpedia.csv,service_code,ours,reason,"Henrik's domains and groups from his 2021 model (notes/2026-12-18-integrated-budget-model.md), applied to each service","approved (Henrik, 2026-12-22; proposed by pbrief-012)"
+functions,city,City service groupings,2,,service-functions.city.csv,service_code,ours,reason,"The City's services, under the sections and categories of toronto.ca's main menu, read 2026-12-22","approved (Henrik, 2026-12-22; proposed by pbrief-012)"

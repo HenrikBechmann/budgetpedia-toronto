@@ -1,6 +1,6 @@
 ---
 title: Staffing measures in the dashboard (operating positions, pay and support per position), before the deploy; with three small fixes
-status: done 2026-12-22 (approved by Henrik 2026-12-22; parking tag operations added by Henrik the same day); commits 8d931bb, 0ba700a; built, not deployed; click-through partly pending (Workboxes hold)
+status: done 2026-12-22 (approved by Henrik 2026-12-22; parking tag operations added by Henrik the same day; About wording and CLAUDE.md lines approved by Henrik 2026-12-22); commits 8d931bb, 0ba700a; built, not deployed; click-through partly pending (Workboxes hold)
 written: 2026-12-22
 depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrief-041 check (its Review committed first); Henrik's decisions of 2026-12-22 below
 ---
@@ -272,5 +272,10 @@ In the dashboard:
 - When a program's budget note splits positions that the agenda item gives only as a total, take the note's split as a City figure, and record its quote and page. Estimate only where no City document gives the figure.
 - When an estimate splits a City total between programs, the total moves to the staff table and the split stays in the estimates file.
 - When a ratio needs a count and dollars, a count with no matching dollars, such as parking tag operations inside a corporate account, gets its own line and stays out of every total. It doesn't get a ratio.
+
+### Henrik's answers (2026-12-22, recorded by the planner)
+
+1. The About wording is approved as written ("agreed, approve the About wording and the CLAUDE.md changes").
+2. The CLAUDE.md lines are approved and added by the planner: a Data layers row for `output/staffing.csv`, the Known problems line, and the staff positions row brought up to date (`budget note` rows; used by `scripts/export_staffing.py`).
 
 ## Review

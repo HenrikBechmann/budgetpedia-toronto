@@ -49,7 +49,6 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-037](cbrief-037-dashboard-before-deploying.md) | The dashboard's approved wording and decisions, before deploying | queued (cbrief-036's review follow-ups 1 to 3 added, approved by Henrik 2026-12-22) |
 | [pbrief-012](pbrief-012-functions-lens.md) | Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026 | queued (written 2026-12-22, as Henrik asked; not run) |
 | [pbrief-011](pbrief-011-staffing-measures.md) | Staffing measures: pay and support per operating position, 2019 to 2026 | queued (written 2026-12-22, as Henrik asked; not run) |
 
@@ -103,3 +102,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-035](cbrief-035-dashboard-first-version.md) | The dashboard's first version, core and citable figures | 2026-12-21, reviewed 2026-12-22 (fresh session); follow-up 3 and the wording wait for Henrik |
 | [pbrief-010](pbrief-010-organization-lens.md) | Propose the dashboard's Organization lens, 2019 to 2026 | 2026-12-21, approved by Henrik 2026-12-21 |
 | [cbrief-036](cbrief-036-organization-lens-and-filters.md) | The dashboard's Organization lens, lenses and filters from data, and trends by organization | 2026-12-22, reviewed 2026-12-22 (fresh session); three follow-ups for cbrief-037 |
+| [cbrief-037](cbrief-037-dashboard-before-deploying.md) | The dashboard's approved wording and decisions, before deploying | 2026-12-22, not reviewed; built from ede5ba3, not deployed; five questions for Henrik in the Report |

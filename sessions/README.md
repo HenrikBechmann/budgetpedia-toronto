@@ -49,7 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-037](cbrief-037-dashboard-before-deploying.md) | The dashboard's approved wording and decisions, before deploying | queued (cbrief-036 reviewed 2026-12-22; its follow-up 1 changes the basis of decision 6, for Henrik first) |
+| [cbrief-037](cbrief-037-dashboard-before-deploying.md) | The dashboard's approved wording and decisions, before deploying | queued (cbrief-036's review follow-ups 1 to 3 added, approved by Henrik 2026-12-22) |
 | [pbrief-012](pbrief-012-functions-lens.md) | Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026 | queued (written 2026-12-22, as Henrik asked; not run) |
 | [pbrief-011](pbrief-011-staffing-measures.md) | Staffing measures: pay and support per operating position, 2019 to 2026 | queued (written 2026-12-22, as Henrik asked; not run) |
 

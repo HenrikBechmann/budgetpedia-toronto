@@ -285,7 +285,8 @@ function ManyLines({ c, title, subtitle, rows, many, ticked, onTick, unit, cell,
 
 /**
  * Trends under a lens that places programs by code: the selection's groups year by year.
- * Charts go down to the second level (the areas); below it, and with more lines than colours, a table.
+ * Charts go down to the last level matched by a code (programs); below it, a table. More than six lines: the five
+ * largest, or the rows ticked, and Other.
  * As published, each year is under its own placement; restated, under the last year's placement of each code.
  */
 type FootBase = Pick<Foot, 'c' | 'groupings' | 'fileName' | 'onCite'>
@@ -355,7 +356,7 @@ function LensTrend({ c, ds, lens, path, measure, rootName, scale, chart, ticked,
             </li>
             {R.gone.length > 0 && (
               <li>
-                “{R.missing}”: {R.gone.map(g => `${g.names.map(n => `“${n}”`).join(', ')} (${g.years.join(', ')})`).join('; ')}.
+                “{R.missing}”: {R.gone.map(g => `${g.names.map(n => `“${n}”`).join(', ')} (${g.years.join(', ')})`).join('; ')}.{' '}
                 {R.gone.length === 1 ? 'This unit has' : 'These units have'} no place in the {R.year} structure.
               </li>
             )}

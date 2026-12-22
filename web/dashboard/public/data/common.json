@@ -38,7 +38,7 @@
  "trend_notes": [
   {
    "id": "internal-charges-2020",
-   "kind": "period",
+   "kind": "break",
    "years": [
     2019,
     2020
@@ -47,8 +47,8 @@
     "Internal charges"
    ],
    "below": [],
-   "text": "Programs' internal charges, and the recoveries that offset them, are about twice as large in 2019 ($316.1 million) as in 2020 ($157.3 million): in 2020 the City stopped charging between most of its tax-supported divisions. For the City as a whole they net to almost nothing, so this line and the surplus barely change, but a program's costs in 2019 aren't comparable with 2020.",
-   "source": "docs/2019-budget-restated.md"
+   "text": "Charges between City programs, and the recoveries that offset them, are about twice as large in 2019 ($316.1 million) as in 2020 ($157.0 million of charges, $157.3 million of recoveries): in 2020 the City stopped charging between most of its tax-supported divisions. In 2021 the City puts them under Other Expenditures ($162.4 million) and Other Revenue ($163.6 million), so their own categories have no 2021 figure, but the sub-categories carry on. From 2022 to 2025 they include a $150.0 million charge and recovery between two corporate accounts, Non-Program Revenues and Capital & Corporate Financing, and in 2026 one of $60.0 million. Without it, the charges are $162.5 million in 2022 and $195.7 million in 2025. For the City as a whole, charges and recoveries net to almost nothing. But a program's costs in 2019 aren't comparable with later years.",
+   "source": "docs/2019-budget-restated.md; 2020 budget book, PDF p. 136; output/ (pbrief-014 Report, Where the figures come from, note 5)"
   },
   {
    "id": "water-waste-capital-2022",

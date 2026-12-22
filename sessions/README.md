@@ -49,6 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [pbrief-010](pbrief-010-organization-lens.md) | Propose the dashboard's Organization lens, 2019 to 2026 | queued |
 
 ## Done
 

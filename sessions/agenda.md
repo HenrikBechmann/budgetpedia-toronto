@@ -17,7 +17,7 @@ For the next planner session, whose name should start with "Budgetpedia Agenda".
 
 - [pbrief-012](pbrief-012-functions-lens.md), the "By functions" lens: written 2026-12-22, queued, not run. Henrik decided that day: the Program lens stays; the others are "by inputs", "by org units" and "by functions"; functions offers Budgetpedia groupings, the City's service list with parent levels we add, and MRM if useful.
 
-**Decided by Henrik on 2026-12-22** ("agreed to all"): decisions 1 to 6 below, as recommended: the lens files approved; an asterisk on every program with a note; shares of the filtered total, per 100,000 people over the whole population; accept the changed meaning of `?left=inputs`; leave renamed programs as two lines in the trend "as published"; label the 2021 filler rows "2021 filler rows ($0)" rather than hide them. The coding for 6 waits until cbrief-036's review is done. Still open: 7 and 8, and cbrief-035's follow-up 3.
+**Decided by Henrik on 2026-12-22** ("agreed to all"): decisions 1 to 6 below, as recommended: the lens files approved; an asterisk on every program with a note; shares of the filtered total, per 100,000 people over the whole population; accept the changed meaning of `?left=inputs`; leave renamed programs as two lines in the trend "as published"; label the 2021 filler rows "2021 filler rows ($0)" rather than hide them. The coding for 6 waits until cbrief-036's review is done. cbrief-035's follow-up 3, also as recommended: hide shares under net and under transfers, and percentage changes where the base is negative or under about $1 million, each with a one-line note saying why; dollar figures and differences stay. Still open: 7 and 8.
 
 **Decisions waiting for Henrik,** each with its recommendation in the brief named:
 

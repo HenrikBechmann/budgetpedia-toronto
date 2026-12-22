@@ -1,6 +1,6 @@
 ---
 title: Staffing measures in the dashboard (operating positions, pay and support per position), before the deploy; with two small fixes
-status: waiting (for Henrik's approval)
+status: queued (approved by Henrik 2026-12-22); starts after the cbrief-041 check commits its Review
 written: 2026-12-22
 depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrief-041 check (its Review committed first); Henrik's decisions of 2026-12-22 below
 ---
@@ -21,7 +21,7 @@ depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrie
 - `scripts/export_dashboard.py`, `web/dashboard/src/` (`App.tsx`, `Metrics.tsx`, `Panel.tsx`, `Trend.tsx`, `Chart.tsx`, `model.ts`, `about.md`, `index.css`), `mappings/trend-notes.csv`, `mappings/program-scope-changes.csv`.
 - `notes/known-data-problems.md`.
 
-**Approval:** Henrik asked for this brief on 2026-12-22 ("agreed, write the staffing coding brief. Before the deploy would be better"), after agreeing that the staffing measures don't belong in the Measure list and should show in three places: Compare's measurements, a block in One panel, and a choice in Trend. Waiting for his approval of the brief. New wording shown to readers goes to Henrik in the Report.
+**Approval:** Henrik asked for this brief on 2026-12-22 ("agreed, write the staffing coding brief. Before the deploy would be better"), after agreeing that the staffing measures don't belong in the Measure list and should show in three places: Compare's measurements, a block in One panel, and a choice in Trend. He approved the brief the same day ("agreed, cbrief-042 approved"). New wording shown to readers goes to Henrik in the Report.
 
 **Output**
 

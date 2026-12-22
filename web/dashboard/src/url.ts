@@ -3,13 +3,15 @@
 
 import type { Col } from './data'
 import type { Lens, Measure, Mode, Step } from './model'
-import { LEVELS } from './model'
+import { LENS_INFO, LENSES, LEVELS, otherLens } from './model'
 
 export interface Side { year: number; path: string[]; drill: Step[] }
 
 export interface State {
   lens: Lens            // the left side's lens
   rlens: Lens           // the right side's lens, shared by both panels
+  filter: string        // "funding:rate-supported", or '' for all rows
+  restate: boolean      // trends: the left lens's lookup in its last year's structure, not as each year published it
   mode: Mode
   measure: Measure
   real: boolean
@@ -22,9 +24,12 @@ export interface State {
 
 export const BASE_YEAR = 2026
 
+/** The filters and their values, for checking addresses: set when the data loads. */
+export const LENS_FILTERS: { id: string; values: string[] }[] = []
+
 export function defaultState(): State {
   return {
-    lens: 'structure', rlens: 'inputs', mode: 'single', measure: 'expenses',
+    lens: 'structure', rlens: otherLens('structure'), filter: '', restate: false, mode: 'single', measure: 'expenses',
     real: false, per100k: false, chart: false, active: 'a',
     a: { year: BASE_YEAR, path: [], drill: [] },
     b: { year: BASE_YEAR - 1, path: [], drill: [] },
@@ -32,7 +37,7 @@ export function defaultState(): State {
 }
 
 const SEP = '|'
-const ALL_COLS = new Set<string>([...LEVELS.inputs, ...LEVELS.structure])
+const allCols = () => new Set<string>(Object.values(LEVELS).flat())
 
 const encPath = (p: string[]) => p.join(SEP)
 const decPath = (s: string | null) => (s ? s.split(SEP) : [])
@@ -41,13 +46,15 @@ const decDrill = (s: string | null): Step[] =>
   !s ? [] : s.split(SEP).map(x => {
     const i = x.indexOf(':')
     return { col: x.slice(0, i) as Col, value: x.slice(i + 1) }
-  }).filter(x => ALL_COLS.has(x.col))
+  }).filter(x => allCols().has(x.col))
 
 export function toQuery(s: State): string {
   const q = new URLSearchParams()
   const d = defaultState()
   if (s.lens !== d.lens) q.set('left', s.lens)
-  if (s.rlens !== d.rlens) q.set('right', s.rlens)
+  if (s.rlens !== otherLens(s.lens)) q.set('right', s.rlens)
+  if (s.filter) q.set('filter', s.filter)
+  if (s.restate && LENS_INFO[s.lens]?.restated) q.set('structure', String(LENS_INFO[s.lens].def.restated!.year))
   if (s.mode !== d.mode) q.set('mode', s.mode)
   if (s.measure !== d.measure) q.set('measure', s.measure)
   if (s.real) q.set('dollars', String(BASE_YEAR))
@@ -76,9 +83,16 @@ export function fromQuery(search: string, years: number[]): State {
     const n = Number(v)
     return years.includes(n) ? n : dflt
   }
+  const ids = LENSES.map(l => l.id)
+  const lens = pick(q.get('left'), ids, d.lens)
+  const filter = q.get('filter') ?? ''
+  const fi = filter.indexOf(':')
+  const knownFilter = fi > 0 && LENS_FILTERS.some(f => f.id === filter.slice(0, fi) && f.values.includes(filter.slice(fi + 1)))
   const s: State = {
-    lens: pick(q.get('left'), ['inputs', 'structure'] as const, d.lens),
-    rlens: pick(q.get('right'), ['inputs', 'structure'] as const, d.rlens),
+    lens,
+    rlens: pick(q.get('right'), ids, otherLens(lens)),
+    filter: knownFilter ? filter : '',
+    restate: !!LENS_INFO[lens]?.restated && q.get('structure') === String(LENS_INFO[lens].def.restated!.year),
     mode: pick(q.get('mode'), ['single', 'compare', 'trend'] as const, d.mode),
     measure: pick(q.get('measure'), ['expenses', 'revenues', 'transfers', 'net'] as const, d.measure),
     real: q.has('dollars'),

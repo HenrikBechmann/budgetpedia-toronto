@@ -119,3 +119,13 @@ table.rows { border-collapse: collapse; font-size: .8rem; }
 .rows .src { color: var(--soft); }
 .rows tr.journal td { background: #fff7e0; }
 .cite { background: var(--tint); padding: .75rem; border-radius: 6px; user-select: all; }
+
+/* Lenses that place programs by code, and filters (cbrief-036) */
+.lhead .seg + .seg { margin-top: .5rem; }
+.node .mark { color: var(--band); font-weight: 700; margin-left: .15rem; }
+.lnote { color: var(--soft); margin: .75rem .75rem 1rem; padding-top: .6rem; border-top: 1px solid var(--line); line-height: 1.45; }
+.pnotes { color: var(--soft); margin: 0 0 .75rem; padding: 0; list-style: none; line-height: 1.45; }
+.pnotes li + li { margin-top: .35rem; }
+.fnote { border-left: 3px solid var(--band); padding: .4rem .8rem; margin-bottom: 1rem; font-size: .9rem; line-height: 1.45; }
+.fnote p { margin: 0 0 .3rem; }
+.fnote summary { cursor: pointer; color: var(--soft); font-size: .85rem; }

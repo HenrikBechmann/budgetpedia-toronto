@@ -38,13 +38,13 @@ function csvCell(v: string | number): string {
 }
 
 export function rowsCsv(d: YearData, s: Selected): string {
-  const head = ['year', 'source_file', 'source_sheet', 'source_row', 'row_kind', 'entry_id', 'program', 'service', 'activity',
+  const head = ['year', 'source_file', 'source_sheet', 'source_row', 'row_kind', 'entry_id', 'program_code', 'program', 'service', 'activity',
     'category', 'sub_category', 'commitment_item', 'type', 'line', 'adj_category', 'is_offset', 'flag', 'amount']
   const lines = [head.join(',')]
   for (const r of s.idx) {
     lines.push([
       d.year, label(d, 'source_file', r), label(d, 'source_sheet', r), d.sourceRow[r] || '', label(d, 'row_kind', r), label(d, 'entry_id', r),
-      published(d, 'program', r), published(d, 'service', r), published(d, 'activity', r), published(d, 'category', r), published(d, 'sub_category', r),
+      label(d, 'program_code', r), published(d, 'program', r), published(d, 'service', r), published(d, 'activity', r), published(d, 'category', r), published(d, 'sub_category', r),
       published(d, 'commitment_item', r), label(d, 'type', r), label(d, 'line', r), label(d, 'adj_category', r), d.isOffset[r],
       label(d, 'flag', r), d.amount[r].toFixed(2),
     ].map(csvCell).join(','))
@@ -61,18 +61,17 @@ export function download(name: string, text: string) {
 
 const SHOWN = 300
 
-export function RowsDialog({ d, s, name, onClose }: { d: YearData; s: Selected; name: string; onClose: () => void }) {
+export function RowsDialog({ d, s, name, fileName, onClose }: { d: YearData; s: Selected; name: string; fileName: string; onClose: () => void }) {
   const order = s.idx.map((_r, i) => i).sort((a, b) => Math.abs(s.val[b]) - Math.abs(s.val[a]))
   const shown = order.slice(0, SHOWN)
-  const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
   return (
     <Dialog title={`The rows: ${name}, ${d.year}`} onClose={onClose} wide>
       <p>
         {s.idx.length.toLocaleString('en-CA')} rows, largest first{s.idx.length > SHOWN ? `; the first ${SHOWN} are shown here, and the download has them all` : ''}.
         Amounts and labels are as in the City's detailed budget: amounts in dollars, expenses positive, revenues negative, and names as published, even where the dashboard tidies them (a stray "z" in front, for example).
-        Rows from the City's file give the file, sheet and row number. Rows marked as our journal entries are our adjustments, each explained on the year's explanation page.
+        Rows from the City's file give the file, sheet and row number. The download adds our code for each program (mappings/codes.programs.csv), which stays the same when a program is renamed. Rows marked as our journal entries are our adjustments, each explained on the year's explanation page.
       </p>
-      <p><button onClick={() => download(`budgetpedia-toronto-${d.year}-${slug || 'city'}.csv`, rowsCsv(d, s))}>Download all {s.idx.length.toLocaleString('en-CA')} rows (CSV)</button></p>
+      <p><button onClick={() => download(fileName, rowsCsv(d, s))}>Download all {s.idx.length.toLocaleString('en-CA')} rows (CSV)</button></p>
       <div className="rowscroll">
         <table className="rows">
           <thead><tr><th>Source</th>{ROW_COLS.map(([, h]) => <th key={h}>{h}</th>)}<th className="n">Amount</th></tr></thead>

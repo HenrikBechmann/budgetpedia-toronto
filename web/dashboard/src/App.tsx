@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react'
 import type { Common, YearData } from './data'
-import { loadCommon, loadYear } from './data'
+import { filtered, loadCommon, loadYear } from './data'
 import type { Lens, Measure, Mode, Step } from './model'
 import {
-  breakdown, cityTotal, display, effectiveMeasure, factor, keepDrill, LENS_SHORT, LEVEL_NAMES,
-  MEASURE_NAMES, money, pathName, scaleWords, unitFor,
+  breakdown, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, groupingsAsOf, keepDrill,
+  isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, MEASURE_NAMES, money, otherLens, pathName, placementNotes, registerLenses, scaleWords, select, unitFor,
 } from './model'
 import type { Side, State } from './url'
-import { fromQuery, toQuery } from './url'
+import { fromQuery, LENS_FILTERS, toQuery } from './url'
 import { Outliner } from './Outliner'
 import { Panel } from './Panel'
 import { Metrics } from './Metrics'
@@ -41,7 +41,12 @@ export default function App() {
   const [layout, setLayout] = useLayout()
 
   useEffect(() => {
-    loadCommon().then(common => { setC(common); setState(fromQuery(location.search, common.years)) }).catch(e => setError(e.message))
+    loadCommon().then(common => {
+      registerLenses(common.lensFile)
+      if (!LENS_FILTERS.length) LENS_FILTERS.push(...common.lensFile.filters.map(f => ({ id: f.id, values: f.values.map(v => v.value) })))
+      setC(common)
+      setState(fromQuery(location.search, common.years))
+    }).catch(e => setError(e.message))
   }, [])
   useEffect(() => {
     if (!c) return
@@ -65,49 +70,70 @@ export default function App() {
   }
   const s = state
   const scale = { real: s.real, per100k: s.per100k }
-  const measureOf = (side: Side): Measure => effectiveMeasure(s.lens, side.path, s.measure)
+  /** The left lens in use: in trends, an Organization lens can be restated in its last year's structure. */
+  const lensIn = (st: State): Lens => (st.mode === 'trend' && st.restate && LENS_INFO[st.lens]?.restated) || st.lens
+  const L = lensIn(s)
+  /** A year's rows, after the filter. */
+  const rowsOf = (y: number, filter = s.filter) => (data[y] ? filtered(data[y], filter) : undefined)
+  const fname = filterName(c, s.filter)
+  const measureOf = (side: Side): Measure => effectiveMeasure(L, side.path, s.measure)
   const sideOf = (w: Which) => (w === 'a' ? s.a : s.b)
   /** A side with only the drill steps that exist for its selection. */
   const fit = (side: Side): Side => {
-    const d = data[side.year]
-    return d ? { ...side, drill: keepDrill(d, s.lens, side.path, measureOf(side), side.drill) } : side
+    const d = rowsOf(side.year)
+    return d ? { ...side, drill: keepDrill(d, L, side.path, measureOf(side), side.drill) } : side
   }
+  /** After the lens, the filter or the structure changes: a side keeps its selection if it still has rows, and starts over if not. */
+  const refit = (next: State, side: Side): Side => {
+    const d = rowsOf(side.year, next.filter), lens = lensIn(next)
+    if (!d) return { ...side, path: [], drill: [] }
+    const m = effectiveMeasure(lens, side.path, next.measure)
+    if (side.path.length && select(d, lens, side.path, m).idx.length === 0) return { ...side, path: [], drill: [] }
+    return { ...side, drill: keepDrill(d, lens, side.path, m, side.drill) }
+  }
+  const goRefit = (next: State) => go({ ...next, a: refit(next, next.a), b: refit(next, next.b) })
   const setSide = (w: Which, side: Side, extra: Partial<State> = {}) => go({ ...s, ...extra, [w]: side })
   const active: Which = s.mode === 'compare' ? s.active : 'a'
 
   const actions = {
     select: (path: string[]) => {
       const side = sideOf(active)
-      const d = data[side.year]
-      const drill = d ? keepDrill(d, s.lens, path, effectiveMeasure(s.lens, path, s.measure), side.drill) : side.drill
+      const d = rowsOf(side.year)
+      const drill = d ? keepDrill(d, L, path, effectiveMeasure(L, path, s.measure), side.drill) : side.drill
       setSide(active, { ...side, path, drill })
     },
     lens: (lens: Lens) => {
       if (lens === s.lens) return
-      go({ ...s, lens, rlens: lens === 'inputs' ? 'structure' : 'inputs', a: { ...s.a, path: [], drill: [] }, b: { ...s.b, path: [], drill: [] } })
+      go({ ...s, lens, rlens: s.rlens === lens ? otherLens(lens) : s.rlens, restate: false, a: { ...s.a, path: [], drill: [] }, b: { ...s.b, path: [], drill: [] } })
     },
     rlens: (rlens: Lens) => go({ ...s, rlens, a: fit(s.a), b: fit(s.b) }),
+    filter: (filter: string) => goRefit({ ...s, filter }),
+    restate: (restate: boolean) => goRefit({ ...s, restate }),
     mode: (mode: Mode) => {
       if (mode === 'compare' && s.mode !== 'compare') {
         const prev = c.years.includes(s.a.year - 1) ? s.a.year - 1 : s.a.year + 1
-        go({ ...s, mode, active: 'a', b: { year: prev, path: s.a.path, drill: s.a.drill } })
-      } else go({ ...s, mode })
+        goRefit({ ...s, mode, active: 'a', b: { year: prev, path: s.a.path, drill: s.a.drill } })
+      } else if (lensIn({ ...s, mode }) !== L) goRefit({ ...s, mode })
+      else go({ ...s, mode })
     },
     year: (w: Which, year: number) => setSide(w, { ...sideOf(w), year }),
     drill: (w: Which, step: Step) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: [...f.drill, step] }, s.mode === 'compare' ? { active: w } : {}) },
     trail: (w: Which, n: number) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: f.drill.slice(0, n) }, s.mode === 'compare' ? { active: w } : {}) },
   }
 
-  const leftData = data[sideOf(active).year]
-  const leftMeasure = s.lens === 'inputs' && sideOf(active).path.length > 0
+  // Trends follow the statement's lines, except under a lens that looks programs up, where they follow its groups
+  const trendFixed = s.mode === 'trend' && !LENS_INFO[L]?.lookups
+  const leftData = rowsOf(sideOf(active).year)
+  const leftMeasure = isTypeLens(L) && sideOf(active).path.length > 0
   const shown: Which[] = s.mode === 'compare' ? ['a', 'b'] : ['a']
   const figures = shown.map(w => {
-    const side = fit(sideOf(w)), d = data[side.year]
+    const side = fit(sideOf(w)), d = rowsOf(side.year)
     if (!d) return null
     const m = measureOf(side)
-    const bd = breakdown(d, s.lens, side.path, m, s.rlens, side.drill)
-    const other = breakdown(d, s.lens, side.path, m, s.rlens === 'inputs' ? 'structure' : 'inputs', side.drill)
-    return { w, side, d, m, bd, other, f: factor(c, side.year, scale) }
+    const bd = breakdown(d, L, side.path, m, s.rlens, side.drill)
+    // Each other lens is offered only if it has something to split here
+    const others = Object.fromEntries(LENSES.filter(l => l.id !== s.rlens).map(l => [l.id, breakdown(d, L, side.path, m, l.id, side.drill)]))
+    return { w, side, d, m, bd, others, notes: placementNotes(d, L, side.path, m), f: factor(c, side.year, scale) }
   })
   const ready = figures.every(Boolean) && s.mode !== 'trend'
   const figs = figures.filter(Boolean) as NonNullable<(typeof figures)[number]>[]
@@ -120,11 +146,18 @@ export default function App() {
   // The range of the bars; the chart adds room for the amounts, in pixels, once it knows its width
   const domain: [number, number] = [lo, hi]
 
-  const otherLens: Lens = s.rlens === 'inputs' ? 'structure' : 'inputs'
-  const otherOk = figs.some(x => x.other.level !== null)
-  const otherReason = figs.find(x => x.other.level === null)?.other.reason
+  // A lens on the right is turned off when it splits nothing in any panel shown
+  const offLenses = LENSES.filter(l => l.id !== s.rlens && figs.length > 0 && figs.every(x => x.others[l.id]?.level === null)).map(l => l.id)
+  const offReasons = Object.fromEntries(offLenses.map(id => [id, figs.find(x => x.others[id])?.others[id].reason ?? '']))
 
-  const selectionName = (side: Side) => pathName(s.lens, side.path)
+  const selectionName = (side: Side) => pathName(L, side.path, fname)
+  // Lenses that look programs up, and filters, are our groupings: the citation and downloads say which version
+  const usesGroupings = !!s.filter || !!LENS_INFO[L]?.lookups || !!LENS_INFO[s.rlens]?.lookups
+  const groupings = usesGroupings ? groupingsAsOf(c) : ''
+  const fileBase = (side: Side, extra: string[] = []) => {
+    const slug = [pathName(L, side.path), ...extra].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
+    return `budgetpedia-toronto-${side.year}${filterSlug(s.filter)}${side.path.length || extra.length ? '-' + slug : ''}`
+  }
   const citeText = (w: Which) => {
     const x = figs.find(f => f.w === w)
     if (!x) return ''
@@ -133,7 +166,7 @@ export default function App() {
     const when = new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
     return `Budgetpedia Toronto, pro forma normalized statement of the City of Toronto's ${x.side.year} approved operating budget, revision ${rev}. ` +
       `${MEASURE_NAMES[x.m]}, ${selectionName(x.side)}${trail ? ' › ' + trail : ''}: ${money(x.bd.total * x.f, unitFor(x.bd.total * x.f))}, ${scaleWords(c, scale)}. ` +
-      `Statement base: ${c.statement_base}. ${location.href} (retrieved ${when}).`
+      `Statement base: ${c.statement_base}.${groupings ? ` ${groupings}.` : ''} ${location.href} (retrieved ${when}).`
   }
   document.title = `${selectionName(s.a)} · Dashboard · Budgetpedia Toronto`
 
@@ -148,6 +181,8 @@ export default function App() {
       selection={selectionName(x.side)} measureName={MEASURE_NAMES[x.m]} scaleText={scaleWords(c, scale)}
       trail={x.side.drill} onTrail={n => actions.trail(x.w, n)}
       bd={x.bd} factor={x.f} unit={unit} chart={s.chart} domain={domain}
+      notes={x.notes} groupings={groupings}
+      fileName={`${fileBase(x.side, x.side.drill.map(st => st.value))}-table.csv`}
       onDrill={st => actions.drill(x.w, st)}
       onRows={() => setDialog({ kind: 'rows', side: x.w })}
       onCite={() => setDialog({ kind: 'cite', side: x.w })}
@@ -171,6 +206,7 @@ export default function App() {
     metrics = (
       <Metrics
         a={side(A)} b={side(B)} unit={unit} hint={hint}
+        shareName={fname ? `Share of all ${fname.charAt(0).toLowerCase()}${fname.slice(1)}` : undefined}
         level={A.bd.level && A.bd.level === B.bd.level ? A.bd.level : null}
         levelName={A.bd.level && A.bd.level === B.bd.level ? LEVEL_NAMES[A.bd.level] ?? null : null}
         measureName={MEASURE_NAMES[A.m]}
@@ -179,6 +215,7 @@ export default function App() {
   }
 
   const dlg = dialog && figs.find(f => f.w === dialog.side)
+  const fv = filterValue(c, s.filter)
 
   return (
     <div className="app">
@@ -187,7 +224,7 @@ export default function App() {
         <Seg label="View" value={s.mode} onChange={actions.mode} options={[['single', 'One panel'], ['compare', 'Compare A and B'], ['trend', 'Trend']]} />
         <label className="ctl">
           <span>Measure</span>
-          <select value={s.measure} disabled={leftMeasure || s.mode === 'trend'} title={s.mode === 'trend' ? 'Trends show the lines of the statement' : leftMeasure ? 'Set by the type selected on the left' : undefined}
+          <select value={s.measure} disabled={leftMeasure || trendFixed} title={trendFixed ? 'Trends show the lines of the statement' : leftMeasure ? 'Set by the type selected on the left' : undefined}
             onChange={e => go({ ...s, measure: e.target.value as Measure })}>
             {(Object.keys(MEASURE_NAMES) as Measure[]).map(m => <option key={m} value={m}>{MEASURE_NAMES[m]}</option>)}
           </select>
@@ -198,33 +235,55 @@ export default function App() {
           <input type="checkbox" checked={s.per100k} onChange={e => go({ ...s, per100k: e.target.checked })} />
           <span>Per 100,000 people</span>
         </label>
+        <label className="ctl">
+          <span>Programs</span>
+          <select value={s.filter} onChange={e => actions.filter(e.target.value)}>
+            <option value="">All</option>
+            {c.lensFile.filters.map(f => (
+              <optgroup key={f.id} label={f.name}>
+                {f.values.map(v => <option key={v.value} value={`${f.id}:${v.value}`}>{v.label}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
         <Seg label="Show" value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', 'Table'], ['chart', 'Chart']]} />
       </div>
 
       <div className="work" style={{ gridTemplateColumns: `${layout.left}px 8px minmax(0, 1fr)` }}>
         <aside className="left">
           <div className="lhead">
-            <Seg label="Select by" value={s.lens} onChange={actions.lens} options={[['structure', 'Program'], ['inputs', 'Inputs']]} />
+            <Seg label="Select by" value={s.lens} onChange={actions.lens} options={LENSES.map(l => [l.id, l.label])} />
+            {s.mode === 'trend' && LENS_INFO[s.lens]?.restated && (
+              <Seg label="Years" value={s.restate ? 'restated' : 'published'} onChange={v => actions.restate(v === 'restated')}
+                options={[['published', 'As published'], ['restated', `In the ${LENS_INFO[s.lens].def.restated!.year} structure`]]} />
+            )}
             {s.mode === 'compare' && <p className="for">Selecting for panel <strong>{active.toUpperCase()}</strong>. Click a panel to select for it.</p>}
           </div>
           {leftData
-            ? <Outliner key={s.lens} d={leftData} lens={s.lens} measure={s.measure} selected={sideOf(active).path} factor={factor(c, leftData.year, scale)} onSelect={actions.select} />
+            ? <Outliner key={`${L}|${s.filter}`} d={leftData} lens={L} measure={s.measure} selected={sideOf(active).path} factor={factor(c, leftData.year, scale)}
+                rootName={fname || 'City of Toronto'} onSelect={actions.select} />
             : <p className="loading">Loading {sideOf(active).year}…</p>}
         </aside>
         <Splitter label="Resize the selection" value={layout.left} min={240} max={640} dflt={LAYOUT_DEFAULT.left}
           onChange={v => setLayout({ left: v })} measure={(x, r) => x - r.left} />
         <main className="right">
+          {fv && (
+            <div className="fnote">
+              <p><strong>{fname}.</strong> {fv.value.note}</p>
+              <details><summary>Sources</summary><p className="small">{fv.value.source}</p></details>
+            </div>
+          )}
           {s.mode === 'trend' && (
-            <Trend c={c} path={s.lens === 'inputs' ? s.a.path : []} scale={scale} chart={s.chart}
-              onInputs={s.lens === 'structure' && s.a.path.length > 0 ? () => actions.lens('inputs') : undefined} />
+            <Trend c={c} lens={L} path={s.a.path} measure={s.measure} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
+              onLens={actions.lens} />
           )}
           {s.mode !== 'trend' && (
             <>
               <div className="rhead">
                 <Seg label="Break down by" value={s.rlens} onChange={actions.rlens}
-                  options={[['structure', 'Program'], ['inputs', 'Inputs']]}
-                  disabled={otherOk ? [] : [otherLens]} reasons={{ [otherLens]: otherReason ?? '' }} />
-                {!otherOk && <span className="soft small">{cap(LENS_SHORT[otherLens])}: {otherReason}</span>}
+                  options={LENSES.map(l => [l.id, l.label])}
+                  disabled={offLenses} reasons={offReasons} />
+                {offLenses.map(id => <span key={id} className="soft small">{LENS_INFO[id].label}: {offReasons[id]}</span>)}
               </div>
               {!ready && <p className="loading">Loading…</p>}
               {ready && s.mode === 'single' && panelFor(figs[0])}
@@ -256,20 +315,20 @@ export default function App() {
               )
             })}
             {(s.real || s.per100k) && <ul>{c.estimates.map(e => <li key={e}>{e}</li>)}</ul>}
+            {groupings && <p className="soft">{groupings}: the Organization lens and the filters are our groupings, from the mapping files, and can change.</p>}
           </footer>
         </main>
       </div>
 
       {dlg && dialog?.kind === 'rows' && (
         <RowsDialog d={dlg.d} s={dlg.bd.rows} onClose={() => setDialog(null)}
-          name={[selectionName(dlg.side), ...dlg.side.drill.map(st => display(st.col, st.value))].join(' › ') + `, ${MEASURE_NAMES[dlg.m].toLowerCase()}`} />
+          name={[selectionName(dlg.side), ...dlg.side.drill.map(st => display(st.col, st.value))].join(' › ') + `, ${MEASURE_NAMES[dlg.m].toLowerCase()}`}
+          fileName={`${fileBase(dlg.side, dlg.side.drill.map(st => st.value))}-rows.csv`} />
       )}
       {dlg && dialog?.kind === 'cite' && <CiteDialog text={citeText(dialog.side)} onClose={() => setDialog(null)} />}
     </div>
   )
 }
-
-const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1)
 
 function Header() {
   const home = import.meta.env.DEV ? 'http://127.0.0.1:5183/' : '/'

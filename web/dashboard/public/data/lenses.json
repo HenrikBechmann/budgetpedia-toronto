@@ -1,0 +1,3171 @@
+{
+ "groupings_as_of": {
+  "date": "2026-12-22",
+  "complete": true,
+  "files": {
+   "codes.programs.csv": "2026-12-21",
+   "filters.csv": "2026-12-21",
+   "lens-levels.csv": "2026-12-22",
+   "lens-notes.csv": "2026-12-21",
+   "lenses.csv": "2026-12-22",
+   "program-filters.csv": "2026-12-21",
+   "program-organization.csv": "2026-12-21",
+   "program-scope-changes.csv": "2026-12-21"
+  }
+ },
+ "lenses": [
+  {
+   "id": "structure",
+   "label": "Program",
+   "levels": [
+    {
+     "column": "program",
+     "name": "program",
+     "lookup": false
+    },
+    {
+     "column": "service",
+     "name": "service",
+     "lookup": false
+    },
+    {
+     "column": "activity",
+     "name": "activity",
+     "lookup": false
+    },
+    {
+     "column": "commitment_item",
+     "name": "commitment item",
+     "lookup": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "inputs",
+   "label": "Inputs",
+   "levels": [
+    {
+     "column": "type",
+     "name": "type",
+     "lookup": false
+    },
+    {
+     "column": "line",
+     "name": "statement line",
+     "lookup": false
+    },
+    {
+     "column": "category",
+     "name": "City's category",
+     "lookup": false
+    },
+    {
+     "column": "sub_category",
+     "name": "sub-category",
+     "lookup": false
+    },
+    {
+     "column": "commitment_item",
+     "name": "commitment item",
+     "lookup": false
+    }
+   ],
+   "notes": []
+  },
+  {
+   "id": "organization",
+   "label": "Organization",
+   "levels": [
+    {
+     "column": "org_group",
+     "name": "group",
+     "lookup": true
+    },
+    {
+     "column": "org_area",
+     "name": "area",
+     "lookup": true
+    },
+    {
+     "column": "org_agency",
+     "name": "agency",
+     "lookup": true
+    },
+    {
+     "column": "program",
+     "name": "program",
+     "lookup": false
+    },
+    {
+     "column": "service",
+     "name": "service",
+     "lookup": false
+    },
+    {
+     "column": "activity",
+     "name": "activity",
+     "lookup": false
+    },
+    {
+     "column": "commitment_item",
+     "name": "commitment item",
+     "lookup": false
+    }
+   ],
+   "notes": [
+    {
+     "id": "mayors-powers",
+     "text": "Who decides the City's structure. Since 2022, Part VI.1 of the City of Toronto Act, 2006 gives the mayor the power to appoint the City Manager, to hire and dismiss the heads of divisions, and to set the organizational structure. From February 2023 to November 2026 most of these powers were delegated: the City Manager's appointment to Council, and most division heads and the structure to the City Manager (Mayoral Decision 6-2023). On November 20, 2026, the mayor took back the appointment of the City Manager, the hiring of division heads who report to the City Manager or a Deputy City Manager, and the main decisions on structure (Mayoral Decision 5-2027). The same day, the mayor reorganized the Deputy City Manager areas, effective November 27 (Mayoral Decision 7-2027). The groups here follow each year's budget book, so the new areas will first appear with the 2027 budget.",
+     "source": "City of Toronto Act, 2006, Part VI.1 (https://www.ontario.ca/laws/statute/06c11); the City's factsheet on the mayor's powers, October 2026 (https://www.toronto.ca/wp-content/uploads/2026/10/8ec9-Special-Powers-and-Duties-of-the-Mayor-Factsheetupdates-Sept-23.pdf); Mayoral Decision 6-2023 (https://www.toronto.ca/legdocs/mayoraldecisions/2023/mayor0006.pdf); Mayoral Decisions 5-2027 and 7-2027, listed at https://www.toronto.ca/city-government/council/council-committee-meetings/mayoral-decisions/",
+     "lens": true,
+     "codes": [
+      "P10"
+     ]
+    }
+   ],
+   "lookup": {
+    "2021": {
+     "P00": [
+      "Not a program",
+      "",
+      ""
+     ],
+     "P01": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P02": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P03": [
+      "Agencies",
+      "Other agencies",
+      "Arena Boards of Management"
+     ],
+     "P04": [
+      "Agencies",
+      "Other agencies",
+      "Association of Community Centres"
+     ],
+     "P05": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P06": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P07": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P08": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P09": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P10": [
+      "City operations",
+      "City Manager",
+      ""
+     ],
+     "P11": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P12": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P14": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P15": [
+      "Agencies",
+      "Other agencies",
+      "CreateTO"
+     ],
+     "P17": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P18": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P19": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P20": [
+      "Agencies",
+      "Other agencies",
+      "Exhibition Place"
+     ],
+     "P21": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P22": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P23": [
+      "Agencies",
+      "Other agencies",
+      "Heritage Toronto"
+     ],
+     "P24": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P25": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P26": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P27": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P28": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P29": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P30": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P31": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P32": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P33": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P34": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P35": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P36": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P37": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P38": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P39": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P40": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P41": [
+      "Agencies",
+      "Other agencies",
+      "Sankofa Square"
+     ],
+     "P42": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P43": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P44": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P45": [
+      "Agencies",
+      "Other agencies",
+      "TO Live"
+     ],
+     "P46": [
+      "Agencies",
+      "Other agencies",
+      "Toronto and Region Conservation Authority"
+     ],
+     "P47": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Atmospheric Fund"
+     ],
+     "P48": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P49": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P50": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P51": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Parking Authority"
+     ],
+     "P52": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P53": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P54": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Health"
+     ],
+     "P55": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Library"
+     ],
+     "P56": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P57": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P58": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P59": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Zoo"
+     ],
+     "P60": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P61": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ]
+    },
+    "2019": {
+     "P01": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P02": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P03": [
+      "Agencies",
+      "Other agencies",
+      "Arena Boards of Management"
+     ],
+     "P04": [
+      "Agencies",
+      "Other agencies",
+      "Association of Community Centres"
+     ],
+     "P05": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P06": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P07": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P08": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P09": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P10": [
+      "City operations",
+      "City Manager",
+      ""
+     ],
+     "P11": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P13": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P14": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P15": [
+      "Agencies",
+      "Other agencies",
+      "CreateTO"
+     ],
+     "P17": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P18": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P20": [
+      "Agencies",
+      "Other agencies",
+      "Exhibition Place"
+     ],
+     "P21": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P22": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P23": [
+      "Agencies",
+      "Other agencies",
+      "Heritage Toronto"
+     ],
+     "P24": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P25": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P26": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P27": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P28": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P29": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P30": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P31": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P32": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P34": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P36": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P37": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P38": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P39": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P40": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P41": [
+      "Agencies",
+      "Other agencies",
+      "Sankofa Square"
+     ],
+     "P42": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P43": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P44": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P45": [
+      "Agencies",
+      "Other agencies",
+      "TO Live"
+     ],
+     "P46": [
+      "Agencies",
+      "Other agencies",
+      "Toronto and Region Conservation Authority"
+     ],
+     "P48": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P49": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P50": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P51": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Parking Authority"
+     ],
+     "P52": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P53": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P54": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Health"
+     ],
+     "P55": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Library"
+     ],
+     "P56": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P57": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P58": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P59": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Zoo"
+     ],
+     "P61": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ]
+    },
+    "2020": {
+     "P01": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P02": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P03": [
+      "Agencies",
+      "Other agencies",
+      "Arena Boards of Management"
+     ],
+     "P04": [
+      "Agencies",
+      "Other agencies",
+      "Association of Community Centres"
+     ],
+     "P05": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P06": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P07": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P08": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P09": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P10": [
+      "City operations",
+      "City Manager",
+      ""
+     ],
+     "P11": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P12": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P14": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P15": [
+      "Agencies",
+      "Other agencies",
+      "CreateTO"
+     ],
+     "P17": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P18": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P19": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P20": [
+      "Agencies",
+      "Other agencies",
+      "Exhibition Place"
+     ],
+     "P21": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P22": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P23": [
+      "Agencies",
+      "Other agencies",
+      "Heritage Toronto"
+     ],
+     "P24": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P25": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P26": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P27": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P28": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P29": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P30": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P31": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P32": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P33": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P34": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P36": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P37": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P38": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P39": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P40": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P41": [
+      "Agencies",
+      "Other agencies",
+      "Sankofa Square"
+     ],
+     "P42": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P43": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P44": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P45": [
+      "Agencies",
+      "Other agencies",
+      "TO Live"
+     ],
+     "P46": [
+      "Agencies",
+      "Other agencies",
+      "Toronto and Region Conservation Authority"
+     ],
+     "P47": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Atmospheric Fund"
+     ],
+     "P48": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P49": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P50": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P51": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Parking Authority"
+     ],
+     "P52": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P53": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P54": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Health"
+     ],
+     "P55": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Library"
+     ],
+     "P56": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P57": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P58": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P59": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Zoo"
+     ],
+     "P60": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P61": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ]
+    },
+    "2022": {
+     "P01": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P02": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P03": [
+      "Agencies",
+      "Other agencies",
+      "Arena Boards of Management"
+     ],
+     "P04": [
+      "Agencies",
+      "Other agencies",
+      "Association of Community Centres"
+     ],
+     "P05": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P06": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P07": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P08": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P09": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P10": [
+      "City operations",
+      "City Manager",
+      ""
+     ],
+     "P11": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P12": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P14": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P15": [
+      "Agencies",
+      "Other agencies",
+      "CreateTO"
+     ],
+     "P17": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P18": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P19": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P20": [
+      "Agencies",
+      "Other agencies",
+      "Exhibition Place"
+     ],
+     "P21": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P22": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P23": [
+      "Agencies",
+      "Other agencies",
+      "Heritage Toronto"
+     ],
+     "P24": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P25": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P26": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P27": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P28": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P29": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P30": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P31": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P32": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P33": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P34": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P35": [
+      "City operations",
+      "Internal Corporate Services",
+      ""
+     ],
+     "P36": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P37": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P38": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P39": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P40": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P41": [
+      "Agencies",
+      "Other agencies",
+      "Sankofa Square"
+     ],
+     "P42": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P43": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P44": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P45": [
+      "Agencies",
+      "Other agencies",
+      "TO Live"
+     ],
+     "P46": [
+      "Agencies",
+      "Other agencies",
+      "Toronto and Region Conservation Authority"
+     ],
+     "P47": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Atmospheric Fund"
+     ],
+     "P48": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P49": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P50": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P51": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Parking Authority"
+     ],
+     "P52": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P53": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P54": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Health"
+     ],
+     "P55": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Library"
+     ],
+     "P56": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P57": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P58": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P59": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Zoo"
+     ],
+     "P60": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P61": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ]
+    },
+    "2023": {
+     "P01": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P02": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P03": [
+      "Agencies",
+      "Other agencies",
+      "Arena Boards of Management"
+     ],
+     "P04": [
+      "Agencies",
+      "Other agencies",
+      "Association of Community Centres"
+     ],
+     "P05": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P06": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P07": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P08": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P09": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P10": [
+      "City operations",
+      "City Manager",
+      ""
+     ],
+     "P11": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P12": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P14": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P15": [
+      "Agencies",
+      "Other agencies",
+      "CreateTO"
+     ],
+     "P17": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P18": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P19": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P20": [
+      "Agencies",
+      "Other agencies",
+      "Exhibition Place"
+     ],
+     "P21": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P22": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P23": [
+      "Agencies",
+      "Other agencies",
+      "Heritage Toronto"
+     ],
+     "P24": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P25": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P26": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P27": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P28": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P29": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P30": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P31": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P32": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P33": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P34": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P35": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P36": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P37": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P38": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P39": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P40": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P41": [
+      "Agencies",
+      "Other agencies",
+      "Sankofa Square"
+     ],
+     "P42": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P43": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P44": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P45": [
+      "Agencies",
+      "Other agencies",
+      "TO Live"
+     ],
+     "P46": [
+      "Agencies",
+      "Other agencies",
+      "Toronto and Region Conservation Authority"
+     ],
+     "P47": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Atmospheric Fund"
+     ],
+     "P48": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P49": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P50": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P51": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Parking Authority"
+     ],
+     "P52": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P53": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P54": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Health"
+     ],
+     "P55": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Library"
+     ],
+     "P56": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P57": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P58": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P59": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Zoo"
+     ],
+     "P60": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ],
+     "P61": [
+      "City operations",
+      "Infrastructure and Development Services",
+      ""
+     ]
+    },
+    "2024": {
+     "P01": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P02": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P03": [
+      "Agencies",
+      "Other agencies",
+      "Arena Boards of Management"
+     ],
+     "P04": [
+      "Agencies",
+      "Other agencies",
+      "Association of Community Centres"
+     ],
+     "P05": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P06": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P07": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P08": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P09": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P10": [
+      "City operations",
+      "City Manager",
+      ""
+     ],
+     "P11": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P12": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P14": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P15": [
+      "Agencies",
+      "Other agencies",
+      "CreateTO"
+     ],
+     "P17": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P18": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P19": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P20": [
+      "Agencies",
+      "Other agencies",
+      "Exhibition Place"
+     ],
+     "P21": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P22": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P23": [
+      "Agencies",
+      "Other agencies",
+      "Heritage Toronto"
+     ],
+     "P24": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P25": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P26": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P27": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P28": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P29": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P30": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P31": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P32": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P33": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P34": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P35": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P36": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P37": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P38": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P39": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P40": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P41": [
+      "Agencies",
+      "Other agencies",
+      "Sankofa Square"
+     ],
+     "P42": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P43": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P44": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P45": [
+      "Agencies",
+      "Other agencies",
+      "TO Live"
+     ],
+     "P46": [
+      "Agencies",
+      "Other agencies",
+      "Toronto and Region Conservation Authority"
+     ],
+     "P47": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Atmospheric Fund"
+     ],
+     "P48": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P49": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P50": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P51": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Parking Authority"
+     ],
+     "P52": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P53": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P54": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Health"
+     ],
+     "P55": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Library"
+     ],
+     "P56": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P57": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P58": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P59": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Zoo"
+     ],
+     "P60": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P61": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ]
+    },
+    "2025": {
+     "P01": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P02": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P03": [
+      "Agencies",
+      "Other agencies",
+      "Arena Boards of Management"
+     ],
+     "P04": [
+      "Agencies",
+      "Other agencies",
+      "Association of Community Centres"
+     ],
+     "P05": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P06": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P07": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P08": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P09": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P10": [
+      "City operations",
+      "City Manager",
+      ""
+     ],
+     "P11": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P12": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P14": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P15": [
+      "Agencies",
+      "Other agencies",
+      "CreateTO"
+     ],
+     "P16": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P17": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P18": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P19": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P20": [
+      "Agencies",
+      "Other agencies",
+      "Exhibition Place"
+     ],
+     "P21": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P22": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P23": [
+      "Agencies",
+      "Other agencies",
+      "Heritage Toronto"
+     ],
+     "P24": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P25": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P26": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P27": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P28": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P29": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P30": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P31": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P32": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P33": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P34": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P35": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P36": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P37": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P38": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P39": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P40": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P41": [
+      "Agencies",
+      "Other agencies",
+      "Sankofa Square"
+     ],
+     "P42": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P43": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P44": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P45": [
+      "Agencies",
+      "Other agencies",
+      "TO Live"
+     ],
+     "P46": [
+      "Agencies",
+      "Other agencies",
+      "Toronto and Region Conservation Authority"
+     ],
+     "P47": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Atmospheric Fund"
+     ],
+     "P48": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P49": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P50": [
+      "City operations",
+      "Community and Social Services",
+      ""
+     ],
+     "P51": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Parking Authority"
+     ],
+     "P52": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P53": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P54": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Health"
+     ],
+     "P55": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Library"
+     ],
+     "P56": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P57": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P58": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P59": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Zoo"
+     ],
+     "P60": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P61": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ]
+    },
+    "2026": {
+     "P01": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P02": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P03": [
+      "Agencies",
+      "Other agencies",
+      "Arena Boards of Management"
+     ],
+     "P04": [
+      "Agencies",
+      "Other agencies",
+      "Association of Community Centres"
+     ],
+     "P05": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P06": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P07": [
+      "City operations",
+      "Community Development and Social Services",
+      ""
+     ],
+     "P08": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P09": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P10": [
+      "City operations",
+      "City Manager",
+      ""
+     ],
+     "P11": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P12": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P14": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P15": [
+      "Agencies",
+      "Other agencies",
+      "CreateTO"
+     ],
+     "P16": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P17": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P18": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P19": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P20": [
+      "Agencies",
+      "Other agencies",
+      "Exhibition Place"
+     ],
+     "P21": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P22": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P23": [
+      "Agencies",
+      "Other agencies",
+      "Heritage Toronto"
+     ],
+     "P24": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P25": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P26": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P27": [
+      "City operations",
+      "Community Development and Social Services",
+      ""
+     ],
+     "P28": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P29": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P30": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P31": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P32": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P33": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P34": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P35": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P36": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P37": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P38": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P39": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P40": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P41": [
+      "Agencies",
+      "Other agencies",
+      "Sankofa Square"
+     ],
+     "P42": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P43": [
+      "City operations",
+      "Community Development and Social Services",
+      ""
+     ],
+     "P44": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P45": [
+      "Agencies",
+      "Other agencies",
+      "TO Live"
+     ],
+     "P46": [
+      "Agencies",
+      "Other agencies",
+      "Toronto and Region Conservation Authority"
+     ],
+     "P47": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Atmospheric Fund"
+     ],
+     "P48": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P49": [
+      "City operations",
+      "Community Development and Social Services",
+      ""
+     ],
+     "P50": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P51": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Parking Authority"
+     ],
+     "P52": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P53": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P54": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Health"
+     ],
+     "P55": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Library"
+     ],
+     "P56": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P57": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P58": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P59": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Zoo"
+     ],
+     "P60": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P61": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ]
+    }
+   },
+   "notes_by_code": {
+    "2021": {
+     "P00": "3,689 rows with no program and no amount (2021 filler rows).",
+     "P08": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P10": "Who appoints the City Manager has changed over the years: see the lens note on the mayor's powers.",
+     "P26": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P32": "The property tax levy. The summary tables show it below the corporate accounts, in the levy totals.",
+     "P44": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported.",
+     "P46": "A conservation authority under provincial law; the City calls it a partnered agency.",
+     "P47": "Not in the summary tables until 2024. Placed with the agencies.",
+     "P51": "The summary tables list it in a separate Non Levy Operation section. Kept with the agencies (Henrik, 2026-12-21): the 2020 budget book lists it among them (p. 36), and it pays the City a dividend. Rate-supported.",
+     "P54": "Asterisk: the City's chart shows Public Health under a Deputy City Manager, with a note that the Medical Officer of Health reports to the Board of Health. The summary tables list it under Agencies.",
+     "P58": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported."
+    },
+    "2023": {
+     "P03": "The summary tables list it under Corporate Accounts from 2023 (under Agencies to 2022). Kept with the agencies (Henrik, 2026-12-21).",
+     "P04": "The summary tables list it under Corporate Accounts from 2023 (under Agencies to 2022). Kept with the agencies (Henrik, 2026-12-21).",
+     "P08": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P10": "Who appoints the City Manager has changed over the years: see the lens note on the mayor's powers.",
+     "P26": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P32": "The property tax levy. The summary tables show it below the corporate accounts, in the levy totals.",
+     "P44": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported.",
+     "P46": "A conservation authority under provincial law; the City calls it a partnered agency.",
+     "P47": "Not in the summary tables until 2024. Placed with the agencies.",
+     "P51": "The summary tables list it in a separate Non Levy Operation section. Kept with the agencies (Henrik, 2026-12-21): the 2020 budget book lists it among them (p. 36), and it pays the City a dividend. Rate-supported.",
+     "P54": "Asterisk: the City's chart shows Public Health under a Deputy City Manager, with a note that the Medical Officer of Health reports to the Board of Health. The summary tables list it under Agencies.",
+     "P58": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported."
+    },
+    "2024": {
+     "P03": "The summary tables list it under Corporate Accounts from 2023 (under Agencies to 2022). Kept with the agencies (Henrik, 2026-12-21).",
+     "P04": "The summary tables list it under Corporate Accounts from 2023 (under Agencies to 2022). Kept with the agencies (Henrik, 2026-12-21).",
+     "P08": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P10": "Who appoints the City Manager has changed over the years: see the lens note on the mayor's powers.",
+     "P26": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P32": "The property tax levy. The summary tables show it below the corporate accounts, in the levy totals.",
+     "P44": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported.",
+     "P46": "A conservation authority under provincial law; the City calls it a partnered agency.",
+     "P51": "The summary tables list it in a separate Non Levy Operation section. Kept with the agencies (Henrik, 2026-12-21): the 2020 budget book lists it among them (p. 36), and it pays the City a dividend. Rate-supported.",
+     "P54": "Asterisk: the City's chart shows Public Health under a Deputy City Manager, with a note that the Medical Officer of Health reports to the Board of Health. The summary tables list it under Agencies.",
+     "P58": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported."
+    },
+    "2025": {
+     "P03": "The summary tables list it under Corporate Accounts from 2023 (under Agencies to 2022). Kept with the agencies (Henrik, 2026-12-21).",
+     "P04": "The summary tables list it under Corporate Accounts from 2023 (under Agencies to 2022). Kept with the agencies (Henrik, 2026-12-21).",
+     "P08": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P10": "Who appoints the City Manager has changed over the years: see the lens note on the mayor's powers.",
+     "P26": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P32": "The property tax levy. The summary tables show it below the corporate accounts, in the levy totals.",
+     "P44": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported.",
+     "P46": "A conservation authority under provincial law; the City calls it a partnered agency.",
+     "P51": "The summary tables list it in a separate Non Levy Operation section. Kept with the agencies (Henrik, 2026-12-21): the 2020 budget book lists it among them (p. 36), and it pays the City a dividend. Rate-supported.",
+     "P54": "Asterisk: the City's chart shows Public Health under a Deputy City Manager, with a note that the Medical Officer of Health reports to the Board of Health. The summary tables list it under Agencies.",
+     "P58": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported."
+    },
+    "2026": {
+     "P03": "The summary tables list it under Corporate Accounts from 2023 (under Agencies to 2022). Kept with the agencies (Henrik, 2026-12-21).",
+     "P04": "The summary tables list it under Corporate Accounts from 2023 (under Agencies to 2022). Kept with the agencies (Henrik, 2026-12-21).",
+     "P08": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P10": "Who appoints the City Manager has changed over the years: see the lens note on the mayor's powers.",
+     "P14": "Moved from Community and Social Services to Other City Programs in 2026; the 2026 chart draws it under Legal Services.",
+     "P26": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P32": "The property tax levy. The summary tables show it below the corporate accounts, in the levy totals.",
+     "P44": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported.",
+     "P46": "A conservation authority under provincial law; the City calls it a partnered agency.",
+     "P51": "The summary tables list it in a separate Non Levy Operation section. Kept with the agencies (Henrik, 2026-12-21): the 2020 budget book lists it among them (p. 36), and it pays the City a dividend. Rate-supported.",
+     "P54": "Asterisk: the City's chart shows Public Health under a Deputy City Manager, with a note that the Medical Officer of Health reports to the Board of Health. The summary tables list it under Agencies.",
+     "P58": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported."
+    },
+    "2019": {
+     "P08": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P10": "Who appoints the City Manager has changed over the years: see the lens note on the mayor's powers.",
+     "P26": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P32": "The property tax levy. The summary tables show it below the corporate accounts, in the levy totals.",
+     "P44": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported.",
+     "P46": "A conservation authority under provincial law; the City calls it a partnered agency.",
+     "P51": "The summary tables list it in a separate Non Levy Operation section. Kept with the agencies (Henrik, 2026-12-21): the 2020 budget book lists it among them (p. 36), and it pays the City a dividend. Rate-supported.",
+     "P54": "Asterisk: the City's chart shows Public Health under a Deputy City Manager, with a note that the Medical Officer of Health reports to the Board of Health. The summary tables list it under Agencies.",
+     "P58": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported."
+    },
+    "2020": {
+     "P08": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P10": "Who appoints the City Manager has changed over the years: see the lens note on the mayor's powers.",
+     "P26": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P32": "The property tax levy. The summary tables show it below the corporate accounts, in the levy totals.",
+     "P44": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported.",
+     "P46": "A conservation authority under provincial law; the City calls it a partnered agency.",
+     "P47": "Not in the summary tables until 2024. Placed with the agencies.",
+     "P51": "The summary tables list it in a separate Non Levy Operation section. Kept with the agencies (Henrik, 2026-12-21): the 2020 budget book lists it among them (p. 36), and it pays the City a dividend. Rate-supported.",
+     "P54": "Asterisk: the City's chart shows Public Health under a Deputy City Manager, with a note that the Medical Officer of Health reports to the Board of Health. The summary tables list it under Agencies.",
+     "P58": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported."
+    },
+    "2022": {
+     "P08": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P10": "Who appoints the City Manager has changed over the years: see the lens note on the mayor's powers.",
+     "P26": "Reports to Council for statutory purposes and to the City Manager for administrative purposes (the chart's note).",
+     "P32": "The property tax levy. The summary tables show it below the corporate accounts, in the levy totals.",
+     "P44": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported.",
+     "P46": "A conservation authority under provincial law; the City calls it a partnered agency.",
+     "P47": "Not in the summary tables until 2024. Placed with the agencies.",
+     "P51": "The summary tables list it in a separate Non Levy Operation section. Kept with the agencies (Henrik, 2026-12-21): the 2020 budget book lists it among them (p. 36), and it pays the City a dividend. Rate-supported.",
+     "P54": "Asterisk: the City's chart shows Public Health under a Deputy City Manager, with a note that the Medical Officer of Health reports to the Board of Health. The summary tables list it under Agencies.",
+     "P58": "The summary tables list it in a separate Non Levy Operation section. Kept in its Deputy City Manager's area (Henrik, 2026-12-21). Rate-supported."
+    }
+   },
+   "ours": {
+    "2023": {
+     "P03": true,
+     "P04": true,
+     "P44": true,
+     "P47": true,
+     "P51": true,
+     "P58": true
+    },
+    "2024": {
+     "P03": true,
+     "P04": true,
+     "P44": true,
+     "P51": true,
+     "P58": true
+    },
+    "2025": {
+     "P03": true,
+     "P04": true,
+     "P44": true,
+     "P51": true,
+     "P58": true
+    },
+    "2026": {
+     "P03": true,
+     "P04": true,
+     "P44": true,
+     "P51": true,
+     "P58": true
+    },
+    "2019": {
+     "P44": true,
+     "P51": true,
+     "P58": true
+    },
+    "2020": {
+     "P44": true,
+     "P47": true,
+     "P51": true,
+     "P58": true
+    },
+    "2021": {
+     "P44": true,
+     "P47": true,
+     "P51": true,
+     "P58": true
+    },
+    "2022": {
+     "P44": true,
+     "P47": true,
+     "P51": true,
+     "P58": true
+    }
+   },
+   "restated": {
+    "year": 2026,
+    "id": "organization@2026",
+    "missing": "Not in the 2026 structure",
+    "lookup": {
+     "P01": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P02": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P03": [
+      "Agencies",
+      "Other agencies",
+      "Arena Boards of Management"
+     ],
+     "P04": [
+      "Agencies",
+      "Other agencies",
+      "Association of Community Centres"
+     ],
+     "P05": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P06": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P07": [
+      "City operations",
+      "Community Development and Social Services",
+      ""
+     ],
+     "P08": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P09": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P10": [
+      "City operations",
+      "City Manager",
+      ""
+     ],
+     "P11": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P12": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P14": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P15": [
+      "Agencies",
+      "Other agencies",
+      "CreateTO"
+     ],
+     "P16": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P17": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P18": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P19": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P20": [
+      "Agencies",
+      "Other agencies",
+      "Exhibition Place"
+     ],
+     "P21": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P22": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P23": [
+      "Agencies",
+      "Other agencies",
+      "Heritage Toronto"
+     ],
+     "P24": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P25": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P26": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P27": [
+      "City operations",
+      "Community Development and Social Services",
+      ""
+     ],
+     "P28": [
+      "City operations",
+      "Other City Programs",
+      ""
+     ],
+     "P29": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P30": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P31": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P32": [
+      "Corporate accounts",
+      "",
+      ""
+     ],
+     "P33": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P34": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P35": [
+      "City operations",
+      "Corporate Services",
+      ""
+     ],
+     "P36": [
+      "City operations",
+      "Finance and Treasury Services",
+      ""
+     ],
+     "P37": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P38": [
+      "City operations",
+      "Accountability Offices",
+      ""
+     ],
+     "P39": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P40": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P41": [
+      "Agencies",
+      "Other agencies",
+      "Sankofa Square"
+     ],
+     "P42": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P43": [
+      "City operations",
+      "Community Development and Social Services",
+      ""
+     ],
+     "P44": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P45": [
+      "Agencies",
+      "Other agencies",
+      "TO Live"
+     ],
+     "P46": [
+      "Agencies",
+      "Other agencies",
+      "Toronto and Region Conservation Authority"
+     ],
+     "P47": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Atmospheric Fund"
+     ],
+     "P48": [
+      "City operations",
+      "Development and Growth Services",
+      ""
+     ],
+     "P49": [
+      "City operations",
+      "Community Development and Social Services",
+      ""
+     ],
+     "P50": [
+      "City operations",
+      "Community and Emergency Services",
+      ""
+     ],
+     "P51": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Parking Authority"
+     ],
+     "P52": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P53": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Police"
+     ],
+     "P54": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Health"
+     ],
+     "P55": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Public Library"
+     ],
+     "P56": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P57": [
+      "Agencies",
+      "Large agencies",
+      "Toronto Transit Commission"
+     ],
+     "P58": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P59": [
+      "Agencies",
+      "Other agencies",
+      "Toronto Zoo"
+     ],
+     "P60": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ],
+     "P61": [
+      "City operations",
+      "Infrastructure Services",
+      ""
+     ]
+    },
+    "program": {
+     "P01": "Customer Experience",
+     "P02": "Housing Secretariat",
+     "P03": "Arena Boards of Management",
+     "P04": "Association of Community Centres",
+     "P05": "Auditor General's Office",
+     "P06": "Capital & Corporate Financing",
+     "P07": "Children's Services",
+     "P08": "City Clerk's Office",
+     "P09": "City Council",
+     "P10": "City Manager Services",
+     "P11": "City Planning",
+     "P12": "Corporate Real Estate Management",
+     "P14": "Court Services",
+     "P15": "CreateTO",
+     "P16": "Development Review",
+     "P17": "Economic Development and Culture",
+     "P18": "Engineering and Construction Services",
+     "P19": "Environment, Climate and Forestry",
+     "P20": "Exhibition Place",
+     "P21": "Toronto Fire Services",
+     "P22": "Fleet Services",
+     "P23": "Heritage Toronto",
+     "P24": "Technology Services",
+     "P25": "Office of the Integrity Commissioner",
+     "P26": "Legal Services",
+     "P27": "Seniors Services and Long-Term Care",
+     "P28": "Mayor's Office",
+     "P29": "Municipal Licensing and Standards",
+     "P30": "Non-Program Expenditures",
+     "P31": "Non-Program Revenues",
+     "P32": "Non-Program Taxation Tax Levy",
+     "P33": "Toronto Emergency Management",
+     "P34": "Office of the Chief Financial Officer and Treasurer",
+     "P35": "Toronto Cyber Security",
+     "P36": "Financial Operations and Control",
+     "P37": "Office of the Lobbyist Registrar",
+     "P38": "Office of the Ombudsman",
+     "P39": "Parks and Recreation",
+     "P40": "Policy, Planning, Finance and Admin",
+     "P41": "Sankofa Square",
+     "P42": "Toronto Shelter and Support Services",
+     "P43": "Social Development",
+     "P44": "Solid Waste Management Services",
+     "P45": "TO Live",
+     "P46": "Toronto and Region Conservation Authority",
+     "P47": "Toronto Atmospheric Fund",
+     "P48": "Toronto Building",
+     "P49": "Toronto Employment and Social Services",
+     "P50": "Toronto Paramedic Services",
+     "P51": "Toronto Parking Authority",
+     "P52": "Toronto Police Service",
+     "P53": "Toronto Police Service Board",
+     "P54": "Toronto Public Health",
+     "P55": "Toronto Public Library",
+     "P56": "Toronto Transit Commission - Conventional",
+     "P57": "Toronto Transit Commission - Wheel Trans",
+     "P58": "Toronto Water",
+     "P59": "Toronto Zoo",
+     "P60": "Transit Expansion",
+     "P61": "Transportation Services"
+    },
+    "gone": [
+     {
+      "code": "P00",
+      "names": [
+       "0"
+      ],
+      "years": [
+       2021
+      ]
+     },
+     {
+      "code": "P13",
+      "names": [
+       "Facilities, Real Estate, Environment & Energy"
+      ],
+      "years": [
+       2019
+      ]
+     }
+    ],
+    "moves": [
+     {
+      "year": 2020,
+      "service": "CPF-Financial Strategies, Analysis & Policy Development",
+      "from": "Office of the Chief Financial Officer and Treasurer",
+      "to": "Office of the Controller"
+     },
+     {
+      "year": 2020,
+      "service": "Environment & Energy",
+      "from": "Facilities, Real Estate, Environment and Energy",
+      "to": "Environment, Climate and Forestry"
+     },
+     {
+      "year": 2020,
+      "service": "Facilities Management",
+      "from": "Facilities, Real Estate, Environment and Energy",
+      "to": "Corporate Real Estate Management"
+     },
+     {
+      "year": 2020,
+      "service": "Real Estate",
+      "from": "Facilities, Real Estate, Environment and Energy",
+      "to": "Corporate Real Estate Management"
+     },
+     {
+      "year": 2022,
+      "service": "Homeless and Housing First Solutions",
+      "from": "Toronto Shelter and Support Services",
+      "to": "Housing Secretariat"
+     },
+     {
+      "year": 2022,
+      "service": "Social Housing System Management",
+      "from": "Toronto Shelter and Support Services",
+      "to": "Housing Secretariat"
+     },
+     {
+      "year": 2025,
+      "service": "DG Development Review",
+      "from": "Policy, Planning, Finance and Administration",
+      "to": "Development Review"
+     },
+     {
+      "year": 2025,
+      "service": "PMM-Materials Management Stores & Distribution",
+      "from": "Office of the Controller",
+      "to": "Office of the Chief Financial Officer and Treasurer"
+     },
+     {
+      "year": 2025,
+      "service": "PMM-Purchasing",
+      "from": "Office of the Controller",
+      "to": "Office of the Chief Financial Officer and Treasurer"
+     },
+     {
+      "year": 2026,
+      "service": "Facilities Management",
+      "from": "Corporate Real Estate Management",
+      "to": "Environment, Climate and Forestry"
+     },
+     {
+      "year": 2026,
+      "service": "Urban Forestry",
+      "from": "Parks and Recreation",
+      "to": "Environment, Climate and Forestry"
+     }
+    ]
+   }
+  }
+ ],
+ "filters": [
+  {
+   "id": "funding",
+   "name": "Funding",
+   "values": [
+    {
+     "value": "rate-supported",
+     "label": "Rate-supported",
+     "note": "The City's summary tables of net expenditures list Solid Waste Management Services, Toronto Parking Authority and Toronto Water in a separate section, \"Non Levy Operation\", apart from the programs that the property tax levy funds. The City also calls them rate supported: Council's 2019 items EX2.2 to EX2.4 are titled \"2019 Rate Supported Budgets\", and the 2024 budget book speaks of the \"Tax and Rate Supported Operating budget\" (p. 95). In the detailed budgets the three net to zero from 2019 to 2021. From 2022 their budgeted revenues exceed their expenses, by $1,003.4 million in 2022 and $1,179.0 million in 2026. The City's notes say that the net amounts of Solid Waste and Toronto Water are their capital contributions, and that the Parking Authority's provides a dividend to the City, with the rest funding its capital program (2026 budget book, p. 263).",
+     "source": "summary tables, NON LEVY OPERATION section, every year (organization-sources.csv); notes under the table: 2023.95f8-2023-City-of-Toronto-Budget-Summary.pdf p. 99, 2024.9569-2024-City-of-Toronto-Budget-Summary.pdf p. 105, 2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf p. 103, 2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf p. 263; 2024.9569-2024-City-of-Toronto-Budget-Summary.pdf p. 95; 2019 agenda items EX2.2, EX2.3, EX2.4 (data/budget agendas/)",
+     "default": false
+    },
+    {
+     "value": "tax-supported",
+     "label": "Tax-supported",
+     "note": "Every program not listed as rate-supported in program-filters.csv.",
+     "source": "summary tables, NON LEVY OPERATION section, every year (organization-sources.csv); notes under the table: 2023.95f8-2023-City-of-Toronto-Budget-Summary.pdf p. 99, 2024.9569-2024-City-of-Toronto-Budget-Summary.pdf p. 105, 2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf p. 103, 2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf p. 263; 2024.9569-2024-City-of-Toronto-Budget-Summary.pdf p. 95; 2019 agenda items EX2.2, EX2.3, EX2.4 (data/budget agendas/)",
+     "default": true
+    }
+   ],
+   "by_year": {
+    "2019": {
+     "P44": "rate-supported",
+     "P51": "rate-supported",
+     "P58": "rate-supported"
+    },
+    "2020": {
+     "P44": "rate-supported",
+     "P51": "rate-supported",
+     "P58": "rate-supported"
+    },
+    "2021": {
+     "P44": "rate-supported",
+     "P51": "rate-supported",
+     "P58": "rate-supported"
+    },
+    "2022": {
+     "P44": "rate-supported",
+     "P51": "rate-supported",
+     "P58": "rate-supported"
+    },
+    "2023": {
+     "P44": "rate-supported",
+     "P51": "rate-supported",
+     "P58": "rate-supported"
+    },
+    "2024": {
+     "P44": "rate-supported",
+     "P51": "rate-supported",
+     "P58": "rate-supported"
+    },
+    "2025": {
+     "P44": "rate-supported",
+     "P51": "rate-supported",
+     "P58": "rate-supported"
+    },
+    "2026": {
+     "P44": "rate-supported",
+     "P51": "rate-supported",
+     "P58": "rate-supported"
+    }
+   }
+  }
+ ]
+}

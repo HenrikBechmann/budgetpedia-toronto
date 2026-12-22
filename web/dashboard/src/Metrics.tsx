@@ -23,16 +23,17 @@ interface Props {
   levelName: string | null
   measureName: string
   hint?: string
+  shareName?: string    // "Share of the City's total", or of the filter's programs
 }
 
 const diffPct = (a: number, b: number) => (b === 0 ? null : (a - b) / Math.abs(b))
 
-export function Metrics({ a, b, unit, level, levelName, measureName, hint }: Props) {
+export function Metrics({ a, b, unit, level, levelName, measureName, hint, shareName = "Share of the City's total" }: Props) {
   const small = unitFor(Math.max(Math.abs(a.per100k), Math.abs(b.per100k)))
   const rows: { name: string; av: string; bv: string; dv: string; pv: string }[] = [
     { name: measureName, av: money(a.amount, unit), bv: money(b.amount, unit), dv: money(a.amount - b.amount, unit), pv: pct(diffPct(a.amount, b.amount)) },
     {
-      name: "Share of the City's total", av: pct(a.share), bv: pct(b.share),
+      name: shareName, av: pct(a.share), bv: pct(b.share),
       dv: a.share !== null && b.share !== null ? `${a.share - b.share < 0 ? '−' : ''}${Math.abs((a.share - b.share) * 100).toFixed(1)} points` : '–', pv: '',
     },
     { name: 'Per 100,000 people', av: money(a.per100k, small), bv: money(b.per100k, small), dv: money(a.per100k - b.per100k, small), pv: pct(diffPct(a.per100k, b.per100k)) },

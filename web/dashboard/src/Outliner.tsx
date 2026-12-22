@@ -3,7 +3,7 @@
 import { useMemo, useState } from 'react'
 import type { YearData } from './data'
 import type { Lens, Measure, Node } from './model'
-import { children, display, LEVELS, money } from './model'
+import { children, display, isTypeLens, LENS_INFO, LEVELS, money } from './model'
 
 const key = (p: string[]) => p.join('|')
 
@@ -13,10 +13,11 @@ interface Props {
   measure: Measure
   selected: string[]
   factor: number
+  rootName: string
   onSelect: (path: string[]) => void
 }
 
-export function Outliner({ d, lens, measure, selected, factor, onSelect }: Props) {
+export function Outliner({ d, lens, measure, selected, factor, rootName, onSelect }: Props) {
   const [open, setOpen] = useState<Set<string>>(new Set())
   const [closed, setClosed] = useState<Set<string>>(new Set())
   // A selected item's parents are open unless the user has closed them
@@ -39,7 +40,16 @@ export function Outliner({ d, lens, measure, selected, factor, onSelect }: Props
     return n
   }
   const top = kids([])
-  const total = top.reduce((a, n) => a + (lens === 'inputs' ? 0 : n.amount), 0)
+  const typeLens = isTypeLens(lens)
+  const total = top.reduce((a, n) => a + (typeLens ? 0 : n.amount), 0)
+  // A lens that looks programs up marks a placement that has a note with an asterisk; the note shows on hover
+  const info = LENS_INFO[lens], def = info?.def
+  const y = String(info?.restatedOf ? def?.restated?.year : d.year)
+  // The node that first reaches a program (its parent is above the program level) carries the mark
+  const mark = (n: Node, from: number) => {
+    const note = n.code && from <= info.lookups ? def?.notes_by_code?.[y]?.[n.code] : undefined
+    return note ? `${def?.ours?.[y]?.[n.code!] ? 'Our placement. ' : ''}${note}` : ''
+  }
 
   const name = (from: number, n: Node) => {
     const levels = LEVELS[lens]
@@ -50,15 +60,15 @@ export function Outliner({ d, lens, measure, selected, factor, onSelect }: Props
   const render = (nodes: Node[], from: number): React.ReactNode => (
     <ul role="group">
       {nodes.map(n => {
-        const k = key(n.path), on = key(selected) === k, opened = n.hasChildren && isOpen(n.path)
+        const k = key(n.path), on = key(selected) === k, opened = n.hasChildren && isOpen(n.path), note = mark(n, from)
         return (
           <li key={k} role="treeitem" aria-selected={on} aria-expanded={n.hasChildren ? opened : undefined}>
             <div className={'node' + (on ? ' on' : '')} style={{ paddingLeft: `${from * 0.9 + 0.25}rem` }}>
               {n.hasChildren
                 ? <button className="twist" aria-label={opened ? 'Close' : 'Open'} onClick={() => toggle(n.path)}>{opened ? '▾' : '▸'}</button>
                 : <span className="twist" />}
-              <button className="pick" onClick={() => onSelect(n.path)} title={name(from, n)}>
-                <span className="nm">{name(from, n)}</span>
+              <button className="pick" onClick={() => onSelect(n.path)} title={note ? `${name(from, n)}\n\n* ${note}` : name(from, n)}>
+                <span className="nm">{name(from, n)}{note && <sup className="mark" aria-label=" (see note)">*</sup>}</span>
                 <span className="amt">{money(n.amount * factor)}</span>
               </button>
             </div>
@@ -74,11 +84,12 @@ export function Outliner({ d, lens, measure, selected, factor, onSelect }: Props
       <div className={'node root' + (selected.length === 0 ? ' on' : '')}>
         <span className="twist" />
         <button className="pick" onClick={() => onSelect([])}>
-          <span className="nm">City of Toronto</span>
-          {lens === 'structure' && <span className="amt">{money(total * factor)}</span>}
+          <span className="nm">{rootName}</span>
+          {!typeLens && <span className="amt">{money(total * factor)}</span>}
         </button>
       </div>
       {render(top, 0)}
+      {def?.notes.filter(n => n.lens).map(n => <p key={n.id} className="lnote small">{n.text}</p>)}
     </div>
   )
 }

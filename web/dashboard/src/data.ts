@@ -4,10 +4,35 @@
 // The labels are shown as mappings/display-labels.csv says (a stray "z" taken off, for
 // example). The City's labels, as published, stay beside them for the rows and their sources.
 
-export type Col =
-  | 'source_file' | 'source_sheet' | 'program' | 'service' | 'activity' | 'category'
-  | 'sub_category' | 'commitment_item' | 'type' | 'line' | 'adj_category' | 'flag'
-  | 'row_kind' | 'entry_id'
+// The lenses and filters come from lenses.json, which the exporter builds from the mapping files.
+// Their columns are added here, from each row's program code: nothing about a lens's groups is in the code.
+
+/** A column: one of the row's own (program, category, ...), or one added from a lens or filter. */
+export type Col = string
+
+export interface LensLevel { column: Col; name: string; lookup: boolean }
+export interface LensNote { id: string; text: string; source: string; lens: boolean; codes: string[] }
+export interface Restated {
+  year: number; id: string; missing: string
+  lookup: Record<string, string[]>                 // code -> the lookup levels, in the last year
+  program: Record<string, string>                  // code -> the program's name in the last year
+  gone: { code: string; names: string[]; years: number[] }[]
+  moves: { year: number; service: string; from: string; to: string }[]
+}
+export interface LensDef {
+  id: string; label: string; levels: LensLevel[]; notes: LensNote[]
+  lookup?: Record<string, Record<string, string[]>>         // year -> code -> the lookup levels
+  notes_by_code?: Record<string, Record<string, string>>    // year -> code -> note on the placement
+  ours?: Record<string, Record<string, boolean>>            // year -> code -> placed by us, not by the City
+  restated?: Restated
+}
+export interface FilterValue { value: string; label: string; note: string; source: string; default: boolean }
+export interface FilterDef { id: string; name: string; values: FilterValue[]; by_year: Record<string, Record<string, string>> }
+export interface LensFile {
+  groupings_as_of: { date: string; complete: boolean; files: Record<string, string> }
+  lenses: LensDef[]
+  filters: FilterDef[]
+}
 
 export interface YearData {
   year: number
@@ -36,16 +61,18 @@ export interface Common {
   links: Record<string, { explanation: string; sheet: string; ods: string }>
   statements: Record<string, StatementLine[]>
   display: Partial<Record<Col, Record<string, string>>>  // published label -> label shown
+  lensFile: LensFile
 }
 
 const base = import.meta.env.BASE_URL + 'data/'
 
 let commonPromise: Promise<Common> | null = null
 export function loadCommon(): Promise<Common> {
-  commonPromise ??= fetch(base + 'common.json').then(r => {
+  const get = (f: string) => fetch(base + f).then(r => {
     if (!r.ok) throw new Error('Could not load the dashboard data')
     return r.json()
   })
+  commonPromise ??= Promise.all([get('common.json'), get('lenses.json')]).then(([c, l]) => ({ ...c, lensFile: l }))
   return commonPromise
 }
 
@@ -56,7 +83,7 @@ export function loadYear(year: number): Promise<YearData> {
     p = Promise.all([loadCommon(), fetch(`${base}year-${year}.json`).then(r => {
       if (!r.ok) throw new Error(`Could not load ${year}`)
       return r.json()
-    })]).then(([c, raw]) => decode(raw, c.display ?? {}))
+    })]).then(([c, raw]) => decode(raw, c))
     yearCache.set(year, p)
   }
   return p
@@ -64,7 +91,8 @@ export function loadYear(year: number): Promise<YearData> {
 
 interface RawYear { year: number; produced_on: string; columns: string[]; labels: Record<Col, string[]>; rows: number[][] }
 
-function decode(raw: RawYear, display: Common['display']): YearData {
+function decode(raw: RawYear, c: Common): YearData {
+  const display = c.display ?? {}
   const n = raw.rows.length
   const cols = {} as Record<Col, Int32Array>
   const index = (name: string) => raw.columns.indexOf(name)
@@ -83,7 +111,83 @@ function decode(raw: RawYear, display: Common['display']): YearData {
   }
   const labels = {} as Record<Col, string[]>
   for (const c of Object.keys(raw.labels) as Col[]) labels[c] = raw.labels[c].map(v => display[c]?.[v] ?? v)
-  return { year: raw.year, producedOn: raw.produced_on, n, labels, published: raw.labels, cols, sourceRow, isOffset, amount }
+  const published = { ...raw.labels }
+  const add = (col: Col, a: Int32Array, l: string[]) => { cols[col] = a; labels[col] = l; published[col] = l }
+  const y = String(raw.year)
+  for (const L of c.lensFile.lenses) {
+    if (!L.lookup) continue
+    const looked = L.levels.filter(v => v.lookup).map(v => v.column)
+    addLookup(cols, labels, n, looked, '', code => L.lookup![y]?.[code] ?? [], (_code, p) => p, add)
+    const R = L.restated
+    if (R) addLookup(cols, labels, n, looked, `@${R.year}`, code => R.lookup[code] ?? [R.missing], (code, p) => R.program[code] ?? p, add)
+  }
+  for (const F of c.lensFile.filters) {
+    const dflt = F.values.find(v => v.default)!.value
+    const values = F.values.map(v => v.value), given = F.by_year[y] ?? {}
+    const pc = cols.program_code, codes = labels.program_code
+    const a = new Int32Array(n)
+    for (let r = 0; r < n; r++) a[r] = values.indexOf(given[codes[pc[r]]] ?? dflt)
+    add(`filter:${F.id}`, a, values)
+  }
+  return { year: raw.year, producedOn: raw.produced_on, n, labels, published, cols, sourceRow, isOffset, amount }
+}
+
+/**
+ * Adds a lens's levels that come from a lookup by program code. A blank level takes the value of the
+ * level below it, and the lowest the program's name: an area with no agencies lists its programs.
+ * With a suffix, the levels and the program are the last year's (the "2026 structure"), as "org_area@2026".
+ */
+function addLookup(cols: Record<Col, Int32Array>, labels: Record<Col, string[]>, n: number, looked: Col[], suffix: string,
+  place: (code: string) => string[], program: (code: string, p: string) => string,
+  add: (col: Col, a: Int32Array, l: string[]) => void) {
+  const pc = cols.program_code, codes = labels.program_code, pg = cols.program, progs = labels.program
+  const names = [...looked.map(x => x + suffix), ...(suffix ? ['program' + suffix] : [])]
+  const arrays = names.map(() => new Int32Array(n)), lists = names.map(() => [] as string[]), index = names.map(() => new Map<string, number>())
+  const at = (j: number, v: string) => {
+    let k = index[j].get(v)
+    if (k === undefined) { k = lists[j].length; lists[j].push(v); index[j].set(v, k) }
+    return k
+  }
+  const seen = new Map<number, number[]>()
+  for (let r = 0; r < n; r++) {
+    const key = pc[r] * 100000 + pg[r]
+    let ks = seen.get(key)
+    if (!ks) {
+      const code = codes[pc[r]], p = program(code, progs[pg[r]]), got = place(code)
+      const vals: string[] = []
+      let next = p
+      for (let j = looked.length - 1; j >= 0; j--) { vals[j] = got[j] || next; next = vals[j] }
+      if (suffix) vals.push(p)
+      ks = vals.map((v, j) => at(j, v))
+      seen.set(key, ks)
+    }
+    for (let j = 0; j < ks.length; j++) arrays[j][r] = ks[j]
+  }
+  names.forEach((c, j) => add(c, arrays[j], lists[j]))
+}
+
+/** The rows of a year that a filter keeps, as a year of their own, so that everything downstream works unchanged. */
+const views = new WeakMap<YearData, Map<string, YearData>>()
+export function filtered(d: YearData, filter: string): YearData {
+  if (!filter) return d
+  let m = views.get(d)
+  if (!m) { m = new Map(); views.set(d, m) }
+  let v = m.get(filter)
+  if (!v) {
+    const i = filter.indexOf(':'), col = `filter:${filter.slice(0, i)}`, k = d.labels[col]?.indexOf(filter.slice(i + 1)) ?? -1
+    const keep: number[] = []
+    for (let r = 0; r < d.n; r++) if (d.cols[col]?.[r] === k) keep.push(r)
+    const pick = <T extends Int32Array | Uint8Array | Float64Array>(a: T): T => {
+      const b = new (a.constructor as new (n: number) => T)(keep.length)
+      keep.forEach((r, j) => { b[j] = a[r] })
+      return b
+    }
+    const cols = {} as Record<Col, Int32Array>
+    for (const c of Object.keys(d.cols)) cols[c] = pick(d.cols[c])
+    v = { ...d, n: keep.length, cols, sourceRow: pick(d.sourceRow), isOffset: pick(d.isOffset), amount: pick(d.amount) }
+    m.set(filter, v)
+  }
+  return v
 }
 
 /** The label of a row in a column, as shown. */

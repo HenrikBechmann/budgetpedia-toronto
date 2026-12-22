@@ -1,27 +1,52 @@
 // The dashboard's arithmetic. Components never add things up themselves:
 // they ask here, and charts get finished figures.
 
-import type { Col, Common, YearData } from './data'
+import type { Col, Common, LensDef, LensFile, YearData } from './data'
 import { label } from './data'
 
-export type Lens = 'inputs' | 'structure'
+/** A lens's id, from mappings/lenses.csv: "structure", "inputs", "organization", or a restated variant such as "organization@2026". */
+export type Lens = string
 export type Measure = 'expenses' | 'revenues' | 'transfers' | 'net'
 export type Mode = 'single' | 'compare' | 'trend'
 export interface Step { col: Col; value: string }
 
-/** The levels of each lens, from the top. The outliner goes down each branch as far as its rows split: its edges are ragged. */
-export const LEVELS: Record<Lens, Col[]> = {
-  inputs: ['type', 'line', 'category', 'sub_category', 'commitment_item'],
-  structure: ['program', 'service', 'activity', 'commitment_item'],
+/**
+ * The lenses, filled from lenses.json when the data loads (registerLenses). LENSES lists those offered,
+ * in their order; LEVELS has the levels of each lens from the top, restated variants included. The outliner
+ * goes down each branch as far as its rows split: its edges are ragged.
+ */
+export interface LensInfo { id: Lens; label: string; def: LensDef; lookups: number; restated?: Lens; restatedOf?: Lens }
+export const LENSES: LensInfo[] = []
+export const LENS_INFO: Record<Lens, LensInfo> = {}
+export const LEVELS: Record<Lens, Col[]> = {}
+export const LEVEL_NAMES: Record<Col, string> = {}
+
+export function registerLenses(f: LensFile) {
+  if (LENSES.length) return
+  for (const def of f.lenses) {
+    const cols = def.levels.map(v => v.column), lookups = def.levels.filter(v => v.lookup).length
+    def.levels.forEach(v => { LEVEL_NAMES[v.column] ??= v.name })
+    const info: LensInfo = { id: def.id, label: def.label, def, lookups }
+    LEVELS[def.id] = cols
+    LENS_INFO[def.id] = info
+    LENSES.push(info)
+    const R = def.restated
+    if (R) {
+      const sfx = `@${R.year}`
+      const rcols = cols.map((c, i) => (i <= lookups ? c + sfx : c))   // the lookup levels and the program
+      rcols.forEach((c, i) => { LEVEL_NAMES[c] = def.levels[i].name })
+      LEVELS[R.id] = rcols
+      LENS_INFO[R.id] = { id: R.id, label: `${def.label}, in the ${R.year} structure`, def, lookups, restatedOf: def.id }
+      info.restated = R.id
+    }
+  }
 }
 
-export const LENS_NAMES: Record<Lens, string> = { inputs: 'Inputs (type of revenue or expense)', structure: 'Structure (program, service, activity)' }
-export const LENS_SHORT: Record<Lens, string> = { inputs: 'inputs', structure: 'program' }
+/** The lens that starts with our statement's types: picking a type there sets the measure. */
+export const isTypeLens = (lens: Lens) => LEVELS[lens]?.[0] === 'type'
 
-export const LEVEL_NAMES: Partial<Record<Col, string>> = {
-  type: 'type', line: 'statement line', category: "City's category", sub_category: 'sub-category',
-  commitment_item: 'commitment item', program: 'program', service: 'service', activity: 'activity',
-}
+/** The first lens offered that isn't the given one: the right side's default. */
+export const otherLens = (lens: Lens) => LENSES.find(l => l.id !== lens)?.id ?? lens
 
 export const MEASURE_NAMES: Record<Measure, string> = {
   expenses: 'Expenses', revenues: 'Revenues', transfers: 'Internal transfers', net: 'Net cost (expenses less revenues)',
@@ -40,7 +65,7 @@ export function display(col: Col, v: string): string {
 
 /** The measure that applies: an inputs selection below the top fixes it. */
 export function effectiveMeasure(lens: Lens, path: string[], m: Measure): Measure {
-  if (lens === 'inputs' && path.length > 0) return TYPE_MEASURE[path[0]] ?? m
+  if (isTypeLens(lens) && path.length > 0) return TYPE_MEASURE[path[0]] ?? m
   return m
 }
 
@@ -106,6 +131,18 @@ const distinct = (d: YearData, s: Selected, col: Col) => {
   return seen.size
 }
 
+/**
+ * A looked-up level that is blank takes the next level's value (data.ts, addLookup): under an area with no agencies,
+ * the "agency" of each row is its program. Such a level adds nothing, and naming it would mislead, so it is passed over.
+ */
+function copiesNext(d: YearData, s: Selected, lens: Lens, i: number): boolean {
+  const levels = LEVELS[lens]
+  if (i >= (LENS_INFO[lens]?.lookups ?? 0) || i + 1 >= levels.length) return false
+  const a = levels[i], b = levels[i + 1]
+  for (const r of s.idx) if (label(d, a, r) !== label(d, b, r)) return false
+  return true
+}
+
 export interface Breakdown {
   level: Col | null          // the column the panel breaks down by, or null if nothing splits
   groups: Group[]
@@ -133,7 +170,7 @@ export function breakdown(d: YearData, leftLens: Lens, path: string[], m: Measur
     return { level: null, groups: [], total, rows, reason }
   }
   for (let i = start; i < levels.length; i++) {
-    if (distinct(d, rows, levels[i]) > 1) return { level: levels[i], groups: groupBy(d, rows, levels[i]), total, rows }
+    if (distinct(d, rows, levels[i]) > 1 && !copiesNext(d, rows, rightLens, i)) return { level: levels[i], groups: groupBy(d, rows, levels[i]), total, rows }
   }
   const last = levels[Math.min(Math.max(start, 0), levels.length - 1)]
   const reason = start >= levels.length
@@ -153,7 +190,7 @@ export function keepDrill(d: YearData, leftLens: Lens, path: string[], m: Measur
   return kept
 }
 
-export interface Node { path: string[]; label: string; amount: number; hasChildren: boolean }
+export interface Node { path: string[]; label: string; amount: number; hasChildren: boolean; code?: string }
 
 /**
  * The outliner's children of a path, down to the commitment items. A level with a single item is skipped,
@@ -162,13 +199,13 @@ export interface Node { path: string[]; label: string; amount: number; hasChildr
 export function children(d: YearData, lens: Lens, path: string[], m: Measure): Node[] {
   const levels = LEVELS[lens], depth = levels.length
   if (path.length >= depth) return []
-  if (lens === 'inputs' && path.length === 0) {
+  if (isTypeLens(lens) && path.length === 0) {
     // All three types are listed whatever the measure: picking one sets the measure
-    return TYPE_ORDER.filter(t => d.labels.type.includes(t)).map(t => {
-      const sel = select(d, lens, [t], TYPE_MEASURE[t])
-      return { path: [t], label: TYPE_NAMES[t], amount: sel.val.reduce((a, b) => a + b, 0), hasChildren: true }
-    })
+    return TYPE_ORDER.map(t => ({ t, sel: select(d, lens, [t], TYPE_MEASURE[t]) })).filter(x => x.sel.idx.length > 0).map(({ t, sel }) =>
+      ({ path: [t], label: TYPE_NAMES[t], amount: sel.val.reduce((a, b) => a + b, 0), hasChildren: true }))
   }
+  // Under a lens that looks up its top levels by program code, a node that has reached the program knows its code
+  const lookups = LENS_INFO[lens]?.lookups ?? 0
   const sel = select(d, lens, path, effectiveMeasure(lens, path, m))
   const out: Node[] = []
   for (const g of groupBy(d, sel, levels[path.length])) {
@@ -179,18 +216,61 @@ export function children(d: YearData, lens: Lens, path: string[], m: Measure): N
     }
     if (p.length > path.length + 1) sub = select(d, lens, p, effectiveMeasure(lens, p, m))
     const more = p.length < depth && distinct(d, sub, levels[p.length]) > 1
-    out.push({ path: p, label: display(levels[path.length], g.value), amount: g.amount, hasChildren: more })
+    const code = lookups && p.length > lookups && sub.idx.length ? label(d, 'program_code', sub.idx[0]) : undefined
+    out.push({ path: p, label: display(levels[path.length], g.value), amount: g.amount, hasChildren: more, code })
   }
   return out
 }
 
-/** A readable name for a selection path. */
-export function pathName(lens: Lens, path: string[]): string {
-  if (path.length === 0) return 'City of Toronto'
+/** A readable name for a selection path. With a filter on, its name comes first: "Rate-supported programs › Toronto Water". */
+export function pathName(lens: Lens, path: string[], filterName = ''): string {
+  if (path.length === 0) return filterName || 'City of Toronto'
   const levels = LEVELS[lens]
   const shown = path.map((v, i) => display(levels[i], v)).filter(v => v !== 'Not assigned')
   // Repeated names, such as a program with one service of the same name, are shown once
-  return shown.filter((v, i) => v !== shown[i - 1]).join(' › ')
+  const name = shown.filter((v, i) => v !== shown[i - 1]).join(' › ')
+  return filterName ? `${filterName} › ${name}` : name
+}
+
+// Filters: one at a time, as "filter:value", applied to the rows before anything else (data.ts, filtered)
+
+export function filterValue(c: Common, filter: string) {
+  if (!filter) return null
+  const i = filter.indexOf(':')
+  const f = c.lensFile.filters.find(x => x.id === filter.slice(0, i))
+  const v = f?.values.find(x => x.value === filter.slice(i + 1))
+  return f && v ? { filter: f, value: v } : null
+}
+
+/** "Rate-supported programs": filters give values to program codes, so what they keep is programs. */
+export const filterName = (c: Common, filter: string) => {
+  const fv = filterValue(c, filter)
+  return fv ? `${fv.value.label} programs` : ''
+}
+
+export const filterSlug = (filter: string) => (filter ? '-' + filter.slice(filter.indexOf(':') + 1) : '')
+
+/** "December 21, 2026", the date of the last change to the files that define the lenses and filters. */
+export function groupingsAsOf(c: Common): string {
+  const g = c.lensFile.groupings_as_of
+  const d = g.date ? new Date(g.date + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }) : ''
+  if (!d) return 'Groupings from mapping files not yet committed'
+  return `Groupings as of ${d}${g.complete ? '' : ', with changes not yet committed'}`
+}
+
+/** The notes for a selection under a lens that looks up by program code: the placement's note, and the lens's notes on that code. */
+export function placementNotes(d: YearData, lens: Lens, path: string[], m: Measure): { mark: boolean; ours: boolean; text: string }[] {
+  const info = LENS_INFO[lens]
+  if (!info?.lookups || path.length <= info.lookups) return []
+  const s = select(d, lens, path, effectiveMeasure(lens, path, m))
+  if (!s.idx.length) return []
+  const code = label(d, 'program_code', s.idx[0])
+  const y = String(info.restatedOf ? info.def.restated!.year : d.year)
+  const out = []
+  const note = info.def.notes_by_code?.[y]?.[code], ours = !!info.def.ours?.[y]?.[code]
+  if (note) out.push({ mark: true, ours, text: note })
+  for (const n of info.def.notes) if (n.codes.includes(code)) out.push({ mark: false, ours: false, text: n.text })
+  return out
 }
 
 // Scaling: nominal or base-year dollars, total or per 100,000 people
@@ -277,13 +357,16 @@ export function trendSeries(c: Common, path: string[]): { series: Series[]; reas
  * Below the statement's lines: the selection and the level under it, year by year,
  * matched by the City's labels as shown. A label missing from a year gives null.
  */
-export function labelTrend(ds: YearData[], path: string[]): { level: Col | null; total: Series; parts: Series[] } {
-  const m = effectiveMeasure('inputs', path, 'expenses')
-  const level = LEVELS.inputs[path.length] ?? null
-  const total: Series = { name: path[path.length - 1], values: [] }
+export function labelTrend(ds: YearData[], lens: Lens, path: string[], measure: Measure = 'expenses'): { level: Col | null; total: Series; parts: Series[] } {
+  const m = effectiveMeasure(lens, path, measure)
+  const sel = ds.map(d => select(d, lens, path, m))
+  let at = path.length
+  while (at < LEVELS[lens].length - 1 && ds.every((d, i) => copiesNext(d, sel[i], lens, at))) at++
+  const level = LEVELS[lens][at] ?? null
+  const total: Series = { name: path[path.length - 1] ?? '', values: [] }
   const sums = new Map<string, (number | null)[]>()
   ds.forEach((d, i) => {
-    const s = select(d, 'inputs', path, m)
+    const s = sel[i]
     total.values.push(s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)
     if (level) for (const g of groupBy(d, s, level)) {
       let v = sums.get(g.value)
@@ -295,4 +378,33 @@ export function labelTrend(ds: YearData[], path: string[]): { level: Col | null;
   const parts = [...sums.entries()].map(([name, values]) => ({ name, values }))
     .sort((a, b) => Math.abs(last(b.values)) - Math.abs(last(a.values)))
   return { level, total, parts }
+}
+
+/** The statement's lines from the rows, for when a filter is on: the same as trendSeries for the whole City. */
+export function rowTrendSeries(ds: YearData[], path: string[]): Series[] {
+  const sum = (d: YearData, f: (r: number) => boolean) => { let t = 0; for (let r = 0; r < d.n; r++) if (f(r)) t += d.amount[r]; return t }
+  const typeIs = (d: YearData, r: number, t: string) => label(d, 'type', r) === t
+  if (path.length === 0) {
+    const rev = ds.map(d => -sum(d, r => typeIs(d, r, 'revenue'))), exp = ds.map(d => sum(d, r => typeIs(d, r, 'expense')))
+    return [
+      { name: 'Revenues', values: rev }, { name: 'Expenses', values: exp },
+      { name: 'Operating surplus', values: rev.map((v, i) => v - exp[i]) },
+    ]
+  }
+  const [type, line] = path
+  const sign = type === 'revenue' ? -1 : 1
+  const names: string[] = []
+  for (const d of ds) for (let r = 0; r < d.n; r++) {
+    if (!typeIs(d, r, type)) continue
+    const l = label(d, 'line', r)
+    if (!names.includes(l)) names.push(l)
+  }
+  return (line ? [line] : names).map(n => ({
+    name: n,
+    values: ds.map(d => {
+      let t = 0, any = false
+      for (let r = 0; r < d.n; r++) if (typeIs(d, r, type) && label(d, 'line', r) === n) { t += d.amount[r]; any = true }
+      return any ? sign * t : null
+    }),
+  }))
 }

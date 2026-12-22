@@ -10,6 +10,15 @@ Writes into web/dashboard/public/data/:
 - common.json: the statement lines for every year, the price index and
   population, the latest revision and the links for each year, and the display
   labels from mappings/display-labels.csv.
+- lenses.json: the lenses and filters, from the mapping files, and nothing about
+  them is written here. mappings/lenses.csv lists the lenses and
+  mappings/lens-levels.csv their levels. A lens whose top levels come from a
+  lookup file by program code (the Organization lens, from
+  program-organization.csv) gets that file's values for every code and year, its
+  notes, and which placements are ours. With restate = latest it also gets each
+  code's placement in the last year, for trends in that year's structure.
+  mappings/filters.csv and program-filters.csv give the filters. Each file's last
+  commit date is recorded, as "Groupings as of".
 
 The year files keep the City's labels as published. mappings/display-labels.csv
 says how the dashboard shows a few of them, such as names with a stray "z" or "x"
@@ -18,9 +27,17 @@ years it names; no other label starts with a stray prefix; and no display label
 is the same as another label of the same column and year, which would merge them.
 
 Checks, and stops on failure: each year's rows add up to every line of its
-statement, to the cent, and the row count equals the file's. First it runs
-scripts/check_organization.py on the program codes and the Organization lens
-mappings, which the dashboard doesn't read yet.
+statement, to the cent, and the row count equals the file's. Every row has a
+program code (from mappings/codes.programs.csv, by year and published name), and
+under each lens a place, so each lens adds up to the statement too, in each year
+and in the last year's structure. Under each filter, every row has one value, and
+the rows with a listed value are exactly those of the programs listed for it,
+found a second way, by their published names. First it runs
+scripts/check_organization.py on the program codes, the Organization lens and the
+filters.
+
+To test a change to the mappings without touching them, give a copy and another
+output folder: --mappings DIR --out DIR. Nothing in mappings/ is changed.
 
 Estimates, labelled as such in common.json:
 - The 2026 price index isn't published: 2% over 2025, as on the front page.
@@ -28,6 +45,7 @@ Estimates, labelled as such in common.json:
 """
 import csv
 import json
+import subprocess
 import sys
 import re
 from collections import defaultdict
@@ -36,6 +54,7 @@ from pathlib import Path
 
 repo = Path(__file__).resolve().parent.parent
 OUT = repo / "web/dashboard/public/data"
+MAPPINGS = repo / "mappings"
 YEARS = range(2019, 2027)
 GROWTH_2026 = D("1.02")
 
@@ -43,8 +62,11 @@ GROWTH_2026 = D("1.02")
 # the budget's. Each comes from a published page. Henrik approves the wording.
 TREND_NOTES = [
     {"years": [2019, 2020], "lines": ["Internal charges"],
-     "text": "In 2020 the City stopped charging between most of its tax-supported divisions, so internal charges are much larger in 2019. This doesn't change the surplus.",
+     "text": "Programs' internal charges, and the recoveries that offset them, are about twice as large in 2019 ($316.1 million) as in 2020 ($157.3 million): in 2020 the City stopped charging between most of its tax-supported divisions. For the City as a whole they net to almost nothing, so this line and the surplus barely change, but a program's costs in 2019 aren't comparable with 2020.",
      "source": "docs/2019-budget-restated.md"},
+    {"years": [2021, 2022], "lines": ["To capital", "Contributions to reserves"],
+     "text": "Before 2022 the City labels the money that Toronto Water and Solid Waste put aside for capital as contributions to reserves ($963.6 million in 2021). From 2022 on, it shows here as money to capital. Add the two lines together before comparing. The surplus doesn't change.",
+     "source": "docs/2021-budget-restated.md"},
     {"years": [2023, 2024], "lines": ["To capital", "Contributions to reserves"],
      "text": "In 2023 the City labels almost all of its capital from current as a contribution to capital, and from 2024 on as a contribution to reserve funds. Add the capital and reserve lines together before comparing.",
      "source": "docs/2023-budget-restated.md"},
@@ -56,7 +78,7 @@ TREND_NOTES = [
 read = lambda p: csv.DictReader(open(repo / p, encoding="utf-8-sig"))
 
 # The columns kept for each row. Those with labels are stored once per year in "labels".
-LABELLED = ["source_file", "source_sheet", "program", "service", "activity", "category", "sub_category",
+LABELLED = ["source_file", "source_sheet", "program_code", "program", "service", "activity", "category", "sub_category",
             "commitment_item", "type", "line", "adj_category", "flag", "row_kind", "entry_id"]
 COLUMNS = LABELLED + ["source_row", "is_offset", "amount"]
 
@@ -64,10 +86,142 @@ COLUMNS = LABELLED + ["source_row", "is_offset", "amount"]
 STRAY_PREFIX = re.compile(r"^[xz](?=[A-Z])")
 
 
+def mread(name):
+    with open(MAPPINGS / name, encoding="utf-8-sig") as f:
+        return list(csv.DictReader(f))
+
+
+def span(years):
+    a, _, b = years.partition("-")
+    return range(int(a), int(b or a) + 1)
+
+
+def approved(r):
+    return r["status"].startswith("approved")
+
+
+def program_codes():
+    """{(year, published name): code}, and {code: {year: published name}}."""
+    code_of, name_of = {}, defaultdict(dict)
+    for r in mread("codes.programs.csv"):
+        for y in span(r["years"]):
+            code_of[y, r["published_name"]] = r["code"]
+            name_of[r["code"]][y] = r["published_name"]
+    return code_of, name_of
+
+
+def groupings_as_of(files):
+    """The date of the last commit that changed each mapping file. A file with changes not yet committed says so."""
+    dates = {}
+    for f in sorted(files):
+        if MAPPINGS != repo / "mappings":
+            dates[f] = "a test copy"
+            continue
+        run = lambda *a: subprocess.run(["git", *a, "--", str(MAPPINGS / f)], cwd=repo, capture_output=True, text=True).stdout.strip()
+        date = run("log", "-1", "--format=%cd", "--date=short")
+        dates[f] = date if date and not run("status", "--porcelain") else "changes not yet committed"
+    dated = [d for d in dates.values() if d[:1].isdigit()]
+    return {"date": max(dated) if dated else "", "complete": len(dated) == len(dates), "files": dates}
+
+
+def lenses(name_of, display):
+    """The lenses, from mappings/lenses.csv and lens-levels.csv, with their lookups by code and year."""
+    files = {"lenses.csv", "lens-levels.csv", "lens-notes.csv", "codes.programs.csv"}
+    levels = defaultdict(list)
+    for r in mread("lens-levels.csv"):
+        if not approved(r):
+            raise SystemExit(f"lens-levels.csv: {r['lens']} {r['column']} is {r['status']!r}")
+        levels[r["lens"]].append((int(r["position"]), r))
+    notes = defaultdict(list)
+    for r in mread("lens-notes.csv"):
+        if approved(r):
+            parts = r["applies_to"].replace(";", " ").split()
+            notes[r["lens"]].append({"id": r["note_id"], "text": r["text"], "source": r["source"],
+                                     "lens": "lens" in parts, "codes": [c for c in parts if c != "lens"]})
+    out = []
+    for r in sorted(mread("lenses.csv"), key=lambda r: int(r["order"])):
+        if not approved(r):
+            print(f"lenses.csv: {r['lens']} is {r['status']!r}; left out")
+            continue
+        lv = [x for _, x in sorted(levels[r["lens"]], key=lambda t: t[0])]
+        if [p for p, _ in sorted(levels[r["lens"]], key=lambda t: t[0])] != list(range(1, len(lv) + 1)):
+            raise SystemExit(f"lens-levels.csv: the positions of {r['lens']} aren't 1 to {len(lv)}")
+        looked = [x for x in lv if x["lookup_column"]]
+        if lv[:len(looked)] != looked:
+            raise SystemExit(f"lens-levels.csv: {r['lens']}: the levels from a lookup must come first")
+        if looked and (not r["lookup_file"] or lv[len(looked)]["column"] != "program"):
+            raise SystemExit(f"lens-levels.csv: {r['lens']}: levels from a lookup need a lookup file and the program level after them")
+        for x in lv:
+            if (x["column"] in LABELLED) == bool(x["lookup_column"]):
+                raise SystemExit(f"lens-levels.csv: {r['lens']} {x['column']}: a row column, or a new column from a lookup")
+        lens = {"id": r["lens"], "label": r["label"],
+                "levels": [{"column": x["column"], "name": x["name"], "lookup": bool(x["lookup_column"])} for x in lv],
+                "notes": notes.get(r["lens"], [])}
+        if r["lookup_file"]:
+            files.add(r["lookup_file"])
+            lookup, ours, why = defaultdict(dict), defaultdict(dict), defaultdict(dict)
+            for i, row in enumerate(mread(r["lookup_file"]), start=2):
+                if not approved(row):
+                    raise SystemExit(f"{r['lookup_file']} line {i}: status is {row['status']!r}")
+                for y in span(row["years"]):
+                    if row["program_code"] in lookup[y]:
+                        raise SystemExit(f"{r['lookup_file']} line {i}: {row['program_code']} is placed twice in {y}")
+                    lookup[y][row["program_code"]] = [row[x["lookup_column"]] for x in looked]
+                    if row[r["note_column"]]:
+                        why[y][row["program_code"]] = row[r["note_column"]]
+                    if row[r["ours_column"]] == "yes":
+                        ours[y][row["program_code"]] = True
+            for c, ys in name_of.items():
+                for y in ys:
+                    if c not in lookup[y]:
+                        raise SystemExit(f"{r['lookup_file']}: {c} has no place in {y}")
+            lens.update(lookup=lookup, notes_by_code=why, ours=ours)
+            if r["restate"] == "latest":
+                ry = max(YEARS)
+                gone = sorted(c for c, ys in name_of.items() if ry not in ys)
+                lens["restated"] = {
+                    "year": ry, "id": f"{r['lens']}@{ry}", "missing": f"Not in the {ry} structure",
+                    "lookup": lookup[ry],
+                    "program": {c: display["program"].get(ys[ry], ys[ry]) for c, ys in name_of.items() if ry in ys},
+                    "gone": [{"code": c, "names": sorted(set(name_of[c].values())), "years": sorted(name_of[c])} for c in gone],
+                    "moves": [{"year": int(m["year"]), "service": m["service"], "from": m["from_program"], "to": m["to_program"]}
+                              for m in mread("program-scope-changes.csv") if approved(m)]}
+                files.add("program-scope-changes.csv")
+            elif r["restate"]:
+                raise SystemExit(f"lenses.csv: {r['lens']}: unknown restate {r['restate']!r}")
+        out.append(lens)
+    return out, files
+
+
+def filters(name_of):
+    """The approved filters: their values, and each program code's value by year. Unlisted codes take the default."""
+    files = {"filters.csv", "program-filters.csv"}
+    defs = defaultdict(list)
+    for r in mread("filters.csv"):
+        defs[r["filter"]].append(r)
+    given = defaultdict(lambda: defaultdict(dict))
+    held = set()
+    for r in mread("program-filters.csv"):
+        if not approved(r):
+            held.add(r["filter"])
+        for y in span(r["years"]):
+            given[r["filter"]][y][r["program_code"]] = r["value"]
+    out = []
+    for f, rows in defs.items():
+        if f in held or not all(approved(r) for r in rows):
+            print(f"filters: {f!r} isn't approved yet; left out")
+            continue
+        out.append({"id": f, "name": rows[0]["name"],
+                    "values": [{"value": r["value"], "label": r["label"], "note": r["note"], "source": r["source"],
+                                "default": r["default"] == "yes"} for r in rows],
+                    "by_year": given[f]})
+    return out, files
+
+
 def display_labels():
     """The table of display labels: {column: {published label: display label}}, and its years."""
     table, years = defaultdict(dict), {}
-    for r in read("mappings/display-labels.csv"):
+    for r in mread("display-labels.csv"):
         if not r["status"].startswith("approved"):
             continue
         table[r["column"]][r["published_label"]] = r["display_label"]
@@ -99,18 +253,38 @@ def line_of(r):
     return r["group"] if r["adj_type"] in ("revenue", "expense") else r["adj_category"]
 
 
-def export_year(y, table, years):
+def export_year(y, table, years, code_of, name_of, lens_list, filter_list):
     rows = list(read(f"output/{y}.normalized-budget.csv"))
     labels = {c: {} for c in LABELLED}
     out = []
     sums = defaultdict(D)
+    under = defaultdict(D)    # (lens, top value, type, line), and (filter, value, type, line)
+    counts = defaultdict(int)
     for r in rows:
-        v = dict(r, type=r["adj_type"], line=line_of(r))
+        code = code_of.get((y, r["program"].strip()))
+        if code is None:
+            raise SystemExit(f"{y}: row {r['source_row']} {r['program']!r} has no program code")
+        v = dict(r, type=r["adj_type"], line=line_of(r), program_code=code)
+        a = D(r["amount"])
+        for L in lens_list:
+            if "lookup" in L:
+                place = L["lookup"][y].get(code)
+                if place is None:
+                    raise SystemExit(f"{y}: {code} has no place in the {L['label']} lens")
+                under[L["id"], place[0] or "-", v["type"], v["line"]] += a
+                if "restated" in L:
+                    R = L["restated"]
+                    top = R["lookup"][code][0] if code in R["lookup"] else R["missing"]
+                    under[R["id"], top, v["type"], v["line"]] += a
+        for F in filter_list:
+            dflt = next(x["value"] for x in F["values"] if x["default"])
+            val = F["by_year"].get(y, {}).get(code, dflt)
+            under[F["id"], val, v["type"], v["line"]] += a
+            counts[F["id"], val] += 1
         rec = []
         for c in LABELLED:
             d = labels[c]
             rec.append(d.setdefault(v[c], len(d)))
-        a = D(r["amount"])
         rec += [int(r["source_row"]) if r["source_row"] else 0, 1 if r["is_offset"] == "yes" else 0, float(a)]
         out.append(rec)
         sums[v["type"], v["line"]] += a
@@ -132,14 +306,40 @@ def export_year(y, table, years):
     problems += [(k, v, None) for k, v in sums.items() if k[1] and k not in want and v != 0]
     if problems:
         raise SystemExit(f"{y}: the rows don't add up to the statement: {problems}")
-    if len(out) != len(rows):
-        raise SystemExit(f"{y}: row count changed")
+    balance = next(int(s["rows"]) for s in st if s["item"] == "Balance")
+    if len(out) != balance:
+        raise SystemExit(f"{y}: {len(out)} rows, but the statement's balance counts {balance}")
 
-    changed = check_display(y, labels, table, years)
+    # Each lens, and each filter, adds up to every line of the statement
+    keys = {k for k in sums if k[1]}
+    groupings = [L["id"] for L in lens_list if "lookup" in L] + [L["restated"]["id"] for L in lens_list if "restated" in L]
+    groupings += [F["id"] for F in filter_list]
+    for g in groupings:
+        for k in keys:
+            got = sum((v for (g2, _, t, ln), v in under.items() if g2 == g and (t, ln) == k), D(0))
+            if got != sums[k]:
+                raise SystemExit(f"{y}: under {g}, {k} adds up to {got}, not {sums[k]}")
+    # The rows given a filter value are those of the programs listed for it, found again by published name
+    for F in filter_list:
+        listed = F["by_year"].get(y, {})
+        for val in {x["value"] for x in F["values"] if not x["default"]}:
+            names = {name_of[c][y] for c, v in listed.items() if v == val}
+            again = [r for r in rows if r["program"].strip() in names]
+            total = sum((D(r["amount"]) for r in again), D(0))
+            got = sum((v for (g2, x, _, _), v in under.items() if g2 == F["id"] and x == val), D(0))
+            if len(again) != counts[F["id"], val] or total != got:
+                raise SystemExit(f"{y}: filter {F['id']} {val}: {counts[F['id'], val]} rows, {got}, "
+                                 f"but the listed programs have {len(again)} rows, {total}")
+        if sum(n for (f, _), n in counts.items() if f == F["id"]) != len(rows):
+            raise SystemExit(f"{y}: filter {F['id']} doesn't give every row one value")
+
+    changed = check_display(y, {c: d for c, d in labels.items() if c != "program_code"}, table, years)
     data = {"year": y, "produced_on": produced, "columns": COLUMNS,
             "labels": {c: list(d) for c, d in labels.items()}, "rows": out}
     (OUT / f"year-{y}.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
-    return len(out), sums, st, changed
+    byf = {(f, x): (counts[f, x], sum((v for (g2, x2, t, _), v in under.items() if g2 == f and x2 == x and t == "expense"), D(0)))
+           for f, x in counts}
+    return len(out), sums, st, changed, byf
 
 
 def front_page_links():
@@ -156,9 +356,15 @@ def front_page_links():
 
 
 def main():
+    global OUT, MAPPINGS
+    if "--out" in sys.argv:
+        OUT = Path(sys.argv[sys.argv.index("--out") + 1]).resolve()
+    if "--mappings" in sys.argv:
+        MAPPINGS = Path(sys.argv[sys.argv.index("--mappings") + 1]).resolve()
     sys.path.insert(0, str(repo / "scripts"))
-    from check_organization import check
-    check()
+    import check_organization
+    check_organization.MAPPINGS = MAPPINGS
+    check_organization.check()
     OUT.mkdir(parents=True, exist_ok=True)
     idx = {int(r["year"]): D(r["index_2002_100"]) for r in read("data/summaries/toronto.price-index.csv")}
     pop = {int(r["year"]): int(r["population"]) for r in read("data/summaries/toronto.population.csv")}
@@ -177,18 +383,29 @@ def main():
             rev[int(r["year"])] = int(r["revision"])
     links = front_page_links()
     table, years = display_labels()
+    code_of, name_of = program_codes()
+    lens_list, lens_files = lenses(name_of, table)
+    filter_list, filter_files = filters(name_of)
     statements = {}
     for y in YEARS:
-        n, sums, st, changed = export_year(y, table, years)
+        n, sums, st, changed, byf = export_year(y, table, years, code_of, name_of, lens_list, filter_list)
         statements[y] = [{"section": s["section"], "item": s["item"], "group": s["group"],
                           "amount": float(s["amount"]), "rows": int(s["rows"])} for s in st]
         print(f"{y}: {n} rows, revenues {-sums['revenue', '']/1000000:,.1f}M, expenses {sums['expense', '']/1000000:,.1f}M,"
               f" transfers {sums['transfer', '']/1000000:,.1f}M; matches the statement; {changed} labels shown differently")
+        lens_names = ", ".join(L["label"] + (" (also in the last year's structure)" if "restated" in L else "") for L in lens_list if "lookup" in L)
+        print(f"  every row has a program code; {lens_names} add up to the statement; "
+              + "; ".join(f"{f} {x}: {k:,} rows, expenses {e/1000000:,.1f}M" for (f, x), (k, e) in sorted(byf.items())))
     common = {"years": list(YEARS), "base_year": 2026, "statement_base": "City of Toronto budgets",
               "price_index": {y: float(idx[y]) for y in YEARS}, "population": {y: pop[y] for y in YEARS},
               "estimates": est, "trend_notes": TREND_NOTES, "revision": rev, "links": links, "statements": statements,
               "display": table}
     (OUT / "common.json").write_text(json.dumps(common, indent=1, ensure_ascii=False))
+    as_of = groupings_as_of(lens_files | filter_files)
+    (OUT / "lenses.json").write_text(json.dumps({"groupings_as_of": as_of, "lenses": lens_list, "filters": filter_list},
+                                                indent=1, ensure_ascii=False))
+    print(f"lenses.json: {', '.join(L['label'] for L in lens_list)}; filters: {', '.join(F['name'] for F in filter_list) or 'none'}; "
+          f"groupings as of {as_of['date']}{'' if as_of['complete'] else ' (some files not committed: ' + ', '.join(f for f, d in as_of['files'].items() if not d[:1].isdigit()) + ')'}")
     for f in sorted(OUT.iterdir()):
         print(f"{f.name}: {f.stat().st_size/1e6:.2f} MB")
 

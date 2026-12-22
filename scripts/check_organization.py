@@ -10,6 +10,8 @@ Checks, and stops on the first kind of failure:
   name-year in codes.programs.csv is in working/;
 - program-organization.csv places every code in every year it exists, once,
   with year ranges that don't overlap;
+- every area's years have data in working/ (an area for a year still to come waits
+  for that year's files);
 - each placement's group is known, and its area, if any, is an approved area for
   every year of the range, in the same group and with the same name;
 - the program column lists the unit's display names over the range, in order;
@@ -25,19 +27,21 @@ Checks, and stops on the first kind of failure:
 It writes nothing. Run it by itself, or through scripts/export_dashboard.py, which
 runs it on every build:
 
-    .venv/bin/python scripts/check_organization.py
+    .venv/bin/python scripts/check_organization.py [--mappings DIR]
 """
 import csv
+import sys
 from collections import defaultdict
 from pathlib import Path
 
 repo = Path(__file__).resolve().parent.parent
+MAPPINGS = repo / "mappings"  # a copy can be checked instead, to test a change: --mappings DIR
 YEARS = range(2019, 2027)
 GROUPS = {"City operations": True, "Agencies": True, "Corporate accounts": False, "Not a program": False}  # needs an area?
 
 
 def read(name):
-    with open(repo / "mappings" / name, encoding="utf-8-sig") as f:
+    with open(MAPPINGS / name, encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 
@@ -87,6 +91,8 @@ def check(quiet=False):
         if r["group"] not in GROUPS:
             problems.append(f"codes.org-areas.csv: {r['code']} has an unknown group {r['group']!r}")
         for y in span(r["years"]):
+            if y not in YEARS:
+                problems.append(f"codes.org-areas.csv: {r['code']} names {y}, which has no data in working/")
             if (r["code"], y) in area:
                 problems.append(f"codes.org-areas.csv: {r['code']} has two names in {y}")
             area[r["code"], y] = (r["name"], r["group"])
@@ -200,4 +206,6 @@ def check(quiet=False):
 
 
 if __name__ == "__main__":
+    if "--mappings" in sys.argv:
+        MAPPINGS = Path(sys.argv[sys.argv.index("--mappings") + 1]).resolve()
     check()

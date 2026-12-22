@@ -29,6 +29,9 @@ interface Props {
   onCite: () => void
   active?: boolean
   onActivate?: () => void
+  notes: { mark: boolean; ours: boolean; text: string }[]
+  groupings: string
+  fileName: string
 }
 
 export function Panel(p: Props) {
@@ -46,7 +49,7 @@ export function Panel(p: Props) {
   const titleLine = level ? `${head}, by ${levelName}` : head
   const tableCsv = () => {
     const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
-    const head = [q(`# ${titleLine}. ${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets. ${location.href}`)]
+    const head = [q(`# ${titleLine}. ${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets.${p.groupings ? ` ${p.groupings}.` : ''} ${location.href}`)]
     const lines = [cap(levelName), 'amount', 'share'].join(',')
     const body = groups.map(g => [q(display(level!, g.value)), g.scaled.toFixed(2), total ? (g.scaled / total).toFixed(6) : ''].join(','))
     return [...head, lines, ...body, ['Total', total.toFixed(2), '1'].join(',')].join('\n') + '\n'
@@ -73,6 +76,11 @@ export function Panel(p: Props) {
         <h2>{p.measureName}: <span className="big">{money(total, unit)}</span></h2>
         <p className="sub">{p.year} approved budget, {p.scaleText}.{level ? ` By ${levelName}; click a row to look inside it.` : ''}</p>
       </div>
+      {p.notes.length > 0 && (
+        <ul className="pnotes small">
+          {p.notes.map(n => <li key={n.text}>{n.mark ? '* ' : ''}{n.ours ? 'Our placement. ' : ''}{n.text}</li>)}
+        </ul>
+      )}
       {!level && <p className="reason">{bd.reason}</p>}
       {level && !p.chart && (
         <table className="fig">
@@ -102,7 +110,7 @@ export function Panel(p: Props) {
       <div className="pfoot">
         <span className="soft">{bd.rows.idx.length.toLocaleString('en-CA')} rows</span>
         <button onClick={e => { e.stopPropagation(); p.onRows() }}>See the rows</button>
-        {level && <button onClick={e => { e.stopPropagation(); download(`budgetpedia-toronto-${p.year}-table.csv`, tableCsv()) }}>Download the table</button>}
+        {level && <button onClick={e => { e.stopPropagation(); download(p.fileName, tableCsv()) }}>Download the table</button>}
         {bd.rows.idx.length > 0 && <button onClick={e => { e.stopPropagation(); p.onCite() }}>Cite</button>}
       </div>
     </section>

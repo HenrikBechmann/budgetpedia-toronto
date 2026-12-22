@@ -9,6 +9,7 @@ Small tools Claude uses for looking things up and checking work. They only read 
 | `check_page.py` | Checks a yearly page in `docs/`: quotes, figures, row numbers, City labels, page references and links, against `working/`, `output/` and the cited PDF pages. Lists what failed and what it couldn't check. Needs macOS. |
 | `compare_rules.py` | Shows each of a year's rules beside the same rule in an approved year: rows, dollars, and large moves. Checks the rules against their own expected figures, and lists labels found in only one of the years. |
 | `check_drive_sources.py` | Lists source files in `data/` that aren't in the public Drive folder yet, and the reverse. Compares names only. Needs the internet. |
+| `check_codes.py` | Checks that every row of `working/` and `output/` gets exactly one code at a level (service, category or sub-category), in every year, and that rows and dollars by code add up to the year's totals. Reads proposed codes too, unless given `--approved-only`. `--by-code` prints rows and dollars by code and year. `--jumps` lists codes whose amount changes by more than 25% and $1 million, and by 25 points more than their unit's. Those may have changed scope. |
 | `session_usage.py` | Shows the tokens and working time of Claude sessions on this project, from the logs on this computer. |
 
 How to run each one is at the top of its file.

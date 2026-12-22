@@ -3157,7 +3157,15 @@
      "lookup": false
     }
    ],
-   "notes": [],
+   "notes": [
+    {
+     "id": "two-groupings",
+     "text": "Two ways of grouping the City's services, chosen under Grouping. Budgetpedia groupings: the domains and groups of the 2021 Budgetpedia model. City service groupings: the sections and categories of the main menu of toronto.ca, as read on December 22, 2026, used for every year. Each service is placed by its code, the same way in every year. A service of an earlier year sits with the service that took its place, or in a place of our own. The four corporate accounts, which hold the City's own revenues and costs, such as property tax and debt charges, are a section of their own, not services. An asterisk marks a placement of our own, and its note gives the reason.",
+     "source": "mappings/lens-groupings.csv; mappings/service-functions.budgetpedia.csv; mappings/service-functions.city.csv; https://www.toronto.ca/globalnav/header/ (read 2026-12-22)",
+     "lens": true,
+     "codes": []
+    }
+   ],
    "lookup": {
     "2019": {
      "S001": [
@@ -8893,7 +8901,15 @@
      "lookup": false
     }
    ],
-   "notes": [],
+   "notes": [
+    {
+     "id": "two-groupings",
+     "text": "Two ways of grouping the City's services, chosen under Grouping. Budgetpedia groupings: the domains and groups of the 2021 Budgetpedia model. City service groupings: the sections and categories of the main menu of toronto.ca, as read on December 22, 2026, used for every year. Each service is placed by its code, the same way in every year. A service of an earlier year sits with the service that took its place, or in a place of our own. The four corporate accounts, which hold the City's own revenues and costs, such as property tax and debt charges, are a section of their own, not services. An asterisk marks a placement of our own, and its note gives the reason.",
+     "source": "mappings/lens-groupings.csv; mappings/service-functions.budgetpedia.csv; mappings/service-functions.city.csv; https://www.toronto.ca/globalnav/header/ (read 2026-12-22)",
+     "lens": true,
+     "codes": []
+    }
+   ],
    "lookup": {
     "2019": {
      "S001": [

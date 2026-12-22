@@ -1,6 +1,6 @@
 ---
 title: The "By functions" lens in the dashboard, with its two groupings, 2019 to 2026, before the deploy
-status: done (approved by Henrik 2026-12-22; run 2026-12-22; built and clicked through in the Workboxes gap; Report has wording for Henrik)
+status: done (approved by Henrik 2026-12-22; run 2026-12-22; clicked through in the Workboxes gap; wording and answers approved by Henrik 2026-12-22; the built copy is stale until the planner rebuilds after the hold)
 written: 2026-12-22
 depends_on: pbrief-012 (approved 2026-12-22); pbrief-015 (placements approved 2026-12-22); cbrief-042 (runs first, in the same files)
 ---
@@ -216,6 +216,20 @@ Internal services such as Fleet, Facilities and Technology charge much of their 
 - **Size:** small (`Metrics.tsx` and a sum in `model.ts`).
 - **Needs Henrik's choice of wording** and approval as a brief item.
 
+### Henrik's answers (2026-12-22, relayed by the planner)
+
+Henrik answered "yes" to everything asked: the wording as written, and questions A to E as recommended.
+
+- **Wording 1 and 2:** the About term "By functions" and the new Programs-filter sentence, and the weak-points line "The City service groupings use today's menu for every year", are in `web/dashboard/src/about.md` as written. The weak-points line is the last of the list.
+- **Wording 3:** the lens note is approved. In `lens-notes.csv`, only its status cell changed, to "approved (Henrik, 2026-12-22; proposed by cbrief-043)" (checked by parsing; the file keeps its CRLF line endings). The exporter now includes it under both groupings; nothing else in `lenses.json` changed.
+- **Wording 4:** the Trend wording stays as it is in the code.
+- **A:** keep "Not placed: $0 placeholders" as it is.
+- **B:** rows of $0 don't count in the whole-program test, in every lens, as built.
+- **C:** the internal charges line waits until after the deploy, as an item of a later brief.
+- **D:** no action; cite the main menu.
+- **E:** the mostly empty staffing trend by domain is by design. Henrik will look at it while browsing.
+- **Checks after the changes:** `tsc -b` is clean, and oxlint stays at its 15 warnings. No build and no browser, under the hold.
+
 ### Placements
 
 None looked wrong in the trees checked here or in the click-through.
@@ -234,6 +248,10 @@ None looked wrong in the trees checked here or in the click-through.
 - **This Report.**
 - **fe8bbbd:** this Report, first version, and the queue status.
 - **a6d5620:** `lenses.json`, rebuilt after 9466447 so that it records the mapping files' commit dates.
-- **The last commit:** the narrow-layout fix in `index.css`, and this Report's last version.
+- **b8913a5:** the narrow-layout fix in `index.css`, and the Report with the build and click-through.
+- **5ccf466:** Henrik's approvals: the About term and the Programs-filter sentence, the weak-points line (`about.md`), and the lens note's status in `lens-notes.csv`.
+- **The last commit:** `lenses.json`, rebuilt so that it holds the approved lens note, and this Report's answers.
+
+**Built copy:** stale. The last build (in the gap) has neither the About changes nor the lens note. The Workboxes hold lasts until about 17:30, so the planner will rebuild, or ask for it, after the "clear".
 
 ## Review

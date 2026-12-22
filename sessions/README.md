@@ -49,7 +49,6 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-038](cbrief-038-dashboard-about-save-and-layout.md) | The dashboard's About drawer, saving and sharing, compare layout and phone size | running (2026-12-22) |
 | [pbrief-012](pbrief-012-functions-lens.md) | Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026 | waiting (2026-12-22: tables proposed; Henrik's approval, and decisions 1 to 8 in the Report) |
 | [pbrief-011](pbrief-011-staffing-measures.md) | Staffing measures: pay and support per operating position, 2019 to 2026 | waiting (2026-12-22: method, trial and two proposed mapping files done; Henrik's approval, and questions 1 to 5 and A to E in the Report) |
 
@@ -104,3 +103,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [pbrief-010](pbrief-010-organization-lens.md) | Propose the dashboard's Organization lens, 2019 to 2026 | 2026-12-21, approved by Henrik 2026-12-21 |
 | [cbrief-036](cbrief-036-organization-lens-and-filters.md) | The dashboard's Organization lens, lenses and filters from data, and trends by organization | 2026-12-22, reviewed 2026-12-22 (fresh session); three follow-ups for cbrief-037 |
 | [cbrief-037](cbrief-037-dashboard-before-deploying.md) | The dashboard's approved wording and decisions, before deploying | 2026-12-22, not reviewed; built from ede5ba3, not deployed; five questions for Henrik in the Report |
+| [cbrief-038](cbrief-038-dashboard-about-save-and-layout.md) | The dashboard's About drawer, saving and sharing, compare layout and phone size | 2026-12-22, not reviewed (one fresh review covers cbrief-037 and cbrief-038); built from 6dcef81, not deployed; the About text and four more questions for Henrik in the Report |

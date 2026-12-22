@@ -226,6 +226,10 @@ dialog.drawer .dhead { position: sticky; top: 0; background: #fff; }
 .rhead { position: sticky; top: var(--stick-h, 0px); z-index: 5; background: var(--bg); padding: .5rem 0; margin-top: -.5rem; }
 html.fixed .app { --stick-h: 0px !important; }
 html.fixed .stick, html.fixed .rhead { position: static; }
+/* what is scrolled into view lands below the bars and the "Break down" row */
+html { scroll-padding-top: calc(var(--page-stick-h, 0px) + 3.5rem); }
+html.fixed { scroll-padding-top: 0; }
+@media print { html { scroll-padding-top: 0; } }
 html.fixed .rhead { padding: 0; margin-top: 0; }
 
 /* Copy link, when copying fails: the address, selected, to copy by hand */

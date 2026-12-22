@@ -186,7 +186,8 @@ function endLabels(out: any, width: number) {
     at: toValue(l.c - (l.text.length - 1) * LABEL_LH / 2),
   }))
   const opacity = { condition: { test: 'length(pick) == 0 || indexof(pick, datum.series) >= 0', value: 1 }, value: 0.35 }
-  const y = { field: 'at', type: 'quantitative', scale: { domain: [lo, hi], nice: false, zero: false }, axis: null }
+  // The lines' own y, title and axis included: a layer with no axis would take the shared axis away
+  const y = { ...out.layer[0].encoding.y, field: 'at' }
   const colours = out.layer[0].encoding.color
   const widest = Math.max(...labels.flatMap(l => l.text.map(x => textWidth(x, font))))
   out.layer = [

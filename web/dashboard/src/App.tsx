@@ -47,7 +47,12 @@ export default function App() {
   const [stickH, setStickH] = useState(0)
   const stick = useCallback((el: HTMLDivElement | null) => {
     if (!el) return
-    const ro = new ResizeObserver(() => setStickH(Math.ceil(el.getBoundingClientRect().height)))
+    const ro = new ResizeObserver(() => {
+      const h = Math.ceil(el.getBoundingClientRect().height)
+      setStickH(h)
+      // so that what is scrolled into view (a focused checkbox, a link to a place in the page) isn't left under the bars
+      document.documentElement.style.setProperty('--page-stick-h', `${h}px`)
+    })
     ro.observe(el)
     return () => ro.disconnect()
   }, [])

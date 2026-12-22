@@ -49,6 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [pbrief-015](pbrief-015-functions-lens-2019-2025.md) | Place the 2019–2025 services in the "By functions" lens's two groupings (36 service codes not yet placed, 21 with money) | queued (approved by Henrik 2026-12-22) |
 | [cbrief-041](cbrief-041-trend-chart-fixes.md) | The trend chart's names in one column at the right, trends charted as clicked, the cbrief-040 review's follow-ups, and an About section on following names across years, before the deploy | done 2026-12-22 (commits 5f04841, cd513f8; built, not deployed); Housing note wording waits for Henrik; fresh check next |
 | [pbrief-013](pbrief-013-service-codes-2019-2025.md) | Propose service codes for 2019 to 2025, matched to the 2026 codes, so trends can follow services | done 2026-12-22, approved by Henrik 2026-12-22 (decision 8 changed: S040 back to 2019; from_code added to S145 and S149); data problems go to the coding brief after cbrief-039 |
 | [pbrief-014](pbrief-014-category-codes.md) | Propose codes for the City's categories and sub-categories, 2019 to 2026, so trends can follow them | done 2026-12-22, approved by Henrik 2026-12-22 (22 category and 64 sub-category codes, check ok in all years; ten trend notes redrafted from output/ and approved, notes 4 and 5 filed under cbrief-039's note_ids) |

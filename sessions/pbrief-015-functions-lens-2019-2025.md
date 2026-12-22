@@ -1,6 +1,6 @@
 ---
 title: Place the 2019–2025 services in the "By functions" lens's two groupings, so the lens covers all eight years
-status: waiting (for Henrik's approval)
+status: queued (approved by Henrik 2026-12-22)
 written: 2026-12-22
 depends_on: pbrief-012 (2026 groupings, approved 2026-12-22); pbrief-013 (service codes 2019–2025, approved 2026-12-22)
 ---
@@ -28,9 +28,9 @@ depends_on: pbrief-012 (2026 groupings, approved 2026-12-22); pbrief-013 (servic
 - `output/{year}.normalized-budget.csv` and `output/{year}.statement.csv`, 2019 to 2025.
 - `ai-scripts/check_function_groupings.py`.
 
-**Approval:** Henrik asked for this brief on 2026-12-22 ("yes, write the planning brief for the 36 services"). Waiting for his approval of the brief and its four questions. The placements themselves need his approval again when they're proposed.
+**Approval:** Henrik asked for this brief on 2026-12-22 ("yes, write the planning brief for the 36 services"). He approved the brief with its four recommendations the same day ("agreed, pbrief-015 approved"). The placements themselves need his approval again when they're proposed.
 
-**Questions, with recommendations** (for Henrik, with the brief):
+**Questions, with recommendations** (approved by Henrik 2026-12-22):
 
 1. **A service keeps its place through its years.** A placement follows the code, so a service placed in 2026 has the same place in every year it has that code. That includes years when it sat in another program: a service that moved between units does the same work. Set `years` to every year the code has, and keep the 2026 reason. Where a service's contents changed so much that its function changed, give it a row of its own for those years, with a reason. Expect few, and list each in the Report.
 2. **Placing the 21 services with money:** each goes where its successor went, if it has one (`change` names it, such as "merged into 311 Service Delivery", or "merged into Public Health Foundations"). If it has none, place it by the 2021 model, or by its program's placement, the way pbrief-012 placed 2026's services. Mark `ours` and give a reason, as pbrief-012 did. Technology Services' and Public Health's old services aren't linked to the new ones (the approved notes say so), but their place in a grouping can still follow what they did. Say so in the reason.

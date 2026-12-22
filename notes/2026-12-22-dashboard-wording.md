@@ -4,6 +4,8 @@ Every sentence and label that a reader sees on the dashboard, as of commit 97ec1
 
 **How to mark it:** say "ok" for a whole section, or give a number and the new words. ⚑ marks Claude's concerns, each with a suggestion.
 
+**Changed after approval** (Henrik, 2026-12-22): "Per 100,000 people" becomes "Per 100,000 population" everywhere (items 12, 24, 29 and 36). Made after cbrief-037.
+
 ## Must add before deploying
 
 1. ⚑ **The credit and the draft notice are missing.** The rule is to credit Budgetpedia and Henrik Bechmann by name, and say it's a draft prepared with an AI assistant. The front page ends with "It's a draft, made with an AI assistant. Separate AI sessions have checked it, but no separate person has." and "Made by Henrik Bechmann. Budgetpedia isn't part of the City of Toronto." *Suggestion:* the same two sentences in the dashboard's footer.

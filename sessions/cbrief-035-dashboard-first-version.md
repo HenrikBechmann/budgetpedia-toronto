@@ -83,6 +83,15 @@ Everything in the Brief's list for the first version is there: the two left lens
 
 **For the review:** recompute the checks above from `output/` and the JSON files; click through the three modes and both lenses at http://127.0.0.1:5181/dashboard/ (or a fresh `npm run dev`); look for wording that says "spending", unit mistakes and figures that don't match `output/`.
 
+**Changed after this Report** (2026-12-21, while Henrik tried it; each its own commit, from 140fa70 to f7af57a). Review these too:
+
+- The lens toggles are in the same order on both sides, Program then Inputs.
+- Chart titles don't repeat a word, include the drill path, and wrap to the chart's width with their subtitle.
+- The trend chart has a tooltip listing every line for the hovered year, with colour dots, and a wrapped legend. Clicking a line or its name picks it, with a heavier line; clicking again clears it; several can be picked.
+- Below the statement's lines (a category or anything under it), the trend shows a table of what each year's detailed budget labels it, with a dash where a label isn't in that year.
+- Both trees go down to the commitment items, with ragged edges: a branch ends where its rows stop splitting.
+- `scripts/export_dashboard.py` first runs `scripts/check_organization.py`, which checks the program codes and the Organization lens mappings. Nothing in the dashboard uses them yet.
+
 ## Review
 
 _(added by a fresh session)_

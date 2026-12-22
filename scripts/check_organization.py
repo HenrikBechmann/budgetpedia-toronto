@@ -2,7 +2,8 @@
 
 Reads working/{year}.operating-budget.csv for 2019 to 2026, and these files in mappings/:
 codes.programs.csv, codes.org-areas.csv, program-organization.csv,
-organization-sources.csv, program-scope-changes.csv and lens-notes.csv.
+organization-sources.csv, program-scope-changes.csv, lens-notes.csv, filters.csv
+and program-filters.csv.
 
 Checks, and stops on the first kind of failure:
 - every program name in working/ has exactly one code for its year, and every
@@ -15,7 +16,11 @@ Checks, and stops on the first kind of failure:
 - a placement that is ours rather than the City's has a note saying why;
 - every year has a source table, every code that another file names exists, and
   every row is approved (withdrawn area codes are kept, so they aren't reused,
-  but nothing may point to them).
+  but nothing may point to them);
+- each filter has one default value, and program-filters.csv gives a code at most
+  one value of a filter in any year, only in years the code exists, and only values
+  that filters.csv defines. A filter still proposed is reported, not refused: the
+  dashboard leaves it out until it is approved.
 
 It writes nothing. Run it by itself, or through scripts/export_dashboard.py, which
 runs it on every build:
@@ -147,10 +152,50 @@ def check(quiet=False):
                      for c in r["applies_to"].replace(";", " ").split() if c != "lens" and c not in shown]
     fail(problems, "sources and references")
 
+    # Filters: values by program code and year, on top of any lens.
+    values, defaults, proposed = defaultdict(dict), defaultdict(list), set()
+    for r in read("filters.csv"):
+        values[r["filter"]][r["value"]] = r["status"]
+        if r["default"] == "yes":
+            defaults[r["filter"]].append(r["value"])
+        if r["status"].startswith("proposed"):
+            proposed.add(r["filter"])
+        elif not r["status"].startswith("approved"):
+            problems.append(f"filters.csv: {r['filter']} {r['value']!r} is {r['status']!r}")
+    problems += [f"filters.csv: {k} needs exactly one default value, has {defaults[k]}" for k in values if len(defaults[k]) != 1]
+    given = {}
+    for i, r in enumerate(read("program-filters.csv"), start=2):
+        where = f"program-filters.csv line {i} ({r['filter']} {r['program_code']} {r['years']})"
+        c = r["program_code"]
+        if r["value"] not in values.get(r["filter"], {}):
+            problems.append(f"{where}: {r['value']!r} isn't a value of {r['filter']!r} in filters.csv")
+        if r["status"].startswith("proposed"):
+            proposed.add(r["filter"])
+        elif not r["status"].startswith("approved"):
+            problems.append(f"{where}: status is {r['status']!r}")
+        if c not in shown:
+            problems.append(f"{where}: unknown code")
+            continue
+        names = []
+        for y in span(r["years"]):
+            if y not in shown[c]:
+                problems.append(f"{where}: the code has no name in {y}")
+                continue
+            if (r["filter"], c, y) in given:
+                problems.append(f"{where}: already has a value in {y}")
+            given[r["filter"], c, y] = r["value"]
+            if shown[c][y] not in names:
+                names.append(shown[c][y])
+        if r["program"] != " / ".join(names):
+            problems.append(f"{where}: program should read {' / '.join(names)!r}")
+    fail(problems, "filters")
+
     n = sum(len(v) for v in placed.values())
     if not quiet:
         print(f"check_organization: {len(shown)} codes, {len(code_of)} name-years, {n} placements "
               f"({ours} rows are our own placement, each with a note); all match working/")
+        for k in sorted(proposed):
+            print(f"check_organization: the filter {k!r} is proposed, not approved; the dashboard leaves it out")
     return n
 
 

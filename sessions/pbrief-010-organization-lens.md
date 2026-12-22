@@ -1,6 +1,6 @@
 ---
 title: Propose the dashboard's Organization lens, 2019 to 2026
-status: approved (Henrik, 2026-12-21), including the regrouping by the summary tables and the note on the mayor's powers; the coding brief still to come
+status: done (approved by Henrik, 2026-12-21, including the regrouping by the summary tables and the note on the mayor's powers); the coding brief is cbrief-036
 written: 2026-12-21
 depends_on: cbrief-035 (the dashboard's first version)
 ---
@@ -111,7 +111,7 @@ The four mapping files are marked approved.
 - **Decisions still needed from Henrik:** none. The note on the mayor's powers was approved later the same day (see below).
 - **Not done:**
   - Only the 2020 agencies list (p. 36) was read for the agencies, and every agency in the detailed budget is on it. The other years' lists weren't checked.
-  - The draft coding brief for the lens isn't written yet.
+  - The coding brief was written later the same day: cbrief-036, waiting.
 - **What the skill should learn** (for a later dictionary skill):
   - A code means the same unit over time.
   - Name changes and scope changes are separate facts, recorded separately.
@@ -126,6 +126,7 @@ The four mapping files are marked approved.
 - **Changes to the area codes:** A03 is named "Internal Corporate Services" for 2019–22 and "Corporate Services" from 2023 (a rename, one code). A14 "Other City Programs" (Clerk, Legal, Mayor, Council, and Court Services in 2026) replaces A10 and A12. Toronto Cyber Security moves to A03, as in the tables. A09, A10 and A12 are withdrawn, kept so they aren't reused. The groups "Divisions" and "Council and its officers" become "City operations".
 - **Our own placements,** marked `our_placement = yes`, each with a note: Toronto Water and Solid Waste stay in their Deputy City Manager's area, and the Parking Authority with the agencies, rather than in Non Levy (the rate-supported filter will give that view); the Arena Boards and the Association of Community Centres stay with the agencies from 2023, when the tables move them to Corporate Accounts; the Toronto Atmospheric Fund is placed with the agencies in 2020–23, before the tables list it. Public Health is under Agencies in every table, so the asterisk is now only about the org chart.
 - **Files:** `program-organization.csv` now has one row per code and year range (94 rows for 469 program-years), and the program column lists the unit's names over the range. `lens-notes.csv` holds the approved note on the mayor's powers. `scripts/check_organization.py` replaces the scratch generator's check and runs on every dashboard build.
+- **The Funding filter (2026-12-21, approved by Henrik the same day):** Henrik asked for a way to show rate-supported programs ("councillors are going to want to see rate supported somehow"), as a filter rather than a lens. `mappings/filters.csv` defines the filter, and `mappings/program-filters.csv` marks Solid Waste (P44), the Parking Authority (P51) and Toronto Water (P58) as rate-supported in every year from 2019 to 2026. The source is the "Non Levy Operation" section of every year's summary table. The City's own term is in Council's 2019 items EX2.2 to EX2.4 ("2019 Rate Supported Budgets") and in the 2024 budget book, p. 95 ("Tax and Rate Supported Operating budget"). The notes under the table (2023 p. 99, 2024 p. 105, 2025 p. 103, 2026 p. 263) say what the three's net amounts are. The filter's note says only what the files show. `check_organization.py` checks both files, which would report a filter that is still proposed.
 
 ## Review
 

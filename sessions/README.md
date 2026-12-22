@@ -49,7 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [pbrief-010](pbrief-010-organization-lens.md) | Propose the dashboard's Organization lens, 2019 to 2026 | mappings approved by Henrik 2026-12-21; the note on the mayor's powers and the coding brief to come |
+| [cbrief-036](cbrief-036-organization-lens-and-filters.md) | The dashboard's Organization lens, lenses and filters from data, and trends by organization | waiting: Henrik trying the dashboard, and the cbrief-035 review |
 
 ## Done
 
@@ -99,3 +99,4 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | [cbrief-033](cbrief-033-update-pages.md) | The update of all years: the pages, and the plan for the joint review | 2026-12-20, reviewed 2026-12-20 (page corrections made and published the same day) |
 | [cbrief-034](cbrief-034-special-levies-line-name.md) | Name the special levies on the property tax line, in all eight years | 2026-12-21, reviewed 2026-12-21 (page corrections made and published the same day) |
 | [cbrief-035](cbrief-035-dashboard-first-version.md) | The dashboard's first version, core and citable figures | 2026-12-21, not reviewed yet |
+| [pbrief-010](pbrief-010-organization-lens.md) | Propose the dashboard's Organization lens, 2019 to 2026 | 2026-12-21, approved by Henrik 2026-12-21 |

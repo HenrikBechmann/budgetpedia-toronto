@@ -16,11 +16,11 @@ depends_on: cbrief-045
 
 ### 1. The version at the top (done by the planner)
 
-Henrik, 2026-12-23: "I'd like to see the version of the dashboard at the top."
+Henrik, 2026-12-23: "I'd like to see the version of the dashboard at the top." Then: "add the date to the version".
 
-The header shows "Version 1 (beta)" after the Dashboard tab, from the same source as the foot of the page and About (`src/version.ts`). Pointing at it shows the build date too. The planner made this small change directly, so that Henrik could see it during the look.
+The header shows "Version 1 (beta)" after the Dashboard tab, with the build date on a second line, so that it fits a narrow window. Both come from the same source as the foot of the page and About (`src/version.ts`). The planner made this small change directly, so that Henrik could see it during the look.
 
-**Checks:** at about 950 and 1400 pixels wide, the header stays on one line and nothing overlaps, also when "Couldn't copy" shows the address box.
+**Checks:** at about 950 and 1400 pixels wide, the header stays one row and nothing overlaps, also when "Couldn't copy" shows the address box.
 
 **Out of scope:** any change to `output/`, `mappings/` or `data/`; deploying.
 

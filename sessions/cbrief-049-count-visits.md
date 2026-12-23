@@ -1,6 +1,6 @@
 ---
 title: Count visits to the site with GoatCounter, without cookies
-status: waiting (deployed 2026-12-23; on Henrik seeing one visit for each page in GoatCounter)
+status: done 2026-12-23, deployed
 written: 2026-12-23
 written_at: b295f05
 depends_on: none
@@ -119,12 +119,13 @@ On the front page, after "Licences and credit", and in About, in the same place:
   - With GoatCounter blocked, and with it never answering, both pages worked.
   - A page opened in the background was counted once, when it was first seen (simulated).
   - The notice is word for word as approved in both places.
-  - Not checked: that GoatCounter accepts and counts the request, which only the live site can show; Safari, Firefox and a phone.
+  - After the deploy, Henrik's GoatCounter page showed one visit for each page (screenshot, 2026-12-23). It lists the dashboard as `/dashboard`, without the last slash.
+  - Not checked: Safari, Firefox and a phone.
 - **What the brief got wrong:**
   - It asked for `t` to be the page's title. The dashboard's title has the reader's selection in it, so that would have sent the selection. Each page sends a fixed name instead: "Budgetpedia Toronto" or "Dashboard".
   - The mark is taken out of the address once it is read, so that reloading the page doesn't undo it. The brief didn't say so.
 - **Left out, and why:** nothing.
-- **Decisions still needed from Henrik:** none. The last check is Henrik's: one visit for each page in GoatCounter.
+- **Decisions still needed from Henrik:** none.
 - **What the skill should learn:** nothing expected; this isn't budget work.
 
 ## Review

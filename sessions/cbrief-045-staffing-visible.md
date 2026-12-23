@@ -70,6 +70,7 @@ Henrik asked for positions, pay and support in one chart, with left and right ax
 - **The real figures stay visible:** pointing at a line shows the year, the index and the real figure. The table below has the real figures for the three measures by year, with the estimate marks. The change from the starting year goes in the last column.
 - The download has both the real figures and the index. The citation says that it's an index and names the starting year.
 - A note under the chart: "Each line starts at 100 in 2019, so the chart compares changes, not sizes."
+- The notes on years that can't be compared show with this chart, as with the others. They matter more here: the Housing Secretariat goes from 28 positions in 2021 to 230 in 2023, so its line jumps from 100 to over 800.
 - About, "Staffing measures": one sentence on this choice. Show it to Henrik in the Report.
 
 **Checks:**

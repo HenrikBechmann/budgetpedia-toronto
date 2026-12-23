@@ -283,7 +283,9 @@ CITED = [
 
 # The City's own split for a program-year that the agenda item and the budget book give only as a total, from the
 # program's budget note (cbrief-042, item 1). Each becomes a row of kind "budget note", after the others, so that
-# no row number changes. These rows aren't added up: the program's "book only" row already counts its positions.
+# no row number changes. These rows aren't added up: the program's other row already counts its positions.
+# Others give the split after changes that the agenda item makes, where the item's own split is from before them
+# (cbrief-051). Their total must be the budget book's.
 # For the TTC in 2022 the note gives operating positions only, for the two lines together.
 NOTE_2020_SW = ("Staff's version of the budget note, from before Council's decision. Its total is the same as the "
                 "budget book's approved figure, 1,128.3.")
@@ -304,6 +306,49 @@ BUDGET_NOTES = {
              file="2020.Toronto Water.904f-TW-2020-Public-Book-V2.pdf",
              quote="City Council approve the 2020 staff complement of 1,820.3 positions, comprising of 95 capital "
                    "positions and 1,725.3 operating positions"),
+        dict(program="Children's Services", total=1074.8, op=1074.8, cap=0.0, page=4,
+             file="2020.Children's Services.8f8c-CS-2020-PUBLIC-BOOK-BN.pdf",
+             quote="City Council approve the 2020 staff complement for Children's Services of 1,074.8 "
+                   "positions, all of which are operating positions"),
+        dict(program="Fleet Services", total=208.0, op=205.0, cap=3.0, page=4,
+             file="2020.Fleet Services.9772-2020-Public-Book-Fleet-V1.pdf",
+             quote="City Council approve the 2020 staff complement for Fleet of 208 positions, comprising 3 "
+                   "capital positions and 205 operating positions"),
+        dict(program="Municipal Licensing and Standards", total=538.5, op=538.5, cap=0.0, page=5,
+             file="2020.Municipal Licensing and Standards.8fb0-MLS-2020-Public-Book-V3.pdf",
+             quote="City Council approve the 2020 staff complement for Municipal Licensing & Services of "
+                   "538.5 operating positions"),
+        dict(program="Office of the Chief Financial Officer and Treasurer", total=112.0, op=106.0, cap=6.0, page=4,
+             file="2020.Office of the Chief Financial Officer and Treasurer.9754-2020-Public-Book-CFO-V1.pdf",
+             quote="City Council approve the 2020 staff complement for Office of the Chief Financial Officer"
+                   " & Treasurer of 112.0 positions, comprising 6.0 capital positions and 106.0 operating "
+                   "positions"),
+        dict(program="Office of the Controller", total=693.0, op=658.0, cap=35.0, page=4,
+             file="2020.Office of the Controller.9783-2020-Public-Book-Controller-V1.pdf",
+             quote="City Council approve the 2020 staff complement for Office of the Controller of 693 "
+                   "positions, comprising 35 capital positions and 658 operating positions"),
+        dict(program="Parks, Forestry and Recreation", total=4639.1, op=4481.2, cap=157.9, page=5,
+             file="2020.Parks, Forestry and Recreation.96ca-PFR-2020-Public-Book-V1.pdf",
+             quote="City Council approve the 2020 staff complement for Parks, Forestry & Recreation of "
+                   "4,639.1 positions, comprising 157.9 capital positions and 4,481.2 full time equivalent "
+                   "operating positions"),
+        dict(program="Shelter, Support and Housing Administration", total=960.6, op=919.6, cap=41.0, page=5,
+             file="2020.Shelter, Support and Housing Administration.8f5a-SSHA-PUBLIC-BOOK-BN.pdf",
+             quote="City Council approve the 2020 staff complement for Shelter, Support and Housing "
+                   "Administration of 960.6 positions, comprising 41.0 capital positions and 919.6 operating"
+                   " positions"),
+        dict(program="Social Development, Finance and Administration", total=259.0, op=259.0, cap=0.0, page=4,
+             file="2020.Social Development, Finance and Administration.8f3c-SDFA-2020-Public-Books.pdf",
+             quote="City Council approve the 2020 staff complement for SDFA of 259.0 positions, comprising "
+                   "259.0 operating positions"),
+        dict(program="Toronto Employment and Social Services", total=1801.5, op=1790.5, cap=11.0, page=4,
+             file="2020.Toronto Employment and Social Services.9783-TESS_2020-PUBLIC-BOOK-BN.pdf",
+             quote="City Council approved the 2020 staff complement for Toronto Employment & Social Services"
+                   " of 1,801.5 positions, comprising 11.0 capital positions and 1,790.5 operating positions"),
+        dict(program="Toronto Public Library", total=1769.8, op=1764.8, cap=5.0, page=4,
+             file="2020.Toronto Public Library.8ffa-TPL-2020-Public-Book-V1.pdf",
+             quote="City Council approved the 2020 staff complement for Toronto Public Library of 1,769.8 "
+                   "positions, comprising of 5.0 capital positions and 1,764.8 operating positions"),
     ],
     2021: [
         dict(program="Solid Waste Management Services", total=1125.3, op=1077.7, cap=47.6, page=9,
@@ -317,6 +362,19 @@ BUDGET_NOTES = {
              file="2021.Toronto Water.96f5-TW-2021-Public-Book.pdf",
              quote="City Council approve the 2021 staff complement for Toronto Water of 1,841.3 positions comprised of "
                    "116.0 capital position and 1,725.3 operating positions"),
+        dict(program="Social Development, Finance and Administration", total=283.0, op=272.0, cap=11.0, page=7,
+             file="2021.Social Development, Finance and Administration.96e4-2021-Public-Book-SDFA-V1.pdf",
+             quote="City Council approve the 2021 staff complement for Social Development, Finance and "
+                   "Administration of 283.0 positions comprised of 11.0 capital positions and 272.0 "
+                   "operating positions"),
+        dict(program="Toronto Paramedic Services", total=1725.3, op=1722.3, cap=3.0, page=7,
+             file="2021.Toronto Paramedic Services.8f0e-2021-Public-Book-TPS-V1.pdf",
+             quote="City Council approve the 2021 staff complement for Toronto Paramedic Services of 1,725.3"
+                   " positions comprised of 3.0 capital positions and 1,722.3 operating positions"),
+        dict(program="Toronto Public Health", total=2412.6, op=2408.6, cap=4.0, page=9,
+             file="2021.Toronto Public Health.98fa-2021-Public-Book-TPH-V1.pdf",
+             quote="City Council approve the 2021 staff complement for Toronto Public Health of 2,412.6 "
+                   "positions comprised of 4.0 capital positions and 2,408.6 operating positions"),
     ],
     2022: [
         dict(program="Toronto Transit Commission", total=None, op=13841.0, cap=None, page=11,
@@ -758,14 +816,15 @@ def main(year):
                          split="not stated", total_source="stated", book=line["label"], book_value=line["value"],
                          gap=0.0, notes=[note], item="", quote=line["line"], page=line["page"],
                          file=str(path.relative_to(ROOT))))
-    # The budget notes' rows come last. A "book only" row that one of them covers points to it.
+    # The budget notes' rows come last. The "book only" or "total" row that one of them covers points to it.
     first = len(rows) + 1
     for i, n in enumerate(notes_):
         at, k = first + i, key(n["program"])
         lines_ = [l for l in lines if key(l["label"]) == k or key(l["label"]).startswith(k + " ")]
-        covered = [r for r in rows if r["kind"] == "book only" and r["book"] in [l["label"] for l in lines_]]
+        labels = [l["label"] for l in lines_]
+        covered = [r for r in rows if r["kind"] in ("total", "book only") and r.get("book") in labels]
         if not covered:
-            problems.append(f"{n['program']}: no book only row for the budget note's figure")
+            problems.append(f"{n['program']}: no total or book only row for the budget note's figure")
             continue
         n["book"] = " + ".join(r["book"] for r in covered)
         n["book_value"] = sum(r["book_value"] for r in covered)
@@ -774,7 +833,14 @@ def main(year):
             if abs(n["gap"]) > 0.05:
                 problems.append(f"{n['program']}: the budget note's total {n['total']} isn't the book's {n['book_value']}")
         for r in covered:
-            if len(covered) > 1:
+            if r["kind"] == "total":
+                if len(covered) > 1 or n["total"] is None or r["split"] == "not stated" or abs(r["gap"]) <= 0.05:
+                    problems.append(f"{n['program']}: a budget note's row for a total that states its split needs a change to explain")
+                    continue
+                what = (f"all {n['op']:,g} are operating positions" if n["op"] == n["total"] else
+                        f"{n['cap']:,g} capital positions and {n['op']:,g} operating positions")
+                r["notes"].append(f"The program's approved budget note (row {at}) gives the split of the budget book's total: {what}.")
+            elif len(covered) > 1:
                 r["notes"].append(f"Row {at}, from a budget note, gives {n['op']:,g} operating positions "
                                   "for the TTC's lines together.")
             elif n["op"] == n["total"]:

@@ -91,7 +91,7 @@ For each program with no split, **or with a split from before a change** (step 3
 2. Read next year's budget note, which can print this year's approved count. The 2023 TTC note gave 2022's operating positions, 13,841.
 3. If neither gives it, estimate (step 6).
 
-When only a note gives the split, the staff table has two rows: the program's `total` or `book only` row, which is added up, and a `budget note` row, which isn't.
+When the count comes from a note, the staff table has two rows: the program's `total` or `book only` row, which is added up, and a `budget note` row, which isn't. The note's total must be the budget book's. The program then needs no row in the estimates file, and `export_staffing.py` stops if it has both.
 
 ### 5. Match the rows to program codes
 

@@ -131,7 +131,8 @@ def counts(year, problems):
             if c in by_code:
                 problems.append(f"{year}: two staff rows for {c}")
             by_code[c] = (n, r)
-    # The budget notes' rows give the City's split for a program the other rows give only as a total
+    # The budget notes' rows give the City's split for a program the other rows give only as a total, or only from
+    # before changes made in the same decision (cbrief-051)
     notes = {}
     for n, r in staff.items():
         if r["kind"] == "budget note" and r["total_positions"]:
@@ -140,6 +141,8 @@ def counts(year, problems):
                 problems.append(f"{year} row {n}: the budget note's row matches {hits}")
                 continue
             notes[hits[0]] = (n, r)
+            if hits[0] in estimates:
+                problems.append(f"{year} {hits[0]}: both an estimate and a budget note's split")
     out = {}
     for code in set(by_code) | set(estimates):
         n, r = by_code.get(code, (None, None))

@@ -252,7 +252,7 @@ Found while coding the services (pbrief-013), and checked in `output/` against t
 Found while settling the staffing measures (pbrief-011, approved 2026-12-22). The City counts positions by program only, in its budget decisions, budget notes and budget books, and the counts don't always give what the measures need:
 
 - Some years give a program's total without the split into operating and capital, such as Toronto Police Service from 2021, and from 2020 one count for the whole TTC rather than for its two programs.
-- Some staff tables give a total from before changes made later in the same item, or in 2023 by Council, so the budget book's total differs.
+- Some staff tables give a total from before changes made later in the same item, or in 2023 by Council, so the budget book's total differs. For ten programs in 2020 and three in 2021, the approved budget notes give the split after the changes, and we use it (cbrief-051). For the rest we estimate it.
 - Some counts don't fit the pay beside them: City Council and the Mayor's Office appear to count elected officials only, the Housing Secretariat's 2022 count leaves out a service that moved in that year, and the TRCA's 2019 count is for an outside authority.
 - Non-Program Expenditures counts the staff of parking tag operations, but its pay also holds accounts for the whole City that the detailed budget doesn't separate.
 

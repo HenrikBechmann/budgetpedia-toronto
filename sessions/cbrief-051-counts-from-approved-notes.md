@@ -1,6 +1,6 @@
 ---
 title: Use the City's own staff counts from the approved budget notes, 2020 and 2021
-status: queued
+status: running
 written: 2026-12-23
 written_at: 84176e8
 depends_on: pbrief-011 (approved 2026-12-22); cbrief-050

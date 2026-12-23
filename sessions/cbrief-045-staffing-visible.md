@@ -1,8 +1,8 @@
 ---
-title: Staffing always visible, its averages named, positions per 100,000, and two small fixes, before the deploy
+title: Staffing always visible, its averages named, positions per 100,000, and small fixes, before the deploy
 status: queued (Henrik is still looking through the dashboard; the planner adds what else is found, until the brief starts)
 written: 2026-12-23
-written_at: af2e3e2
+written_at: 8fc71cf
 depends_on: cbrief-042 (staffing measures), cbrief-044 part 1
 ---
 
@@ -16,7 +16,7 @@ depends_on: cbrief-042 (staffing measures), cbrief-044 part 1
 
 **Inputs:** `web/dashboard/src/` (App.tsx, Trend.tsx, Staff.tsx, Metrics.tsx, staffing.ts, url.ts, index.css, about.md), `web/dashboard/public/favicon.svg`.
 
-**Approval:** Henrik, 2026-12-23: staffing "should always be visible, but disabled when not available". The planner proposed items 1, 3 and 4, and Henrik answered "got it. make clear that the staff cost numbers are *averages*", which is item 2. Item 5: Henrik the same day, "staffing doesn't change per 100,000 population, but should imo"; that it applies to positions and not to the averages is the planner's reading, told to Henrik. Item 6: Henrik the same day, "yes, add 'All three' to cbrief-045", after seeing the City's three lines on one axis with 2019 = 100. The exact words under item 2 are the planner's: show them to Henrik in the Report.
+**Approval:** Henrik, 2026-12-23: staffing "should always be visible, but disabled when not available". The planner proposed items 1, 3 and 4, and Henrik answered "got it. make clear that the staff cost numbers are *averages*", which is item 2. Item 5: Henrik the same day, "staffing doesn't change per 100,000 population, but should imo"; that it applies to positions and not to the averages is the planner's reading, told to Henrik. Item 6: Henrik the same day, "yes, add 'All three' to cbrief-045", after seeing the City's three lines on one axis with 2019 = 100. Item 7 is a bug that Henrik found the same day ("chart for amount, but not for staffing"). The exact words under item 2 are the planner's: show them to Henrik in the Report.
 
 ### 1. A "Figures" choice in the top bar
 
@@ -73,7 +73,17 @@ Henrik asked for positions, pay and support in one chart, with left and right ax
 - The notes on years that can't be compared show with this chart, as with the others. They matter more here: the Housing Secretariat goes from 28 positions in 2021 to 230 in 2023, so its line jumps from 100 to over 800.
 - About, "Staffing measures": one sentence on this choice. Show it to Henrik in the Report.
 
+### 7. Charts that don't draw when a name has an apostrophe
+
+In Trend, a line chart is blank when one of its lines has a name with an apostrophe. Henrik saw it with Children's Services: the amounts chart drew, because its lines were the two services, and the staffing chart didn't, because its line is the program.
+
+- **Cause:** in `Lines` (Chart.tsx), the hover layer uses each line's name as a field name, and `fieldName` escapes dots, brackets and backslashes but not quotation marks. Vega-Lite stops with "Access path missing closing quote: Children's Services". The planner reproduced it outside the browser with the installed Vega-Lite: any set of lines that includes such a name fails, so amounts charts are affected too. Names with an apostrophe include Children's Services, the City Manager's, City Clerk's, Mayor's, Auditor General's and Integrity Commissioner's offices, and some commitment items.
+- **Fix:** give the lines plain keys (s0, s1, ...) as field names, and use the City's names only as titles and labels. The names on screen, in the legend, the tooltip and the download stay exactly as they are. (Escaping the quotation marks also got past the error in the planner's test, but plain keys don't depend on what a name contains.)
+- **When a chart fails for any reason,** show a line in its place, "This chart couldn't be drawn. The table below has the figures.", and log the error. Today `Vega` ignores the failure, and the reader sees an empty space.
+
 **Checks:**
+
+- Item 7: by script, compile and parse the `Lines` spec with every program, service, activity, category, sub-category and commitment item name in the data, and with one made-up name holding an apostrophe, a double quotation mark, a dot, a bracket and a backslash. None fails. In the browser, Children's Services draws in Amounts (the whole City by program) and in Staffing, and pointing at it shows the right name and figure. Force one failure, and the message shows.
 
 - All three, for the whole City, 2026 against 2019 = 100: positions 117.2; pay 102.9 and support 88.3 in 2026 dollars, or 125.8 and 108.0 in dollars of each year. With Per 100,000 population on, positions are 105.3. Recompute every year by script from `output/staffing.csv`, `price_index` and `population`, for the City, a group and a program.
 - A program with a gap (the Housing Secretariat, which has no measure in 2022) and one with no measure at all (City Council) behave as described.

@@ -318,4 +318,4 @@ _(added by a fresh session, 2026-12-23, Opus 5.6. cbrief-042 to cbrief-046 were 
 
 **Not checked:** Safari, Firefox and a real phone.
 
-**Usage:** no reading was given at the start. The end reading was asked for.
+**Usage:** no reading was given at the start. At the end, 66% of the week and 98% of Fable, both resetting Sunday December 27 (Henrik, 2026-12-23). This covers the joint review of all five briefs, and other sessions share the same limits.

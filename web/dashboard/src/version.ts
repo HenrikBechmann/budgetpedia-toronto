@@ -3,6 +3,7 @@
 
 declare const __DASHBOARD_VERSION__: string
 declare const __DASHBOARD_BUILT__: string
+declare const __DASHBOARD_UPDATE_NUMBER__: string
 declare const __DASHBOARD_COMMIT__: string
 
 /**
@@ -24,5 +25,6 @@ export const COMMIT = __DASHBOARD_COMMIT__
 export const VERSION_WORDS = `Budgetpedia dashboard version ${VERSION}`
 /** The build's date in words, "December 22, 2026": in the header under the version. */
 export const BUILT_WORDS = new Date(BUILT + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
+  + (__DASHBOARD_UPDATE_NUMBER__ && ` (${__DASHBOARD_UPDATE_NUMBER__})`)  // "(2)" for a second update that day
 /** At the foot of the page and in About: "Dashboard version 1 (beta) · built December 22, 2026". */
 export const VERSION_LINE = `Dashboard version ${VERSION} · built ${BUILT_WORDS}`

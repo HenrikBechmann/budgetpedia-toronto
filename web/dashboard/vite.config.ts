@@ -22,13 +22,18 @@ function committedGroupings(): Plugin {
 
 // The dashboard's version, from package.json only (cbrief-040): the first deploy is 1.0; new features raise the minor
 // number (1.1); fixes alone raise the patch number (1.0.1). The build adds its date and the commit it was built from,
-// with "+" when the dashboard's or the scripts' files had changes not yet committed. The version stays out of the
-// address: v=1 there is the link format (url.ts), a different thing.
+// with "+" when the dashboard's, the front page's or the scripts' files had changes not yet committed. The version stays
+// out of the address: v=1 there is the link format (url.ts), a different thing.
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 const git = (cmd: string) => { try { return execSync(cmd, { cwd: new URL('.', import.meta.url) }).toString().trim() } catch { return '' } }
-const commit = git('git rev-parse --short HEAD') + (git('git status --porcelain -- . ../../scripts ../../mappings') ? '+' : '')
+const commit = git('git rev-parse --short HEAD') + (git('git status --porcelain -- . ../public/index.html ../../scripts ../../mappings') ? '+' : '')
 // The date in Toronto, not UTC, so that a build after 7 p.m. isn't dated the next day (cbrief-041, item 7)
 const built = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' })
+// A second update on the same day has a number beside its date, such as "(2)" (Henrik, 2026-12-23). It comes from the
+// front page's "Last updated" line, so that the two agree: change that line, and commit it, before building.
+const updated = /Last updated ([A-Z][a-z]+ \d+, \d{4})(?: \((\d+)\))?\./.exec(readFileSync(new URL('../public/index.html', import.meta.url), 'utf8'))
+const today = new Date(built + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
+const updateNumber = updated?.[1] === today ? updated[2] ?? '' : ''
 
 // Served at budgetpedia.ca/dashboard/. The build goes into the Firebase site's folder.
 // The dev server avoids 8080, which the Workboxes project uses.
@@ -37,6 +42,7 @@ export default defineConfig({
   define: {
     __DASHBOARD_VERSION__: JSON.stringify(pkg.version),
     __DASHBOARD_BUILT__: JSON.stringify(built),
+    __DASHBOARD_UPDATE_NUMBER__: JSON.stringify(updateNumber),
     __DASHBOARD_COMMIT__: JSON.stringify(commit),
   },
   base: '/dashboard/',

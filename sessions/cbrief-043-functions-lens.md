@@ -279,5 +279,6 @@ _(added by a fresh session, 2026-12-23, Opus 5.6. cbrief-042 to cbrief-046 were 
 **Question for Henrik**
 
 - When no group has a measure, should the staffing trend by function keep its table of dashes, or be greyed out? I'd keep it and add the note in finding 1, because the total row still has figures.
+  - **Henrik's answer (2026-12-23):** keep the table, with the note.
 
 **Not checked:** Safari, Firefox and a real phone.

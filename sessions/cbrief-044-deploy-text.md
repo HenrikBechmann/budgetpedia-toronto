@@ -123,5 +123,6 @@ _(added by a fresh session, 2026-12-23, Opus 5.6. cbrief-042 to cbrief-046 were 
 **Question for Henrik**
 
 - Should the front page and About say that the code is under the MIT licence? I'd add one sentence to both with the deploy: "The code is under the MIT licence."
+  - **Henrik's answer (2026-12-23):** add the sentence.
 
 **Not checked:** Safari, Firefox and a real phone.

@@ -67,7 +67,7 @@ _(added by a fresh session, 2026-12-23, Opus 5.6. cbrief-042 to cbrief-046 were 
 1. The note on why function groups have no staffing (cbrief-043, finding 1).
 2. The revision sentence in the staffing citation (cbrief-042, finding 1).
 3. The header when copying fails (this brief).
-4. The licence sentence, if Henrik agrees (cbrief-044).
+4. The licence sentence, on the front page and in About (cbrief-044; Henrik agreed, 2026-12-23).
 
 Items 1 and 2 are wrong wording, so I'd fix them before the deploy. The other findings are minor and can wait.
 

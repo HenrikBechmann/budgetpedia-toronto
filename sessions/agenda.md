@@ -4,6 +4,36 @@ What the daily planner session works from: open questions, what comes next, and 
 
 Last updated: 2026-12-23
 
+## Carryforward from Wednesday, December 23, 2026
+
+For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforwards below still hold where this doesn't replace them.
+
+**Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was deployed three times on December 23, the last from 061c4b2 (12:23). cbrief-044 to cbrief-050 are done, and their sessions may be archived. The front page says "December 23, 2026 (3)": change it on every deploy.
+
+**Waiting for Henrik:**
+1. **[cbrief-051](cbrief-051-counts-from-approved-notes.md):** 13 staff counts for 2020 and 2021 that we marked as estimates are printed in the approved budget notes. One changes: Parks, Forestry and Recreation in 2020, by one position. Recommended: approve.
+2. **The visits notice:** more exact wording, at the end of [cbrief-049](cbrief-049-count-visits.md)'s Review. Recommended: yes, at the next deploy.
+3. **Two general rules for `CLAUDE.md`,** in [cbrief-050](cbrief-050-staff-positions-skill.md)'s Report. Recommended: add both.
+
+**For the next small coding brief,** with cbrief-051 if approved, then one deploy (from the reviews of cbrief-048 and cbrief-049):
+- put the calls in `visits.js` in a `try`, so that an error there can't stop the dashboard from opening;
+- make the dashboard's build stop when it can't find the front page's "Last updated" line;
+- in the whole-City staffing trend, give each program left out one note with its years, instead of repeating it for each year;
+- set the version in `web/dashboard/package-lock.json` to match `package.json`.
+
+**After that:**
+- Activity matching, small multiples, and the combined table of all eight years.
+- The TTC's split between its two programs: use the budget book's Wheel-Trans total instead of the split by pay? Decide it when 2027 is prepared (cbrief-050, question 2).
+- The `prepare-staff-positions` skill has been tested on 2020 only. Its first real use will be 2027.
+
+**Not checked by anyone:** the dashboard in Safari, in Firefox and on a real phone.
+
+**Drive:** all 325 source files are there (December 23).
+
+**Usage:** 66% of the week and 98% of Fable at the last reading. Both reset on Sunday, December 27, at 12:00 AM. Use Opus until then. Ask about a cap for the new week.
+
+**Workboxes** has priority on this machine. Ask its planner before any build, browser or full-CPU script, and check `ps` just before starting.
+
 ## Carryforward from Tuesday, December 22, 2026
 
 For the next planner session, Wednesday December 23. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward from December 21 below still holds where this doesn't replace it, and its paragraphs from "Matching names across years" to "Alex Freeman's analysis" are December 22's decisions in full. Two planner sessions ran on December 22, the second ("Budgetpedia agenda for Tuesday December 22 (2)") from the afternoon; this is its close.
@@ -24,7 +54,7 @@ For the next planner session, Wednesday December 23. Name it starting with "Budg
 **After the deploy:**
 - [pbrief-016](pbrief-016-outside-caveats.md), which answers every point in Alex Freeman's caveats list: every point answered 2026-12-23, and its proposals approved as written; they, and the small fixes found around the deploy, are in [cbrief-048](cbrief-048-small-fixes-and-caveats.md), built, checked and deployed 2026-12-23. The list has grown from 20 to 26. **Correction (2026-12-23):** this carryforward said that reserve contributions that work like costs (his K19) aren't discussed on any of our pages. They are: every year's page has them under "Weak points", with the effect on the surplus. Only the dashboard's About text leaves them out, and the deploy text adds a line (approved 2026-12-23). The two real gaps are the World Cup ($187.1M of 2026 expenses, one-time) and City Planning's 2026 drop.
 - [cbrief-049](cbrief-049-count-visits.md): visits are counted with GoatCounter. Done and deployed December 23.
-- The `prepare-staff-positions` skill, with the lessons in cbrief-015, pbrief-011 and cbrief-042's Report ("For the skill").
+- The `prepare-staff-positions` skill: done 2026-12-23 (cbrief-050).
 - Activity matching, small multiples and the combined table.
 
 **Loose ends:**
@@ -172,7 +202,6 @@ This repository is public too, and [linked from Bluesky](https://bsky.app/profil
 - **Offsets.** Offset a corporate item only if it's a cost of raising that revenue, or a recovery of that expense. The City's heading doesn't decide it (Henrik, 2026-12-19).
 - **Credit Budgetpedia and Henrik Bechmann by name** on everything published, and say that it's a draft prepared with an AI assistant.
 - **Source files on Drive.** All 325 were there on 2026-12-20. Henrik uploads files over about 7 MB, which are too large for the planner's connection. Run `python3 ai-scripts/check_drive_sources.py` after saving a source file and at the close of the day. Henrik uploads new ones, or the planner does when Henrik asks. The explanation pages link to the City's copies. They could also link to ours, most usefully for the council agenda items.
-- **Staff positions.** [cbrief-015](cbrief-015-staff-position-notes.md) has five lessons to add when the skill covers them. [pbrief-011](pbrief-011-staffing-measures.md) proposes where each goes.
 - **Usage.** Ask before larger work, because Workboxes shares the allowance. As a guide, cbrief-018 (a whole year's output and page) took 28 minutes of working time, 43 replies and about 105,000 output tokens. A small correction like cbrief-017 took 8 minutes and 18 replies.
 
 ## Scope for now

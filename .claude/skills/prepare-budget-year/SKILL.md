@@ -271,6 +271,10 @@ Report the numbers, not just "passed".
 
 **When a program's total differs from its budget notes,** compare every category on both sides before looking for an error. An equal difference in revenues and expenses means that the two sources cover different things, and the net budget won't show it. In 2025, Exhibition Place's notes have $2.5M more than the file on each side.
 
+**When two printed totals disagree, test each against the change printed beside it.** Tables often print last year, this year and the change between them. The total that fits the change is the consistent one (cbrief-015).
+
+**When a program's amount jumps, look for a planned move.** The budget book of the year before may announce it, and the next year's book may show the earlier year in the new structure. The 2025 book says which units move to Development Review, and the 2026 book gives City Planning's 2025 budget again without them (pbrief-016).
+
 **Matching total revenues doesn't prove it either.** It can't reveal outside money labelled as a reserve draw. Only the category comparison can.
 
 **A zero balance doesn't prove the classifications are right.** A misclassified row still sums to zero. Compare with the budget book wherever it has a matching figure.
@@ -293,6 +297,8 @@ After approval, write `mappings/{year}.expected-totals.csv` from the approved fi
 ### 8. Explain it
 
 Once the approved entries are applied with `scripts/normalize_year.py`, write `docs/{year}-budget-restated.md` for outside readers, some of them skeptical. Use the 2026 page as the model. Name the dollars as nominal, not adjusted for inflation. Take every figure from `output/`, and say plainly what is estimated, what is uncertain and what hasn't been reviewed. State the statement base near the top. Under "The idea behind it", state both principles side by side, with the test for offsets. Link each source so that it opens or downloads: GitHub can't display the City's spreadsheets, so link to the raw file.
+
+**Name one-time items.** Look in the budget notes for an event or program whose cost ends the next year, such as the World Cup in 2026. If it is over 1% of expenses, say so on the page, because it changes any comparison with other years (pbrief-016).
 
 Test every link, and say on the page which ones couldn't be tested:
 

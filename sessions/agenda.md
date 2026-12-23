@@ -2,7 +2,7 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill. Older versions, with the settled items in full, are in this file's git history.
 
-Last updated: 2026-12-22
+Last updated: 2026-12-23
 
 ## Carryforward from Tuesday, December 22, 2026
 
@@ -17,12 +17,12 @@ For the next planner session, Wednesday December 23. Name it starting with "Budg
 **The order to the deploy:**
 1. **Henrik browses the dashboard himself** (light testing): start his dev server with `cd web/dashboard && npx vite --port 5182 --strictPort --host 127.0.0.1`, then http://127.0.0.1:5182/dashboard/. Look at the staffing trend by domain under By functions (cbrief-043 question E: mostly dashes, by design). What he finds is fixed before the review, in a short coding brief if needed.
 2. **One fresh review of cbrief-042 and cbrief-043 together.** The prompt is written (it names files only), in the planner's scratchpad as `cbrief-042-043-review-prompt.md`; if the scratchpad has been cleared, write it again from the two briefs: it asks the reviewer to clear any build, browser or full-CPU script with the planner first. It also does the checks both Reports list as pending: cbrief-042's Compare staffing rows and their download, and four Trend staffing views.
-3. **The deploy**, when Henrik says, with: the licence notices; the credit to Alex Freeman, worded as agreed; the front page's "Last updated" date; the "What's next" text held from cbrief-037.
+3. **The deploy**, when Henrik says. All its text is drafted in [notes/2026-12-23-deploy-text.md](../notes/2026-12-23-deploy-text.md), waiting for Henrik (the "What's next" text approved 2026-12-23). Suggested: make its About text and other built changes before the review in step 2, so that the review covers what goes out. It has: the licence notices; the credit to Alex Freeman, worded as agreed; the front page's "Last updated" date; the "What's next" text held from cbrief-037.
 
 **Workboxes holds.** Workboxes has priority. When its planner sends a hold, Budgetpedia runs no browsers, builds or full-CPU scripts until "clear" or a granted "gap open"; checks of a few seconds are fine. Tell the Workboxes planner which session is Budgetpedia's planner, pass holds to every coder, and give exact times of any heavy run that overlapped. On December 22 a hold ran from 14:47, with two gaps (15:23–15:26, used for cbrief-043's build and click-through; 15:56, used for the rebuild, then released), and was due to last until about 21:00. Ask the Workboxes planner at the start of the day whether a hold is on.
 
 **After the deploy:**
-- A planning brief that answers every point in Alex Freeman's caveats list (agreed). Start from the cbrief-039 Review's comparison. Reserve contributions that work like costs ($154.7M to $209.7M; his K19) aren't discussed on any of our pages and could move the surplus by 1% or more: take that one first. Then the seven smaller caveats (K06 to K09, K11, K15, K20); K09, the $250.3M of 2024 Other Recoveries treated as federal shelter money, may be above 1% of the Federal support line.
+- [pbrief-016](pbrief-016-outside-caveats.md), which answers every point in Alex Freeman's caveats list: written 2026-12-23, waiting on the deploy. The list has grown from 20 to 26. **Correction (2026-12-23):** this carryforward said that reserve contributions that work like costs (his K19) aren't discussed on any of our pages. They are: every year's page has them under "Weak points", with the effect on the surplus. Only the dashboard's About text leaves them out, and the deploy text proposes a line. The two real gaps are the World Cup ($187.1M of 2026 expenses, one-time) and City Planning's 2026 drop.
 - From cbrief-043: question C, a line "of which charges between City units: $X" under a selection's measurements (small; needs Henrik's wording, as a brief item).
 - From the cbrief-041 check: finding 1, a line with a single year shown as one dot; finding 3, an end dot overlapping the 2026 axis label.
 - The `prepare-staff-positions` skill, with the lessons in cbrief-015, pbrief-011 and cbrief-042's Report ("For the skill").

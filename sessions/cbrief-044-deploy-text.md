@@ -1,6 +1,6 @@
 ---
 title: The approved text and notices for the dashboard's deploy
-status: queued
+status: waiting (part 1 done 2026-12-23, commit 4be6f70; part 2, the build, waits for the Workboxes clear and the fixes from Henrik's own look at the dashboard)
 written: 2026-12-23
 written_at: 5303c96
 depends_on: notes/2026-12-23-deploy-text.md (approved 2026-12-23)
@@ -60,13 +60,29 @@ depends_on: notes/2026-12-23-deploy-text.md (approved 2026-12-23)
 
 ## Report
 
-- **Model and usage:**
+**Part 1 only, run 2026-12-23. Commit 4be6f70. Part 2, the build, hasn't started. Nothing is deployed.**
+
+- **Model and usage:** Claude Opus 5.6 (Claude Code). No `/usage` reading was taken, because part 1 is small.
 - **Built:**
-- **Check results:**
-- **What the brief got wrong:**
+  - `web/public/index.html`: items 2, 3, 4 and 5. Links to other sites open in a new tab, like the page's other ones. The link to `/dashboard/` opens in the same tab, like the one at the top of the page.
+  - `web/dashboard/src/about.md`: items 6, 7, 8 and 11's link. The link is a paragraph of its own, last in the drawer.
+  - `README.md`: item 10. The MIT row now reads "The code in `scripts/`, `ai-scripts/` and `web/dashboard/`, except the dashboard's data files in `web/dashboard/public/data/`".
+  - `scripts/export_licences.py` and the file it writes, `web/dashboard/public/third-party-licences.txt` (128 KB). The script stops if an installed package is missing or its version differs from the lock file's. The file has no date, so running the script again changes nothing unless the packages change.
+  - `CLAUDE.md`: the script is in the tools list. The README names folders, not single scripts, so it needed no line.
+- **Check results:** all pass for part 1.
+  - Each approved passage is word for word in its file, with its links, compared by a script other than the one that made the edits. The one difference from the note is the link on "dashboard" in item 2, as approved.
+  - "Don't compare the years line by line yet" is gone from `index.html`. The part between the chart comments is unchanged.
+  - Item 8: $154.7 million and $209.7 million are in the "Weak points" of the 2019 and 2026 pages. The rows flagged `operating set-aside` in `output/` add up to $154,726,280.60 (290 rows) and $209,652,909.28 (183 rows). The 2026 surplus, $1,249,120,858.94, less the second is $1,039,467,949.66, which rounds to the $1,039.5 million quoted. Subtracting the rounded figures gives 1,039.4.
+  - Licences: 91 packages in the file and 91 in the lock file, with the same names, versions and licences. **No package is without a licence file.** There are 93 licence files, because `tslib` is there in two versions (2.9.1 and 2.8.1), each with a separate copyright notice, which is included. Every licence file's text is in the file whole.
+  - `web/dashboard/public/data/`, `output/` and `mappings/` are unchanged.
+- **What the brief got wrong:** nothing.
 - **Left out, and why:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+  - Part 2: the build, the look in a browser at both widths, following the new links, and the check that `third-party-licences.txt` opens from the drawer. It waits for the Workboxes clear and for the fixes from Henrik's own look at the dashboard. The new links haven't been opened.
+  - Items 1 and 9, which go out with the deploy.
+- **Decisions still needed from Henrik:** none are needed for part 2. Two things to know:
+  - The first lines of `third-party-licences.txt` are new public words, written from the brief: "The dashboard is built with the 91 packages listed here. Some of them don't end up in the file that your browser loads. Each package's name, version and licence is followed by the text of its own licence file."
+  - Items 5 and 7 say that "what we wrote or added" is under CC BY 4.0, while the README puts the code under MIT. The approved words were used as they are. Recommendation: leave them, because the README's table has the detail.
+- **What the skill should learn:** nothing for `prepare-budget-year`. In general, copy approved words from the approved note by script, then check them with a second script.
 
 ## Review
 

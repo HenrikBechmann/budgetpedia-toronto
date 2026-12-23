@@ -1,5 +1,5 @@
 ---
-title: Staffing always visible, its averages named, and two small fixes, before the deploy
+title: Staffing always visible, its averages named, positions per 100,000, and two small fixes, before the deploy
 status: queued (Henrik is still looking through the dashboard; the planner adds what else is found, until the brief starts)
 written: 2026-12-23
 written_at: af2e3e2
@@ -16,7 +16,7 @@ depends_on: cbrief-042 (staffing measures), cbrief-044 part 1
 
 **Inputs:** `web/dashboard/src/` (App.tsx, Trend.tsx, Staff.tsx, Metrics.tsx, staffing.ts, url.ts, index.css, about.md), `web/dashboard/public/favicon.svg`.
 
-**Approval:** Henrik, 2026-12-23: staffing "should always be visible, but disabled when not available". The planner proposed items 1, 3 and 4, and Henrik answered "got it. make clear that the staff cost numbers are *averages*", which is item 2. The exact words under item 2 are the planner's: show them to Henrik in the Report.
+**Approval:** Henrik, 2026-12-23: staffing "should always be visible, but disabled when not available". The planner proposed items 1, 3 and 4, and Henrik answered "got it. make clear that the staff cost numbers are *averages*", which is item 2. Item 5: Henrik the same day, "staffing doesn't change per 100,000 population, but should imo"; that it applies to positions and not to the averages is the planner's reading, told to Henrik. The exact words under item 2 are the planner's: show them to Henrik in the Report.
 
 ### 1. A "Figures" choice in the top bar
 
@@ -28,7 +28,7 @@ Right after View: **Figures** [ Amounts | Staffing ], in every view, always visi
 - **When it doesn't apply,** Staffing is greyed out, with the reason as the other disabled controls give theirs, and also in words on the page, since a tooltip doesn't show on a phone: "Staffing measures are given for whole programs and groups of programs only." The view shows amounts. Staffing comes back when a whole program, a group or the City is selected again.
 - **In Compare,** Staffing needs both sides to be whole programs or groups, as now.
 - **A program with no measure,** such as City Council, isn't "doesn't apply": keep the choice on and show the reason that the block gives now.
-- **While Staffing is on,** grey out the settings that then have no effect, each with its reason. Work out which from the code, view by view. Per 100,000 population is one in every view. Measure is one in One panel and Trend.
+- **While Staffing is on,** grey out the settings that then have no effect, each with its reason. Work out which from the code, view by view. Measure is one in One panel and Trend. For Per 100,000 population, see item 5.
 - **The address** carries the choice in every view, so that a copied link opens the same thing. Nothing is deployed, so no public link depends on today's form.
 
 ### 2. Say that the figures are averages
@@ -48,7 +48,20 @@ Both dollar figures divide a total by the number of positions. A group adds up f
 
 In a window about 950 pixels wide, "By org units" wraps to three lines. Put the "Select" label above its buttons in the left column, so that they have the full width. No button should need more than two lines at the default column width.
 
+### 5. Positions per 100,000 population
+
+This replaces cbrief-042's rule that the staffing measures are never shown per 100,000 people.
+
+- **Operating positions follow the setting,** as amounts do: positions divided by the City's population that year, times 100,000. The name says so: "Operating positions per 100,000 population". Use one decimal, or two below 10.
+- **The averages don't.** They're already divided by positions, so dividing them by population as well would mean nothing. In One panel, where all three show, they stay as they are, with a line saying so: "The averages are per position, so population doesn't change them." In Trend, with an average chosen, the setting is greyed out with that reason.
+- **Compare** always has a per 100,000 row for amounts. Add the same row for operating positions.
+- The parking tag operations' positions follow the setting too, on their own line.
+- Change the notes that now say it doesn't apply (Staff.tsx, Trend.tsx, Metrics.tsx, and the comments in staffing.ts), and About where needed. Where 2026 shows, the existing note that its population is the 2025 figure applies.
+- No change to `output/staffing.csv`. The dashboard works it out from the population it already has.
+
 **Checks:**
+
+- Positions per 100,000 for the whole City come to 1,776.7 in 2019 and 1,871.3 in 2026 (52,224.1 and 61,224.2 positions; population 2,939,364 and 3,271,830). Recompute every year by script. The averages are the same with the setting on and off.
 
 - In each view, for the City, a group, a program, a service, an activity, an input, and a program with no measure: the Figures choice shows, is on or greyed out as described, and gives its reason. List the results in a table.
 - Each staffing figure is the same as before the change, and matches `output/staffing.csv`: every program and year by script, plus the whole City and one group.

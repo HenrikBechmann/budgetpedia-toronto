@@ -103,7 +103,7 @@ export function CiteDialog({ c, title = 'Cite this figure', onClose }: { c: Cita
       <p>
         <button onClick={() => navigator.clipboard.writeText(text).then(() => setCopied(true))}>{copied ? 'Copied' : 'Copy'}</button>
       </p>
-      <p className="soft">The link opens the dashboard on this same view. The revision number names the published version of the year's figures; earlier revisions stay public.</p>
+      <p className="soft">The link opens the dashboard on this same view.{c.revision && " The revision number names the published version of the year's figures; earlier revisions stay public."}</p>
     </Dialog>
   )
 }

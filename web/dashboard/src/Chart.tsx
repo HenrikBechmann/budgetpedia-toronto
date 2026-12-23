@@ -452,9 +452,30 @@ function Vega({ spec, onPick, swatches, picker, gaps = false, tableBelow = true,
 
 /**
  * "Save the chart": the chart as drawn, with its title, subtitle and source, as a PNG (at twice the size,
- * for print) or an SVG. The chart's own menu stays too.
+ * for print) or an SVG. The chart's own menu stays too. The menu closes on a click outside it, and on Escape, which
+ * gives the focus back to its button (Henrik, 2026-12-23; cbrief-047, item 5).
  */
 export function SaveChart({ view, fileName }: { view: View | null; fileName: string }) {
+  const menu = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    const outside = (e: PointerEvent) => {
+      const m = menu.current
+      if (m?.open && !m.contains(e.target as Node)) m.open = false
+    }
+    const escape = (e: KeyboardEvent) => {
+      const m = menu.current
+      if (e.key !== 'Escape' || !m?.open) return
+      m.open = false
+      m.querySelector('summary')?.focus()
+    }
+    // Capturing, so that a part of the page that stops its clicks still closes the menu
+    document.addEventListener('pointerdown', outside, true)
+    document.addEventListener('keydown', escape)
+    return () => {
+      document.removeEventListener('pointerdown', outside, true)
+      document.removeEventListener('keydown', escape)
+    }
+  }, [])
   const save = async (kind: 'png' | 'svg', e: React.MouseEvent) => {
     e.stopPropagation()
     ;(e.currentTarget.closest('details') as HTMLDetailsElement | null)?.removeAttribute('open')
@@ -467,7 +488,7 @@ export function SaveChart({ view, fileName }: { view: View | null; fileName: str
     if (kind === 'svg') setTimeout(() => URL.revokeObjectURL(url), 1000)
   }
   return (
-    <details className="menu" onClick={e => e.stopPropagation()}>
+    <details className="menu" ref={menu} onClick={e => e.stopPropagation()}>
       <summary aria-disabled={!view}>Save the chart</summary>
       <div role="menu">
         <button role="menuitem" disabled={!view} onClick={e => save('png', e)}>As a picture (PNG)</button>

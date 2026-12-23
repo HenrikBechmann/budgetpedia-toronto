@@ -814,7 +814,8 @@ export function rowTrendSeries(ds: YearData[], path: string[]): Series[] {
  * A citation in three parts, so the link can be a live link where it is printed (Save as PDF):
  * the words before the address, the address of this view, and what follows it (the date retrieved).
  */
-export interface Citation { text: string; url: string; after: string }
+/** revision: whether the text names a published revision, as amounts do and staffing measures don't (cbrief-047, item 3). */
+export interface Citation { text: string; url: string; after: string; revision: boolean }
 export const citationString = (x: Citation) => `${x.text} ${x.url}${x.after}`
 export const today = () => new Date().toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
 export const retrieved = () => ` (retrieved ${today()}).`

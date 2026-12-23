@@ -260,6 +260,7 @@ export default function App() {
         `Statement base: ${c.statement_base}.${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}.`,
       url: location.href,
       after: retrieved(),
+      revision: true,
     }
   }
   document.title = `${selectionName(s.a)} · Dashboard · Budgetpedia Toronto`

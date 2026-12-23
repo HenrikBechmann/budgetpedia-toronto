@@ -28,7 +28,7 @@ html.fixed { --screen-h: 700px; }
 .app { min-width: 1000px; min-height: var(--screen-h); display: flex; flex-direction: column; }
 
 header.top { background: var(--band); color: #fff; display: flex; align-items: flex-end; gap: 2rem; padding: .6rem 1.25rem 0; }
-header.top .brand { font-weight: 650; font-size: 1.15rem; padding-bottom: .55rem; }
+header.top .brand { white-space: nowrap; font-weight: 650; font-size: 1.15rem; padding-bottom: .55rem; }
 header.top .brand a { color: #fff; text-decoration: none; }
 .tabs { display: flex; gap: .25rem; }
 .tabs a { color: #fff; text-decoration: none; padding: .45rem .9rem .5rem; border-radius: 6px 6px 0 0; opacity: .85; }
@@ -167,8 +167,9 @@ table.rows { border-collapse: collapse; font-size: .8rem; }
 .fnote summary { cursor: pointer; color: var(--soft); font-size: .85rem; }
 
 /* Header buttons: Copy link to this view, Save as PDF, About (cbrief-038) */
-.hbtns { margin-left: auto; display: flex; gap: .5rem; align-self: center; padding-bottom: .5rem; }
-.hbtns button { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; padding: .2rem .7rem; font-size: .88rem; }
+/* When copying the link fails, the address box shrinks to fit, so the header keeps one row (cbrief-047, item 4) */
+.hbtns { margin-left: auto; min-width: 0; display: flex; gap: .5rem; align-self: center; padding-bottom: .5rem; }
+.hbtns button { white-space: nowrap; flex: none; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; padding: .2rem .7rem; font-size: .88rem; }
 .hbtns button:hover { background: rgba(255,255,255,.14); }
 
 /* Compare: panel A pale yellow, panel B pale blue. Only the frame and heading are tinted; the figures stay on white.
@@ -262,7 +263,7 @@ html.fixed { scroll-padding-top: 0; }
 html.fixed .rhead { padding: 0; margin-top: 0; }
 
 /* Copy link, when copying fails: the address, selected, to copy by hand */
-.hbtns .addr { font: inherit; font-size: .85rem; padding: .15rem .4rem; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; color: var(--ink); }
+.hbtns .addr { flex: 0 1 auto; min-width: 0; font: inherit; font-size: .85rem; padding: .15rem .4rem; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; color: var(--ink); }
 
 /* Trends with many rows: a box to tick on each row, and a dot of the line's colour beside a row that is charted */
 .manynote { margin: .5rem 0 .4rem; }

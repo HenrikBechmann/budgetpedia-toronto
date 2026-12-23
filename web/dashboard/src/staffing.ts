@@ -21,6 +21,9 @@ export const TAGS = 'P30'
 /** Why nothing shows for a selection below the program. */
 export const STAFF_WHERE = 'Staffing measures are given for whole programs and groups of programs only.'
 
+/** Why most groups under By functions have only dashes (approved by Henrik, 2026-12-23; cbrief-047, item 1). */
+export const STAFF_BY_FUNCTIONS = 'A group has staffing measures only in the years when it holds every service of each of its programs, because the City counts staff by program.'
+
 export type StaffMeasure = 'positions' | 'pay' | 'support'
 export const STAFF_NAMES: Record<StaffMeasure, string> = {
   positions: 'Operating positions', pay: 'Average pay per position', support: 'Average support per position',
@@ -322,6 +325,10 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
   }
   return { ok: true, level, levelName: level ? LEVEL_NAMES[level] ?? level : '', total, parts, charted, rest, codes: [...all] }
 }
+
+/** Whether a trend has a year with no figures because a group of services holds only part of a program: By functions only. */
+export const partPrograms = (lens: Lens, t: StaffTrend) =>
+  !LEVELS[lens].some(isProgramCol) && [t.total, ...t.parts].some(l => l.figs.some(f => f.none === STAFF_WHERE))
 
 /** A staffing line's values for a measure, as the settings give them. */
 export function staffValues(c: Common, l: StaffLine, m: StaffMeasure, scale: Scale): (number | null)[] {

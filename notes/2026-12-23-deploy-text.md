@@ -26,7 +26,9 @@ Approved by Henrik, 2026-12-23: item 2 first, then "all approved as recommended"
 >
 > **Statistics Canada's data.** The price index is adapted from Statistics Canada, [Table 18-10-0005-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501), Consumer Price Index, annual average, released January 19, 2026. This does not constitute an endorsement by Statistics Canada of this product.
 >
-> **Our work.** Copyright 2026 Henrik Bechmann, Budgetpedia. What we wrote or added, including our changes to the City's figures, is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can reuse and adapt it, including commercially. Credit "Budgetpedia (Henrik Bechmann)", link to the licence, and say if you made changes. If you reuse the City's data, include the City's notice above too.
+> **Our work.** Copyright 2026 Henrik Bechmann, Budgetpedia. What we wrote or added, including our changes to the City's figures, is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can reuse and adapt it, including commercially. Credit "Budgetpedia (Henrik Bechmann)", link to the licence, and say if you made changes. If you reuse the City's data, include the City's notice above too. The code is under the MIT licence.
+
+The last sentence was added after the joint review (approved, Henrik, 2026-12-23; cbrief-047, item 2).
 
 ## About text (`web/dashboard/src/about.md`)
 

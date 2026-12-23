@@ -16,7 +16,7 @@ import { VERSION_WORDS } from './version'
 import { Seg } from './Seg'
 import type { StaffChoice, StaffFigures, StaffLine, StaffMeasure, StaffTrend } from './staffing'
 import {
-  METHOD_WORDS, positions, positionsText, scaledPositions, STAFF_AVERAGES, STAFF_MEASURES, STAFF_NAMES, STAFF_TERMS, staffIndex, staffName, staffText, staffTrend, staffValues,
+  METHOD_WORDS, partPrograms, positions, positionsText, scaledPositions, STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_MEASURES, STAFF_NAMES, STAFF_TERMS, staffIndex, staffName, staffText, staffTrend, staffValues,
 } from './staffing'
 
 interface Props {
@@ -98,6 +98,7 @@ function trendCitation(f: Foot): Citation {
         `${f.groupings ? ` ${f.groupings}.` : ''} ${VERSION_WORDS}.`,
       url: location.href,
       after: retrieved(),
+      revision: false,
     }
   }
   return {
@@ -105,6 +106,7 @@ function trendCitation(f: Foot): Citation {
       `${f.title}. ${f.sub}${chartedWords(f)} Statement base: ${f.c.statement_base}.${f.groupings ? ` ${f.groupings}.` : ''} ${VERSION_WORDS}.`,
     url: location.href,
     after: retrieved(),
+    revision: true,
   }
 }
 
@@ -215,7 +217,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
   const dash = t.total.figs.some(f => f.n === null) || t.parts.some(l => l.figs.some(f => f.n === null))
     ? 'A dash means no measure that year: the reasons are in the notes.' : ''
 
-  const { extra } = staffNotes(c, t, tags, scale)
+  const { extra } = staffNotes(c, lens, t, tags, scale)
   const head = many ? cap(t.levelName) : ''
   const series = (l: StaffLine): Series => ({ name: l.name, values: vals(l) })
   const charted = many && t.rest ? t.charted.map(l => l.name) : null
@@ -255,7 +257,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
 }
 
 /** The notes on a staffing trend: estimated counts, programs left out, how a figure is given, and why nothing shows, each with its years. */
-function staffNotes(c: Common, t: StaffTrend, tags: boolean, scale: Scale) {
+function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: Scale) {
   const gather = (pick: (f: StaffFigures) => string[]) => {
     const by = new Map<string, number[]>()
     t.total.figs.forEach(f => pick(f).forEach(k => by.set(k, [...(by.get(k) ?? []), f.year])))
@@ -265,25 +267,28 @@ function staffNotes(c: Common, t: StaffTrend, tags: boolean, scale: Scale) {
   const left = gather(f => f.left.map(x => `${x.name}: ${x.reason}`))
   const how = gather(f => f.notes)
   const none = gather(f => (f.n === null && f.tags === null && f.none ? [f.none] : []))
+  const part = partPrograms(lens, t)
   // The same notes as comment lines, for the downloaded table
   const extra = [
+    ...(part ? [STAFF_BY_FUNCTIONS] : []),
     ...(tags ? [`Plus parking tag operations, which have no measure${scale.per100k ? ' (per 100,000 population)' : ''}: ${t.total.figs.map(f => `${f.year} ${f.tags === null ? '–' : positionsText(scaledPositions(c, f.year, f.tags, scale), scale)}`).join('; ')}`] : []),
     ...estimated.map(e => `Estimated count, ${yearsWords(e.years)}: ${e.text}`),
     ...left.map(e => `Left out of both the positions and the dollars, ${yearsWords(e.years)}: ${e.text}`),
     ...how.map(e => `${yearsWords(e.years)}: ${e.text}`),
   ]
-  return { estimated, left, how, none, extra }
+  return { estimated, left, how, none, part, extra }
 }
 
 /** Those notes as shown below a staffing trend, then the notes on years that can't be compared. children: the view's own. */
 function StaffNotes({ c, t, lens, path, scale, children }: { c: Common; t: StaffTrend; lens: Lens; path: string[]; scale: Scale; children?: React.ReactNode }) {
-  const { estimated, left, how, none } = staffNotes(c, t, false, scale)
+  const { estimated, left, how, none, part } = staffNotes(c, lens, t, false, scale)
   const notes = codeNotes(c, lens, path, t.codes)
   // Lenses with an “In the 2026 structure” choice
   const R = LENS_INFO[lens]?.def.restated
   return (
     <>
       <ul className="notes">
+        {part && <li>{STAFF_BY_FUNCTIONS}</li>}
         {estimated.length > 0 && <li>* Estimated counts: {estimated.map(e => `${e.text} (${yearsWords(e.years)})`).join(' ')}</li>}
         {left.length > 0 && <li>Left out of both the positions and the dollars, with no measure: {left.map(e => `${e.text} (${yearsWords(e.years)})`).join(' ')}</li>}
         {how.map(e => <li key={e.text}><strong>{yearsWords(e.years)}:</strong> {e.text}</li>)}
@@ -334,7 +339,7 @@ function StaffIndexView({ c, lens, path, rootName, scale, chart, groupings, file
   }
   const lastYear = c.years[c.years.length - 1]
   const signed = (v: number) => (v > 0 && pct(v) !== pct(0) ? '+' : '') + pct(v)
-  const words = staffNotes(c, t, false, scale)
+  const words = staffNotes(c, lens, t, false, scale)
   const tags = figs.some(f => f.tags !== null)
   const series = (l: (typeof x.lines)[number]): Series => ({ name: staffName(l.m, scale), values: l.real })
   return (

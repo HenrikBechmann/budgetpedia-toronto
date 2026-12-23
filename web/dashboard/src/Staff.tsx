@@ -30,6 +30,7 @@ function staffCitation(c: Common, f: StaffFigures, selection: string, scale: Sca
       `${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}.`,
     url: location.href,
     after: retrieved(),
+    revision: false,
   }
 }
 

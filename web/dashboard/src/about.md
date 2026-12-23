@@ -93,6 +93,6 @@ Made by [Henrik Bechmann](https://bsky.app/profile/henrikbechmann.bsky.social). 
 
 **Statistics Canada's data.** The price index and population are adapted from Statistics Canada, [Table 18-10-0005-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1810000501), Consumer Price Index, annual average, released January 19, 2026, and [Table 17-10-0155-01](https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710015501), Population estimates, July 1, by census subdivision, released January 14, 2026. This does not constitute an endorsement by Statistics Canada of this product.
 
-**Our work.** Copyright 2026 Henrik Bechmann, Budgetpedia. What we wrote or added, including our changes to the City's figures, is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can reuse and adapt it, including commercially. Credit "Budgetpedia (Henrik Bechmann)", link to the licence, and say if you made changes. If you reuse the City's data, include the City's notice above too.
+**Our work.** Copyright 2026 Henrik Bechmann, Budgetpedia. What we wrote or added, including our changes to the City's figures, is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can reuse and adapt it, including commercially. Credit "Budgetpedia (Henrik Bechmann)", link to the licence, and say if you made changes. If you reuse the City's data, include the City's notice above too. The code is under the MIT licence.
 
 The dashboard uses open-source libraries: [their licences](third-party-licences.txt).

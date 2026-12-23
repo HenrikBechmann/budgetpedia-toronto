@@ -8,11 +8,11 @@ Last updated: 2026-12-23
 
 For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforwards below still hold where this doesn't replace them.
 
-**Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was deployed three times on December 23, the last from 061c4b2 (12:23). cbrief-044 to cbrief-050 are done, and their sessions may be archived. A fresh session reviewed cbrief-048 and cbrief-049: both pass. The front page says "December 23, 2026 (3)": change it on every deploy.
+**Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was last deployed on December 23 at about 13:36, from d49fb3a (version 1.1.1). cbrief-044 to cbrief-052 are done, and their sessions may be archived. A fresh session reviewed cbrief-048 and cbrief-049: both pass. The front page says "December 23, 2026 (4)": change it on every deploy.
 
-**Done December 23, built as version 1.1.1, not deployed:** [cbrief-051](cbrief-051-counts-from-approved-notes.md) (13 staff counts from the approved budget notes) and [cbrief-052](cbrief-052-review-fixes.md) (the visits notice, and four small fixes). The planner recomputed the staff figures: only Parks, Forestry and Recreation 2020 changes, and our estimated share is 26.0% in 2020 and 40.0% in 2021 (the Brief's 45% was the planner's error). No fresh session has reviewed them.
+**Done and deployed December 23:** [cbrief-051](cbrief-051-counts-from-approved-notes.md) (13 staff counts from the approved budget notes) and [cbrief-052](cbrief-052-review-fixes.md) (the visits notice, and four small fixes). The planner recomputed the staff figures: only Parks, Forestry and Recreation 2020 changes, and our estimated share is 26.0% in 2020 and 40.0% in 2021 (the Brief's 45% was the planner's error). No fresh session has reviewed them: do that next ("review cbrief-051 and cbrief-052").
 
-**Waiting for Henrik:** the deploy, with cbrief-052's shorter staffing note. The session that ran the briefs asked, and does it if the answer is yes. It changes the "Last updated" line first and builds again. If this still says "waiting", check the front page's date and the queue.
+**Waiting for Henrik:** nothing.
 
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.

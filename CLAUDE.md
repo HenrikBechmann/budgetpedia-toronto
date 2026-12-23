@@ -41,7 +41,8 @@ Skills start from Henrik's own method. When Henrik corrects a result, add the ge
 - Keep the City's original labels next to any standardized ones.
 - Never drop, merge or adjust rows silently. Report counts and dollar totals before and after each step.
 - A name mapping is a judgement. Keep mappings in their own table, not in code. Record the reason and source for each, and separate pure renames ("&" to "and") from reorganizations, where the program's scope may have changed. Ask when unsure.
-- Cite PDFs by file name and PDF page number.
+- Cite PDFs by file name and PDF page number. When a script writes a quote from a PDF, have it check that the words are on the page it cites.
+- When a document for one year is evidence about another, say which years it covers, and that the rest is our reading.
 - Say "approved budget", not "spending", for the workbook figures. They are budgets, not actuals.
 - Separate what the files show from guesses about why.
 - Taxonomies must be able to change (Henrik, 2026-12-21). A lens's groups live in mapping files keyed by code and year, never in code, so changing one touches nothing else. The codes for the City's units are the stable layer. Groupings on top of them, ours or the City's, can be revised or added to.

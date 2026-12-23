@@ -51,3 +51,5 @@ Done 2026-12-23 by the planner's session (Claude Opus 5.6).
 ## Review
 
 _(only if Henrik asks for one)_
+
+**Answer to question 1:** approved by Henrik, 2026-12-23 ("all approved as recommended"). Both rules are in `CLAUDE.md`.

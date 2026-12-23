@@ -10,16 +10,11 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was deployed three times on December 23, the last from 061c4b2 (12:23). cbrief-044 to cbrief-050 are done, and their sessions may be archived. A fresh session reviewed cbrief-048 and cbrief-049: both pass. The front page says "December 23, 2026 (3)": change it on every deploy.
 
-**Waiting for Henrik:**
-1. **[cbrief-051](cbrief-051-counts-from-approved-notes.md):** 13 staff counts for 2020 and 2021 that we marked as estimates are printed in the approved budget notes. One changes: Parks, Forestry and Recreation in 2020, by one position. Recommended: approve.
-2. **The visits notice:** more exact wording, at the end of [cbrief-049](cbrief-049-count-visits.md)'s Review. Recommended: yes, at the next deploy.
-3. **Two general rules for `CLAUDE.md`,** in [cbrief-050](cbrief-050-staff-positions-skill.md)'s Report. Recommended: add both.
+**Next: run cbrief-051, then cbrief-052, in one coding session** ("run the next cbrief"). Henrik approved both on December 23. They share one build, and need Henrik's word before the deploy.
+- **[cbrief-051](cbrief-051-counts-from-approved-notes.md):** 13 staff counts for 2020 and 2021 from the approved budget notes, in place of our estimates.
+- **[cbrief-052](cbrief-052-review-fixes.md):** the new wording of the visits notice, and four small fixes from the reviews.
 
-**For the next small coding brief,** with cbrief-051 if approved, then one deploy (from the reviews of cbrief-048 and cbrief-049):
-- put the calls in `visits.js` in a `try`, so that an error there can't stop the dashboard from opening;
-- make the dashboard's build stop when it can't find the front page's "Last updated" line;
-- in the whole-City staffing trend, give each program left out one note with its years, instead of repeating it for each year;
-- set the version in `web/dashboard/package-lock.json` to match `package.json`.
+**Waiting for Henrik:** nothing. Both general rules are in `CLAUDE.md`.
 
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.

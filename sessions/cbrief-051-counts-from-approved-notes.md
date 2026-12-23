@@ -1,6 +1,6 @@
 ---
 title: Use the City's own staff counts from the approved budget notes, 2020 and 2021
-status: waiting
+status: queued
 written: 2026-12-23
 written_at: 84176e8
 depends_on: pbrief-011 (approved 2026-12-22); cbrief-050
@@ -34,7 +34,7 @@ The Lobbyist Registrar in 2020 stays an estimate, because its note gives no spli
 
 **Inputs:** the 13 notes in `data/budget notes/`; `scripts/export_staff_positions.py` and `export_staffing.py`; `mappings/staff-positions.estimates.csv`.
 
-**Approval:** needed from Henrik, because it takes 13 approved rows out of the estimates file and changes one published figure.
+**Approval:** Henrik, 2026-12-23: "all approved as recommended". The question named the 13 counts and the change to Parks, Forestry and Recreation. It was needed because this takes 13 approved rows out of the estimates file and changes one published figure.
 
 **Output:**
 - 13 `budget note` rows in the 2020 and 2021 staff tables. The script now ties such a row to a `book only` row, so it must also accept a `total` row.

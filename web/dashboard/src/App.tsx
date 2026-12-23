@@ -20,7 +20,7 @@ import type { StaffChoice } from './staffing'
 import { Splitter } from './Splitter'
 import { CiteDialog, RowsDialog } from './Dialogs'
 import { About } from './About'
-import { VERSION_LINE, VERSION_WORDS } from './version'
+import { VERSION, VERSION_LINE, VERSION_WORDS } from './version'
 
 const LAYOUT_KEY = 'budgetpedia-dashboard-layout'
 /** left: the selection's width; split: panel A's share of the width; pairH: the compare panels' height, above the measurements. */
@@ -540,6 +540,7 @@ function Header({ onAbout }: { onAbout: () => void }) {
         <a href={home}>Overview</a>
         <a href="./" aria-current="page">Dashboard</a>
       </nav>
+      <span className="ver" title={VERSION_LINE}>Version {VERSION}</span>
       <div className="hbtns">
         {copied === 'failed' && (
           <input className="addr" readOnly value={address} aria-label="This view's address" size={28}

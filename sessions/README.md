@@ -49,8 +49,8 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-051](cbrief-051-counts-from-approved-notes.md) | Use the City's own staff counts from the approved budget notes: 13 programs in 2020 and 2021 | done 2026-12-23, deployed; one count changes, by −1.0 |
-| [cbrief-052](cbrief-052-review-fixes.md) | The visits notice, and four small fixes from the reviews of cbrief-048 and cbrief-049 | done 2026-12-23, deployed with cbrief-051 as 1.1.1 |
+| [cbrief-051](cbrief-051-counts-from-approved-notes.md) | Use the City's own staff counts from the approved budget notes: 13 programs in 2020 and 2021 | done 2026-12-23, deployed; one count changes, by −1.0; reviewed 2026-12-23, passes |
+| [cbrief-052](cbrief-052-review-fixes.md) | The visits notice, and four small fixes from the reviews of cbrief-048 and cbrief-049 | done 2026-12-23, deployed with cbrief-051 as 1.1.1; reviewed 2026-12-23, passes |
 | [cbrief-050](cbrief-050-staff-positions-skill.md) | The `prepare-staff-positions` skill: the method for a year's staff counts, with a cold test | done 2026-12-23; the test matched every approved count, and found 13 estimates that the City prints (cbrief-051) |
 | [cbrief-049](cbrief-049-count-visits.md) | Count visits to the front page and the dashboard with GoatCounter, without cookies, and tell readers | done 2026-12-23, deployed; visits show in GoatCounter; reviewed 2026-12-23, passes |
 | [cbrief-047](cbrief-047-before-the-deploy.md) | Five small changes before the deploy: a note on staffing by functions, the code's licence, the citation's revision sentence, the header when copying fails, and the Save the chart menu | done 2026-12-23 (a8acc50, e9c8121; built from e9c8121, checks pass); approved by Henrik the same day; not reviewed by a fresh session; **the dashboard was deployed 2026-12-23** (12c5484), with cbrief-037 to cbrief-047 |

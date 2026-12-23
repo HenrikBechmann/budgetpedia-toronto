@@ -79,4 +79,28 @@ Done 2026-12-23 (Claude Opus 5.6), in the same session as cbrief-052. Deployed 2
 
 ## Review
 
-_(added by a fresh session)_
+**Result: passes, with one word in About to change.** All 13 counts are the City's own, and only one figure moves. Reviewed 2026-12-23 by a fresh session (Claude Opus 5.6).
+
+**What I checked**
+
+- **The 13 quotes,** against text that I extracted from the budget notes myself. Each is on the page cited, with the Brief's figures. In one (Social Development, Finance and Administration 2020, page 4), the extracted text has stray list numbers in the middle of the sentence. All 13 notes say that Council approved or adopted the recommendations.
+- **`output/staffing.csv`, old against new.** It has 468 rows both times, with the same columns and order. Exactly 13 rows changed, in their source and notes. Only Parks, Forestry and Recreation 2020 changed in its figures: 4,482.2 to 4,481.2 positions. Pay and support in dollars are the same everywhere.
+- **City totals.** 2020 goes from 52,972.0 to 52,971.0, and no other year changes. The estimated share falls from 48.3% to 26.0% in 2020, and from 48.2% to 40.0% in 2021, as the Report says.
+- **No double counting.** The staff tables gain 10 rows in 2020 and 3 in 2021, all `budget note` rows. The sums of the `total` and `book only` rows are unchanged: 57,269.7 and 57,802.45. The other six years' tables are identical.
+- **The estimates file.** It goes from 117 rows to 104: exactly the 13 are gone, and none was added.
+- **A second run in a separate copy.** The staff tables for 2020 to 2022, and `output/staffing.csv`, came out identical.
+- **The estimates that remain in 2020 and 2021.** I searched the notes for a split that was missed, and found none.
+- **Old figures.** None is left in About, `docs/`, `notes/`, the README, the front page or the skills.
+
+**Findings, by importance**
+
+1. **About calls all of these notes "approved", and one isn't.** It says "Some programs' approved budget notes give the split". The split for Solid Waste Management Services 2020 comes from staff's version, whose total equals the budget book's approved figure. The staff table says so. Suggested fix: drop the word "approved" at the next deploy.
+2. **The Report leaves out one small change.** Support per position for Parks 2020 also moves, from $11,294 to $11,297.
+
+**Not checked**
+
+- A second run of the staff tables for 2019 and 2023 to 2026. Their files didn't change.
+
+**Question for Henrik**
+
+- **Drop "approved" from that sentence in About?** Recommended: yes, at the next deploy. It isn't urgent.

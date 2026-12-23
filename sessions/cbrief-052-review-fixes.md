@@ -69,4 +69,29 @@ Toronto and Region Conservation Authority (2019) and Housing Secretariat (2022) 
 
 ## Review
 
-_(added by a fresh session)_
+**Result: passes, with one repeated note to tidy.** All four fixes work, and the live files are the ones reviewed. Reviewed 2026-12-23 by a fresh session (Claude Opus 5.6).
+
+**What I checked**
+
+- **The notice.** It is word for word the Brief's on the front page and in About, and it shows on both pages. The old wording is gone from the build.
+- **`visits.js`, 14 cases in a small test harness.** When `fetch` throws or returns nothing, or the `#dont-count` step throws, no error reaches the page. The old file fails in those cases. A normal visit still sends one request, with only fixed values, and another host sends none. In a real browser with a `fetch` that throws, the dashboard opens normally.
+- **The "Last updated" line.** The build stops with a clear message when the line is reworded. It works with "(4)", and with no number.
+- **The merged reasons (item 4).** I rebuilt all 127 reasons in the dashboard's data, estimates included, from the merged text, and none was wrong. The whole City's staffing trend shows 4 entries, and the downloaded table has the same 4.
+- **The build and the live site.** A build from a clean copy of d49fb3a gives the same 15 dashboard files, byte for byte. All 19 live files equal the local ones. In `package-lock.json`, only the version changed. The type check passes.
+- **In a real browser** (headless Chromium), from the built files, with GoatCounter intercepted: the staffing trend at 1,400 and 390 pixels, several single programs, About, and the front page at both widths. Each page sent one request. There were no console errors, and no other outside site was contacted.
+- **The check that the review of cbrief-049 missed.** Changing the trend to one panel, then Back, returns to the same address and sends nothing more.
+
+**Findings, by importance**
+
+1. **A trend of one left-out program still repeats its reason.** City Council alone shows the merged entry, then the same reason in seven lines that begin "No staffing measure". Housing Secretariat alone shows its 2022 reason twice. Nothing shown is wrong. The second list was there before this brief, and item 4 only merged the first. Suggested fix: when one left-out program is selected, show only one of the two lists (`staffNotes` in `Trend.tsx`).
+
+**Not checked**
+
+- A "Last updated" line for another day, except by reading the code.
+- The live pages in a browser. I compared their files only.
+- GoatCounter's settings, which only Henrik can see.
+- Safari, Firefox and a real phone.
+
+**Question for Henrik**
+
+- **Fix the repeated reason?** Recommended: yes, with the next dashboard change. It isn't urgent.

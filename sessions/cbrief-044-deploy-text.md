@@ -1,6 +1,6 @@
 ---
 title: The approved text and notices for the dashboard's deploy
-status: waiting (part 1 done 2026-12-23, commit 4be6f70; part 2, the build, waits for the Workboxes clear and the fixes from Henrik's own look at the dashboard)
+status: done 2026-12-23 (part 1 commit 4be6f70; built from 3481a73, not deployed); one small header fault is with the planner, under cbrief-046
 written: 2026-12-23
 written_at: 5303c96
 depends_on: notes/2026-12-23-deploy-text.md (approved 2026-12-23)
@@ -60,7 +60,7 @@ depends_on: notes/2026-12-23-deploy-text.md (approved 2026-12-23)
 
 ## Report
 
-**Part 1 only, run 2026-12-23. Commit 4be6f70. Part 2, the build, hasn't started. Nothing is deployed.**
+**Both parts run 2026-12-23. Part 1 is commit 4be6f70. Part 2 built the dashboard from 3481a73, after cbrief-045 and cbrief-046. Nothing is deployed.** The points from "Model and usage" to "What the skill should learn" are part 1's, as written then. Part 2's results follow them.
 
 - **Model and usage:** Claude Opus 5.6 (Claude Code). No `/usage` reading was taken, because part 1 is small.
 - **Built:**
@@ -77,12 +77,25 @@ depends_on: notes/2026-12-23-deploy-text.md (approved 2026-12-23)
   - `web/dashboard/public/data/`, `output/` and `mappings/` are unchanged.
 - **What the brief got wrong:** nothing.
 - **Left out, and why:**
-  - Part 2: the build, the look in a browser at both widths, following the new links, and the check that `third-party-licences.txt` opens from the drawer. It waits for the Workboxes clear and for the fixes from Henrik's own look at the dashboard. The new links haven't been opened.
+  - Part 2, which was still waiting when part 1 finished. See below.
   - Items 1 and 9, which go out with the deploy.
 - **Decisions still needed from Henrik:** none are needed for part 2. Two things to know:
   - The first lines of `third-party-licences.txt` are new public words, written from the brief: "The dashboard is built with the 91 packages listed here. Some of them don't end up in the file that your browser loads. Each package's name, version and licence is followed by the text of its own licence file."
   - Items 5 and 7 say that "what we wrote or added" is under CC BY 4.0, while the README puts the code under MIT. The approved words were used as they are. Recommendation: leave them, because the README's table has the detail.
 - **What the skill should learn:** nothing for `prepare-budget-year`. In general, copy approved words from the approved note by script, then check them with a second script.
+
+### Part 2: the build and the look in a browser
+
+- **Slot:** the planner's OK, until 11:10 EST. The build ran from 10:46:46 to 10:46:48. The preview (Python's file server on `web/public/`, port 5191) and one headless Chromium ran from 10:47:19 to 10:47:42. An earlier start at 10:47:12 stopped at once, because the script's Playwright looked for a browser version that isn't installed. Both servers were stopped by process id, and port 5191 was free afterward. Ports 8080 and 5182 were left alone.
+- **The build:** from 3481a73, with a clean tree. The version line reads "Dashboard version 1 (beta) · built December 23, 2026, from commit 3481a73", with no "+". `package-lock.json` hasn't changed since the licences file was written. The built `data/` and `third-party-licences.txt` are identical to the ones in `web/dashboard/public/`. Later commits that touch only `sessions/` don't make the build out of date.
+- **Front page,** at 1280 pixels and on an emulated phone (390 by 844): the sections are in the approved order, and nothing scrolls sideways. The "dashboard" link opens the dashboard. "Last updated" still says December 21, because item 1 waits for the deploy.
+- **About,** at both sizes: all the new passages show, in place, with no stray markup. On the phone the dashboard keeps its fixed width of about 1,000 pixels, as before.
+- **`third-party-licences.txt`** opens from the drawer in a new tab at both sizes, with all 91 packages.
+- **New links to other sites:** six of the eight open the right page: Alex Freeman's page and repository, the Open Government Licence, CC BY 4.0, and the 2019 and 2026 pages on GitHub. **The two Statistics Canada tables couldn't be checked:** the site answered the headless browser with 403 and a "Just a moment..." page, which is its check for automated visitors. Their addresses are the ones in the README. A person should click both once.
+- **Tab icons:** both files load as SVG and draw correctly, and both pages name them. A headless browser has no tabs, so the icon in a real tab wasn't seen.
+- **Errors:** no page error, console error or failed request on our own pages.
+- **Header:** see cbrief-046's Report. It has one small fault, below about 1,100 pixels, when copying the link fails.
+- **Not done:** a real phone, Safari and Firefox.
 
 ## Review
 

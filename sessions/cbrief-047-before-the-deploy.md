@@ -1,6 +1,6 @@
 ---
 title: Five small changes before the deploy, from the joint review and Henrik
-status: done 2026-12-23 (a8acc50, e9c8121; built from e9c8121, checks pass, not deployed)
+status: done 2026-12-23 (a8acc50, e9c8121; built from e9c8121, checks pass; deployed 2026-12-23, 12c5484)
 written: 2026-12-23
 written_at: 8786c40
 depends_on: cbrief-042 to cbrief-046

@@ -1,6 +1,6 @@
 ---
 title: Five small changes before the deploy, from the joint review and Henrik
-status: running 2026-12-23, in the planner session
+status: done 2026-12-23 (a8acc50, e9c8121; built from e9c8121, checks pass, not deployed)
 written: 2026-12-23
 written_at: 8786c40
 depends_on: cbrief-042 to cbrief-046
@@ -31,3 +31,26 @@ depends_on: cbrief-042 to cbrief-046
 **Out of scope:** the review's minor findings, any change to `output/`, `mappings/` or `data/`, and deploying.
 
 **Done when:** the checks are in the Report, and the changes are committed and pushed.
+
+## Report
+
+- **Model and usage:** Claude Opus 5.6 (Claude Code), in the planner session. The last `/usage` reading, just before this work, was 66% of the week and 98% of Fable.
+- **Built:** all five changes, in commits a8acc50 and e9c8121. The dashboard was built from e9c8121 at 11:29 EST. Not deployed.
+- **Check results:** every check in the Brief passes on that build, in a headless Chromium. There were no page or console errors.
+  - **The note** shows in both function groupings, as a table and as a chart, for a single domain, and in the downloaded table. It doesn't show by program, by org units or by inputs.
+  - **The revision sentence** shows when citing an amount and a trend of amounts, and not for the three kinds of staffing citation.
+  - **The header** is 46 pixels high at 800, 950, 1080, 1100 and 1400 pixels, with and without the address box, and nothing overlaps. The box shrinks to 116 pixels at the narrowest, with the address selected.
+  - **The menu** closes on a click on the page, on the chart and on the chart's own menu, and on Escape, which puts the focus back on its button. Both formats still save.
+  - **The licence sentence** is on the front page and in About. The version line has no "+".
+- **A fault found and fixed on the way:** the first build (11:11, from 0f2ed5f) showed the note only with the City service groupings. The Budgetpedia groupings have a program level, which the first version of the test took to mean another lens. It now goes by the lens's key, the service code.
+- **Known, left as is:** by functions, "All three" for the whole City shows the note too, though that view has no dashes. The note is true there, but not needed. Hiding it is a small change for a later build.
+- **What the brief got wrong:** nothing.
+- **Left out, and why:** nothing.
+- **Slots:** 11:11:01 to 11:12:02 and 11:29:10 to 11:29:40, both agreed with Workboxes. Port 5191 was free after each.
+- **Not checked:** Safari, Firefox and a real phone. No fresh session has reviewed these five changes.
+- **Decisions still needed from Henrik:** when to deploy.
+- **What the skill should learn:** nothing.
+
+## Review
+
+_(none yet)_

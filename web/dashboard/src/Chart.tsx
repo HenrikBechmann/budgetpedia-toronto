@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react'
 import embed from 'vega-embed'
 import type { VisualizationSpec } from 'vega-embed'
+import { logger, Warn } from 'vega'
 import type { View } from 'vega'
 
 export const INK = '#1c2733', SOFT = '#55636f', GRID = '#e6eaee', LINE = '#d5dce2'
@@ -57,7 +58,7 @@ export function Bars({ title, subtitle, bars, domain, unit, onPick, onView }: Ba
     ],
     config,
   } as VisualizationSpec
-  return <Vega spec={spec} onPick={onPick} onView={onView} />
+  return <Vega spec={spec} tableBelow={false} onPick={onPick} onView={onView} />
 }
 
 /** A line over the years. rest: the rows not charted, added up ("Other"), whose name never gets an end year. */
@@ -66,8 +67,11 @@ export interface Line { name: string; values: { year: number; value: number | nu
 /** The colour of a line that adds up the rows not charted: a neutral grey, never a series colour. */
 export const OTHER = '#8a96a1'
 
-/** Field names that hold dots or brackets have to be escaped in Vega-Lite. */
-const fieldName = (name: string) => name.replace(/([.[\]\\])/g, '\\$1')
+/**
+ * The lines' field names in the spec: s0, s1, … in order. The City's names are only ever shown, never used as field
+ * names, because an apostrophe, a dot or a bracket in one can stop Vega-Lite from drawing (cbrief-045, item 7).
+ */
+const lineKey = (i: number) => `s${i}`
 
 const HEIGHT = 320, LABEL_LH = 14, LABEL_LINES = 3
 
@@ -78,27 +82,40 @@ const HEIGHT = 320, LABEL_LH = 14, LABEL_LINES = 3
  * Clicking a line, or its name, makes the line heavier and fades the others a little; clicking it again
  * clears it, and so does a click in an empty part of the plot. More than one line can be picked.
  * The tooltip shows each line's colour beside its name.
+ * tableBelow: false where the page has no table of the figures below the chart, for the message shown if it can't be drawn.
+ * base: the lines are an index that starts at this value (100). The scale then needn't take in zero, the gridline at the
+ * base is darker, and a year with no figure leaves a gap in the line; otherwise the line is joined across it.
  */
-export function Lines({ title, subtitle, lines, unit, onView }: { title: string; subtitle: string[]; lines: Line[]; unit: string; onView?: (view: View | null) => void }) {
-  const names = lines.map(l => l.name)
+interface LinesProps { title: string; subtitle: string[]; lines: Line[]; unit: string; base?: number; tableBelow?: boolean; onView?: (view: View | null) => void }
+export function Lines(props: LinesProps) {
+  const { spec, swatches } = linesSpec(props)
+  return <Vega spec={spec} swatches={swatches} picker={props.lines.length > 1 ? props.lines : undefined} gaps={props.base !== undefined} tableBelow={props.tableBelow} onView={props.onView} />
+}
+
+/** The spec of a Lines chart, and each line's name and colour by its key. */
+export function linesSpec({ title, subtitle, lines, unit, base }: LinesProps): { spec: VisualizationSpec; swatches: Swatches } {
+  const keys = lines.map((_l, i) => lineKey(i))
   const colours = lines.map((l, i) => l.color ?? SERIES[i % SERIES.length])
-  const values = lines.flatMap(l => l.values.filter(v => v.value !== null).map(v => ({ ...v, series: l.name })))
-  const many = names.length > 1
-  // The picked lines are a list of names, set by the click handler in Vega below.
+  const values = lines.flatMap((l, i) => l.values.filter(v => v.value !== null || base !== undefined).map(v => ({ ...v, series: keys[i] })))
+  const many = keys.length > 1
+  // The picked lines are a list of keys, set by the click handler in Vega below.
   const shown = (f: string) => `length(pick) == 0 || indexof(pick, ${f}) >= 0`
-  const color = { field: 'series', type: 'nominal', scale: { domain: names, range: colours }, legend: null }
+  const color = { field: 'series', type: 'nominal', scale: { domain: keys, range: colours }, legend: null }
   const faded = { condition: { test: shown('datum.series'), value: 1 }, value: 0.35 }
   const weight = { condition: { test: 'indexof(pick, datum.series) >= 0', value: 3.5 }, value: 2 }
   // The scale is worked out here, not by Vega, so that the names at the lines' ends can be kept apart in pixels
-  const domain = niceDomain(values.map(v => v.value as number))
-  const y = { field: 'value', type: 'quantitative', title: unit, scale: { domain, nice: false, zero: false }, axis: { tickCount: 5, format: ',~f' } }
+  const domain = niceDomain(values.flatMap(v => v.value ?? []), base ?? 0)
+  const y = { field: 'value', type: 'quantitative', title: unit, scale: { domain, nice: false, zero: false }, axis: {
+    tickCount: 5, format: ',~f',
+    ...(base !== undefined && { gridColor: { condition: { test: `datum.value === ${base}`, value: OTHER }, value: GRID } }),
+  } }
   // Each line's name goes in one column at the right, level with its last amount; a line that ended early says when
   const years = [...new Set(lines.flatMap(l => l.values.map(v => v.year)))].sort((a, b) => a - b)
   const lastYear = years[years.length - 1]
-  const ends = many ? lines.flatMap(l => {
+  const ends = many ? lines.flatMap((l, i) => {
     const last = [...l.values].reverse().find(v => v.value !== null)
     const label = last && last.year < lastYear && !l.rest ? `${l.name} (to ${last.year})` : l.name
-    return last ? [{ series: l.name, label, value: last.value as number }] : []
+    return last ? [{ series: keys[i], label, value: last.value as number }] : []
   }) : []
   const spec: VisualizationSpec = {
     $schema: 'https://vega.github.io/schema/vega-lite/v6.json',
@@ -127,7 +144,7 @@ export function Lines({ title, subtitle, lines, unit, onView }: { title: string;
         mark: { type: 'rule', color: SOFT, strokeWidth: 1 },
         encoding: {
           opacity: { condition: { param: 'hover', empty: false, value: 0.5 }, value: 0 },
-          tooltip: [{ field: 'year', type: 'ordinal', title: 'Year' }, ...names.map(n => ({ field: fieldName(n), type: 'nominal', title: n }))],
+          tooltip: [{ field: 'year', type: 'ordinal', title: 'Year' }, ...keys.map(k => ({ field: k, type: 'nominal', title: k }))],
         },
       },
       {
@@ -139,13 +156,15 @@ export function Lines({ title, subtitle, lines, unit, onView }: { title: string;
     ],
     config,
   } as VisualizationSpec
-  const swatches = Object.fromEntries(names.map((n, i) => [n, colours[i]]))
-  return <Vega spec={spec} swatches={swatches} picker={many ? lines : undefined} onView={onView} />
+  return { spec, swatches: Object.fromEntries(lines.map((l, i) => [keys[i], { name: l.name, colour: colours[i] }])) }
 }
 
-/** A y scale's range that takes in every value and zero, rounded out to about five even steps. */
-function niceDomain(vs: number[]): [number, number] {
-  let lo = Math.min(0, ...vs), hi = Math.max(0, ...vs)
+/** Each line's name and colour, by its key in the spec. */
+type Swatches = Record<string, { name: string; colour: string }>
+
+/** A y scale's range that takes in every value and the base (zero, or an index's 100), rounded out to about five even steps. */
+function niceDomain(vs: number[], base: number): [number, number] {
+  let lo = Math.min(base, ...vs), hi = Math.max(base, ...vs)
   if (lo === hi) hi = lo + 1
   const raw = (hi - lo) / 5, mag = 10 ** Math.floor(Math.log10(raw))
   const step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) ?? raw
@@ -249,9 +268,9 @@ function ellipsis(text: string, font: string, width: number): string {
 
 /**
  * The line nearest a click in the plot, if one is within a few pixels; undefined if none is;
- * null if the click was outside the plot. The hover layer lies over the lines, so this is worked out from the scales.
+ * null if the click was outside the plot. gaps: a line isn't joined across a year with no figure. The hover layer lies over the lines, so this is worked out from the scales.
  */
-function nearestLine(view: View, e: MouseEvent, lines: Line[]): string | undefined | null {
+function nearestLine(view: View, e: MouseEvent, lines: Line[], gaps: boolean): string | undefined | null {
   const svg = view.container()?.querySelector('svg')
   if (!svg) return null
   const box = svg.getBoundingClientRect()
@@ -262,8 +281,10 @@ function nearestLine(view: View, e: MouseEvent, lines: Line[]): string | undefin
   const half = xs.bandwidth ? xs.bandwidth() / 2 : 0
   let best: string | undefined, bestD = 10
   for (const l of lines) {
-    const pts = l.values.filter(v => v.value !== null).map(v => [xs(v.year) + half, ys(v.value)] as [number, number])
+    const vs = gaps ? l.values : l.values.filter(v => v.value !== null)
+    const pts = vs.map(v => (v.value === null ? null : [xs(v.year) + half, ys(v.value)] as [number, number]))
     pts.forEach((a, i) => {
+      if (!a) return
       const b = pts[i + 1] ?? a
       const dx = b[0] - a[0], dy = b[1] - a[1], len = dx * dx + dy * dy
       const t = len ? Math.max(0, Math.min(1, ((px - a[0]) * dx + (py - a[1]) * dy) / len)) : 0
@@ -275,17 +296,17 @@ function nearestLine(view: View, e: MouseEvent, lines: Line[]): string | undefin
 }
 
 /**
- * The tooltip, as vega-tooltip draws it, with a dot of the line's colour before each line's name.
- * Lines with no amount that year are left out.
+ * The tooltip, as vega-tooltip draws it, with a dot of the line's colour before each line's name,
+ * which stands in for the line's key. Lines with no amount that year are left out.
  */
-function tooltipWith(swatches: Record<string, string>) {
+function tooltipWith(swatches: Swatches) {
   return (value: any, toHtml: (v: any) => string) => {
     if (value === null || typeof value !== 'object' || Array.isArray(value)) return toHtml(value)
     const rows = Object.entries(value)
       .filter(([, v]) => v !== undefined && v !== null && v !== 'undefined' && v !== 'null' && v !== '')
       .map(([k, v]) => {
-        const dot = swatches[k] ? `<span class="swatch" style="background:${swatches[k]}"></span>` : ''
-        return `<tr><td class="key">${dot}${toHtml(k)}</td><td class="value">${toHtml(v)}</td></tr>`
+        const dot = swatches[k] ? `<span class="swatch" style="background:${swatches[k].colour}"></span>` : ''
+        return `<tr><td class="key">${dot}${toHtml(swatches[k]?.name ?? k)}</td><td class="value">${toHtml(v)}</td></tr>`
       })
     return `<table>${rows.join('')}</table>`
   }
@@ -343,8 +364,8 @@ function textWidth(text: string, font: string): number {
   return ctx.measureText(text).width
 }
 
-function Vega({ spec, onPick, swatches, picker, onView }: {
-  spec: VisualizationSpec; onPick?: (key: string) => void; swatches?: Record<string, string>; picker?: Line[]; onView?: (view: View | null) => void
+function Vega({ spec, onPick, swatches, picker, gaps = false, tableBelow = true, onView }: {
+  spec: VisualizationSpec; onPick?: (key: string) => void; swatches?: Swatches; picker?: Line[]; gaps?: boolean; tableBelow?: boolean; onView?: (view: View | null) => void
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const viewTo = useRef(onView)
@@ -353,8 +374,9 @@ function Vega({ spec, onPick, swatches, picker, onView }: {
   pick.current = onPick
   const lines = useRef(picker)
   lines.current = picker
-  const chosen = useRef<string[]>([]) // the picked lines, kept when the chart is redrawn
+  const chosen = useRef<string[]>([]) // the picked lines' names, kept when the chart is redrawn
   const [width, setWidth] = useState(0)
+  const [failed, setFailed] = useState('') // the spec that couldn't be drawn, if the last one couldn't
   useEffect(() => {
     if (!ref.current) return
     const ro = new ResizeObserver(([e]) => setWidth(Math.round(e.contentRect.width / 10) * 10))
@@ -367,16 +389,40 @@ function Vega({ spec, onPick, swatches, picker, onView }: {
     if (!ref.current || !width) return
     let done = false
     let finalize: (() => void) | undefined
+    const el = ref.current
+    const fail = (e: unknown) => {
+      console.error('Chart not drawn:', e)
+      if (done) return
+      el.replaceChildren()
+      viewTo.current?.(null)
+      setFailed(fitted)
+    }
+    // Vega only logs an error met while it draws, and leaves the chart empty; once drawn, an error is just logged
+    let drawn = false
+    const log = logger(Warn)
+    const logError = log.error
+    log.error = (...args: unknown[]) => {
+      if (drawn) return logError.apply(log, args as string[])
+      fail(args[0])
+      return log
+    }
+    // The signal holds the lines' keys, which change with the lines; the names chosen are kept
+    const signalPick = (view: View) => {
+      const names = lines.current?.map(l => l.name) ?? []
+      view.signal('pick', chosen.current.map(n => lineKey(names.indexOf(n)))).runAsync()
+    }
     const tooltip = colours !== '{}' ? { formatTooltip: tooltipWith(JSON.parse(colours)) } : undefined
-    embed(ref.current, JSON.parse(fitted), { actions, renderer: 'svg', ...(tooltip && { tooltip }) }).then(r => {
+    embed(el, JSON.parse(fitted), { actions, renderer: 'svg', logger: log, ...(tooltip && { tooltip }) }).then(r => {
       if (done) { r.finalize(); return }
       finalize = r.finalize
+      drawn = true
+      setFailed('')
       const view = r.view
       viewTo.current?.(view)
       if (lines.current) {
         const names = lines.current.map(l => l.name)
         chosen.current = chosen.current.filter(n => names.includes(n))
-        if (chosen.current.length) view.signal('pick', chosen.current).runAsync()
+        if (chosen.current.length) signalPick(view)
       }
       view.addEventListener('click', (e, item) => {
         const key = (item as { datum?: { key?: string } } | null)?.datum?.key
@@ -385,17 +431,23 @@ function Vega({ spec, onPick, swatches, picker, onView }: {
         const it = item as any
         let name: string | undefined | null
         // A name at a line's end, or its dot, picks that line
-        if (it?.mark?.marktype === 'text' && typeof it.datum?.series === 'string') name = it.datum.series
-        else name = nearestLine(view, e as MouseEvent, lines.current)
+        if (it?.mark?.marktype === 'text' && typeof it.datum?.series === 'string') name = lines.current.find((_l, i) => lineKey(i) === it.datum.series)?.name
+        else name = nearestLine(view, e as MouseEvent, lines.current, gaps)
         if (name === null) return
         const cur = chosen.current
         chosen.current = name === undefined ? [] : cur.includes(name) ? cur.filter(n => n !== name) : [...cur, name]
-        view.signal('pick', chosen.current).runAsync()
+        signalPick(view)
       })
-    })
+    }).catch(fail)
     return () => { done = true; viewTo.current?.(null); finalize?.() }
-  }, [fitted, colours, width])
-  return <div className="vega" ref={ref} />
+  }, [fitted, colours, width, gaps])
+  const bad = failed !== '' && failed === fitted
+  return (
+    <>
+      {bad && <p className="soft">This chart couldn't be drawn. {tableBelow ? 'The table below has the figures.' : 'Choose Show: Table to see the figures.'}</p>}
+      <div className="vega" ref={ref} />
+    </>
+  )
 }
 
 /**

@@ -1,4 +1,4 @@
-// Staffing measures (cbrief-042): operating positions, pay per position and support per position, from
+// Staffing measures (cbrief-042): operating positions, average pay per position and average support per position, from
 // output/staffing.csv, which scripts/export_dashboard.py writes into common.json. The arithmetic is here, as in model.ts.
 //
 // They are given only for whole programs, groups of programs and the whole City: never for a service, an activity, a
@@ -6,6 +6,9 @@
 // holds every service of each of its programs in that year (cbrief-043, item 8). A group adds first, then divides. Programs without a measure are left out of both the
 // positions and the dollars, and are listed. The 394 positions in parking tag operations (Non-Program Expenditures, P30)
 // have no measure: they show on a line of their own (Henrik, 2026-12-22, choice A).
+//
+// Positions can be shown per 100,000 population, as amounts can (cbrief-045, item 5, replacing cbrief-042's rule). The two
+// dollar figures are averages over the positions, so population never applies to them.
 
 import type { Col, Common, StaffEntry, YearData } from './data'
 import { label } from './data'
@@ -20,8 +23,18 @@ export const STAFF_WHERE = 'Staffing measures are given for whole programs and g
 
 export type StaffMeasure = 'positions' | 'pay' | 'support'
 export const STAFF_NAMES: Record<StaffMeasure, string> = {
-  positions: 'Operating positions', pay: 'Pay per position', support: 'Support per position',
+  positions: 'Operating positions', pay: 'Average pay per position', support: 'Average support per position',
 }
+/** What a staffing trend charts: one measure, or all three as an index (cbrief-045, item 6). */
+export type StaffChoice = StaffMeasure | 'all'
+export const STAFF_MEASURES: StaffMeasure[] = ['positions', 'pay', 'support']
+
+/** A measure's name as the settings give it: positions can be per 100,000 population, the averages can't. */
+export const staffName = (m: StaffMeasure, scale: Scale) =>
+  m === 'positions' && scale.per100k ? `${STAFF_NAMES.positions} per 100,000 population` : STAFF_NAMES[m]
+
+/** Why Per 100,000 population leaves the dollar figures as they are. */
+export const STAFF_AVERAGES = "The averages are per position, so population doesn't change them."
 
 /** The methods of estimating a count, in words for readers (output/staffing.csv, count_method). */
 export const METHOD_WORDS: Record<string, string> = {
@@ -162,7 +175,7 @@ export function staffFor(c: Common, year: number, codes: Iterable<string>): Staf
     f.n = n
     const one = f.count === 1 ? by[measured[0]] : null
     f.single = one ? measured[0] : null
-    // One program keeps its own figures: the TTC's two programs share the TTC's pay per position
+    // One program keeps its own figures: the TTC's two programs share the TTC's average pay per position
     f.ppp = one ? one.ppp : f.pay / n
     f.spp = one ? one.spp : f.support / n
     if (one && one.mnote >= 0) f.notes.push(staffNote(c, one.mnote))
@@ -177,23 +190,36 @@ export function staffFor(c: Common, year: number, codes: Iterable<string>): Staf
 /** The file the measures come from, on GitHub. */
 export const staffFileLink = (c: Common) => `https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/${c.staffing.file}`
 
-/** "in 2026 dollars" or "in dollars of 2024": per 100,000 population never applies to these. */
+/** "in 2026 dollars" or "in dollars of 2024", for the averages. */
 export const staffDollars = (c: Common, year: number, s: Scale) => (s.real ? `in ${c.base_year} dollars` : `in dollars of ${year}`)
 
 /** What pay and support are, in one sentence. */
-export const STAFF_TERMS = 'Pay is salaries and benefits, less what is recovered from capital projects; support is the rest of direct service costs, such as materials, equipment and utilities, but not contracted services. A group adds up first, then divides.'
+export const STAFF_TERMS = "These are averages: the total for pay or support, divided by the operating positions. They aren't what any one person earns. " +
+  'Pay is salaries and benefits, less what is recovered from capital projects; support is the rest of direct service costs, such as materials, equipment and utilities, but not contracted services. A group adds up first, then divides.'
 
-/** The figures per position in the dollars chosen: 2026 dollars convert them; per 100,000 never applies. */
+/** The figures per position in the dollars chosen: 2026 dollars convert them. They are averages, so per 100,000 never applies. */
 export const perPosition = (c: Common, f: StaffFigures, scale: Scale) => {
   const k = factor(c, f.year, { real: scale.real, per100k: false })
   return { ppp: f.ppp === null ? null : f.ppp * k, spp: f.spp === null ? null : f.spp * k }
 }
 
+/** Positions as the settings give them: as counted, or per 100,000 of the City's population that year. */
+export const scaledPositions = (c: Common, year: number, n: number, scale: Scale) =>
+  n * factor(c, year, { real: false, per100k: scale.per100k })
+
+/** Positions in words: per 100,000 with one decimal, or two below 10. */
+export const positionsText = (v: number, scale: Scale) => {
+  if (!scale.per100k) return positions(v)
+  const digits = Math.abs(v) < 10 ? 2 : 1
+  return v.toLocaleString('en-CA', { minimumFractionDigits: digits, maximumFractionDigits: digits })
+}
+
 export const positions = (v: number) => v.toLocaleString('en-CA', { maximumFractionDigits: 1 })
 export const dollars = (v: number) => `$${Math.round(v).toLocaleString('en-CA')}`
 
-/** "plus 394 in parking tag operations, which have no measure" */
-export const tagsLine = (n: number) => `plus ${positions(n)} in parking tag operations, which have no measure`
+/** "plus 394 in parking tag operations, which have no measure": the count, or per 100,000 population. */
+export const tagsLine = (c: Common, year: number, n: number, scale: Scale) =>
+  `plus ${positionsText(scaledPositions(c, year, n, scale), scale)}${scale.per100k ? ' per 100,000 population' : ''} in parking tag operations, which have no measure`
 
 /** Why the figures are marked as estimated: for one program its own note, for a group the programs and methods. */
 export function estimateWords(f: StaffFigures): string {
@@ -213,6 +239,19 @@ export function leftWords(f: StaffFigures): string {
 }
 
 // The staffing trend: the selection's parts, year by year
+
+/**
+ * Whether a trend's selection has staffing: a whole program, a group or the City in at least one year. A year not loaded
+ * yet counts as having it, so that the choice isn't taken away while the years load.
+ */
+export function staffApplies(c: Common, ds: (YearData | undefined)[], year: number, lens: Lens, path: string[]): boolean {
+  if (!staffPathOk(lens, path)) return false
+  if (!path.length) return true
+  const got = ds.filter(d => d !== undefined)
+  if (got.length < ds.length) return true
+  const { sel } = trendSelection(c, got, year, lens, path, 'all')
+  return got.some((d, i) => sel[i].idx.length > 0 && wholePrograms(d, sel[i].idx) !== null)
+}
 
 export interface StaffLine { name: string; figs: StaffFigures[] }
 export interface StaffTrend {
@@ -284,11 +323,43 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
   return { ok: true, level, levelName: level ? LEVEL_NAMES[level] ?? level : '', total, parts, charted, rest, codes: [...all] }
 }
 
-/** A staffing line's values for a measure, in the dollars chosen (positions are never scaled). */
+/** A staffing line's values for a measure, as the settings give them. */
 export function staffValues(c: Common, l: StaffLine, m: StaffMeasure, scale: Scale): (number | null)[] {
   return l.figs.map(f => {
-    if (m === 'positions') return f.n
+    if (m === 'positions') return f.n === null ? null : scaledPositions(c, f.year, f.n, scale)
     const p = perPosition(c, f, scale)
     return m === 'pay' ? p.ppp : p.spp
   })
+}
+
+/** A staffing value in words, as the settings give it. */
+export const staffText = (m: StaffMeasure, v: number, scale: Scale) => (m === 'positions' ? positionsText(v, scale) : dollars(v))
+
+export interface StaffIndex {
+  base: number | null   // the first year with all three measures, which is 100
+  baseAt: number        // its place in figs, or -1
+  reason: string        // where there is no index, why
+  lines: { m: StaffMeasure; real: (number | null)[]; index: (number | null)[] }[]
+}
+
+/**
+ * All three measures of one selection as an index (cbrief-045, item 6): each is 100 in the first year that has all three,
+ * worked out from the figures as the settings give them. A year without a measure is null, so that its line has a gap.
+ */
+export function staffIndex(c: Common, total: StaffLine, scale: Scale): StaffIndex {
+  const real = STAFF_MEASURES.map(m => staffValues(c, total, m, scale))
+  // A figure of zero can't be the start of an index
+  const whole = total.figs.map((_f, i) => real.every(vs => vs[i] !== null && vs[i]! > 0))
+  const enough = whole.filter(Boolean).length >= 2
+  const at = enough ? whole.indexOf(true) : -1
+  const none = total.figs.map(f => f.none).find(Boolean)
+  return {
+    base: at >= 0 ? total.figs[at].year : null,
+    baseAt: at,
+    reason: enough ? '' : `An index needs at least two years with all three measures, and this selection has ${whole.some(Boolean) ? 'only one' : 'none'}.${none ? ` ${none}` : ''}`,
+    lines: STAFF_MEASURES.map((m, j) => ({
+      m, real: real[j],
+      index: real[j].map((v, i) => (at < 0 || i < at || v === null ? null : (v / real[j][at]!) * 100)),
+    })),
+  }
 }

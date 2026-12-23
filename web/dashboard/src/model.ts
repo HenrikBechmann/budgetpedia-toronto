@@ -749,6 +749,38 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
   return { level, charted, total, parts, named, codes: [...codes], reason }
 }
 
+/**
+ * A selection's lines by inputs (cbrief-045, item 8): our statement's lines, or for net cost, revenues and expenses first,
+ * as One panel breaks it down (breakdown). The selection is followed by its codes, as codeTrend does. The codes are the
+ * selection's own.
+ */
+export function inputsTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure): CodeLines {
+  while (path.length && path[path.length - 1] === ANY) path = path.slice(0, -1)
+  const { sel, named, codes } = trendSelection(c, ds, year, lens, path, effectiveMeasure(lens, path, measure))
+  const gather = (col: Col) => {
+    const sums = new Map<string, (number | null)[]>()
+    ds.forEach((d, i) => sel[i].idx.forEach((r, j) => {
+      const k = label(d, col, r)
+      let v = sums.get(k)
+      if (!v) { v = ds.map(() => null); sums.set(k, v) }
+      v[i] = (v[i] ?? 0) + sel[i].val[j]
+    }))
+    return sums
+  }
+  const types = gather('type')
+  const level: Col = types.size > 1 ? 'type' : 'line'
+  const last = (v: (number | null)[]) => Math.abs([...v].reverse().find(x => x !== null) ?? 0)
+  const lines = [...(level === 'type' ? types : gather('line'))]
+  if (level === 'type') lines.sort((a, b) => TYPE_ORDER.indexOf(a[0]) - TYPE_ORDER.indexOf(b[0]))
+  else lines.sort((a, b) => last(b[1]) - last(a[1]))
+  return {
+    level: lines.length ? level : null, charted: lines.length > 0,
+    total: { name: named[named.length - 1] ?? '', values: sel.map(s => (s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)) },
+    parts: lines.map(([k, values]) => ({ name: display(level, k), values })),
+    named, codes: [...codes],
+  }
+}
+
 /** The statement's lines from the rows, for when a filter is on: the same as trendSeries for the whole City. */
 export function rowTrendSeries(ds: YearData[], path: string[]): Series[] {
   const sum = (d: YearData, f: (r: number) => boolean) => { let t = 0; for (let r = 0; r < d.n; r++) if (f(r)) t += d.amount[r]; return t }

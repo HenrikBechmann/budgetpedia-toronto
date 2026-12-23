@@ -13,9 +13,10 @@ import { Outliner } from './Outliner'
 import { Panel } from './Panel'
 import { Metrics } from './Metrics'
 import { Trend } from './Trend'
-import { StaffBlock } from './Staff'
-import { staffCodes, staffFor } from './staffing'
-import type { StaffMeasure } from './staffing'
+import { Seg } from './Seg'
+import { StaffPanel } from './Staff'
+import { STAFF_AVERAGES, STAFF_WHERE, staffApplies, staffCodes, staffFor } from './staffing'
+import type { StaffChoice } from './staffing'
 import { Splitter } from './Splitter'
 import { CiteDialog, RowsDialog } from './Dialogs'
 import { About } from './About'
@@ -116,7 +117,8 @@ export default function App() {
     window.addEventListener('popstate', back)
     return () => window.removeEventListener('popstate', back)
   }, [c])
-  const needed = state ? [state.a.year, ...(state.mode === 'compare' ? [state.b.year] : [])] : []
+  // A trend needs every year, to say whether its selection has staffing; the whole City always has
+  const needed = state && c ? (state.mode === 'trend' && state.a.path.length ? c.years : sidesOf(state)) : []
   useEffect(() => {
     for (const y of needed) {
       if (!data[y]) loadYear(y).then(d => setData(p => ({ ...p, [y]: d }))).catch(e => setError(e.message))
@@ -180,8 +182,12 @@ export default function App() {
     },
     /** Trends with many rows: the rows charted (cbrief-039) */
     tick: (ticked: string[]) => go({ ...s, ticked }),
-    /** Trends: amounts (null) or a staffing measure (cbrief-042) */
-    staff: (staff: StaffMeasure | null) => go({ ...s, staff, ticked: null }),
+    /** Amounts or staffing (cbrief-045) */
+    staff: (staff: boolean) => go({ ...s, staff, ticked: null }),
+    /** Trends: the staffing measure charted, or all three */
+    staffLine: (staffLine: StaffChoice) => go({ ...s, staffLine, ticked: null }),
+    /** Trends: the selection's parts, or the statement's lines */
+    byInputs: (byInputs: boolean) => go({ ...s, byInputs, ticked: null }),
     year: (w: Which, year: number) => setSide(w, { ...sideOf(w), year }),
     drill: (w: Which, step: Step) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: [...f.drill, step] }, s.mode === 'compare' ? { active: w } : {}) },
     trail: (w: Which, n: number) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: f.drill.slice(0, n) }, s.mode === 'compare' ? { active: w } : {}) },
@@ -205,6 +211,20 @@ export default function App() {
     const staff = codes ? staffFor(c, side.year, codes) : null
     return { w, side, d, m, bd, others, notes: placementNotes(d, L, side.path, m), f: factor(c, side.year, scale), staff }
   })
+  // Figures: Staffing shows only where the selection is whole programs (both of them, when comparing). Elsewhere the choice
+  // is greyed out and the view shows amounts; the choice is kept, so staffing comes back with a selection that has it
+  const canStaff = s.mode === 'trend'
+    ? staffApplies(c, c.years.map(y => rowsOf(y)), s.a.year, L, s.a.path)
+    : figures.every(x => !x || x.staff !== null)
+  const staffOn = s.staff && canStaff
+  const staffWhy = `${STAFF_WHERE}${s.mode === 'compare' ? ' Both A and B have to be one of these.' : ''}`
+  // The settings with no effect on the staffing figures shown, each with its reason
+  const single = staffOn && s.mode === 'single', trending = staffOn && s.mode === 'trend'
+  const offMeasure = single || trending ? "Staffing has its own measures, so this has no effect on them" : ''
+  const offDollars = trending && s.staffLine === 'positions' ? "Operating positions aren't in dollars" : ''
+  const offPer = trending && (s.staffLine === 'pay' || s.staffLine === 'support') ? STAFF_AVERAGES : ''
+  const offShow = single ? 'Staffing shows as a table in One panel. Trend has charts of it' : ''
+  const offBreak = single ? 'Staffing shows for the selection as a whole. Trend splits it by program' : ''
   const ready = figures.every(Boolean) && s.mode !== 'trend'
   const figs = figures.filter(Boolean) as NonNullable<(typeof figures)[number]>[]
 
@@ -306,7 +326,7 @@ export default function App() {
         level={A.bd.level && A.bd.level === B.bd.level ? A.bd.level : null}
         levelName={A.bd.level && A.bd.level === B.bd.level ? LEVEL_NAMES[A.bd.level] ?? null : null}
         measureName={MEASURE_NAMES[A.m]}
-        staff={{ c, scale, a: A.staff, b: B.staff }}
+        staff={{ c, scale, a: A.staff, b: B.staff, first: staffOn }}
         fileName={fileBase(A.side, [], `${A.side.year}-and-${B.side.year}`)}
         csvHead={`Measurements, A: ${A.side.year}, ${selectionName(A.side)}; B: ${B.side.year}, ${selectionName(B.side)}. ${MEASURE_NAMES[A.m]}, ${scaleWords(c, scale)}. ` +
           `Source: Budgetpedia Toronto, from City of Toronto budgets.${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`}
@@ -321,11 +341,12 @@ export default function App() {
   // Printed (Save as PDF) in place of the settings bar and the selection, which aren't printed
   const by = (l: Lens) => LENS_INFO[l]?.sentence ?? l
   const printed = [
-    s.mode === 'trend' ? `Trend, ${span}, ${scaleWords(c, scale)}.` : `${MEASURE_NAMES[s.measure]}, ${scaleWords(c, scale)}.`,
+    trending || single ? `${s.mode === 'trend' ? `Trend, ${span}. ` : ''}Staffing, averages ${s.real ? `in ${c.base_year} dollars` : 'in dollars of each year'}${s.per100k ? ', positions per 100,000 population' : ''}.`
+      : s.mode === 'trend' ? `Trend, ${span}, ${scaleWords(c, scale)}.` : `${MEASURE_NAMES[s.measure]}, ${scaleWords(c, scale)}.`,
     `Programs: ${fname || 'all'}.`,
     s.mode === 'compare'
       ? `Selected by ${by(L)}: A, ${s.a.year}, ${selectionName(s.a)}; B, ${s.b.year}, ${selectionName(s.b)}. Broken down by ${by(s.rlens)}.`
-      : s.mode === 'trend' ? `Selected by ${by(L)}: ${selectionName(s.a)}.` : `Selected by ${by(L)}: ${selectionName(s.a)}. Broken down by ${by(s.rlens)}.`,
+      : s.mode === 'trend' || single ? `Selected by ${by(L)}: ${selectionName(s.a)}.${s.mode === 'trend' && s.byInputs && !staffOn && !isTypeLens(L) ? ' Broken down by statement line.' : ''}` : `Selected by ${by(L)}: ${selectionName(s.a)}. Broken down by ${by(s.rlens)}.`,
   ].join(' ')
   const tintLeft = s.mode === 'compare' ? ` tinted tint-${active}` : ''
 
@@ -340,17 +361,19 @@ export default function App() {
       {header}
       <div className="controls" role="toolbar" aria-label="Settings">
         <Seg label="View" value={s.mode} onChange={actions.mode} options={[['single', 'One panel'], ['compare', 'Compare A and B'], ['trend', 'Trend']]} />
+        <Seg label="Figures" value={staffOn ? 'staffing' : 'amounts'} onChange={v => actions.staff(v === 'staffing')} options={[['amounts', 'Amounts'], ['staffing', 'Staffing']]}
+          disabled={canStaff ? [] : ['staffing']} reasons={{ staffing: staffWhy }} />
         <label className="ctl">
           <span>Measure</span>
-          <select value={s.measure} disabled={leftMeasure || trendFixed} title={trendFixed ? `Under “${LENS_INFO[L]?.label ?? L}”, a trend shows the statement's lines, and the type selected sets the measure` : leftMeasure ? 'Set by the type selected on the left' : undefined}
+          <select value={s.measure} disabled={!!offMeasure || leftMeasure || trendFixed} title={offMeasure ? offMeasure : trendFixed ? `Under “${LENS_INFO[L]?.label ?? L}”, a trend shows the statement's lines, and the type selected sets the measure` : leftMeasure ? 'Set by the type selected on the left' : undefined}
             onChange={e => go({ ...s, measure: e.target.value as Measure })}>
             {(Object.keys(MEASURE_NAMES) as Measure[]).map(m => <option key={m} value={m}>{MEASURE_NAMES[m]}</option>)}
           </select>
         </label>
-        <Seg label="Dollars" value={s.real ? 'real' : 'nominal'} onChange={v => go({ ...s, real: v === 'real' })}
+        <Seg label="Dollars" value={s.real ? 'real' : 'nominal'} onChange={v => go({ ...s, real: v === 'real' })} off={offDollars || undefined}
           options={[['nominal', 'Of each year'], ['real', `${c.base_year} dollars`]]} />
-        <label className="ctl check">
-          <input type="checkbox" checked={s.per100k} onChange={e => go({ ...s, per100k: e.target.checked })} />
+        <label className="ctl check" title={offPer || undefined}>
+          <input type="checkbox" checked={s.per100k} disabled={!!offPer} onChange={e => go({ ...s, per100k: e.target.checked })} />
           <span>Per 100,000 population</span>
         </label>
         <label className="ctl">
@@ -364,7 +387,7 @@ export default function App() {
             ))}
           </select>
         </label>
-        <Seg label="Show" value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
+        <Seg label="Show" off={offShow || undefined} value={s.chart && !offShow ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
       </div>
       </div>
 
@@ -394,9 +417,10 @@ export default function App() {
               <details><summary>Sources</summary><p className="small">{fv.value.source}</p></details>
             </div>
           )}
+          {!canStaff && <p className="staffwhy soft small">Staffing isn't available here. {staffWhy}</p>}
           {s.mode === 'trend' && (
             <Trend c={c} year={s.a.year} lens={L} path={s.a.path} measure={s.measure} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
-              ticked={s.ticked} onTick={actions.tick} staff={s.staff} onStaff={actions.staff}
+              ticked={s.ticked} onTick={actions.tick} staff={staffOn ? s.staffLine : null} onStaff={actions.staffLine} byInputs={s.byInputs} onByInputs={actions.byInputs}
               groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
               onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
           )}
@@ -405,15 +429,17 @@ export default function App() {
               <div className="rhead">
                 <Seg label="Break down" value={baseOf(s.rlens)} onChange={v => v !== baseOf(s.rlens) && actions.rlens(v)}
                   options={LENSES.map(l => [l.id, l.label])}
-                  disabled={offLenses} reasons={offReasons} />
-                <Grouping lens={s.rlens} onChange={actions.rlens} />
-                {offLenses.map(id => <span key={id} className="soft small">{LENS_INFO[id].label}: {offReasons[id]}</span>)}
+                  disabled={offLenses} reasons={offReasons} off={offBreak || undefined} />
+                <Grouping lens={s.rlens} onChange={actions.rlens} off={offBreak || undefined} />
+                {offBreak && <span className="soft small">{offBreak}.</span>}
+                {!offBreak && offLenses.map(id => <span key={id} className="soft small">{LENS_INFO[id].label}: {offReasons[id]}</span>)}
               </div>
               {!ready && <p className="loading">Loading…</p>}
-              {ready && s.mode === 'single' && panelFor(figs[0])}
-              {ready && s.mode === 'single' && figs[0].staff && (
-                <StaffBlock c={c} f={figs[0].staff} scale={scale} groupings={groupings}
-                  selection={[selectionName(figs[0].side), ...figs[0].side.drill.map(st => display(st.col, st.value))].join(' › ')}
+              {ready && s.mode === 'single' && !staffOn && panelFor(figs[0])}
+              {ready && single && figs[0].staff && (
+                <StaffPanel c={c} f={figs[0].staff} scale={scale} groupings={groupings}
+                  years={c.years} onYear={y => actions.year('a', y)}
+                  selection={selectionName(figs[0].side)} trail={figs[0].side.drill} onTrail={n => actions.trail('a', n)}
                   onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite the staffing measures' })} />
               )}
               {ready && s.mode === 'compare' && (
@@ -539,41 +565,16 @@ function ChartGlyph() {
   return <svg {...glyph}><path d="M1.5 12.5h11" /><rect x="2.5" y="7" width="2" height="5.5" /><rect x="6" y="3" width="2" height="9.5" /><rect x="9.5" y="5.5" width="2" height="7" /></svg>
 }
 
-interface SegProps<T extends string> {
-  label: string
-  value: T
-  options: [T, React.ReactNode][]
-  onChange: (v: T) => void
-  disabled?: T[]
-  reasons?: Partial<Record<T, string>>
-}
-
 /** The choice of grouping, beside a lens that has two or more (mappings/lens-groupings.csv), or nothing. */
-function Grouping({ lens, onChange }: { lens: Lens; onChange: (lens: Lens) => void }) {
+function Grouping({ lens, onChange, off }: { lens: Lens; onChange: (lens: Lens) => void; off?: string }) {
   const options = groupingsOf(lens)
   if (!options.length) return null
   return (
     <label className="ctl">
       <span>Grouping</span>
-      <select value={lens} onChange={e => onChange(e.target.value)}>
+      <select value={lens} disabled={!!off} title={off} onChange={e => onChange(e.target.value)}>
         {options.map(g => <option key={g.id} value={g.id}>{g.label}</option>)}
       </select>
     </label>
   )
 }
-
-function Seg<T extends string>({ label, value, options, onChange, disabled = [], reasons = {} }: SegProps<T>) {
-  return (
-    <div className="ctl seg" role="radiogroup" aria-label={label}>
-      <span>{label}</span>
-      <div>
-        {options.map(([v, text]) => (
-          <button key={v} role="radio" aria-checked={v === value} className={v === value ? 'on' : ''}
-            disabled={disabled.includes(v)} title={disabled.includes(v) ? reasons[v] : undefined}
-            onClick={() => onChange(v)}>{text}</button>
-        ))}
-      </div>
-    </div>
-  )
-}
-

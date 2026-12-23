@@ -50,6 +50,9 @@ header.top .brand a { color: #fff; text-decoration: none; }
 .seg button.on { background: var(--band); color: #fff; }
 .seg .glyph { vertical-align: -2px; margin-right: .35rem; }
 .seg button:disabled { color: #aab4bd; background: #f6f8fa; }
+/* A choice that has no effect now still shows which option is on */
+.seg button.on:disabled { color: #6f7c87; background: #e3e9ee; }
+.seg:not(:has(button:enabled)) > span { color: #aab4bd; }
 
 .work { flex: 1; display: grid; min-height: 0; }
 .left { border-right: 1px solid var(--line); overflow: auto; max-height: calc(var(--screen-h) - var(--stick-h, 0px)); position: sticky; top: var(--stick-h, 0px); }
@@ -143,6 +146,10 @@ table.rows { border-collapse: collapse; font-size: .8rem; }
 .lhead .seg + .ctl:not(.seg), .lhead .ctl:not(.seg) + .seg { margin-top: .5rem; }
 .lhead .ctl:not(.seg) { flex-wrap: wrap; row-gap: .25rem; }
 .lhead .ctl select, .rhead .ctl select { max-width: 100%; }
+/* The lenses have the pane's full width, below their label (cbrief-045, item 4) */
+.lhead .seg:first-child { flex-direction: column; align-items: stretch; gap: .3rem; }
+.lhead .seg:first-child > div { display: flex; }
+.lhead .seg:first-child button { flex: 1 1 auto; padding: .25rem .3rem; font-size: .85rem; }
 /* Four lenses don't fit in one row of a narrow selection pane (from 240px): there, and only there, the buttons wrap in rows */
 .lhead { container-type: inline-size; }
 @container (max-width: 300px) {
@@ -269,6 +276,7 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
 }
 
 /* Staffing measures (cbrief-042): the Staff block below One panel, the mark on an estimated count */
+.staffwhy { margin: 0 0 .75rem; }
 .staff h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
 .staff .fig { width: auto; min-width: 20rem; }
 .staff .notes { margin-top: .6rem; padding-left: 1.1rem; }

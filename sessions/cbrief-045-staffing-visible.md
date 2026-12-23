@@ -1,8 +1,8 @@
 ---
 title: Staffing always visible, its averages named, positions per 100,000, a Break down choice in Trend, and small fixes, before the deploy
-status: queued (Henrik is still looking through the dashboard; the planner adds what else is found, until the brief starts)
+status: ready to run (Henrik, 2026-12-23: "can we run the current updates?"). What Henrik finds after this goes in a new brief
 written: 2026-12-23
-written_at: 8fc71cf
+written_at: 5a0fef7
 depends_on: cbrief-042 (staffing measures), cbrief-044 part 1
 ---
 

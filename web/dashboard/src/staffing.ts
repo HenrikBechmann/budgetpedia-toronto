@@ -328,7 +328,7 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
 
 /** Whether a trend has a year with no figures because a group of services holds only part of a program: By functions only. */
 export const partPrograms = (lens: Lens, t: StaffTrend) =>
-  !LEVELS[lens].some(isProgramCol) && [t.total, ...t.parts].some(l => l.figs.some(f => f.none === STAFF_WHERE))
+  LENS_INFO[lens]?.key === 'service_code' && [t.total, ...t.parts].some(l => l.figs.some(f => f.none === STAFF_WHERE))
 
 /** A staffing line's values for a measure, as the settings give them. */
 export function staffValues(c: Common, l: StaffLine, m: StaffMeasure, scale: Scale): (number | null)[] {

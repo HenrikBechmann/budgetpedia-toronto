@@ -255,3 +255,29 @@ None looked wrong in the trees checked here or in the click-through.
 **Built copy:** stale. The last build (in the gap) has neither the About changes nor the lens note. The Workboxes hold lasts until about 17:30, so the planner will rebuild, or ask for it, after the "clear".
 
 ## Review
+
+_(added by a fresh session, 2026-12-23, Opus 5.6. cbrief-042 to cbrief-046 were reviewed together. Reviewed at 394b8cb, with the build made from 3481a73.)_
+
+**Result:** the By functions lens is right in both groupings and all eight years. No other lens's totals changed. Nothing blocks the deploy. One caption is wrong under this lens (finding 1), and it leaves Henrik a choice.
+
+**What was checked**
+
+- **The check script:** `check_function_groupings.py --approved-only` passes for all eight years. Every service code is placed, and each grouping adds up to the statement.
+- **Every group's totals:** I compared rows, revenues, expenses, operating net and transfers in the dashboard's data with the check script's, for every group at both levels, in both groupings and all years. All 409 match, to the $0.1 million that the script prints.
+- **Every amount in the dashboard:** all rows of all eight years match `output/` (19,434, 17,788, 17,133, 19,724, 20,137, 18,595, 20,562 and 18,044), and so do the statements. Every lens's totals equal the year's. The year files haven't changed since before cbrief-042.
+- **The built copy's ten data files** are identical to the ones in `web/dashboard/public/data/`.
+- **`check_organization.py`** passes: 62 codes and 469 placements, 8 of them our own.
+- **The City grouping's two renamed categories** (Taxes & Utilities; Garbage, Organics & Recycling): ten rows changed, in the name, link and status only. No service moved.
+- **In the browser:** both groupings, the Grouping choice, the address and the Back button work, and so do the notes and asterisks. The four Select buttons fit.
+
+**Findings**
+
+1. **The staffing trend promises reasons that aren't there.** By functions, a group has staffing only if it holds every service of each of its programs, so most groups have none. By the City's sections, every group is a dash in every year, and no line is drawn. By the Budgetpedia domains, only Support services has figures, for 2019 to 2021. The Report says so, and it follows the brief. But the caption says "A dash means no measure that year: the reasons are in the notes" (`Trend.tsx:216`), and no note gives this reason. Suggested note: "A group has staffing measures only in the years when it holds every service of each of its programs, because the City counts staff by program."
+2. **The foot credits all the groupings to us.** "Groupings by org units and functions and the filters are ours" also shows with the City service groupings, whose names are the City's. The placements are ours, so it's only partly wrong. Minor.
+3. **An unknown grouping in a link gives the default without a notice.** An unknown selection does give one. The same goes for an unknown staffing measure. Only a mistyped link would do this. Minor.
+
+**Question for Henrik**
+
+- When no group has a measure, should the staffing trend by function keep its table of dashes, or be greyed out? I'd keep it and add the note in finding 1, because the total row still has figures.
+
+**Not checked:** Safari, Firefox and a real phone.

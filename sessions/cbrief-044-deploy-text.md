@@ -99,4 +99,29 @@ depends_on: notes/2026-12-23-deploy-text.md (approved 2026-12-23)
 
 ## Review
 
-_(added by a fresh session)_
+_(added by a fresh session, 2026-12-23, Opus 5.6. cbrief-042 to cbrief-046 were reviewed together. Reviewed at 394b8cb, with the build made from 3481a73.)_
+
+**Result:** the approved text is in place, its links work, and its figures agree with their sources. It's ready for the deploy, when items 1 and 9 go in.
+
+**What was checked**
+
+- **The text:** items 2 to 8, 10 and 11 of `notes/2026-12-23-deploy-text.md`, read side by side with the front page, About and README. They match word for word.
+- **Items 1 and 9** are still to do, as planned: the front page says "Last updated December 21, 2026", and README's status is unchanged.
+- **The links:** all the outside links in the front page, About and README answer, including the City's licence, Creative Commons, Alex Freeman's page and repository, the GitHub files, and the Google Sheets and Drive files. The two Statistics Canada links refuse automated visits. Henrik opened them, and they work.
+- **The licences file** covers all 91 packages that the dashboard uses, as its heading says. The built copy is identical, and About's link opens it.
+- **The About text's figures:**
+  - Each dollar figure in it is in the explanation pages.
+  - "Only 32 of the 88 program names" is right. `working/` has 89, counting the 2021 filler "0".
+  - The Toronto Atmospheric Fund is missing from 2019 only.
+  - The Police figures agree with the budget notes: 7,450 funded positions (2020, p. 7), 7,388 (2021, p. 10) and 7,881.0 (2020, p. 5).
+- **In the browser:** the front page and About, at desktop and phone widths. The front page doesn't scroll sideways on a phone.
+
+**Finding**
+
+1. **The front page and About give one licence for our work, and README gives two.** The site says "What we wrote or added … is under CC BY 4.0". README puts the code under MIT. The site's wording is approved, so this is Henrik's choice.
+
+**Question for Henrik**
+
+- Should the front page and About say that the code is under the MIT licence? I'd add one sentence to both with the deploy: "The code is under the MIT licence."
+
+**Not checked:** Safari, Firefox and a real phone.

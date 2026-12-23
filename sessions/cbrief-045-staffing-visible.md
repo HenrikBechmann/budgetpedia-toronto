@@ -194,4 +194,29 @@ Run on 2026-12-23. The code is commit bce6392; this Report is the commit after i
 
 ## Review
 
-_(added by a fresh session)_
+_(added by a fresh session, 2026-12-23, Opus 5.6. cbrief-042 to cbrief-046 were reviewed together. Reviewed at 394b8cb, with the build made from 3481a73.)_
+
+**Result:** all the items work as the brief says, and their figures recompute. Nothing blocks the deploy.
+
+**What was checked**
+
+- **Figures recomputed** from `output/`, the price index and the population, and compared with the screen:
+  - **Break down by inputs, in Trend:** the City, Children's Services and a single service.
+  - **Positions per 100,000 population:** for example, Toronto Police Service has 257.3 in 2026 and 268.1 in 2019.
+  - **All three, for the City,** 2026 with 2019 = 100: positions 117.2, or 105.3 per 100,000 population; pay 125.8, or 102.9 in 2026 dollars; support 108.0, or 88.3 in 2026 dollars.
+  - **All three, for the Housing Secretariat:** the lines break at 2022, which has no measure.
+- **The price index and population** match the Statistics Canada summaries. The index for 2026 is our estimate, 2% above 2025, and the population for 2026 is 2025's, as the dashboard says.
+- **The child care note** is right. The agreement was signed on March 28, 2022 (2023 budget note, p. 3), and p. 9 gives about $303.4 million for 2023. From 2022 to 2023, federal money goes from $76.4 million to $552.8 million and Outsourcing from $563.4 million to $1,004.2 million. Children's Services' positions go from 1,051.2 to 1,020.7.
+- **The controls:** Figures works in One panel, Compare and Trend. Each control that doesn't apply is greyed out: Dollars for positions, Measure and By inputs for staffing, and By inputs in the inputs lens.
+- **Charts with an apostrophe in the name** draw. The new tab icon shows on the front page and the dashboard.
+- **Links and output:** copying the link, reload, Back, citing, the downloads, saving a chart as PNG or SVG, and printing all work.
+- **The browser** showed no errors, failed requests or requests to other sites.
+- **The type check** passes. Lint gives 16 warnings and no errors, as the Report says.
+
+**Findings**
+
+1. **The caption "the reasons are in the notes"** is wrong in one case, the staffing trend by function. See cbrief-043's Review, finding 1.
+2. **A percentage change can mislead when the sign changes.** In Compare, a line that goes from negative to positive, such as Internal charges, can show a change such as −1021.6%. This is older than this brief. A dash would be better when the two amounts have opposite signs. Minor, for a later brief.
+3. **On a narrow window the dashboard still scrolls sideways** below 1,000 pixels, its fixed minimum. At 1,080 the staffing trend's table is slightly wider than its space. It was built this way, and it's usable.
+
+**Not checked:** Safari, Firefox and a real phone.

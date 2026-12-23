@@ -279,3 +279,43 @@ In the dashboard:
 2. The CLAUDE.md lines are approved and added by the planner: a Data layers row for `output/staffing.csv`, the Known problems line, and the staff positions row brought up to date (`budget note` rows; used by `scripts/export_staffing.py`).
 
 ## Review
+
+_(added by a fresh session, 2026-12-23, Opus 5.6. cbrief-042 to cbrief-046 were reviewed together. Reviewed at 394b8cb, with the build made from 3481a73.)_
+
+**Result:** the staffing measures are right. Every row recomputes from its sources, and the five pending click-through checks now pass. Nothing blocks the deploy. One sentence of wording needs fixing (finding 1).
+
+**What was checked**
+
+- **Every row of `output/staffing.csv`, recomputed** from the staff tables, the estimates file and `output/`, with my own script: all 468 rows match. 328 counts are the City's, 83 are estimates, 49 have no measure and 8 are parking tag operations. All the estimates are approved.
+- **The whole City,** 2019 to 2026:
+
+  | | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+  |---|---|---|---|---|---|---|---|---|
+  | Operating positions | 52,224.1 | 52,972.0 | 53,459.2 | 55,136.2 | 56,144.9 | 57,658.4 | 59,929.7 | 61,224.2 |
+  | Average pay ($) | 105,687 | 108,269 | 110,281 | 111,590 | 115,618 | 117,974 | 123,628 | 133,002 |
+  | Average support ($) | 17,947 | 18,108 | 19,348 | 19,075 | 19,238 | 19,904 | 20,240 | 19,380 |
+  | Support weighting | 17.0% | 16.7% | 17.5% | 17.1% | 16.6% | 16.9% | 16.4% | 14.6% |
+  | Share of positions estimated | 0% | 48% | 48% | 49% | 58% | 45% | 50% | 40% |
+
+  The weightings are the ones in About. pbrief-011's trial has $111,589 for pay in 2022, a rounding difference.
+- **The seven new staff rows** match their documents and pages: Solid Waste 2020 (p. 6) and 2021 (p. 9), the Parking Authority 2020 (p. 5) and 2021 (p. 6), Toronto Water 2020 (p. 5) and 2021 (p. 7), and the TTC's 13,841 for 2022 (2023 budget note, p. 11). The other changes to the staff tables are to notes only.
+- **The dashboard's staffing data** matches `output/staffing.csv` in all 468 rows.
+- **About's sentence on the 27.87%** is right. The 2021 article's text says that it leaves out "Non-Program Costs", which seems to contradict About. But its pay figure, $6,232,586,831.36, equals all the salaries and benefits in the 2021 workbook to the cent. That includes $131.4 million in Non-Program Expenditures, and nothing is taken off for capital recoveries.
+- **The CLAUDE.md lines and `notes/known-data-problems.md`** agree with the files.
+
+**The five pending click-through checks,** done in a headless Chromium on the build:
+
+- **Compare, Toronto Police Service, 2026 against 2019:** positions 8,419 and 7,881 (+538, 6.8%), pay $184,503 and $129,373 (+42.6%), support $4,687 and $3,640 (+28.8%). In 2026 dollars the changes are 16.6% and 5.3%. The measurements download has the same figures.
+- **Trend for the Police,** positions, and pay in 2026 dollars: as recomputed.
+- **Trend by org units:** the groups add up to the City. In the 2026 structure, 2019 needs its "Not in the 2026 structure" row (967 positions) to do so.
+- **A service in Trend:** Staffing is greyed out, with the reason in words.
+- **The explanations** for Housing 2022 and for parking tag operations show.
+
+**Findings**
+
+1. **The staffing citation describes a revision number it doesn't have.** The Cite box always says "The revision number names the published version of the year's figures; earlier revisions stay public" (`Dialogs.tsx:106`). A staffing citation has no revision number. Show the sentence only when the citation has one.
+2. **A comment in `staffing.ts` (line 7) says parking tag operations have 394 positions.** It's 407 in 2019 and 397 in 2020. Readers don't see it, and the figures shown are right.
+
+**Not checked:** Safari, Firefox and a real phone.
+
+**Usage:** no reading was given at the start. The end reading was asked for.

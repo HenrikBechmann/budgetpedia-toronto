@@ -51,4 +51,24 @@ Henrik ended the second look on 2026-12-23 ("that's all") with no more findings,
 
 ## Review
 
-_(added by a fresh session)_
+_(added by a fresh session, 2026-12-23, Opus 5.6. cbrief-042 to cbrief-046 were reviewed together. Reviewed at 394b8cb, with the build made from 3481a73.)_
+
+**Result:** the version and build date show as the brief says. The one fault in the Report is confirmed, and there are no others.
+
+**What was checked**
+
+- **The header** says "Version 1 (beta)", with "December 23, 2026" below it.
+- **The known fault:** when copying the link fails, the address box appears and the header wraps. It's 46 pixels high in windows of 1,100 pixels and wider, 69 at 1,080, and 84 at 950 and 800. At 950, "About" is also pushed partly off the edge. When copying works, nothing moves. Henrik has decided that the fix waits for the next build.
+- **The commits:** the files changed by each commit from 8d931bb to b0d2392 are the ones that the five Reports list. No year's data file changed.
+- **The build** in `web/public/dashboard/` is current: nothing that the dashboard reads has changed since 3481a73.
+
+**For the next build, from all five Reviews**
+
+1. The note on why function groups have no staffing (cbrief-043, finding 1).
+2. The revision sentence in the staffing citation (cbrief-042, finding 1).
+3. The header when copying fails (this brief).
+4. The licence sentence, if Henrik agrees (cbrief-044).
+
+Items 1 and 2 are wrong wording, so I'd fix them before the deploy. The other findings are minor and can wait.
+
+**Not checked:** Safari, Firefox and a real phone.

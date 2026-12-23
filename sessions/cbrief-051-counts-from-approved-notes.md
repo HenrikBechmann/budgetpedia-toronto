@@ -54,7 +54,7 @@ The Lobbyist Registrar in 2020 stays an estimate, because its note gives no spli
 
 ## Report
 
-Done 2026-12-23 (Claude Opus 5.6), in the same session as cbrief-052. Built, and not deployed.
+Done 2026-12-23 (Claude Opus 5.6), in the same session as cbrief-052. Deployed 2026-12-23 (see cbrief-052).
 
 - **Result:** the 13 operating counts are now the City's own. Twelve keep their figures. Parks, Forestry and Recreation 2020 goes from 4,482.2 to 4,481.2, so the whole City goes from 52,972.0 to 52,971.0 that year.
 - **A figure in the Brief is wrong.** It expects our estimated share for 2021 to go from 48% to 45%. It goes from 48.2% to 40.0%. 2020 goes from 48.3% to 26.0%, as expected.

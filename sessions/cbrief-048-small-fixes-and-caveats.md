@@ -1,6 +1,6 @@
 ---
 title: Small dashboard fixes, and the additions from Alex Freeman's list
-status: done 2026-12-23, in the planner session (20deb84; built from 20deb84, checks pass; not deployed)
+status: done 2026-12-23, in the planner session (20deb84; checks pass; deployed 2026-12-23 at 11:54 EST, f371582, and again at 12:02 with the numbered date, 49aae8a)
 written: 2026-12-23
 written_at: 2c4c251
 depends_on: pbrief-016
@@ -62,7 +62,7 @@ depends_on: pbrief-016
 ## Report
 
 - **Model and usage:** Claude Opus 5.6 (Claude Code), in the planner session. The last `/usage` reading, before cbrief-047, was 66% of the week and 98% of Fable.
-- **Built:** all 13 items, in commit 20deb84. The dashboard was built from it at 11:47 EST. Not deployed.
+- **Built:** all 13 items, in commit 20deb84. The dashboard was built from it at 11:47 EST.
 - **Check results:** every check in the Brief passes on that build.
   - **Data:** `scripts/export_dashboard.py` ran without errors, and no note is waiting. The eight year files are unchanged. `common.json` differs only in the two new notes.
   - **Approved texts:** all five (the page, two trend notes, two passages in About) are word for word in the page and the built files.
@@ -76,7 +76,9 @@ depends_on: pbrief-016
 - **Left out, and why:** nothing.
 - **Slot:** agreed with Workboxes. Port 5182 was free by 11:51 EST.
 - **Not checked:** Safari, Firefox and a real phone. No fresh session has reviewed these changes.
-- **Decisions still needed from Henrik:** when to deploy.
+- **Deployed:** Henrik, 2026-12-23: "yes, deploy it. If the update date is the same, place a number beside it -- eg '(2)'", then "same for the dashboard update date". The front page says "December 23, 2026 (2)". The dashboard was rebuilt from 49aae8a so that its date says the same in the header, at the foot and in About. It takes the number from the front page's "Last updated" line, so commit that line before building. Every live file was compared with the build, and all match.
+- **Version number:** `package.json` went from 1.0.0 to 1.1.0 with the rebuild. New features raise the minor number, and this brief's build had missed that. Readers still see "1 (beta)".
+- **Decisions still needed from Henrik:** none.
 - **What the skill should learn:** nothing.
 
 ## Review

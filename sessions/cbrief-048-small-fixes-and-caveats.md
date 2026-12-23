@@ -83,4 +83,36 @@ depends_on: pbrief-016
 
 ## Review
 
-_(added by a fresh session)_
+**Result: passes.** No error in a figure, a quote or an amount shown. Three small notes, none urgent. Reviewed 2026-12-23 by a fresh session (Claude Opus 5.6).
+
+**What I checked**
+
+- **Figures and quotes, from `output/` and the PDFs.** All of them recompute, and are on the pages cited.
+  - World Cup: the FIFA service costs $55.5 million in 2025 and $190.0 million in 2026. That rise of $134.5 million is 23.4% of the City's whole rise in expenses ($574.6 million).
+  - City Planning: expenses go from $67.4 to $45.0 million, Development Review from $9.7 to $57.0 million, and Engineering and Construction Services from $14.6 to $5.0 million for the services named. Positions: 547.9 to 340.9, 50 to 392.9, and 159.1 to 81.7.
+  - The $95.1 million is row 5167 of 2022. The $250.3 million is row 5218 of 2024.
+  - Toronto Community Housing: the 2026 budget book, PDF page 151, gives the parts of the $342.2 million. No row in any year names the corporation.
+- **Approved texts.** All five are word for word in the page, the mapping file and the built files.
+- **Amounts in the dashboard.** In all eight years, the built data equals `output/` for revenues and expenses by program, service, activity and statement line (1,343 to 1,502 combinations a year). The three totals and every group in `output/{year}.statement.csv` match too.
+- **Item 13.** The Internal charges match for every program in every year. Facilities Management in 2019 is $73,227,044.69, of which −$36,096,472.00.
+- **Added rule, `noteHolds`.** The World Cup note is the only one that names both statement lines and units, so no other note is affected.
+- **Code of items 5 to 12.** Each does what the Brief says. The parking tag counts are 407, 397, then 394 from 2021, as the comment now says.
+- **Scope.** The commits change nothing in `output/`, `data/`, `working/` or `scripts/`.
+- **In a browser** (Chromium), from the built files, 24 views at 1,400 pixels wide and the same 24 at 390, in two runs. There were no console errors. At 1,400 pixels nothing is wider than the window. At 390 the page keeps its 1,000-pixel layout, as designed (cbrief-038).
+  - The World Cup note shows in Trend for the whole City, City Manager Services and its `FIFA` service, and in Compare for the whole City. The City Planning note shows for City Planning, Development Review, and Engineering and Construction Services. Neither shows for Toronto Water, in Trend or Compare.
+  - Item 5: the estimates are grouped by method, and a single program (Toronto Police Service) keeps its full reason. Item 6: no note on dashes. Item 7: the foot credits toronto.ca's menu when the City service groupings are in use, and calls the groupings ours when they are.
+  - Item 8: a link with an unknown grouping and one with an unknown measure each show their notice. A good link shows none.
+  - Item 9: Compare shows a dash where an amount changes sign, such as Engineering's Outsourcing ($3.01M to −$2.69M) and Toronto Paramedic Services' Internal charges ($4.48M to −$4.22M). The new explanation shows.
+  - Item 10: lines with only one year show as larger dots with a white edge. Item 11: a dot near zero is clear of the "2026" label.
+  - Item 13's line shows for the whole City in 2026: −$256.1K, and for Facilities Management in 2019: −$36.10M, both as in `output/`. It doesn't show under revenues.
+  - The date reads "December 23, 2026 (3)" in the header and at the foot.
+
+**Findings, by importance**
+
+1. **The number of programs in the Report is off by one.** It says 53 to 59. The files have 54 (2019) to 60 (2025 and 2026). Nothing depends on it.
+2. **`package-lock.json` still says version 0.0.0,** and `package.json` says 1.1.0. Readers don't see it. Suggested fix: run `npm install --package-lock-only` at the next version change.
+3. **The staffing trend for the whole City still has one very long note,** just below the one that item 5 shortened: "Left out of both the positions and the dollars". It repeats almost the same sentence for City Council seven times. The Brief didn't ask for this one. Suggested fix, in a later brief: one entry for each program, with its years.
+
+**Not checked:** the downloaded table for item 9; a one-year dot lying over another line (item 10), where only the code was read; Safari, Firefox and a real phone.
+
+**Questions for Henrik:** none.

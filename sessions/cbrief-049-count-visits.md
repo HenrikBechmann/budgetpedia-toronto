@@ -130,4 +130,44 @@ On the front page, after "Licences and credit", and in About, in the same place:
 
 ## Review
 
-_(added by a fresh session)_
+**Result: passes, with one wording question.** Nothing that a reader selects goes to GoatCounter. The notice is accurate except in three details. Reviewed 2026-12-23 by a fresh session (Claude Opus 5.6). One check in a real browser is missing: changing the view, then Back (see "Not checked").
+
+**What I checked**
+
+- **`visits.js`, run 19 times in a small test harness** with a made-up browser, so that nothing was sent.
+  - It sends one request, to `https://budgetpedia.goatcounter.com/count`, with only `p`, `t`, `rnd`, and `r` or `b` when they apply. The path and the title are fixed words.
+  - A referring address is cut to its site, even with a path, a query or a user name in it. Our own site is left out.
+  - It sends nothing from `127.0.0.1`, from `budgetpedia-ca.web.app`, or from another path.
+  - `#dont-count` marks and unmarks from both pages, keeps the rest of the address, and says so when the browser can't save the mark.
+  - A page opened in the background is counted once, when first seen. A failed request is ignored.
+- **In a real browser** (Chromium), from the built files, with GoatCounter intercepted so that nothing reached the count:
+  - A dashboard link opened from another site sends one request: the fixed path and title, the referring site without its path or query, the mark for an automated browser, and a random number. It has no cookie, no referrer header and nothing of the selection. No cookies are set.
+  - 35 more pages opened by link sent exactly 35 requests. Going from the front page to the dashboard sends one, with no referring site.
+  - `#dont-count` on the front page marks the browser and sends nothing. A dashboard link opened after that sends nothing either. Used again on the dashboard, it removes the mark and keeps the selection, and the next load is counted.
+  - With GoatCounter blocked, or never answering, both pages still load and show their contents.
+  - The `web.app` address sends nothing. No other outside site was contacted.
+- **The notice,** sentence by sentence, against the code and GoatCounter's pages on privacy, sessions and the pixel. It is word for word as approved in both places.
+- **The update number,** run on seven cases. It gives "(3)" when the line has it, and no number when the line has none or is for another day.
+- **The live files.** All 19 equal `web/public/`. The build is from 061c4b2, with no uncommitted changes.
+
+**Findings, by importance**
+
+1. **The notice is loose in three places.**
+   - GoatCounter keeps the browser's identification (its User-Agent) in memory with the IP address, for the same 8 hours. The notice names only the IP address, though the Brief mentions both.
+   - "What you select in the dashboard isn't sent" is true of GoatCounter. But the selection is in the page's address, so opening or reloading a link sends it to our own host, Firebase, as with any web address.
+   - "How many people use the site" isn't what is counted. The Brief itself says to say "visits".
+   - Suggested text is under the question below.
+2. **A failure inside `visits.js` could stop the dashboard from opening.** It runs first in the dashboard's bundle, and the call to `fetch` isn't inside a `try`. If `fetch` throws at once, as a browser extension could make it do, the error stops the script (shown in the harness). A blocked or failed request is not this case, and is handled. It should be very rare. Suggested fix: put the calls to `toggle()` and `count()` in a `try`.
+3. **The update number can go missing without a word.** If the front page's line is reworded, such as "Last updated: December 23", the dashboard's build finds nothing and shows no number. Suggested fix: make the build stop when it can't find the line.
+
+**Not checked**
+
+- In a real browser, that changing the view inside the dashboard, then Back, sends nothing more. The reviewer's script didn't find the controls, so no view was changed. The code sends only once for each page load, and the Report says that the coding session tested this.
+- GoatCounter's settings, which only Henrik can see.
+- Safari, Firefox and a real phone.
+
+**Question for Henrik**
+
+- **Change the notice?** Recommended: yes, at the next deploy. It isn't urgent. Proposed:
+
+  > We count visits with [GoatCounter](https://www.goatcounter.com/help/privacy), to see how many visits the site gets and how people find it. It uses no cookies. It stores totals by page, referring site, country, browser and operating system, not a record of each visitor. So that a visit is counted once for each page, it keeps your IP address and your browser's full identification in memory for up to 8 hours, and stores neither. What you select in the dashboard isn't sent to GoatCounter.

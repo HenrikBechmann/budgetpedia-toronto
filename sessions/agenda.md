@@ -8,7 +8,7 @@ Last updated: 2026-12-23
 
 For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforwards below still hold where this doesn't replace them.
 
-**Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was deployed three times on December 23, the last from 061c4b2 (12:23). cbrief-044 to cbrief-050 are done, and their sessions may be archived. The front page says "December 23, 2026 (3)": change it on every deploy.
+**Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was deployed three times on December 23, the last from 061c4b2 (12:23). cbrief-044 to cbrief-050 are done, and their sessions may be archived. A fresh session reviewed cbrief-048 and cbrief-049: both pass. The front page says "December 23, 2026 (3)": change it on every deploy.
 
 **Waiting for Henrik:**
 1. **[cbrief-051](cbrief-051-counts-from-approved-notes.md):** 13 staff counts for 2020 and 2021 that we marked as estimates are printed in the approved budget notes. One changes: Parks, Forestry and Recreation in 2020, by one position. Recommended: approve.

@@ -1,6 +1,6 @@
 ---
 title: Count visits to the site with GoatCounter, without cookies
-status: waiting (built and checked 2026-12-23; on Henrik's word to deploy)
+status: waiting (deployed 2026-12-23; on Henrik seeing one visit for each page in GoatCounter)
 written: 2026-12-23
 written_at: b295f05
 depends_on: none
@@ -105,7 +105,7 @@ On the front page, after "Licences and credit", and in About, in the same place:
 ## Report
 
 - **Model and usage:** Opus 5.6, in the planner session. Usage wasn't measured separately.
-- **Built:** 2026-12-23, from ce369d0. Not deployed.
+- **Built:** 2026-12-23, checked from ce369d0. Rebuilt from 061c4b2, where only the update date changed, and deployed at 12:23 EST with Henrik's approval ("yes, deploy it"). All 19 live files are the same as the build.
   - `web/public/visits.js`: the front page loads it, and the dashboard's build includes it (first in `main.tsx`, before the dashboard's code can change the address).
   - The notice, on the front page and in About. The line in `CLAUDE.md`.
   - `vite.config.ts`: a change to `visits.js` that isn't committed now adds the "+" to the version, and the development server may read the file.
@@ -124,7 +124,7 @@ On the front page, after "Licences and credit", and in About, in the same place:
   - It asked for `t` to be the page's title. The dashboard's title has the reader's selection in it, so that would have sent the selection. Each page sends a fixed name instead: "Budgetpedia Toronto" or "Dashboard".
   - The mark is taken out of the address once it is read, so that reloading the page doesn't undo it. The brief didn't say so.
 - **Left out, and why:** nothing.
-- **Decisions still needed from Henrik:** whether to deploy. The last check, one visit for each page in GoatCounter, follows it.
+- **Decisions still needed from Henrik:** none. The last check is Henrik's: one visit for each page in GoatCounter.
 - **What the skill should learn:** nothing expected; this isn't budget work.
 
 ## Review

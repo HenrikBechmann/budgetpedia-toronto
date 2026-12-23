@@ -23,7 +23,7 @@ For the next planner session, Wednesday December 23. Name it starting with "Budg
 
 **After the deploy:**
 - [pbrief-016](pbrief-016-outside-caveats.md), which answers every point in Alex Freeman's caveats list: every point answered 2026-12-23, and its proposals approved as written; they, and the small fixes found around the deploy, are in [cbrief-048](cbrief-048-small-fixes-and-caveats.md), built, checked and deployed 2026-12-23. The list has grown from 20 to 26. **Correction (2026-12-23):** this carryforward said that reserve contributions that work like costs (his K19) aren't discussed on any of our pages. They are: every year's page has them under "Weak points", with the effect on the surplus. Only the dashboard's About text leaves them out, and the deploy text adds a line (approved 2026-12-23). The two real gaps are the World Cup ($187.1M of 2026 expenses, one-time) and City Planning's 2026 drop.
-- [cbrief-049](cbrief-049-count-visits.md): count visits with GoatCounter. Built and checked; it waits on Henrik's word to deploy.
+- [cbrief-049](cbrief-049-count-visits.md): count visits with GoatCounter. Deployed December 23. The last check, visits showing in GoatCounter, is Henrik's.
 - The `prepare-staff-positions` skill, with the lessons in cbrief-015, pbrief-011 and cbrief-042's Report ("For the skill").
 - Activity matching, small multiples and the combined table.
 

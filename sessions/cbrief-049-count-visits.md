@@ -1,6 +1,6 @@
 ---
 title: Count visits to the site with GoatCounter, without cookies
-status: running 2026-12-23, in the planner session
+status: waiting (built and checked 2026-12-23; on Henrik's word to deploy)
 written: 2026-12-23
 written_at: b295f05
 depends_on: none
@@ -104,12 +104,27 @@ On the front page, after "Licences and credit", and in About, in the same place:
 
 ## Report
 
-- **Model and usage:**
-- **Built:**
-- **Check results:**
+- **Model and usage:** Opus 5.6, in the planner session. Usage wasn't measured separately.
+- **Built:** 2026-12-23, from ce369d0. Not deployed.
+  - `web/public/visits.js`: the front page loads it, and the dashboard's build includes it (first in `main.tsx`, before the dashboard's code can change the address).
+  - The notice, on the front page and in About. The line in `CLAUDE.md`.
+  - `vite.config.ts`: a change to `visits.js` that isn't committed now adds the "+" to the version, and the development server may read the file.
+  - Henrik opened the account, `budgetpedia`, and reported the settings done as listed in the brief, with regions off too. The session hasn't seen the settings page.
+- **Check results:** all passed, in headless Chromium at 1,400 pixels wide, with GoatCounter's address intercepted.
+  - One request for each page opened. After 11 changes of view, selection, measure, filter and year, then Back twice and Forward, still one.
+  - A link to Toronto Water's trend sent `p=/dashboard/&t=Dashboard` and a random value. Nothing from the selection was in the address, headers or body.
+  - `https://from.example/some/path?secret=1` was sent as `https://from.example`. Front page to dashboard sent no referring site.
+  - No cookies set or sent, and no other outside requests.
+  - Nothing from `127.0.0.1`, `budgetpedia-ca.web.app` or a marked browser, and links still opened their selections there. Marking and unmarking worked from both pages.
+  - With GoatCounter blocked, and with it never answering, both pages worked.
+  - A page opened in the background was counted once, when it was first seen (simulated).
+  - The notice is word for word as approved in both places.
+  - Not checked: that GoatCounter accepts and counts the request, which only the live site can show; Safari, Firefox and a phone.
 - **What the brief got wrong:**
-- **Left out, and why:**
-- **Decisions still needed from Henrik:**
+  - It asked for `t` to be the page's title. The dashboard's title has the reader's selection in it, so that would have sent the selection. Each page sends a fixed name instead: "Budgetpedia Toronto" or "Dashboard".
+  - The mark is taken out of the address once it is read, so that reloading the page doesn't undo it. The brief didn't say so.
+- **Left out, and why:** nothing.
+- **Decisions still needed from Henrik:** whether to deploy. The last check, one visit for each page in GoatCounter, follows it.
 - **What the skill should learn:** nothing expected; this isn't budget work.
 
 ## Review

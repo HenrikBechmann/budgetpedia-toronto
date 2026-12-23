@@ -10,9 +10,11 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was last deployed on December 23 at about 13:36, from d49fb3a (version 1.1.1). cbrief-044 to cbrief-052 are done, and their sessions may be archived. A fresh session reviewed cbrief-048 and cbrief-049: both pass. The front page says "December 23, 2026 (4)": change it on every deploy.
 
-**Done and deployed December 23:** [cbrief-051](cbrief-051-counts-from-approved-notes.md) (13 staff counts from the approved budget notes) and [cbrief-052](cbrief-052-review-fixes.md) (the visits notice, and four small fixes). The planner recomputed the staff figures: only Parks, Forestry and Recreation 2020 changes, and our estimated share is 26.0% in 2020 and 40.0% in 2021 (the Brief's 45% was the planner's error). No fresh session has reviewed them: do that next ("review cbrief-051 and cbrief-052").
+**Done and deployed December 23:** [cbrief-051](cbrief-051-counts-from-approved-notes.md) (13 staff counts from the approved budget notes) and [cbrief-052](cbrief-052-review-fixes.md) (the visits notice, and four small fixes). The planner recomputed the staff figures: only Parks, Forestry and Recreation 2020 changes, and our estimated share is 26.0% in 2020 and 40.0% in 2021 (the Brief's 45% was the planner's error). A fresh session reviewed both on December 23 (ee87273): both pass.
 
-**Waiting for Henrik:** nothing.
+**Waiting for Henrik:** two small fixes from those reviews, for the next dashboard change. Recommended: yes to both. Neither is urgent.
+1. In About, "Some programs' approved budget notes give the split": drop "approved". Solid Waste 2020 comes from staff's version, and the TTC's 2022 count from staff's 2023 note.
+2. In a staffing trend of one left-out program, such as City Council, show its reason once instead of in two lists (`staffNotes` in `Trend.tsx`).
 
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.

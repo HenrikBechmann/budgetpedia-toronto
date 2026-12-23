@@ -1,6 +1,6 @@
 # Text for the dashboard's deploy
 
-Draft, 2026-12-23, for Henrik's approval. Nothing here is on the site yet. Each item says where it goes and whether it's already agreed. ⚑ marks what needs a decision.
+Approved by Henrik, 2026-12-23: item 2 first, then "all approved as recommended" for every other item, including item 4's optional sentence. Nothing here is on the site yet. [cbrief-044](../sessions/cbrief-044-deploy-text.md) applies items 2 to 8, 10 and 11. Items 1 and 9 go out with the deploy itself. ⚑ marks what needed a decision.
 
 ## Front page (`web/public/index.html`)
 
@@ -18,7 +18,7 @@ Draft, 2026-12-23, for Henrik's approval. Nothing here is on the site yet. Each 
 
 > Alex Freeman built [an independent analysis](https://freems88.github.io/budgetpedia-toronto-analysis/) on these figures, and his list of points for readers helped us review ours. His work is [on GitHub](https://github.com/Freems88/budgetpedia-toronto-analysis).
 
-⚑ Optional last sentence, recommended because a link can look like an endorsement: "We haven't checked the figures on his page."
+⚑ Last sentence, approved, because a link can look like an endorsement: "We haven't checked the figures on his page."
 
 **5. ⚑ Licences and credit.** A new section, last on the page. It shortens the README's section of the same name:
 

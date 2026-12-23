@@ -2,7 +2,7 @@
 title: Answer every point in Alex Freeman's list of caveats
 status: waiting (on the dashboard's deploy)
 written: 2026-12-23
-depends_on: the dashboard's deploy; Henrik's decisions on notes/2026-12-23-deploy-text.md (item 8 covers K19)
+depends_on: the dashboard's deploy (cbrief-044 adds the About line that covers K19, approved by Henrik 2026-12-23)
 ---
 
 # pbrief-016: Answer the outside list of caveats
@@ -38,7 +38,7 @@ His list was drawn mostly from our own notes. So agreement between the two isn't
 | K16 | Interest and principal split | Every page | Yes | Disclosed |
 | K17 | Revenue with no named payer | Every page | Yes | Disclosed |
 | K18 | Refugee money requested, 2019 and 2020 | 2019 and 2020 pages | Yes | Disclosed |
-| K19 | Reserves that work like costs | Weak points on every page, with the effect on the surplus | Proposed for the deploy | Disclosed; settled if Henrik approves the About line |
+| K19 | Reserves that work like costs | Weak points on every page, with the effect on the surplus | Approved 2026-12-23, added by cbrief-044 | Disclosed; settled |
 | K20 | Toronto Community Housing | The pages | No | Disclosed; consider the About text |
 | K21 | $78.1M against shelter grants, 2020 | 2020 page, trend note | No | Disclosed |
 | K22 | Conservation Authority, 2019 | 2019 page, trend note | In part | Disclosed |

@@ -1,6 +1,6 @@
 ---
 title: Small dashboard fixes, and the additions from Alex Freeman's list
-status: running 2026-12-23, in the planner session
+status: done 2026-12-23, in the planner session (20deb84; built from 20deb84, checks pass; not deployed)
 written: 2026-12-23
 written_at: 2c4c251
 depends_on: pbrief-016
@@ -61,13 +61,23 @@ depends_on: pbrief-016
 
 ## Report
 
-- **Model and usage:**
-- **Built:**
-- **Check results:**
-- **What the brief got wrong:**
-- **Left out, and why:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+- **Model and usage:** Claude Opus 5.6 (Claude Code), in the planner session. The last `/usage` reading, before cbrief-047, was 66% of the week and 98% of Fable.
+- **Built:** all 13 items, in commit 20deb84. The dashboard was built from it at 11:47 EST. Not deployed.
+- **Check results:** every check in the Brief passes on that build.
+  - **Data:** `scripts/export_dashboard.py` ran without errors, and no note is waiting. The eight year files are unchanged. `common.json` differs only in the two new notes.
+  - **Approved texts:** all five (the page, two trend notes, two passages in About) are word for word in the page and the built files.
+  - **Notes:** World Cup shows for the whole City, City Manager Services and its `FIFA` service. City Planning shows for City Planning, Development Review, and Engineering and Construction Services. Neither shows for Toronto Water, in Trend or Compare.
+  - **Item 13:** for all 53 to 59 programs in each of the eight years, the Internal charges in the built data equal the sum of the rows in `output/`. On screen, every 2026 program was checked too. Facilities Management in 2019 is $73.23 million, of which −$36.10 million.
+  - **Browser:** items 5 to 11 and 13 at 1,400 and 390 pixels, in a headless Chromium, with no console errors. Item 9 was checked on five changes from a positive to a negative amount, at 1,400 pixels.
+- **Test mistakes, corrected and rerun:** the first run listed four failures (two cases, each at both widths). One link used Engineering's older name. The other expected the City Planning note in Compare while the City was broken down by inputs; it shows when broken down by program, as the notes on program codes always have. The first run also passed items 9 and 10 without showing that a case of either was on screen. Both were tested again on real cases.
+- **Added, not in the Brief:** a note that names both statement lines and programs or services now shows only where the selection holds one of those units (`noteHolds` in `model.ts`). Without it, Compare would have shown the World Cup note for Toronto Water. No other note has both, so nothing else changes.
+- **What the brief got wrong:** it calls Facilities Management a program. In 2019 it is a service of Facilities, Real Estate, Environment & Energy. The amounts are right.
+- **Known, left as is:** with the City service groupings on one side and org units on the other, the foot credits toronto.ca's menu for "the groupings", though the org units aren't from it. The wording is as approved.
+- **Left out, and why:** nothing.
+- **Slot:** agreed with Workboxes. Port 5182 was free by 11:51 EST.
+- **Not checked:** Safari, Firefox and a real phone. No fresh session has reviewed these changes.
+- **Decisions still needed from Henrik:** when to deploy.
+- **What the skill should learn:** nothing.
 
 ## Review
 

@@ -35,10 +35,26 @@ const updated = /Last updated ([A-Z][a-z]+ \d+, \d{4})(?: \((\d+)\))?\./.exec(re
 const today = new Date(built + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' })
 const updateNumber = updated?.[1] === today ? updated[2] ?? '' : ''
 
+// Without that line the number would be lost without a word, so the build stops (cbrief-052). A line with no number, or
+// for another day, is fine.
+function lastUpdatedLine(): Plugin {
+  return {
+    name: 'last-updated-line',
+    apply: 'build',
+    buildStart() {
+      if (!updated) {
+        this.error('web/public/index.html has no "Last updated" line that the build can read. It takes the number of a '
+          + 'second update on the same day from there. Write it as "Last updated December 23, 2026." or '
+          + '"Last updated December 23, 2026 (2).", commit it, then build.')
+      }
+    },
+  }
+}
+
 // Served at budgetpedia.ca/dashboard/. The build goes into the Firebase site's folder.
 // The dev server avoids 8080, which the Workboxes project uses.
 export default defineConfig({
-  plugins: [react(), committedGroupings()],
+  plugins: [react(), committedGroupings(), lastUpdatedLine()],
   define: {
     __DASHBOARD_VERSION__: JSON.stringify(pkg.version),
     __DASHBOARD_BUILT__: JSON.stringify(built),

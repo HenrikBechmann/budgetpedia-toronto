@@ -13,7 +13,7 @@
 import type { Col, Common, StaffEntry, YearData } from './data'
 import { label } from './data'
 import type { Lens, Scale, Step } from './model'
-import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, codeName, copiesNext, factor, hiddenCode, select, trendSelection } from './model'
+import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, codeName, copiesNext, factor, hiddenCode, listWords, select, trendSelection, yearsWords } from './model'
 
 /** Non-Program Expenditures: its staff are parking tag operations, counted but with no figures per position. */
 export const TAGS = 'P30'
@@ -239,6 +239,30 @@ export function estimateWords(f: StaffFigures): string {
 export function leftWords(f: StaffFigures): string {
   if (!f.left.length) return ''
   return `Left out of both the positions and the dollars, with no measure: ${f.left.map(x => x.name).join(', ')}.`
+}
+
+/**
+ * A program's reasons for having no measure, over the years of a trend: one entry for each wording, with its years
+ * (cbrief-052, item 4). Reasons that differ only in their dollar amounts are one wording, and each amount that changes
+ * is given with its years: "$19.1 million (2019), $19.2 million (2020 to 2021)". No year, amount or reason is dropped.
+ */
+export function reasonsByYears(reasons: { year: number; reason: string }[]): { years: number[]; text: string }[] {
+  const AMOUNT = /\$\d[\d,]*(?:\.\d+)?(?: (?:million|billion))?/g
+  const same = new Map<string, { year: number; amounts: string[] }[]>()
+  for (const { year, reason } of reasons) {
+    const words = reason.replace(AMOUNT, '\0')
+    same.set(words, [...(same.get(words) ?? []), { year, amounts: reason.match(AMOUNT) ?? [] }])
+  }
+  return [...same].map(([words, each]) => {
+    let at = -1
+    const text = words.replace(/\0/g, () => {
+      at++
+      const by = new Map<string, number[]>()
+      each.forEach(e => by.set(e.amounts[at], [...(by.get(e.amounts[at]) ?? []), e.year]))
+      return by.size === 1 ? each[0].amounts[at] : listWords([...by].map(([a, ys]) => `${a} (${yearsWords(ys)})`))
+    })
+    return { years: each.map(e => e.year), text }
+  })
 }
 
 // The staffing trend: the selection's parts, year by year

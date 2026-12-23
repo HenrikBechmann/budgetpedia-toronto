@@ -16,7 +16,7 @@ import { VERSION_WORDS } from './version'
 import { Seg } from './Seg'
 import type { StaffChoice, StaffFigures, StaffLine, StaffMeasure, StaffTrend } from './staffing'
 import {
-  METHOD_WORDS, partPrograms, positions, positionsText, scaledPositions, STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_MEASURES, STAFF_NAMES, STAFF_TERMS, staffIndex, staffName, staffText, staffTrend, staffValues,
+  METHOD_WORDS, partPrograms, positions, positionsText, reasonsByYears, scaledPositions, STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_MEASURES, STAFF_NAMES, STAFF_TERMS, staffIndex, staffName, staffText, staffTrend, staffValues,
 } from './staffing'
 
 interface Props {
@@ -264,7 +264,15 @@ function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: 
     return [...by].map(([text, years]) => ({ text, years }))
   }
   const estimated = gather(f => f.estimated.map(e => `${e.name}: ${e.note || METHOD_WORDS[e.method] || e.method}`))
-  const left = gather(f => f.left.map(x => `${x.name}: ${x.reason}`))
+  // Each program left out once, with its years (cbrief-052, item 4)
+  const leftOut = new Map<string, { name: string; reasons: { year: number; reason: string }[] }>()
+  t.total.figs.forEach(f => f.left.forEach(x => {
+    const p = leftOut.get(x.code) ?? { name: x.name, reasons: [] }
+    p.reasons.push({ year: f.year, reason: x.reason })
+    leftOut.set(x.code, p)
+  }))
+  const left = [...leftOut.values()].map(p =>
+    `${p.name}, ${reasonsByYears(p.reasons).map(r => `${yearsWords(r.years)}: ${r.text}`).join(' ')}`)
   const how = gather(f => f.notes)
   const none = gather(f => (f.n === null && f.tags === null && f.none ? [f.none] : []))
   // For several programs, the estimated counts by method: the full reasons would be one very long block (cbrief-048, item 5)
@@ -283,7 +291,7 @@ function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: 
     ...(part ? [STAFF_BY_FUNCTIONS] : []),
     ...(tags ? [`Plus parking tag operations, which have no measure${scale.per100k ? ' (per 100,000 population)' : ''}: ${t.total.figs.map(f => `${f.year} ${f.tags === null ? '–' : positionsText(scaledPositions(c, f.year, f.tags, scale), scale)}`).join('; ')}`] : []),
     ...estimated.map(e => `Estimated count, ${yearsWords(e.years)}: ${e.text}`),
-    ...left.map(e => `Left out of both the positions and the dollars, ${yearsWords(e.years)}: ${e.text}`),
+    ...left.map(x => `Left out of both the positions and the dollars: ${x}`),
     ...how.map(e => `${yearsWords(e.years)}: ${e.text}`),
   ]
   return { estimated, byMethod, left, how, none, part, extra }
@@ -307,7 +315,12 @@ function StaffNotes({ c, t, lens, path, scale, whole, children }: { c: Common; t
           </li>
         )}
         {!byMethod.length && estimated.length > 0 && <li>* Estimated counts: {estimated.map(e => `${e.text} (${yearsWords(e.years)})`).join(' ')}</li>}
-        {left.length > 0 && <li>Left out of both the positions and the dollars, with no measure: {left.map(e => `${e.text} (${yearsWords(e.years)})`).join(' ')}</li>}
+        {left.length > 0 && (
+          <li>
+            Left out of both the positions and the dollars, with no measure:
+            <ul>{left.map(x => <li key={x}>{x}</li>)}</ul>
+          </li>
+        )}
         {how.map(e => <li key={e.text}><strong>{yearsWords(e.years)}:</strong> {e.text}</li>)}
         {none.map(e => <li key={e.text}><strong>No staffing measure, {yearsWords(e.years)}:</strong> {e.text}</li>)}
         {children}

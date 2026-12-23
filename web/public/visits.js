@@ -55,13 +55,18 @@
       .catch(function () { /* blocked or offline: the page doesn't need it */ })
   }
 
-  toggle()
-  window.addEventListener('hashchange', toggle)
+  /** An error here must never stop the page: the dashboard's own code runs after this file (cbrief-052). */
+  function safely(what) {
+    try { what() } catch { /* the page doesn't need it */ }
+  }
+
+  safely(toggle)
+  window.addEventListener('hashchange', function () { safely(toggle) })
   // Count once, when the page is first seen: not a tab opened in the background and never looked at
-  if (document.visibilityState === 'visible') count()
+  if (document.visibilityState === 'visible') safely(count)
   else document.addEventListener('visibilitychange', function seen() {
     if (document.visibilityState !== 'visible') return
     document.removeEventListener('visibilitychange', seen)
-    count()
+    safely(count)
   })
 })()

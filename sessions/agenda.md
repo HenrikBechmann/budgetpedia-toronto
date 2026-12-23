@@ -10,11 +10,9 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was deployed three times on December 23, the last from 061c4b2 (12:23). cbrief-044 to cbrief-050 are done, and their sessions may be archived. A fresh session reviewed cbrief-048 and cbrief-049: both pass. The front page says "December 23, 2026 (3)": change it on every deploy.
 
-**Next: run cbrief-051, then cbrief-052, in one coding session** ("run the next cbrief"). Henrik approved both on December 23. They share one build, and need Henrik's word before the deploy.
-- **[cbrief-051](cbrief-051-counts-from-approved-notes.md):** 13 staff counts for 2020 and 2021 from the approved budget notes, in place of our estimates.
-- **[cbrief-052](cbrief-052-review-fixes.md):** the new wording of the visits notice, and four small fixes from the reviews.
+**Done December 23, built as version 1.1.1, not deployed:** [cbrief-051](cbrief-051-counts-from-approved-notes.md) (13 staff counts from the approved budget notes) and [cbrief-052](cbrief-052-review-fixes.md) (the visits notice, and four small fixes). The planner recomputed the staff figures: only Parks, Forestry and Recreation 2020 changes, and our estimated share is 26.0% in 2020 and 40.0% in 2021 (the Brief's 45% was the planner's error). No fresh session has reviewed them.
 
-**Waiting for Henrik:** nothing. Both general rules are in `CLAUDE.md`.
+**Waiting for Henrik:** the deploy, with cbrief-052's shorter staffing note. The session that ran the briefs asked, and does it if the answer is yes. It changes the "Last updated" line first and builds again. If this still says "waiting", check the front page's date and the queue.
 
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.

@@ -2941,7 +2941,7 @@
  },
  "staffing": {
   "file": "output/staffing.csv",
-  "produced_on": "2026-12-22",
+  "produced_on": "2026-12-23",
   "notes": [
    "All positions taken as operating, as in the nearest year with a split (0 capital positions).",
    "Corporate account: no staff row.",
@@ -2949,7 +2949,7 @@
    "The count (1) appears to cover elected officials only: the program's salaries and benefits are $2.5 million. Our reading; the City doesn't say.",
    "Corporate accounts are left out of the refined products (Henrik, 2026-12-19). Their staff (parking tag operations, 394) are counted but have no program measure.",
    "Parking tag operations. Non-Program Expenditures' pay also holds central accounts, such as benefits to be distributed, sick pay and separation pay, which the detailed budget doesn't separate from the parking tag staff's pay. So no figure per position is given.",
-   "From 2020 the detailed budget holds only the City's payments to the TRCA, with no salaries. In 2019 it held the TRCA's budget, but the 812.9 positions are a budget book total for an outside authority, and give $51,000 of pay per position, too low to be operating positions alone. One year can't make a trend.",
+   "From 2020 the detailed budget holds only the City's payments to the TRCA, with no salaries. In 2019 it held the TRCA's budget, but the 812.9 positions are a budget book total for an outside authority, and give an average of $51,000 of pay per position, too low to be operating positions alone. One year can't make a trend.",
    "The item's total (1079.8) is from before changes made in the same item or, for 2023, by Council (difference -5). The budget book's total (1074.8) includes them. Operating = book total less the item's 0 capital positions, so the changes are taken as operating positions.",
    "The count (25) appears to cover elected officials only: the program's salaries and benefits are $19.2 million. Our reading; the City doesn't say.",
    "The item's total (204) is from before changes made in the same item or, for 2023, by Council (difference +4). The budget book's total (208) includes them. Operating = book total less the item's 3 capital positions, so the changes are taken as operating positions.",
@@ -2963,7 +2963,7 @@
    "The item's total (1875.5) is from before changes made in the same item or, for 2023, by Council (difference -74). The budget book's total (1801.5) includes them. Operating = book total less the item's 11 capital positions, so the changes are taken as operating positions.",
    "The item's total (1742.8) is from before changes made in the same item or, for 2023, by Council (difference +27). The budget book's total (1769.8) includes them. Operating = book total less the item's 5 capital positions, so the changes are taken as operating positions.",
    "The City gives 13,720 operating positions for the TTC as a whole (the agenda item). Split by each part's share of pay in the detailed budget: Wheel-Trans 4.52%. Tested on 2019, where the City gives both: 642.8 against the City's 637 (+0.9%). In 2022 the budget book gives 592 for Wheel-Trans (this method: about 566). Pay per position is the same for both parts by construction.",
-   "The TTC's operating count is split between its two programs by their shares of pay, so pay per position is given for both together: it is the TTC's as a whole.",
+   "The TTC's operating count is split between its two programs by their shares of pay, so average pay per position is given for both together: it is the TTC's as a whole.",
    "The item's total (282) is from before changes made in the same item or, for 2023, by Council (difference +1). The budget book's total (283) includes them. Operating = book total less the item's 11 capital positions, so the changes are taken as operating positions.",
    "The item's total (1638.3) is from before changes made in the same item or, for 2023, by Council (difference +87). The budget book's total (1725.3) includes them. Operating = book total less the item's 3 capital positions, so the changes are taken as operating positions.",
    "All positions taken as operating, as the City states for 2019 and 2020 (2020 budget note p. 5: \"7,881.0 operating service delivery positions\"). No capital recoveries appear in the Police budget in any year.",

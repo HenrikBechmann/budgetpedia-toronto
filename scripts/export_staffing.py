@@ -54,8 +54,8 @@ TAGS_NOTE = ("Parking tag operations. Non-Program Expenditures' pay also holds c
 
 # Pay per position is the same for the TTC's two programs, by construction: the count is split by pay.
 TTC = {"P56", "P57"}
-TTC_NOTE = ("The TTC's operating count is split between its two programs by their shares of pay, so pay per position is "
-            "given for both together: it is the TTC's as a whole.")
+TTC_NOTE = ("The TTC's operating count is split between its two programs by their shares of pay, so average pay per position "
+            "is given for both together: it is the TTC's as a whole.")
 
 
 def read(path):

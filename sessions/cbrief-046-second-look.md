@@ -1,6 +1,6 @@
 ---
 title: Changes from Henrik's second look at the dashboard, before the deploy
-status: done 2026-12-23; looked at in a browser with cbrief-044's part 2, one small fault to decide
+status: done 2026-12-23; looked at in a browser with cbrief-044's part 2, one small fault left for the next build (Henrik, 2026-12-23)
 written: 2026-12-23
 written_at: 66493f8
 depends_on: cbrief-045
@@ -46,7 +46,7 @@ Henrik ended the second look on 2026-12-23 ("that's all") with no more findings,
   - **Suggested fix, not made:** in `src/index.css`, keep the name and the buttons on one line and let the address box shrink. It would be left with about 110 pixels, and its text is already selected for copying. It needs another build.
 - **What the brief got wrong:** nothing.
 - **Left out, and why:** nothing.
-- **Decisions still needed from Henrik:** whether to fix the wrapped header before the deploy, or leave it for the next build. It's sent through the planner.
+- **Decisions still needed from Henrik:** none. Henrik, 2026-12-23: "leave the header fix for the next build".
 - **What the skill should learn:** nothing.
 
 ## Review

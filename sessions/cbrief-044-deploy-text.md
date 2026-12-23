@@ -1,6 +1,6 @@
 ---
 title: The approved text and notices for the dashboard's deploy
-status: done 2026-12-23 (part 1 commit 4be6f70; built from 3481a73, not deployed); one small header fault is with the planner, under cbrief-046
+status: done 2026-12-23 (part 1 commit 4be6f70; built from 3481a73, not deployed); one small header fault, under cbrief-046, is left for the next build (Henrik, 2026-12-23)
 written: 2026-12-23
 written_at: 5303c96
 depends_on: notes/2026-12-23-deploy-text.md (approved 2026-12-23)
@@ -91,7 +91,7 @@ depends_on: notes/2026-12-23-deploy-text.md (approved 2026-12-23)
 - **Front page,** at 1280 pixels and on an emulated phone (390 by 844): the sections are in the approved order, and nothing scrolls sideways. The "dashboard" link opens the dashboard. "Last updated" still says December 21, because item 1 waits for the deploy.
 - **About,** at both sizes: all the new passages show, in place, with no stray markup. On the phone the dashboard keeps its fixed width of about 1,000 pixels, as before.
 - **`third-party-licences.txt`** opens from the drawer in a new tab at both sizes, with all 91 packages.
-- **New links to other sites:** six of the eight open the right page: Alex Freeman's page and repository, the Open Government Licence, CC BY 4.0, and the 2019 and 2026 pages on GitHub. **The two Statistics Canada tables couldn't be checked:** the site answered the headless browser with 403 and a "Just a moment..." page, which is its check for automated visitors. Their addresses are the ones in the README. A person should click both once.
+- **New links to other sites:** six of the eight open the right page: Alex Freeman's page and repository, the Open Government Licence, CC BY 4.0, and the 2019 and 2026 pages on GitHub. **The two Statistics Canada tables couldn't be checked:** the site answered the headless browser with 403 and a "Just a moment..." page, which is its check for automated visitors. Their addresses are the ones in the README. Henrik opened both by hand the same day, and they work.
 - **Tab icons:** both files load as SVG and draw correctly, and both pages name them. A headless browser has no tabs, so the icon in a real tab wasn't seen.
 - **Errors:** no page error, console error or failed request on our own pages.
 - **Header:** see cbrief-046's Report. It has one small fault, below about 1,100 pixels, when copying the link fails.

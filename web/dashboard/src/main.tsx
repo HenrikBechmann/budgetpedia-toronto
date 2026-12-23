@@ -1,3 +1,4 @@
+import '../../public/visits.js' // first, so that it reads the address before the dashboard changes it
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'

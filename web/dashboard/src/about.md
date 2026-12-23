@@ -97,3 +97,7 @@ Made by [Henrik Bechmann](https://bsky.app/profile/henrikbechmann.bsky.social). 
 **Our work.** Copyright 2026 Henrik Bechmann, Budgetpedia. What we wrote or added, including our changes to the City's figures, is under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). You can reuse and adapt it, including commercially. Credit "Budgetpedia (Henrik Bechmann)", link to the licence, and say if you made changes. If you reuse the City's data, include the City's notice above too. The code is under the MIT licence.
 
 The dashboard uses open-source libraries: [their licences](third-party-licences.txt).
+
+## Visits to this site
+
+We count visits with [GoatCounter](https://www.goatcounter.com/help/privacy), to see how many people use the site and how they find it. It uses no cookies. It stores totals by page, referring site, country, browser and operating system, not a record of each visitor. So that a visit is counted once, it keeps your IP address in memory for up to 8 hours, and doesn't store it. What you select in the dashboard isn't sent.

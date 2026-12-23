@@ -26,7 +26,7 @@ function committedGroupings(): Plugin {
 // out of the address: v=1 there is the link format (url.ts), a different thing.
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'))
 const git = (cmd: string) => { try { return execSync(cmd, { cwd: new URL('.', import.meta.url) }).toString().trim() } catch { return '' } }
-const commit = git('git rev-parse --short HEAD') + (git('git status --porcelain -- . ../public/index.html ../../scripts ../../mappings') ? '+' : '')
+const commit = git('git rev-parse --short HEAD') + (git('git status --porcelain -- . ../public/index.html ../public/visits.js ../../scripts ../../mappings') ? '+' : '')
 // The date in Toronto, not UTC, so that a build after 7 p.m. isn't dated the next day (cbrief-041, item 7)
 const built = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' })
 // A second update on the same day has a number beside its date, such as "(2)" (Henrik, 2026-12-23). It comes from the
@@ -47,6 +47,7 @@ export default defineConfig({
   },
   base: '/dashboard/',
   build: { outDir: '../public/dashboard', emptyOutDir: true, chunkSizeWarningLimit: 2000 },
-  server: { port: 5181, strictPort: true },
+  // main.tsx takes in ../public/visits.js, which is outside this folder
+  server: { port: 5181, strictPort: true, fs: { allow: ['.', '../public'] } },
   preview: { port: 5182, strictPort: true },
 })

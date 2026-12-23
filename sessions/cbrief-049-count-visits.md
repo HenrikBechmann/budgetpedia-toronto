@@ -1,6 +1,6 @@
 ---
 title: Count visits to the site with GoatCounter, without cookies
-status: waiting (on Henrik: the wording and choices A to C below, and a GoatCounter account)
+status: running 2026-12-23, in the planner session
 written: 2026-12-23
 written_at: b295f05
 depends_on: none
@@ -16,7 +16,7 @@ depends_on: none
 
 **Inputs:** `web/public/index.html`, `web/dashboard/index.html`, `web/dashboard/src/about.md`, `web/firebase.json`. GoatCounter's documentation, read on 2026-12-23: [privacy policy](https://www.goatcounter.com/help/privacy), [terms](https://www.goatcounter.com/help/terms), [sessions](https://www.goatcounter.com/help/sessions), [tracking pixel](https://www.goatcounter.com/help/pixel) (the request's parameters), and its script, <https://gc.zgo.at/count.js>.
 
-**Approval:** waiting. Record Henrik's answers here before starting.
+**Approval:** Henrik, 2026-12-23: "all approved as written, go ahead and build". That covers the text and choices A to C as recommended, not the deploy. Later the same day Henrik opened the account: `budgetpedia`.
 
 ### What GoatCounter does, from its documentation
 

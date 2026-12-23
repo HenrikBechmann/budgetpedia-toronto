@@ -12,7 +12,9 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Done and deployed December 23:** [cbrief-051](cbrief-051-counts-from-approved-notes.md) (13 staff counts from the approved budget notes) and [cbrief-052](cbrief-052-review-fixes.md) (the visits notice, and four small fixes). The planner recomputed the staff figures: only Parks, Forestry and Recreation 2020 changes, and our estimated share is 26.0% in 2020 and 40.0% in 2021 (the Brief's 45% was the planner's error). A fresh session reviewed both on December 23 (ee87273): both pass.
 
-**Waiting for Henrik:** two small fixes from those reviews, for the next dashboard change. Recommended: yes to both. Neither is urgent.
+**Waiting for Henrik:** nothing.
+
+**Put these in the next dashboard brief.** Two small fixes from those reviews, approved by Henrik on December 23 ("both approved as recommended"). They don't need a deploy of their own.
 1. In About, "Some programs' approved budget notes give the split": drop "approved". Solid Waste 2020 comes from staff's version, and the TTC's 2022 count from staff's 2023 note.
 2. In a staffing trend of one left-out program, such as City Council, show its reason once instead of in two lists (`staffNotes` in `Trend.tsx`).
 

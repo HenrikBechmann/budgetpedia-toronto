@@ -1,5 +1,5 @@
 ---
-title: Staffing always visible, its averages named, positions per 100,000, and small fixes, before the deploy
+title: Staffing always visible, its averages named, positions per 100,000, a Break down choice in Trend, and small fixes, before the deploy
 status: queued (Henrik is still looking through the dashboard; the planner adds what else is found, until the brief starts)
 written: 2026-12-23
 written_at: 8fc71cf
@@ -16,7 +16,7 @@ depends_on: cbrief-042 (staffing measures), cbrief-044 part 1
 
 **Inputs:** `web/dashboard/src/` (App.tsx, Trend.tsx, Staff.tsx, Metrics.tsx, staffing.ts, url.ts, index.css, about.md), `web/dashboard/public/favicon.svg`.
 
-**Approval:** Henrik, 2026-12-23: staffing "should always be visible, but disabled when not available". The planner proposed items 1, 3 and 4, and Henrik answered "got it. make clear that the staff cost numbers are *averages*", which is item 2. Item 5: Henrik the same day, "staffing doesn't change per 100,000 population, but should imo"; that it applies to positions and not to the averages is the planner's reading, told to Henrik. Item 6: Henrik the same day, "yes, add 'All three' to cbrief-045", after seeing the City's three lines on one axis with 2019 = 100. Item 7 is a bug that Henrik found the same day ("chart for amount, but not for staffing"). The exact words under item 2 are the planner's: show them to Henrik in the Report.
+**Approval:** Henrik, 2026-12-23: staffing "should always be visible, but disabled when not available". The planner proposed items 1, 3 and 4, and Henrik answered "got it. make clear that the staff cost numbers are *averages*", which is item 2. Item 5: Henrik the same day, "staffing doesn't change per 100,000 population, but should imo"; that it applies to positions and not to the averages is the planner's reading, told to Henrik. Item 6: Henrik the same day, "yes, add 'All three' to cbrief-045", after seeing the City's three lines on one axis with 2019 = 100. Item 7 is a bug that Henrik found the same day ("chart for amount, but not for staffing"). Item 8: Henrik the same day, "yes, add Break down to Trend and the child care note". The exact words under item 2 are the planner's: show them to Henrik in the Report.
 
 ### 1. A "Figures" choice in the top bar
 
@@ -81,8 +81,23 @@ In Trend, a line chart is blank when one of its lines has a name with an apostro
 - **Fix:** give the lines plain keys (s0, s1, ...) as field names, and use the City's names only as titles and labels. The names on screen, in the legend, the tooltip and the download stay exactly as they are. (Escaping the quotation marks also got past the error in the planner's test, but plain keys don't depend on what a name contains.)
 - **When a chart fails for any reason,** show a line in its place, "This chart couldn't be drawn. The table below has the figures.", and log the error. Today `Vega` ignores the failure, and the reader sees an empty space.
 
+### 8. A "Break down" choice in Trend
+
+Trend always splits a selection into the parts below it, so a program shows as its services, and nothing says what the money goes to. Henrik asked why Children's Services' growth wasn't in Outsourcing. It is, but only One panel and By inputs show it.
+
+- **Two options, for amounts:** the selection's own parts, named for the level shown ("By service", "By program" and so on), as now and the default; and **By inputs**, one line for each of our statement's lines (Outsourcing, Direct service costs, ...). Use the same label and style as One panel's Break down.
+- **By inputs follows the same rules as One panel's Break down by inputs,** including for Net cost, where the first split is revenues and expenses. Use the statement's lines, not the City's categories. It applies to every selection under By program, By org units and By functions, from the whole City to an activity. The selection is followed by its codes, as Trend does now.
+- **Greyed out, with the reason,** where it can't apply: when the selection is already by inputs, and while Staffing is on.
+- **Keep the rest of Trend working with it:** Dollars, Per 100,000 population, the Programs filter, ticked rows, the table, download, citation and printed view. The title says "by statement line". The colours of the statement's lines match the other charts of them, if those are fixed.
+- **Notes:** those on the selection's own codes stay, and those on the statement lines shown are added, without repeats.
+- **The address** carries the choice. A link without it opens as now. One panel's own Break down setting isn't changed by it.
+- About, "Trend": one sentence on the choice. Show it to Henrik in the Report.
+
+The child care note that Henrik approved with this item is already in `mappings/trend-notes.csv` (`childcare-agreement-2023`, on P07 and S014), and `common.json` is rebuilt with it. Check that it shows; don't change it.
+
 **Checks:**
 
+- Item 8: Children's Services, Expenses, by inputs, in millions of dollars of each year. Outsourcing: 526.7, 526.3, 543.2, 563.4, 1,004.2, 994.0, 1,560.8, 1,461.9 (2019 to 2026). Direct service costs: 106.4, 103.6, 100.6, 103.8, 101.5, 106.0, 107.9, 116.3. By script, for every program and year and each of the four lenses' groups: the lines add up to the selection's total, and for the whole City they equal `output/{year}.statement.csv`. The figures match One panel's Break down by inputs for the same selection and year. The child care note shows with Children's Services in Trend, in both options and with Staffing on, and in Compare for 2022 against 2023 but not 2023 against 2024.
 - Item 7: by script, compile and parse the `Lines` spec with every program, service, activity, category, sub-category and commitment item name in the data, and with one made-up name holding an apostrophe, a double quotation mark, a dot, a bracket and a backslash. None fails. In the browser, Children's Services draws in Amounts (the whole City by program) and in Staffing, and pointing at it shows the right name and figure. Force one failure, and the message shows.
 
 - All three, for the whole City, 2026 against 2019 = 100: positions 117.2; pay 102.9 and support 88.3 in 2026 dollars, or 125.8 and 108.0 in dollars of each year. With Per 100,000 population on, positions are 105.3. Recompute every year by script from `output/staffing.csv`, `price_index` and `population`, for the City, a group and a program.

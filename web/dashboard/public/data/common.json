@@ -388,6 +388,22 @@
    ],
    "text": "In 2025 Housing Development and Revitalization keeps its name, but the grants it gave in 2023 and 2024 ($172.2 million and $255.5 million in the detailed budget), and the federal, provincial and reserve fund money that paid for them, aren't in the 2025 operating budget. Its expenses fall from $281.0 million in 2024 to $2.1 million in 2025, once the recoveries we count against its costs are taken off and contributions to reserves left out ($286.3 million and $2.9 million as published). The 2025 budget book gives $5.2 million for it and Housing Development and Improvement together. The files don't say where the grants went.",
    "source": "output/2023, 2024 and 2025.normalized-budget.csv (expense and revenue rows as published); 2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf p.166"
+  },
+  {
+   "id": "childcare-agreement-2023",
+   "kind": "break",
+   "years": [
+    2022,
+    2023
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "P07",
+    "S014"
+   ],
+   "text": "From 2023 on, the budget includes much more federal money for child care, under the Canada-Wide Early Learning and Child Care agreement signed in March 2022. Most of it is paid to child care operators, which our statement counts as Outsourcing, so amounts rise much faster than City staffing.",
+   "source": "2023.Children's Services.backgroundfile-231169.pdf p.3 and p.9; output/2019 to 2026.normalized-budget.csv (Federal Subsidies, and Day Care Services under Contracted Services); output/staffing.csv"
   }
  ],
  "revision": {

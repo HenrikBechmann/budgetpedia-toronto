@@ -1,6 +1,6 @@
 ---
 title: Use the City's own staff counts from the approved budget notes, 2020 and 2021
-status: running
+status: done
 written: 2026-12-23
 written_at: 84176e8
 depends_on: pbrief-011 (approved 2026-12-22); cbrief-050
@@ -51,3 +51,32 @@ The Lobbyist Registrar in 2020 stays an estimate, because its note gives no spli
 **Out of scope:** 2022 and 2023 (for 2023 we have only staff's notes); the TTC's split.
 
 **Done when:** the files agree with the table above, the checks pass, and the dashboard is rebuilt. It goes out with the next deploy that Henrik approves.
+
+## Report
+
+Done 2026-12-23 (Claude Opus 5.6), in the same session as cbrief-052. Built, and not deployed.
+
+- **Result:** the 13 operating counts are now the City's own. Twelve keep their figures. Parks, Forestry and Recreation 2020 goes from 4,482.2 to 4,481.2, so the whole City goes from 52,972.0 to 52,971.0 that year.
+- **A figure in the Brief is wrong.** It expects our estimated share for 2021 to go from 48% to 45%. It goes from 48.2% to 40.0%. 2020 goes from 48.3% to 26.0%, as expected.
+- **Changed:**
+  - `scripts/export_staff_positions.py`: 13 entries. A `budget note` row can now give the split of a `total` row's program as well as a `book only` one's. The script stops if the note's total isn't the budget book's.
+  - `scripts/export_staffing.py`: stops if a program has both an estimate and a budget note's split.
+  - `mappings/staff-positions.estimates.csv`: 13 rows fewer, same columns. The Lobbyist Registrar 2020 stays.
+  - The 2020 and 2021 staff tables: 10 and 3 new rows, at the end, so that no row number changes. The notes on the 13 programs' `total` rows name them.
+  - `output/staffing.csv` and the dashboard's `common.json`: rebuilt.
+  - Words: two sentences in About, `CLAUDE.md`, `notes/known-data-problems.md` and the `prepare-staff-positions` skill.
+- **For readers of the files on GitHub:** no file name or column changed. In `staffing.csv` the 13 rows' `count_source` goes from `estimate` to `city`, and their `count_method` from `book total less capital` to `budget note`.
+
+**Checks**
+
+- Each of the 13 quotes is on the page cited, with the Brief's figures, and says that Council approved it.
+- The only count that changes is Parks, Forestry and Recreation 2020. Its pay per position goes from $68,608 to $68,623. Pay and support in dollars are the same for every program and year.
+- The staff tables of the other six years didn't change. Both scripts gave identical files when run twice. The second run of the staff tables took the years in reverse order.
+- No old share, count or description is left in About, the pages or the notes. The old figures remain in the Reports of pbrief-011, cbrief-042 and cbrief-050, as history.
+- The dashboard's downloaded table differs from the last build's only in that count, its total, the 13 estimate notes, and cbrief-052's item 4.
+
+**For the skill** (added, step 4): look for the split in the approved budget note before estimating it, even when the decision gives a split.
+
+## Review
+
+_(added by a fresh session)_

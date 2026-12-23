@@ -1,6 +1,6 @@
 ---
 title: The visits notice, and four small fixes from the reviews of cbrief-048 and cbrief-049
-status: queued
+status: done
 written: 2026-12-23
 written_at: 8840a35
 depends_on: cbrief-051, so that both share one build
@@ -42,7 +42,30 @@ depends_on: cbrief-051, so that both share one build
 
 ## Report
 
-_(added by the session that runs it)_
+Done 2026-12-23 (Claude Opus 5.6), in the same session as cbrief-051. Built as version 1.1.1 from commit bc13a8b, and not deployed.
+
+1. **The notice** is word for word the Brief's in both files, in the built files, and as both pages show it.
+2. **`visits.js`:** an error in `toggle()` or `count()` no longer reaches the page. With a `fetch` that throws at once, the last build shows a blank page and this one opens.
+3. **`vite.config.ts`:** the build stops, and says why, when the "Last updated" line is missing. It works with a number, without one, and with another day's date.
+4. **The staffing trend:** the note has 4 entries, one for each program, instead of 13. The downloaded table uses the same text.
+5. **`package-lock.json`:** only its two version lines changed. The licences file came out the same.
+
+**The new wording of item 4, for Henrik:**
+
+> Left out of both the positions and the dollars, with no measure:
+>
+> - City Council, 2019 to 2026: The count (25) appears to cover elected officials only: the program's salaries and benefits are $19.1 million (2019), $19.2 million (2020 to 2021), $21.6 million (2022), $22.2 million (2023), $22.7 million (2024), $23.1 million (2025) and $29.7 million (2026). Our reading; the City doesn't say.
+> - Mayor's Office, 2019 to 2026: The count (1) appears to cover elected officials only: the program's salaries and benefits are $2.5 million (2019 to 2022), $2.9 million (2023 to 2024), $3.0 million (2025) and $3.1 million (2026). Our reading; the City doesn't say.
+
+Toronto and Region Conservation Authority (2019) and Housing Secretariat (2022) keep their reasons, with the year after the name.
+
+**Checks**
+
+- **Item 4 loses nothing:** a script rebuilt every program's reason for every year from the merged text, and all 57 equal the originals.
+- **In a headless Chromium,** from the built files, with GoatCounter intercepted and nothing else allowed out: the staffing trend at 1,400 and 390 pixels, one 2020 staffing view, About, and the front page at both widths. There were no console errors. Each page sent one request, with nothing that the reader selected.
+- The type check and the build pass.
+
+**Before the deploy:** change the front page's "Last updated" line, commit it, and build again.
 
 ## Review
 

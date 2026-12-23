@@ -4,7 +4,7 @@
 import { useState } from 'react'
 import type { View } from 'vega'
 import type { Breakdown, Citation, Step } from './model'
-import { cents, display, LEVEL_NAMES, money, NO_SHARES, pct, unitFor } from './model'
+import { cents, CHARGES_NAME, display, LEVEL_NAMES, money, NO_SHARES, pct, unitFor } from './model'
 import { VERSION_WORDS } from './version'
 import { Bars, SaveChart } from './Chart'
 import { CiteLine, download } from './Dialogs'
@@ -28,6 +28,7 @@ interface Props {
   chart: boolean
   domain: [number, number]
   shares: boolean   // false under net cost and internal transfers, where shares would mislead
+  charges: number | null   // scaled: internal charges among the expenses, where there are any (One panel; Compare has them in its measurements)
   onDrill: (s: Step) => void
   onRows: () => void
   onCite: () => void
@@ -61,7 +62,8 @@ export function Panel(p: Props) {
     const share = (v: number) => (p.shares ? [total ? (v / total).toFixed(6) : ''] : [])
     const lines = [cap(levelName), 'amount', ...(p.shares ? ['share'] : [])].join(',')
     const body = groups.map(g => [q(display(level!, g.value)), cents(g.scaled), ...share(g.scaled)].join(','))
-    return [...head, lines, ...body, ['Total', cents(total), ...share(total)].join(',')].join('\n') + '\n'
+    return [...head, lines, ...body, ['Total', cents(total), ...share(total)].join(','),
+      ...(p.charges !== null ? [`# ${CHARGES_NAME}: ${cents(p.charges)}`] : [])].map(x => (x.startsWith('# ') ? q(x) : x)).join('\n') + '\n'
   }
 
   return (
@@ -84,6 +86,7 @@ export function Panel(p: Props) {
       <div className="ptitle">
         <h2>{p.measureName}: <span className="big">{money(total, unit)}</span></h2>
         <p className="sub">{p.year} approved budget, {p.scaleText}.{level ? ` By ${levelName}; click a row to look inside it.` : ''}</p>
+        {p.charges !== null && <p className="sub">{CHARGES_NAME}: {money(p.charges)}</p>}
       </div>
       <div className="pbody">
       {p.notes.length > 0 && (

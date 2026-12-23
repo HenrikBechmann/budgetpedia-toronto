@@ -1,6 +1,6 @@
 ---
 title: Answer every point in Alex Freeman's list of caveats
-status: running 2026-12-23, in the planner session (Henrik: "yes, start"); checks finished, proposals 1 to 5 waiting for Henrik
+status: done 2026-12-23, in the planner session; proposals 1 to 4 approved by Henrik the same day, applied by cbrief-048; the reply to Alex is Henrik's to send
 written: 2026-12-23
 depends_on: the dashboard's deploy (cbrief-044 adds the About line that covers K19, approved by Henrik 2026-12-23)
 ---
@@ -69,7 +69,7 @@ His list was drawn mostly from our own notes. So agreement between the two isn't
 
 ## Approval
 
-_(waiting for Henrik: proposals 1 to 5 below. Record each decision here, with the date.)_
+Henrik, 2026-12-23: "all approved as written, go ahead and build". That covers proposals 1 to 4 below and the small fixes in cbrief-048, not the deploy. The reply to Alex (proposal 5) is Henrik's to send or change.
 
 ## Report
 
@@ -176,7 +176,7 @@ In 3 and 4, each year in brackets links to that year's page, as elsewhere in the
 
 ### Decisions still needed from Henrik
 
-Proposals 1 to 5, all recommended. K20 is the least needed of them: it changes no figure, but it answers a question that readers are likely to ask.
+None: proposals 1 to 4 were approved as written. All were recommended. K20 is the least needed of them: it changes no figure, but it answers a question that readers are likely to ask.
 
 ### What the skill should learn
 

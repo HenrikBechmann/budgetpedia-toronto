@@ -3,12 +3,12 @@ import type { Common, YearData } from './data'
 import { filtered, loadCommon, loadYear } from './data'
 import type { Citation, Lens, Measure, Mode, Step } from './model'
 import {
-  retrieved, today, breakdown, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, groupingsAsOf, keepDrill,
-  baseOf, groupingsOf, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, otherLens, pathName, placementNotes,
+  retrieved, today, breakdown, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, groupingsAsOf, internalCharges, keepDrill,
+  baseOf, groupingsOf, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, noteHolds, otherLens, pathName, placementNotes,
   registerLenses, resolvePath, rowCodes, scaleWords, select, sharesShown, unitFor,
 } from './model'
 import type { Side, State } from './url'
-import { fromQuery, LENS_FILTERS, toQuery } from './url'
+import { fromQuery, LENS_FILTERS, linkProblems, toQuery } from './url'
 import { Outliner } from './Outliner'
 import { Panel } from './Panel'
 import { Metrics } from './Metrics'
@@ -95,12 +95,12 @@ export default function App() {
    * A state read from the address is shown once its years have loaded, checked: a selection that no longer exists
    * opens the nearest level above it, and the address is corrected in place, with one line saying so.
    */
-  const arrive = (st: State) => Promise.all(sidesOf(st).map(loadYear)).then(ds => {
+  const arrive = (st: State, problems: string[]) => Promise.all(sidesOf(st).map(loadYear)).then(ds => {
     const { next, said } = checkLink(st, Object.fromEntries(ds.map(d => [d.year, d])))
-    if (JSON.stringify(next) !== JSON.stringify(st)) history.replaceState(null, '', location.pathname + toQuery(next))
+    if (problems.length || JSON.stringify(next) !== JSON.stringify(st)) history.replaceState(null, '', location.pathname + toQuery(next))
     setData(p => ({ ...p, ...Object.fromEntries(ds.map(d => [d.year, d])) }))
     setState(next)
-    setNotice(said)
+    setNotice([...problems, said].filter(Boolean).join(' '))
   })
 
   useEffect(() => {
@@ -108,12 +108,12 @@ export default function App() {
       registerLenses(common.lensFile)
       if (!LENS_FILTERS.length) LENS_FILTERS.push(...common.lensFile.filters.map(f => ({ id: f.id, values: f.values.map(v => v.value) })))
       setC(common)
-      return arrive(fromQuery(location.search, common.years))
+      return arrive(fromQuery(location.search, common.years), linkProblems(location.search))
     }).catch(e => setError(e.message))
   }, [])
   useEffect(() => {
     if (!c) return
-    const back = () => { arrive(fromQuery(location.search, c.years)).catch(e => setError(e.message)) }
+    const back = () => { arrive(fromQuery(location.search, c.years), linkProblems(location.search)).catch(e => setError(e.message)) }
     window.addEventListener('popstate', back)
     return () => window.removeEventListener('popstate', back)
   }, [c])
@@ -209,7 +209,7 @@ export default function App() {
     // Staffing measures, only for whole programs, groups of programs and the whole City (cbrief-042)
     const codes = staffCodes(d, L, side.path, side.drill)
     const staff = codes ? staffFor(c, side.year, codes) : null
-    return { w, side, d, m, bd, others, notes: placementNotes(d, L, side.path, m), f: factor(c, side.year, scale), staff }
+    return { w, side, d, m, bd, others, notes: placementNotes(d, L, side.path, m), f: factor(c, side.year, scale), staff, charges: internalCharges(d, bd.rows, m) }
   })
   // Figures: Staffing shows only where the selection is whole programs (both of them, when comparing). Elsewhere the choice
   // is greyed out and the view shows amounts; the choice is kept, so staffing comes back with a selection that has it
@@ -245,6 +245,7 @@ export default function App() {
   // A trend has no breakdown, so the lens on the right doesn't count there (038-6)
   const usesGroupings = !!s.filter || !!LENS_INFO[L]?.lookups || (s.mode !== 'trend' && !!LENS_INFO[s.rlens]?.lookups)
   const groupings = usesGroupings ? groupingsAsOf(c) : ''
+  const cityGroupings = [L, ...(s.mode !== 'trend' ? [s.rlens] : [])].some(l => LENS_INFO[l]?.def.grouping === 'city')
   const fileBase = (side: Side, extra: string[] = [], years = String(side.year)) => {
     const slug = [pathName(L, side.path), ...extra].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
     return `budgetpedia-toronto-${years}${filterSlug(s.filter)}${side.path.length || extra.length ? '-' + slug : ''}`
@@ -280,6 +281,7 @@ export default function App() {
       fileName={fileBase(x.side, x.side.drill.map(st => st.value))}
       citation={citation(x.w)}
       tint={s.mode === 'compare' ? x.w : undefined}
+      charges={s.mode === 'single' && x.charges !== null ? x.charges * x.f : null}
       onDrill={st => actions.drill(x.w, st)}
       onRows={() => setDialog({ kind: 'rows', side: x.w })}
       onCite={() => { const ct = citation(x.w); if (ct) setDialog({ kind: 'cite', c: ct }) }}
@@ -293,6 +295,7 @@ export default function App() {
       tag: x.w.toUpperCase(),
       title: `${x.side.year}, ${selectionName(x.side)}`,
       amount: x.bd.total * x.f,
+      charges: x.charges === null ? null : x.charges * x.f,
       share: sharesShown(x.m) ? (() => { const t = cityTotal(x.d, x.m); return t ? x.bd.total / t : null })() : null,
       per100k: x.bd.total * factor(c, x.side.year, { real: s.real, per100k: true }),
       groups: x.bd.level && A.bd.level === B.bd.level ? x.bd.groups.map(g => ({ ...g, amount: g.amount * x.f })) : null,
@@ -307,7 +310,8 @@ export default function App() {
     // A note on codes only (no statement line) shows when the selection or its breakdown, in A or B, has one of its codes.
     // A note on codes that repeats a statement note shown (its id ends "-codes") is left out.
     const codes = new Set([A, B].flatMap(x => rowCodes(x.d, x.bd.rows, [...LEVELS[L].slice(0, x.side.path.length), ...x.side.drill.map(st => st.col), x.bd.level])))
-    const onCodes = (n: (typeof c.trend_notes)[number]) => n.lines.length > 0 || n.below.length > 0 || (n.codes ?? []).some(k => codes.has(k))
+    const holds = (n: (typeof c.trend_notes)[number]) => noteHolds(n, [A, B].map(x => ({ d: x.d, s: x.bd.rows })))
+    const onCodes = (n: (typeof c.trend_notes)[number]) => (n.lines.length > 0 && holds(n)) || n.below.length > 0 || (n.codes ?? []).some(k => codes.has(k))
     const picked = y0 === y1 ? [] : c.trend_notes.filter(n => applies(n) && onCodes(n))
     const ids = new Set(picked.map(n => n.id))
     const yearNotes = picked.filter(n => !(n.id.endsWith('-codes') && ids.has(n.id.replace(/-codes$/, ''))))
@@ -473,7 +477,7 @@ export default function App() {
               )
             })}
             {(s.real || s.per100k) && <ul>{c.estimates.map(e => <li key={e}>{e}</li>)}</ul>}
-            {groupings && <p className="soft">{groupingWords()}, from the mapping files, and can change. {groupings}.</p>}
+            {groupings && <p className="soft">{cityGroupings ? CITY_GROUPINGS : `${groupingWords()}, from the mapping files, and can change.`} {groupings}.</p>}
             <p className="soft">
               <strong>It's a draft, made with an AI assistant.</strong> Separate AI sessions have checked it, but no separate person has.
               Made by <a href="https://bsky.app/profile/henrikbechmann.bsky.social">Henrik Bechmann</a>. Budgetpedia isn't part of the City of Toronto.
@@ -493,6 +497,9 @@ export default function App() {
     </div>
   )
 }
+
+/** The credit when the City service groupings are in use (approved by Henrik, 2026-12-23; cbrief-048, item 7). */
+const CITY_GROUPINGS = "The groupings follow the main menu of toronto.ca, the City's site. Placing the services in them for earlier years, and the filters, are ours."
 
 /** "Groupings by org units and the filters are ours", with the lens names from lenses.json (in_sentence). */
 function groupingWords(): string {

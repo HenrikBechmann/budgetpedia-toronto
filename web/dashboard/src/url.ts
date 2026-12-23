@@ -117,6 +117,30 @@ const groupingOf = (lens: Lens) => {
 const withGrouping = (base: Lens, grouping: string | null) =>
   LENSES.find(l => l.id === base)?.groupings?.find(g => LENS_INFO[g.id].def.grouping === grouping)?.id ?? base
 
+/**
+ * What a link asks for that the dashboard doesn't have, in a sentence each: a grouping, or a staffing measure
+ * (cbrief-048, item 8). fromQuery() opens the default instead.
+ */
+export function linkProblems(search: string): string[] {
+  const q = new URLSearchParams(search), out: string[] = []
+  const ids = LENSES.map(l => l.id)
+  const left = pick(q.get('left'), ids, defaultState().lens), trend = q.get('mode') === 'trend'
+  const unknown = (base: Lens, grouping: string | null) => {
+    const g = LENSES.find(l => l.id === base)?.groupings
+    return grouping !== null && !!g && !g.some(x => LENS_INFO[x.id].def.grouping === grouping)
+  }
+  // A trend has no breakdown on the right
+  if (unknown(left, q.get('grouping')) || (!trend && q.has('right') && unknown(pick(q.get('right'), ids, otherLens(left)), q.get('right_grouping')))) {
+    out.push("This link asks for a grouping that the dashboard doesn't have, so it shows the usual one.")
+  }
+  if (trend && q.get('figures') === 'staffing' && q.has('staff') && !(STAFF_CHOICES as readonly string[]).includes(q.get('staff')!)) {
+    out.push("This link asks for a staffing measure that the dashboard doesn't have, so it shows operating positions.")
+  }
+  return out
+}
+
+const STAFF_CHOICES = ['positions', 'pay', 'support', 'all'] as const
+
 export function fromQuery(search: string, years: number[]): State {
   const q = new URLSearchParams(search)
   const d = defaultState()
@@ -143,7 +167,7 @@ export function fromQuery(search: string, years: number[]): State {
     // "lines=" with nothing after it means that no row is ticked
     ticked: mode === 'trend' && q.has('lines') ? decPath(q.get('lines')) : null,
     staff: q.get('figures') === 'staffing',
-    staffLine: mode === 'trend' ? pick(q.get('staff'), ['positions', 'pay', 'support', 'all'] as const, d.staffLine) : d.staffLine,
+    staffLine: mode === 'trend' ? pick(q.get('staff'), STAFF_CHOICES, d.staffLine) : d.staffLine,
     byInputs: mode === 'trend' && q.get('by') === 'inputs',
     active: q.get('selecting') === 'b' ? 'b' : 'a',
     a: { year: year(q.get('year'), d.a.year), path: decPath(q.get('select')), drill: decDrill(q.get('drill')) },

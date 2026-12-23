@@ -1,7 +1,7 @@
 // The dashboard's arithmetic. Components never add things up themselves:
 // they ask here, and charts get finished figures.
 
-import type { Col, Common, LensDef, LensFile, YearData } from './data'
+import type { Col, Common, LensDef, LensFile, TrendNote, YearData } from './data'
 import { label } from './data'
 
 /**
@@ -482,7 +482,7 @@ export const sharesShown = (m: Measure) => m === 'expenses' || m === 'revenues'
 export const NO_SHARES = 'Not shown: amounts here can be negative, so shares would mislead.'
 /** The smallest earlier amount, in dollars of its own year, that a percentage change is shown from. */
 export const MIN_BASE = 1e6
-export const NO_CHANGE = 'Not shown: the amount in B is negative or under $1 million.'
+export const NO_CHANGE = 'Not shown: an amount is negative, or the amount in B is under $1 million.'
 
 /** The lenses that place programs by their code, named as in a sentence: ["org units"] (mappings/lenses.csv, in_sentence). */
 export const lookupLensNames = () => LENSES.filter(l => l.lookups).map(l => l.def.in_sentence)
@@ -490,6 +490,27 @@ export const lookupLensNames = () => LENSES.filter(l => l.lookups).map(l => l.de
 /** "a", "a and b", "a, b and c" (or "or"). */
 export function listWords(items: string[], word = 'and'): string {
   return items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} ${word} ${items[items.length - 1]}`
+}
+
+/** Charges from the City's other units, less recoveries: the selection's rows on this line of our statement (cbrief-048, item 13). */
+export const CHARGES_NAME = 'Of which charges from other City units, less recoveries'
+const CHARGES_LINE = 'Internal charges'
+/** Those charges among the rows selected, in expenses only: null under any other measure, and where they are zero. */
+export function internalCharges(d: YearData, s: Selected, m: Measure): number | null {
+  if (m !== 'expenses') return null
+  let t = 0
+  s.idx.forEach((r, i) => { if (label(d, 'line', r) === CHARGES_LINE) t += s.val[i] })
+  return Math.abs(t) < 0.005 ? null : t
+}
+
+/**
+ * Whether a note on statement lines belongs with the rows selected. One that also names programs or services is about
+ * those units only, so the rows have to hold one of them; any other note belongs wherever its lines show (cbrief-048).
+ */
+export function noteHolds(n: TrendNote, sel: { d: YearData; s: Selected }[]): boolean {
+  const units = new Set((n.codes ?? []).filter(k => /^[PS]\d/.test(k)))
+  if (!units.size || !n.lines.length) return true
+  return sel.some(({ d, s }) => s.idx.some(r => units.has(label(d, 'program_code', r)) || units.has(label(d, 'service_code', r))))
 }
 
 /** The City's total for a measure, to give a selection's share. */

@@ -73,6 +73,8 @@ export const OTHER = '#8a96a1'
  */
 const lineKey = (i: number) => `s${i}`
 
+/** The size of a dot that stands alone, in square pixels: about 15 across, where a line's dots are 9. */
+const ALONE = 180
 const HEIGHT = 320, LABEL_LH = 14, LABEL_LINES = 3
 
 /**
@@ -96,7 +98,9 @@ export function Lines(props: LinesProps) {
 export function linesSpec({ title, subtitle, lines, unit, base }: LinesProps): { spec: VisualizationSpec; swatches: Swatches } {
   const keys = lines.map((_l, i) => lineKey(i))
   const colours = lines.map((l, i) => l.color ?? SERIES[i % SERIES.length])
-  const values = lines.flatMap((l, i) => l.values.filter(v => v.value !== null || base !== undefined).map(v => ({ ...v, series: keys[i] })))
+  // A line with one year only is a single dot: drawn larger and above the other lines, so that it can be seen (cbrief-048, item 10)
+  const alone = lines.map(l => l.values.filter(v => v.value !== null).length === 1)
+  const values = lines.flatMap((l, i) => l.values.filter(v => v.value !== null || base !== undefined).map(v => ({ ...v, series: keys[i], ...(alone[i] && { alone: true }) })))
   const many = keys.length > 1
   // The picked lines are a list of keys, set by the click handler in Vega below.
   const shown = (f: string) => `length(pick) == 0 || indexof(pick, ${f}) >= 0`
@@ -126,7 +130,7 @@ export function linesSpec({ title, subtitle, lines, unit, base }: LinesProps): {
     data: { values },
     params: [{ name: 'pick', value: [] }],
     encoding: {
-      x: { field: 'year', type: 'ordinal', title: null, axis: { labelAngle: 0 } },
+      x: { field: 'year', type: 'ordinal', title: null, axis: { labelAngle: 0, labelPadding: 9 } }, // room for a dot at the foot of the plot
     },
     layer: [
       {
@@ -137,6 +141,11 @@ export function linesSpec({ title, subtitle, lines, unit, base }: LinesProps): {
         mark: { type: 'point', filled: true, size: 64, stroke: '#fff', strokeWidth: 2 },
         encoding: { y, color, opacity: faded },
       },
+      ...(alone.some(Boolean) ? [{
+        transform: [{ filter: 'datum.alone' }],
+        mark: { type: 'point', filled: true, size: ALONE, stroke: '#fff', strokeWidth: 2 },
+        encoding: { y, color, opacity: faded },
+      }] : []),
       {
         // One invisible rule a year, holding every line's amount; the nearest one shows on hover.
         transform: [{ pivot: 'series', value: 'text', groupby: ['year'], op: 'max' }],
@@ -150,8 +159,8 @@ export function linesSpec({ title, subtitle, lines, unit, base }: LinesProps): {
       {
         // The points of the hovered year, drawn larger.
         transform: [{ filter: { param: 'hover', empty: false } }],
-        mark: { type: 'point', filled: true, size: 110, stroke: '#fff', strokeWidth: 2 },
-        encoding: { y, color },
+        mark: { type: 'point', filled: true, stroke: '#fff', strokeWidth: 2 },
+        encoding: { y, color, size: { condition: { test: 'datum.alone', value: ALONE + 60 }, value: 110 } },
       },
     ],
     config,

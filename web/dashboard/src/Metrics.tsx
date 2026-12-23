@@ -2,7 +2,7 @@
 
 import type { Group, Scale } from './model'
 import type { Col, Common } from './data'
-import { cents, display, money, NO_CHANGE, NO_SHARES, pct, unitFor } from './model'
+import { cents, CHARGES_NAME, display, money, NO_CHANGE, NO_SHARES, pct, unitFor } from './model'
 import type { TrendNote } from './data'
 import type { Unit } from './Panel'
 import { cap } from './Panel'
@@ -14,6 +14,7 @@ export interface SideFigures {
   tag: string
   title: string          // e.g. "2026, Toronto Public Health"
   amount: number         // in the chosen scale
+  charges: number | null // internal charges among the expenses, scaled, where there are any
   share: number | null   // of the City's total for the measure, same year
   per100k: number        // in the chosen dollars
   groups: Group[] | null // scaled
@@ -50,9 +51,15 @@ const diffPct = (a: number, b: number) => (b === 0 ? null : (a - b) / Math.abs(b
 export function Metrics({ a, b, unit, level, levelName, measureName, hint, shareName = "Share of the City's total", shares, changeFrom, yearNotes, staff, fileName, csvHead }: Props) {
   const small = unitFor(Math.max(Math.abs(a.per100k), Math.abs(b.per100k)))
   // Percentage changes from a negative or very small amount are hidden, with a note (Henrik, 2026-12-22)
-  const change = (av: number, bv: number, base: number) => (changeFrom(base) ? pct(diffPct(av, bv)) : '–')
+  // And to a negative one: $12.2 million to −$0.7 million isn't a fall of 106% (cbrief-048, item 9)
+  const changes = (av: number, base: number) => av >= 0 && changeFrom(base)
+  const change = (av: number, bv: number, base: number) => (changes(av, base) ? pct(diffPct(av, bv)) : '–')
+  // Charges between units: a row where either side has some
+  const charged = a.charges !== null || b.charges !== null, ca = a.charges ?? 0, cb = b.charges ?? 0
+  const cUnit = unitFor(Math.max(Math.abs(ca), Math.abs(cb)))
   const rows: { name: string; av: string; bv: string; dv: string; pv: string }[] = [
     { name: measureName, av: money(a.amount, unit), bv: money(b.amount, unit), dv: money(a.amount - b.amount, unit), pv: change(a.amount, b.amount, b.amount) },
+    ...(charged ? [{ name: CHARGES_NAME, av: money(ca, cUnit), bv: money(cb, cUnit), dv: money(ca - cb, cUnit), pv: change(ca, cb, cb) }] : []),
     {
       name: shareName, av: shares ? pct(a.share) : '–', bv: shares ? pct(b.share) : '–',
       dv: shares && a.share !== null && b.share !== null ? points(a.share - b.share) : '–', pv: '',
@@ -98,9 +105,10 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
   const tags = both && (sa!.tags !== null || sb!.tags !== null)
   const csv = () => {
     const lines = [q(`# ${csvHead}`), 'measure,A,B,A less B,change']
-    const ch = (x: number, y: number, base: number) => (changeFrom(base) && y !== 0 ? num((x - y) / Math.abs(y), 6) : '')
+    const ch = (x: number, y: number, base: number) => (changes(x, base) && y !== 0 ? num((x - y) / Math.abs(y), 6) : '')
     const amounts: string[] = [], staffing: string[] = []
     amounts.push([q(measureName), cents(a.amount), cents(b.amount), cents(a.amount - b.amount), ch(a.amount, b.amount, b.amount)].join(','))
+    if (charged) amounts.push([q(CHARGES_NAME), cents(ca), cents(cb), cents(ca - cb), ch(ca, cb, cb)].join(','))
     if (shares) amounts.push([q(shareName), num(a.share, 6), num(b.share, 6), a.share !== null && b.share !== null ? num(a.share - b.share, 6) : '', ''].join(','))
     amounts.push(['Per 100,000 population', cents(a.per100k), cents(b.per100k), cents(a.per100k - b.per100k), ch(a.per100k, b.per100k, b.amount)].join(','))
     for (const r of sRows) {
@@ -136,7 +144,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
       tagRow('Those positions per 100,000 population', rate(sa!, sa!.tags), rate(sb!, sb!.tags), v => positionsText(v, per)),
     ] : []),
   ]
-  const hidden = !changeFrom(b.amount) || matched.some(x => x.a !== null && x.b !== null && !changeFrom(x.b))
+  const hidden = !changes(a.amount, b.amount) || (charged && !changes(ca, cb)) || matched.some(x => x.a !== null && x.b !== null && !changes(x.a, x.b))
   return (
     <section className="panel metrics" aria-label="Measurements">
       <h2>Measurements: A compared with B</h2>

@@ -140,6 +140,8 @@ Charges between City divisions almost cancel out. Revision 2 didn't show them, b
 
 **The purpose of $616.4 million of outsourcing isn't known.** The City labels it only "Other Expenses" (177 rows). That is 16.7% of the group and 3.9% of all expenses. The largest amounts are at the TTC ($348.9 million), the Toronto Police Service ($84.9 million), the Toronto Parking Authority ($57.7 million) and Exhibition Place ($27.6 million).
 
+**$190.0 million is for hosting the FIFA World Cup, and almost all of it ends after 2026.** That is 1.2% of all expenses, up from $55.5 million in 2025. The rise is 23% of the rise in the City's expenses between the two years. The budget for it is in City Manager Services, which pays other programs for their part, such as $56.3 million to the Toronto Police Service. The money comes from the province ($79.8 million), the City's reserves ($40.4 million), the federal government ($30.1 million) and sources that the labels don't name ($39.7 million). The [budget notes](https://www.toronto.ca/legdocs/mmis/2026/bu/bgrd/backgroundfile-261682.pdf) show the cost falling by $189.9 million in 2027 (PDF p. 15). The budget book puts the whole cost from 2021 to 2027 at $380.0 million, of which $226.4 million is operating (PDF p. 201).
+
 **The groups are judgements.** The City's categories weren't designed for this, so the fit is loose in places:
 
 - **Hotel rent and shelter per diems** count as outsourcing, but they support people directly. See [below](#a-judgement-hotel-rent-and-per-diems-for-people-who-need-housing).

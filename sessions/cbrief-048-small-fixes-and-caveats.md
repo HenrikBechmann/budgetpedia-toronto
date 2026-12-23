@@ -1,6 +1,6 @@
 ---
 title: Small dashboard fixes, and the additions from Alex Freeman's list
-status: waiting (Henrik's approval of the wording here, and of pbrief-016's proposals 1 to 4)
+status: running 2026-12-23, in the planner session
 written: 2026-12-23
 written_at: 2c4c251
 depends_on: pbrief-016
@@ -14,7 +14,7 @@ depends_on: pbrief-016
 
 **Inputs:** [pbrief-016](pbrief-016-outside-caveats.md) (Report, "Proposals"); `web/dashboard/src/`; `mappings/trend-notes.csv`; `docs/2026-budget-restated.md`; findings 1 and 3 in [cbrief-041](cbrief-041-trend-chart-fixes.md)'s Review.
 
-**Approval:** _(to fill in: the date, and any wording that Henrik changed)_
+**Approval:** Henrik, 2026-12-23: "all approved as written, go ahead and build". No wording changed. The deploy isn't covered.
 
 **Part 1. Additions from pbrief-016,** word for word as approved:
 

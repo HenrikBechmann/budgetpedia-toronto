@@ -6,8 +6,8 @@ import { filtered, loadYear } from './data'
 import type { View } from 'vega'
 import type { Citation, Lens, Measure, Scale, Series } from './model'
 import {
-  LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, factor, inputsTrend, isTypeLens, listWords,
-  money, pathName, pct, retrieved, rowTrendSeries, scaleWords, tickRow, trendSeries, unitFor, yearsWords,
+  LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, inputsTrend, isTypeLens, listWords,
+  money, noteHolds, pathName, pct, retrieved, rowTrendSeries, scaleWords, select, tickRow, trendSeries, unitFor, yearsWords,
 } from './model'
 import { Lines, OTHER, SaveChart, SERIES } from './Chart'
 import { CiteLine, download } from './Dialogs'
@@ -257,7 +257,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
 }
 
 /** The notes on a staffing trend: estimated counts, programs left out, how a figure is given, and why nothing shows, each with its years. */
-function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: Scale) {
+function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: Scale, whole = false) {
   const gather = (pick: (f: StaffFigures) => string[]) => {
     const by = new Map<string, number[]>()
     t.total.figs.forEach(f => pick(f).forEach(k => by.set(k, [...(by.get(k) ?? []), f.year])))
@@ -267,7 +267,17 @@ function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: 
   const left = gather(f => f.left.map(x => `${x.name}: ${x.reason}`))
   const how = gather(f => f.notes)
   const none = gather(f => (f.n === null && f.tags === null && f.none ? [f.none] : []))
-  const part = partPrograms(lens, t)
+  // For several programs, the estimated counts by method: the full reasons would be one very long block (cbrief-048, item 5)
+  const methods = new Map<string, Map<string, number[]>>()
+  if (t.total.figs.some(f => f.n !== null && !f.single)) {
+    t.total.figs.forEach(f => f.estimated.forEach(e => {
+      const by = methods.get(e.method) ?? new Map<string, number[]>()
+      methods.set(e.method, by.set(e.name, [...(by.get(e.name) ?? []), f.year]))
+    }))
+  }
+  const byMethod = [...methods].map(([m, by]) => `${cap(METHOD_WORDS[m] ?? m)}: ${[...by].map(([n, ys]) => `${n} (${yearsWords(ys)})`).join(', ')}`)
+  // whole: the view shows only the selection as a whole, so only its own dashes need the note (cbrief-048, item 6)
+  const part = partPrograms(lens, whole ? { ...t, parts: [] } : t)
   // The same notes as comment lines, for the downloaded table
   const extra = [
     ...(part ? [STAFF_BY_FUNCTIONS] : []),
@@ -276,12 +286,12 @@ function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: 
     ...left.map(e => `Left out of both the positions and the dollars, ${yearsWords(e.years)}: ${e.text}`),
     ...how.map(e => `${yearsWords(e.years)}: ${e.text}`),
   ]
-  return { estimated, left, how, none, part, extra }
+  return { estimated, byMethod, left, how, none, part, extra }
 }
 
 /** Those notes as shown below a staffing trend, then the notes on years that can't be compared. children: the view's own. */
-function StaffNotes({ c, t, lens, path, scale, children }: { c: Common; t: StaffTrend; lens: Lens; path: string[]; scale: Scale; children?: React.ReactNode }) {
-  const { estimated, left, how, none, part } = staffNotes(c, lens, t, false, scale)
+function StaffNotes({ c, t, lens, path, scale, whole, children }: { c: Common; t: StaffTrend; lens: Lens; path: string[]; scale: Scale; whole?: boolean; children?: React.ReactNode }) {
+  const { estimated, byMethod, left, how, none, part } = staffNotes(c, lens, t, false, scale, whole)
   const notes = codeNotes(c, lens, path, t.codes)
   // Lenses with an “In the 2026 structure” choice
   const R = LENS_INFO[lens]?.def.restated
@@ -289,7 +299,14 @@ function StaffNotes({ c, t, lens, path, scale, children }: { c: Common; t: Staff
     <>
       <ul className="notes">
         {part && <li>{STAFF_BY_FUNCTIONS}</li>}
-        {estimated.length > 0 && <li>* Estimated counts: {estimated.map(e => `${e.text} (${yearsWords(e.years)})`).join(' ')}</li>}
+        {byMethod.length > 0 && (
+          <li>
+            * Some counts are our estimates:
+            <ul>{byMethod.map(x => <li key={x}>{x}.</li>)}</ul>
+            Choose one program to see why its count is an estimate. The downloaded table has every reason.
+          </li>
+        )}
+        {!byMethod.length && estimated.length > 0 && <li>* Estimated counts: {estimated.map(e => `${e.text} (${yearsWords(e.years)})`).join(' ')}</li>}
         {left.length > 0 && <li>Left out of both the positions and the dollars, with no measure: {left.map(e => `${e.text} (${yearsWords(e.years)})`).join(' ')}</li>}
         {how.map(e => <li key={e.text}><strong>{yearsWords(e.years)}:</strong> {e.text}</li>)}
         {none.map(e => <li key={e.text}><strong>No staffing measure, {yearsWords(e.years)}:</strong> {e.text}</li>)}
@@ -339,7 +356,7 @@ function StaffIndexView({ c, lens, path, rootName, scale, chart, groupings, file
   }
   const lastYear = c.years[c.years.length - 1]
   const signed = (v: number) => (v > 0 && pct(v) !== pct(0) ? '+' : '') + pct(v)
-  const words = staffNotes(c, lens, t, false, scale)
+  const words = staffNotes(c, lens, t, false, scale, true)
   const tags = figs.some(f => f.tags !== null)
   const series = (l: (typeof x.lines)[number]): Series => ({ name: staffName(l.m, scale), values: l.real })
   return (
@@ -371,7 +388,7 @@ function StaffIndexView({ c, lens, path, rootName, scale, chart, groupings, file
           </tbody>
         </table>
       </div>
-      <StaffNotes c={c} t={t} lens={lens} path={path} scale={scale}>
+      <StaffNotes c={c} t={t} lens={lens} path={path} scale={scale} whole>
         {drawn && <li>{STAFF_TERMS}</li>}
         {tags && <li>Parking tag operations (Non-Program Expenditures) have positions but no figures per position, so they are left out.</li>}
         {scale.per100k && <li>{STAFF_AVERAGES}</li>}
@@ -414,7 +431,9 @@ function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, c
   const name = pathName(lens, path, rootName)
   const title = `${name === root ? `${root}: revenues, expenses and operating surplus` : name}, ${span(c)}`
   // A note shows with the lines it names. A note on codes only shows below the statement's lines.
-  const notes = byYear(c.trend_notes.filter(n => n.lines.some(l => series.some(s => s.name === l))))
+  // With a filter on, one on certain programs or services shows only where the filter keeps one of them.
+  const notes = byYear(c.trend_notes.filter(n => n.lines.some(l => series.some(s => s.name === l)) &&
+    (!filter || !ds || noteHolds(n, ds.map(d => ({ d, s: select(d, lens, path, effectiveMeasure(lens, path, measure)) }))))))
   const surplus = series.some(s => s.name === 'Operating surplus') ? ' The operating surplus is outside revenues less outside expenses.' : ''
   const sub = `Approved budgets, ${words}.${surplus}`
   // 038-5: dashes explained where there are any
@@ -564,10 +583,10 @@ type FootBase = Pick<Foot, 'c' | 'groupings' | 'fileName' | 'onCite'>
  * codes of the selection or of its lines. A note on codes that repeats a statement note also shown (its id ends
  * "-codes") is left out. shownLines: the statement lines charted, whose notes show as they do with the whole statement.
  */
-function codeNotes(c: Common, lens: Lens, path: string[], codes: string[], shownLines: string[] = []): TrendNote[] {
+function codeNotes(c: Common, lens: Lens, path: string[], codes: string[], shownLines: string[] = [], holds: (n: TrendNote) => boolean = () => true): TrendNote[] {
   const line = isTypeLens(lens) ? path[1] : undefined
   const has = new Set(codes)
-  const shown = c.trend_notes.filter(n => (line !== undefined && (n.lines.includes(line) || n.below.includes(line))) || n.lines.some(l => shownLines.includes(l)) || (n.codes ?? []).some(k => has.has(k)))
+  const shown = c.trend_notes.filter(n => (((line !== undefined && (n.lines.includes(line) || n.below.includes(line))) || n.lines.some(l => shownLines.includes(l))) && holds(n)) || (n.codes ?? []).some(k => has.has(k)))
   const ids = new Set(shown.map(n => n.id))
   return byYear(shown.filter(n => !(n.id.endsWith('-codes') && ids.has(n.id.replace(/-codes$/, '')))))
 }
@@ -625,7 +644,8 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
     : `A dash means the label isn't in that year's budget: the amount may be under another name, and the list of ${plural(levelName)} changes too.`
   const charted = chart && t.charted
   const many = charted ? chartedRows(rows, ticked) : null
-  const notes = codeNotes(c, lens, path, t.codes, inputs ? rows.map(r => r.name) : [])
+  const notes = codeNotes(c, lens, path, t.codes, inputs ? rows.map(r => r.name) : [],
+    n => noteHolds(n, ds.map(d => ({ d, s: select(d, lens, path, effectiveMeasure(lens, path, measure)) }))))
   const head = level === 'type' ? '' : level ? cap(levelName) : ''
   const renamed = rows.filter(r => r.published?.length)
   const ownName = own.level ? `By ${own.level === 'line' ? 'statement line' : LEVEL_NAMES[own.level] ?? own.level}` : 'As a whole'

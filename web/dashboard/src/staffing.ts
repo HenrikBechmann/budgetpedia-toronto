@@ -4,8 +4,8 @@
 // They are given only for whole programs, groups of programs and the whole City: never for a service, an activity, a
 // category or a commitment item. Under By functions, whose groups are of services, a group shows them only where it
 // holds every service of each of its programs in that year (cbrief-043, item 8). A group adds first, then divides. Programs without a measure are left out of both the
-// positions and the dollars, and are listed. The 394 positions in parking tag operations (Non-Program Expenditures, P30)
-// have no measure: they show on a line of their own (Henrik, 2026-12-22, choice A).
+// positions and the dollars, and are listed. The positions in parking tag operations (Non-Program Expenditures, P30:
+// 407 in 2019, 397 in 2020 and 394 from 2021) have no measure: they show on a line of their own (Henrik, 2026-12-22, choice A).
 //
 // Positions can be shown per 100,000 population, as amounts can (cbrief-045, item 5, replacing cbrief-042's rule). The two
 // dollar figures are averages over the positions, so population never applies to them.

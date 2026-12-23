@@ -16,7 +16,7 @@ depends_on: cbrief-042 (staffing measures), cbrief-044 part 1
 
 **Inputs:** `web/dashboard/src/` (App.tsx, Trend.tsx, Staff.tsx, Metrics.tsx, staffing.ts, url.ts, index.css, about.md), `web/dashboard/public/favicon.svg`.
 
-**Approval:** Henrik, 2026-12-23: staffing "should always be visible, but disabled when not available". The planner proposed items 1, 3 and 4, and Henrik answered "got it. make clear that the staff cost numbers are *averages*", which is item 2. Item 5: Henrik the same day, "staffing doesn't change per 100,000 population, but should imo"; that it applies to positions and not to the averages is the planner's reading, told to Henrik. The exact words under item 2 are the planner's: show them to Henrik in the Report.
+**Approval:** Henrik, 2026-12-23: staffing "should always be visible, but disabled when not available". The planner proposed items 1, 3 and 4, and Henrik answered "got it. make clear that the staff cost numbers are *averages*", which is item 2. Item 5: Henrik the same day, "staffing doesn't change per 100,000 population, but should imo"; that it applies to positions and not to the averages is the planner's reading, told to Henrik. Item 6: Henrik the same day, "yes, add 'All three' to cbrief-045", after seeing the City's three lines on one axis with 2019 = 100. The exact words under item 2 are the planner's: show them to Henrik in the Report.
 
 ### 1. A "Figures" choice in the top bar
 
@@ -59,8 +59,23 @@ This replaces cbrief-042's rule that the staffing measures are never shown per 1
 - Change the notes that now say it doesn't apply (Staff.tsx, Trend.tsx, Metrics.tsx, and the comments in staffing.ts), and About where needed. Where 2026 shows, the existing note that its population is the 2025 figure applies.
 - No change to `output/staffing.csv`. The dashboard works it out from the population it already has.
 
+### 6. "All three" on one chart, in Trend
+
+Henrik asked for positions, pay and support in one chart, with left and right axes. Two axes were advised against, because where the lines cross would depend only on the scales chosen. So all three start at 100 and share one axis.
+
+- A fourth choice after the three measures: **All three**. The address carries it too.
+- **One selection at a time:** the City, a group or a program, drawn as three lines for that selection as a whole. Its members aren't drawn. The parking tag operations stay out, as they do from the totals.
+- **The starting year** is the first year that has all three measures, normally 2019. The axis names it: "2019 = 100". A later year without a measure leaves a gap in the lines, not a joined line. A selection with fewer than two such years shows the reason instead of a chart.
+- **The index comes from the figures as the settings give them:** Dollars changes pay and support, and Per 100,000 population changes positions only. The subtitle says which apply.
+- **The real figures stay visible:** pointing at a line shows the year, the index and the real figure. The table below has the real figures for the three measures by year, with the estimate marks. The change from the starting year goes in the last column.
+- The download has both the real figures and the index. The citation says that it's an index and names the starting year.
+- A note under the chart: "Each line starts at 100 in 2019, so the chart compares changes, not sizes."
+- About, "Staffing measures": one sentence on this choice. Show it to Henrik in the Report.
+
 **Checks:**
 
+- All three, for the whole City, 2026 against 2019 = 100: positions 117.2; pay 102.9 and support 88.3 in 2026 dollars, or 125.8 and 108.0 in dollars of each year. With Per 100,000 population on, positions are 105.3. Recompute every year by script from `output/staffing.csv`, `price_index` and `population`, for the City, a group and a program.
+- A program with a gap (the Housing Secretariat, which has no measure in 2022) and one with no measure at all (City Council) behave as described.
 - Positions per 100,000 for the whole City come to 1,776.7 in 2019 and 1,871.3 in 2026 (52,224.1 and 61,224.2 positions; population 2,939,364 and 3,271,830). Recompute every year by script. The averages are the same with the setting on and off.
 
 - In each view, for the City, a group, a program, a service, an activity, an input, and a program with no measure: the Figures choice shows, is on or greyed out as described, and gives its reason. List the results in a table.

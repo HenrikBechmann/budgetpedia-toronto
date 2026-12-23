@@ -73,7 +73,7 @@ These are approved budgets, not actual spending. Before comparing years or quoti
 
 | What | Licence |
 |---|---|
-| The code in `scripts/` and `ai-scripts/` | [MIT](LICENSE) |
+| The code in `scripts/`, `ai-scripts/` and `web/dashboard/`, except the dashboard's data files in `web/dashboard/public/data/` | [MIT](LICENSE) |
 | Everything else that we wrote or added, including the mappings, the notes, the explanations, and our changes to the City's figures | [Creative Commons Attribution 4.0 (CC BY 4.0)](LICENSE-CC-BY-4.0.txt) |
 
 You can reuse and adapt our work, including commercially. For the CC BY material, credit "Budgetpedia (Henrik Bechmann)", link to the licence, and say if you made changes. If you reuse the City's data, include the City's notice above too.

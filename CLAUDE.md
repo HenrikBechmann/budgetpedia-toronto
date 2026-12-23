@@ -164,6 +164,10 @@ python3 -m venv .venv
 # Redraw the front page's chart, and write its figures, in web/public/. It doesn't deploy the page.
 .venv/bin/python scripts/export_chart.py
 
+# Collect the licences of the dashboard's libraries into web/dashboard/public/third-party-licences.txt.
+# Run it before building whenever package-lock.json changes.
+.venv/bin/python scripts/export_licences.py
+
 # After the file has been reviewed and shared, list it as published. Don't rebuild in between.
 # Take the sha256 from the review. Any other file is refused.
 .venv/bin/python scripts/export_products.py 2026 --published SHA256

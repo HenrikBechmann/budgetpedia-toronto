@@ -104,7 +104,7 @@ export function staffCodes(d: YearData, lens: Lens, path: string[], drill: Step[
  * The program codes of some rows of a year (all measures), if they are every row with an amount of each of those programs,
  * or null. Rows of $0 only give null; no rows give none.
  */
-function wholePrograms(d: YearData, rows: Iterable<number>): string[] | null {
+export function wholePrograms(d: YearData, rows: Iterable<number>): string[] | null {
   const here = new Map<string, number>()
   let any = false
   for (const r of rows) {

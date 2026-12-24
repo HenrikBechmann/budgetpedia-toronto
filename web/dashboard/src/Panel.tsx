@@ -29,6 +29,8 @@ interface Props {
   domain: [number, number]
   shares: boolean   // false under net cost and internal transfers, where shares would mislead
   charges: number | null   // scaled: internal charges among the expenses, where there are any (One panel; Compare has them in its measurements)
+  /** A sentence under the title, such as what net cost leaves out (One panel; Compare has it in its measurements). */
+  note?: string
   onDrill: (s: Step) => void
   onRows: () => void
   onCite: () => void
@@ -87,6 +89,7 @@ export function Panel(p: Props) {
         <h2>{p.measureName}: <span className="big">{money(total, unit)}</span></h2>
         <p className="sub">{p.year} approved budget, {p.scaleText}.{level ? ` By ${levelName}; click a ${p.chart ? 'bar' : 'row'} to look inside it.` : ''}</p>
         {p.charges !== null && <p className="sub">{CHARGES_NAME}: {money(p.charges)}</p>}
+        {p.note && <p className="sub">{p.note}</p>}
       </div>
       <div className="pbody">
       {p.notes.length > 0 && (

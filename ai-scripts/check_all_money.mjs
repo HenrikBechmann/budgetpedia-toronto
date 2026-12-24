@@ -15,7 +15,9 @@
 //      mappings/program-book-net.csv against what that shows. It needs the budget books' PDFs, which aren't in git,
 //      and the Python environment (it runs ai-scripts/book_net_budgets.py)
 //   5  the parts equal the mock-up's figures (notes/2026-12-24-where-the-money-comes-from-mockup.html)
-//   6  the comparison table starts from the Revenues or Expenses measure's figure and adds up to the bar's total
+//   6  the comparison table starts from the Revenues or Expenses measure's figure and adds up to the bar's total,
+//      for every selection that the outliner offers at or above the program, and the list under each group has
+//      bars of equal length with no negative part
 
 import { register } from 'node:module'
 import { readFileSync } from 'node:fs'
@@ -284,6 +286,10 @@ function selections(y, filter = '') {
   const line = readFileSync(at(file), 'utf8').split('\n').find(l => l.startsWith('const D='))
   const D = JSON.parse(line.slice('const D='.length).replace(/;?\s*$/, ''))
   const near = (a, b) => Math.abs(a / 1e6 - b) <= 0.00051     // the mock-up's figures are in millions, to three decimals
+  // CreateTO's costs add up to zero in 2025, to within a billionth of a dollar. The mock-up's arithmetic took that
+  // error for costs below zero, and drew a bar. The dashboard judges it to the cent, and has nothing to draw.
+  const EXCEPT = { 'P15 2025': "Its costs add up to zero, so the dashboard's bar is empty: the mock-up's bar comes from a rounding error." }
+  const excepted = []
   let n = 0, figures = 0
   for (const [id, node] of Object.entries(D)) {
     for (const y of Object.keys(node.y)) {
@@ -292,6 +298,14 @@ function selections(y, filter = '') {
       const a = am.allMoneyFor(c, data[y], codes, id === 'city')
       const got = { s: a.from, u: a.to }
       n++
+      // One program-year is known to differ, and is counted apart
+      const known = EXCEPT[`${codes.join('+')} ${y}`]
+      if (known) {
+        const differs = ['s', 'u'].flatMap(k => got[k].map((v, i) => !near(v, w[k][i]))).filter(Boolean).length
+        if (a.total >= 0.5 || !differs) bad.push(`${y} ${node.name}: expected an empty bar that differs from the mock-up, and found a bar of $${a.total.toFixed(2)} with ${differs} parts that differ`)
+        excepted.push(`${y} ${node.name}: ${differs} parts differ. ${known} The mock-up has $${M(w.s.reduce((x, v) => x + v, 0) * 1e6)}M`)
+        continue
+      }
       for (const k of ['s', 'u']) got[k].forEach((v, i) => { figures++; if (!near(v, w[k][i])) bad.push(`${y} ${node.name}: part ${k}[${i}] is ${(v / 1e6).toFixed(3)}, the mock-up has ${w[k][i]}`) })
       for (const [k, v] of [['E', a.expenses], ['V', a.revenues], ['rem', a.remainder]]) { figures++; if (!near(v, w[k])) bad.push(`${y} ${node.name}: ${k} is ${(v / 1e6).toFixed(3)}, the mock-up has ${w[k]}`) }
       // For the whole City the mock-up's direct costs already hold what is left over of the charges between programs
@@ -301,8 +315,67 @@ function selections(y, filter = '') {
       for (const k of Object.keys(w.sub)) if (!am.SUM_KEYS.includes(k)) bad.push(`${y} ${node.name}: the mock-up has a sum ${k} that the dashboard doesn't`)
     }
   }
-  lines.push(`${n} selection-years (${Object.keys(D).length} programs, groups and the whole City), ${figures.toLocaleString('en-CA')} figures compared with ${file}`)
+  lines.push(`${n} selection-years (${Object.keys(D).length} programs, groups and the whole City), ${figures.toLocaleString('en-CA')} figures in ${n - excepted.length} of them equal ${file}`)
+  lines.push(`${excepted.length} selection-year${excepted.length === 1 ? ' differs' : 's differ'} as expected`)
+  for (const l of excepted) lines.push('  ' + l)
+  if (!excepted.length) bad.push('the known difference (CreateTO, 2025) was not found')
   report(5, "the parts equal the mock-up's figures", bad, lines)
+}
+
+// 6. The comparison table, and the list under each group
+{
+  const bad = [], lines = []
+  const sum = a => a.reduce((x, v) => x + v, 0)
+  const filters = ['', ...c.lensFile.filters.flatMap(f => f.values.map(v => `${f.id}:${v.value}`))]
+  const lenses = Object.keys(model.LEVELS).filter(am.flowLens)
+  let n = 0, lists = 0, listRows = 0, worst = 0, less = 0, costsIn = 0, refunds = 0
+  for (const filter of filters) {
+    let k = 0
+    for (const y of years) {
+      const d = filtered(data[y], filter)
+      for (const lens of lenses) {
+        const walk = path => {
+          const sel = am.flowSelection(d, lens, path)
+          if (!sel.codes) return
+          const who = `${y} ${filter || 'no filter'} ${lens} ${path.join(' > ') || 'everything'}`
+          const a = am.allMoneyFor(c, d, sel.codes, !filter && !path.length)
+          const cmp = am.comparison(a)
+          const shown = { from: sum(model.select(d, lens, path, 'revenues').val), to: sum(model.select(d, lens, path, 'expenses').val) }
+          for (const flow of ['from', 'to']) {
+            const first = cmp[flow][0].amount, total = am.comparisonTotal(cmp[flow]), bar = sum(a[flow])
+            worst = Math.max(worst, Math.abs(first - shown[flow]), Math.abs(total - bar))
+            if (Math.abs(first - shown[flow]) > 0.005) bad.push(`${who}, ${flow}: the table starts from $${first.toFixed(2)}, and the measure shows $${shown[flow].toFixed(2)}`)
+            if (Math.abs(total - bar) > 0.01) bad.push(`${who}, ${flow}: the table adds up to $${total.toFixed(2)}, and the bar is $${bar.toFixed(2)}`)
+            cmp[flow].slice(1).forEach(l => { if (l.amount < -0.005) bad.push(`${who}, ${flow}: "${l.label}" is below zero ($${l.amount.toFixed(2)})`) })
+          }
+          if (cmp.to.at(-1).less && cmp.to.at(-1).amount >= 5000) less++
+          if (a.costsIn >= 5000) costsIn++
+          if (a.refunds >= 5000) refunds++
+          n++; k++
+          const kids = model.children(d, lens, path, 'all')
+          // The list under a group: each of the outliner's rows below it that holds whole programs
+          const rows = kids.map(kid => ({ name: kid.label, codes: am.flowSelection(d, lens, kid.path).codes })).filter(r => r.codes)
+          if (rows.length === kids.length && rows.length > 1) {
+            const list = am.listRows(c, d, rows)
+            lists++; listRows += list.rows.length
+            const held = new Set(rows.flatMap(r => r.codes))
+            if (held.size !== sel.codes.length || sum(rows.map(r => r.codes.length)) !== held.size) bad.push(`${who}: the list's rows don't hold each of its programs once`)
+            for (const r of list.rows) {
+              if (Math.abs(sum(r.from) - sum(r.to)) > 1) bad.push(`${who}: in the list, ${r.kid.name} comes from $${sum(r.from).toFixed(2)} and goes $${sum(r.to).toFixed(2)}`)
+              if ([...r.from, ...r.to].some(v => v < 0)) bad.push(`${who}: in the list, ${r.kid.name} has a negative part`)
+            }
+          }
+          for (const kid of kids) walk(kid.path)
+        }
+        walk([])
+      }
+    }
+    lines.push(`${filter || 'No filter'}: ${k} selections in ${years.length} years, under ${lenses.join(', ')}`)
+  }
+  lines.push(`${n} selections: each table starts from the figure that the Revenues or Expenses measure shows, and adds up to its bar; the largest difference is $${worst.toFixed(6)}`)
+  lines.push(`${refunds} have refunds of $5,000 or more, ${costsIn} have costs below zero shown as money coming in, and ${less} take money from other City programs off the costs`)
+  lines.push(`${lists} lists with ${listRows.toLocaleString('en-CA')} bars: the two bars of each row are equal, and no part is negative`)
+  report(6, 'the comparison table adds up, and the lists hold', bad, lines)
 }
 
 console.log(failed ? `\n${failed} check${failed > 1 ? 's' : ''} failed` : '\nEvery check passed')

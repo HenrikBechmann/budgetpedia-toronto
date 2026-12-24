@@ -2,8 +2,8 @@
 // Layout (the dividers) is kept in the browser instead, not in links.
 
 import type { Col } from './data'
-import type { Lens, Measure, Mode, Step } from './model'
-import { baseOf, LENS_INFO, LENSES, LEVELS, otherLens } from './model'
+import type { Choice, Lens, Mode, Step } from './model'
+import { baseOf, CHOICES, isFlow, LENS_INFO, LENSES, LEVELS, otherLens } from './model'
 import type { StaffChoice } from './staffing'
 import RENAMES from './link-renames.json'
 
@@ -30,7 +30,8 @@ export interface State {
   filter: string        // "funding:rate-supported", or '' for all rows
   restate: boolean      // trends: the left lens's lookup in its last year's structure, not as each year published it
   mode: Mode
-  measure: Measure
+  measure: Choice       // a measure of rows, or one of the two that count all the money: "from" and "to" (cbrief-055)
+  percent: boolean      // those two: each bar as percents of its own total, not in dollars
   real: boolean
   per100k: boolean
   chart: boolean
@@ -50,7 +51,7 @@ export const LENS_FILTERS: { id: string; values: string[] }[] = []
 
 export function defaultState(): State {
   return {
-    lens: 'structure', rlens: otherLens('structure'), filter: '', restate: false, mode: 'single', measure: 'expenses',
+    lens: 'structure', rlens: otherLens('structure'), filter: '', restate: false, mode: 'single', measure: 'expenses', percent: false,
     real: false, per100k: false, chart: false, ticked: null, staff: false, staffLine: 'positions', byInputs: false, active: 'a',
     a: { year: BASE_YEAR, path: [], drill: [] },
     b: { year: BASE_YEAR - 1, path: [], drill: [] },
@@ -85,6 +86,7 @@ export function toQuery(s: State): string {
   if (s.mode !== d.mode) q.set('mode', s.mode)
   if (s.staff) q.set('figures', 'staffing')
   if (s.measure !== d.measure) q.set('measure', s.measure)
+  if (s.percent && isFlow(s.measure)) q.set('bars', 'percent')
   if (s.real) q.set('dollars', String(BASE_YEAR))
   if (s.per100k) q.set('per', '100000')
   if (s.chart) q.set('show', 'chart')
@@ -118,8 +120,8 @@ const withGrouping = (base: Lens, grouping: string | null) =>
   LENSES.find(l => l.id === base)?.groupings?.find(g => LENS_INFO[g.id].def.grouping === grouping)?.id ?? base
 
 /**
- * What a link asks for that the dashboard doesn't have, in a sentence each: a grouping, or a staffing measure
- * (cbrief-048, item 8). fromQuery() opens the default instead.
+ * What a link asks for that the dashboard doesn't have, in a sentence each: a grouping, a staffing measure
+ * (cbrief-048, item 8) or a measure (cbrief-055). fromQuery() opens the default instead.
  */
 export function linkProblems(search: string): string[] {
   const q = new URLSearchParams(search), out: string[] = []
@@ -135,6 +137,9 @@ export function linkProblems(search: string): string[] {
   }
   if (trend && q.get('figures') === 'staffing' && q.has('staff') && !(STAFF_CHOICES as readonly string[]).includes(q.get('staff')!)) {
     out.push("This link asks for a staffing measure that the dashboard doesn't have, so it shows operating positions.")
+  }
+  if (q.has('measure') && !(CHOICES as string[]).includes(q.get('measure')!)) {
+    out.push("This link asks for a measure that the dashboard doesn't have, so it shows expenses.")
   }
   return out
 }
@@ -160,7 +165,8 @@ export function fromQuery(search: string, years: number[]): State {
     filter: knownFilter ? filter : '',
     restate: !!LENS_INFO[lens]?.restated && q.get('structure') === String(LENS_INFO[lens].def.restated!.year),
     mode,
-    measure: pick(q.get('measure'), ['expenses', 'revenues', 'transfers', 'net'] as const, d.measure),
+    measure: pick(q.get('measure'), CHOICES, d.measure),
+    percent: q.get('bars') === 'percent',
     real: q.has('dollars'),
     per100k: q.get('per') === '100000',
     chart: q.get('show') === 'chart',

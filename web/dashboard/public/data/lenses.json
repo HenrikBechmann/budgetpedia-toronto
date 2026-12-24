@@ -1,6 +1,6 @@
 {
  "groupings_as_of": {
-  "date": "2026-12-22",
+  "date": "2026-12-24",
   "complete": true,
   "files": {
    "codes.programs.csv": "2026-12-21",
@@ -13,7 +13,7 @@
    "lenses.csv": "2026-12-22",
    "program-filters.csv": "2026-12-21",
    "program-organization.csv": "2026-12-21",
-   "program-scope-changes.csv": "2026-12-22",
+   "program-scope-changes.csv": "2026-12-24",
    "service-functions.budgetpedia.csv": "2026-12-22",
    "service-functions.city.csv": "2026-12-22"
   }
@@ -3098,12 +3098,6 @@
       "service": "PMM-Purchasing",
       "from": "Office of the Controller",
       "to": "Office of the Chief Financial Officer and Treasurer"
-     },
-     {
-      "year": 2026,
-      "service": "Facilities Management",
-      "from": "Corporate Real Estate Management",
-      "to": "Environment, Climate and Forestry"
      },
      {
       "year": 2026,

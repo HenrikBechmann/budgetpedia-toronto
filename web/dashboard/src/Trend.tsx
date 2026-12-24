@@ -5,8 +5,11 @@ import type { Common, TrendNote, YearData } from './data'
 import { filtered, loadYear } from './data'
 import type { View } from 'vega'
 import type { Citation, Lens, Measure, Scale, Series } from './model'
+import type { Flow } from './allmoney'
+import { flowNotes, flowTrend, noteFor, PARTS } from './allmoney'
+import { BarsSeg, Columns, flowLine, Legend, WORKED_OUT } from './Money'
 import {
-  LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, inputsTrend, isTypeLens, listWords,
+  FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, NET_NOTE, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, inputsTrend, isTypeLens, listWords,
   money, noteHolds, pathName, pct, retrieved, rowTrendSeries, scaleWords, select, tickRow, trendSeries, unitFor, yearsWords,
 } from './model'
 import { Lines, OTHER, SaveChart, SERIES } from './Chart'
@@ -38,6 +41,9 @@ interface Props {
   onStaff: (m: StaffChoice) => void
   byInputs: boolean                    // amounts: one line for each statement line, not for each part of the selection
   onByInputs: (v: boolean) => void
+  flow: Flow | null                    // one of the two measures of all the money, where the selection has it (cbrief-055)
+  percent: boolean                     // its columns as percents of each year's total
+  onPercent: (v: boolean) => void
 }
 
 /** What a trend's footer needs: the table as shown, in dollars (not rounded to the unit), and how to name it. */
@@ -58,6 +64,7 @@ interface Foot {
   staffing?: boolean     // the staffing measures: another source and citation (cbrief-042)
   index?: Series[]       // the rows of an index, after the real figures, in the downloaded table
   extra?: string[]       // more comment lines at the end of the downloaded table
+  shares?: boolean       // the rows are shown as shares of each year's total, so the file has them so too
 }
 
 /** "revision 3 (2019 to 2025) and revision 4 (2026)": the published revision of each year's figures. */
@@ -119,7 +126,9 @@ function TrendFoot(f: Foot) {
     // Where any line is published under other names, a last column gives them
     const pub = f.rows.some(r => r.published?.length)
     const names = (s: Series) => (pub ? [q(publishedWords(s))] : [])
-    const line = (s: Series, row = true) => [q(s.name), ...s.values.map(v => (v === null ? '' : cents(v))), ...mark(s, row), ...names(s)].join(',')
+    // Shown as shares of each year's total: the rows are shares in the file too, and the total stays in dollars
+    const val = (v: number, i: number, row: boolean) => (f.shares && row ? (f.total?.values[i] ? (v / f.total.values[i]!).toFixed(6) : '') : cents(v))
+    const line = (s: Series, row = true) => [q(s.name), ...s.values.map((v, i) => (v === null ? '' : val(v, i, row))), ...mark(s, row), ...names(s)].join(',')
     // In the file a missing year is a blank cell, not a dash
     const blank = f.dash ? ` ${f.dash.replace('A dash means', 'A blank cell means')}` : ''
     const source = f.staffing ? `Source: Budgetpedia Toronto, ${f.c.staffing.file} (${f.c.staffing.produced_on}).` : 'Source: Budgetpedia Toronto, from City of Toronto budgets.'
@@ -169,7 +178,7 @@ const span = (c: Common) => `${c.years[0]} to ${c.years[c.years.length - 1]}`
 export function Trend(p: Props) {
   const { c, year, lens, path, filter, staff, onStaff, onByInputs } = p
   const ds = useYears(c, filter, staff !== null)
-  if (!staff) return <AmountsTrend {...p} />
+  if (!staff) return p.flow ? <FlowTrend {...p} flow={p.flow} /> : <AmountsTrend {...p} />
   const t = ds && ds !== 'failed' ? staffTrend(c, ds, year, lens, path) : null
   return (
     <>
@@ -446,7 +455,7 @@ function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, c
   const title = `${name === root ? `${root}: revenues, expenses and operating surplus` : name}, ${span(c)}`
   // A note shows with the lines it names. A note on codes only shows below the statement's lines.
   // With a filter on, one on certain programs or services shows only where the filter keeps one of them.
-  const notes = byYear(c.trend_notes.filter(n => n.lines.some(l => series.some(s => s.name === l)) &&
+  const notes = byYear(c.trend_notes.filter(n => noteFor(n, measure) && n.lines.some(l => series.some(s => s.name === l)) &&
     (!filter || !ds || noteHolds(n, ds.map(d => ({ d, s: select(d, lens, path, effectiveMeasure(lens, path, measure)) }))))))
   const surplus = series.some(s => s.name === 'Operating surplus') ? ' The operating surplus is outside revenues less outside expenses.' : ''
   const sub = `Approved budgets, ${words}.${surplus}`
@@ -487,6 +496,74 @@ function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, c
 }
 
 const BY_INPUTS_ALREADY = 'The selection is already by inputs'
+
+/**
+ * A trend of one of the two measures of all the money (cbrief-055): one selection at a time, as a stacked column for
+ * each year with its total above it, and the table of its parts by year. The bars are drawn by the page, not by the
+ * charting library, so there is no chart to save; some fills are pale, so the table always shows with them.
+ */
+function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fileName, onCite, flow, percent, onPercent, onByInputs }: Props & { flow: Flow }) {
+  const ds = useYears(c, filter, true)
+  const split = (
+    <BreakDown parts="By part" byInputs={false} onByInputs={onByInputs} off="This measure has parts of its own">
+      <BarsSeg percent={percent} onChange={onPercent} />
+    </BreakDown>
+  )
+  if (ds === 'failed') return <p className="loading">Could not load the years.</p>
+  if (!ds) return <>{split}<p className="loading">Loading {span(c)}…</p></>
+  const city = !path.length && !filter
+  const t = flowTrend(c, ds, year, lens, path, city)
+  const factors = c.years.map(y => factor(c, y, scale))
+  const all = PARTS[flow]
+  const vals = t.all.map(a => (a ? a[flow] : null))
+  // The parts that some year has
+  const shown = all.map((_, i) => i).filter(i => vals.some(v => v && v[i] >= 0.5)), parts = shown.map(i => all[i])
+  const rows: Series[] = shown.map(i => ({ name: all[i].name, values: vals.map((v, j) => (v ? v[i] * factors[j] : null)) }))
+  const sum: Series = { name: 'Total', values: t.all.map((a, j) => (a ? a.total * factors[j] : null)) }
+  const unit = unitFor(Math.max(0, ...sum.values.map(v => v ?? 0)))
+  const cell = (v: number | null) => (v === null ? '–' : money(v, unit))
+  const part = (v: number | null, j: number) => (v === null ? '–' : percent ? pct(sum.values[j] ? v / sum.values[j]! : null) : money(v, unit))
+  const info = LENS_INFO[lens], R = info?.restatedOf ? info.def.restated : undefined
+  const how = !info?.lookups || !path.length ? ''
+    : R ? ` In the ${R.year} structure: each year's figures under the ${R.year} placement of their program's code.` : ' As published: each year\'s figures under that year\'s own placement.'
+  const name = pathName(lens, t.named, rootName)
+  const title = `${name}: ${FLOW_NAMES[flow].toLowerCase()}, ${span(c)}`
+  const sub = `Approved budgets, ${scaleWords(c, scale)}. ${flowLine(flow, city)}${percent ? " Each part is a share of its year's total, and the totals are in dollars." : ''}${how} ${WORKED_OUT}`
+  const dash = sum.values.includes(null) ? "A dash means that the selection has nothing in that year's budget." : ''
+  const notes = byYear(flowNotes(c, flow, t.sel))
+  const several = t.all.some(a => a && a.codes.length > 1)
+  return (
+    <>
+      {split}
+      <section className="panel money">
+        <div className="ptitle">
+          <h2>{title}</h2>
+          <p className="sub">{sub}{dash && ` ${dash}`}</p>
+        </div>
+        <Legend parts={parts} />
+        <Columns years={c.years} parts={parts} values={vals.map(v => v && shown.map(i => v[i]))} factors={factors} unit={unit} percent={percent}
+          name={`${FLOW_NAMES[flow]}, ${name}`} />
+        <div className="hscroll">
+          <table className="fig">
+            <thead><tr><th>{percent ? "Share of each year's total" : 'Part'}</th>{c.years.map(y => <th key={y} className="n">{y}</th>)}</tr></thead>
+            <tbody>
+              {rows.map((r, k) => (
+                <tr key={r.name}>
+                  <th><span className="msw" style={{ background: parts[k].fill }} />{r.name}</th>
+                  {r.values.map((v, j) => <td key={j} className="n">{part(v, j)}</td>)}
+                </tr>
+              ))}
+            </tbody>
+            <tfoot><tr><th>Total</th>{sum.values.map((v, j) => <td key={j} className="n">{cell(v)}</td>)}</tr></tfoot>
+          </table>
+        </div>
+        {several && <p className="small soft mnote">This follows the selection as a whole. To follow each of its programs, choose “{MEASURE_NAMES.net}”.</p>}
+        <YearNotes c={c} notes={notes} />
+        <TrendFoot c={c} groupings={groupings} fileName={fileName} onCite={onCite} title={title} sub={sub} dash={dash} head="Part" rows={rows} total={sum} shares={percent} />
+      </section>
+    </>
+  )
+}
 
 /** A trend's Break down, in the style of One panel's: the selection's own parts, or our statement's lines (cbrief-045, item 8). */
 function BreakDown({ parts, byInputs, onByInputs, off, children }: {
@@ -600,7 +677,8 @@ type FootBase = Pick<Foot, 'c' | 'groupings' | 'fileName' | 'onCite'>
 function codeNotes(c: Common, lens: Lens, path: string[], codes: string[], shownLines: string[] = [], holds: (n: TrendNote) => boolean = () => true): TrendNote[] {
   const line = isTypeLens(lens) ? path[1] : undefined
   const has = new Set(codes)
-  const shown = c.trend_notes.filter(n => (((line !== undefined && (n.lines.includes(line) || n.below.includes(line))) || n.lines.some(l => shownLines.includes(l))) && holds(n)) || (n.codes ?? []).some(k => has.has(k)))
+  // A note for one of the two measures of all the money shows only under it (allmoney.ts, flowNotes)
+  const shown = c.trend_notes.filter(n => !n.measures?.length).filter(n => (((line !== undefined && (n.lines.includes(line) || n.below.includes(line))) || n.lines.some(l => shownLines.includes(l))) && holds(n)) || (n.codes ?? []).some(k => has.has(k)))
   const ids = new Set(shown.map(n => n.id))
   return byYear(shown.filter(n => !(n.id.endsWith('-codes') && ids.has(n.id.replace(/-codes$/, '')))))
 }
@@ -649,7 +727,8 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
   const follow = inputs
     ? level === 'line' ? ` The lines are our statement's, not the City's categories.${rows.length === 1 ? ` All of it is in one line: ${rows[0].name}.` : ''}` : level === 'type' ? ' Net cost is expenses less revenues, so revenues are negative here.' : ''
     : coded ? ` Each ${levelName} is one line for all years, under its latest name.` : level && !t.charted ? " As each year's detailed budget labels it." : ''
-  const sub = `Approved budgets, ${words}.${how}${follow}`
+  const net = effectiveMeasure(lens, path, measure) === 'net' ? ` ${NET_NOTE}` : ''
+  const sub = `Approved budgets, ${words}.${net}${how}${follow}`
   // 038-5: dashes explained where there are any
   const dash = !rows.some(r => r.values.includes(null)) ? ''
     : inputs ? 'A dash means that the selection had nothing there in that year\'s budget.'

@@ -8,8 +8,11 @@
 // (scripts/export_dashboard.py takes them from mappings/program-organization.csv): the list is a grouping, so it
 // isn't in the code.
 
-import type { Common, YearData } from './data'
+import type { Common, TrendNote, YearData } from './data'
 import { label } from './data'
+import type { Lens, Selected, Step } from './model'
+import { isTypeLens, LENS_INFO, LEVELS, noteHolds, trendSelection } from './model'
+import { staffCodes, wholePrograms } from './staffing'
 
 export type Flow = 'from' | 'to'
 
@@ -108,9 +111,13 @@ export interface AllMoney {
   revenues: number           // as the Revenues measure shows them
   expenses: number           // as the Expenses measure shows them
   rows: number
+  costsIn: number            // costs below zero that are drawn as money coming in (step 5)
+  refunds: number            // revenue below zero that is drawn as refunds going out (steps 2 and 4)
 }
 
 const add = (a: number[]) => a.reduce((x, y) => x + y, 0)
+/** To the cent: sums of amounts in cents carry errors far smaller, which must not decide anything. */
+const cents = (v: number) => Math.round(v * 100) / 100
 
 /**
  * The two bars for some programs' sums. In order:
@@ -121,7 +128,8 @@ const add = (a: number[]) => a.reduce((x, y) => x + y, 0)
  *    general revenue; below zero it is money paid to general revenue, on the "goes" bar.
  * 4. Any other source below zero is a refund too.
  * 5. A kind of cost below zero comes off the largest kind of cost. Where the costs are below zero in total, a kind
- *    below zero is money coming in instead, with the selection's own revenue.
+ *    below zero is money coming in instead, with the selection's own revenue. "Below zero in total" is judged to the
+ *    cent: costs that add up to zero, as CreateTO's do, leave an error of a billionth of a dollar either way.
  */
 export function allMoney(programs: ProgramSums[], scope: Scope): AllMoney {
   const sub = zero()
@@ -135,7 +143,7 @@ export function allMoney(programs: ProgramSums[], scope: Scope): AllMoney {
   let othIn = sub.charged + sub.div_in, othOut = sub.charges + sub.div_out
   const costs = [sub.c_dir, sub.c_out, sub.c_gr]
   const debt = sub.debt_i + sub.debt_p, toRes = sub.tores + sub.tocap
-  let ref = 0, gen = 0
+  let ref = 0, gen = 0, costsIn = 0
   // 1
   if (scope === 'group') {
     const net = othIn - othOut
@@ -153,23 +161,27 @@ export function allMoney(programs: ProgramSums[], scope: Scope): AllMoney {
   // 4
   if (own < 0) { ref -= own; own = 0 }
   if (gov < 0) { ref -= gov; gov = 0 }
+  const refunds = ref
   if (res < 0) { ref -= res; res = 0 }
   // 5
-  if (add(costs) < 0) {
+  if (cents(add(costs)) < 0) {
     // The kinds below zero are money coming in; a kind above zero stays a cost
-    costs.forEach((v, i) => { if (v < 0) { own -= v; costs[i] = 0 } })
+    costs.forEach((v, i) => { if (v < 0) { costsIn -= v; costs[i] = 0 } })
+    own += costsIn
   } else {
     for (;;) {
       const neg = costs.findIndex(v => v < 0)
       if (neg < 0) break
       const big = costs.indexOf(Math.max(...costs))
+      // Nothing above zero is left to take it from: it is the error of a sum that comes to zero
+      if (costs[big] <= 0) { costs[neg] = 0; continue }
       costs[big] += costs[neg]
       costs[neg] = 0
     }
   }
   const from = [own, gov, res, othIn, tax]
   const to = [costs[0], costs[1], costs[2], debt, othOut, toRes, gen, ref]
-  return { scope, codes: programs.map(p => p.code), from, to, total: add(from), remainder, sub, revenues, expenses, rows }
+  return { scope, codes: programs.map(p => p.code), from, to, total: add(from), remainder, sub, revenues, expenses, rows, costsIn, refunds }
 }
 
 /** The two bars for the programs with these codes in a year. One program is never netted; a group is. */
@@ -177,4 +189,181 @@ export function allMoneyFor(c: Common, d: YearData, codes: string[], wholeCity: 
   const sums = programSums(c, d)
   const programs = codes.map(k => sums.get(k)).filter((p): p is ProgramSums => !!p)
   return allMoney(programs, wholeCity ? 'city' : programs.length === 1 ? 'program' : 'group')
+}
+
+/** Why a selection below a program, or one that splits programs, can't show the two measures. */
+export const FLOW_WHOLE = 'This measure covers whole programs.'
+/** Why nothing under By inputs can. */
+export const FLOW_INPUTS = 'One type of expense has no funding of its own.'
+
+/** Whether a lens places whole programs: it has a program level, and its groups are of programs. */
+export const flowLens = (lens: Lens) =>
+  !isTypeLens(lens) && LENS_INFO[lens]?.key === 'program_code' && LEVELS[lens].some(c => c === 'program' || c.startsWith('program@'))
+
+/**
+ * The programs of a selection that the two measures can show, or why they can't show it. They cover whole programs
+ * only (pbrief-017): a selection at or above the program, under a lens that places whole programs. Drill steps count
+ * as part of the selection, as they do for staffing. A selection with no rows in the year has no reason: the panel
+ * says that it isn't there.
+ */
+export function flowSelection(d: YearData, lens: Lens, path: string[], drill: Step[] = []): { codes: string[]; why?: undefined } | { codes?: undefined; why: string } {
+  if (isTypeLens(lens)) return { why: FLOW_INPUTS }
+  if (!flowLens(lens)) return { why: `${FLOW_WHOLE.slice(0, -1)}, and the groups under “${LENS_INFO[lens]?.def.label ?? lens}” hold services.` }
+  const codes = staffCodes(d, lens, path, drill)
+  if (!codes) return { why: FLOW_WHOLE }
+  return codes.length ? { codes } : { why: '' }
+}
+
+/** A part of a bar: its name, its colour, whether its figure is in dark ink, and the sums that are its lines. */
+export interface Part { name: string; fill: string; dark: boolean; subs: [SumKey, string][] }
+
+/** The parts of each bar, as FROM and TO place them. The names and colours are the approved design's (cbrief-055). */
+export const PARTS: Record<Flow, Part[]> = {
+  from: [
+    { name: 'Fees and other revenue of its own', fill: '#f2a600', dark: true, subs: [['own_f', 'User fees and licences'], ['own_w', 'Sale of water'], ['own_o', 'Other revenue']] },
+    { name: 'Provincial and federal support', fill: '#6b7d12', dark: false, subs: [['gov_p', 'Provincial'], ['gov_f', 'Federal'], ['gov_c', 'Expected COVID-19 support']] },
+    { name: 'From reserves', fill: '#a3195b', dark: false, subs: [] },
+    { name: 'From other City programs', fill: '#c49ef0', dark: true, subs: [] },
+    { name: 'Taxes and general revenue', fill: '#257de0', dark: false, subs: [['t_prop', 'Property tax and special levies'], ['t_ltt', 'Land transfer tax'], ['t_gen', 'Other taxes and general revenue']] },
+  ],
+  to: [
+    { name: 'Direct service costs', fill: '#f47230', dark: true, subs: [] },
+    { name: 'Outsourcing', fill: '#8a5a00', dark: false, subs: [] },
+    { name: 'Grants and transfers', fill: '#00b894', dark: true, subs: [] },
+    { name: 'Debt charges', fill: '#2a4a9e', dark: false, subs: [['debt_i', 'Interest (our estimate)'], ['debt_p', 'Borrowing repaid (our estimate)']] },
+    { name: 'To other City programs', fill: '#c49ef0', dark: true, subs: [] },
+    { name: 'To reserves and capital', fill: '#a3195b', dark: false, subs: [['tores', 'To reserves'], ['tocap', 'To capital']] },
+    { name: 'To general revenue', fill: '#257de0', dark: false, subs: [] },
+    { name: 'Refunds of taxes and fees', fill: '#8a96a1', dark: true, subs: [] },
+  ],
+}
+
+/** The smallest amount that a table of parts lists on a line of its own. */
+export const SHOWN_FROM = 50000
+
+/**
+ * The lines under a part: listed only where two or more are $50,000 or over and they add up to the part. A part that
+ * holds something else too, such as the remainder in "Taxes and general revenue", has no lines.
+ */
+export function subLines(a: AllMoney, flow: Flow, i: number): [string, number][] {
+  const lines = PARTS[flow][i].subs.map(([k, name]) => [name, a.sub[k]] as [string, number]).filter(l => Math.abs(l[1]) >= SHOWN_FROM)
+  const all = add(PARTS[flow][i].subs.map(([k]) => a.sub[k]))
+  return lines.length > 1 && Math.abs(all - a[flow][i]) < 20000 ? lines : []
+}
+
+/** A line of the table that compares a bar with the Revenues or Expenses measure: less means that it is taken off. */
+export interface CompareLine { label: string; amount: number; less?: boolean }
+
+/**
+ * How each bar's total comes from the figure that the Revenues or Expenses measure shows: the first line is that
+ * figure, and the lines add up to the bar's total (check 6 of cbrief-055). Every line is worked out by itself: none
+ * is what is left over.
+ */
+export function comparison(a: AllMoney): Record<Flow, CompareLine[]> {
+  const s = a.sub
+  // What the bar shows of the money between City programs, beyond the charges that the Expenses measure already counts
+  const between = a.to[TO.oth] - (s.charges - s.charged) + (a.scope === 'city' ? s.charges - s.charged + s.div_out - s.div_in : 0)
+  return {
+    from: [
+      { label: 'Revenues, as that measure shows them', amount: a.revenues },
+      { label: 'From reserves', amount: a.from[FROM.res] },
+      { label: 'From other City programs', amount: a.from[FROM.oth] },
+      { label: 'Taxes and general revenue passed on to it', amount: Math.max(a.remainder, 0) },
+      { label: 'Refunds, shown here as money going out', amount: a.refunds },
+      { label: 'Costs below zero, shown here as money coming in', amount: a.costsIn },
+    ],
+    to: [
+      { label: 'Expenses, as that measure shows them', amount: a.expenses },
+      { label: 'To reserves and capital', amount: a.to[TO.res] },
+      { label: 'Borrowing repaid', amount: s.debt_p },
+      { label: 'To general revenue', amount: a.to[TO.gen] },
+      { label: 'Refunds of taxes and fees', amount: a.to[TO.ref] },
+      { label: 'Costs below zero, shown here as money coming in', amount: a.costsIn },
+      between >= 0
+        ? { label: 'Costs charged or money passed to other City programs', amount: between }
+        : { label: 'Money from other City programs, set against the costs', amount: -between, less: true },
+    ],
+  }
+}
+
+/** What a comparison's lines add up to. */
+export const comparisonTotal = (lines: CompareLine[]) => add(lines.map(l => (l.less ? -l.amount : l.amount)))
+
+/** A row of the list under a group: some programs, with a name. */
+export interface Kid { name: string; codes: string[] }
+export interface ListRow<K extends Kid> { kid: K; a: AllMoney; from: number[]; to: number[]; total: number; ownUse: boolean }
+
+/**
+ * The list under a group or the whole City: one bar for each of its parts, largest first. A part with nothing in its
+ * bar is left out.
+ *
+ * The corporate accounts collect the City's taxes and pass most of them on. Listed beside programs that use that money,
+ * they would show it a second time. So there a corporate account's bar shows only its own use: what it pays to general
+ * revenue comes off both bars, from taxes first, then support from governments (in 2021 the corporate accounts pass on
+ * more than their taxes), then the rest. passedOn is the total taken off. Selected by itself, a corporate account
+ * shows everything.
+ */
+export function listRows<K extends Kid>(c: Common, d: YearData, kids: K[]): { rows: ListRow<K>[]; passedOn: number; ownUse: number } {
+  const corporate = corporateAccounts(c, d.year)
+  const isCorporate = (k: Kid) => k.codes.length > 0 && k.codes.every(x => corporate.has(x))
+  const mixed = kids.some(isCorporate) && kids.some(k => !isCorporate(k))
+  let passedOn = 0, ownUse = 0
+  const rows = kids.map(kid => {
+    const a = allMoneyFor(c, d, kid.codes, false)
+    const from = [...a.from], to = [...a.to]
+    const own = mixed && isCorporate(kid) && to[TO.gen] >= 0.5
+    if (own) {
+      let left = to[TO.gen]
+      for (const i of [FROM.tax, FROM.gov, FROM.own, FROM.res, FROM.oth]) {
+        const take = Math.min(left, from[i])
+        from[i] -= take; left -= take
+      }
+      passedOn += to[TO.gen]; ownUse++
+      to[TO.gen] = 0
+    }
+    return { kid, a, from, to, total: add(from), ownUse: own }
+  }).filter(r => r.total >= 0.5).sort((x, y) => y.total - x.total)
+  return { rows, passedOn, ownUse }
+}
+
+/** A selection's two bars year by year, for a trend: null in a year where it has no rows. */
+export interface FlowYears { named: string[]; all: (AllMoney | null)[]; sel: { d: YearData; s: Selected }[] }
+
+/**
+ * A trend of the two measures: the selection is followed as every trend follows it (trendSelection), and each year's
+ * rows are whole programs, or the year shows nothing. A group is netted in each year by itself.
+ */
+export function flowTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], wholeCity: boolean): FlowYears {
+  const { sel, named } = trendSelection(c, ds, year, lens, path, 'all')
+  const all = ds.map((d, i) => {
+    const codes = wholePrograms(d, sel[i].idx)
+    return codes && codes.length ? allMoneyFor(c, d, codes, wholeCity) : null
+  })
+  return { named, all, sel: ds.map((d, i) => ({ d, s: sel[i] })) }
+}
+
+/** Whether a note on years is for a measure: one that lists measures shows only under them (mappings/trend-notes.csv). */
+export const noteFor = (n: TrendNote, measure: string) => !n.measures?.length || n.measures.includes(measure)
+
+/**
+ * The notes on years for a selection under one of the two measures, whatever the years compared (cbrief-055, part 5).
+ * A note on statement lines shows where one of its lines is among the selection's rows, transfers included. A note
+ * on programs or services shows where the selection has one of them: its programs, and one program's services, as
+ * the other measures show them one level down. Notes on the City's categories alone don't show: these measures show
+ * no category. A note for one measure only shows under it whatever the rows, unless the note it stands in for shows
+ * (its id is that note's, with the measure's name added). A note that repeats one shown ("-codes") is left out.
+ */
+export function flowNotes(c: Common, flow: Flow, sel: { d: YearData; s: Selected }[]): TrendNote[] {
+  const lines = new Set<string>(), units = new Set<string>(), programs = new Set<string>()
+  for (const { d, s } of sel) for (const r of s.idx) { lines.add(label(d, 'line', r)); programs.add(label(d, 'program_code', r)) }
+  programs.forEach(k => units.add(k))
+  if (programs.size === 1) for (const { d, s } of sel) for (const r of s.idx) units.add(label(d, 'service_code', r))
+  const shown = c.trend_notes.filter(n => noteFor(n, flow) && (
+    !!n.measures?.length ||
+    ([...n.lines, ...n.below].some(l => lines.has(l)) && noteHolds(n, sel)) ||
+    (n.codes ?? []).some(k => units.has(k))))
+  const ids = new Set(shown.map(n => n.id))
+  const repeats = (n: TrendNote) => (n.id.endsWith('-codes') && ids.has(n.id.replace(/-codes$/, ''))) ||
+    (n.measures ?? []).some(m => n.id.endsWith(`-${m}`) && ids.has(n.id.slice(0, -m.length - 1)))
+  return shown.filter(n => !repeats(n))
 }

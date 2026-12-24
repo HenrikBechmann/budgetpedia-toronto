@@ -62,11 +62,12 @@ export function download(name: string, text: string) {
 
 const SHOWN = 300
 
-export function RowsDialog({ d, s, name, fileName, onClose }: { d: YearData; s: Selected; name: string; fileName: string; onClose: () => void }) {
+export function RowsDialog({ d, s, name, fileName, note, onClose }: { d: YearData; s: Selected; name: string; fileName: string; note?: string; onClose: () => void }) {
   const order = s.idx.map((_r, i) => i).sort((a, b) => Math.abs(s.val[b]) - Math.abs(s.val[a]))
   const shown = order.slice(0, SHOWN)
   return (
     <Dialog title={`The rows: ${name}, ${d.year}`} onClose={onClose} wide>
+      {note && <p>{note}</p>}
       <p>
         {s.idx.length.toLocaleString('en-CA')} rows, largest first{s.idx.length > SHOWN ? `; the first ${SHOWN} are shown here, and the download has them all` : ''}.
         Amounts and labels are as in the City's detailed budget: amounts in dollars, expenses positive, revenues negative, and names as published, even where the dashboard tidies them (a stray "z" in front, for example).

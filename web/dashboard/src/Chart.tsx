@@ -10,7 +10,7 @@ import { PHONE } from './phone'
 
 export const INK = '#1c2733', SOFT = '#55636f', GRID = '#e6eaee', LINE = '#d5dce2'
 export const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647']
-const FONT = 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
+export const FONT = 'system-ui, -apple-system, Segoe UI, Roboto, sans-serif'
 
 const config = {
   font: FONT,
@@ -367,7 +367,7 @@ function fitTitle(spec: VisualizationSpec, width: number): VisualizationSpec {
   return out
 }
 
-function textWidth(text: string, font: string): number {
+export function textWidth(text: string, font: string): number {
   ctx ??= document.createElement('canvas').getContext('2d')
   if (!ctx) return text.length * 7
   ctx.font = font

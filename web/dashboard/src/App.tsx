@@ -1,16 +1,19 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Common, YearData } from './data'
 import { filtered, loadCommon, loadYear } from './data'
-import type { Citation, Lens, Measure, Mode, Step } from './model'
+import type { Choice, Citation, Lens, Measure, Mode, Step } from './model'
 import {
-  retrieved, today, breakdown, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, groupingsAsOf, internalCharges, keepDrill,
-  baseOf, groupingsOf, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, noteHolds, otherLens, pathName, placementNotes,
-  registerLenses, resolvePath, rowCodes, scaleWords, select, sharesShown, unitFor,
+  retrieved, today, breakdown, children, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, fullPath, groupingsAsOf, internalCharges, keepDrill,
+  baseOf, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE,
+  noteHolds, otherLens, pathName, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, scaleWords, select, sharesShown, unitFor,
 } from './model'
+import { allMoneyFor, corporateAccounts, flowNotes, flowSelection, listRows, noteFor, PARTS, programSums } from './allmoney'
 import type { Side, State } from './url'
 import { fromQuery, LENS_FILTERS, linkProblems, toQuery } from './url'
 import { Outliner } from './Outliner'
 import { Panel } from './Panel'
+import type { KidRow, MoneyList } from './Money'
+import { ALL_ROWS, BarsSeg, MoneyPanel, WORKED_OUT } from './Money'
 import { Metrics } from './Metrics'
 import { Trend } from './Trend'
 import { Seg } from './Seg'
@@ -56,7 +59,7 @@ function checkLink(st: State, data: Record<number, YearData>): { next: State; sa
       const above = r.path.length ? `the nearest level above it, ${pathName(L, r.path)}` : 'the whole City'
       said.push(`This link asked for “${r.missing}”, which isn't in the ${side.year} budget, so this shows ${above}.`)
     }
-    const drill = keepDrill(d, L, r.path, effectiveMeasure(L, r.path, st.measure), side.drill)
+    const drill = keepDrill(d, L, r.path, effectiveMeasure(L, r.path, plainMeasure(st.measure)), side.drill)
     if (drill.length < side.drill.length && r.missing === null) {
       said.push(`This link asked for a breakdown that isn't in the ${side.year} budget under “${pathName(L, r.path)}”, so this shows it without one.`)
     }
@@ -144,7 +147,11 @@ export default function App() {
   /** A year's rows, after the filter. */
   const rowsOf = (y: number, filter = s.filter) => (data[y] ? filtered(data[y], filter) : undefined)
   const fname = filterName(c, s.filter)
-  const measureOf = (side: Side): Measure => effectiveMeasure(L, side.path, s.measure)
+  // The two measures of all the money (cbrief-055) show for whole programs only. Everywhere else, and for the outliner's
+  // amounts, the measure of rows beside each one stands in: Revenues for "comes from", Expenses for "goes"
+  const flow = isFlow(s.measure) ? s.measure : null
+  const plain = plainMeasure(s.measure)
+  const measureOf = (side: Side): Measure => effectiveMeasure(L, side.path, plain)
   const sideOf = (w: Which) => (w === 'a' ? s.a : s.b)
   /** A side with only the drill steps that exist for its selection. */
   const fit = (side: Side): Side => {
@@ -155,7 +162,7 @@ export default function App() {
   const refit = (next: State, side: Side): Side => {
     const d = rowsOf(side.year, next.filter), lens = lensIn(next)
     if (!d) return { ...side, path: [], drill: [] }
-    const m = effectiveMeasure(lens, side.path, next.measure)
+    const m = effectiveMeasure(lens, side.path, plainMeasure(next.measure))
     if (side.path.length && select(d, lens, side.path, m).idx.length === 0) return { ...side, path: [], drill: [] }
     return { ...side, drill: keepDrill(d, lens, side.path, m, side.drill) }
   }
@@ -167,7 +174,7 @@ export default function App() {
     select: (path: string[]) => {
       const side = sideOf(active)
       const d = rowsOf(side.year)
-      const drill = d ? keepDrill(d, L, path, effectiveMeasure(L, path, s.measure), side.drill) : side.drill
+      const drill = d ? keepDrill(d, L, path, effectiveMeasure(L, path, plain), side.drill) : side.drill
       setSide(active, { ...side, path, drill }, { ticked: null })
     },
     lens: (lens: Lens) => {
@@ -195,6 +202,10 @@ export default function App() {
     year: (w: Which, year: number) => setSide(w, { ...sideOf(w), year }),
     drill: (w: Which, step: Step) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: [...f.drill, step] }, s.mode === 'compare' ? { active: w } : {}) },
     trail: (w: Which, n: number) => { const f = fit(sideOf(w)); setSide(w, { ...f, drill: f.drill.slice(0, n) }, s.mode === 'compare' ? { active: w } : {}) },
+    /** A row of a panel's list of programs or groups: select it for that panel, as the outliner would */
+    pick: (w: Which, path: string[]) => setSide(w, { ...sideOf(w), path, drill: [] }, s.mode === 'compare' ? { active: w, ticked: null } : { ticked: null }),
+    /** The two measures of all the money: bars in dollars, or each as percents of its own total */
+    percent: (percent: boolean) => go({ ...s, percent }),
   }
 
   // Under the type lens, trends follow the statement's lines, and the type selected sets the measure. Under the other
@@ -213,7 +224,28 @@ export default function App() {
     // Staffing measures, only for whole programs, groups of programs and the whole City (cbrief-042)
     const codes = staffCodes(d, L, side.path, side.drill)
     const staff = codes ? staffFor(c, side.year, codes) : null
-    return { w, side, d, m, bd, others, notes: placementNotes(d, L, side.path, m), f: factor(c, side.year, scale), staff, charges: internalCharges(d, bd.rows, m) }
+    // The two measures of all the money: the selection's programs, or why it can't show them
+    const fsel = flow ? flowSelection(d, L, side.path, side.drill) : null
+    const whole = !side.path.length && !side.drill.length && !s.filter
+    const all = fsel?.codes ? allMoneyFor(c, d, fsel.codes, whole) : null
+    // Its list: one bar for each program or group in the selection, where every one of them is whole programs
+    let list: MoneyList | null = null
+    if (all && !side.drill.length) {
+      const nodes = children(d, L, side.path, 'all')
+      const kids = nodes.flatMap((n): KidRow[] => { const k = flowSelection(d, L, n.path).codes; return k ? [{ name: n.label, codes: k, path: n.path }] : [] })
+      if (kids.length === nodes.length && kids.length > 1) {
+        const lr = listRows(c, d, kids), own = lr.rows.filter(r => r.ownUse)
+        list = {
+          ...lr, levelName: LEVEL_NAMES[LEVELS[L][fullPath(d, L, side.path, 'all').length]] ?? 'part',
+          corporateGroup: own.length === 1 && own[0].kid.codes.length === corporateAccounts(c, d.year).size,
+        }
+      }
+    }
+    return {
+      w, side, d, m, bd, others, notes: placementNotes(d, L, side.path, m), f: factor(c, side.year, scale), staff, charges: internalCharges(d, bd.rows, m),
+      fsel, all, list, allRows: flow ? select(d, L, side.path, 'all', side.drill) : null,
+      book: fsel?.codes?.length === 1 ? c.book_net[String(side.year)]?.[fsel.codes[0]] : undefined,
+    }
   })
   // Figures: Staffing shows only where the selection is whole programs (both of them, when comparing). Elsewhere the choice
   // is greyed out and the view shows amounts; the choice is kept, so staffing comes back with a selection that has it
@@ -227,13 +259,27 @@ export default function App() {
   const offMeasure = single || trending ? "Staffing has its own measures, so this has no effect on them" : ''
   const offDollars = trending && s.staffLine === 'positions' ? "Operating positions aren't in dollars" : ''
   const offPer = trending && (s.staffLine === 'pay' || s.staffLine === 'support') ? STAFF_AVERAGES : ''
-  const offShow = single ? 'Staffing shows as a table in One panel. Trend has charts of it' : ''
-  const offBreak = single ? 'Staffing shows for the selection as a whole. Trend splits it by program' : ''
   const ready = figures.every(Boolean) && s.mode !== 'trend'
   const figs = figures.filter(Boolean) as NonNullable<(typeof figures)[number]>[]
 
+  // The two measures of all the money show where every panel's selection is whole programs, and a trend's is in the year
+  // shown. Elsewhere the choice is kept, the measure of rows beside it shows, and a line above the figures says why
+  const flowOn = !!flow && !staffOn
+  const trendSel = flowOn && s.mode === 'trend' && leftData ? flowSelection(leftData, L, s.a.path) : null
+  const flowPanels = flowOn && s.mode !== 'trend' && figs.length > 0 && figs.every(x => x.all)
+  const flowTrend = !!trendSel?.codes
+  const flowShown = flowPanels || flowTrend
+  const lc = (m: Measure) => MEASURE_NAMES[m].replace(/ \(.*\)$/, '').toLowerCase()
+  const flowWhys = [...new Set((s.mode === 'trend' ? [trendSel?.why] : figs.map(x => x.fsel?.why)).filter(Boolean))] as string[]
+  const flowWhy = !flowOn || !flow || flowShown || !flowWhys.length ? '' : (
+    `“${FLOW_NAMES[flow]}” isn't available here, so this shows ` +
+    (trendFixed && s.a.path.length < 2 ? "the statement's lines" : listWords([...new Set((s.mode === 'trend' ? [measureOf(s.a)] : figs.map(x => x.m)).map(lc))])) +
+    `. ${flowWhys.join(' ')}${s.mode === 'compare' && figs.some(x => x.all) ? ' Both A and B have to be whole programs or groups of them.' : ''}`)
+  const offShow = single ? 'Staffing shows as a table in One panel. Trend has charts of it' : flowShown ? 'This measure shows its bars and its tables together' : ''
+  const offBreak = single ? 'Staffing shows for the selection as a whole. Trend splits it by program' : flowPanels ? 'This measure has parts of its own, so there is nothing else to break it down by' : ''
+
   // One unit and one scale for both panels, so that bars can be compared by eye
-  const amounts = figs.flatMap(x => [x.bd.total * x.f, ...x.bd.groups.map(g => g.amount * x.f)])
+  const amounts = flowPanels ? figs.map(x => x.all!.total * x.f) : figs.flatMap(x => [x.bd.total * x.f, ...x.bd.groups.map(g => g.amount * x.f)])
   const unit = unitFor(Math.max(0, ...amounts.map(Math.abs)))
   const gv = figs.flatMap(x => x.bd.groups.map(g => (g.amount * x.f) / unit.div))
   const lo = Math.min(0, ...gv), hi = Math.max(0, ...gv)
@@ -256,12 +302,15 @@ export default function App() {
   }
   const citation = (w: Which): Citation | null => {
     const x = figs.find(f => f.w === w)
-    if (!x || !x.bd.rows.idx.length) return null
+    if (!x || !(flowPanels ? x.all!.rows : x.bd.rows.idx.length)) return null
     const trail = x.side.drill.map(st => display(st.col, st.value)).join(' › ')
     const rev = c.revision[String(x.side.year)]
+    // The measure that is really shown, with its total
+    const total = (flowPanels ? x.all!.total : x.bd.total) * x.f
     return {
       text: `Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statement of the City of Toronto's ${x.side.year} approved operating budget, revision ${rev}. ` +
-        `${MEASURE_NAMES[x.m]}, ${selectionName(x.side)}${trail ? ' › ' + trail : ''}: ${money(x.bd.total * x.f, unitFor(x.bd.total * x.f))}, ${scaleWords(c, scale)}. ` +
+        `${flowPanels && flow ? FLOW_NAMES[flow] : MEASURE_NAMES[x.m]}, ${selectionName(x.side)}${trail ? ' › ' + trail : ''}: ${money(total, unitFor(total))}, ${scaleWords(c, scale)}. ` +
+        (flowPanels ? `${WORKED_OUT} ` : '') +
         `Statement base: ${c.statement_base}.${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}.`,
       url: location.href,
       after: retrieved(),
@@ -271,7 +320,29 @@ export default function App() {
   document.title = `${selectionName(s.a)} · Dashboard · Budgetpedia Toronto`
 
   const year = s.a.year
-  const panelFor = (x: (typeof figs)[number]) => (
+  // Compare, in dollars: A and B on one scale, in the bars and in the lists
+  const flowMax = Math.max(0, ...figs.map(x => (x.all?.total ?? 0) * x.f))
+  const listMax = Math.max(0, ...figs.flatMap(x => (x.list?.rows ?? []).map(r => r.total * x.f)))
+  const panelFor = (x: (typeof figs)[number]) => flowPanels && flow && x.all ? (
+    <MoneyPanel
+      key={x.w} flow={flow}
+      tag={s.mode === 'compare' ? x.w.toUpperCase() : undefined}
+      active={s.mode === 'compare' && s.active === x.w}
+      onActivate={s.mode === 'compare' && s.active !== x.w ? () => go({ ...s, active: x.w }) : undefined}
+      tint={s.mode === 'compare' ? x.w : undefined}
+      year={x.side.year} years={c.years} onYear={y => actions.year(x.w, y)}
+      selection={selectionName(x.side)} scaleText={scaleWords(c, scale)}
+      trail={x.side.drill} onTrail={n => actions.trail(x.w, n)}
+      a={x.all} factor={x.f} unit={unit} percent={s.percent}
+      scaleTo={s.mode === 'compare' ? flowMax : undefined} listTo={s.mode === 'compare' ? listMax : undefined}
+      book={x.book} list={x.list} notes={x.notes} groupings={groupings}
+      fileName={fileBase(x.side, x.side.drill.map(st => st.value))}
+      citation={citation(x.w)}
+      onPick={path => actions.pick(x.w, path)}
+      onRows={() => setDialog({ kind: 'rows', side: x.w })}
+      onCite={() => { const ct = citation(x.w); if (ct) setDialog({ kind: 'cite', c: ct }) }}
+    />
+  ) : (
     <Panel
       key={x.w}
       tag={s.mode === 'compare' ? x.w.toUpperCase() : undefined}
@@ -286,6 +357,7 @@ export default function App() {
       citation={citation(x.w)}
       tint={s.mode === 'compare' ? x.w : undefined}
       charges={s.mode === 'single' && x.charges !== null ? x.charges * x.f : null}
+      note={s.mode === 'single' && x.m === 'net' ? NET_NOTE : undefined}
       onDrill={st => actions.drill(x.w, st)}
       onRows={() => setDialog({ kind: 'rows', side: x.w })}
       onCite={() => { const ct = citation(x.w); if (ct) setDialog({ kind: 'cite', c: ct }) }}
@@ -295,7 +367,18 @@ export default function App() {
   let metrics = null
   if (s.mode === 'compare' && figs.length === 2) {
     const [A, B] = figs
-    const side = (x: typeof A) => ({
+    const fl = flowPanels ? flow : null
+    // Under the two measures of all the money, a share is of the whole City's bar in the same year (or the filter's programs')
+    const cityBar = (x: typeof A) => allMoneyFor(c, x.d, [...programSums(c, x.d).keys()], !s.filter).total
+    const side = (x: typeof A) => fl && x.all ? {
+      tag: x.w.toUpperCase(),
+      title: `${x.side.year}, ${selectionName(x.side)}`,
+      amount: x.all.total * x.f,
+      charges: null,
+      share: (() => { const t = cityBar(x); return t ? x.all.total / t : null })(),
+      per100k: x.all.total * factor(c, x.side.year, { real: s.real, per100k: true }),
+      groups: null,
+    } : {
       tag: x.w.toUpperCase(),
       title: `${x.side.year}, ${selectionName(x.side)}`,
       amount: x.bd.total * x.f,
@@ -303,7 +386,9 @@ export default function App() {
       share: sharesShown(x.m) ? (() => { const t = cityTotal(x.d, x.m); return t ? x.bd.total / t : null })() : null,
       per100k: x.bd.total * factor(c, x.side.year, { real: s.real, per100k: true }),
       groups: x.bd.level && A.bd.level === B.bd.level ? x.bd.groups.map(g => ({ ...g, amount: g.amount * x.f })) : null,
-    })
+    }
+    // A row for each part of the measure chosen that either side has
+    const parts = fl ? PARTS[fl].map((p, i) => ({ name: p.name, a: A.all![fl][i] * A.f, b: B.all![fl][i] * B.f, any: A.all![fl][i] >= 0.5 || B.all![fl][i] >= 0.5 })).filter(p => p.any) : undefined
     // The notes on years that can't be compared simply (mappings/trend-notes.csv). A break applies when the two years
     // fall on either side of it, a period when either year falls within it (037-1)
     const [y0, y1] = [A.side.year, B.side.year].sort()
@@ -316,7 +401,9 @@ export default function App() {
     const codes = new Set([A, B].flatMap(x => rowCodes(x.d, x.bd.rows, [...LEVELS[L].slice(0, x.side.path.length), ...x.side.drill.map(st => st.col), x.bd.level])))
     const holds = (n: (typeof c.trend_notes)[number]) => noteHolds(n, [A, B].map(x => ({ d: x.d, s: x.bd.rows })))
     const onCodes = (n: (typeof c.trend_notes)[number]) => (n.lines.length > 0 && holds(n)) || n.below.length > 0 || (n.codes ?? []).some(k => codes.has(k))
-    const picked = y0 === y1 ? [] : c.trend_notes.filter(n => applies(n) && onCodes(n))
+    // A note for certain measures shows only under them (cbrief-055)
+    const picked = y0 === y1 ? [] : fl ? flowNotes(c, fl, [A, B].map(x => ({ d: x.d, s: x.allRows! }))).filter(applies)
+      : c.trend_notes.filter(n => noteFor(n, A.m) && applies(n) && onCodes(n))
     const ids = new Set(picked.map(n => n.id))
     const yearNotes = picked.filter(n => !(n.id.endsWith('-codes') && ids.has(n.id.replace(/-codes$/, ''))))
       .map(n => {
@@ -328,16 +415,21 @@ export default function App() {
       : A.m !== B.m ? 'A and B measure different things, so the difference has no meaning by itself.' : undefined
     metrics = (
       <Metrics
-        a={side(A)} b={side(B)} unit={unit} hint={hint} shares={sharesShown(A.m) && sharesShown(B.m)}
+        a={side(A)} b={side(B)} unit={unit} hint={hint} shares={!!fl || (sharesShown(A.m) && sharesShown(B.m))}
+        parts={parts} percent={!!fl && s.percent}
+        extra={[
+          ...(fl && [A, B].some(x => x.all!.scope !== 'city') ? ["Money that moves between programs is in each program's bar, but not in the whole City's. So the programs' shares add up to more than 100%."] : []),
+          ...(!fl && (A.m === 'net' || B.m === 'net') ? [`Net cost: ${NET_NOTE}`] : []),
+        ]}
         changeFrom={(scaled: number) => scaled / B.f >= MIN_BASE}
         yearNotes={yearNotes}
         shareName={fname ? `Share of all ${fname.charAt(0).toLowerCase()}${fname.slice(1)}` : undefined}
-        level={A.bd.level && A.bd.level === B.bd.level ? A.bd.level : null}
-        levelName={A.bd.level && A.bd.level === B.bd.level ? LEVEL_NAMES[A.bd.level] ?? null : null}
-        measureName={MEASURE_NAMES[A.m]}
+        level={!fl && A.bd.level && A.bd.level === B.bd.level ? A.bd.level : null}
+        levelName={!fl && A.bd.level && A.bd.level === B.bd.level ? LEVEL_NAMES[A.bd.level] ?? null : null}
+        measureName={fl ? FLOW_NAMES[fl] : MEASURE_NAMES[A.m]}
         staff={{ c, scale, a: A.staff, b: B.staff, first: staffOn }}
         fileName={fileBase(A.side, [], `${A.side.year}-and-${B.side.year}`)}
-        csvHead={`Measurements, A: ${A.side.year}, ${selectionName(A.side)}; B: ${B.side.year}, ${selectionName(B.side)}. ${MEASURE_NAMES[A.m]}, ${scaleWords(c, scale)}. ` +
+        csvHead={`Measurements, A: ${A.side.year}, ${selectionName(A.side)}; B: ${B.side.year}, ${selectionName(B.side)}. ${fl ? `${FLOW_NAMES[fl]}, ${scaleWords(c, scale)}. ${WORKED_OUT}` : `${MEASURE_NAMES[A.m]}, ${scaleWords(c, scale)}.`} ` +
           `Source: Budgetpedia Toronto, from City of Toronto budgets.${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`}
       />
     )
@@ -351,11 +443,11 @@ export default function App() {
   const by = (l: Lens) => LENS_INFO[l]?.sentence ?? l
   const printed = [
     trending || single ? `${s.mode === 'trend' ? `Trend, ${span}. ` : ''}Staffing, averages ${s.real ? `in ${c.base_year} dollars` : 'in dollars of each year'}${s.per100k ? ', positions per 100,000 population' : ''}.`
-      : s.mode === 'trend' ? `Trend, ${span}, ${scaleWords(c, scale)}.` : `${MEASURE_NAMES[s.measure]}, ${scaleWords(c, scale)}.`,
+      : s.mode === 'trend' ? `Trend, ${span}, ${scaleWords(c, scale)}.` : `${flowShown ? CHOICE_NAMES[s.measure] : MEASURE_NAMES[plain]}, ${scaleWords(c, scale)}.`,
     `Programs: ${fname || 'all'}.`,
     s.mode === 'compare'
-      ? `Selected by ${by(L)}: A, ${s.a.year}, ${selectionName(s.a)}; B, ${s.b.year}, ${selectionName(s.b)}. Broken down by ${by(s.rlens)}.`
-      : s.mode === 'trend' || single ? `Selected by ${by(L)}: ${selectionName(s.a)}.${s.mode === 'trend' && s.byInputs && !staffOn && !isTypeLens(L) ? ' Broken down by statement line.' : ''}` : `Selected by ${by(L)}: ${selectionName(s.a)}. Broken down by ${by(s.rlens)}.`,
+      ? `Selected by ${by(L)}: A, ${s.a.year}, ${selectionName(s.a)}; B, ${s.b.year}, ${selectionName(s.b)}.${flowShown ? '' : ` Broken down by ${by(s.rlens)}.`}`
+      : s.mode === 'trend' || single || flowShown ? `Selected by ${by(L)}: ${selectionName(s.a)}.${s.mode === 'trend' && s.byInputs && !staffOn && !flowShown && !isTypeLens(L) ? ' Broken down by statement line.' : ''}` : `Selected by ${by(L)}: ${selectionName(s.a)}. Broken down by ${by(s.rlens)}.`,
   ].join(' ')
   const tintLeft = s.mode === 'compare' ? ` tinted tint-${active}` : ''
 
@@ -367,8 +459,8 @@ export default function App() {
       <label className="ctl">
         <span>Measure</span>
         <select value={s.measure} disabled={!!offMeasure || leftMeasure || trendFixed} title={offMeasure ? offMeasure : trendFixed ? `Under “${LENS_INFO[L]?.label ?? L}”, a trend shows the statement's lines, and the type selected sets the measure` : leftMeasure ? 'Set by the type selected on the left' : undefined}
-          onChange={e => go({ ...s, measure: e.target.value as Measure })}>
-          {(Object.keys(MEASURE_NAMES) as Measure[]).map(m => <option key={m} value={m}>{MEASURE_NAMES[m]}</option>)}
+          onChange={e => go({ ...s, measure: e.target.value as Choice })}>
+          {CHOICES.map(m => <option key={m} value={m}>{CHOICE_NAMES[m]}</option>)}
         </select>
       </label>
       <Seg label="Dollars" value={s.real ? 'real' : 'nominal'} onChange={v => go({ ...s, real: v === 'real' })} off={offDollars || undefined}
@@ -404,7 +496,7 @@ export default function App() {
         {s.mode === 'compare' && <p className="for">Selecting for panel <strong>{active.toUpperCase()}</strong>. Click a panel to select for it.</p>}
       </div>
       {leftData
-        ? <Outliner key={`${L}|${s.filter}`} d={leftData} lens={L} measure={s.measure} selected={sideOf(active).path} factor={factor(c, leftData.year, scale)}
+        ? <Outliner key={`${L}|${s.filter}`} d={leftData} lens={L} measure={plain} selected={sideOf(active).path} factor={factor(c, leftData.year, scale)}
             rootName={fname || 'City of Toronto'} onSelect={PHONE ? path => { actions.select(path); phone.current?.slide(active) } : actions.select} arrowOnly={PHONE} />
         : <p className="loading">Loading {sideOf(active).year}…</p>}
     </aside>
@@ -419,8 +511,10 @@ export default function App() {
         </div>
       )}
       {!canStaff && <p className="staffwhy soft small">Staffing isn't available here. {staffWhy}</p>}
+      {flowWhy && <p className="staffwhy soft small">{flowWhy}</p>}
       {s.mode === 'trend' && (
-        <Trend c={c} year={s.a.year} lens={L} path={s.a.path} measure={s.measure} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
+        <Trend c={c} year={s.a.year} lens={L} path={s.a.path} measure={plain} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
+          flow={flowTrend ? flow : null} percent={s.percent} onPercent={actions.percent}
           ticked={s.ticked} onTick={actions.tick} staff={staffOn ? s.staffLine : null} onStaff={actions.staffLine} byInputs={s.byInputs} onByInputs={actions.byInputs}
           groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
           onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
@@ -432,6 +526,7 @@ export default function App() {
               options={LENSES.map(l => [l.id, l.label])}
               disabled={offLenses} reasons={offReasons} off={offBreak || undefined} />
             <Grouping lens={s.rlens} onChange={actions.rlens} off={offBreak || undefined} />
+            {flowPanels && <BarsSeg percent={s.percent} onChange={actions.percent} />}
             {offBreak && <span className="soft small">{offBreak}.</span>}
             {!offBreak && offLenses.map(id => <span key={id} className="soft small">{LENS_INFO[id].label}: {offReasons[id]}</span>)}
           </div>
@@ -512,8 +607,9 @@ export default function App() {
       )}
 
       {dlg && dialog?.kind === 'rows' && (
-        <RowsDialog d={dlg.d} s={dlg.bd.rows} onClose={() => setDialog(null)}
-          name={[selectionName(dlg.side), ...dlg.side.drill.map(st => display(st.col, st.value))].join(' › ') + `, ${MEASURE_NAMES[dlg.m].toLowerCase()}`}
+        <RowsDialog d={dlg.d} s={flowPanels && dlg.allRows ? dlg.allRows : dlg.bd.rows} onClose={() => setDialog(null)}
+          note={flowPanels ? ALL_ROWS : undefined}
+          name={[selectionName(dlg.side), ...dlg.side.drill.map(st => display(st.col, st.value))].join(' › ') + (flowPanels ? ', all rows' : `, ${MEASURE_NAMES[dlg.m].toLowerCase()}`)}
           fileName={`${fileBase(dlg.side, dlg.side.drill.map(st => st.value))}-rows.csv`} />
       )}
       {dialog?.kind === 'cite' && <CiteDialog c={dialog.c} title={dialog.title} onClose={() => setDialog(null)} />}

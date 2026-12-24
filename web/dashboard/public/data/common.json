@@ -443,6 +443,61 @@
    ],
    "text": "The 2025 budget book says that parts of City Planning, Transportation Services, and Engineering and Construction Services would move to the new Development Review division in 2025. The detailed budget shows the move in 2026 instead. City Planning's expenses fall from $67.4 million to $45.0 million, and Development Review's rise from $9.7 million to $57.0 million. The staff moved too. The 2026 budget book gives 2025 figures in the new structure, before recoveries: on that footing City Planning rises from $46.1 million to $48.5 million, and Development Review from $54.6 million to $58.3 million. The files don't say how much came from each division.",
    "source": "2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf p.163; 2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf p.264; output/2025 and 2026.normalized-budget.csv; output/staffing.csv"
+  },
+  {
+   "id": "shelter-federal-support-2025",
+   "kind": "break",
+   "years": [
+    2024,
+    2025
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "P31",
+    "P42",
+    "S111"
+   ],
+   "text": "In 2024 the detailed budget shows only $11.2 million of federal support in Toronto Shelter and Support Services. Another $250.3 million is in the City's corporate accounts, labelled only Other Recoveries. We think that it is federal money for sheltering refugee claimants. In 2025 the shelter division's own budget has $311.2 million of federal support. So its revenues rise, and its net cost falls, by more than the change in its funding.",
+   "source": "docs/2024-budget-restated.md (row 5218); output/2024 and output/2025"
+  },
+  {
+   "id": "court-fines-2025",
+   "kind": "break",
+   "years": [
+    2024,
+    2025
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "P14",
+    "P31",
+    "S030",
+    "S031",
+    "S032"
+   ],
+   "text": "Fines in Court Services' budget fall from $97.5 million in 2024 to $28.2 million in 2025, while fines in the City's corporate accounts rise from $102.5 million to $219.5 million. We think that most of the drop is fines that moved to the corporate accounts, because the 2025 budget book adds money, in Financial Operations and Control, for an Administrative Penalty System for speed and red light cameras. The City's files don't say so. So Court Services' net cost isn't comparable between the two years.",
+   "source": "output/2024 and output/2025; 2025 budget book, PDF pp. 106 (Court Services' revenue falls by $69.3 million) and 111 (the penalty system)"
+  },
+  {
+   "id": "covid-support-2021-2023-from",
+   "kind": "period",
+   "years": [
+    2021,
+    2022,
+    2023
+   ],
+   "lines": [
+    "Expected COVID-19 support"
+   ],
+   "below": [],
+   "codes": [],
+   "text": "From 2021 to 2023 the approved budgets count on COVID-19 support that the City expected from the federal and provincial governments: $1,519.0 million, $1,399.1 million and $932.8 million. It is all in the City's corporate accounts, not divided among the programs. So a program whose costs rose or whose revenue fell in the pandemic shows more taxes and general revenue in these years.",
+   "source": "docs/2021-budget-restated.md; output/2021 to output/2023",
+   "measures": [
+    "from"
+   ]
   }
  ],
  "revision": {

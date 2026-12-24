@@ -34,6 +34,12 @@ interface Props {
   yearNotes: { kind: TrendNote['kind']; years: number[]; text: string; link?: string; linkYear?: string }[]   // years that can't be compared simply
   /** Staffing measures for A and B: null on a side where they aren't given (cbrief-042). */
   staff: { c: Common; scale: Scale; a: StaffFigures | null; b: StaffFigures | null; first: boolean }   // first: Figures is Staffing, so its rows come first
+  /** The two measures of all the money (cbrief-055): a row for each part of the bar, scaled. */
+  parts?: { name: string; a: number; b: number }[]
+  /** Those rows as shares of each side's bar, with the difference in points. */
+  percent?: boolean
+  /** More notes under the table. */
+  extra?: string[]
   fileName: string      // without "-measurements.csv"
   csvHead: string       // the comment line at the top of the downloaded table
 }
@@ -48,7 +54,10 @@ const num = (v: number | null, digits = 2) => (v === null || !isFinite(v) ? '' :
 
 const diffPct = (a: number, b: number) => (b === 0 ? null : (a - b) / Math.abs(b))
 
-export function Metrics({ a, b, unit, level, levelName, measureName, hint, shareName = "Share of the City's total", shares, changeFrom, yearNotes, staff, fileName, csvHead }: Props) {
+// A part too small for the table's unit is shown in a smaller one, as in the panel's own table, so no row reads "$0.0M" all the way across
+const fine = (v: number, u: Unit) => (Number((v / u.div).toFixed(u.digits)) === 0 && Math.abs(v) >= 0.5 ? money(v) : money(v, u))
+
+export function Metrics({ a, b, unit, level, levelName, measureName, hint, shareName = "Share of the City's total", shares, changeFrom, yearNotes, staff, parts = [], percent = false, extra = [], fileName, csvHead }: Props) {
   const small = unitFor(Math.max(Math.abs(a.per100k), Math.abs(b.per100k)))
   // Percentage changes from a negative or very small amount are hidden, with a note (Henrik, 2026-12-22)
   // And to a negative one: $12.2 million to −$0.7 million isn't a fall of 106% (cbrief-048, item 9)
@@ -57,7 +66,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
   // Charges between units: a row where either side has some
   const charged = a.charges !== null || b.charges !== null, ca = a.charges ?? 0, cb = b.charges ?? 0
   const cUnit = unitFor(Math.max(Math.abs(ca), Math.abs(cb)))
-  const rows: { name: string; av: string; bv: string; dv: string; pv: string }[] = [
+  const rows: { name: string; av: string; bv: string; dv: string; pv: string; part?: boolean }[] = [
     { name: measureName, av: money(a.amount, unit), bv: money(b.amount, unit), dv: money(a.amount - b.amount, unit), pv: change(a.amount, b.amount, b.amount) },
     ...(charged ? [{ name: CHARGES_NAME, av: money(ca, cUnit), bv: money(cb, cUnit), dv: money(ca - cb, cUnit), pv: change(ca, cb, cb) }] : []),
     {
@@ -65,6 +74,13 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
       dv: shares && a.share !== null && b.share !== null ? points(a.share - b.share) : '–', pv: '',
     },
     { name: 'Per 100,000 population', av: money(a.per100k, small), bv: money(b.per100k, small), dv: money(a.per100k - b.per100k, small), pv: change(a.per100k, b.per100k, b.amount) },
+    // The parts of a bar: amounts, or with percent, each side's share of its own bar
+    ...parts.map(x => {
+      const sa = a.amount ? x.a / a.amount : null, sb = b.amount ? x.b / b.amount : null
+      return percent
+        ? { name: x.name, av: pct(sa), bv: pct(sb), dv: sa !== null && sb !== null ? points(sa - sb) : '–', pv: '', part: true }
+        : { name: x.name, av: fine(x.a, unit), bv: fine(x.b, unit), dv: fine(x.a - x.b, unit), pv: change(x.a, x.b, x.b), part: true }
+    }),
   ]
   let matched: { value: string; label: string; a: number | null; b: number | null }[] = []
   if (a.groups && b.groups && level) {
@@ -111,6 +127,12 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
     if (charged) amounts.push([q(CHARGES_NAME), cents(ca), cents(cb), cents(ca - cb), ch(ca, cb, cb)].join(','))
     if (shares) amounts.push([q(shareName), num(a.share, 6), num(b.share, 6), a.share !== null && b.share !== null ? num(a.share - b.share, 6) : '', ''].join(','))
     amounts.push(['Per 100,000 population', cents(a.per100k), cents(b.per100k), cents(a.per100k - b.per100k), ch(a.per100k, b.per100k, b.amount)].join(','))
+    for (const x of parts) {
+      const sa = a.amount ? x.a / a.amount : null, sb = b.amount ? x.b / b.amount : null
+      amounts.push(percent
+        ? [q(`${x.name}, share of the bar`), num(sa, 6), num(sb, 6), sa !== null && sb !== null ? num(sa - sb, 6) : '', ''].join(',')
+        : [q(x.name), cents(x.a), cents(x.b), cents(x.a - x.b), ch(x.a, x.b, x.b)].join(','))
+    }
     for (const r of sRows) {
       staffing.push([q(r.name + (r.star.some(Boolean) ? ' (estimated in part)' : '')), num(r.a, r.digits), num(r.b, r.digits),
         r.a !== null && r.b !== null ? num(r.a - r.b, r.digits) : '', num(sChange(r.a, r.b), 6)].join(','))
@@ -121,10 +143,10 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
     }
     lines.push(...(staff.first ? [...staffing, ...amounts] : [...amounts, ...staffing]))
     if (sRows.length) lines.push(q(`# Staffing: ${staffDollars(staff.c, sa!.year, staff.scale).replace(/ of \d{4}$/, ' of each year')}, from ${staff.c.staffing.file} (${staff.c.staffing.produced_on}). ${STAFF_TERMS}`))
-    for (const n of staffNotes) lines.push(q(`# ${n}`))
+    for (const n of [...staffNotes, ...extra]) lines.push(q(`# ${n}`))
     return lines.join('\n') + '\n'
   }
-  const amountRows = rows.map(r => <tr role="row" key={r.name}><th role="rowheader">{r.name}</th><td role="cell" className="n">{r.av}</td><td role="cell" className="n">{r.bv}</td><td role="cell" className="n">{r.dv}</td><td role="cell" className="n">{r.pv}</td></tr>)
+  const amountRows = rows.map(r => <tr role="row" key={r.name} className={r.part ? 'in' : undefined}><th role="rowheader">{r.name}</th><td role="cell" className="n">{r.av}</td><td role="cell" className="n">{r.bv}</td><td role="cell" className="n">{r.dv}</td><td role="cell" className="n">{r.pv}</td></tr>)
   const tagRow = (name: string, x: number | null, y: number | null, fmt: (v: number) => string) => (
     <tr role="row" key={name} className="other"><th role="rowheader">{name}</th>
       <td role="cell" className="n">{x === null ? '–' : fmt(x)}</td><td role="cell" className="n">{y === null ? '–' : fmt(y)}</td><td role="cell" className="n"></td><td role="cell" className="n"></td></tr>
@@ -144,7 +166,8 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
       tagRow('Those positions per 100,000 population', rate(sa!, sa!.tags), rate(sb!, sb!.tags), v => positionsText(v, per)),
     ] : []),
   ]
-  const hidden = !changes(a.amount, b.amount) || (charged && !changes(ca, cb)) || matched.some(x => x.a !== null && x.b !== null && !changes(x.a, x.b))
+  const hidden = !changes(a.amount, b.amount) || (charged && !changes(ca, cb)) || matched.some(x => x.a !== null && x.b !== null && !changes(x.a, x.b)) ||
+    (!percent && parts.some(x => !changes(x.a, x.b)))
   return (
     <section className="panel metrics" aria-label="Measurements">
       <h2>Measurements: A compared with B</h2>
@@ -191,9 +214,10 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
           </table></div>
         </>
       )}
-      {(!shares || hidden || yearNotes.length > 0 || staffNotes.length > 0) && (
+      {(!shares || hidden || yearNotes.length > 0 || staffNotes.length > 0 || extra.length > 0) && (
         <ul className="notes small">
           {staffNotes.map(n => <li key={n}>{n}</li>)}
+          {extra.map(n => <li key={n}>{n}</li>)}
           {!shares && <li>{NO_SHARES}</li>}
           {hidden && <li>{NO_CHANGE}</li>}
           {yearNotes.map(n => (

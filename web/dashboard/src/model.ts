@@ -3,6 +3,7 @@
 
 import type { Col, Common, LensDef, LensFile, TrendNote, YearData } from './data'
 import { label } from './data'
+import type { Flow } from './allmoney'
 
 /**
  * A lens's id, from mappings/lenses.csv: "structure", "inputs", "organization", or a restated variant such as
@@ -86,6 +87,21 @@ export const groupingsOf = (lens: Lens) => {
 export const MEASURE_NAMES: Record<Measure, string> = {
   expenses: 'Expenses', revenues: 'Revenues', transfers: 'Internal transfers', net: 'Net cost (expenses less revenues)',
 }
+
+/**
+ * What the measure menu offers: a measure of rows, or one of the two that count all of a selection's money
+ * (allmoney.ts, cbrief-055). Those two show only for whole programs: elsewhere the ordinary measure beside each shows.
+ */
+export type Choice = Measure | Flow
+export const FLOW_NAMES: Record<Flow, string> = { from: 'Where all the money comes from', to: 'Where all the money goes' }
+export const CHOICE_NAMES: Record<Choice, string> = { ...MEASURE_NAMES, ...FLOW_NAMES }
+export const CHOICES = Object.keys(CHOICE_NAMES) as Choice[]
+export const isFlow = (m: Choice): m is Flow => m === 'from' || m === 'to'
+/** The measure of rows in a choice's place: Revenues for "comes from", Expenses for "goes". */
+export const plainMeasure = (m: Choice): Measure => (m === 'from' ? 'revenues' : m === 'to' ? 'expenses' : m)
+
+/** Said under net cost wherever it shows (Henrik, 2026-12-24). */
+export const NET_NOTE = "This leaves out transfers, such as money from reserves, so it can differ from the net budget in the City's budget book."
 
 const TYPE_NAMES: Record<string, string> = { expense: 'Expenses', revenue: 'Revenues', transfer: 'Internal transfers' }
 const TYPE_MEASURE: Record<string, Measure> = { expense: 'expenses', revenue: 'revenues', transfer: 'transfers' }

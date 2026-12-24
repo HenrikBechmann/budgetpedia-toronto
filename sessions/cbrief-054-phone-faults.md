@@ -1,6 +1,6 @@
 ---
 title: Five small layout faults on phones, and one wording fix
-status: queued
+status: done
 written: 2026-12-24
 written_at: 4a91aac
 depends_on: none
@@ -83,7 +83,72 @@ Deploy only when Henrik says so, after changing the front page's "Last updated" 
 
 ## Report
 
-_(added by the session that runs it)_
+Done 2026-12-24 (Claude Opus 5.6). Version 1.2.1, committed as 46e2e9b and built from it. **Not deployed.** All five faults are fixed, and so is the wording.
+
+Two approved wording changes to `about.md`, on Compare and on Alex Freeman's page, were committed after this build by another session. The build doesn't have them, and the deploy's new build will. The dev server below shows them.
+
+**To try it on a phone** on the same Wi-Fi, run this, then open `http://<the Mac's address>:5182/dashboard/`:
+
+```sh
+cd web/dashboard && npx vite --port 5182 --strictPort --host
+```
+
+**What changed**
+
+1. **"Break down" buttons** scroll away with the rest, in Compare and in Trend, and still stay put when the view moves sideways.
+2. **"Save the chart" menu** is whole at every size checked, in One panel, both Compare panels and Trend.
+3. **Measurements table,** and the one below it, fit without scrolling sideways, at 320 pixels too. The text is at its full size, and every figure and heading is still there. Both tables carry labels that keep them tables for screen readers.
+4. **Phones under 700 pixels long, held sideways,** show one side bar. `PhoneView.tsx` needed no change.
+5. **The staffing table** no longer runs under the side bar at 320 pixels.
+6. **Wording:** "click a bar" with a chart, "click a row" with a table, and the line in About.
+
+The code is in `index.css`, `Chart.tsx`, `Metrics.tsx`, `Panel.tsx` and `about.md`.
+
+**Points marked †, for Henrik to judge on the phone**
+
+| Point | As built |
+|---|---|
+| Where the "Save the chart" menu opens | Next to its button, moved sideways as far as needed to stay inside the panel |
+| Measurements | Each measure's name on its own line. Below it, A, B, and "A less B" with "Change" under it |
+| List, on a phone under 700 pixels long held sideways | As wide as the screen. From 700 pixels it's still 340, beside the results |
+
+**Choices of mine, beyond the Brief**
+
+- The menu opens above its button, as before, but below it where the top bar would cover it.
+- The menu closes when the phone is turned, because its place no longer fits.
+- In Trend, the menu opens over the notes below it. They covered it at first.
+
+**A question for Henrik: some charts still cut off an amount at the right edge on narrow phones.** 1.2.0 does the same. The names, the amounts and the shortest bar don't all fit. Mending it means changing how the chart is drawn, so I left it. The table shows every amount in full.
+
+| Phone's width | What is cut, in the views tried |
+|---|---|
+| 320 | Up to 12 pixels in One panel and 21 in Compare, such as the end of "$9,511.4M". A negative amount can also touch its name, as in "Offsets −$156.1M" |
+| 360 | 1 pixel in One panel, 5 to 6 in Compare |
+| 844, sideways | 2 pixels of a number on the axis, in one view |
+| 390, 430, 568, 585 and 740 | Nothing |
+
+**The three drags that didn't move the view** aren't a fault in the dashboard. At 568 × 320 and 390 × 844, a sideways drag on the list, the chart or the top bar's grip moves the view, in 1.2.0 and in 1.2.1. Only the blue side bars don't respond, because they move the page up and down only. The two drags near the list's right edge probably started on its side bar. I couldn't make the drag on the grip fail, so its cause isn't known.
+
+**Checks,** in headless Chromium, with GoatCounter intercepted and nothing else allowed out. Except where noted, they are of the build from 46e2e9b.
+
+- **Layout:** 3,237 checks, at the ten sizes and in 17 views, with long names and staffing measures. 1.2.0 fails 1,074 of them, and all five faults are among those. 1.2.1 fails none. These checks don't cover the cut amounts above, which I measured separately.
+- **Use:** 142 checks at four sizes, all pass. They cover sliding to the results and to panel B, the arrows, both buttons, a tap on a bar and on a row, turning the phone, and closing the menu.
+- **Figures:** the same as in 1.2.0, and on phones the same as at 1,400 pixels. The downloaded tables are the same apart from their address and date.
+- **Larger screens:** 22 pairs of screenshots at 1,400 × 900 and 820 × 1,180, with the wording and date masked. 21 are identical. In the other, 34 pixels differed faintly. Taken again eight times with each version, all 16 were identical, so it's noise.
+- **From a phone:** the saved PNG and SVG charts are the same, leaving out the drawing's internal numbering. The PDFs have the same text and number of pages. Six of 33 pictures of the printed page differ, by 3 to 2,913 pixels out of millions. 1.2.0 compared with itself does this too. I looked at one pair, and saw no difference.
+- **Visits:** one request, with nothing that the reader selected.
+- **Type check and build** pass, with no console errors.
+- **Pictures looked at,** from a test build with one style rule fewer: One panel, Compare and Trend at 320, 390, 568 and 844, at the top and scrolled down. The rule keeps "A less B" and "Change" together under a long heading. I checked it by itself at 320 and 390.
+
+The first run of the use checks on the final build had 6 failures out of 142, all on the "Select" and "Results" buttons. The check had read the position before the slide began, because the computer was busy. It now waits, and passed twice under a similar load, with slides arriving in under half a second.
+
+**Not checked:** a real phone, an iPhone, Safari or Firefox. A browser too old for the shared columns (`subgrid`) gets three equal ones, which I didn't try. A screen reader itself wasn't tried either, only what the browser hands to it.
+
+**What a skill should learn**
+
+- Run a layout check on the version with the known faults first. If it doesn't fail there, it can't be trusted.
+- When a check fails, find the cause before changing the code or running it again. Here most failures were the check's own.
+- Compare the old version with itself before calling a small difference in a picture a change.
 
 ## Review
 

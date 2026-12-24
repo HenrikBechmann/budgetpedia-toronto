@@ -1,0 +1,83 @@
+---
+title: Five small layout faults on phones
+status: queued
+written: 2026-12-24
+written_at: 4a91aac
+depends_on: none
+---
+
+# cbrief-054: Five small layout faults on phones
+
+## Brief
+
+**Goal:** on a phone, nothing in the dashboard is cut off, covered or half hidden, and one scroll area moves everything. Computers and tablets keep the layout they have now.
+
+**Why:** the review of [cbrief-053](cbrief-053-phone-view.md) passed the phone view, and found five small layout faults in it. They are live in version 1.2.0. The review gives the measurements and how to see each one.
+
+**Approval:** Henrik decided on 2026-12-24 to fix all five in the next dashboard change. The review tried a fix for item 1. The ways to fix the others are proposals from the code, and haven't been tried. Points marked † are choices made while writing this brief. List them in the Report, so that Henrik can judge them on their phone.
+
+**Inputs:** the Review section of `sessions/cbrief-053-phone-view.md`, and in `web/dashboard/src/`: `index.css` (the phone view is at the end), `Chart.tsx` (`Save the chart`), `Metrics.tsx`, `Staff.tsx`, `PhoneView.tsx`, `App.tsx`. Line numbers below are those of 4a91aac.
+
+### The five faults
+
+1. **In Compare, the "Break down" buttons stay pinned, half hidden under the top bar.** They should scroll away with the rest, and still stay put when the view moves sideways. The rule at `index.css:346` makes them sticky, and they keep `top: 0` from line 256. Adding `top: auto` for `.rhead` there worked in the review. The same rule covers Trend, so check its "Break down" buttons too.
+
+2. **The "Save the chart" menu is cut off at the left in One panel,** at 320, 393 and 430 pixels wide. It always opens to the left of its button (`index.css:203`). Opening it always to the right would put it under the side bar at 360. So place it when it opens†: next to its button, and moved sideways as far as needed to stay inside the panel. It must be whole at every width, in One panel, both Compare panels and Trend.
+
+3. **In Compare, the measurements table scrolls sideways inside itself** on phones up to about 390 pixels wide. Make it fit instead†:
+   - Each measure's name goes on a line of its own, across the table.
+   - Below it, three columns: A, B, and "A less B" with "Change" under it.
+   - Do the same for the table below it, "By …, largest differences first".
+   - Keep the text at its full size, and every figure and heading that's there now. Screen readers must still read both as tables, with their headings.
+
+   If it can't fit at 320 pixels, say so in the Report. Don't shrink the text.
+
+4. **Phones under 700 pixels long, held sideways, show two side bars.** The list stops at 448 pixels, so its own bar shows beside the main one. Below 700 pixels, make the list as wide as the screen†, so that its bar covers the main one, as it does upright. From 700 pixels, nothing changes: the list is 340 pixels wide, beside the results. The code that works out where the view is, in `PhoneView.tsx`, measures the page, so it should follow. Check it. Correct any comment that gives the old width.
+
+5. **At 320 pixels wide, the staffing table in One panel runs under the side bar.** It has a least width of 20rem (`index.css:284`). Drop that on phones.
+
+**One more thing to look into.** At 568 × 320, in Trend as a chart, three sideways drags didn't move the view in a check that was stopped before anyone looked into it. Two started near the list's right edge, and one on the top bar's grip. The finished review found no such fault, so the check itself may be wrong. Find out which. If it's a fault, fix it if the fix is small. If not, describe it in the Report.
+
+**Version:** 1.2.1, in `package.json` and `package-lock.json`.
+
+**Checks**
+
+Write them so that they would have caught the five faults. Run them on the 1.2.0 build first, and confirm that they fail there.
+
+- **Sizes:** 320 × 568, 360 × 740, 390 × 844, 393 × 852, 430 × 932 and 585 × 800 upright; 568 × 320, 667 × 375, 740 × 360 and 844 × 390 sideways. All with touch.
+- **Views:** One panel, Compare and Trend, with Amounts and Staffing, as a table and as a chart. Look at the pictures too, at the top and scrolled down, because the checks of cbrief-053 passed while these faults were there.
+- **At every size and view:**
+  - with the view scrolled down, nothing shows half hidden under the top bar;
+  - nothing scrolls sideways inside the results, apart from the scroll area itself (tables inside the dialogs still may);
+  - nothing runs under the side bar, and exactly one side bar shows;
+  - the "Save the chart" menu is whole when open, and both choices work.
+- **Long names and large figures:** check the measurements with a long program name on each side, and with staffing measures.
+- **What worked still works:** names slide to the right results, including Compare's panel B; arrows don't move the view; turning the phone keeps the selection and the place; text is at its full size; the page itself doesn't scroll.
+- **Figures:** the same address shows the same figures as at 1,400 pixels, and the measurements table has the same figures as in 1.2.0. The downloaded tables don't change.
+- **No change on larger screens:** at 1,400 × 900 and 820 × 1,180, screenshots before and after are the same apart from the version and date.
+- **Save as PDF and "Save the chart",** from a phone, match the last build's.
+- **The page still sends one visit request,** with nothing that the reader selected.
+- The type check and the build pass, with no console errors.
+
+**Slot:** Workboxes has priority on this machine. Ask its planner before any build or browser run, and check `ps` just before starting. Block goatcounter.com in any browser that opens the live site.
+
+**Out of scope:**
+- A true phone layout, with the list and the results as separate screens.
+- Notes that show only when a mouse hovers. cbrief-053's Report lists them.
+- The front page, apart from its "Last updated" line at the deploy, and any change to figures, `output/` or `mappings/`.
+
+**Done when:** the checks pass, the work is committed and the dashboard is built. Then Henrik tries it on their phone, and a fresh session reviews it. If an iPhone is within reach, try Safari there too: nobody has yet. To reach the build from a phone on the same Wi-Fi, run this, then open `http://<the Mac's address>:5182/dashboard/`:
+
+```sh
+cd web/dashboard && npx vite --port 5182 --strictPort --host
+```
+
+Deploy only when Henrik says so, after changing the front page's "Last updated" line, committing it and building again. A second deploy on the same day needs a number beside the date.
+
+## Report
+
+_(added by the session that runs it)_
+
+## Review
+
+_(added by a fresh session)_

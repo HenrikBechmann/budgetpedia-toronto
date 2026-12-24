@@ -68,7 +68,7 @@ Work in full precision, and round only for display. With a filter, the same step
 - **"How this compares with Revenues and Expenses":** the small table in the mock-up, for every selection. It starts from the figure that the Revenues or Expenses measure shows, and adds up to the total here. It answers the first question that a careful reader will ask.
 - **Dollars or percent:** dollars first, percent of each bar as a choice.
 - **Small parts:** under half a pixel, not drawn, but in the table. A part has its figure on it only if it fits. Pointing at it, or reaching it by keyboard, shows its name, amount and percent.
-- **On a phone (360 pixels):** as in the mock-up's two phone frames, inside the layout of cbrief-053 and cbrief-054. The page mustn't scroll sideways.
+- **On a phone (360 pixels):** as in the mock-up's two phone frames, inside the layout of cbrief-053 and cbrief-054. The page mustn't scroll sideways. In the new charts, no amount may be cut off at the right edge at 320 or 360 pixels, as some are in the charts that exist (found by cbrief-054).
 
 **Colours** (checked in pbrief-017 for colour-blind and normal vision). The same money has the same colour on both bars. Some fills are pale, so the table is always shown with the chart.
 

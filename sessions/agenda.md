@@ -14,7 +14,9 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **December 24: [cbrief-053](cbrief-053-phone-view.md)** (the dashboard on a phone, and the two small fixes approved on December 23) is live as version 1.2.0. A fresh session reviewed it (c28c673): it passes, with five small layout faults on phones.
 
-**Next: run [cbrief-054](cbrief-054-phone-faults.md)** ("run the next cbrief"). It fixes those five faults, as Henrik decided on December 24, and the words "click a row" above a chart. Then Henrik tries it on a phone, a fresh session reviews it, and it's deployed when Henrik says.
+**[cbrief-054](cbrief-054-phone-faults.md) is done** (46e2e9b, version 1.2.1, not deployed): the five faults, and "click a bar" above a chart. Next, in this order: Henrik tries it on a phone, a fresh session reviews it, it's built again and deployed when Henrik says (with "(2)" beside the front page's date if that's still December 24), and then cbrief-055 starts.
+
+**Waiting for Henrik:** the three points to judge on the phone, listed in cbrief-054's Report; and whether cbrief-055 should also mend the amounts cut off at the right edge of existing charts on narrow phones (up to 21 pixels at 320, 6 at 360). The planner suggests yes, because cbrief-055 already asks for this in its new charts.
 
 **The table of all eight years is done** ([cbrief-056](cbrief-056-all-years-one-table.md), 89d7dde). The planner checked the committed zip with its own script: every row and label equals the yearly files, every statement line matches, and the six worked answers in the guide are right.
 - **The broken link** in the zip's guide is fixed (eb4b095). The planner compared the two zips: only that link changed.
@@ -27,7 +29,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **The front page's "What's next" is gone** (Henrik, 2026-12-24: the dashboard already exists). Its sentence is now below the chart, and says that any two selections can be compared, not only two years (Henrik). In the file, not deployed.
 
-Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-055 waits only for cbrief-054, which waits for the Workboxes "clear". The wording of the three notes in [cbrief-055](cbrief-055-all-the-money-measures.md) is approved (Henrik, 2026-12-24: "ok").
+Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-055 waits only for cbrief-054's deploy. The wording of the three notes in [cbrief-055](cbrief-055-all-the-money-measures.md) is approved (Henrik, 2026-12-24: "ok").
 
 **pbrief-017 is done** (8ffaece). Its last look found that the whole City's Trend totals don't fit on a narrow phone, so cbrief-055 now covers that.
 

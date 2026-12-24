@@ -14,7 +14,11 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **December 24: [cbrief-053](cbrief-053-phone-view.md)** (the dashboard on a phone, and the two small fixes approved on December 23) is built as version 1.2.0 from f94fd33, **not deployed**. A fresh session reviewed it (c28c673): it passes, with five small layout faults on phones.
 
-**Waiting for Henrik:** whether to deploy cbrief-053 now, and fix the five faults in the next dashboard change (recommended), or to fix findings 1 and 2 first. Before the deploy: the front page's "Last updated" line, a commit, and a new build.
+**Decided December 24** (Henrik, in the review session; recorded in cbrief-053's Review): deploy cbrief-053 now, and fix the five faults in the next dashboard change. The session "Budgetpedia cbrief run" does the deploy. To see whether it's done, check the front page's date and cbrief-053's row in the queue.
+
+**Put these in the next dashboard brief:** the five findings in [cbrief-053](cbrief-053-phone-view.md)'s Review. Check them at every phone width that the Review names.
+
+**Waiting for Henrik:** nothing.
 
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.

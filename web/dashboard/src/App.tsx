@@ -7,7 +7,7 @@ import {
   baseOf, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE,
   noteHolds, otherLens, pathName, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, scaleWords, select, sharesShown, unitFor,
 } from './model'
-import { allMoneyFor, corporateAccounts, flowNotes, flowSelection, listRows, noteFor, PARTS, programSums } from './allmoney'
+import { allMoneyFor, corporateAccounts, flowNotes, flowSelection, listRows, noteFor, PART_FROM, PARTS, programSums } from './allmoney'
 import type { Side, State } from './url'
 import { fromQuery, LENS_FILTERS, linkProblems, toQuery } from './url'
 import { Outliner } from './Outliner'
@@ -389,7 +389,7 @@ export default function App() {
       groups: x.bd.level && A.bd.level === B.bd.level ? x.bd.groups.map(g => ({ ...g, amount: g.amount * x.f })) : null,
     }
     // A row for each part of the measure chosen that either side has
-    const parts = fl ? PARTS[fl].map((p, i) => ({ name: p.name, a: A.all![fl][i] * A.f, b: B.all![fl][i] * B.f, any: A.all![fl][i] >= 0.5 || B.all![fl][i] >= 0.5 })).filter(p => p.any) : undefined
+    const parts = fl ? PARTS[fl].map((p, i) => ({ name: p.name, a: A.all![fl][i] * A.f, b: B.all![fl][i] * B.f, any: A.all![fl][i] >= PART_FROM || B.all![fl][i] >= PART_FROM })).filter(p => p.any) : undefined
     // The notes on years that can't be compared simply (mappings/trend-notes.csv). A break applies when the two years
     // fall on either side of it, a period when either year falls within it (037-1)
     const [y0, y1] = [A.side.year, B.side.year].sort()

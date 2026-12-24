@@ -242,6 +242,13 @@ export const PARTS: Record<Flow, Part[]> = {
 export const SHOWN_FROM = 50000
 
 /**
+ * A part is shown from one dollar up. The City's rows are in cents, and a program's rows can be some cents away from
+ * adding up (Solid Waste Management Services in 2019: 52 cents), so less than a dollar is rounding in the City's file.
+ * The totals keep every cent.
+ */
+export const PART_FROM = 1
+
+/**
  * The lines under a part: listed only where two or more are $50,000 or over and they add up to the part. A part that
  * holds something else too, such as the remainder in "Taxes and general revenue", has no lines.
  */
@@ -311,7 +318,7 @@ export function listRows<K extends Kid>(c: Common, d: YearData, kids: K[]): { ro
   const rows = kids.map(kid => {
     const a = allMoneyFor(c, d, kid.codes, false)
     const from = [...a.from], to = [...a.to]
-    const own = mixed && isCorporate(kid) && to[TO.gen] >= 0.5
+    const own = mixed && isCorporate(kid) && to[TO.gen] >= PART_FROM
     if (own) {
       let left = to[TO.gen]
       for (const i of [FROM.tax, FROM.gov, FROM.own, FROM.res, FROM.oth]) {
@@ -322,7 +329,7 @@ export function listRows<K extends Kid>(c: Common, d: YearData, kids: K[]): { ro
       to[TO.gen] = 0
     }
     return { kid, a, from, to, total: add(from), ownUse: own }
-  }).filter(r => r.total >= 0.5).sort((x, y) => y.total - x.total)
+  }).filter(r => r.total >= PART_FROM).sort((x, y) => y.total - x.total)
   return { rows, passedOn, ownUse }
 }
 

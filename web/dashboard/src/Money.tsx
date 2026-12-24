@@ -5,7 +5,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { BookNet } from './data'
 import type { AllMoney, Flow, Kid, ListRow, Part } from './allmoney'
-import { comparison, PARTS, subLines, TO } from './allmoney'
+import { comparison, PART_FROM, PARTS, subLines, TO } from './allmoney'
 import type { Citation, Step } from './model'
 import { cents, display, FLOW_NAMES, money, pct } from './model'
 import { FONT, textWidth } from './Chart'
@@ -44,7 +44,7 @@ const NOTHING = "There is nothing to show: the selection's costs and the amounts
  */
 export function remainderWords(a: AllMoney, book: BookNet | undefined): string[] {
   const out: string[] = []
-  if (a.scope !== 'city' && a.remainder >= 0.5) {
+  if (a.scope !== 'city' && a.remainder >= PART_FROM) {
     const one = a.scope === 'program' ? book : undefined
     out.push('Taxes and general revenue is what a program needs once its other money is counted. ' + (
       one === 'matches' ? "We work it out, and it matches the program's net budget in the City's budget book."
@@ -52,7 +52,7 @@ export function remainderWords(a: AllMoney, book: BookNet | undefined): string[]
           : one === 'subsidy together' ? "We work it out. In 2022 this program alone doesn't match the City's budget book. The Housing Secretariat and Shelter together do, once the subsidy to Toronto Community Housing, which the book lists on a line of its own, is added."
             : 'We work it out.'))
   }
-  if (a.scope !== 'city' && a.to[TO.gen] >= 0.5) out.push('To general revenue is what a program has left once everything that it uses is counted. We work it out.')
+  if (a.scope !== 'city' && a.to[TO.gen] >= PART_FROM) out.push('To general revenue is what a program has left once everything that it uses is counted. We work it out.')
   out.push(POOL)
   return out
 }
@@ -86,7 +86,7 @@ export interface Piece { name: string; fill: string; dark: boolean; value: numbe
 
 /** The parts of a bar that have something in them, scaled. */
 export const segsOf = (parts: Part[], v: number[], f: number): Piece[] =>
-  parts.map((x, i) => ({ name: x.name, fill: x.fill, dark: x.dark, value: v[i] * f, raw: v[i] })).filter(s => s.raw >= 0.5)
+  parts.map((x, i) => ({ name: x.name, fill: x.fill, dark: x.dark, value: v[i] * f, raw: v[i] })).filter(s => s.raw >= PART_FROM)
 
 interface StackProps {
   segs: Piece[]
@@ -258,7 +258,7 @@ export function MoneyPanel(p: Props) {
       {caption && <caption>{FLOW_NAMES[k]}</caption>}
       <thead><tr><th>Part</th><th className="n">Amount</th><th className="n">Share</th></tr></thead>
       <tbody>
-        {PARTS[k].map((x, i) => a[k][i] >= 0.5 && [
+        {PARTS[k].map((x, i) => a[k][i] >= PART_FROM && [
           <tr key={x.name}><th><span className="msw" style={{ background: x.fill }} />{x.name}</th><td className="n">{m(a[k][i] * f)}</td><td className="n soft">{share(a[k][i] / a.total)}</td></tr>,
           ...subLines(a, k, i).map(([n, v]) => <tr key={`${x.name}|${n}`} className="in"><th>{n}</th><td className="n">{m(v * f)}</td><td /></tr>),
         ])}
@@ -283,7 +283,7 @@ export function MoneyPanel(p: Props) {
   const parts = PARTS[flow]
   const lrows = (list?.rows ?? []).map(r => ({ r, v: r[flow].map(x => x * f), t: r.total * f, name: r.kid.name + (r.ownUse ? ' (own use)' : '') }))
   const lmax = p.listTo ?? Math.max(0, ...lrows.map(x => x.t))
-  const cols = parts.map((_, i) => i).filter(i => a[flow][i] >= 0.5 || lrows.some(x => x.r[flow][i] >= 0.5))
+  const cols = parts.map((_, i) => i).filter(i => a[flow][i] >= PART_FROM || lrows.some(x => x.r[flow][i] >= PART_FROM))
   const sums = cols.map(i => lrows.reduce((x, r) => x + r.v[i], 0)), listTotal = lrows.reduce((x, r) => x + r.t, 0)
   const between = cols.map((i, j) => a[flow][i] * f - sums[j]), bt = total - listTotal
   const showBetween = !percent && Math.abs(bt / (f || 1)) > 50000
@@ -307,7 +307,7 @@ export function MoneyPanel(p: Props) {
     for (const k of FLOWS) {
       out.push('', q(`${FLOW_NAMES[k]}: ${flowLine(k, city)}`), 'part,line,amount,share')
       PARTS[k].forEach((x, i) => {
-        if (a[k][i] < 0.5) return
+        if (a[k][i] < PART_FROM) return
         out.push([q(x.name), '', cents(a[k][i] * f), (a[k][i] / a.total).toFixed(6)].join(','))
         for (const [n, v] of subLines(a, k, i)) out.push([q(x.name), q(n), cents(v * f), ''].join(','))
       })
@@ -357,7 +357,7 @@ export function MoneyPanel(p: Props) {
             {p.notes.map(n => <li key={n.text}>{n.mark ? '* ' : ''}{n.ours ? 'Our placement. ' : ''}{n.text}</li>)}
           </ul>
         )}
-        {a.total < 0.5 ? <p className="reason">{NOTHING}</p> : (
+        {a.total < PART_FROM ? <p className="reason">{NOTHING}</p> : (
           <>
             {PHONE
               ? FLOWS.map(k => <div key={k}>{bar(k)}{table(k, false)}</div>)

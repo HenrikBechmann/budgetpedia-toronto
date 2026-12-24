@@ -6,7 +6,7 @@ import { filtered, loadYear } from './data'
 import type { View } from 'vega'
 import type { Citation, Lens, Measure, Scale, Series } from './model'
 import type { Flow } from './allmoney'
-import { flowNotes, flowTrend, noteFor, PARTS } from './allmoney'
+import { flowNotes, flowTrend, noteFor, PART_FROM, PARTS } from './allmoney'
 import { BarsSeg, Columns, filteredWords, flowLine, Legend, WORKED_OUT } from './Money'
 import {
   FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, NET_NOTE, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, inputsTrend, isTypeLens, listWords,
@@ -517,7 +517,7 @@ function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fi
   const all = PARTS[flow]
   const vals = t.all.map(a => (a ? a[flow] : null))
   // The parts that some year has
-  const shown = all.map((_, i) => i).filter(i => vals.some(v => v && v[i] >= 0.5)), parts = shown.map(i => all[i])
+  const shown = all.map((_, i) => i).filter(i => vals.some(v => v && v[i] >= PART_FROM)), parts = shown.map(i => all[i])
   const rows: Series[] = shown.map(i => ({ name: all[i].name, values: vals.map((v, j) => (v ? v[i] * factors[j] : null)) }))
   const sum: Series = { name: 'Total', values: t.all.map((a, j) => (a ? a.total * factors[j] : null)) }
   const unit = unitFor(Math.max(0, ...sum.values.map(v => v ?? 0)))

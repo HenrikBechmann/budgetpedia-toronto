@@ -164,3 +164,45 @@ Checks 1 to 7 and 9 were run on the finished zip twice: by the script, and by a 
 - Whether an outside reader finds the guide clear.
 
 ## Review
+
+**Result: passes. Every figure in the table is right.** One sentence in the guide promises more than the zip gives, and should be fixed before the front page sends readers there. Reviewed 2026-12-24 by a fresh session (Claude Opus 5.6), on the committed zip (sha256 `1c2f4216…`), which is also the copy that GitHub serves.
+
+**What I checked**
+
+I used my own scripts for everything except the last two items. They don't use the project's code.
+
+- **Against the City's workbooks.** I read the eight workbooks directly, without `working/`. All 151,346 published rows are there, with the same row numbers and labels, and amounts the same to the cent. The only rows left out are 3,689 from 2021, with 0 in every column.
+- **Against the yearly files.** 151,417 rows in the same order, and no difference in the 22 kept columns.
+- **Totals.** Each year adds up to between −$0.41 and $0.13. Every line of all eight statements matches to the cent, with none left over. The 71 added rows are 6, 9, 6 and then 10 a year. From 2022 on, they fill the gaps in Toronto Water, Solid Waste and the Parking Authority exactly.
+- **Codes, names and keys.** No blanks, one name for each code, and no two rows with the same key. Every `rule_id` and `group_rule_id` is in its year's file.
+- **The guide.** Its answers for the common figures come out the same in SQLite, following its steps. I also worked out the counts, the debt example, the Fire Services figures and the inflation and per-resident examples again. All are right. The copy in the zip differs from the one in `docs/` only in its links.
+- **Links.** All open, except the two Statistics Canada pages that refuse automated requests.
+- **Prices and population.** 2019 to 2025 match Statistics Canada's own tables. The two 2026 estimates are marked.
+- **LibreOffice,** with UTF-8 chosen: all rows and 32 columns, no cell different, and the dashes right.
+- **The rest of `output/`** hasn't changed since the Brief was written.
+- **The script.** A rebuild gives the same bytes. I put eight faults of my own in one copy of the zip: two rows swapped, two changes that cancel out, a repeated row number, a wrong code with its own correct name, a wrong statement line, a changed population, a changed note, and a changed guide. It caught all eight.
+
+**Findings, by importance**
+
+1. **The guide says that the 23 notes "say where we know of a change that affects a comparison". They don't cover most of the services that moved between programs.** `mappings/program-scope-changes.csv` lists 13 approved moves, and the notes describe only two of them (Environment & Energy and Facilities Management, both in 2020). The guide doesn't mention the file. It matters most because the guide tells readers to follow a program by its code:
+   - **2022:** Housing Secretariat's expenses go from $42.4 million to $644.2 million, and Toronto Shelter and Support Services' from $1,176.1 million to $670.3 million. Most of that is Social Housing System Management, which moved from one to the other ($520.3 million in 2021, $556.4 million in 2022).
+   - **2026:** Urban Forestry (about $82 million) moved from Parks and Recreation to Environment, Climate and Forestry, which goes from $23.3 million to $109.0 million.
+
+   The dashboard has these moves in its Organization lens, so only the zip lacks them. The Brief didn't ask for them either. **Suggested fix:** correct the sentence, link to the file, and say that a service which moved keeps its `service_code` under a new `program_code`. Adding the list to the zip as a fifth file would be better still.
+2. **`README.md` says "No separate session has reviewed it yet"** about the table. That is now out of date.
+3. **Two statement lines need a few words in the guide,** `Offsets` and `Internal charges`. `Offsets` is easy to confuse with `is_offset`: only 1,273 of the 5,278 rows marked `yes` are on that line. The rest are on the line they lower.
+4. **Stray spaces aren't mentioned.** One activity, "Financial and employment benefits administration", ends in an invisible non-breaking space in 2019 to 2023 (847 rows), as in the City's files. Someone who types the name to filter by it finds nothing. One sentence would do.
+5. **For people using code,** the table starts with the UTF-8 mark, which the yearly files don't have. Python's plain `utf-8` setting then reads the first column's name as `\ufeffyear`, not `year`. Suggest `utf-8-sig` in step 1. SQLite had no trouble.
+6. **"One steady name, which is the latest one" isn't quite right.** 19 names are tidied versions of the City's latest label, such as "Computers" for "Computes". Say "based on the latest one".
+
+Findings 1 and 3 to 6 are changes to the guide, so they need one rebuild of the zip. cbrief-055 has to rebuild it anyway, but finding 1 shouldn't wait for that if the front page goes out first.
+
+**Not checked**
+
+- Excel, Google Sheets, and the window a person sees when opening the file in LibreOffice.
+- Whether the approved codes and mappings are good choices. I took them as approved.
+- The figures inside the 23 notes, which are the dashboard's, approved earlier.
+
+**Question for Henrik**
+
+- **How should finding 1 be fixed?** I recommend correcting the sentence and adding the list of moves to the zip, before the front page is deployed.

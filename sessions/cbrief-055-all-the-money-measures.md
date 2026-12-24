@@ -1,6 +1,6 @@
 ---
 title: Two new measures on the dashboard, "Where all the money comes from" and "Where all the money goes"
-status: running
+status: done
 written: 2026-12-24
 written_at: f9d354d
 depends_on: pbrief-017 (Henrik's approval recorded in its Approval section) and cbrief-054 (done; it changes the same files)
@@ -162,13 +162,172 @@ The notes that exist show under the new measures wherever their lines or codes a
 
 ## Report
 
-- **Model and usage:**
-- **Built:**
-- **Check results:**
-- **What the brief got wrong:**
-- **Left out, and why:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+Done 2026-12-24 (Claude Fable 5.2). Version 1.3.0, committed as d383c30 and built from it. **Not deployed.** The ten checks pass, and their numbers are below.
+
+Two things in the Brief had no check of their own, and I found them only by reading it line by line at the end. The sentence for a total under the Programs filter (part 1) was missing, and is now in (6ec419c). Printing (part 3) hadn't been tried, and works. While checking the first, I found a part of 52 cents that showed as a line of $1. A part now shows from one dollar up (d383c30).
+
+**Model and usage:** Claude Fable 5.2, in one session that started at 12:45 EST on 2026-12-24. No reading was taken at the start. Henrik's readings, which the planner passed on: 7% of the weekly limit and 10% of the Fable limit that morning, 12% and 17% at about 13:12, and 19% and 32% at 16:42, near the end. They cover all of Henrik's sessions, Workboxes included, so the rise isn't this brief's alone.
+
+**To try it.** The built copy is in `web/public/dashboard/`. From the project root, run this, then open `http://localhost:5182/dashboard/`. On a phone on the same Wi-Fi, use the Mac's address in place of `localhost`. Then choose "Where all the money comes from" or "Where all the money goes" in the Measure list.
+
+```sh
+python3 -m http.server 5182 --directory web/public
+```
+
+**Before a deploy.** `web/public/dashboard/` now holds 1.3.0, so `firebase deploy` from `web/` would publish it. The build takes its date from the front page's "Last updated" line, which I didn't touch: "December 24, 2026 (2)". For a deploy on the same day, change it to "(3)" first, commit, and build again.
+
+**Built**
+
+| Commit | What it holds |
+|---|---|
+| 4678ba8 | Part 1. The arithmetic, in a new `web/dashboard/src/allmoney.ts`. A new mapping file, `mappings/program-book-net.csv`. The checks, in `ai-scripts/check_all_money.mjs`, and `ai-scripts/book_net_budgets.py`, which reads the net budgets from the budget books. `scripts/export_dashboard.py` gives the dashboard the list of corporate accounts and the budget book results |
+| 77dc204 | Part 5. Three notes on years and the `measures` column in `mappings/trend-notes.csv`. One row out of `mappings/program-scope-changes.csv` |
+| 87c1691 | Parts 2 to 4. The two measures in the dashboard: a new `Money.tsx`, and changes to `App.tsx`, `Panel.tsx`, `Metrics.tsx`, `Trend.tsx`, `Chart.tsx`, `Dialogs.tsx`, `model.ts`, `url.ts`, `data.ts`, `staffing.ts`, `index.css` and `about.md` |
+| c875991, eb21dce | The table of all eight years: its guide, `scripts/export_all_years.py`, and the zip, rebuilt once (3,333,227 to 3,333,741 bytes) |
+| 6a88a54 | The charts that exist, on narrow phones, and the measurements table at 320 pixels |
+| ef78d44 | Version 1.3.0, in `package.json` and `package-lock.json` |
+| 3d3a26a, aff0f56 | The new reason for S043, as Henrik approved it, and its date in the dashboard's data |
+| 6ec419c | The sentence for a total under the Programs filter |
+| d383c30 | A part shows from one dollar up. The build is from this commit |
+| 6e1c7a0 | `ai-scripts/check_all_money.mjs` also lists what is left out for being under a dollar. It changes nothing in the dashboard |
+
+Three commits among them are the planner's. f344179 has two sentences in CLAUDE.md and the record of Henrik's approval in the agenda. 11923b7 adds `CHANGELOG.md`, which the planner writes, and 88d7de2 records Henrik's approval of it.
+
+**What a reader sees**
+
+1. **Two more measures** in the Measure list, after the four that exist. For a program: both bars, "comes from" first, each with a table of its parts, amounts and shares, and the indented lines. Below them is "How this compares with Revenues and Expenses", for every selection.
+2. **A group or the whole City** also has the list of what's in it, with one stacked bar each, and a table that adds up to the group. Clicking a name goes down to it. The corporate accounts show only their own use there, with the note.
+3. **Compare** puts A and B on one scale, and its measurements table has a row for each part. **Trend** shows one selection as stacked columns by year, with a table.
+4. **Where the measures aren't available** (a service or an activity, By inputs, By functions), the matching ordinary measure shows, with the reason above the figures. The title, the downloads and "Cite" name the measure that's really shown.
+5. **With the Programs filter on,** the top of the list is the programs that the filter leaves in. Its panel, its Trend and its downloaded table say: "This total is for the tax-supported programs only, not the whole City. It counts money that moves between them and the City's other programs. The whole City's total leaves that out, because it stays inside the City."
+6. **Under Net cost:** the approved sentence about transfers, in the panel, Compare, Trend and About. No figure changed.
+7. **The three notes on years.** The two breaks show under every measure. The COVID-19 note shows only under "Where all the money comes from".
+8. **The charts that exist, on a narrow phone:** when a chart is under 380 pixels wide, each name goes above its bar, so that nothing is cut off. Larger screens, "Save the chart" and Save as PDF keep the chart they had.
+9. **The measurements table** fits at 320 pixels.
+10. **A link with a measure that the dashboard doesn't know** says so, and shows Expenses.
+11. **About** has a new section, "The two measures of all the money", and the sentence under Net cost.
+
+**For people who read our files from GitHub**
+
+- `mappings/trend-notes.csv` has a new last column, `measures`. Empty means every measure, and `from` means only "Where all the money comes from". No other column changed. It has three new rows, which makes 26 notes.
+- In the zip, `2019-2026.notes-on-years.csv` has the same column, after `source` and before `produced_on`. The planner agreed to this.
+- `mappings/program-scope-changes.csv` has one row fewer, which leaves 12 moves.
+- `mappings/program-book-net.csv` is new. It holds no amounts.
+- In `mappings/service-functions.budgetpedia.csv`, row S043 has a new reason, source and status. Its group didn't change.
+- The dashboard's `common.json` has two new keys, `corporate_accounts` and `book_net`.
+
+**The reason for S043.** The Brief asked for a proposal. Henrik approved one through the planner on 2026-12-24 ("yes, both approved"; the record is in `sessions/agenda.md`, commit f344179), so it's in: "The service of the same name under P12 (S028) is in this group in the 2021 model. This is a single row of $0.04 under P19 in 2026, not a move." Its source cites `working/2026.operating-budget.csv` in place of the list of moves.
+
+**Check results.** Checks 1 to 6 are one script, `node ai-scripts/check_all_money.mjs`, which can be run again. It passes on d383c30. The browser checks ran in headless Chromium, with GoatCounter blocked and nothing else requested from outside this Mac. All of them ran again on the build from d383c30, except the pictures and the four extra phone sizes in check 9, which say so.
+
+1. **Every row is used once.** 151,417 rows in the eight years, each in exactly one part: 19,434 in 2019 (54 programs), 17,788 in 2020 (58), 17,133 in 2021 (59), 19,724 in 2022 (59), 20,137 in 2023 (59), 18,595 in 2024 (59), 20,562 in 2025 (60) and 18,044 in 2026 (60). For every program and year, the count and the dollars equal the program's rows in `output/{year}.normalized-budget.csv`.
+2. **The two bars are equal.** 3,388 selections in the eight years: 1,658 with no filter, 1,586 tax-supported and 144 rate-supported. The largest difference between the two bars is $0.000001. No part is negative.
+3. **The remainders** of all programs add up to zero in each year, to within a dollar. All 468 program-years equal the CSV in `notes/`, to the cent.
+4. **The budget books.** Of the 468 program-years, 419 are within $50,000 of the net budget in that year's book. The largest difference among them is $685.
+   - 410 are beside the program's own name. 9 are beside another name, which `mappings/program-book-net.csv` gives: "Environment & Energy" in 2022 (P19); in 2025 "City Manager's Office (Excluding FIFA)" (P10), "Parks, Forestry & Recreation" (P39), "Integrity Commissioner's Office" (P25), "Policy, Planning, Finance & Administration" (P40), "Social Development, Finance & Administration" (P43), "Office of the Chief Information Security Officer" (P35) and "Fire Services" (P21); and "City Manager Services (Excluding FIFA)" in 2026 (P10).
+   - 24 differ by more than $50,000. Four differ by the subsidy to Toronto Community Housing, which the book lists on a line of its own: Shelter, Support and Housing Administration (P42) by $243.4M in 2019 (PDF p. 158), $251.0M in 2020 (p. 101) and $251.0M in 2021 (p. 100), and the Housing Secretariat (P02) by $272.8M in 2023 (p. 98). Two match only as a pair: in 2022 the Housing Secretariat is $404.7M over and Shelter $129.4M under, and together they are within $232 of the subsidy of $275.3M (p. 98). The other 18 are Solid Waste (P44), the Parking Authority (P51) and Toronto Water (P58) in 2021 to 2026. There the book gives what each puts aside for capital or pays as a dividend, and our remainder is zero or close to it. In 2026, for example, the book has −$1,111.7M for Toronto Water (p. 263), −$6.2M for Solid Waste and −$61.1M for the Parking Authority.
+   - 25 can't be compared. Non-Program Taxation Tax Levy (P32) isn't in any book by that name (8). The three programs above are listed without a figure in 2019 and 2020 (6). The Toronto Atmospheric Fund (P47) isn't listed, or has no figure, in 2020 to 2026 (7). Transit Expansion (P60) has no figure in 2021, and CreateTO (P15) has none in 2024 to 2026 (3).
+   - So the words "it matches the program's net budget in the City's budget book" show for 419 program-years, the Toronto Community Housing sentence for 4, and a sentence of its own for the 2022 pair, which Henrik approved. Everything else says only "We work it out." The mapping file records these 425.
+5. **The parts** equal the mock-up's: 21,090 figures, in 570 of its 571 selections and years. The other is CreateTO in 2025, where the costs add up to zero and the bar is empty. The mock-up's $1.4M there comes from a rounding error.
+6. **The comparison table.** 3,352 selections, under By program and both By org units groupings. Each table starts from the figure that the Revenues or Expenses measure shows, and adds up to its bar. The largest difference is $0.000086. 54 have refunds of $5,000 or more, 54 have costs below zero shown as money coming in, and 3 take money from other City programs off the costs. In 544 lists with 3,256 bars, the two bars of every row are equal and no part is negative.
+7. **Nothing else moved.** Against a copy of 1.2.1, served beside the build (d383c30):
+   - **What the pages say.** 65 links to the four measures that exist and to the staffing measures. For each of the four: One for the whole City, Shelter, Toronto Water, Non-Program Expenditures, a group, By functions and the whole City by program; Compare, 2026 with 2021, and Trend for the first three (52 links). The other 13 have a filter, 2026 dollars per 100,000 people, By inputs, 2019, the staffing measures or no measure named. For each link I compared the outliner, every panel's words, the notes at the foot, every "Download the table", the downloaded rows and the citation: 595 items, with the build's date and commit taken out. 552 are identical, and 36 links are identical in every item. Of the 127 downloads (55.9 million characters), 118 are identical. The 43 items that differ have only added lines: the sentence under net cost (9 One panels; 15 Trend panels, downloads and citations; 4 measurements panels in Compare and their 4 downloads), the new note on shelter funding (15 places) and the new note on court fines (7 places). No figure differs.
+   - **The charts' drawings.** 11 views at five sizes, which is 150 charts, each compared character for character. At 1280 × 900 and 820 × 1180 it's the chart on the screen. At 320 × 568, 390 × 844 and 844 × 390 it's the copy that printing and "Save the chart" use. 50 of the 55 are identical. The other 5 are the trend of net cost at each size, which has the new sentence under its title.
+   - **Compare's measurements table** at 1280, 1024, 820 and 700 pixels wide: 170 cells in three views at each width, and no cell's box differs.
+8. **Links.** 38 round trips: open an address, copy the link, open the copy and compare the two pages. 36 are the same, with no page errors, and the other two are explained below. This ran on the build from d383c30.
+   - **18 new addresses** open what they name. The whole City is $18,621.8M under both measures; Shelter $784.7M; Toronto Water in 2021 $1,391.6M; City operations $10,799.9M; the corporate accounts $9,151.2M; the rate-supported programs $2,221.2M; Compare, 2026 and 2021, $18,621.8M and $13,487.8M. A Compare link that doesn't name B opens the same selection a year earlier.
+   - **5 views made by clicking.** Four give links that reopen them. In the fifth, my test's click on a program in the Agencies list timed out, which is the first of the two. The keyboard check does the same steps (Agencies, Large agencies $5,315.5M, Toronto Public Library $296.1M), and its link reopens the same page.
+   - **15 addresses that the two measures can't show as asked.** 14 are By inputs, By functions (ours and the City's), a service, a step below a program, three in Compare (B is a service, A is a step below a program, both under By functions), four in Trend (By functions, By inputs, a service, a breakdown by inputs), the staffing measures, and "Show: Chart" with a breakdown. Each opens the ordinary measure, with its reason, and the copied link is for what's really shown. The other names "Corporate accounts" under the rate-supported filter, which leaves them out. The page shows the filter's total, and the copied link is rightly the total's own, so it isn't the address that was opened. That is the second of the two (see "Left out").
+   - **4 unknown measures** (`flows`, `sankey`, `all`, `FROM`) each say "This link asks for a measure that the dashboard doesn't have, so it shows expenses."
+   - **The old links** are the 65 of check 7. They open what they did in 1.2.1.
+9. **By eye, the keyboard and the right edge.**
+   - **Pictures.** I looked at Shelter, Toronto Water, Toronto Building, Non-Program Expenditures, the corporate accounts, City operations, the whole City and the whole City in 2021, each at 1280 pixels and on a phone 360 wide, and at the Trend at 360 and 320, where the totals read "12.5B" to "18.6B". Nothing was cut off or overlapping. These were of the build from aff0f56. Three pictures of the sentence under a filter were of 6ec419c. The two commits since change only that sentence and the parts under a dollar, so I didn't take them again.
+   - **The keyboard,** on the build from d383c30, with no page errors. Tab reaches each bar, which gets a 3-pixel outline, and its label for a screen reader lists every part with its amount and share. The arrow keys move from part to part and show each one's words, without scrolling the page. Escape hides the words and the focus stays. A name in the list takes the focus, and Enter selects it. The Measure list takes typing. In Trend the eight columns take the focus in turn, and in Compare so do panel B's bars.
+   - **The right edge,** in 9 views of the charts that exist, at 320 × 568, 360 × 740, 390 × 844 and 844 × 390: 52 charts with text. In 1.2.1, 29 are at fault (13 at 320, 10 at 360, 6 at 390, none at 844). The most that is cut off is 21 pixels, the worst overlap of two texts is 33.9 pixels, and 707 names are shortened with "…". In the build from d383c30, none is at fault, the least gap between two texts is 5.6 pixels, and 61 names are shortened, all at 844. At four more sizes (430 × 932, 568 × 320, 667 × 375, 740 × 360), measured on the build from aff0f56: 1.2.1 has 4 charts at fault, by 1.3 to 5.5 pixels, and 374 names shortened; the build has none at fault and 118 shortened.
+   - **The measurements table** doesn't scroll sideways at 320, 360 or 390 pixels, in six views with 10 tables (d383c30). In 1.2.1 it scrolled by 1 pixel at 320 in two of them.
+10. **The scripts and the build pass.** `scripts/check_organization.py`: 62 codes, 469 name-years and 469 placements, all matching `working/`. `scripts/export_dashboard.py`: 26 notes on years (21 breaks, 5 periods). `scripts/export_all_years.py --check`: 151,417 rows, 26 notes, 12 moves, every check passes. `npm run build`: the type check passes and the build is from a clean tree at d383c30. The linter gives 26 warnings and no errors.
+
+Three more, which the Brief doesn't number:
+
+- **The colours.** I ran the `dataviz` skill's checker on both bars' fills. Every pair passes for colour-blind and normal vision. Four fills have less than 3:1 contrast with white (`#f2a600`, `#c49ef0`, `#f47230`, `#00b894`), which is why the table is always shown. The grey for "Refunds of taxes and fees" (`#8a96a1`) fails the checker's test for a colour that is too grey to count as a hue. It's the Brief's colour, and it is meant as a neutral.
+- **Printing** (Save as PDF), in seven views: the whole City, Shelter, Compare, Trend and net cost at desktop width, and the whole City and Trend from a phone. The bars keep their fills, no control or pointer words are printed, the heading names the measure, and the citation is there with "Taxes and general revenue is Budgetpedia's calculation." The page's title is the selection's name, as for the other measures. I looked at eight of the pages as pictures.
+- **The sentence under a filter,** in 14 views. It shows for the filter's top level in One panel, both Compare panels, Trend and the downloaded table, at desktop width, 360 and 320 pixels. It doesn't show for a program or a group under a filter, for another measure, or with no filter. The figures bear it out: in 2026 the tax-supported programs' total is $16,572.3M and the rate-supported programs' is $2,221.2M, which together is $171.8M more than the whole City's $18,621.8M. In 2021 it's $108.9M more, and in 2019 $148.4M.
+
+**What the brief got wrong**
+
+- **"The category `Development charges`"** in part 1's table is our adjusted category (`adj_category`), not the City's category name.
+- **Step 5** only gives the mock-up's figures when it's applied to each kind of cost in turn, after first testing whether the costs are below zero in total.
+- **The three rate-supported programs don't match the budget book** in 2021 to 2026 (check 4), though pbrief-017 says that they do in 2026. They get "We work it out." alone.
+- **"Because charges and taxes don't all cancel"** (part 1). In the three years I looked at, the taxes do cancel under either filter. What doesn't is the charges and the dividend between the two sets of programs. So the sentence speaks of money that moves between programs.
+- **The corporate accounts' note.** Its $6,917.7M holds under By org units, where the four accounts are one group. Under By program each account has a bar of its own, and together they pass on $8,104.5M, because one account also uses money that another collects. That view needed other words (see the decisions).
+- **The mock-up's comparison table** has one balancing line. It also covers costs below zero, and it's negative for the whole City in 2021. Here it's split into lines that each have a name.
+- **About has no list of changes,** so there's no line for 1.3.0.
+- **The Facilities Management exception** was also in `scripts/export_all_years.py` and in a phrase of the guide, beyond the two places that the Brief names.
+- **Check 7** expects no difference but the line under net cost. The two new notes on years also show under the four measures that exist, as part 5 intends, and the date of the groupings changed.
+- **The phone faults.** `index.css:364` had moved to about line 436. A `column-gap` of 4 pixels alone left the table 4 pixels too wide, and didn't help a long word such as "Administration". In 1.2.1 the table scrolled by 1 pixel, not 2. The axis number that loses pixels sideways didn't show in my views at 844 pixels. It showed at 667 × 375.
+
+**Left out, and why**
+
+- **"Save the chart"** for the new bars. They are drawn by the page itself, not by the charting library, so there is no picture to save. Save as PDF prints them, and "Download the table" has every figure.
+- **The front page.** It was out of scope, and it doesn't mention the new measures.
+- **CLAUDE.md.** The planner made the change (f344179).
+- **The notice for a selection that a filter leaves out.** A link that names "Corporate accounts" under the rate-supported filter opens the filter's total, and says "so this shows the whole City". The words are from 1.2.1, and apply to every measure, so I left them.
+- **Where the keyboard's focus goes after Enter on a name in the list.** It returns to the top of the page, because the list is drawn again. The table that exists does the same in 1.2.1, so I left it.
+
+**Decisions still needed from Henrik**
+
+1. **The sentence under the Programs filter** (item 5 of "What a reader sees") is my wording, and so is About's: "With the Programs filter on, the total is for the programs that it leaves in. It counts money that moves between them and the City's other programs, so the totals for Tax-supported and Rate-supported add up to more than the whole City's." I recommend approving them, or giving me other words.
+2. **The corporate accounts' note under By program.** The Brief's words fit By org units. Under By program it says: "The City collects its taxes in the corporate accounts. A bar marked “(own use)” shows only what that account uses itself. The other $8,104.5M is in the bars of the programs that use it." I recommend keeping it.
+3. **Which COVID-19 note three corporate accounts show.** The note that exists follows the rows on the line "Expected COVID-19 support", so it shows for the whole City, the corporate accounts as a group, and Non-Program Revenues, which has those rows. The other three accounts, selected alone, show the new note, like any program. I recommend leaving it.
+4. **The grey** for "Refunds of taxes and fees". I recommend keeping the Brief's colour.
+5. **To judge on a phone:**
+   - names above the bars in the charts that exist, when the chart is under 380 pixels wide. A bar then takes about 42 pixels of height, against 24;
+   - sideways, those charts keep their usual layout, and long names are still shortened with "…";
+   - the Trend's totals, shortened to "18.6B" and the like, with the line "The totals above the columns are rounded to fit. The table has the exact figures.";
+   - in Compare, panel A has an empty space below it when panel B is longer;
+   - printed from a phone, the new measures keep the phone's layout, which takes 8 pages for the whole City against 6 from a computer.
+6. **When to deploy,** after the review.
+
+**Choices of mine, beyond the Brief**
+
+- **Where the arithmetic is.** In a new file, `allmoney.ts`, not in `model.ts`. The rule is kept: the components add nothing up.
+- **The corporate accounts** come from the group "Corporate accounts" in `mappings/program-organization.csv`, through the export. There's no new mapping file for them.
+- **The control is named "Bars",** with "Dollars" and "Percent of each bar". "Show" and "Break down" are greyed out, each with its reason.
+- **Reasons and messages.** For By functions: "This measure covers whole programs, and the groups under “By functions” hold services." For Compare: "Both A and B have to be whole programs or groups of them." For an unknown measure: "This link asks for a measure that the dashboard doesn't have, so it shows expenses."
+- **The comparison table's lines,** such as "Refunds, shown here as money going out" and "Costs below zero, shown here as money coming in".
+- **Other words:** "To general revenue is what a program has left once everything that it uses is counted. We work it out."; and "There is nothing to show: the selection's costs and the amounts taken off them add up to zero."
+- **The pool sentence** shows for every selection, even a program that uses no taxes, because the Brief says "Always".
+- **Notes on years** show in Compare and Trend, as for the other measures.
+- **"Less money that moves between them"** shows only in dollars, and only above $50,000.
+- **A part shows from one dollar up** (d383c30). The City's 2019 rows for Solid Waste Management Services (P44) add up to 52 cents more revenue than expense, so its remainder is −$0.52. Before this, that was a line "To general revenue" of $1 in its "goes" table for 2019, with the sentence on that part, and a row of "$0.0M" in its Trend and in the rate-supported programs' Trend. A part showed from 50 cents up. What the rule changes is all in 2019:
+  - Solid Waste Management Services, with or without a filter: "To general revenue" of $0.52, in a bar of $362,373,819.07.
+  - Under the rate-supported filter, the three selections that hold it: "To general revenue" of $0.51. They are City operations and the area below it ("Infrastructure and Development Services", or "Infrastructure Services" in the 2026 grouping), both $1,671,025,910.33, and the filter's total, $1,838,163,508.11.
+  - Under the tax-supported filter, the total has a remainder of $0.51. It had the sentence "Taxes and general revenue is what a program needs once its other money is counted." for that year alone. No part of its bars changes.
+
+  The rule only decides what is shown. No total, part or remainder is changed, and the output of checks 1 to 6 is the same as before it, character for character. `node ai-scripts/check_all_money.mjs` now ends with a list of what is left out: in check 2's 3,388 selections, 23,501 parts are shown and 109 of half a cent or more are not. The largest is $0.52, and no bar loses more than that. The 11 parts and one remainder above are the only ones of 50 cents or more. A selection is counted once for each grouping that has it, which is how these make 11. No row of a list has a total between 50 cents and a dollar.
+- **The share-of-City row** in the measurements table has this note: "Money that moves between programs is in each program's bar, but not in the whole City's. So the programs' shares add up to more than 100%."
+- **In the measurements table,** a part too small for the table's unit is shown in dollars.
+- **The Trend** has its Break down as "By part", with By inputs greyed out. Its table shows "$0.0M" where a part has nothing in a year. Its line of words ends with "Taxes and general revenue is Budgetpedia's calculation.", so the download and the citation carry it.
+- **The list on the left** shows Revenues or Expenses beside each name under the new measures.
+- **The keyboard.** Each bar is one stop for the Tab key. The arrow keys move from part to part, and Escape puts the words away.
+- **On a phone,** the indented lines, the comparison table and the list's table are all kept.
+- **In the charts that exist, on a narrow phone:** names and amounts can be tapped, text has a white edge where it crosses a bar, the amount of a bar below zero sits to the right of the zero line, and an axis number near either end is set against its tick so that it stays whole.
+- **In the measurements table at 320 pixels:** gaps of 4 pixels with 4 more after the last column, and long words break at a syllable.
+- **The guide to the all-years table** has a sentence on the `measures` column.
+
+**Not checked:** a real phone, an iPhone, Safari or Firefox. A screen reader itself wasn't tried, only what the browser hands to one: the bars' labels, the tables, and the words that are announced when the arrow keys move. Everything was in headless Chromium.
+
+**What the skill should learn**
+
+- **Before writing a Report, read the Brief line by line against the build.** A requirement that no numbered check names is the easy one to miss. Here it was a sentence in part 1 and a row of a table in part 3.
+- **A claim that a figure "matches the City's" needs a test of every case, with the names checked, and a mapping file that records where it holds.** Then the page says it only there. A check of the larger amounts on the right pages wasn't enough.
+- **A grouping that the arithmetic uses comes from a mapping file, through the export.** The list of corporate accounts was already there as a group of the Organization lens.
+- **Run a layout check first on the version that has the fault.** If it doesn't find the fault there, it can't show that the fault is gone.
+- **When a scripted check fails, find out why before changing the code.** Every failure in the link and keyboard tests here was the test's own.
+- **To show that nothing else moved, set aside what must differ first** (the address, the dates, the drawing's internal numbers), then list every remaining difference line by line.
+- **In a browser test, wait after a click or a key before measuring.**
+- **Rebuild the all-years zip once,** when the notes are final.
+- **Test the smallest amounts in the data, not only the largest.** A few cents that the City's rows are out by become a line of their own unless the page has a floor for what it shows.
 
 ## Review
 

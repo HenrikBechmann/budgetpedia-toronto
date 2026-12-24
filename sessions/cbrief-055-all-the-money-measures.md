@@ -16,7 +16,7 @@ depends_on: pbrief-017 (Henrik's approval recorded in its Approval section) and 
 
 **Don't start until** both of these are true:
 1. cbrief-054 is done and committed. It changes `Chart.tsx`, `Metrics.tsx`, `Panel.tsx`, `about.md`, `index.css` and the package files.
-2. pbrief-017's Approval section records Henrik's decisions, and the wording of the three notes in part 5 is approved there. If only the notes are missing, build the rest and add them as `proposed`: the export leaves those out and lists them as waiting.
+2. pbrief-017's Approval section records Henrik's decisions on the design.
 
 **Inputs:**
 - [pbrief-017](pbrief-017-who-pays-measure.md), Report: the design, its reasons, the edge cases and the eight-year checks. Where this brief and that Report differ, stop and ask the planner.
@@ -24,7 +24,7 @@ depends_on: pbrief-017 (Henrik's approval recorded in its Approval section) and 
 - `notes/2026-12-24-taxes-and-general-revenue-by-program.csv`: the remainder for every program and year, in dollars. A negative amount means that the program pays in.
 - `web/dashboard/src/`, `scripts/export_dashboard.py`, `mappings/trend-notes.csv`, and the `dataviz` skill, for the charts.
 
-**Approval:** Henrik, 2026-12-24: "yes to all five recommendations and the two trend notes" (pbrief-017, questions 1, 3, 4, 5 and 6), and "'all' helps" (question 2, the names). "Taxes and general revenue": "that's more accurate". The wording of the notes in part 5 still needs Henrik's OK. pbrief-017's Approval section is the record.
+**Approval:** Henrik, 2026-12-24: "yes to all five recommendations and the two trend notes" (pbrief-017, questions 1, 3, 4, 5 and 6), and "'all' helps" (question 2, the names). "Taxes and general revenue": "that's more accurate". pbrief-017's Approval section is the record of these. In the planner session, also 2026-12-24, Henrik approved the exact wording of the three notes in part 5 ("ok"), and the line about net cost in part 4 ("yes, add the net cost line"). Net cost stays: "I don't want to remove net cost if that loses anything".
 
 ### 1. The arithmetic (`model.ts`)
 
@@ -105,12 +105,13 @@ Work in full precision, and round only for display. With a filter, the same step
 - With the remainder: "Taxes and general revenue is what a program needs once its other money is counted. We work it out, and it matches the program's net budget in the City's budget book." The second sentence is only for a single program, and only where check 4 shows that it's true.
 - For the program that holds the Toronto Community Housing subsidy in 2019 to 2023, instead: "We work it out. The City's budget book lists the subsidy to Toronto Community Housing on a line of its own, and we count it here."
 - Always: "Most taxes go into one pool, so this doesn't say that a given tax pays for a given program."
+- **Under "Net cost", wherever that measure is shown** (panel, Compare and Trend), and in About's entry on it: "This leaves out transfers, such as money from reserves, so it can differ from the net budget in the City's budget book." For example, Shelter's net cost for 2026 is $504.9M here, and its net budget in the book is $235.2M. Its figures don't change.
 - **About (`about.md`):** a short section on the two measures, in the same plain words: what each counts, how they differ from Revenues and Expenses, where "Taxes and general revenue" comes from, and why they stop at whole programs.
 - Say "approved budget", never "spending". No wording may say that a given tax dollar pays for a given program.
 
 ### 5. The notes on years (`mappings/trend-notes.csv`)
 
-Add one column at the end, `measures`: empty means every measure, as now, and `from` means only that one. Others read this file from GitHub, so change no other column, and say in the Report that it was added. Add three rows. **The wording is for Henrik to approve, and pbrief-017 has the record.**
+Add one column at the end, `measures`: empty means every measure, as now, and `from` means only that one. Others read this file from GitHub, so change no other column, and say in the Report that it was added. Add three rows. Henrik approved the wording on 2026-12-24, so use it exactly, with the status "approved (Henrik, 2026-12-24; cbrief-055)".
 
 1. `shelter-federal-support-2025`, break, 2024-2025, codes `P31|P42|S111`
    - Text: "In 2024 the detailed budget shows only $11.2 million of federal support in Toronto Shelter and Support Services. Another $250.3 million is in the City's corporate accounts, labelled only Other Recoveries. We think that it is federal money for sheltering refugee claimants. In 2025 the shelter division's own budget has $311.2 million of federal support. So its revenues rise, and its net cost falls, by more than the change in its funding."
@@ -140,7 +141,7 @@ The notes that exist show under the new measures wherever their lines or codes a
 4. **The budget books.** For every program and year, compare the remainder with the net budget in that year's own book, beside the same program's name. pbrief-017 found every remainder of $1M or more in 2019 to 2025 on the right pages, but didn't check the names, or eight to eleven smaller amounts a year. List every difference over $50,000. The wording in part 4 depends on this.
 5. **The parts** equal the mock-up's figures for every 2026 program and group, in every year that it has.
 6. **The comparison table** starts from the figure that the dashboard shows for Revenues and Expenses, and adds up to the total, for every selection.
-7. **Nothing else moved.** Record the four existing measures' totals, tables and downloads for a set of links before and after. They're identical.
+7. **Nothing else moved.** Record the four existing measures' totals, tables and downloads for a set of links before and after. They're identical, apart from the new line under net cost.
 8. **Links:** every new address opens what it was made from, including Compare and Trend. Every kind of unavailable selection shows its reason, and names the measure really shown. An unknown measure shows its message.
 9. **By eye,** at desktop width and at 360 pixels: Shelter, Toronto Water, Toronto Building, Non-Program Expenditures, the corporate accounts, a group, the whole City, and the whole City in 2021. Try the keyboard as well.
 10. `check_organization.py`, the export and the build pass.

@@ -91,7 +91,9 @@ If an iPhone is within reach, try Safari there too. If not, say in the Report th
 
 ## Report
 
-Done 2026-12-24 (Claude Opus 5.6). Version 1.2.0, committed as f94fd33 and built from it. **Not deployed.** Henrik tries it on a phone first, then a fresh session reviews it.
+Done 2026-12-24 (Claude Opus 5.6). Version 1.2.0, committed as f94fd33. The checks below are of the build from that commit.
+
+**Deployed 2026-12-24,** about 04:11, after Henrik tried it on a phone and a fresh session reviewed it: "Last updated December 24, 2026", built from commit 84d01d2. Only that line of the front page changed after the review. The 41 checks of its use passed again on that build. All 19 live files match the local ones. The live dashboard opens without errors at a computer's size and at a phone's, checked with GoatCounter blocked. The review's five small faults on phones are still there, for the next dashboard change.
 
 **To try it on a phone** on the same Wi-Fi, run this, then open `http://<the Mac's address>:5182/dashboard/`:
 

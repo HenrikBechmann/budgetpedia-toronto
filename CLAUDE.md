@@ -55,6 +55,12 @@ Skills start from Henrik's own method. When Henrik corrects a result, add the ge
 - **Statement base:** the figures a statement starts from. Here it is "City of Toronto budgets", on every line of `output/{year}.statement.csv`. A later skill may use audited statements instead.
 - **Contribution from current** (also capital from current, CFC): money that Council directs from the operating surplus to capital costs. It's an internal transfer.
 - **The circle around the City:** count the money that crosses it. Money moved inside it is a transfer. Debt principal does cross it, but it repays borrowing, so it isn't an expense.
+- **Other terms** (Henrik, 2026-12-24; the full list is in `notes/2026-12-18-terminology-draft.md`):
+  - A **row** is in the City's file, and a **line** is in our statement. A **category** is the City's heading, and a **group** is ours.
+  - An **offset** is an amount taken off a related cost or revenue, so the surplus doesn't change. An **internal transfer** is money that stays with the City, such as reserves and capital. Debt principal is listed with the transfers too, for the reason above.
+  - An **added row** is one we add. The files mark it `journal`.
+  - A year is **restated**, and the result is the normalized statement. Say **budget book**, not "book tables".
+  - In public, say "adds up to the City's figures" and "adds up to zero". Keep "reconciles" and "balances" for our own notes.
 
 ## Notes for outside readers
 

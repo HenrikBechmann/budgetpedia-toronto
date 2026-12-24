@@ -16,7 +16,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Next: run [cbrief-054](cbrief-054-phone-faults.md)** ("run the next cbrief"). It fixes those five faults, as Henrik decided on December 24, and the words "click a row" above a chart. Then Henrik tries it on a phone, a fresh session reviews it, and it's deployed when Henrik says.
 
-**Waiting for Henrik:** nothing now. Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-055 waits only for cbrief-054, which waits for the Workboxes "clear". The wording of the three notes in [cbrief-055](cbrief-055-all-the-money-measures.md) is approved (Henrik, 2026-12-24: "ok").
+**Waiting for Henrik:** the front page's wording for the table of all eight years, in [cbrief-056](cbrief-056-all-years-one-table.md). It doesn't hold up the brief. Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-055 waits only for cbrief-054, which waits for the Workboxes "clear". The wording of the three notes in [cbrief-055](cbrief-055-all-the-money-measures.md) is approved (Henrik, 2026-12-24: "ok").
 
 **Net cost stays in the Measure menu** (Henrik, 2026-12-24: "I don't want to remove net cost if that loses anything"). It would: it's the only balance for services, activities and functions, the only one that can be charted for several programs, and the whole City's gives the operating surplus. cbrief-055 adds a line saying that it leaves out transfers. An idea for later: "Taxes and general revenue" as a measure of its own, one figure for each program.
 
@@ -33,7 +33,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - It shows that the page copies our figures correctly. It says nothing about whether our restatement is right.
 
 **After that:**
-- Activity matching, small multiples, and the combined table of all eight years.
+- Activity matching and small multiples.
 - The TTC's split between its two programs: use the budget book's Wheel-Trans total instead of the split by pay? Decide it when 2027 is prepared (cbrief-050, question 2).
 - The `prepare-staff-positions` skill has been tested on 2020 only. Its first real use will be 2027.
 
@@ -47,7 +47,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 ## Still open from earlier days
 
-**The combined table of all eight years** (Henrik, 2026-12-22). The dashboard shows the figures, but people working in their own tools need every row of every year in one file. The front page promises it as "Next". Settle the terms first (question 4, below).
+**The combined table of all eight years** (Henrik, 2026-12-22). The dashboard shows the figures, but people working in their own tools need every row of every year in one file. The front page promises it as "Next". The terms are settled, and [cbrief-056](cbrief-056-all-years-one-table.md) is written from the eight agreed points (Henrik, 2026-12-24). It can run now, beside cbrief-055.
 
 **Matching activities across years** (agreed, Henrik, 2026-12-22, for after the deploy). Programs, services, categories and sub-categories are matched by code. Commitment items won't be.
 - There are 306 to 337 activities a year and 709 different names over the eight years, of which 96 are in all eight.
@@ -89,7 +89,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 ## Scope for now
 
-Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget goes in, and a statement that reconciles to it by category comes out. Widen it in steps later. Henrik agreed that three things wait: the full budgets of organizations such as TCHC, the note 21 reconciliation, and the view by function. The book tables are used only as a check.
+Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget goes in, and a statement that reconciles to it by category comes out. Widen it in steps later. Henrik agreed that three things wait: the full budgets of organizations such as TCHC, the note 21 reconciliation, and the view by function. The budget book is used only as a check.
 
 ## Questions for Henrik
 
@@ -117,7 +117,7 @@ Detailed budgets -> statements (Henrik, 2026-12-18). Each year's detailed budget
    - It's in the skill (step 6) and in the rules in [README.md](README.md).
    - Always fix wrong labels, quotes and row counts, whatever their size (agreed, Henrik, 2026-12-20).
 
-4. **Terms.** To be settled before the combined table of all years (Henrik, 2026-12-20). Henrik wants these agreed soon, and has agreed "detailed budget" and "operating surplus" (2026-12-18). The rest of Claude's draft is in [the terminology note](../notes/2026-12-18-terminology-draft.md). Henrik also wants the statement to reconcile to the City's detailed budget by category, and that budget treated as the authority for the City's view. It does for 2026, in all 15 categories. The table is published as `output/2026.by-category.csv` (cbrief-005).
+4. **Terms: settled** (Henrik, 2026-12-24: "yes, I agree with all eight"). They're in `CLAUDE.md` and [the terminology note](../notes/2026-12-18-terminology-draft.md).
 
 5. **Where the circle around the City goes: Toronto Community Housing (TCHC).** Henrik raised it (2026-12-18), recalling that the spreadsheets show only the City's grant. The files support that, in $ millions:
    - TCHC's full 2026 budget is 672.1: 329.9 from its own revenues and 342.2 from the City (book PDF p. 151).

@@ -34,6 +34,11 @@ Henrik approved both fixes (2026-12-24). cbrief-055 also mends the amounts cut o
 
 Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-055 can start. The wording of the three notes in [cbrief-055](cbrief-055-all-the-money-measures.md) is approved (Henrik, 2026-12-24: "ok").
 
+**Two approvals for cbrief-055, which is running** (Henrik, 2026-12-24: "yes, approve the mapping file and the 2022 wording"). Its check 4 compared the remainder with the budget books for all 468 program-years.
+- **A new mapping file, `mappings/program-book-net.csv`:** one row for each program code and range of years where the remainder matches the book, or differs only by the Toronto Community Housing subsidy. Each row has the book's label, the result, a note and the source, and no amounts. The script makes the rows and tests every one against the budget books. A program-year without a row gets no claim on the dashboard.
+- **Words for 2022, for both the Housing Secretariat and Shelter,** in place of the subsidy sentence: "We work it out. In 2022 this program alone doesn't match the City's budget book. The Housing Secretariat and Shelter together do, once the subsidy to Toronto Community Housing, which the book lists on a line of its own, is added." The subsidy sentence stays for Shelter in 2019 to 2021 and the Housing Secretariat in 2023.
+- **An idea for later:** copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
+
 **pbrief-017 is done** (8ffaece). Its last look found that the whole City's Trend totals don't fit on a narrow phone, so cbrief-055 now covers that.
 
 **Net cost stays in the Measure menu** (Henrik, 2026-12-24: "I don't want to remove net cost if that loses anything"). It would: it's the only balance for services, activities and functions, the only one that can be charted for several programs, and the whole City's gives the operating surplus. cbrief-055 adds a line saying that it leaves out transfers. An idea for later: "Taxes and general revenue" as a measure of its own, one figure for each program.

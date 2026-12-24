@@ -40,6 +40,9 @@ Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-
 - **Also approved** (Henrik, 2026-12-24: "yes, both approved"): two sentences in `CLAUDE.md` about `program-book-net.csv` and the `measures` column of `trend-notes.csv` (done), and a new reason for S043 in `mappings/service-functions.budgetpedia.csv`: "The service of the same name under P12 (S028) is in this group in the 2021 model. This is a single row of $0.04 under P19 in 2026, not a move." Its source cites `working/2026.operating-budget.csv` in place of `mappings/program-scope-changes.csv`. The cbrief-055 session makes that change.
 - **An idea for later:** copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
 
+**The changelog is approved and committed** (11923b7). Henrik suggested a `CHANGELOG.md`, asked for a draft ("yes, draft the changelog"), and approved it at about 16:55 on 2026-12-24: "yes, all approved". The question was: "Do you approve the changelog, the two README links and the new CLAUDE.md rule, to be committed now and pushed to the public GitHub repository together with cbrief-055's work?"
+- **The planner writes it.** Still to add for cbrief-055: its files and columns once they're pushed, and dashboard 1.3.0 once it's deployed.
+
 **pbrief-017 is done** (8ffaece). Its last look found that the whole City's Trend totals don't fit on a narrow phone, so cbrief-055 now covers that.
 
 **Net cost stays in the Measure menu** (Henrik, 2026-12-24: "I don't want to remove net cost if that loses anything"). It would: it's the only balance for services, activities and functions, the only one that can be charted for several programs, and the whole City's gives the operating surplus. cbrief-055 adds a line saying that it leaves out transfers. An idea for later: "Taxes and general revenue" as a measure of its own, one figure for each program.

@@ -2,7 +2,7 @@
 
 Budgetpedia Toronto is building a consistent, traceable dataset of the City of Toronto's approved operating budgets, so that journalists, advocates and residents can compare them from year to year.
 
-**Status:** early. The City's spreadsheets have been exported to one CSV per year, and all eight budgets, 2019 to 2026, have been restated. Separate AI sessions have reviewed all eight, and the formatted spreadsheets for all eight. No separate person has reviewed any of them. The [dashboard](https://budgetpedia.ca/dashboard/) follows programs, services and categories across the years. There is no single table of all eight years yet.
+**Status:** early. The City's spreadsheets have been exported to one CSV per year, and all eight budgets, 2019 to 2026, have been restated. Separate AI sessions have reviewed all eight, and the formatted spreadsheets for all eight. No separate person has reviewed any of them. The [dashboard](https://budgetpedia.ca/dashboard/) follows programs, services and categories across the years. [One table](output/2019-2026.normalized-budget.zip) has every row of all eight years, to download. No separate session has reviewed it yet.
 
 **Start here:** [Toronto's 2026 operating budget, restated](docs/2026-budget-restated.md) explains what was changed, the evidence and the weak points. There are pages like it for [2025](docs/2025-budget-restated.md), [2024](docs/2024-budget-restated.md), [2023](docs/2023-budget-restated.md), [2022](docs/2022-budget-restated.md), [2021](docs/2021-budget-restated.md), [2020](docs/2020-budget-restated.md) and [2019](docs/2019-budget-restated.md).
 
@@ -17,6 +17,8 @@ Budgetpedia Toronto is building a consistent, traceable dataset of the City of T
 - 2020, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1YBaRmVmataoIaWhtlu6DYJFaYFCBOh0rs-q-4vxOpBo/edit) or [.ods file](https://drive.google.com/file/d/16soi6yUvHOQ4e3cC28VkCc4SJ1YT5U1a/view)
 - 2019, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit) or [.ods file](https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view)
 
+**All eight years in one table,** for your own tools: [download the zip](output/2019-2026.normalized-budget.zip), and read [its guide](docs/2019-2026-all-years-table.md). It has every row from 2019 to 2026, codes and names that stay the same from year to year, Toronto's prices and population, and notes on years that can't be compared.
+
 ## Why this is needed
 
 The City publishes a detailed operating budget spreadsheet each year, with roughly 17,000 to 20,000 lines. The spreadsheets share a layout, but they can't simply be stacked together:
@@ -27,7 +29,7 @@ The City publishes a detailed operating budget spreadsheet each year, with rough
 
 ## Plan
 
-1. **Dataset:** combine the 2019–2026 spreadsheets into one table, with every row traceable to its source file.
+1. **Dataset:** combine the 2019–2026 spreadsheets into one table, with every row traceable to its source file. This is done.
 2. **Dashboard:** let people explore the data by program, category and year.
 3. **Later:** integrate with the Workboxes project.
 
@@ -42,8 +44,8 @@ The proposed approach is to leave the City's original figures untouched and reco
 | `data/MANIFEST.sha256` | Checksums for all source files |
 | `working/` | One CSV per year, with rows and labels exactly as published and the source row number added |
 | `mappings/` | Every approved change, with its reason and source |
-| `output/` | Restated budgets, with the City's original values alongside |
-| `docs/` | Plain-language explanations of the restated figures |
+| `output/` | Restated budgets, with the City's original values alongside: one set of files per year, and all eight years in one table (`2019-2026.normalized-budget.zip`) |
+| `docs/` | Plain-language explanations of the restated figures, and the guide to the table of all eight years |
 | `scripts/` | The scripts that create the CSVs and the restated budgets |
 | `notes/` | Project notes and background |
 | `sessions/` | Planning and coding briefs, with review notes |

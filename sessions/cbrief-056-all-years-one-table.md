@@ -1,6 +1,6 @@
 ---
 title: All eight years in one table, to download, with its guide
-status: queued
+status: done
 written: 2026-12-24
 written_at: 948243a
 depends_on: none (the eight points on terms and the table, approved by Henrik 2026-12-24, are below)
@@ -105,5 +105,54 @@ It goes under the table of yearly statements, and the sentence beginning "Next: 
 **Done when:** the zip, guide and script are committed, and all eleven checks pass on the committed zip.
 
 ## Report
+
+Run 2026-12-24 (Claude Opus 5.6). All eleven checks pass, with one condition on check 10.
+
+**What was made**
+
+- `scripts/export_all_years.py` builds the zip in memory, checks it, and writes it only if every check passes. `--check` checks the zip that's there.
+- `output/2019-2026.normalized-budget.zip` (3.33 MB): the table (151,417 rows, 32 columns, 62 MB unzipped), prices and population (8 years), the notes on years (23), and the guide.
+- `docs/2019-2026-all-years-table.md`, the guide.
+- `README.md` and `CLAUDE.md` name the new file, script and guide.
+
+**Checks**
+
+Checks 1 to 7 and 9 were run on the finished zip twice: by the script, and by a separate one that shares no code with it.
+
+| Check | Result |
+|---|---|
+| 1. Rows | The eight counts in the Brief; 151,417 in all, 71 of them `journal` |
+| 2. Kept columns | All 22 are the same as the yearly files, as text and in order |
+| 3. Zero | 0.00, 0.00, 0.00, 0.12, −0.03, −0.41, 0.13 and −0.24 dollars, 2019 to 2026 |
+| 4. The City's rows | Same labels as `working/`. Only 3,689 filler rows of 2021 are missing, holding $0. Four amounts differ, because the yearly files round them to the cent (at most $0.00003) |
+| 5. Codes and names | Every row has all four, with one name per code |
+| 6. Statement lines | Every line of all eight statements, to the cent, with none left over |
+| 7. Repeated keys | None |
+| 8. Built twice | Identical, with the zip deleted in between |
+| 9. The guide's figures | All worked out again. The script also refuses any other number in the guide. It caught two wrong totals in the first draft |
+| 10. LibreOffice | In LibreOffice 7.0.3, with UTF-8 chosen: all 151,417 rows and 32 columns, no cell different, and the dashes right (S093 and S106). **Without a character set chosen, an automated run read the file as Western European text and garbled the dashes,** although the file starts with the UTF-8 mark. The guide now tells readers to choose UTF-8. The window that a person sees when opening the file wasn't tried |
+| 11. Rest of `output/` | Nothing else changed |
+
+**Tests that the checks can fail:** eight damaged copies (a row dropped, a row repeated, a label trimmed, an amount changed, a code blanked, a second name for a code, a wrong statement line, a wrong figure in the guide). Both scripts caught all eight. Checks 8, 10 and 11 weren't tested that way.
+
+**Different from the Brief**
+
+- **199 services share 187 names,** not 200 and 188. The Brief's count includes the code for the 2021 filler rows, which aren't in the table.
+
+**Choices of mine**
+
+- The prices and the notes files have a `produced_on` of their own, following the rule for `output/`.
+- The dashboard's notes on years keep two lists of lines, `lines` and `below_lines`. The notes file joins them in one column, `statement_lines`.
+- The guide sends problems to the repository's GitHub issues (they are turned on) or to Henrik's Bluesky profile, which is already on the front page.
+- The guide says that no separate person has reviewed the figures.
+
+**When to run it again:** after any change to a yearly file, the codes, `trend-notes.csv`, the prices or population, a published revision or the guide. cbrief-055 adds three notes, so it must rerun the script, and change "23 notes" in the guide. The script stops until the guide is right.
+
+**What the skill should learn:** a guide's worked answers should be recomputed by the script that builds the data, and any number that the script doesn't know should stop the build. Figures typed by hand look right and can be wrong.
+
+**Not checked**
+
+- Excel and Google Sheets.
+- Whether an outside reader finds the guide clear.
 
 ## Review

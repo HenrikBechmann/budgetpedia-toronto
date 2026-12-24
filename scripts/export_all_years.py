@@ -42,6 +42,7 @@ from collections import Counter, defaultdict
 from datetime import date
 from decimal import ROUND_HALF_UP, Decimal as D
 from pathlib import Path
+from urllib.parse import quote, unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT / "scripts"), str(ROOT / "ai-scripts")]
@@ -137,10 +138,10 @@ def guide_text():
         if re.match(r"https?://|#|mailto:", target):
             return m[0]
         path, _, anchor = target.partition("#")
-        full = (GUIDE.parent / path).resolve()
+        full = (GUIDE.parent / unquote(path)).resolve()
         if not full.exists() and full != ZIP:
             raise SystemExit(f"{GUIDE.name}: the link {target} goes nowhere")
-        return f"]({BLOB}{full.relative_to(ROOT).as_posix()}{'#' + anchor if anchor else ''})"
+        return f"]({BLOB}{quote(full.relative_to(ROOT).as_posix())}{'#' + anchor if anchor else ''})"
     return re.sub(r"\]\(([^)\s]+)\)", absolute, GUIDE.read_text(encoding="utf-8"))
 
 
@@ -381,6 +382,10 @@ def check(data):
     prices, notes = read_csv(files[PRICES]), read_csv(files[NOTES])
     if files[GUIDE_COPY].decode("utf-8") != guide_text():
         problems.append("8: the guide in the zip isn't the one in docs/ with its links made absolute")
+    # Every link, in any form: a target in angle brackets can hold spaces
+    for target in re.findall(r"\]\(\s*(<[^>]*>|[^)]*)", files[GUIDE_COPY].decode("utf-8")):
+        if not re.match(r"https?://|#|mailto:", target.strip("<> ")):
+            problems.append(f"8: the guide in the zip has a link that works only in the repository: {target}")
     problems += [f"8: the guide: {p}" for p in check_guide(GUIDE.read_text(encoding="utf-8"), rows, prices, notes, len(files[TABLE]))]
     for name, got, make in ((PRICES, prices, price_rows), (NOTES, notes, note_rows)):
         columns, want = make()

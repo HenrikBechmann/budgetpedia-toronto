@@ -148,7 +148,7 @@ The table has each year's own dollars only. To adjust them, use `2019-2026.price
 ## Check it
 
 1. Add up `amount` for one year. The answer should be zero, within a dollar.
-2. Keep only that year's `published` rows, and compare them with the City's own file, using `source_row`. The City's files are in [data/summary by category/source](<../data/summary by category/source>).
+2. Keep only that year's `published` rows, and compare them with the City's own file, using `source_row`. The City's files are in [data/summary by category/source](../data/summary%20by%20category/source).
 3. Add up `amount` by `statement_line`, and compare it with that year's statement, such as [2026.statement.csv](../output/2026.statement.csv).
 
 [The script that builds the table](../scripts/export_all_years.py) makes these checks for every year, and more, and stops if one fails. It checks the figures in this guide too. The checks can't tell you whether one of our choices was a good one: for that, read the yearly pages.

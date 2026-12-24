@@ -146,6 +146,14 @@ Checks 1 to 7 and 9 were run on the finished zip twice: by the script, and by a 
 - The guide sends problems to the repository's GitHub issues (they are turned on) or to Henrik's Bluesky profile, which is already on the front page.
 - The guide says that no separate person has reviewed the figures.
 
+**Fixed after the first commit (2026-12-24)**
+
+- **One link in the zip's guide was broken:** the one to the City's files, which was still relative to the repository. The planner session found it. The script had skipped it because it was in angle brackets, with spaces. My test of the links had looked only at the ones that were already absolute.
+- **The script now stops** if any link in the zip's guide works only in the repository. It fails on the old zip and passes on the new one.
+- **The zip was rebuilt once.** Only that link changed in the guide. The table, the prices and the notes are identical.
+- Every link in the new guide opens, except that Statistics Canada's two table pages refuse automated requests, so those weren't confirmed. They are the same addresses as in `README.md`.
+- Henrik approved both routes for reporting problems, GitHub issues and Bluesky (2026-12-24, through the planner session).
+
 **When to run it again:** after any change to a yearly file, the codes, `trend-notes.csv`, the prices or population, a published revision or the guide. cbrief-055 adds three notes, so it must rerun the script, and change "23 notes" in the guide. The script stops until the guide is right.
 
 **What the skill should learn:** a guide's worked answers should be recomputed by the script that builds the data, and any number that the script doesn't know should stop the build. Figures typed by hand look right and can be wrong.

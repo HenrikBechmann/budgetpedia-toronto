@@ -18,6 +18,9 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Waiting for Henrik:** nothing.
 
+**Small dashboard fixes waiting, for the next dashboard brief:**
+- **"Click a row" under a chart** (Henrik, 2026-12-24, on the live 1.2.0). When One panel shows a chart, the line above it still says "By program; click a row to look inside it." A chart has bars, not rows. The bars do take clicks (`web/dashboard/src/Panel.tsx:121`). Only the words are wrong: line 88 writes the same sentence for the table and the chart. Proposed, for Henrik to approve: "click a bar to look inside it" when the chart shows. Check Compare's panels too, and the About text's "Click a row to look inside it" (`about.md:9`).
+
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.
 - The TTC's split between its two programs: use the budget book's Wheel-Trans total instead of the split by pay? Decide it when 2027 is prepared (cbrief-050, question 2).

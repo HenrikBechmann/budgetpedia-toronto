@@ -356,4 +356,76 @@ The first Report asked for six decisions. Four are settled.
 
 ## Review
 
-_(added by a fresh session)_
+**Result: passes. Nothing has to be fixed before the deploy.** The figures are right. My own recomputation from `output/` gives the dashboard's figures to the cent for 467 of the 468 programs and years. The other one differs by $0.7M (finding 1). The four measures that existed haven't moved. One count in the Report is wrong (finding 2). The other findings are small, and most are about layout. Reviewed 2026-12-24 by a fresh session (Claude Fable 5.2). No usage reading was taken.
+
+**How I worked.** I reviewed the built copy of e641563 in `web/public/dashboard/`, served on this Mac on port 5197. Its files name version 1.3.0 and commit e641563. I wrote my own scripts for headless Chromium, and blocked every request outside the page's own address, so no visit was counted, here or on the live site. All the browser work was finished by 17:58 EST, before the time that Workboxes had cleared ran out at 18:15. For the figures I wrote my own code from the Brief's table and its five steps, ran it over the rows in `output/{year}.normalized-budget.csv`, and compared the results with 851 tables downloaded from the dashboard. I read `allmoney.ts` only afterwards, to explain what differed. I haven't read the agenda's notes on Henrik's own trial on a phone.
+
+**What I checked: the figures**
+
+- **Every row is used once.** 151,417 rows in 468 programs and years, each in exactly one part of the Brief's table. The counts by year are the Report's.
+- **Programs.** For 467 of the 468, every part of both bars, both totals and both comparison tables equal the downloaded tables to the cent. The two bars are equal and no part is negative. The other is Transit Expansion in 2020 (finding 1).
+- **The remainders** of all 468 equal the CSV in `notes/` to the cent. In each year they add up to zero, to within 41 cents.
+- **Groups and lists.** 204 selections: the whole City by program and by org units, every group, area and agency, and both filters, in all eight years. Their 164 lists have 2,064 rows, 64 of them "(own use)". All agree to the cent, apart from Transit Expansion's row in 2020, findings 3 and 4, and a few amounts under a dollar that the page leaves out, as the Report says.
+- **The corporate accounts' note.** The amount passed on is right in all eight years, in both lists: from $5,738.7M in 2019 to $8,104.5M in 2026 by program, and from $4,360.4M to $6,917.7M by org units.
+- **Trend, 2026 dollars, per 100,000 people, and percent.** 140 Trend tables with 7,111 figures: every 2026 program under both measures, three groups, both filters, and the whole City in each unit. All agree but Transit Expansion's four figures for 2020. So do 32 One panels of the whole City, in 2026 dollars per 100,000 people and in percent. The price index and the population for 2019 to 2025 equal the tables in `data/summaries/`. The 2026 values are the estimates that the dashboard already discloses.
+- **Compare's measurements.** For one pair (the Toronto Transit Commission's conventional service and Toronto Employment and Social Services, 2026), the totals, the difference, the change in percent, the shares, the amounts per 100,000 people and each part's row equal my figures. I read them from the page.
+- **The budget books.** For all 419 programs and years that `mappings/program-book-net.csv` calls "matches", the page of that year's book has the program's name, or the label that the mapping gives, with a figure within $1,000 of my remainder. None of the 43 programs and years that the mapping leaves out has one. The six Toronto Community Housing cases are right, with the subsidy on the page that the Report cites: $243.4M, $251.0M, $251.0M and $272.8M, and in 2022 the two programs together within $232 of the subsidy.
+- **The three new notes on years** are in `mappings/trend-notes.csv` letter for letter as approved, and no other row changed. Their figures are right from `output/`: $1,519.0M, $1,399.1M and $932.8M of expected COVID-19 support, all in Non-Program Revenues; $11.2M and $311.2M of federal support in the shelter division in 2024 and 2025; the $250.3M row (2024, row 5218, Other Recoveries); and fines of $97.5M in 2024 and $28.2M in 2025 in Court Services, against $102.5M and $219.5M in the corporate accounts, all of it in Non-Program Revenues. The 2025 budget book has the two lines that the court note relies on: Court Services' revenue falling by $69.3M (PDF p. 106), and the penalty system (p. 111).
+- **Which notes show.** A program's "comes from" Trend shows the new COVID-19 note. The whole City, the corporate accounts as a group and Non-Program Revenues show the one that existed. No view shows both. Shelter's "goes" Trend shows neither.
+- **The note under a filter.** The two filters' totals are more than the whole City's by $101.8M to $171.8M in the eight years, which is 0.7% to 1.2%. So "a little more" holds in every year. My figures equal the Report's.
+- **The mappings and the guide.** `program-scope-changes.csv` has 12 rows, and only the Facilities Management row is gone. The reason for S043 is the approved one. The guide says 26 notes and 12 moves, and explains the `measures` column.
+- **The scripts.** `node ai-scripts/check_all_money.mjs`, `scripts/check_organization.py` and `scripts/export_all_years.py --check` pass, with the Report's numbers, and leave the tree clean.
+
+**What I checked: in the browser**
+
+- **By eye.** 16 pictures at 1280 pixels, and One, Compare and Trend on a phone at 360 and 320. The layout follows the Brief, with nothing cut off or overlapping. The amounts are the Report's, such as $18,621.8M for the whole City and $784.7M for Shelter.
+- **Measured.** 187 views at seven widths, from 320 to 1280 pixels. No page errors. On phones no text is partly hidden, and the page doesn't scroll sideways (see finding 5 for the list's table).
+- **The right edge of the charts that existed.** 56 views at the four phone sizes. The live 1.2.1 has an amount cut off, or touching its name, in 16 of them. The most that is cut off is 19 pixels. 1.3.0 has neither in any view. The measurements table doesn't scroll sideways at 320, 360, 390 or 844 pixels.
+- **Nothing else moved.** 38 links to the four measures that existed, against the live 1.2.1. All 36 downloaded tables and 5 downloads of rows are the same, apart from the address. The pages' words differ only in what was meant to change: the two new names in the Measure list, the sentence under net cost, the two new notes on years, the date of the groupings, and a soft hyphen in "Conventional".
+- **Colours.** Every part has the Brief's colour.
+- **The keyboard.** Tab reaches each bar, the left and right arrows move from part to part, Escape clears, and Enter on a name in the list selects it. In Trend the columns take the focus.
+- **Pointer and touch.** At 360 pixels, tapping each part shows its name, amount and percent inside the screen.
+- **Links.** Five views made by clicking reopen from their copied links with the same words. The 12 selections that I tried which the measures can't show each open the ordinary measure with its reason, and the title names the measure really shown: By functions in both groupings, By inputs (two), a service (two), a step below a program, two in Compare and three in Trend. A Trend link that asks for a breakdown by inputs keeps the measure, and says "By inputs: this measure has parts of its own." Three unknown measures show expenses, and say so.
+- **Citations and rows.** The citation has "Taxes and general revenue is Budgetpedia's calculation." "See the rows" lists all rows, with the sentence that taxes and general revenue has none of its own.
+- **Printing.** The whole City's PDF from a computer has 6 pages, complete and right. In seven views nothing is wider than the printed page (see finding 6).
+
+**Findings, by importance**
+
+1. **Transit Expansion in 2020 has two bars of $0.7M, though its costs add up to −37 cents.** Its rows are $5,517,401.77 of direct service costs, −$6,222,841.62 of offsets and $705,439.48 of outsourcing. The Brief's step 5 says that costs below zero in total are money coming in. Read that way, 37 cents come in, which is nothing to show. The build moves each kind of cost below zero instead, and leaves the kinds above zero as costs. So it shows $705,439.85 as "Fees and other revenue of its own", which the program doesn't have, and $705,439.48 going to outsourcing. In 2021 the same program's costs add up to exactly zero and its bars are empty, so 37 cents make the difference in its Trend. The approved mock-up has the same $0.705M, and the Report says that step 5 was fitted to the mock-up, but not what follows from it. It's the only program and year where the two readings differ. I suggest the Brief's reading: take the kinds of cost off each other first, and count only what is left below zero as money coming in.
+2. **The Report's count of where the budget book sentence shows is wrong.** It says that "it matches the program's net budget in the City's budget book" shows for 419 programs and years. On the page it shows for 382, because the sentence is only written when the remainder is a dollar or more. For 28 the program has money left over: Non-Program Revenues and Toronto Building in all eight years, Court Services from 2019 to 2024, Arena Boards of Management in 2019, 2020 and 2023, and Exhibition Place in 2019, 2020 and 2026. They say "To general revenue is what a program has left once everything that it uses is counted. We work it out.", though the amount matches the book's net figure there too. For 9 the remainder is zero, and neither sentence shows. Nothing false is on the page. But About says "the panel says so where it does", which isn't so for these 37.
+3. **An area with one program isn't netted.** Under By org units, the area "City Manager" holds one program in 2019, 2025 and 2026. The Brief's step 1 nets the charges of a group. The build shows this area as it shows the program: in 2026, $4.9M from other City programs and $74.1M to them, in a bar of $274.6M. Netted, the bar would be $269.7M. The difference is $0.2M in 2019 and $4.2M in 2025. The approved mock-up does the same, and the area's bar equals the page of its one program, so I'd leave it. The Report doesn't mention it.
+4. **The line "Less money that moves between them" can have amounts that add.** In the whole City's list by program for 2026, it has +$158.1M under provincial and federal support and +$404.0M under reserves, beside −$382.9M and −$680.3M. The table adds up. The plus amounts are support and reserves that Non-Program Revenues passes on: they are left out of its "(own use)" bar and show in the programs' bars as taxes and general revenue. A reader may wonder how a line named "Less" adds. Also, the list of "Other agencies" in 2022 adds up to 23 cents more than its group and has no such line, because the line shows only above $50,000.
+5. **The list's table scrolls sideways inside its own box.** On a phone it does so by 303 to 550 pixels at 360 wide and by 343 at 320. It also does at 768 to 1024 pixels wide under "Where all the money goes" (by 223 to 256), and in Compare at 1280 (by about 200). The page itself doesn't scroll, which is what the Brief asks, and a comment in the style sheet says that the box is meant. cbrief-054 removed the same thing from the measurements table, so it's for Henrik to judge.
+6. **Printed, the list's table under "Where all the money goes" breaks names in the middle of a word,** such as "Commis sion", "Childre n's Service s" and "Outsourcin g" in a heading. It has nine columns. Every figure is whole.
+7. **A long name in the list is shortened with "…"** on the screen and in print, as in "Office of the Chief Financial Officer and Tre…". The table below it has the name in full.
+
+**Small notes**
+
+- **Up and down arrows on a bar scroll the page,** as the browser does by default. The Report says that the arrow keys don't scroll it, which is true of left and right, the two that move along the bar.
+- **A part too small to draw can't be pointed at or reached with the arrows,** such as Shelter's $0.3M of fees. It's in the table and in the bar's label for a screen reader, as the Brief asks.
+- **A service opened with `measure=from`** is cited as Revenues, rightly, but the link with it still says `measure=from`. It opens the same view.
+- **A group's sentence says "a program":** "Taxes and general revenue is what a program needs once its other money is counted."
+- **The notice for a selection that a filter leaves out** is wrong in two ways. Toronto Water under the tax-supported filter says "which isn't in the 2026 budget, so this shows the whole City". It is in the budget, and the page shows the filter's total. The Report lists this as left alone, since the words are from 1.2.1. It should be mended in a later brief.
+- **At 768 to 900 pixels wide the page scrolls sideways** by 100 to 232 pixels. The Expenses measure does the same, so it isn't from this brief.
+- **The Brief says that its rules gave the mock-up's figures for all 571 selections.** On my reading of steps 1 and 5 they don't in findings 1 and 3. The build follows the mock-up there, not the Brief's words.
+
+**Not checked**
+
+- A real phone, an iPhone, Safari or Firefox, or a screen reader itself.
+- A clean build of e641563 against the built copy. I checked only that the copy names the version and the commit, and that its figures equal mine from `output/`.
+- In Compare, panel B's download and the download of the measurements table. My script took only panel A's.
+- By org units with the 2026 grouping applied to earlier years, in my own comparison. The brief's script covers it, and passes.
+- The linter and the type check, which need a build.
+
+**Before the deploy**
+
+- The Report's own steps stand: change the front page's "Last updated" line, commit, and build again.
+- None of the findings changes a figure by 1% of a main line, so none has to wait for a fix. Findings 1, 2 and 4 to 6 could go in the next dashboard brief.
+- Rule 8 says to fix wrong labels whatever their size. Three are wrong here: the "fees" of finding 1, About's sentence in finding 2, and the filter's notice. Each needs a decision or a build, so they belong in that brief, not in a review.
+
+**Questions for Henrik**
+
+1. **Transit Expansion in 2020 (finding 1):** show nothing, as in 2021, or keep the $0.7M bars of the approved mock-up? I suggest showing nothing.
+2. **The budget book sentence (finding 2):** should a program with money left over also say that its amount matches the City's budget book, where it does? If not, About's sentence needs a small change.
+3. **The list's table on a phone (finding 5):** is a table that scrolls sideways in its own box acceptable there?
+4. **Can the fixes that follow go into cbrief-057,** or a brief after it, with the mid-word breaks in print (finding 6) and the filter's notice?

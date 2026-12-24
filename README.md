@@ -2,7 +2,7 @@
 
 Budgetpedia Toronto is building a consistent, traceable dataset of the City of Toronto's approved operating budgets, so that journalists, advocates and residents can compare them from year to year.
 
-**Status:** early. The City's spreadsheets have been exported to one CSV per year, and all eight budgets, 2019 to 2026, have been restated. Separate AI sessions have reviewed all eight, and the formatted spreadsheets for all eight. No separate person has reviewed any of them. The [dashboard](https://budgetpedia.ca/dashboard/) follows programs, services and categories across the years. [One table](output/2019-2026.normalized-budget.zip) has every row of all eight years, to download. No separate session has reviewed it yet.
+**Status:** early. The City's spreadsheets have been exported to one CSV per year, and all eight budgets, 2019 to 2026, have been restated. Separate AI sessions have reviewed all eight, and the formatted spreadsheets for all eight. No separate person has reviewed any of them. The [dashboard](https://budgetpedia.ca/dashboard/) follows programs, services and categories across the years. [One table](output/2019-2026.normalized-budget.zip) has every row of all eight years, to download. A separate AI session has reviewed it, but no separate person has.
 
 **Start here:** [Toronto's 2026 operating budget, restated](docs/2026-budget-restated.md) explains what was changed, the evidence and the weak points. There are pages like it for [2025](docs/2025-budget-restated.md), [2024](docs/2024-budget-restated.md), [2023](docs/2023-budget-restated.md), [2022](docs/2022-budget-restated.md), [2021](docs/2021-budget-restated.md), [2020](docs/2020-budget-restated.md) and [2019](docs/2019-budget-restated.md).
 
@@ -17,7 +17,7 @@ Budgetpedia Toronto is building a consistent, traceable dataset of the City of T
 - 2020, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1YBaRmVmataoIaWhtlu6DYJFaYFCBOh0rs-q-4vxOpBo/edit) or [.ods file](https://drive.google.com/file/d/16soi6yUvHOQ4e3cC28VkCc4SJ1YT5U1a/view)
 - 2019, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit) or [.ods file](https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view)
 
-**All eight years in one table,** for your own tools: [download the zip](output/2019-2026.normalized-budget.zip), and read [its guide](docs/2019-2026-all-years-table.md). It has every row from 2019 to 2026, codes and names that stay the same from year to year, Toronto's prices and population, and notes on years that can't be compared.
+**All eight years in one table,** for your own tools: [download the zip](output/2019-2026.normalized-budget.zip), and read [its guide](docs/2019-2026-all-years-table.md). It has every row from 2019 to 2026, codes and names that stay the same from year to year, Toronto's prices and population, notes on years that can't be compared, and a list of services that moved between programs.
 
 ## Why this is needed
 

@@ -4,11 +4,11 @@ This table has every row of the City of Toronto's approved operating budgets for
 
 ## Start here
 
-1. **Download** [2019-2026.normalized-budget.zip](../output/2019-2026.normalized-budget.zip) and unzip it. The table is `2019-2026.normalized-budget.csv`, about 62 MB. It is a CSV file, which spreadsheet programs and most data tools can open. If yours asks for a character set, choose UTF-8, and choose the comma as the separator. If you then see `â€“` in a name where a dash should be, the character set is wrong.
+1. **Download** [2019-2026.normalized-budget.zip](../output/2019-2026.normalized-budget.zip) and unzip it. The table is `2019-2026.normalized-budget.csv`, about 62 MB. It is a CSV file, which spreadsheet programs and most data tools can open. If yours asks for a character set, choose UTF-8, and choose the comma as the separator. If you then see `â€“` in a name where a dash should be, the character set is wrong. With Python's `csv` module, open the file as `utf-8-sig`, or the first column's name will start with a hidden character.
 2. **Filter `year`** to the year or years that you want. Every amount is in that year's own dollars.
 3. **Choose whose figures you want.** For the City's own, keep only the rows where `row_kind` is `published`. For ours, keep every row, and use `statement_line` and `adj_type`.
 4. **Add up `amount`.** Expenses are positive and revenues are negative.
-5. **Before you compare two years,** read the [notes on years that can't be compared](#comparing-years).
+5. **Before you compare two years,** read [Comparing years](#comparing-years). Some changes between years come from the City rearranging its budget.
 
 The zip also holds:
 
@@ -16,13 +16,14 @@ The zip also holds:
 |---|---|
 | `2019-2026.prices-and-population.csv` | Toronto's price index and population for each year |
 | `2019-2026.notes-on-years.csv` | The notes on years that can't be compared |
+| `2019-2026.services-that-moved.csv` | Services that moved from one program to another |
 | `guide.md` | This guide |
 
 ## What it is
 
 - **Approved budgets, not spending.** These are the amounts that Council approved for each year, not what the City actually spent.
 - **Our version, not the City's.** We rearranged each budget into an ordinary income statement: what comes in from outside the City, what goes out, and what is left. We call the result a **pro forma normalized statement**. "Normalized" means rearranged, and "pro forma" means that it's our version and partly estimated. The City's own labels and amounts are kept beside our treatment.
-- **A draft.** Budgetpedia (Henrik Bechmann) made it, with an AI assistant. Separate AI sessions reviewed the yearly figures that it's built from. No separate person has.
+- **A draft.** Budgetpedia (Henrik Bechmann) made it, with an AI assistant. Separate AI sessions reviewed the yearly figures that it's built from, and this table. No separate person has.
 - **The evidence is in the yearly pages.** They explain every change, and list the estimates and the weak points:
 
 | Year | Rows | The City's | Ours | Revision of the statement | Explained in |
@@ -90,11 +91,20 @@ Each answer is for 2026, so you can check your method against it.
 
 ## Comparing years
 
-**Use the codes, not the names.** The City renames and reorganizes its programs, services and categories. We give each one a code that stays the same through its renames, and one steady name, which is the latest one. For example, `P21` is Fire Services in some years and Toronto Fire Services in others, and its `program_name` is always Toronto Fire Services.
+**Use the codes, not the names.** The City renames and reorganizes its programs, services and categories. We give each one a code that stays the same through its renames, and one steady name, based on the latest one. Some names are tidied, such as Computers for the City's `Computes`. For example, `P21` is Fire Services in some years and Toronto Fire Services in others, and its `program_name` is always Toronto Fire Services.
 
 - **Two different services can have the same name.** The table's 199 services share 187 names, so a service's name alone isn't enough. Use `service_code`.
-- **Activities and commitment items have no codes.** Their names may change from year to year, so a name that disappears isn't always a cost that ended.
-- **The same code doesn't prove the same scope.** A program can keep its name and take on new work, or give some up. The 23 notes in `2019-2026.notes-on-years.csv` say where we know of a change that affects a comparison.
+- **Activities and commitment items have no codes.** Their names may change from year to year, so a name that disappears isn't always a cost that ended. One activity, `Financial and employment benefits administration`, ends in a hidden non-breaking space in 847 rows from 2019 to 2023, as in the City's files. From 2024 on it doesn't, so clean the ends of names before you match them.
+- **The same code doesn't prove the same scope.** A program can keep its name and take on new work, or give some up. The 23 notes in `2019-2026.notes-on-years.csv` say where we know that a change affects a comparison. They mention few of the services that moved between programs, which are in a list of their own.
+
+**Services move between programs.** When one does, the totals of both programs jump. Housing Secretariat's expenses went from $42.4 million in 2021 to $644.2 million in 2022, mostly because it took over Social Housing System Management, with $556.4 million of expenses in 2022, from Toronto Shelter and Support Services.
+
+- **A service that moved keeps its `service_code` under a new `program_code`.** To follow a service across the years, filter on `service_code` alone.
+- **`2019-2026.services-that-moved.csv` lists 13 of these moves.** `year` is the first year under the new program, and `service` is the City's name for the service in that year. `from_code` and `to_code` are the two programs. Use those codes, because the program names beside them aren't always the ones in `program_name`.
+- **Two of the entries aren't full moves:**
+  - **Homeless and Housing First Solutions, 2022.** Most of it stayed where it was: only $16.3 million of its expenses are under Housing Secretariat in 2022, and $665.7 million stayed in Toronto Shelter and Support Services.
+  - **Facilities Management, 2026.** The service didn't move. `S028` is still in Corporate Real Estate Management. The same name also appears under Environment, Climate and Forestry, on one row, for $0.04, and we gave that a code of its own, `S043`.
+- **The list may not be complete,** and it leaves out small amounts that appear under a second program for a year.
 
 **How to read the notes.** A `break` is a change between two years: figures on either side of it aren't comparable. A `period` is a stretch of years that differs from the rest. `statement_lines` and `codes` say what a note applies to, separated by `|`. The notes are the ones that the [dashboard](https://budgetpedia.ca/dashboard/) shows, so "here" in them means our statement. We may not have found every change.
 
@@ -144,6 +154,13 @@ The table has each year's own dollars only. To adjust them, use `2019-2026.price
 - **Revenues:** `Property tax and special levies`, `Provincial support`, `Federal support`, `Expected COVID-19 support` (2021 to 2023), `User fees and licences`, `Sale of water`, `Land transfer tax`, `All other revenue`
 - **Expenses:** `Direct service costs`, `Outsourcing`, `Grants and transfers`, `Debt interest`, `Offsets`, `Internal charges`
 - **Transfers:** `Contributions to reserves`, `Contributions from reserves`, `To capital`, `Parking Authority dividend`, `Parking Authority earlier earnings` (2021), `Debt principal`
+
+**Two of the expense lines aren't costs of their own:**
+
+- **`Offsets`** is money that lowers the City's costs, where the City's file doesn't show which cost. Most of it is costs recovered from others. The rest is supplier discounts and some corporate fees. The line is negative.
+- **`Internal charges`** is what City programs charge each other, less what they recover from each other. The two sides nearly cancel, so what's left is small.
+
+**The `Offsets` line isn't the same as `is_offset`.** That column marks 5,278 rows, and only 1,273 of them are on the `Offsets` line. The others are on the line that they lower, such as `Direct service costs` or `Internal charges`.
 
 ## Check it
 

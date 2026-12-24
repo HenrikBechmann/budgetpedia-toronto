@@ -1,16 +1,19 @@
-"""Put all eight years, 2019 to 2026, in one table, zipped with its guide, prices, population and notes.
+"""Put all eight years, 2019 to 2026, in one table, zipped with its guide, prices, population,
+notes, and the services that moved between programs.
 
     .venv/bin/python scripts/export_all_years.py            # build, check, then replace the zip if anything changed
     .venv/bin/python scripts/export_all_years.py --check    # check the zip that is there, and change nothing
 
-Reads output/{year}.normalized-budget.csv, the code tables and trend-notes.csv in mappings/, the price index and
-population in data/summaries/, and docs/2019-2026-all-years-table.md. Writes output/2019-2026.normalized-budget.zip:
+Reads output/{year}.normalized-budget.csv, the code tables, trend-notes.csv and program-scope-changes.csv in mappings/,
+the price index and population in data/summaries/, and docs/2019-2026-all-years-table.md. Writes output/2019-2026.normalized-budget.zip:
 
 - 2019-2026.normalized-budget.csv: every row of the eight yearly files, in their order, with their columns
   unchanged except produced_on. It adds a code and one steady name for each program, service, category and
   sub-category, and the statement line that the row belongs to.
 - 2019-2026.prices-and-population.csv: the two 2026 figures aren't published, so they are estimates, marked as such.
 - 2019-2026.notes-on-years.csv: the approved notes on years that can't be compared.
+- 2019-2026.services-that-moved.csv: the approved list of services that moved between programs, with the same columns
+  and rows as mappings/program-scope-changes.csv.
 - guide.md: the guide, with its links made absolute.
 
 The lookups come from export_dashboard.py and check_codes.py, so the table and the dashboard use the same codes,
@@ -31,7 +34,9 @@ Checks, on the files read back from the finished zip. Any failure stops the scri
  7. no two rows have the same year, source_row, entry_id and entry_line;
  8. the guide: every figure in it is worked out again from the table in the zip, with the steps that the guide
     gives, and it has no number that isn't one of those or listed in PLAIN_NUMBERS. It explains every column;
- 9. the prices, population and notes are the ones in data/summaries/ and mappings/.
+ 9. the prices, population, notes and moves are the ones in data/summaries/ and mappings/;
+10. each move is in the table: the service is under the new program in its year, and was under the old one the year
+    before, with the same service code. The exceptions are in ANOTHER_CODE, and the guide has to explain them.
 """
 import csv
 import io
@@ -53,8 +58,8 @@ YEARS = list(dashboard.YEARS)
 SPAN = f"{YEARS[0]}-{YEARS[-1]}"
 ZIP = ROOT / f"output/{SPAN}.normalized-budget.zip"
 GUIDE = ROOT / f"docs/{SPAN}-all-years-table.md"
-TABLE, PRICES, NOTES, GUIDE_COPY = (f"{SPAN}.normalized-budget.csv", f"{SPAN}.prices-and-population.csv",
-                                    f"{SPAN}.notes-on-years.csv", "guide.md")
+TABLE, PRICES, NOTES, MOVES, GUIDE_COPY = (f"{SPAN}.normalized-budget.csv", f"{SPAN}.prices-and-population.csv",
+                                           f"{SPAN}.notes-on-years.csv", f"{SPAN}.services-that-moved.csv", "guide.md")
 BLOB = "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/"
 
 LEVELS = ["program", "service", "category", "sub_category"]
@@ -131,6 +136,14 @@ def note_rows():
     return list(out[0]) + ["produced_on"], out
 
 
+def move_rows():
+    moves = rows_of("mappings/program-scope-changes.csv")
+    waiting = [f"{m['year']} {m['service']}" for m in moves if not m["status"].startswith("approved")]
+    if waiting:
+        raise SystemExit(f"program-scope-changes.csv: not approved yet: {'; '.join(waiting)}")
+    return list(moves[0]) + ["produced_on"], moves
+
+
 def guide_text():
     """The guide with its links made absolute, for the copy in the zip."""
     def absolute(m):
@@ -172,7 +185,8 @@ def unzip(path):
 
 def build():
     old = unzip(ZIP) if ZIP.exists() else {}
-    files = {name: as_csv(*make(), old.get(name)) for name, make in ((TABLE, table_rows), (PRICES, price_rows), (NOTES, note_rows))}
+    files = {name: as_csv(*make(), old.get(name)) for name, make in (
+        (TABLE, table_rows), (PRICES, price_rows), (NOTES, note_rows), (MOVES, move_rows))}
     files = {GUIDE_COPY: guide_text().encode("utf-8"), **files}
     f = io.BytesIO()
     with zipfile.ZipFile(f, "w") as z:
@@ -198,8 +212,11 @@ SMALL = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
 # Numbers in the guide that aren't figures from the table: each is checked by reading, not by the script
 PLAIN_NUMBERS = {"4.0", "100", "107"}
 
+# Listed as a move, but the name under the new program is another service, with a code of its own. The guide says so.
+ANOTHER_CODE = {("2026", "Facilities Management")}
 
-def guide_figures(rows, prices, notes, size):
+
+def guide_figures(rows, prices, notes, moves, size):
     """Every phrase of the guide that holds a figure, with the figure worked out again."""
     y26 = [r for r in rows if r["year"] == "2026"]
     add = lambda rs: sum((D(r["amount"]) for r in rs), D(0))
@@ -220,7 +237,19 @@ def guide_figures(rows, prices, notes, size):
     ours = {(r["year"], r["source_row"]): r["amount"] for r in published}
     left_out = [r for k, r in city_rows.items() if k not in ours]
     rounded = sum(D(v) != D(city_rows[k]["amount"]) for k, v in ours.items())
+    cost = lambda y, p, s=None: add(r for r in rows if r["year"] == y and r["program_code"] == p
+                                    and r["adj_type"] == "expense" and s in (None, r["service_code"]))
+    second = [r for r in rows if r["service_code"] == "S043"]     # Facilities Management under Environment, Climate and Forestry
+    offsets = [r for r in rows if r["is_offset"] == "yes"]
     out = [
+        f"lists {len(moves)} of these moves",
+        f"went from {millions(cost('2021', 'P02'))} in 2021 to {millions(cost('2022', 'P02'))} in 2022",
+        f"Social Housing System Management, with {millions(cost('2022', 'P02', 'S005'))} of expenses in 2022",
+        f"only {millions(cost('2022', 'P02', 'S111'))} of its expenses are under Housing Secretariat in 2022, and "
+        f"{millions(cost('2022', 'P42', 'S111'))} stayed",
+        f"{SMALL[len(second)].lower()} row, for ${money(add(second))}",
+        f"marks {n(offsets)} rows, and only {n([r for r in offsets if r['statement_line'] == 'Offsets'])} of them",
+        f"in {n([r for r in rows if r['activity'].endswith(chr(160))])} rows from 2019 to 2023",
         f"**{n(rows)} rows**", f"{n(published)} rows are the City's", f"{len(rows) - len(published)} are ours",
         f"between {millions(min(gaps))} and {millions(max(gaps))}",
         f"operating surplus is ${money(-add(operating))}", f"The answer is {money(add(operating))}",
@@ -253,11 +282,11 @@ def guide_figures(rows, prices, notes, size):
     return out
 
 
-def check_guide(guide, rows, prices, notes, size):
+def check_guide(guide, rows, prices, notes, moves, size):
     problems = []
     flat = re.sub(r"[ \t]+", " ", guide)
     left = flat
-    for phrase in guide_figures(rows, prices, notes, size):
+    for phrase in guide_figures(rows, prices, notes, moves, size):
         if phrase not in flat:
             problems.append(f"it doesn't have {phrase!r}")
         left = left.replace(phrase, " ")
@@ -278,12 +307,36 @@ def check_guide(guide, rows, prices, notes, size):
 
 # ---- Checks ----
 
+def check_moves(rows, moves):
+    problems = []
+    at = defaultdict(set)     # (year, program code, the City's label or our name for the service) -> service codes
+    for r in rows:
+        for name in (r["service"], r["service_name"]):
+            at[r["year"], r["program_code"], name].add(r["service_code"])
+    labels = {(r["year"], r["program_code"], r["service"]) for r in rows}
+    held = {(r["year"], r["program_code"], r["service_code"]) for r in rows}
+    for m in moves:
+        what, before = f"{m['year']} {m['service']}", str(int(m["year"]) - 1)
+        new = at[m["year"], m["to_code"], m["service"]]
+        if len(new) != 1 or (m["year"], m["to_code"], m["service"]) not in labels:
+            problems.append(f"{what}: it isn't one service under {m['to_code']} that year, by the City's name")
+            continue
+        same = (before, m["from_code"], *new) in held
+        if same == ((m["year"], m["service"]) in ANOTHER_CODE):
+            problems.append(f"{what}: its code {'is' if same else 'is not'} the one it had under {m['from_code']} in {before}")
+        if not same and not at[before, m["from_code"], m["service"]]:
+            problems.append(f"{what}: it wasn't under {m['from_code']} in {before}")
+    if gone := ANOTHER_CODE - {(m["year"], m["service"]) for m in moves}:
+        problems.append(f"the exceptions {sorted(gone)} aren't in the list")
+    return problems
+
+
 def check(data):
     """Check the files read back from the zip. Returns the problems found."""
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         files = {n: z.read(n) for n in z.namelist()}
     problems = []
-    if list(files) != [GUIDE_COPY, TABLE, PRICES, NOTES]:
+    if list(files) != [GUIDE_COPY, TABLE, PRICES, NOTES, MOVES]:
         return [f"the zip holds {list(files)}"]
     rows = read_csv(files[TABLE])
     if list(rows[0]) != COLUMNS:
@@ -379,19 +432,21 @@ def check(data):
     if len(keys) != len(rows):
         problems.append(f"7: rows that can't be told apart: {[k for k, n in keys.items() if n > 1][:5]}")
 
-    prices, notes = read_csv(files[PRICES]), read_csv(files[NOTES])
+    prices, notes, moves = (read_csv(files[x]) for x in (PRICES, NOTES, MOVES))
     if files[GUIDE_COPY].decode("utf-8") != guide_text():
         problems.append("8: the guide in the zip isn't the one in docs/ with its links made absolute")
     # Every link, in any form: a target in angle brackets can hold spaces
     for target in re.findall(r"\]\(\s*(<[^>]*>|[^)]*)", files[GUIDE_COPY].decode("utf-8")):
         if not re.match(r"https?://|#|mailto:", target.strip("<> ")):
             problems.append(f"8: the guide in the zip has a link that works only in the repository: {target}")
-    problems += [f"8: the guide: {p}" for p in check_guide(GUIDE.read_text(encoding="utf-8"), rows, prices, notes, len(files[TABLE]))]
-    for name, got, make in ((PRICES, prices, price_rows), (NOTES, notes, note_rows)):
+    problems += [f"8: the guide: {p}" for p in check_guide(GUIDE.read_text(encoding="utf-8"), rows, prices, notes, moves, len(files[TABLE]))]
+    for name, got, make in ((PRICES, prices, price_rows), (NOTES, notes, note_rows), (MOVES, moves, move_rows)):
         columns, want = make()
         if [{c: r[c] for c in columns[:-1]} for r in got] != want:
             problems.append(f"9: {name} isn't what its sources give")
-    print(f"{len(rows):,} rows in all; {len(prices)} years of prices and population; {len(notes)} notes on years")
+    problems += [f"10: {p}" for p in check_moves(rows, moves)]
+    print(f"{len(rows):,} rows in all; {len(prices)} years of prices and population; {len(notes)} notes on years; "
+          f"{len(moves)} services that moved")
     return problems
 
 

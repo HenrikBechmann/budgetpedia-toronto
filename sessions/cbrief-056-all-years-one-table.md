@@ -163,6 +163,33 @@ Checks 1 to 7 and 9 were run on the finished zip twice: by the script, and by a 
 - Excel and Google Sheets.
 - Whether an outside reader finds the guide clear.
 
+### Fixes after the review (2026-12-24)
+
+Made by the session that wrote the Review (Claude Opus 5.6), so nobody else has reviewed these fixes yet. The planner session asked for them, and passed on Henrik's approval to fix all six findings.
+
+1. **Services that moved.** The zip has a fifth file, `2019-2026.services-that-moved.csv`: the 13 approved moves in `mappings/program-scope-changes.csv`, with the same columns and rows, plus `produced_on`. The mapping file is unchanged. The guide has a new part on these moves, and its sentence on the 23 notes no longer promises that they cover them. **Twelve of the 13 services keep their `service_code`, and one doesn't.** The guide explains two entries:
+   - **Facilities Management, 2026, isn't a move.** `S028` stays in Corporate Real Estate Management. The same name appears under Environment, Climate and Forestry on one row, for $0.04, with its own code, `S043`.
+   - **Homeless and Housing First Solutions, 2022, is a small part of a service.** $16.3 million of expenses are under Housing Secretariat, and $665.7 million stayed in Toronto Shelter and Support Services.
+2. **`README.md`** says that a separate AI session has reviewed the table, but no separate person has. It also mentions the new list.
+3. **The guide** explains the `Offsets` and `Internal charges` lines, and how `Offsets` differs from `is_offset`.
+4. **The guide** says that one activity name ends in a non-breaking space from 2019 to 2023 (847 rows).
+5. **The guide** tells people who use Python's `csv` module to open the file as `utf-8-sig`.
+6. **The guide** says that a steady name is based on the latest one, and that some are tidied.
+
+The guide also now says that separate AI sessions reviewed this table, as well as the yearly figures.
+
+**Checks**
+
+- **The script** checks the new file against the mapping file, and each move against the table (check 10). The one exception is named in `ANOTHER_CODE`. The guide's new figures are worked out again like the others.
+- **The build and `--check` pass.** The zip was built twice, because two sentences were reworded after the first build.
+- **The table is byte for byte the one in eb4b095.** So are the prices and the notes. Only the guide changed, and the new file was added.
+- **Eleven planted faults were all caught:** five in the list of moves, and six in the guide's figures.
+
+**For later**
+
+- **Rerun the script when `mappings/program-scope-changes.csv` changes.** `CLAUDE.md` doesn't say this yet, and its `output/` row doesn't mention the new file. This session didn't edit `CLAUDE.md`, because the request came from another session. That is for Henrik to decide.
+- **The list may not be complete,** and the guide says so. Two services have a few rows under a second program for one year, and aren't listed: People & Equity (`S023`) in Office of the Controller in 2020 (6 rows, $1.48 of expenses), and Environment & Energy (`S042`) in Corporate Real Estate Management in 2023 (2 rows, $0).
+
 ## Review
 
 **Result: passes. Every figure in the table is right.** One sentence in the guide promises more than the zip gives, and should be fixed before the front page sends readers there. Reviewed 2026-12-24 by a fresh session (Claude Opus 5.6), on the committed zip (sha256 `1c2f4216…`), which is also the copy that GitHub serves.

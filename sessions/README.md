@@ -49,7 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-056](cbrief-056-all-years-one-table.md) | All eight years in one table to download, with steady codes and names, a guide, prices and population, and the notes on years that can't be compared | done 2026-12-24; the eight points are approved (Henrik, 2026-12-24); not yet reviewed |
+| [cbrief-056](cbrief-056-all-years-one-table.md) | All eight years in one table to download, with steady codes and names, a guide, prices and population, and the notes on years that can't be compared | done 2026-12-24 (commit 89d7dde); the eight points are approved (Henrik, 2026-12-24); not yet reviewed |
 | [cbrief-055](cbrief-055-all-the-money-measures.md) | Two new measures on the dashboard, "Where all the money comes from" and "Where all the money goes", with "Taxes and general revenue" as the remainder; and three notes on years that can't be compared | waiting: on cbrief-054; the design is approved (Henrik, 2026-12-24) |
 | [cbrief-054](cbrief-054-phone-faults.md) | Five small layout faults on phones, from the review of cbrief-053: pinned buttons, a cut-off menu, a table that scrolls inside itself, two side bars, and covered figures; and "click a bar" above a chart | queued 2026-12-24; Henrik decided to fix all five (2026-12-24) |
 | [pbrief-017](pbrief-017-who-pays-measure.md) | Design a combined measure for the dashboard: who pays for each program, with "Taxes and general revenue" as the remainder; mock-ups for Henrik to judge | done 2026-12-24, approved by Henrik 2026-12-24; cbrief-055 will build it |

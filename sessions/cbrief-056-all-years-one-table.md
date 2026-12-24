@@ -106,7 +106,7 @@ It goes under the table of yearly statements, and the sentence beginning "Next: 
 
 ## Report
 
-Run 2026-12-24 (Claude Opus 5.6). All eleven checks pass, with one condition on check 10.
+Run 2026-12-24 (Claude Opus 5.6), commit 89d7dde. All eleven checks pass, with one condition on check 10.
 
 **What was made**
 

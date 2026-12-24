@@ -101,11 +101,16 @@ def approved(r):
     return r["status"].startswith("approved")
 
 
+# The dashboard's measures, as its address names them (measure= in web/dashboard/src/url.ts)
+MEASURES = {"expenses", "revenues", "transfers", "net", "from", "to"}
+
+
 def trend_notes():
     """The notes on years that can't be compared, from mappings/trend-notes.csv, and those still waiting for Henrik.
 
     A break is between two years in a row: it shows when the years compared are on either side of it.
-    A period shows when either year is within it. Which one a note is, is data: the kind column."""
+    A period shows when either year is within it. Which one a note is, is data: the kind column.
+    So is a note that shows under some measures only: the measures column."""
     out, waiting, seen = [], [], set()
     known = {r["code"] for f in ("codes.programs.csv", "codes.services.csv", "codes.categories.csv", "codes.sub-categories.csv")
              for r in mread(f)}
@@ -129,6 +134,10 @@ def trend_notes():
             raise SystemExit(f"{where}: {unknown} aren't codes in mappings/codes.*.csv")
         if not (codes or r["lines"] or r["below_lines"]):
             raise SystemExit(f"{where}: the note names no line and no code")
+        # The only measures a note shows under, as the dashboard's address names them; none means every measure (cbrief-055)
+        measures = [x for x in r["measures"].split("|") if x]
+        if set(measures) - MEASURES:
+            raise SystemExit(f"{where}: measures {r['measures']!r} aren't among {sorted(MEASURES)}")
         for c in ("status", "kind_status"):
             if r[c].startswith("withdrawn"):
                 break
@@ -141,7 +150,8 @@ def trend_notes():
             if approved(r):
                 out.append({"id": r["note_id"], "kind": r["kind"], "years": years,
                             "lines": [x for x in r["lines"].split("|") if x], "below": [x for x in r["below_lines"].split("|") if x],
-                            "codes": codes, "text": r["text"], "source": r["source"]})
+                            "codes": codes, "text": r["text"], "source": r["source"],
+                            **({"measures": measures} if measures else {})})
     return out, waiting
 
 

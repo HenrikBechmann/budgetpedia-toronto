@@ -11,7 +11,8 @@ the price index and population in data/summaries/, and docs/2019-2026-all-years-
   unchanged except produced_on. It adds a code and one steady name for each program, service, category and
   sub-category, and the statement line that the row belongs to.
 - 2019-2026.prices-and-population.csv: the two 2026 figures aren't published, so they are estimates, marked as such.
-- 2019-2026.notes-on-years.csv: the approved notes on years that can't be compared.
+- 2019-2026.notes-on-years.csv: the approved notes on years that can't be compared. Its measures column names the
+  only dashboard measures that a note is for; empty means all of them (cbrief-055).
 - 2019-2026.services-that-moved.csv: the approved list of services that moved between programs, with the same columns
   and rows as mappings/program-scope-changes.csv.
 - guide.md: the guide, with its links made absolute.
@@ -36,7 +37,8 @@ Checks, on the files read back from the finished zip. Any failure stops the scri
     gives, and it has no number that isn't one of those or listed in PLAIN_NUMBERS. It explains every column;
  9. the prices, population, notes and moves are the ones in data/summaries/ and mappings/;
 10. each move is in the table: the service is under the new program in its year, and was under the old one the year
-    before, with the same service code. The exceptions are in ANOTHER_CODE, and the guide has to explain them.
+    before, with the same service code. Any exception is in ANOTHER_CODE, and the guide has to explain it. There is
+    none now: the one there was, Facilities Management in 2026, wasn't a move, and left the list (cbrief-055).
 """
 import csv
 import io
@@ -132,7 +134,7 @@ def note_rows():
         print(f"trend-notes.csv: not approved yet: {'; '.join(waiting)}")
     out = [{"note_id": n["id"], "kind": n["kind"], "years": f"{n['years'][0]}-{n['years'][-1]}",
             "statement_lines": "|".join(n["lines"] + n["below"]), "codes": "|".join(n["codes"]),
-            "text": n["text"], "source": n["source"]} for n in notes]
+            "text": n["text"], "source": n["source"], "measures": "|".join(n.get("measures", []))} for n in notes]
     return list(out[0]) + ["produced_on"], out
 
 
@@ -212,8 +214,9 @@ SMALL = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}
 # Numbers in the guide that aren't figures from the table: each is checked by reading, not by the script
 PLAIN_NUMBERS = {"4.0", "100", "107"}
 
-# Listed as a move, but the name under the new program is another service, with a code of its own. The guide says so.
-ANOTHER_CODE = {("2026", "Facilities Management")}
+# Listed as a move, but the name under the new program is another service, with a code of its own. The guide has to
+# say so, with a phrase in guide_figures. None now.
+ANOTHER_CODE = set()
 
 
 def guide_figures(rows, prices, notes, moves, size):
@@ -239,7 +242,6 @@ def guide_figures(rows, prices, notes, moves, size):
     rounded = sum(D(v) != D(city_rows[k]["amount"]) for k, v in ours.items())
     cost = lambda y, p, s=None: add(r for r in rows if r["year"] == y and r["program_code"] == p
                                     and r["adj_type"] == "expense" and s in (None, r["service_code"]))
-    second = [r for r in rows if r["service_code"] == "S043"]     # Facilities Management under Environment, Climate and Forestry
     offsets = [r for r in rows if r["is_offset"] == "yes"]
     out = [
         f"lists {len(moves)} of these moves",
@@ -247,7 +249,6 @@ def guide_figures(rows, prices, notes, moves, size):
         f"Social Housing System Management, with {millions(cost('2022', 'P02', 'S005'))} of expenses in 2022",
         f"only {millions(cost('2022', 'P02', 'S111'))} of its expenses are under Housing Secretariat in 2022, and "
         f"{millions(cost('2022', 'P42', 'S111'))} stayed",
-        f"{SMALL[len(second)].lower()} row, for ${money(add(second))}",
         f"marks {n(offsets)} rows, and only {n([r for r in offsets if r['statement_line'] == 'Offsets'])} of them",
         f"in {n([r for r in rows if r['activity'].endswith(chr(160))])} rows from 2019 to 2023",
         f"**{n(rows)} rows**", f"{n(published)} rows are the City's", f"{len(rows) - len(published)} are ours",

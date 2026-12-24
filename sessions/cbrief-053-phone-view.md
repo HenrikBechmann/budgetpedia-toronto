@@ -1,6 +1,6 @@
 ---
 title: The dashboard on a phone, and two small fixes
-status: queued
+status: done
 written: 2026-12-24
 written_at: 6dede96
 depends_on: none
@@ -91,7 +91,67 @@ If an iPhone is within reach, try Safari there too. If not, say in the Report th
 
 ## Report
 
-_(added by the session that runs it)_
+Done 2026-12-24 (Claude Opus 5.6). Version 1.2.0, committed as f94fd33 and built from it. **Not deployed.** Henrik tries it on a phone first, then a fresh session reviews it.
+
+**To try it on a phone** on the same Wi-Fi, run this, then open `http://<the Mac's address>:5182/dashboard/`:
+
+```sh
+cd web/dashboard && npx vite --port 5182 --strictPort --host
+```
+
+The Cite window's Copy button does nothing there, because browsers allow that kind of copying only over https. It works on the live site. "Copy link to this view" works in both.
+
+**What changed**
+
+- **Items 1 to 6:** the phone view is in `PhoneView.tsx`, `phone.ts` and the end of `index.css`. `index.html` marks the page as a phone before anything is drawn. Larger screens get the same page as before.
+- **Item 7:** the line in `about.md`. Nothing else in About changed.
+- **Item 8:** a "No staffing measure" line is dropped only where the "Left out" entry gives the same reason for the same year. The Conservation Authority keeps two lines with the same words, because they cover different years (2019, and 2020 to 2026).
+
+**Points marked †, for Henrik to judge on the phone**
+
+| Point | As built |
+|---|---|
+| Which screens | Shorter side under 600 pixels |
+| List's width | As wide as the screen, up to 448 pixels including its side bar; 340 when the phone is on its side |
+| Results' width | One panel, and each Compare panel: the visible width. Trend: at least 660 pixels, and up to about 860 where the table needs it |
+| Compare panels | Full height, with no scrolling inside them |
+| Side bar | 28 pixels |
+| Rows in the list | At least 40 pixels |
+| Opens on | The results |
+| "Settings" | The button's name, and a panel as wide as the screen |
+| Top rows | The site's name and Overview on one row of 30 pixels, then a bar of 50: 80 in all |
+
+**Choices of mine, beyond the Brief**
+
+- **The list has its own side bar,** in the same place and colour as the other. The list scrolls by itself, so the main bar can't move it. While the list fills the screen, its bar covers the main one, and the reader sees one bar.
+- **Trend is wider than 660 pixels where its table needs it.** At 660, the 2026 column was cut off and the table had to be scrolled by itself.
+- **In Trend, the titles, notes and buttons stay in view** when the chart or table moves sideways. The chart's own title doesn't, because it's part of the picture.
+- **Each chart is drawn twice on a phone:** once for the screen, and once out of sight at the old size. Save as PDF and "Save the chart" use the second one, so they don't change.
+- **On its side, One panel shows the list and the results together,** so both buttons are marked.
+
+**Checks,** in headless Chromium from the built files of f94fd33, with GoatCounter intercepted and nothing else allowed out:
+
+- **Larger screens:** 26 pairs of screenshots, before and after (13 views at 1,400 pixels and at 820 × 1,180). None differ, apart from the version and date.
+- **Phones:** 390 × 844, 360 × 740, 844 × 390 and 740 × 360, with touch, in the same 13 views. All 1,034 checks pass: text size, the page not scrolling, drags on both bars, on the content and from a button, nothing past the edge, the saved width of 515, and the same figures as at 1,400 pixels. For the trend charts, the check compares the table under the chart and the number of points, not each point's height.
+- **Use:** 41 checks pass: names, arrows, every setting, the windows, turning the phone, Compare's panel B and reduced motion. An earlier run found that turning the phone on its side and back moved the view to the list. That's fixed.
+- **Save as PDF:** 13 views against the last build, from the same phone. The page counts and text are the same, and each PDF differs only in the band of the version line.
+- **Item 8:** City Council goes from 9 notes to 2, and the Mayor's Office from 6 to 2. The Housing Secretariat's 2022 reason shows once instead of twice. The Conservation Authority's 2019 reason is no longer repeated. The whole City still has its 4 entries. The downloaded tables are the same.
+- **Visits:** one request a page, with nothing that the reader selected.
+- The type check and the build pass. There are no console errors. Two kinds of warning from the chart library were there before.
+
+**Not checked**
+
+- **A real phone, and Safari.** No iPhone was tried. Emulation doesn't show how the scrolling feels.
+
+**Notes that need a mouse** (out of scope here; a finger can't reach them)
+
+- The reason behind an asterisk on an estimated staff count, in the staffing panel, the measurements and Trend. For one program, Trend also gives it in the notes.
+- The asterisk in the list that marks a placement of our own, and its reason.
+- Why a choice is greyed out: Break down, Measure, Per 100,000 and the groupings.
+- Why no more rows can be ticked in Trend.
+- The explanations on Copy link, Save as PDF and the A and B tags.
+
+**What a skill should learn:** nothing for the data skills. For later dashboard work: compare pictures of the last build with the new one on every screen size that shouldn't change, and look at the pictures too. The checks passed while Trend's last year was still cut off.
 
 ## Review
 

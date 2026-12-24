@@ -41,16 +41,17 @@ Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-
 - **An idea for later:** copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
 
 **The changelog is approved and committed** (11923b7). Henrik suggested a `CHANGELOG.md`, asked for a draft ("yes, draft the changelog"), and approved it at about 16:55 on 2026-12-24: "yes, all approved". The question was: "Do you approve the changelog, the two README links and the new CLAUDE.md rule, to be committed now and pushed to the public GitHub repository together with cbrief-055's work?"
-- **The planner writes it.** cbrief-055's files and columns are in. Dashboard 1.3.0 is still to add, once it's deployed.
+- **The planner writes it.** cbrief-055's files and columns are in. Dashboard 1.3.0 is in too, since its deploy.
 
-**cbrief-055 is done and pushed** (e803133, version 1.3.0, built from e641563), not deployed. The planner checked: no row or amount in the zip changed, the three notes, the 12 moves and S043 are as approved, and checks 1 to 6 pass when run again. It read the last change, e641563, and it's as Henrik approved it. It didn't check the pages in a browser.
-- **The review is running** in a fresh session, on e641563 (started at about 17:20 on December 24). Workboxes allows its browser runs until 18:15.
-- **Don't deploy from `web/` until Henrik decides.** `web/public/dashboard/` holds 1.3.0.
-- **Four of its six decisions are settled** (Henrik, 2026-12-24). Henrik asked for "a simple filter", with the difference between the groups "relegated to notes", and then said "ok" to this:
-  - The sentence under the Programs filter leaves the main view. One sentence replaces it and About's version, only in the notes below the figures and in About: "The tax-supported and rate-supported totals add up to a little more than the whole City's, because money that one group pays the other is counted in both." No figure changes. It's in (e641563).
-  - The corporate accounts' note under By program, the COVID-19 note on three of those accounts, and the grey for refunds stay as built.
-- **Henrik tried 1.3.0 on a phone: good** (2026-12-24: "it looks good. wait for the review before deploying"). So the deploy waits for the review.
-- **cbrief-057 waits for that review,** because its build would replace the one being reviewed.
+**cbrief-055 is live** (deployed December 24 at about 18:22, version 1.3.0, built from e9e5fe0). The build differs from the reviewed one only in its commit and its date, "(3)". The planner compared all 19 live files with the build: the same. It didn't open the live pages in a browser.
+- **Reviewed** by a fresh session (10687bb): passes, with seven small findings. Henrik tried it on a phone: good.
+- **The review's four questions are settled** (Henrik, 2026-12-24: "yes to all four recommendations, and deploy tonight"):
+  1. Transit Expansion in 2020 shows nothing, as in 2021.
+  2. A program with money left over also says that its amount matches the City's budget book, where it does, and About's sentence is adjusted to fit.
+  3. The list's table may scroll sideways inside its own box on a phone.
+  4. The fixes go in cbrief-057: the first two, the words that break in the middle when the list is printed, and the wrong notice for a selection that a filter leaves out.
+- **Earlier decisions** (Henrik, 2026-12-24): "a simple filter", with the difference between the groups "relegated to notes". The corporate accounts' note under By program, the COVID-19 note on three of those accounts, and the grey for refunds stay as built.
+- **[cbrief-057](cbrief-057-phone-popup-and-links.md) can start,** once Workboxes gives a time.
 
 **pbrief-017 is done** (8ffaece). Its last look found that the whole City's Trend totals don't fit on a narrow phone, so cbrief-055 now covers that.
 

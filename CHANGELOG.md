@@ -21,6 +21,8 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 
 - Dashboard 1.2.0: a layout for phones.
 - Dashboard 1.2.1: fixes to the phone layout, and clearer wording about opening a bar to see what's inside it.
+- Dashboard 1.3.0: two new measures, *Where all the money comes from* and *Where all the money goes*. They count money from other City programs, reserves and capital as well as outside money. What a program still needs after that is shown as *Taxes and general revenue*, which is our calculation. They work for the whole City, groups and programs, and in Compare and Trend. No figure under the other measures changed.
+- Dashboard 1.3.0 also has the three new notes on years that can't be compared, a line under *Net cost* saying that it leaves out transfers, and charts whose names and amounts are no longer cut off on narrow phones.
 - The front page links to the table of all eight years, and says more about the dashboard and about Alex Freeman's analysis.
 
 **Corrections**

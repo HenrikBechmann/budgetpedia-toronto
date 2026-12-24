@@ -18,7 +18,11 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Waiting for Henrik:** nothing.
 
-**Queued: [pbrief-017](pbrief-017-who-pays-measure.md),** a combined measure that shows who pays for each program (Henrik, 2026-12-24). It can run beside cbrief-054, because it changes no dashboard code. The remainder is named "Taxes and general revenue" (Henrik, 2026-12-24). The layout is still a proposal, for Henrik to judge from the mock-ups.
+**Queued: [pbrief-017](pbrief-017-who-pays-measure.md),** a combined measure that shows who pays for each program (Henrik, 2026-12-24). It can run beside cbrief-054, because it changes no dashboard code. The remainder is named "Taxes and general revenue" (Henrik, 2026-12-24). The layout is still a proposal, for Henrik to judge from the mock-ups. Since then (Henrik, 2026-12-24): two measures, "Where the money comes from" and "Where the money goes", for the combinations only. Revenues and Expenses keep their names and figures. **To settle:** Alex's page has sections with those same two names, but there they mean outside revenue and expenses only, without transfers.
+
+**Waiting for Henrik: new wording about Alex Freeman's page** (Henrik, 2026-12-24: the page is "very well done", and its linear layout and our dashboard are "highly complementary"). Proposed for the front page (`web/public/index.html:137`) and the About text (`about.md:83`), to go out with cbrief-054's deploy. Don't edit `about.md` until cbrief-054 has finished with it.
+
+> For a clear-eyed overview of the restated City of Toronto budgets, see [Alex Freeman's independent analysis](https://freems88.github.io/budgetpedia-toronto-analysis/). It takes you through the budget from top to bottom on one page. Our dashboard lets you explore the same budgets for yourself, so the two go well together. His list of points for readers also helped us review ours. His work is [on GitHub](https://github.com/Freems88/budgetpedia-toronto-analysis). We haven't checked the figures on his page.
 
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.

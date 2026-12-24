@@ -50,6 +50,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | Brief | Title | Status |
 |---|---|---|
 | [cbrief-054](cbrief-054-phone-faults.md) | Five small layout faults on phones, from the review of cbrief-053: pinned buttons, a cut-off menu, a table that scrolls inside itself, two side bars, and covered figures; and "click a bar" above a chart | queued 2026-12-24; Henrik decided to fix all five (2026-12-24) |
+| [pbrief-017](pbrief-017-who-pays-measure.md) | Design a combined measure for the dashboard: who pays for each program, with "Taxes and general revenue" as the remainder; mock-ups for Henrik to judge | queued 2026-12-24 |
 | [cbrief-053](cbrief-053-phone-view.md) | The dashboard on a phone: readable size, one scroll area with coloured scroll bars, a jump between the list and the results, and settings within reach; and two small fixes | done 2026-12-24 (commit f94fd33), deployed as 1.2.0 (built from 84d01d2); tried by Henrik on a phone; reviewed 2026-12-24, passes; its five small faults on phones go in the next dashboard change (Henrik, 2026-12-24) |
 | [cbrief-051](cbrief-051-counts-from-approved-notes.md) | Use the City's own staff counts from the approved budget notes: 13 programs in 2020 and 2021 | done 2026-12-23, deployed; one count changes, by −1.0; reviewed 2026-12-23, passes |
 | [cbrief-052](cbrief-052-review-fixes.md) | The visits notice, and four small fixes from the reviews of cbrief-048 and cbrief-049 | done 2026-12-23, deployed with cbrief-051 as 1.1.1; reviewed 2026-12-23, passes |

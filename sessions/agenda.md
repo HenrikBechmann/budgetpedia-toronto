@@ -18,10 +18,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Waiting for Henrik:** nothing.
 
-**In discussion: a combined measure, "who pays for it"** (Henrik, 2026-12-24). Henrik finds revenues as negative numbers "a little hard to read" under net cost, and asks about one stacked bar: revenue, expense, and the implied tax support that balances them, perhaps with internal transfers. Nothing is decided. Checked against 2026:
-- With internal transfers and internal charges counted, the remainder equals the net budget in the City's budget book (PDF pp. 262 to 263) for 52 of the 55 programs whose names match. The other three are Toronto Water, Solid Waste and the Parking Authority, where our J01 to J03 add the money that the City's file leaves out.
-- Without the transfers it doesn't. Shelter and Support Services' net cost shows as $504.9M, but $327.7M comes from reserves, and the City's net is $235.2M.
-- The remainder isn't all property tax. It's paid from a pool that also has the land transfer tax and other corporate revenue.
+**Queued: [pbrief-017](pbrief-017-who-pays-measure.md),** a combined measure that shows who pays for each program (Henrik, 2026-12-24). It can run beside cbrief-054, because it changes no dashboard code. The remainder is named "Taxes and general revenue" (Henrik, 2026-12-24). The layout is still a proposal, for Henrik to judge from the mock-ups.
 
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.

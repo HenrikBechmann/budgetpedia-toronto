@@ -14,7 +14,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **December 24: [cbrief-053](cbrief-053-phone-view.md)** (the dashboard on a phone, and the two small fixes approved on December 23) is live as version 1.2.0. A fresh session reviewed it (c28c673): it passes, with five small layout faults on phones.
 
-**Put these in the next dashboard brief:** the five findings in [cbrief-053](cbrief-053-phone-view.md)'s Review (Henrik, December 24). Check them at every phone width that the Review names.
+**Next: run [cbrief-054](cbrief-054-phone-faults.md)** ("run the next cbrief"). It fixes those five faults, as Henrik decided on December 24. Then Henrik tries it on a phone, a fresh session reviews it, and it's deployed when Henrik says.
 
 **Waiting for Henrik:** nothing.
 

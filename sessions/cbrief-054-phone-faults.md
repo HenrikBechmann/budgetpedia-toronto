@@ -152,4 +152,41 @@ The first run of the use checks on the final build had 6 failures out of 142, al
 
 ## Review
 
-_(added by a fresh session)_
+**Result: passes. Nothing has to be fixed before the deploy.** All five faults are fixed on the sizes in the Brief, apart from 2 pixels in one case at 320 (finding 1). The figures and larger screens haven't changed. Reviewed 2026-12-24 by a fresh session (Claude Opus 5.6). Henrik has tried 1.2.1 on a phone: good.
+
+The version to deploy is the current `main`, not only 46e2e9b, so I checked both. I made clean builds of 1.2.0 (84d01d2, the live version), 46e2e9b and `main` (9952bb2), and wrote my own scripts for headless Chromium and Firefox.
+
+**What I checked**
+
+- **The files.** The built copy in `web/public/dashboard/` is identical to my clean build of 46e2e9b, and its data files match the source. Since then only `about.md` and the front page have changed in `web/`. The type check and build pass for all three.
+- **Layout:** 1,630 checks at the Brief's ten sizes, in 20 views, some with long names and staffing measures. 1.2.0 fails them on all five faults, so they can be trusted. 1.2.1 fails 8, all of them finding 1.
+- **Other browsers.** Firefox at three sizes gives the same result: 102 checks, and only finding 1 fails. So does a browser without `subgrid`, which the Report hadn't tried: 136 checks at four sizes.
+- **Figures.** Every table in the 20 views is the same as in 1.2.0, and at 390 and 320 the same as at 1,400. All 34 downloaded tables are the same, with the version and commit masked.
+- **Screen readers.** On a phone, the browser still presents both measurement tables as tables, with every row, heading and cell. I didn't try a screen reader itself.
+- **Wording.** "Click a bar" shows with a chart and "click a row" with a table, on phones and at 1,400. In the 20 views, no other words changed.
+- **Use, by touch, on `main`:** 144 checks at five sizes: sliding to the results and to panel B, arrows, tapping a bar and a row, turning the phone, and opening, closing and saving from the menu. 142 pass. The other two were my script's fault: it tapped a bar in panel B, which was off the screen. Bars in view open when tapped, as in 1.2.0.
+- **The drags in Trend.** The Report is right. A sideways drag moves the view from the results, from the list (even 32 pixels from its right edge) and from the grip. It does nothing on the list's blue side bar, which only moves up and down.
+- **Larger screens:** 40 pairs at 1,400 × 900 and 820 × 1,180. Every element has the same place and size. Two pairs differ faintly in a few hundred pixels, and so does the same version against itself.
+- **Save as PDF and Save the chart, from a phone.** In 8 PDFs the text and page count are the same, apart from "bar" for "row". Three charts, each as PNG and SVG, match 1.2.0's.
+- **The new wording on `main`.** The two passages in About and the front page's changes show properly, and neither page is too wide at 390. The front page's link opens the dashboard.
+- **Visits.** One request for each page opened, with nothing about the selection. The pages contacted no other address, and there were no console errors.
+
+**Findings, by importance**
+
+1. **At 320 pixels, the measurements table can still scroll sideways by 2 pixels.** It happens in Compare when both programs have long names and an amount is long, such as "−$2,562.4M". The Report says the table fits at 320. No figure is hidden, and I found nothing at 340 or wider. The long headings make the three columns equal, at 78 pixels each, which is slightly too narrow. A long word can also break badly there ("Conventiona-l"). A smaller gap between the columns (`column-gap: 4px` at `web/dashboard/src/index.css:364`) removed the scrolling when I tried it in the browser.
+2. **In a chart, a negative amount can touch its name at 390 pixels too,** as in "Offsets−$156.1M" in Compare. The Report mentions this only at 320. 1.2.0 does the same. It belongs with the cut-off amounts that are going into cbrief-055.
+
+**Not checked**
+
+- An iPhone or Safari.
+- The cut-off amounts that the Report lists. I didn't measure them again.
+- The build that will be deployed, which doesn't exist yet. It should differ from my build of `main` only in its date and commit.
+
+**Before the deploy**
+
+- The front page says "Last updated December 24, 2026." 1.2.0 went out that day. If this goes out the same day, add "(2)". Otherwise, change the date. Commit that before building.
+- Build again. The copy there now lacks the two new passages in About.
+
+**Question for Henrik**
+
+- **Can both findings go into cbrief-055?** I suggest yes. It already changes how these charts are drawn, and the first fix is one line.

@@ -18,6 +18,8 @@
 //   6  the comparison table starts from the Revenues or Expenses measure's figure and adds up to the bar's total,
 //      for every selection that the outliner offers at or above the program, and the list under each group has
 //      bars of equal length with no negative part
+//   extra  what the dashboard leaves out because it is under a dollar (PART_FROM in allmoney.ts): each such part, and
+//      whether the parts left out of any one bar reach a dollar
 
 import { register } from 'node:module'
 import { readFileSync } from 'node:fs'
@@ -376,6 +378,40 @@ function selections(y, filter = '') {
   lines.push(`${refunds} have refunds of $5,000 or more, ${costsIn} have costs below zero shown as money coming in, and ${less} take money from other City programs off the costs`)
   lines.push(`${lists} lists with ${listRows.toLocaleString('en-CA')} bars: the two bars of each row are equal, and no part is negative`)
   report(6, 'the comparison table adds up, and the lists hold', bad, lines)
+}
+
+// Not numbered in the brief: what the dashboard leaves out because it is under a dollar. A part shows from
+// PART_FROM up, and the sentence on a remainder shows from the same amount. The totals keep every cent.
+{
+  const bad = [], lines = [], close = []
+  let shown = 0, left = 0, worst = 0, most = 0, n = 0
+  const filters = ['', ...c.lensFile.filters.flatMap(f => f.values.map(v => `${f.id}:${v.value}`))]
+  for (const filter of filters) for (const y of years) {
+    const { d, out } = selections(y, filter)
+    for (const s of out) {
+      const a = am.allMoneyFor(c, d, s.codes, s.city), who = `${y} ${filter || 'no filter'}, ${s.name}`
+      n++
+      for (const k of ['from', 'to']) {
+        let gone = 0
+        am.PARTS[k].forEach((p, i) => {
+          const v = a[k][i]
+          if (v >= am.PART_FROM) { shown++; return }
+          if (v < 0.005) return
+          left++; gone += v; worst = Math.max(worst, v)
+          if (v >= 0.5) close.push(`${who}: "${p.name}" is $${v.toFixed(2)} of $${a.total.toFixed(2)}`)
+        })
+        most = Math.max(most, gone)
+        if (gone >= 1) bad.push(`${who}: the parts left out of "${k}" add up to $${gone.toFixed(2)}, so the table's parts are a dollar or more short of its total`)
+      }
+      if (!s.city && a.remainder >= 0.5 && a.remainder < am.PART_FROM) close.push(`${who}: the remainder is $${a.remainder.toFixed(2)}, so there is no sentence on "Taxes and general revenue"`)
+      if (a.total >= 0.005 && a.total < am.PART_FROM) bad.push(`${who}: the whole bar is $${a.total.toFixed(2)}, and is shown as empty`)
+    }
+  }
+  lines.push(`${n} selections, as in check 2. A part shows from $${am.PART_FROM} up: ${shown.toLocaleString('en-CA')} parts are shown, and ${left} of half a cent or more are left out`)
+  lines.push(`The largest part left out is $${worst.toFixed(2)}, and the most left out of one bar is $${most.toFixed(2)}`)
+  lines.push(`At 50 cents or more, ${close.length} amounts are left out or go without their sentence:`)
+  for (const l of close) lines.push('  ' + l)
+  report('extra', 'what is left out for being under a dollar', bad, lines)
 }
 
 console.log(failed ? `\n${failed} check${failed > 1 ? 's' : ''} failed` : '\nEvery check passed')

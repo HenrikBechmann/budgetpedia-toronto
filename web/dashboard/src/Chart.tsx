@@ -339,7 +339,7 @@ function wrap(text: string, font: string, width: number): string[] {
 }
 
 /** Vega doesn't wrap titles, so the title and subtitle are broken into lines for the width available. */
-function fitTitle(spec: VisualizationSpec, width: number): VisualizationSpec {
+function fitTitle(spec: VisualizationSpec, width: number, phone = false): VisualizationSpec {
   const t = (spec as { title?: { text: string | string[]; subtitle?: string[] } }).title
   if (!t || !width) return spec
   const room = width - 40 // the actions button sits at the top right
@@ -356,15 +356,101 @@ function fitTitle(spec: VisualizationSpec, width: number): VisualizationSpec {
   const gap = Math.max(...(out.data.values as { text: string }[]).map(v => textWidth(v.text, `12px ${FONT}`))) + 10
   const [lo, hi] = extent
   const L = lo < 0 ? gap : 0, R = hi > 0 ? gap : 0
+  // On a phone's screen, a chart too narrow for names beside the bars has them above the bars instead
+  if (phone && (width < NARROW || plot - L - R < 40)) return stackedBars(out, width)
   const per = (hi - lo || 1) / Math.max(40, plot - L - R)
   const domain = [lo - L * per, hi + R * per]
   const y = out.encoding.y, x = out.encoding.x
   out.encoding = {
     ...out.encoding,
     y: { ...y, axis: { ...y.axis, labelLimit } },
-    x: { ...x, scale: { ...x.scale, domain }, axis: { ...x.axis, tickCount: Math.max(2, Math.floor(plot / 90)), labelOverlap: true } },
+    x: { ...x, scale: { ...x.scale, domain }, axis: { ...x.axis, tickCount: Math.max(2, Math.floor(plot / 90)), labelOverlap: true, ...(phone && { labelFlush: flushWithin(lo, hi) }) } },
   }
   return out
+}
+
+/** Below this width, in pixels, a phone's bar chart has each name above its bar. Wider, sideways, the names have room beside the bars. */
+const NARROW = 380
+// A name sits close above its own bar, and well below the bar before it
+const NAME_LH = 15, BAR_H = 14, NAME_TO_BAR = 1, BAR_TO_NAME = 12
+
+/**
+ * How near an end of the axis a number has to be, in pixels, to be set against its tick, not centred on it: half the
+ * widest number's width, and a little. Vega fits a chart to its panel in one pass, so a number centred on a tick near the
+ * end could lose a pixel or two at the edge of a phone's screen.
+ */
+function flushWithin(lo: number, hi: number): number {
+  const w = (v: number) => textWidth(v.toLocaleString('en-CA', { maximumFractionDigits: 2 }), `12px ${FONT}`)
+  return Math.ceil(Math.max(24, w(lo), w(hi)) / 2) + 6
+}
+
+/** As wrap, and a word wider than the line is broken as well, so that no name can run past the edge. */
+function wrapAll(text: string, font: string, width: number): string[] {
+  return wrap(text, font, width).flatMap(line => {
+    const parts: string[] = []
+    let rest = line
+    while (rest.length > 1 && textWidth(rest, font) > width) {
+      let n = rest.length - 1
+      while (n > 1 && textWidth(rest.slice(0, n), font) > width) n--
+      parts.push(rest.slice(0, n))
+      rest = rest.slice(n)
+    }
+    return [...parts, rest]
+  })
+}
+
+/**
+ * Bars for a narrow screen (cbrief-055): each name on a line of its own above its bar, whole, and wrapped where it has to
+ * be. The amount follows the bar's right end, which is the zero line for an amount below zero, so room for the amounts is
+ * needed on one side only. The names then take none of the bars' width, and no name, amount or number on the axis is cut
+ * at an edge or meets its neighbour. Only the chart on a phone's screen is drawn this way: the one for larger screens,
+ * for print and for “Save the chart” keeps its names beside the bars. The rows differ in height, so they are placed here,
+ * in pixels, and not by a scale of Vega's. The names and amounts lie across the gridlines, so each has a white edge
+ * around its letters, which keeps the lines from running through them.
+ */
+function stackedBars(out: any, width: number): any {
+  const font = `12px ${FONT}`
+  // What is sure to be there: the width less the view's padding (5 on each side), its rounding (up to 5), and 2 to spare
+  const plot = width - 17
+  const bars = out.data.values as (Bar & { order: number })[]
+  const gap = Math.max(0, ...bars.map(b => textWidth(b.text, font))) + 10
+  const extent = out.usermeta.extent as [number, number]
+  const lo = Math.min(0, extent[0]), hi = Math.max(0, extent[1])
+  const per = (hi - lo || 1) / Math.max(40, plot - gap)
+  const domain = [lo, hi + gap * per]
+  let at = 6
+  const values = bars.map(b => {
+    const lines = wrapAll(b.label, font, plot)
+    const top = at + lines.length * NAME_LH + NAME_TO_BAR
+    const row = { ...b, lines, name: at, top, bottom: top + BAR_H, mid: top + BAR_H / 2, end: Math.max(0, b.value) }
+    at = top + BAR_H + BAR_TO_NAME
+    return row
+  })
+  const height = Math.max(BAR_H, at - BAR_TO_NAME + 4)
+  const x0 = out.encoding.x, cursor = out.layer[0].mark.cursor
+  const x = { type: 'quantitative', scale: { domain, nice: false }, title: x0.title, axis: { ...x0.axis, tickCount: Math.max(2, Math.floor(plot / 90)), labelOverlap: true, labelFlush: flushWithin(lo, hi) } }
+  // A pixel for each unit, from the top
+  const y = { type: 'quantitative', scale: { domain: [0, height], reverse: true, nice: false, zero: false }, axis: null }
+  const end = (side: string) => ({ expr: `datum.value ${side} 0 ? 4 : 0` })
+  // Text in ink over the same text edged in white
+  const text = (mark: object, encoding: object) => [
+    { mark: { type: 'text', align: 'left', fontSize: 12, cursor, ...mark, color: '#fff', stroke: '#fff', strokeWidth: 3, strokeJoin: 'round' }, encoding },
+    { mark: { type: 'text', align: 'left', fontSize: 12, cursor, ...mark, color: INK }, encoding },
+  ]
+  return {
+    ...out,
+    height,
+    data: { values },
+    encoding: { tooltip: out.encoding.tooltip },
+    layer: [
+      {
+        mark: { type: 'rect', color: SERIES[0], cursor, cornerRadiusTopRight: end('>'), cornerRadiusBottomRight: end('>'), cornerRadiusTopLeft: end('<'), cornerRadiusBottomLeft: end('<') },
+        encoding: { x: { ...x, field: 'value' }, x2: { datum: 0 }, y: { ...y, field: 'top' }, y2: { field: 'bottom' } },
+      },
+      ...text({ baseline: 'middle', dx: 4 }, { x: { ...x, field: 'end' }, y: { ...y, field: 'mid' }, text: { field: 'text' } }),
+      ...text({ baseline: 'top', lineHeight: NAME_LH }, { x: { value: 0 }, y: { ...y, field: 'name' }, text: { field: 'lines' } }),
+    ],
+  }
 }
 
 export function textWidth(text: string, font: string): number {
@@ -379,25 +465,28 @@ interface VegaProps {
   /** Told the lines picked, by name; and, for the printed copy, the lines picked in the chart on the screen. */
   onPicked?: (names: string[]) => void
   picked?: string[]
+  /** The chart drawn on a phone's screen, which may be laid out for its width; never the copy that prints and is saved. */
+  phone?: boolean
 }
 
 /**
  * A chart. On a phone it is drawn for the narrow screen, and a second, hidden copy at the width of the desktop layout is
  * what prints, so that Save as PDF gives the same page as from a larger screen (cbrief-053). The browser prints without
  * waiting for a chart to be redrawn, so the copy has to be there already. “Save the chart” saves the copy too.
+ * Only the one on the screen is told that it is the phone's, so only its bars can be laid out for a narrow screen.
  */
 function Vega(p: VegaProps) {
   const [picked, setPicked] = useState<string[]>([])
   if (!PHONE) return <Drawn {...p} />
   return (
     <>
-      <div className="onscreen"><Drawn {...p} onView={undefined} onPicked={setPicked} /></div>
+      <div className="onscreen"><Drawn {...p} onView={undefined} onPicked={setPicked} phone /></div>
       <div className="forprint" aria-hidden="true"><Drawn {...p} onPick={undefined} picked={picked} /></div>
     </>
   )
 }
 
-function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true, onView, onPicked, picked }: VegaProps) {
+function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true, onView, onPicked, picked, phone = false }: VegaProps) {
   const ref = useRef<HTMLDivElement>(null)
   const viewTo = useRef(onView)
   useEffect(() => { viewTo.current = onView })
@@ -417,7 +506,7 @@ function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true
     ro.observe(ref.current)
     return () => ro.disconnect()
   }, [])
-  const fitted = JSON.stringify(fitTitle(spec, width))
+  const fitted = JSON.stringify(fitTitle(spec, width, phone))
   const colours = JSON.stringify(swatches ?? {})
   useEffect(() => {
     if (!ref.current || !width) return

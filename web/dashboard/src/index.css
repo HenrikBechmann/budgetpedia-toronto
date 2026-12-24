@@ -432,16 +432,19 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   html.phone .fig.stack tr.in > :first-child { padding-left: 1rem; }
   /* The measurements: each measure's name on a line of its own, then A, B, and the difference with the change under it, so
      that they fit without scrolling sideways (cbrief-054). The columns are shared by all the rows, as wide as their figures
-     need; a browser without subgrid gets three equal ones. Metrics.tsx gives the roles that a table loses here. */
-  html.phone .fig.stack { display: grid; grid-template-columns: repeat(3, auto); column-gap: .6rem; }
+     need; a browser without subgrid gets three equal ones. Metrics.tsx gives the roles that a table loses here.
+     The gap between the columns is 4 pixels, and 4 more before the last column: with .6rem twice, three long amounts
+     ran a pixel or two past the edge at 320 pixels (cbrief-055). A and B share the width that the last column leaves. */
+  html.phone .fig.stack { display: grid; grid-template-columns: repeat(3, auto); column-gap: 4px; }
   html.phone .fig.stack :is(thead, tbody, tr) { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-columns: subgrid; column-gap: inherit; }
   html.phone .fig.stack tr { padding: .35rem 0; border-bottom: 1px solid var(--line); }
   html.phone .fig.stack tr:not(.staffrow) + tr.staffrow { border-top: 1px solid var(--line); }   /* 2 pixels, with the line above */
   html.phone .fig.stack tr > * { grid-row: 2 / span 2; min-width: 0; padding: 0; border: 0; }
   html.phone .fig.stack thead tr { grid-template-rows: auto auto 1fr; }   /* a long heading of A or B doesn't part “A less B” from “Change” */
   html.phone .fig.stack tr > :nth-child(1) { grid-area: 1 / 1 / auto / -1; }
-  html.phone .fig.stack tr > :nth-child(4) { grid-area: 2 / 3; }
-  html.phone .fig.stack tr > :nth-child(5) { grid-area: 3 / 3; }
+  html.phone .fig.stack tr > :nth-child(4) { grid-area: 2 / 3; padding-left: 4px; }
+  html.phone .fig.stack tr > :nth-child(5) { grid-area: 3 / 3; padding-left: 4px; }
+  /* A word too long for its column breaks at the soft hyphen that Metrics.tsx gives it (“Administra-tion”); anywhere only if it has none */
   html.phone .fig.stack th.wrap { overflow-wrap: anywhere; }
 
   /* Room for a finger; and 16 pixels in drop-down lists and text boxes, because Safari on iPhones zooms in on smaller ones */

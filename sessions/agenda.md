@@ -43,13 +43,13 @@ Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-
 **The changelog is approved and committed** (11923b7). Henrik suggested a `CHANGELOG.md`, asked for a draft ("yes, draft the changelog"), and approved it at about 16:55 on 2026-12-24: "yes, all approved". The question was: "Do you approve the changelog, the two README links and the new CLAUDE.md rule, to be committed now and pushed to the public GitHub repository together with cbrief-055's work?"
 - **The planner writes it.** cbrief-055's files and columns are in. Dashboard 1.3.0 is still to add, once it's deployed.
 
-**cbrief-055 is done and pushed** (c34e7b5, version 1.3.0, built from d383c30), not deployed. The planner checked: no row or amount in the zip changed, the three notes, the 12 moves and S043 are as approved, and checks 1 to 6 pass when run again. It didn't check the pages in a browser.
-- **Next:** once that change is in and built, a fresh session reviews it. Ask Workboxes for a slot for the browser runs.
+**cbrief-055 is done and pushed** (e803133, version 1.3.0, built from e641563), not deployed. The planner checked: no row or amount in the zip changed, the three notes, the 12 moves and S043 are as approved, and checks 1 to 6 pass when run again. It read the last change, e641563, and it's as Henrik approved it. It didn't check the pages in a browser.
+- **The review is running** in a fresh session, on e641563 (started at about 17:20 on December 24). Workboxes allows its browser runs until 18:15.
 - **Don't deploy from `web/` until Henrik decides.** `web/public/dashboard/` holds 1.3.0.
 - **Four of its six decisions are settled** (Henrik, 2026-12-24). Henrik asked for "a simple filter", with the difference between the groups "relegated to notes", and then said "ok" to this:
-  - The sentence under the Programs filter leaves the main view. One sentence replaces it and About's version, only in the notes below the figures and in About: "The tax-supported and rate-supported totals add up to a little more than the whole City's, because money that one group pays the other is counted in both." No figure changes. The cbrief-055 session makes the change before the review.
+  - The sentence under the Programs filter leaves the main view. One sentence replaces it and About's version, only in the notes below the figures and in About: "The tax-supported and rate-supported totals add up to a little more than the whole City's, because money that one group pays the other is counted in both." No figure changes. It's in (e641563).
   - The corporate accounts' note under By program, the COVID-19 note on three of those accounts, and the grey for refunds stay as built.
-- **Still for Henrik:** the look on a phone, and when to deploy.
+- **Still for Henrik:** the look on a phone (the planner gave Henrik a link on December 24), and when to deploy.
 - **cbrief-057 waits for that review,** because its build would replace the one being reviewed.
 
 **pbrief-017 is done** (8ffaece). Its last look found that the whole City's Trend totals don't fit on a narrow phone, so cbrief-055 now covers that.

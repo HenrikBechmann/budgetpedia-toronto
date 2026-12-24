@@ -3,7 +3,7 @@ import type { Common, YearData } from './data'
 import { filtered, loadCommon, loadYear } from './data'
 import type { Choice, Citation, Lens, Measure, Mode, Step } from './model'
 import {
-  retrieved, today, breakdown, children, cityTotal, display, effectiveMeasure, factor, filterName, filterSlug, filterValue, fullPath, groupingsAsOf, internalCharges, keepDrill,
+  retrieved, today, breakdown, children, cityTotal, display, effectiveMeasure, factor, filterName, filterOverlapNote, filterSlug, filterValue, fullPath, groupingsAsOf, internalCharges, keepDrill,
   baseOf, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE,
   noteHolds, otherLens, pathName, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, scaleWords, select, sharesShown, unitFor,
 } from './model'
@@ -13,7 +13,7 @@ import { fromQuery, LENS_FILTERS, linkProblems, toQuery } from './url'
 import { Outliner } from './Outliner'
 import { Panel } from './Panel'
 import type { KidRow, MoneyList } from './Money'
-import { ALL_ROWS, BarsSeg, filteredWords, MoneyPanel, WORKED_OUT } from './Money'
+import { ALL_ROWS, BarsSeg, MoneyPanel, WORKED_OUT } from './Money'
 import { Metrics } from './Metrics'
 import { Trend } from './Trend'
 import { Seg } from './Seg'
@@ -336,7 +336,7 @@ export default function App() {
       a={x.all} factor={x.f} unit={unit} percent={s.percent}
       scaleTo={s.mode === 'compare' ? flowMax : undefined} listTo={s.mode === 'compare' ? listMax : undefined}
       book={x.book} list={x.list} notes={x.notes} groupings={groupings}
-      partial={s.filter && !x.side.path.length && !x.side.drill.length ? filteredWords(fname) : undefined}
+      filterNote={s.filter && !x.side.path.length && !x.side.drill.length ? filterOverlapNote(c, s.filter) || undefined : undefined}
       fileName={fileBase(x.side, x.side.drill.map(st => st.value))}
       citation={citation(x.w)}
       onPick={path => actions.pick(x.w, path)}

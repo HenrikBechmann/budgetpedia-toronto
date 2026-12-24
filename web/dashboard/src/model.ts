@@ -419,6 +419,18 @@ export const filterName = (c: Common, filter: string) => {
   return fv ? `${fv.value.label} programs` : ''
 }
 
+/**
+ * Under a filter with two values, the two totals of "Where all the money comes from" and "goes" overlap: what one
+ * group pays the other is in both. A note says so (Henrik, 2026-12-24). The names are the filter's own values
+ * (mappings/filters.csv), the default one first.
+ */
+export function filterOverlapNote(c: Common, filter: string): string {
+  const f = filterValue(c, filter)?.filter
+  if (!f || f.values.length !== 2) return ''
+  const [a, b] = [...f.values].sort((x, y) => Number(y.default) - Number(x.default)).map(v => v.label.toLowerCase())
+  return `The ${a} and ${b} totals add up to a little more than the whole City's, because money that one group pays the other is counted in both.`
+}
+
 export const filterSlug = (filter: string) => (filter ? '-' + filter.slice(filter.indexOf(':') + 1) : '')
 
 /** "December 21, 2026", the date of the last change to the files that define the lenses and filters. */

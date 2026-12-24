@@ -7,9 +7,9 @@ import type { View } from 'vega'
 import type { Citation, Lens, Measure, Scale, Series } from './model'
 import type { Flow } from './allmoney'
 import { flowNotes, flowTrend, noteFor, PART_FROM, PARTS } from './allmoney'
-import { BarsSeg, Columns, filteredWords, flowLine, Legend, WORKED_OUT } from './Money'
+import { BarsSeg, Columns, flowLine, Legend, WORKED_OUT } from './Money'
 import {
-  FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, NET_NOTE, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, inputsTrend, isTypeLens, listWords,
+  FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, NET_NOTE, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, filterOverlapNote, inputsTrend, isTypeLens, listWords,
   money, noteHolds, pathName, pct, retrieved, rowTrendSeries, scaleWords, select, tickRow, trendSeries, unitFor, yearsWords,
 } from './model'
 import { Lines, OTHER, SaveChart, SERIES } from './Chart'
@@ -528,8 +528,9 @@ function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fi
     : R ? ` In the ${R.year} structure: each year's figures under the ${R.year} placement of their program's code.` : ' As published: each year\'s figures under that year\'s own placement.'
   const name = pathName(lens, t.named, rootName)
   const title = `${name}: ${FLOW_NAMES[flow].toLowerCase()}, ${span(c)}`
-  const partial = filter && !path.length ? ` ${filteredWords(rootName)}` : ''
-  const sub = `Approved budgets, ${scaleWords(c, scale)}. ${flowLine(flow, city)}${partial}${percent ? " Each part is a share of its year's total, and the totals are in dollars." : ''}${how} ${WORKED_OUT}`
+  // With a filter on and nothing selected: a note below the table, and a comment line at the end of the download
+  const overlap = filter && !path.length ? filterOverlapNote(c, filter) : ''
+  const sub = `Approved budgets, ${scaleWords(c, scale)}. ${flowLine(flow, city)}${percent ? " Each part is a share of its year's total, and the totals are in dollars." : ''}${how} ${WORKED_OUT}`
   const dash = sum.values.includes(null) ? "A dash means that the selection has nothing in that year's budget." : ''
   const notes = byYear(flowNotes(c, flow, t.sel))
   const several = t.all.some(a => a && a.codes.length > 1)
@@ -559,8 +560,10 @@ function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fi
           </table>
         </div>
         {several && <p className="small soft mnote">This follows the selection as a whole. To follow each of its programs, choose “{MEASURE_NAMES.net}”.</p>}
+        {overlap && <p className="small soft mnote">{overlap}</p>}
         <YearNotes c={c} notes={notes} />
-        <TrendFoot c={c} groupings={groupings} fileName={fileName} onCite={onCite} title={title} sub={sub} dash={dash} head="Part" rows={rows} total={sum} shares={percent} />
+        <TrendFoot c={c} groupings={groupings} fileName={fileName} onCite={onCite} title={title} sub={sub} dash={dash} head="Part" rows={rows} total={sum} shares={percent}
+          extra={overlap ? [overlap] : undefined} />
       </section>
     </>
   )

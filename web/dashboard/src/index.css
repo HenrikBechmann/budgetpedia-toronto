@@ -284,3 +284,104 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
 .staff .notes { margin-top: .6rem; padding-left: 1.1rem; }
 .est { color: var(--band); font-weight: 700; text-decoration: none; cursor: help; margin-left: .1rem; }
 .fig tr:not(.staffrow) + tr.staffrow > * { border-top: 2px solid var(--line); }
+
+/* The phone view (cbrief-053, PhoneView.tsx): index.html marks the page. Everything is for the screen only, so print is as it was. */
+.forprint { display: none; }
+@media screen {
+  html.phone { --screen-h: 100dvh; --site: 30px; --bar: 50px; --side: 28px; --v: calc(100vw - var(--side)); --area: calc(100dvh - var(--site)); --below: calc(var(--area) - var(--bar));
+    -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: 0; }
+  html.phone, html.phone body { overflow: hidden; }
+  html.phone .app { min-width: 0; min-height: 0; height: 100dvh; }
+
+  /* The site's name and the Overview link, on one thin row */
+  html.phone header.top { flex: none; height: var(--site); padding: 0 .75rem; align-items: center; justify-content: space-between; gap: 1rem; }
+  html.phone header.top .brand { padding: 0; font-size: .95rem; }
+  html.phone header.top .over { color: #fff; font-size: .9rem; padding: .25rem 0 .25rem 1rem; }
+
+  /* One scroll area. The list is in the first column and the results in the second; the bars lie across both, so that they
+     stay pinned the whole way. The last column keeps the side bar's place clear. */
+  .phscroll { position: relative; flex: none; height: var(--area); overflow: auto; overscroll-behavior: contain; scroll-padding: var(--bar) var(--side) 0 0; }
+  .phinner { --list: min(100vw, 448px); --res: var(--v); display: grid; width: max-content; min-height: 100%;
+    grid-template-columns: var(--list) var(--res) var(--side); grid-template-rows: var(--bar) 1fr; }
+  .ph-compare { --res: calc(2 * var(--v)); }
+  .ph-trend { --res: minmax(max(660px, var(--v)), min-content); }   /* wider where the table needs it, so that no year is cut off */
+  /* On its side, the list and one panel fit together */
+  @media (min-width: 700px) {
+    .phinner { --list: 340px; }
+    .ph-single { --res: calc(var(--v) - var(--list)); }
+  }
+
+  .phbar { grid-area: 1 / 1 / -1 / -1; align-self: start; justify-self: start; position: sticky; top: 0; left: 0; z-index: 10; width: 100vw; height: var(--bar);
+    display: flex; align-items: center; gap: .4rem; padding: 0 .4rem; background: #257de0; touch-action: pan-x pinch-zoom; user-select: none; -webkit-user-select: none; }
+  .phbar button { flex: none; height: 40px; padding: 0 .7rem; border: 1px solid #fff; border-radius: 6px; background: var(--band); color: #fff; font-size: .95rem; }
+  .phbar button.on { background: #fff; color: var(--ink); font-weight: 650; }
+  .phbar .grip { flex: 1; height: 18px; background: repeating-linear-gradient(90deg, rgba(255,255,255,.75) 0 2px, transparent 2px 7px); }
+  .phside { grid-area: 1 / 1 / -1 / -1; align-self: start; justify-self: end; position: sticky; top: var(--bar); right: 0; z-index: 8; margin-top: var(--bar); }
+  .lside { position: sticky; top: 0; z-index: 2; margin: 0 0 calc(-1 * var(--below)) auto; }
+  .phside, .lside { width: var(--side); height: var(--below); display: flex; align-items: center; justify-content: center; background: #257de0; touch-action: pan-y pinch-zoom; }
+  .phside .grip, .lside .grip { width: 14px; height: 40%; background: repeating-linear-gradient(0deg, rgba(255,255,255,.75) 0 2px, transparent 2px 7px); }
+
+  /* The list: in view while the results scroll up and down, with its own scrolling */
+  html.phone .left { grid-area: 2 / 1; align-self: start; top: var(--bar); z-index: 9; height: var(--below); max-height: none; background: #fff; border-right: 0;
+    overflow: hidden auto; overscroll-behavior-y: contain; }
+  html.phone .left.tinted { background: var(--tbg); }
+  html.phone .lhead, html.phone .tree, html.phone .left > .loading { margin-right: var(--side); }
+  html.phone .lhead { position: static; }
+  @media (min-width: 700px) {
+    .lside { display: none; }
+    html.phone .left { border-right: 1px solid var(--line); }
+    html.phone .lhead, html.phone .tree, html.phone .left > .loading { margin-right: 0; }
+  }
+  html.phone .node .twist { width: 40px; font-size: 1.8rem; line-height: 1; }
+  html.phone .node .pick { min-height: 40px; align-items: center; }
+  html.phone .node .nm { white-space: normal; }
+
+  /* The results */
+  html.phone .right { grid-area: 2 / 2; padding: .75rem 0 2rem; }
+  html.phone .right > *, html.phone .cmp > * { margin-left: .6rem; margin-right: .6rem; }
+  html.phone .right > .cmp { margin-left: 0; margin-right: 0; }
+  html.phone .rhead { position: static; margin-top: 0; padding: 0; }
+  html.phone .panel { padding: .75rem .7rem; }
+  /* In Compare and Trend, what isn't a panel, a chart or a table stays in view when the results move sideways */
+  .ph-compare .right > :not(.cmp), .ph-compare .cmp > .metrics, .ph-trend .right > :is(.rhead, .linknote, .fnote, .staffwhy, .notes) {
+    position: sticky; left: .6rem; width: calc(var(--v) - 1.2rem); }
+  .ph-trend .right > section > :is(.notes, .manynote, .ptitle, .reason, .pfoot) { position: sticky; left: 1.3rem; width: calc(var(--v) - 2.75rem); }
+  .ph-trend .right > section > .hscroll { overflow: visible; }
+  .ph-trend .onscreen { width: calc(max(660px, var(--v)) - 2.75rem); }
+  html.phone .cmp > .pair { margin: 0 0 1rem; grid-template-columns: var(--v) var(--v); }
+  html.phone .cmp .pair .panel { margin: 0 .6rem; overflow: visible; }
+  html.phone .cmp .pair .pbody { overflow: visible; padding: .5rem; }
+
+  /* Room for a finger; and 16 pixels in drop-down lists and text boxes, because Safari on iPhones zooms in on smaller ones */
+  html.phone select, html.phone input:not([type="checkbox"]) { font-size: 16px; min-height: 40px; max-width: 100%; }
+  html.phone input[type="checkbox"] { width: 20px; height: 20px; }
+  html.phone .seg button, html.phone .pfoot button, html.phone dialog button, html.phone details.menu summary { min-height: 40px; }
+  html.phone details.menu summary { display: flex; align-items: center; }
+  html.phone .fig .rowbtn { min-height: 32px; }
+  html.phone .seg { flex-wrap: wrap; }
+  html.phone .seg > div { flex-wrap: wrap; max-width: 100%; gap: 1px; background: var(--line); }
+  html.phone .seg button { flex: 1 1 auto; border-left: 0; }
+
+  /* The dialogs, and the settings as wide as the screen */
+  html.phone dialog { max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  html.phone dialog.wide { width: calc(100vw - 16px); }
+  html.phone dialog.drawer, html.phone dialog.phset { margin: 0; width: 100vw; max-width: none; max-height: 100dvh; border: 0; border-radius: 0; }
+  html.phone dialog.phset { height: 100dvh; }
+  html.phone .dhead button { min-width: 40px; }
+  .phset .dhead { position: sticky; top: 0; z-index: 1; background: #fff; }
+  .phset .controls { flex-direction: column; align-items: stretch; gap: .9rem; padding: .9rem 1rem; }
+  .phset .ctl { flex-wrap: wrap; row-gap: .3rem; font-size: .95rem; }
+  .phset .ctl:not(.check) > span { flex: 0 0 100%; }
+  .phset .hbtns { margin: 0; padding: .9rem 1rem; flex-wrap: wrap; }
+  .phset .hbtns button { color: var(--ink); border-color: var(--line); background: #fff; font-size: .95rem; }
+  .phset .hbtns .addr { flex: 1 1 100%; border-color: var(--line); }
+  .phset .ver { padding: 0 1rem 1rem; margin: 0; }
+
+  /* The charts' copies for print: drawn out of sight, as wide as on the fixed 1,000-pixel page that phones had before */
+  html.phone .forprint { display: block; position: absolute; left: -3000px; top: 0; height: 0; overflow: hidden; visibility: hidden; width: 582.5px; }
+  html.phone .ph-compare .forprint { width: 246.75px; }
+}
+@media print {
+  .phbar, .phside, .lside, .onscreen, dialog { display: none !important; }
+  .forprint { display: block; }
+}

@@ -6,6 +6,7 @@ import embed from 'vega-embed'
 import type { VisualizationSpec } from 'vega-embed'
 import { logger, Warn } from 'vega'
 import type { View } from 'vega'
+import { PHONE } from './phone'
 
 export const INK = '#1c2733', SOFT = '#55636f', GRID = '#e6eaee', LINE = '#d5dce2'
 export const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647']
@@ -373,9 +374,30 @@ function textWidth(text: string, font: string): number {
   return ctx.measureText(text).width
 }
 
-function Vega({ spec, onPick, swatches, picker, gaps = false, tableBelow = true, onView }: {
+interface VegaProps {
   spec: VisualizationSpec; onPick?: (key: string) => void; swatches?: Swatches; picker?: Line[]; gaps?: boolean; tableBelow?: boolean; onView?: (view: View | null) => void
-}) {
+  /** Told the lines picked, by name; and, for the printed copy, the lines picked in the chart on the screen. */
+  onPicked?: (names: string[]) => void
+  picked?: string[]
+}
+
+/**
+ * A chart. On a phone it is drawn for the narrow screen, and a second, hidden copy at the width of the desktop layout is
+ * what prints, so that Save as PDF gives the same page as from a larger screen (cbrief-053). The browser prints without
+ * waiting for a chart to be redrawn, so the copy has to be there already. “Save the chart” saves the copy too.
+ */
+function Vega(p: VegaProps) {
+  const [picked, setPicked] = useState<string[]>([])
+  if (!PHONE) return <Drawn {...p} />
+  return (
+    <>
+      <div className="onscreen"><Drawn {...p} onView={undefined} onPicked={setPicked} /></div>
+      <div className="forprint" aria-hidden="true"><Drawn {...p} onPick={undefined} picked={picked} /></div>
+    </>
+  )
+}
+
+function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true, onView, onPicked, picked }: VegaProps) {
   const ref = useRef<HTMLDivElement>(null)
   const viewTo = useRef(onView)
   useEffect(() => { viewTo.current = onView })
@@ -384,6 +406,9 @@ function Vega({ spec, onPick, swatches, picker, gaps = false, tableBelow = true,
   const lines = useRef(picker)
   lines.current = picker
   const chosen = useRef<string[]>([]) // the picked lines' names, kept when the chart is redrawn
+  if (picked) chosen.current = picked
+  const pickedTo = useRef(onPicked)
+  pickedTo.current = onPicked
   const [width, setWidth] = useState(0)
   const [failed, setFailed] = useState('') // the spec that couldn't be drawn, if the last one couldn't
   useEffect(() => {
@@ -446,10 +471,11 @@ function Vega({ spec, onPick, swatches, picker, gaps = false, tableBelow = true,
         const cur = chosen.current
         chosen.current = name === undefined ? [] : cur.includes(name) ? cur.filter(n => n !== name) : [...cur, name]
         signalPick(view)
+        pickedTo.current?.(chosen.current)
       })
     }).catch(fail)
     return () => { done = true; viewTo.current?.(null); finalize?.() }
-  }, [fitted, colours, width, gaps])
+  }, [fitted, colours, width, gaps, picked])
   const bad = failed !== '' && failed === fitted
   return (
     <>

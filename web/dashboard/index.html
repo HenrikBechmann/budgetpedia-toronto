@@ -5,8 +5,11 @@
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <script>
-      // Phones and small tablets get a fixed desktop size, about 1,000 × 700 px: the reader scrolls around it and can pinch-zoom.
-      if (Math.min(screen.width, screen.height) < 1000 && screen.width < 1000) {
+      // Phones, whichever way they are held, keep their own width at normal size and get the phone view (src/PhoneView.tsx).
+      // Small tablets get a fixed desktop size, about 1,000 × 700 px: the reader scrolls around it. Both can pinch-zoom.
+      if (Math.min(screen.width, screen.height) < 600) {
+        document.documentElement.classList.add('phone')
+      } else if (Math.min(screen.width, screen.height) < 1000 && screen.width < 1000) {
         document.querySelector('meta[name=viewport]').setAttribute('content', 'width=1000')
         document.documentElement.classList.add('fixed')
       }

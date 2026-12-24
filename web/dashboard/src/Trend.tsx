@@ -274,7 +274,8 @@ function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: 
   const left = [...leftOut.values()].map(p =>
     `${p.name}, ${reasonsByYears(p.reasons).map(r => `${yearsWords(r.years)}: ${r.text}`).join(' ')}`)
   const how = gather(f => f.notes)
-  const none = gather(f => (f.n === null && f.tags === null && f.none ? [f.none] : []))
+  // Not where a program left out already gives the same reason for the same year (cbrief-053, item 8)
+  const none = gather(f => (f.n === null && f.tags === null && f.none && !f.left.some(x => x.reason === f.none) ? [f.none] : []))
   // For several programs, the estimated counts by method: the full reasons would be one very long block (cbrief-048, item 5)
   const methods = new Map<string, Map<string, number[]>>()
   if (t.total.figs.some(f => f.n !== null && !f.single)) {

@@ -15,9 +15,11 @@ interface Props {
   factor: number
   rootName: string
   onSelect: (path: string[]) => void
+  /** On a phone, a tap on a name only selects it: the arrow opens and closes it (cbrief-053). */
+  arrowOnly?: boolean
 }
 
-export function Outliner({ d, lens, measure, selected, factor, rootName, onSelect }: Props) {
+export function Outliner({ d, lens, measure, selected, factor, rootName, onSelect, arrowOnly }: Props) {
   const [open, setOpen] = useState<Set<string>>(new Set())
   const [closed, setClosed] = useState<Set<string>>(new Set())
   // A selected item's parents are open unless the user has closed them
@@ -69,7 +71,7 @@ export function Outliner({ d, lens, measure, selected, factor, rootName, onSelec
               {n.hasChildren
                 ? <button className="twist" aria-label={opened ? 'Close' : 'Open'} onClick={() => toggle(n.path)}>{opened ? '▾' : '▸'}</button>
                 : <span className="twist" />}
-              <button className="pick" onClick={() => { onSelect(n.path); if (n.hasChildren) toggle(n.path) }} title={note ? `${name(from, n)}\n\n* ${note}` : name(from, n)}>
+              <button className="pick" onClick={() => { onSelect(n.path); if (n.hasChildren && !arrowOnly) toggle(n.path) }} title={note ? `${name(from, n)}\n\n* ${note}` : name(from, n)}>
                 <span className="nm">{name(from, n)}{note && <sup className="mark" aria-label=" (see note)">*</sup>}</span>
                 <span className="amt">{money(n.amount * factor)}</span>
               </button>

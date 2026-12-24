@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { Common, YearData } from './data'
 import { filtered, loadCommon, loadYear } from './data'
 import type { Citation, Lens, Measure, Mode, Step } from './model'
@@ -20,6 +20,9 @@ import type { StaffChoice } from './staffing'
 import { Splitter } from './Splitter'
 import { CiteDialog, RowsDialog } from './Dialogs'
 import { About } from './About'
+import { PhoneView } from './PhoneView'
+import type { PhoneApi } from './PhoneView'
+import { PHONE } from './phone'
 import { BUILT_WORDS, VERSION, VERSION_LINE, VERSION_WORDS } from './version'
 
 const LAYOUT_KEY = 'budgetpedia-dashboard-layout'
@@ -75,6 +78,7 @@ export default function App() {
   const [dialog, setDialog] = useState<{ kind: 'rows'; side: Which } | { kind: 'cite'; c: Citation; title?: string } | null>(null)
   const [layout, setLayout] = useLayout()
   const [about, setAbout] = useState(false)
+  const phone = useRef<PhoneApi>(null)
   // The line saying that a link's selection no longer exists (cbrief-040, item 4)
   const [notice, setNotice] = useState('')
   // The header and the settings bar stay in view while the page scrolls: their height places what sticks below them
@@ -124,7 +128,7 @@ export default function App() {
       if (!data[y]) loadYear(y).then(d => setData(p => ({ ...p, [y]: d }))).catch(e => setError(e.message))
     }
   }, [needed.join()])
-  const header = <Header onAbout={() => setAbout(true)} />
+  const header = PHONE ? <PhoneHeader /> : <Header onAbout={() => setAbout(true)} />
   const drawer = about && <About onClose={() => setAbout(false)} />
   if (error) return <div className="app">{header}<p className="loading">{error}. Try reloading the page.</p>{drawer}</div>
   if (!c || !state) return <div className="app">{header}<p className="loading">Loading…</p>{drawer}</div>
@@ -355,6 +359,130 @@ export default function App() {
   ].join(' ')
   const tintLeft = s.mode === 'compare' ? ` tinted tint-${active}` : ''
 
+  const controls = (
+    <div className="controls" role="toolbar" aria-label="Settings">
+      <Seg label="View" value={s.mode} onChange={actions.mode} options={[['single', 'One panel'], ['compare', 'Compare A and B'], ['trend', 'Trend']]} />
+      <Seg label="Figures" value={staffOn ? 'staffing' : 'amounts'} onChange={v => actions.staff(v === 'staffing')} options={[['amounts', 'Amounts'], ['staffing', 'Staffing']]}
+        disabled={canStaff ? [] : ['staffing']} reasons={{ staffing: staffWhy }} />
+      <label className="ctl">
+        <span>Measure</span>
+        <select value={s.measure} disabled={!!offMeasure || leftMeasure || trendFixed} title={offMeasure ? offMeasure : trendFixed ? `Under “${LENS_INFO[L]?.label ?? L}”, a trend shows the statement's lines, and the type selected sets the measure` : leftMeasure ? 'Set by the type selected on the left' : undefined}
+          onChange={e => go({ ...s, measure: e.target.value as Measure })}>
+          {(Object.keys(MEASURE_NAMES) as Measure[]).map(m => <option key={m} value={m}>{MEASURE_NAMES[m]}</option>)}
+        </select>
+      </label>
+      <Seg label="Dollars" value={s.real ? 'real' : 'nominal'} onChange={v => go({ ...s, real: v === 'real' })} off={offDollars || undefined}
+        options={[['nominal', 'Of each year'], ['real', `${c.base_year} dollars`]]} />
+      <label className="ctl check" title={offPer || undefined}>
+        <input type="checkbox" checked={s.per100k} disabled={!!offPer} onChange={e => go({ ...s, per100k: e.target.checked })} />
+        <span>Per 100,000 population</span>
+      </label>
+      <label className="ctl">
+        <span>Programs</span>
+        <select value={s.filter} onChange={e => actions.filter(e.target.value)}>
+          <option value="">All</option>
+          {c.lensFile.filters.map(f => (
+            <optgroup key={f.id} label={f.name}>
+              {f.values.map(v => <option key={v.value} value={`${f.id}:${v.value}`}>{v.label}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+      <Seg label="Show" off={offShow || undefined} value={s.chart && !offShow ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
+    </div>
+  )
+  const list = (
+    <aside className={'left' + tintLeft}>
+      {PHONE && <div className="lside" aria-hidden="true"><span className="grip" /></div>}
+      <div className="lhead">
+        <Seg label="Select" value={baseOf(s.lens)} onChange={v => v !== baseOf(s.lens) && actions.lens(v)} options={LENSES.map(l => [l.id, l.label])} />
+        <Grouping lens={s.lens} onChange={actions.lens} />
+        {s.mode === 'trend' && LENS_INFO[s.lens]?.restated && (
+          <Seg label="Years" value={s.restate ? 'restated' : 'published'} onChange={v => actions.restate(v === 'restated')}
+            options={[['published', 'As published'], ['restated', `In the ${LENS_INFO[s.lens].def.restated!.year} structure`]]} />
+        )}
+        {s.mode === 'compare' && <p className="for">Selecting for panel <strong>{active.toUpperCase()}</strong>. Click a panel to select for it.</p>}
+      </div>
+      {leftData
+        ? <Outliner key={`${L}|${s.filter}`} d={leftData} lens={L} measure={s.measure} selected={sideOf(active).path} factor={factor(c, leftData.year, scale)}
+            rootName={fname || 'City of Toronto'} onSelect={PHONE ? path => { actions.select(path); phone.current?.slide(active) } : actions.select} arrowOnly={PHONE} />
+        : <p className="loading">Loading {sideOf(active).year}…</p>}
+    </aside>
+  )
+  const results = (
+    <main className="right">
+      {notice && <p className="linknote" role="status">{notice}</p>}
+      {fv && (
+        <div className="fnote">
+          <p><strong>{fname}.</strong> {fv.value.note}</p>
+          <details><summary>Sources</summary><p className="small">{fv.value.source}</p></details>
+        </div>
+      )}
+      {!canStaff && <p className="staffwhy soft small">Staffing isn't available here. {staffWhy}</p>}
+      {s.mode === 'trend' && (
+        <Trend c={c} year={s.a.year} lens={L} path={s.a.path} measure={s.measure} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
+          ticked={s.ticked} onTick={actions.tick} staff={staffOn ? s.staffLine : null} onStaff={actions.staffLine} byInputs={s.byInputs} onByInputs={actions.byInputs}
+          groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
+          onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
+      )}
+      {s.mode !== 'trend' && (
+        <>
+          <div className="rhead">
+            <Seg label="Break down" value={baseOf(s.rlens)} onChange={v => v !== baseOf(s.rlens) && actions.rlens(v)}
+              options={LENSES.map(l => [l.id, l.label])}
+              disabled={offLenses} reasons={offReasons} off={offBreak || undefined} />
+            <Grouping lens={s.rlens} onChange={actions.rlens} off={offBreak || undefined} />
+            {offBreak && <span className="soft small">{offBreak}.</span>}
+            {!offBreak && offLenses.map(id => <span key={id} className="soft small">{LENS_INFO[id].label}: {offReasons[id]}</span>)}
+          </div>
+          {!ready && <p className="loading">Loading…</p>}
+          {ready && s.mode === 'single' && !staffOn && panelFor(figs[0])}
+          {ready && single && figs[0].staff && (
+            <StaffPanel c={c} f={figs[0].staff} scale={scale} groupings={groupings}
+              years={c.years} onYear={y => actions.year('a', y)}
+              selection={selectionName(figs[0].side)} trail={figs[0].side.drill} onTrail={n => actions.trail('a', n)}
+              onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite the staffing measures' })} />
+          )}
+          {ready && s.mode === 'compare' && (
+            <div className="cmp">
+              <div className="pair" style={PHONE ? undefined : { gridTemplateColumns: `minmax(0, ${layout.split}fr) 8px minmax(0, ${1 - layout.split}fr)`, height: layout.pairH }}>
+                {panelFor(figs[0])}
+                {!PHONE && <Splitter label="Resize the panels" value={layout.split} min={0.25} max={0.75} dflt={LAYOUT_DEFAULT.split}
+                  onChange={v => setLayout({ split: v })} measure={(x, r) => (x - r.left) / r.width} />}
+                {panelFor(figs[1])}
+              </div>
+              {!PHONE && <Splitter axis="y" label="Resize the panels and the measurements" value={layout.pairH} min={PAIR_MIN} max={PAIR_MAX} dflt={LAYOUT_DEFAULT.pairH}
+                onChange={v => setLayout({ pairH: v })} measure={(y, r) => y - r.top} />}
+              {metrics}
+            </div>
+          )}
+        </>
+      )}
+      <footer className="notes">
+        <p>
+          <strong>These are approved budgets, not what was actually spent.</strong> The figures are pro forma normalized statements:
+          our rearrangement of the City of Toronto's approved operating budgets into ordinary income statements, partly estimated.
+          Statement base: {c.statement_base}. Revenues are shown as positive amounts, except in net cost, which is expenses less revenues, so revenues count there as negative.
+        </p>
+        {[...new Set([year, ...(s.mode === 'compare' ? [s.b.year] : [])])].sort().map(y => {
+          const l = c.links[String(y)]
+          return l && (
+            <p key={y}>
+              {y}: <a href={l.explanation}>how the figures were made</a> · <a href={l.sheet}>the statement as a Google Sheet</a> · <a href={l.ods}>as an .ods file</a> (revision {c.revision[String(y)]})
+            </p>
+          )
+        })}
+        {(s.real || s.per100k) && <ul>{c.estimates.map(e => <li key={e}>{e}</li>)}</ul>}
+        {groupings && <p className="soft">{cityGroupings ? CITY_GROUPINGS : `${groupingWords()}, from the mapping files, and can change.`} {groupings}.</p>}
+        <p className="soft">
+          <strong>It's a draft, made with an AI assistant.</strong> Separate AI sessions have checked it, but no separate person has.
+          Made by <a href="https://bsky.app/profile/henrikbechmann.bsky.social">Henrik Bechmann</a>. Budgetpedia isn't part of the City of Toronto.
+        </p>
+        <p className="soft small">{VERSION_LINE}</p>
+      </footer>
+    </main>
+  )
+
   return (
     <div className="app" style={{ '--stick-h': `${stickH}px` } as React.CSSProperties}>
       <div className="printonly printhead">
@@ -362,130 +490,26 @@ export default function App() {
         <p>{printed}</p>
         <p className="small">This view: <a href={location.href}>{location.href}</a></p>
       </div>
-      <div className="stick" ref={stick}>
-      {header}
-      <div className="controls" role="toolbar" aria-label="Settings">
-        <Seg label="View" value={s.mode} onChange={actions.mode} options={[['single', 'One panel'], ['compare', 'Compare A and B'], ['trend', 'Trend']]} />
-        <Seg label="Figures" value={staffOn ? 'staffing' : 'amounts'} onChange={v => actions.staff(v === 'staffing')} options={[['amounts', 'Amounts'], ['staffing', 'Staffing']]}
-          disabled={canStaff ? [] : ['staffing']} reasons={{ staffing: staffWhy }} />
-        <label className="ctl">
-          <span>Measure</span>
-          <select value={s.measure} disabled={!!offMeasure || leftMeasure || trendFixed} title={offMeasure ? offMeasure : trendFixed ? `Under “${LENS_INFO[L]?.label ?? L}”, a trend shows the statement's lines, and the type selected sets the measure` : leftMeasure ? 'Set by the type selected on the left' : undefined}
-            onChange={e => go({ ...s, measure: e.target.value as Measure })}>
-            {(Object.keys(MEASURE_NAMES) as Measure[]).map(m => <option key={m} value={m}>{MEASURE_NAMES[m]}</option>)}
-          </select>
-        </label>
-        <Seg label="Dollars" value={s.real ? 'real' : 'nominal'} onChange={v => go({ ...s, real: v === 'real' })} off={offDollars || undefined}
-          options={[['nominal', 'Of each year'], ['real', `${c.base_year} dollars`]]} />
-        <label className="ctl check" title={offPer || undefined}>
-          <input type="checkbox" checked={s.per100k} disabled={!!offPer} onChange={e => go({ ...s, per100k: e.target.checked })} />
-          <span>Per 100,000 population</span>
-        </label>
-        <label className="ctl">
-          <span>Programs</span>
-          <select value={s.filter} onChange={e => actions.filter(e.target.value)}>
-            <option value="">All</option>
-            {c.lensFile.filters.map(f => (
-              <optgroup key={f.id} label={f.name}>
-                {f.values.map(v => <option key={v.value} value={`${f.id}:${v.value}`}>{v.label}</option>)}
-              </optgroup>
-            ))}
-          </select>
-        </label>
-        <Seg label="Show" off={offShow || undefined} value={s.chart && !offShow ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
-      </div>
-      </div>
-
-      <div className="work" style={{ gridTemplateColumns: `${layout.left}px 8px minmax(0, 1fr)` }}>
-        <aside className={'left' + tintLeft}>
-          <div className="lhead">
-            <Seg label="Select" value={baseOf(s.lens)} onChange={v => v !== baseOf(s.lens) && actions.lens(v)} options={LENSES.map(l => [l.id, l.label])} />
-            <Grouping lens={s.lens} onChange={actions.lens} />
-            {s.mode === 'trend' && LENS_INFO[s.lens]?.restated && (
-              <Seg label="Years" value={s.restate ? 'restated' : 'published'} onChange={v => actions.restate(v === 'restated')}
-                options={[['published', 'As published'], ['restated', `In the ${LENS_INFO[s.lens].def.restated!.year} structure`]]} />
-            )}
-            {s.mode === 'compare' && <p className="for">Selecting for panel <strong>{active.toUpperCase()}</strong>. Click a panel to select for it.</p>}
+      {PHONE ? (
+        <>
+          {header}
+          <PhoneView api={phone} compare={s.mode === 'compare'} active={active} mode={s.mode} list={list} results={results}
+            settings={<>{controls}<div className="hbtns"><ViewButtons onAbout={() => setAbout(true)} /></div><p className="soft small ver">{VERSION_LINE}</p></>} />
+        </>
+      ) : (
+        <>
+          <div className="stick" ref={stick}>
+            {header}
+            {controls}
           </div>
-          {leftData
-            ? <Outliner key={`${L}|${s.filter}`} d={leftData} lens={L} measure={s.measure} selected={sideOf(active).path} factor={factor(c, leftData.year, scale)}
-                rootName={fname || 'City of Toronto'} onSelect={actions.select} />
-            : <p className="loading">Loading {sideOf(active).year}…</p>}
-        </aside>
-        <Splitter label="Resize the selection" value={layout.left} min={240} max={640} dflt={LAYOUT_DEFAULT.left}
-          onChange={v => setLayout({ left: v })} measure={(x, r) => x - r.left} />
-        <main className="right">
-          {notice && <p className="linknote" role="status">{notice}</p>}
-          {fv && (
-            <div className="fnote">
-              <p><strong>{fname}.</strong> {fv.value.note}</p>
-              <details><summary>Sources</summary><p className="small">{fv.value.source}</p></details>
-            </div>
-          )}
-          {!canStaff && <p className="staffwhy soft small">Staffing isn't available here. {staffWhy}</p>}
-          {s.mode === 'trend' && (
-            <Trend c={c} year={s.a.year} lens={L} path={s.a.path} measure={s.measure} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
-              ticked={s.ticked} onTick={actions.tick} staff={staffOn ? s.staffLine : null} onStaff={actions.staffLine} byInputs={s.byInputs} onByInputs={actions.byInputs}
-              groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
-              onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
-          )}
-          {s.mode !== 'trend' && (
-            <>
-              <div className="rhead">
-                <Seg label="Break down" value={baseOf(s.rlens)} onChange={v => v !== baseOf(s.rlens) && actions.rlens(v)}
-                  options={LENSES.map(l => [l.id, l.label])}
-                  disabled={offLenses} reasons={offReasons} off={offBreak || undefined} />
-                <Grouping lens={s.rlens} onChange={actions.rlens} off={offBreak || undefined} />
-                {offBreak && <span className="soft small">{offBreak}.</span>}
-                {!offBreak && offLenses.map(id => <span key={id} className="soft small">{LENS_INFO[id].label}: {offReasons[id]}</span>)}
-              </div>
-              {!ready && <p className="loading">Loading…</p>}
-              {ready && s.mode === 'single' && !staffOn && panelFor(figs[0])}
-              {ready && single && figs[0].staff && (
-                <StaffPanel c={c} f={figs[0].staff} scale={scale} groupings={groupings}
-                  years={c.years} onYear={y => actions.year('a', y)}
-                  selection={selectionName(figs[0].side)} trail={figs[0].side.drill} onTrail={n => actions.trail('a', n)}
-                  onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite the staffing measures' })} />
-              )}
-              {ready && s.mode === 'compare' && (
-                <div className="cmp">
-                  <div className="pair" style={{ gridTemplateColumns: `minmax(0, ${layout.split}fr) 8px minmax(0, ${1 - layout.split}fr)`, height: layout.pairH }}>
-                    {panelFor(figs[0])}
-                    <Splitter label="Resize the panels" value={layout.split} min={0.25} max={0.75} dflt={LAYOUT_DEFAULT.split}
-                      onChange={v => setLayout({ split: v })} measure={(x, r) => (x - r.left) / r.width} />
-                    {panelFor(figs[1])}
-                  </div>
-                  <Splitter axis="y" label="Resize the panels and the measurements" value={layout.pairH} min={PAIR_MIN} max={PAIR_MAX} dflt={LAYOUT_DEFAULT.pairH}
-                    onChange={v => setLayout({ pairH: v })} measure={(y, r) => y - r.top} />
-                  {metrics}
-                </div>
-              )}
-            </>
-          )}
-          <footer className="notes">
-            <p>
-              <strong>These are approved budgets, not what was actually spent.</strong> The figures are pro forma normalized statements:
-              our rearrangement of the City of Toronto's approved operating budgets into ordinary income statements, partly estimated.
-              Statement base: {c.statement_base}. Revenues are shown as positive amounts, except in net cost, which is expenses less revenues, so revenues count there as negative.
-            </p>
-            {[...new Set([year, ...(s.mode === 'compare' ? [s.b.year] : [])])].sort().map(y => {
-              const l = c.links[String(y)]
-              return l && (
-                <p key={y}>
-                  {y}: <a href={l.explanation}>how the figures were made</a> · <a href={l.sheet}>the statement as a Google Sheet</a> · <a href={l.ods}>as an .ods file</a> (revision {c.revision[String(y)]})
-                </p>
-              )
-            })}
-            {(s.real || s.per100k) && <ul>{c.estimates.map(e => <li key={e}>{e}</li>)}</ul>}
-            {groupings && <p className="soft">{cityGroupings ? CITY_GROUPINGS : `${groupingWords()}, from the mapping files, and can change.`} {groupings}.</p>}
-            <p className="soft">
-              <strong>It's a draft, made with an AI assistant.</strong> Separate AI sessions have checked it, but no separate person has.
-              Made by <a href="https://bsky.app/profile/henrikbechmann.bsky.social">Henrik Bechmann</a>. Budgetpedia isn't part of the City of Toronto.
-            </p>
-            <p className="soft small">{VERSION_LINE}</p>
-          </footer>
-        </main>
-      </div>
+          <div className="work" style={{ gridTemplateColumns: `${layout.left}px 8px minmax(0, 1fr)` }}>
+            {list}
+            <Splitter label="Resize the selection" value={layout.left} min={240} max={640} dflt={LAYOUT_DEFAULT.left}
+              onChange={v => setLayout({ left: v })} measure={(x, r) => x - r.left} />
+            {results}
+          </div>
+        </>
+      )}
 
       {dlg && dialog?.kind === 'rows' && (
         <RowsDialog d={dlg.d} s={dlg.bd.rows} onClose={() => setDialog(null)}
@@ -511,8 +535,34 @@ function groupingWords(): string {
 /** The compare panels' height, in pixels, within which the divider below them moves. */
 const PAIR_MIN = 240, PAIR_MAX = 1200
 
+const HOME = import.meta.env.DEV ? 'http://127.0.0.1:5183/' : '/'
+
 function Header({ onAbout }: { onAbout: () => void }) {
-  const home = import.meta.env.DEV ? 'http://127.0.0.1:5183/' : '/'
+  return (
+    <header className="top">
+      <div className="brand"><a href={HOME}>Budgetpedia Toronto</a></div>
+      <nav className="tabs" aria-label="Pages">
+        <a href={HOME}>Overview</a>
+        <a href="./" aria-current="page">Dashboard</a>
+      </nav>
+      <span className="ver" title={VERSION_LINE}>Version {VERSION}<br />{BUILT_WORDS}</span>
+      <div className="hbtns"><ViewButtons onAbout={onAbout} /></div>
+    </header>
+  )
+}
+
+/** On a phone: one thin row. The rest of the header is in the Settings panel. */
+function PhoneHeader() {
+  return (
+    <header className="top">
+      <div className="brand"><a href={HOME}>Budgetpedia Toronto</a></div>
+      <a className="over" href={HOME}>Overview</a>
+    </header>
+  )
+}
+
+/** Copy link to this view, Save as PDF and About. */
+function ViewButtons({ onAbout }: { onAbout: () => void }) {
   const [copied, setCopied] = useState<'' | 'yes' | 'failed'>('')
   useEffect(() => {
     if (copied !== 'yes') return
@@ -530,7 +580,8 @@ function Header({ onAbout }: { onAbout: () => void }) {
       t.value = location.href
       t.setAttribute('readonly', '')
       t.style.position = 'fixed'; t.style.opacity = '0'
-      document.body.appendChild(t)
+      // While a dialog is open (Settings, on a phone) only what is inside it can take the focus
+      ;(document.querySelector('dialog[open]') ?? document.body).appendChild(t)
       t.select()
       let ok = false
       try { ok = document.execCommand('copy') } catch { ok = false }
@@ -542,26 +593,18 @@ function Header({ onAbout }: { onAbout: () => void }) {
     navigator.clipboard.writeText(location.href).then(() => setCopied('yes'), failed)
   }
   return (
-    <header className="top">
-      <div className="brand"><a href={home}>Budgetpedia Toronto</a></div>
-      <nav className="tabs" aria-label="Pages">
-        <a href={home}>Overview</a>
-        <a href="./" aria-current="page">Dashboard</a>
-      </nav>
-      <span className="ver" title={VERSION_LINE}>Version {VERSION}<br />{BUILT_WORDS}</span>
-      <div className="hbtns">
-        {copied === 'failed' && (
-          <input className="addr" readOnly value={address} aria-label="This view's address" size={28}
-            ref={el => { if (el && document.activeElement !== el) { el.focus(); el.select() } }}
-            onBlur={() => setCopied('')} />
-        )}
-        <button onClick={copy} title="Copies this page's address, which opens the dashboard on this same view">
-          <span aria-live="polite">{copied === 'yes' ? 'Copied' : copied === 'failed' ? "Couldn't copy" : 'Copy link to this view'}</span>
-        </button>
-        <button onClick={() => window.print()} title="Opens the print dialog: choose Save as PDF there">Save as PDF</button>
-        <button onClick={onAbout} aria-haspopup="dialog">About</button>
-      </div>
-    </header>
+    <>
+      {copied === 'failed' && (
+        <input className="addr" readOnly value={address} aria-label="This view's address" size={28}
+          ref={el => { if (el && document.activeElement !== el) { el.focus(); el.select() } }}
+          onBlur={() => setCopied('')} />
+      )}
+      <button onClick={copy} title="Copies this page's address, which opens the dashboard on this same view">
+        <span aria-live="polite">{copied === 'yes' ? 'Copied' : copied === 'failed' ? "Couldn't copy" : 'Copy link to this view'}</span>
+      </button>
+      <button onClick={() => window.print()} title="Opens the print dialog: choose Save as PDF there">Save as PDF</button>
+      <button onClick={onAbout} aria-haspopup="dialog">About</button>
+    </>
   )
 }
 

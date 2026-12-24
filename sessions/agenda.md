@@ -52,8 +52,6 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **For each year's next spreadsheet revision:** add the notice that our own work is under CC BY 4.0 (agreed, Henrik, 2026-12-22). The published revisions have only the City's licence notice.
 
-**Henrik's to send, if not sent yet:** the reply to Alex, in [pbrief-016](pbrief-016-outside-caveats.md), proposal 5.
-
 **Not checked:** the links in a PDF saved from Safari.
 
 **Small follow-ups from the joint review of December 20,** for the next brief that touches these files:

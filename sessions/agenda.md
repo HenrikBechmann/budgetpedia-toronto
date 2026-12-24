@@ -70,6 +70,7 @@ Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-
 
 **After that:**
 - Activity matching and small multiples.
+- **A one-page support table for the whole City** (an idea only, not decided; from a 2024 table that Henrik made earlier and showed on 2026-12-24). One row for each group, and three columns: operating deficit or surplus, internal transfers, and what's left for "Taxes and general revenue". Groups that need support come first, then the ones that provide it, and the last figure is the property tax. It would take in the idea of "Taxes and general revenue" as a measure of its own.
 - The TTC's split between its two programs: use the budget book's Wheel-Trans total instead of the split by pay? Decide it when 2027 is prepared (cbrief-050, question 2).
 - The `prepare-staff-positions` skill has been tested on 2020 only. Its first real use will be 2027.
 

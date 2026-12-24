@@ -4,7 +4,7 @@ The City of Toronto's approved operating budgets for each year from 2019 to 2026
 
 ## How to use it
 
-- **Choose a view.** *One panel* shows one year. *Compare A and B* shows two side by side, with the difference below them. *Trend* shows 2019 to 2026. In Trend, *Break down* splits your selection into its own parts, such as a program's services, or, with *By inputs*, into our statement's lines, such as Outsourcing.
+- **Choose a view.** *One panel* shows one year. *Compare A and B* shows any two selections side by side, such as two programs, or one program in two different years, with the difference below them. *Trend* shows 2019 to 2026. In Trend, *Break down* splits your selection into its own parts, such as a program's services, or, with *By inputs*, into our statement's lines, such as Outsourcing.
 - **Select on the left.** Click a line in the list to select it. In Compare, the list selects for the panel that is outlined and coloured the same as the list. Click a panel to select for it instead.
 - **Break it down on the right.** The panel splits your selection another way. Click a row or a bar to look inside it, and use the trail above the table to step back.
 - **Settings.** The figures (amounts or staffing), the measure (expenses, revenues, internal transfers or net cost), dollars of each year or 2026 dollars, per 100,000 population, which programs, and a table or a chart.
@@ -80,7 +80,7 @@ The City of Toronto's approved operating budgets for each year from 2019 to 2026
 
 ## Others working with these figures
 
-Alex Freeman built [an independent analysis](https://freems88.github.io/budgetpedia-toronto-analysis/) on these figures, and his list of points for readers helped us review ours. His work is [on GitHub](https://github.com/Freems88/budgetpedia-toronto-analysis). We haven't checked the figures on his page.
+For a clear-eyed overview of the restated City of Toronto budgets, see [Alex Freeman's independent analysis](https://freems88.github.io/budgetpedia-toronto-analysis/). It takes you through the budget from top to bottom on one page. Our dashboard lets you explore the same budgets for yourself, so the two go well together. His list of points for readers also helped us review ours. His work is [on GitHub](https://github.com/Freems88/budgetpedia-toronto-analysis). We compared the main figures on his page with ours on December 24, 2026, and they matched.
 
 ## Who made this
 

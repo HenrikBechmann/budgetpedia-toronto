@@ -21,7 +21,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - **Next:** a review in a fresh session.
 - **For cbrief-055:** its three notes make the guide's "23 notes" 26, and the zip must be rebuilt. A push with a new zip needs `git -c http.postBuffer=20000000 push`.
 - **Front page:** the approved wording for the table and for Alex's page is in `web/public/index.html`, not deployed. Henrik approved both, and the dashboard's paragraph below the chart (2026-12-24).
-- **The dashboard's About** (`web/dashboard/src/about.md`), once cbrief-054 has finished testing: put in the front page's wording about Alex's page, and change the sentence on Compare to "*Compare A and B* shows any two selections side by side, such as two programs, or one program in two different years, with the difference below them." Henrik approved both (2026-12-24).
+- **The dashboard's About** has the front page's wording about Alex's page, and says that Compare shows any two selections (Henrik approved both, 2026-12-24). It was changed after cbrief-054 built version 1.2.1, so build again before deploying.
 
 **Problem reports** go to GitHub issues or Henrik's Bluesky profile, as the guide says (Henrik agreed, 2026-12-24).
 

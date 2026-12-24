@@ -16,7 +16,13 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Next: run [cbrief-054](cbrief-054-phone-faults.md)** ("run the next cbrief"). It fixes those five faults, as Henrik decided on December 24, and the words "click a row" above a chart. Then Henrik tries it on a phone, a fresh session reviews it, and it's deployed when Henrik says.
 
-**Waiting for Henrik:** nothing now. **For the planner, once [cbrief-056](cbrief-056-all-years-one-table.md) is finished:** put its approved wording on the front page (Henrik, 2026-12-24: "yes, wording approved"), to go live when Henrik says to deploy. Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-055 waits only for cbrief-054, which waits for the Workboxes "clear". The wording of the three notes in [cbrief-055](cbrief-055-all-the-money-measures.md) is approved (Henrik, 2026-12-24: "ok").
+**The table of all eight years is done** ([cbrief-056](cbrief-056-all-years-one-table.md), 89d7dde). The planner checked the committed zip with its own script: every row and label equals the yearly files, every statement line matches, and the six worked answers in the guide are right.
+- **To fix before the review:** in the guide inside the zip, the link to the City's files isn't made absolute, so it's broken there.
+- **Then:** a review in a fresh session.
+- **For cbrief-055:** its three notes make the guide's "23 notes" 26, and the zip must be rebuilt. A push with a new zip needs `git -c http.postBuffer=20000000 push`.
+- **Front page:** the approved wording for the table and for Alex's page is in `web/public/index.html`, not deployed. `about.md` still needs Alex's wording, once cbrief-054 has finished with it.
+
+**Waiting for Henrik:** whether the guide may send problem reports to GitHub issues or Henrik's Bluesky profile; and a heading for the front page's "What's next", which no longer names anything that comes next. Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-055 waits only for cbrief-054, which waits for the Workboxes "clear". The wording of the three notes in [cbrief-055](cbrief-055-all-the-money-measures.md) is approved (Henrik, 2026-12-24: "ok").
 
 **pbrief-017 is done** (8ffaece). Its last look found that the whole City's Trend totals don't fit on a narrow phone, so cbrief-055 now covers that.
 
@@ -49,7 +55,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 ## Still open from earlier days
 
-**The combined table of all eight years** (Henrik, 2026-12-22). The dashboard shows the figures, but people working in their own tools need every row of every year in one file. The front page promises it as "Next". The terms are settled, and [cbrief-056](cbrief-056-all-years-one-table.md) is written from the eight agreed points (Henrik, 2026-12-24). It can run now, beside cbrief-055.
+**The combined table of all eight years** (Henrik, 2026-12-22). The dashboard shows the figures, but people working in their own tools need every row of every year in one file. The front page promises it as "Next". The terms are settled, and [cbrief-056](cbrief-056-all-years-one-table.md) is written from the eight agreed points (Henrik, 2026-12-24). It's done; see the carryforward above.
 
 **Matching activities across years** (agreed, Henrik, 2026-12-22, for after the deploy). Programs, services, categories and sub-categories are matched by code. Commitment items won't be.
 - There are 306 to 337 activities a year and 709 different names over the eight years, of which 96 are in all eight.

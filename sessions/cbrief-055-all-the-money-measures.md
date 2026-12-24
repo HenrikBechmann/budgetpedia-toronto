@@ -133,6 +133,8 @@ The notes that exist show under the new measures wherever their lines or codes a
 
 **Output:** the dashboard's code and About text; `mappings/trend-notes.csv`; `scripts/export_dashboard.py`; and CLAUDE.md's line on `trend-notes.csv` if the new column needs a word there (ask the planner first). A mapping file for the corporate accounts, if you choose one, needs a reason and a source for each row.
 
+**Then rebuild the table of all eight years** (cbrief-056), because its zip carries the notes. Change "23 notes" to "26 notes" in `docs/2019-2026-all-years-table.md`, and run `.venv/bin/python scripts/export_all_years.py`, which stops until the guide agrees. If the new `measures` column should show in the zip's notes file, ask the planner first. Do this once, when the notes are final, because each rebuild adds about 3 MB to git. A push with a new zip needs `git -c http.postBuffer=20000000 push origin main`.
+
 **Order of work:** the arithmetic first, with checks 1 to 5, and commit it. Then one program, the list, Compare, Trend, and the phone.
 
 **Checks.** Write them as a script that can be run again, and give the numbers in the Report:

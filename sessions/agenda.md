@@ -29,7 +29,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Drive:** all 325 source files are there (December 23).
 
-**Usage:** 66% of the week and 98% of Fable at the last reading. Both reset on Sunday, December 27, at 12:00 AM. Use Opus until then. Ask about a cap for the new week.
+**Usage:** 7% of the week and 10% of Fable on December 24, at about 11 AM (Henrik's reading). The reading before it was 66% and 98%. Both reset on Sunday, December 27, at 12:00 AM. Budgetpedia stays on Opus, which leaves Fable to Workboxes (Henrik, 2026-12-22). Ask about a cap for the new week.
 
 **Workboxes** has priority on this machine. Ask its planner before any build, browser or full-CPU script, and check `ps` just before starting. When it sends a hold, Budgetpedia runs no browser, build, dev server or full-CPU script until "clear" or a granted gap. Pass each hold to every running coder.
 

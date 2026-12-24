@@ -16,6 +16,10 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **[cbrief-054](cbrief-054-phone-faults.md) is done** (46e2e9b, version 1.2.1, not deployed): the five faults, and "click a bar" above a chart. Next, in this order: Henrik tries it on a phone, a fresh session reviews it, it's built again and deployed when Henrik says (with "(2)" beside the front page's date if that's still December 24), and then cbrief-055 starts.
 
+**From Henrik's trial on a phone** (2026-12-24, still going on), for one small brief once it ends. Neither is new in 1.2.1:
+- **"The popup over a trend chart can get in the way."** The planner suggests, on phones only, no floating popup: a tap on a year puts its amounts in a box just below the chart.
+- **A tap opened "an editor", and Henrik got lost.** Probably the link to a statement's Google Sheet, or a "Source" link to GitHub; both replace the dashboard in the same tab. The planner suggests a new tab for every link to another site, as in About.
+
 **Waiting for Henrik:** the three points to judge on the phone, listed in cbrief-054's Report. cbrief-055 now also mends the amounts cut off at the right edge of existing charts on narrow phones (Henrik approved, 2026-12-24).
 
 **The table of all eight years is done** ([cbrief-056](cbrief-056-all-years-one-table.md), 89d7dde). The planner checked the committed zip with its own script: every row and label equals the yearly files, every statement line matches, and the six worked answers in the guide are right.

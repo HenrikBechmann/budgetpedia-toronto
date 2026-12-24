@@ -34,7 +34,7 @@ depends_on: none
 
 4. **Phones under 700 pixels long, held sideways, show two side bars.** The list stops at 448 pixels, so its own bar shows beside the main one. Below 700 pixels, make the list as wide as the screen†, so that its bar covers the main one, as it does upright. From 700 pixels, nothing changes: the list is 340 pixels wide, beside the results. The code that works out where the view is, in `PhoneView.tsx`, measures the page, so it should follow. Check it. Correct any comment that gives the old width.
 
-5. **At 320 pixels wide, the staffing table in One panel runs under the side bar.** It has a least width of 20rem (`index.css:284`). Drop that on phones.
+5. **At 320 pixels wide, the staffing table in One panel runs under the side bar.** It has a least width of 20rem (`index.css:283`). Drop that on phones.
 
 **One more thing to look into.** At 568 × 320, in Trend as a chart, three sideways drags didn't move the view in a check that was stopped before anyone looked into it. Two started near the list's right edge, and one on the top bar's grip. The finished review found no such fault, so the check itself may be wrong. Find out which. If it's a fault, fix it if the fix is small. If not, describe it in the Report.
 

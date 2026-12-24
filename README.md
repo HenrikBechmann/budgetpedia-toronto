@@ -50,6 +50,7 @@ The proposed approach is to leave the City's original figures untouched and reco
 | `notes/` | Project notes and background |
 | `sessions/` | Planning and coding briefs, with review notes |
 | `ai-scripts/` | Small tools for looking things up and checking work |
+| `CHANGELOG.md` | [What has changed](CHANGELOG.md) in the figures, the data files, the front page and the dashboard, by date |
 | `CLAUDE.md` | Working rules, file layout and a short list of known data problems |
 
 The spreadsheets are in `data/summary by category/source/`.
@@ -61,6 +62,8 @@ The budget books, annual financial reports, council agenda items, budget notes a
 ## Using the figures
 
 These are approved budgets, not actual spending. Before comparing years or quoting totals, read [Known problems in the City's budget files](notes/known-data-problems.md). In particular, the spreadsheet totals don't match the totals in the City's budget books. The reason is known for every year.
+
+If you have used these figures before, or your scripts read these files, see [what has changed](CHANGELOG.md).
 
 ## Licences and credit
 

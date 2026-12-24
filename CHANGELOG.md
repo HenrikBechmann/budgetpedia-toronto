@@ -1,0 +1,111 @@
+# Changelog
+
+What has changed in Budgetpedia Toronto's figures, data files, [front page](https://budgetpedia.ca/) and [dashboard](https://budgetpedia.ca/dashboard/), newest first. It's for people who use the figures, or whose scripts read the files.
+
+- **Figures:** amounts or counts that changed.
+- **Data files:** files, columns, codes or names that were added or changed, in `output/`, `mappings/` and `data/summaries/`.
+- **Dashboard and front page:** what a visitor would notice.
+- **Corrections:** mistakes that we found and fixed.
+
+The list starts on December 19, 2026, when the first spreadsheet was published. Each yearly spreadsheet has a revision number, and the earlier revisions stay available. The pages in `docs/` link to them, and explain the changes in more detail.
+
+## 2026-12-24
+
+**Data files**
+
+- New: `output/2019-2026.normalized-budget.zip`, with every row of all eight years in one table. The zip also has prices and population, notes on years that can't be compared, a list of services that moved between programs, and [a guide](docs/2019-2026-all-years-table.md). Its figures are the same as in the yearly files.
+
+**Dashboard and front page**
+
+- Dashboard 1.2.0: a layout for phones.
+- Dashboard 1.2.1: fixes to the phone layout, and clearer wording about opening a bar to see what's inside it.
+- The front page links to the table of all eight years, and says more about the dashboard and about Alex Freeman's analysis.
+
+## 2026-12-23
+
+**Figures**
+
+- Staff positions: 13 operating counts for 2020 and 2021 now come from the City's approved budget notes, instead of our estimates. One count changed: Parks, Forestry and Recreation in 2020, from 4,482.2 to 4,481.2.
+
+**Data files**
+
+- `mappings/trend-notes.csv` has three more notes on years that can't be compared, for 23 in all.
+
+**Dashboard and front page**
+
+- The dashboard is public. It follows programs, services and categories from 2019 to 2026.
+- Dashboard 1.1.0: notes about the World Cup, City Planning and housing, and small fixes.
+- Dashboard 1.1.1: the new staff counts, and small fixes.
+- Visits to the front page and the dashboard are now counted, without cookies. A notice on both says what is counted.
+
+## 2026-12-22
+
+**Data files**
+
+- New: `output/staffing.csv`, with operating positions, pay and support by program and year. It gives the source of each count, and says which are estimates.
+- New in `mappings/`:
+  - codes that stay the same from year to year, for services, categories and sub-categories: `codes.services.csv`, `codes.categories.csv` and `codes.sub-categories.csv`
+  - services grouped by what they do, in our version and the City's: `service-functions.budgetpedia.csv` and `service-functions.city.csv`
+  - notes on years that can't be compared: `trend-notes.csv`
+  - our estimates of staff positions, and the program code for each count: `staff-positions.estimates.csv` and `staff-positions.program-codes.csv`
+  - settings for the dashboard: `lenses.csv` and the files that start with `lens-`
+
+## 2026-12-21
+
+No figure changed.
+
+**Data files**
+
+- The statement line `Property tax` is now `Property tax and special levies`, in all eight years. **If your script looks for the old name, change it.** The new name is in the `group` column of `output/{year}.statement.csv` and `output/{year}.normalized-budget.csv`.
+- New in `mappings/`:
+  - one code for each program in all years: `codes.programs.csv`
+  - where each program sits in the City's organization: `codes.org-areas.csv`, `program-organization.csv` and `organization-sources.csv`
+  - services that moved between programs: `program-scope-changes.csv`
+  - tidied names for a few of the City's labels: `display-labels.csv`
+  - which programs are tax-supported and which are rate-supported: `filters.csv` and `program-filters.csv`
+- Spreadsheets with the new line name: 2026 revision 4, and revision 3 of 2019 to 2025.
+
+## 2026-12-20
+
+**Figures**
+
+- **Revenues and expenses are $30 million to $37 million lower in every year. No operating surplus changed.** Some money that moves inside the City was counted as both a revenue and a cost. It no longer is:
+  - Payments from the City's own agencies and boards, and transfers from the Parking Authority, now lower the programs' costs, on the line `Offsets`. This is most of the change.
+  - Exhibition Place's rent subsidy for the Royal Agricultural Winter Fair is out of both revenues and expenses, because the City pays itself.
+  - For 2022 to 2026, payments labelled from and to "current" are now internal charges, as they already were for 2020 and 2021.
+
+  In millions of dollars:
+
+  | Year | Revenues before | Revenues now | Expenses before | Expenses now | Operating surplus |
+  |---|---:|---:|---:|---:|---:|
+  | 2019 | 12,174.2 | 12,139.0 | 10,482.3 | 10,447.1 | 1,691.9 |
+  | 2020 | 12,447.0 | 12,410.0 | 10,625.7 | 10,588.8 | 1,821.3 |
+  | 2021 | 13,134.5 | 13,104.5 | 11,181.1 | 11,151.1 | 1,953.5 |
+  | 2022 | 13,943.5 | 13,908.4 | 11,935.9 | 11,900.8 | 2,007.6 |
+  | 2023 | 15,009.8 | 14,976.0 | 12,886.6 | 12,852.8 | 2,123.2 |
+  | 2024 | 15,427.0 | 15,392.7 | 13,788.1 | 13,753.8 | 1,638.9 |
+  | 2025 | 16,973.6 | 16,938.8 | 15,156.3 | 15,121.6 | 1,817.2 |
+  | 2026 | 16,981.5 | 16,945.3 | 15,732.3 | 15,696.2 | 1,249.1 |
+
+- Amounts in `output/` are now rounded to the cent. Four of the City's amounts had fractions of a cent.
+
+**Data files**
+
+- New: the restated budgets for 2022, 2021, 2020 and 2019, each with a page in `docs/` and a spreadsheet, revision 1.
+- Spreadsheets with the new figures: 2026 revision 3, and revision 2 of 2019 to 2025.
+
+**Dashboard and front page**
+
+- The front page is public. Its chart was added the same day.
+
+## 2026-12-19
+
+**Data files**
+
+- First spreadsheets published: the restated budgets for 2026, 2025, 2024 and 2023, revision 1. Each year has a page in `docs/`, and its files in `output/`.
+- 2026 revision 2 has new wording. No figure changed.
+- New in `data/summaries/`: staff positions by program, 2019 to 2026, and Toronto's yearly price index and population.
+
+**Corrections**
+
+- The page for 2026 said that fines and penalties include those for late property tax. They are probably in investment income instead, and the page now says so. No figure changed.

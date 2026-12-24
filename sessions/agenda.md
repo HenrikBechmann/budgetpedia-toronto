@@ -2,7 +2,7 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill. Older versions, with the settled items in full, are in this file's git history.
 
-Last updated: 2026-12-23
+Last updated: 2026-12-24
 
 ## Carryforward from Wednesday, December 23, 2026
 
@@ -12,18 +12,16 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Done and deployed December 23:** [cbrief-051](cbrief-051-counts-from-approved-notes.md) (13 staff counts from the approved budget notes) and [cbrief-052](cbrief-052-review-fixes.md) (the visits notice, and four small fixes). The planner recomputed the staff figures: only Parks, Forestry and Recreation 2020 changes, and our estimated share is 26.0% in 2020 and 40.0% in 2021 (the Brief's 45% was the planner's error). A fresh session reviewed both on December 23 (ee87273): both pass.
 
-**Waiting for Henrik:** nothing.
+**December 24: [cbrief-053](cbrief-053-phone-view.md)** (the dashboard on a phone, and the two small fixes approved on December 23) is built as version 1.2.0 from f94fd33, **not deployed**. A fresh session reviewed it (c28c673): it passes, with five small layout faults on phones.
 
-**Put these in the next dashboard brief.** Two small fixes from those reviews, approved by Henrik on December 23 ("both approved as recommended"). They don't need a deploy of their own.
-1. In About, "Some programs' approved budget notes give the split": drop "approved". Solid Waste 2020 comes from staff's version, and the TTC's 2022 count from staff's 2023 note.
-2. In a staffing trend of one left-out program, such as City Council, show its reason once instead of in two lists (`staffNotes` in `Trend.tsx`).
+**Waiting for Henrik:** whether to deploy cbrief-053 now, and fix the five faults in the next dashboard change (recommended), or to fix findings 1 and 2 first. Before the deploy: the front page's "Last updated" line, a commit, and a new build.
 
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.
 - The TTC's split between its two programs: use the budget book's Wheel-Trans total instead of the split by pay? Decide it when 2027 is prepared (cbrief-050, question 2).
 - The `prepare-staff-positions` skill has been tested on 2020 only. Its first real use will be 2027.
 
-**Not checked by anyone:** the dashboard in Safari, in Firefox and on a real phone.
+**Not checked by anyone:** the dashboard in Safari, in Firefox and on an iPhone. Henrik has tried cbrief-053's build on an Android phone.
 
 **Drive:** all 325 source files are there (December 23).
 

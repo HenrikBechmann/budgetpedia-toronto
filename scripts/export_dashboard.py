@@ -193,6 +193,68 @@ def groupings_as_of(files):
     return {"date": max(dated) if dated else "", "complete": len(dated) == len(dates), "files": dates}
 
 
+# The group of mappings/program-organization.csv that holds the corporate accounts, where the City collects its taxes
+CORPORATE_GROUP = "Corporate accounts"
+
+
+def corporate_accounts(with_rows):
+    """Each year's corporate accounts: the program codes that mappings/program-organization.csv places in the group
+    "Corporate accounts". The dashboard's two measures of all the money (cbrief-055) count their revenue as taxes and
+    general revenue, so the list is a grouping: it comes from the mapping file, not from the dashboard's code."""
+    out = {y: set() for y in YEARS}
+    for i, r in enumerate(mread("program-organization.csv"), start=2):
+        if r["group"] != CORPORATE_GROUP:
+            continue
+        if not approved(r):
+            raise SystemExit(f"program-organization.csv line {i}: status is {r['status']!r}")
+        for y in span(r["years"]):
+            if y in out and r["program_code"] in with_rows[y]:
+                out[y].add(r["program_code"])
+    for y in YEARS:
+        if not out[y]:
+            raise SystemExit(f"program-organization.csv: no program with rows is in the group {CORPORATE_GROUP!r} in {y}")
+    return {y: sorted(out[y]) for y in YEARS}
+
+
+BOOK_RESULTS = ("matches", "subsidy", "subsidy together")
+
+
+def book_net(with_rows):
+    """Where a program's taxes and general revenue can be checked against the budget book, from
+    mappings/program-book-net.csv: by year and program code, "matches" (within $50,000 of the net budget beside
+    the program in the book's table of net expenditures), "subsidy" (so once the table's line for the Toronto
+    Community Housing subsidy is added) or "subsidy together" (so only for two programs together, 2022). A
+    program and year without a row gets no claim on the dashboard. ai-scripts/check_all_money.mjs (check 4)
+    tests every row against the books, which this script doesn't read."""
+    out, pairs = {y: {} for y in YEARS}, {}
+    known = {r["code"] for r in mread("codes.programs.csv")}
+    for i, r in enumerate(mread("program-book-net.csv"), start=2):
+        where = f"program-book-net.csv line {i}"
+        code, other = r["program_code"], r["together_with"]
+        if code not in known or (other and other not in known):
+            raise SystemExit(f"{where}: {code!r} or {other!r} isn't a code in mappings/codes.programs.csv")
+        if r["result"] not in BOOK_RESULTS:
+            raise SystemExit(f"{where}: result is {r['result']!r}, not one of {BOOK_RESULTS}")
+        if (r["result"] == "subsidy together") != bool(other):
+            raise SystemExit(f"{where}: together_with goes with the result \"subsidy together\", and only with it")
+        if not r["reason"].strip() or not r["source"].strip():
+            raise SystemExit(f"{where}: the reason or the source is missing")
+        if not approved(r):
+            raise SystemExit(f"{where}: status is {r['status']!r}")
+        for y in span(r["years"]):
+            if y not in out or code not in with_rows[y]:
+                raise SystemExit(f"{where}: {code} has no rows in {y}")
+            if code in out[y]:
+                raise SystemExit(f"{where}: {code} has two rows for {y}")
+            out[y][code] = r["result"]
+            if other:
+                pairs[(y, code)] = other
+    for (y, code), other in pairs.items():
+        if pairs.get((y, other)) != code:
+            raise SystemExit(f"program-book-net.csv: {code} is together with {other} in {y}, but not the reverse")
+    return {y: dict(sorted(out[y].items())) for y in YEARS}
+
+
 def lenses(name_of, display):
     """The lenses, from mappings/lenses.csv and lens-levels.csv, with their lookups by code and year."""
     files = {"lenses.csv", "lens-levels.csv", "lens-notes.csv", "codes.programs.csv"}
@@ -668,8 +730,13 @@ def main():
     common = {"years": list(YEARS), "base_year": 2026, "statement_base": "City of Toronto budgets",
               "price_index": {y: float(idx[y]) for y in YEARS}, "population": {y: pop[y] for y in YEARS},
               "estimates": est, "trend_notes": notes, "revision": rev, "links": links, "statements": statements,
-              "display": table, "codes": code_info, "staffing": staffing(with_rows)}
+              "display": table, "codes": code_info, "staffing": staffing(with_rows),
+              "corporate_accounts": corporate_accounts(with_rows), "book_net": book_net(with_rows)}
     (OUT / "common.json").write_text(json.dumps(common, indent=1, ensure_ascii=False))
+    print("common.json: corporate accounts, from program-organization.csv: "
+          + "; ".join(f"{y} {', '.join(v)}" for y, v in common["corporate_accounts"].items()))
+    print("common.json: programs checked against the budget book, from program-book-net.csv: "
+          + ", ".join(f"{y} {len(v)}" for y, v in common["book_net"].items()))
     st = common["staffing"]
     print(f"common.json: staffing from {st['file']} ({st['produced_on']}), "
           + ", ".join(f"{y} {len(c)} codes" for y, c in st["by_year"].items()))

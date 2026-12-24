@@ -78,6 +78,10 @@ export interface StaffEntry {
 }
 export interface StaffingFile { file: string; produced_on: string; notes: string[]; by_year: Record<string, Record<string, StaffEntry>> }
 
+/** "matches": within $50,000 of the net budget beside the program in the book. "subsidy": so once the book's line for
+ *  the Toronto Community Housing subsidy is added. "subsidy together": so only for two programs together (2022). */
+export type BookNet = 'matches' | 'subsidy' | 'subsidy together'
+
 export interface Common {
   years: number[]
   base_year: number
@@ -91,15 +95,20 @@ export interface Common {
   statements: Record<string, StatementLine[]>
   display: Partial<Record<Col, Record<string, string>>>  // published label -> label shown
   codes: Record<string, Record<string, CodeInfo>>         // "program", "service", "category", "sub_category" -> code -> its name
+  corporate_accounts: Record<string, string[]>            // year -> the program codes where the City collects its taxes
+  /** year -> program code -> how its taxes and general revenue compares with the net budget in the City's budget book
+   *  (mappings/program-book-net.csv). A program without an entry makes no claim. */
+  book_net: Record<string, Record<string, BookNet>>
   staffing: StaffingFile
   lensFile: LensFile
 }
 
-const base = import.meta.env.BASE_URL + 'data/'
+// Read when the data loads, not before, so that the arithmetic can also run outside the browser (ai-scripts/check_all_money.mjs)
+const base = () => import.meta.env.BASE_URL + 'data/'
 
 let commonPromise: Promise<Common> | null = null
 export function loadCommon(): Promise<Common> {
-  const get = (f: string) => fetch(base + f).then(r => {
+  const get = (f: string) => fetch(base() + f).then(r => {
     if (!r.ok) throw new Error('Could not load the dashboard data')
     return r.json()
   })
@@ -111,7 +120,7 @@ const yearCache = new Map<number, Promise<YearData>>()
 export function loadYear(year: number): Promise<YearData> {
   let p = yearCache.get(year)
   if (!p) {
-    p = Promise.all([loadCommon(), fetch(`${base}year-${year}.json`).then(r => {
+    p = Promise.all([loadCommon(), fetch(`${base()}year-${year}.json`).then(r => {
       if (!r.ok) throw new Error(`Could not load ${year}`)
       return r.json()
     })]).then(([c, raw]) => decode(raw, c))
@@ -120,9 +129,10 @@ export function loadYear(year: number): Promise<YearData> {
   return p
 }
 
-interface RawYear { year: number; produced_on: string; columns: string[]; labels: Record<Col, string[]>; rows: number[][] }
+export interface RawYear { year: number; produced_on: string; columns: string[]; labels: Record<Col, string[]>; rows: number[][] }
 
-function decode(raw: RawYear, c: Common): YearData {
+/** A year's file as columns. Exported for the checks that run the arithmetic outside the browser. */
+export function decode(raw: RawYear, c: Common): YearData {
   const display = c.display ?? {}
   const n = raw.rows.length
   const cols = {} as Record<Col, Int32Array>

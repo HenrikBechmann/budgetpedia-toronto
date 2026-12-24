@@ -1,6 +1,6 @@
 ---
 title: Two new measures on the dashboard, "Where all the money comes from" and "Where all the money goes"
-status: queued
+status: running
 written: 2026-12-24
 written_at: f9d354d
 depends_on: pbrief-017 (Henrik's approval recorded in its Approval section) and cbrief-054 (done; it changes the same files)

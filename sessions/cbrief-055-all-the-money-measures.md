@@ -69,6 +69,7 @@ Work in full precision, and round only for display. With a filter, the same step
 - **Dollars or percent:** dollars first, percent of each bar as a choice.
 - **Small parts:** under half a pixel, not drawn, but in the table. A part has its figure on it only if it fits. Pointing at it, or reaching it by keyboard, shows its name, amount and percent.
 - **On a phone (360 pixels):** as in the mock-up's two phone frames, inside the layout of cbrief-053 and cbrief-054. The page mustn't scroll sideways. In the new charts, no amount may be cut off at the right edge at 320 or 360 pixels, as some are in the charts that exist (found by cbrief-054).
+- **The Trend's totals on a phone:** in the mock-up at 360 pixels, the whole City's eight totals (such as "18,621.8") were wider than their columns, and the columns drifted away from their own years (found by pbrief-017, 2026-12-24). Every total must be legible, and sit above its own column and year, at 320 and 360 pixels. If the full totals don't fit, shorten them, for example to "18.6B", and leave the exact ones to the table. The mock-up's own fix was a box that scrolls sideways. Don't copy it unless it fits the scrolling that cbrief-053 and cbrief-054 set up.
 
 **Colours** (checked in pbrief-017 for colour-blind and normal vision). The same money has the same colour on both bars. Some fills are pale, so the table is always shown with the chart.
 
@@ -143,7 +144,7 @@ The notes that exist show under the new measures wherever their lines or codes a
 6. **The comparison table** starts from the figure that the dashboard shows for Revenues and Expenses, and adds up to the total, for every selection.
 7. **Nothing else moved.** Record the four existing measures' totals, tables and downloads for a set of links before and after. They're identical, apart from the new line under net cost.
 8. **Links:** every new address opens what it was made from, including Compare and Trend. Every kind of unavailable selection shows its reason, and names the measure really shown. An unknown measure shows its message.
-9. **By eye,** at desktop width and at 360 pixels: Shelter, Toronto Water, Toronto Building, Non-Program Expenditures, the corporate accounts, a group, the whole City, and the whole City in 2021. Try the keyboard as well.
+9. **By eye,** at desktop width and at 360 pixels: Shelter, Toronto Water, Toronto Building, Non-Program Expenditures, the corporate accounts, a group, the whole City, and the whole City in 2021. Include the whole City's Trend at 320 and 360 pixels, which has the longest totals. Try the keyboard as well.
 10. `check_organization.py`, the export and the build pass.
 
 **Workboxes** has priority on this machine. Ask its planner for a time before builds, dev servers or browsers.

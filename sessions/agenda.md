@@ -71,6 +71,9 @@ Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-
 **After that:**
 - Activity matching and small multiples.
 - **A one-page support table for the whole City** (**the next piece after cbrief-057**, Henrik, 2026-12-24; it starts with a design brief, and mock-ups for Henrik to judge; from a 2024 table that Henrik made earlier). One row for each group, and three columns: operating deficit or surplus, internal transfers, and what's left for "Taxes and general revenue". Groups that need support come first, then the ones that provide it, and the last figure is the property tax. It would take in the idea of "Taxes and general revenue" as a measure of its own.
+  - **Scope** (Henrik, 2026-12-24: "agreed, first two levels first, 'what if' separately"): first the table for one year, then two years side by side, to show which groups drove a change in property tax.
+  - **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
+  - **To trace in the design brief:** Henrik's earlier 2024 table has $5,303.8M of property tax and a corporate surplus of $774.7M. Today's data has $5,678.5M and $307.6M. The support that the groups need is within 2%.
 - The TTC's split between its two programs: use the budget book's Wheel-Trans total instead of the split by pay? Decide it when 2027 is prepared (cbrief-050, question 2).
 - The `prepare-staff-positions` skill has been tested on 2020 only. Its first real use will be 2027.
 

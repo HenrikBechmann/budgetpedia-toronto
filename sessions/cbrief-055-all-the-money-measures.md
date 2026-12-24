@@ -162,9 +162,11 @@ The notes that exist show under the new measures wherever their lines or codes a
 
 ## Report
 
-Done 2026-12-24 (Claude Fable 5.2). Version 1.3.0, committed as d383c30 and built from it. **Not deployed.** The ten checks pass, and their numbers are below.
+Done 2026-12-24 (Claude Fable 5.2). Version 1.3.0, committed as e641563 and built from it. **Not deployed.** The ten checks pass, and their numbers are below. They ran on the build from d383c30. The one commit since, e641563, changes only the note under the Programs filter, and the checks that it touches ran again on its build ("The note under a filter", below).
 
-Two things in the Brief had no check of their own, and I found them only by reading it line by line at the end. The sentence for a total under the Programs filter (part 1) was missing, and is now in (6ec419c). Printing (part 3) hadn't been tried, and works. While checking the first, I found a part of 52 cents that showed as a line of $1. A part now shows from one dollar up (d383c30).
+Two things in the Brief had no check of their own, and I found them only by reading it line by line at the end. The sentence for a total under the Programs filter (part 1) was missing, and went in (6ec419c). Printing (part 3) hadn't been tried, and works. While checking the first, I found a part of 52 cents that showed as a line of $1. A part now shows from one dollar up (d383c30).
+
+**A change after the first Report.** Henrik then asked for "a simple filter", with the difference between the two groups "relegated to notes", and approved one sentence for it (2026-12-24; the record is in `sessions/agenda.md`, commit 88688ea). So the sentence under the title is gone, and a note below the figures has Henrik's words (e641563). No figure changed. This Report now describes that build.
 
 **Model and usage:** Claude Fable 5.2, in one session that started at 12:45 EST on 2026-12-24. No reading was taken at the start. Henrik's readings, which the planner passed on: 7% of the weekly limit and 10% of the Fable limit that morning, 12% and 17% at about 13:12, and 19% and 32% at 16:42, near the end. They cover all of Henrik's sessions, Workboxes included, so the rise isn't this brief's alone.
 
@@ -187,11 +189,12 @@ python3 -m http.server 5182 --directory web/public
 | 6a88a54 | The charts that exist, on narrow phones, and the measurements table at 320 pixels |
 | ef78d44 | Version 1.3.0, in `package.json` and `package-lock.json` |
 | 3d3a26a, aff0f56 | The new reason for S043, as Henrik approved it, and its date in the dashboard's data |
-| 6ec419c | The sentence for a total under the Programs filter |
-| d383c30 | A part shows from one dollar up. The build is from this commit |
+| 6ec419c | The sentence for a total under the Programs filter, which e641563 replaces |
+| d383c30 | A part shows from one dollar up |
 | 6e1c7a0 | `ai-scripts/check_all_money.mjs` also lists what is left out for being under a dollar. It changes nothing in the dashboard |
+| e641563 | Under the Programs filter, a note below the figures in place of the sentence under the title: `Money.tsx`, `Trend.tsx`, `App.tsx`, `model.ts` and `about.md`. The build is from this commit |
 
-Three commits among them are the planner's. f344179 has two sentences in CLAUDE.md and the record of Henrik's approval in the agenda. 11923b7 adds `CHANGELOG.md`, which the planner writes, and 88d7de2 records Henrik's approval of it.
+Five commits among them are the planner's. f344179 has two sentences in CLAUDE.md and the record of Henrik's approval in the agenda. 11923b7 adds `CHANGELOG.md`, which the planner writes, and 88d7de2 records Henrik's approval of it. c8dc74a adds this brief's data files to the changelog, and 88688ea records Henrik's decisions on the note and on three other questions.
 
 **What a reader sees**
 
@@ -199,7 +202,7 @@ Three commits among them are the planner's. f344179 has two sentences in CLAUDE.
 2. **A group or the whole City** also has the list of what's in it, with one stacked bar each, and a table that adds up to the group. Clicking a name goes down to it. The corporate accounts show only their own use there, with the note.
 3. **Compare** puts A and B on one scale, and its measurements table has a row for each part. **Trend** shows one selection as stacked columns by year, with a table.
 4. **Where the measures aren't available** (a service or an activity, By inputs, By functions), the matching ordinary measure shows, with the reason above the figures. The title, the downloads and "Cite" name the measure that's really shown.
-5. **With the Programs filter on,** the top of the list is the programs that the filter leaves in. Its panel, its Trend and its downloaded table say: "This total is for the tax-supported programs only, not the whole City. It counts money that moves between them and the City's other programs. The whole City's total leaves that out, because it stays inside the City."
+5. **With the Programs filter on,** the top of the list is the programs that the filter leaves in, and the heading names them ("Tax-supported programs"). Nothing more is said under the title. A note below the figures, with the other notes, says: "The tax-supported and rate-supported totals add up to a little more than the whole City's, because money that one group pays the other is counted in both." It shows for the filter's total in One panel, each Compare panel and Trend, and About has the same sentence. A downloaded table has it as its last line.
 6. **Under Net cost:** the approved sentence about transfers, in the panel, Compare, Trend and About. No figure changed.
 7. **The three notes on years.** The two breaks show under every measure. The COVID-19 note shows only under "Where all the money comes from".
 8. **The charts that exist, on a narrow phone:** when a chart is under 380 pixels wide, each name goes above its bar, so that nothing is cut off. Larger screens, "Save the chart" and Save as PDF keep the chart they had.
@@ -219,6 +222,8 @@ Three commits among them are the planner's. f344179 has two sentences in CLAUDE.
 **The reason for S043.** The Brief asked for a proposal. Henrik approved one through the planner on 2026-12-24 ("yes, both approved"; the record is in `sessions/agenda.md`, commit f344179), so it's in: "The service of the same name under P12 (S028) is in this group in the 2021 model. This is a single row of $0.04 under P19 in 2026, not a move." Its source cites `working/2026.operating-budget.csv` in place of the list of moves.
 
 **Check results.** Checks 1 to 6 are one script, `node ai-scripts/check_all_money.mjs`, which can be run again. It passes on d383c30. The browser checks ran in headless Chromium, with GoatCounter blocked and nothing else requested from outside this Mac. All of them ran again on the build from d383c30, except the pictures and the four extra phone sizes in check 9, which say so.
+
+**What ran on e641563, and what didn't.** The type check, the linter and the build ran (check 10), and so did the checks of the note: 18 views, their downloads and citations, About, and four link round trips ("The note under a filter", below). Checks 1 to 7, the other links of check 8, the keyboard, the right edge, the measurements table and printing did not run again. The commit adds 12 lines to `model.ts`, which make the note's sentence, and changes no other line of it. `allmoney.ts`, the data and the mappings are as they were. The rest of the commit is where the sentence shows in the two new measures, and one sentence of About.
 
 1. **Every row is used once.** 151,417 rows in the eight years, each in exactly one part: 19,434 in 2019 (54 programs), 17,788 in 2020 (58), 17,133 in 2021 (59), 19,724 in 2022 (59), 20,137 in 2023 (59), 18,595 in 2024 (59), 20,562 in 2025 (60) and 18,044 in 2026 (60). For every program and year, the count and the dollars equal the program's rows in `output/{year}.normalized-budget.csv`.
 2. **The two bars are equal.** 3,388 selections in the eight years: 1,658 with no filter, 1,586 tax-supported and 144 rate-supported. The largest difference between the two bars is $0.000001. No part is negative.
@@ -240,25 +245,32 @@ Three commits among them are the planner's. f344179 has two sentences in CLAUDE.
    - **15 addresses that the two measures can't show as asked.** 14 are By inputs, By functions (ours and the City's), a service, a step below a program, three in Compare (B is a service, A is a step below a program, both under By functions), four in Trend (By functions, By inputs, a service, a breakdown by inputs), the staffing measures, and "Show: Chart" with a breakdown. Each opens the ordinary measure, with its reason, and the copied link is for what's really shown. The other names "Corporate accounts" under the rate-supported filter, which leaves them out. The page shows the filter's total, and the copied link is rightly the total's own, so it isn't the address that was opened. That is the second of the two (see "Left out").
    - **4 unknown measures** (`flows`, `sankey`, `all`, `FROM`) each say "This link asks for a measure that the dashboard doesn't have, so it shows expenses."
    - **The old links** are the 65 of check 7. They open what they did in 1.2.1.
+   - **On e641563,** four more round trips under a filter, all the same: the tax-supported programs' "comes from" ($16,572.3M), the rate-supported programs' "goes" ($2,221.2M), the tax-supported programs' Trend, and the rate-supported programs in Compare, 2026 and 2021 ($2,221.2M and $1,852.6M). The copy has the note as often as the page that it was copied from.
 9. **By eye, the keyboard and the right edge.**
-   - **Pictures.** I looked at Shelter, Toronto Water, Toronto Building, Non-Program Expenditures, the corporate accounts, City operations, the whole City and the whole City in 2021, each at 1280 pixels and on a phone 360 wide, and at the Trend at 360 and 320, where the totals read "12.5B" to "18.6B". Nothing was cut off or overlapping. These were of the build from aff0f56. Three pictures of the sentence under a filter were of 6ec419c. The two commits since change only that sentence and the parts under a dollar, so I didn't take them again.
+   - **Pictures.** I looked at Shelter, Toronto Water, Toronto Building, Non-Program Expenditures, the corporate accounts, City operations, the whole City and the whole City in 2021, each at 1280 pixels and on a phone 360 wide, and at the Trend at 360 and 320, where the totals read "12.5B" to "18.6B". Nothing was cut off or overlapping. These were of the build from aff0f56. The commits since change only the words under a filter and the parts under a dollar, so I didn't take them again. Of the note under a filter I looked at three pictures of e641563: the tax-supported programs at 1280 pixels, the rate-supported programs at 320, and their Trend at 360. The note sits with the other notes, in the same small grey type, and wraps inside the page.
    - **The keyboard,** on the build from d383c30, with no page errors. Tab reaches each bar, which gets a 3-pixel outline, and its label for a screen reader lists every part with its amount and share. The arrow keys move from part to part and show each one's words, without scrolling the page. Escape hides the words and the focus stays. A name in the list takes the focus, and Enter selects it. The Measure list takes typing. In Trend the eight columns take the focus in turn, and in Compare so do panel B's bars.
    - **The right edge,** in 9 views of the charts that exist, at 320 × 568, 360 × 740, 390 × 844 and 844 × 390: 52 charts with text. In 1.2.1, 29 are at fault (13 at 320, 10 at 360, 6 at 390, none at 844). The most that is cut off is 21 pixels, the worst overlap of two texts is 33.9 pixels, and 707 names are shortened with "…". In the build from d383c30, none is at fault, the least gap between two texts is 5.6 pixels, and 61 names are shortened, all at 844. At four more sizes (430 × 932, 568 × 320, 667 × 375, 740 × 360), measured on the build from aff0f56: 1.2.1 has 4 charts at fault, by 1.3 to 5.5 pixels, and 374 names shortened; the build has none at fault and 118 shortened.
    - **The measurements table** doesn't scroll sideways at 320, 360 or 390 pixels, in six views with 10 tables (d383c30). In 1.2.1 it scrolled by 1 pixel at 320 in two of them.
-10. **The scripts and the build pass.** `scripts/check_organization.py`: 62 codes, 469 name-years and 469 placements, all matching `working/`. `scripts/export_dashboard.py`: 26 notes on years (21 breaks, 5 periods). `scripts/export_all_years.py --check`: 151,417 rows, 26 notes, 12 moves, every check passes. `npm run build`: the type check passes and the build is from a clean tree at d383c30. The linter gives 26 warnings and no errors.
+10. **The scripts and the build pass.** `scripts/check_organization.py`: 62 codes, 469 name-years and 469 placements, all matching `working/`. `scripts/export_dashboard.py`: 26 notes on years (21 breaks, 5 periods). `scripts/export_all_years.py --check`: 151,417 rows, 26 notes, 12 moves, every check passes. `npm run build`: the type check passes and the build is from a clean tree at e641563. The linter gives 25 warnings and no errors. That is one fewer than at d383c30, because `Money.tsx` no longer exports the old sentence's function beside its component. The three scripts ran at d383c30 and not again. No file under `mappings/`, `output/`, `working/`, `data/`, `docs/` or `scripts/` has changed since then.
 
 Three more, which the Brief doesn't number:
 
 - **The colours.** I ran the `dataviz` skill's checker on both bars' fills. Every pair passes for colour-blind and normal vision. Four fills have less than 3:1 contrast with white (`#f2a600`, `#c49ef0`, `#f47230`, `#00b894`), which is why the table is always shown. The grey for "Refunds of taxes and fees" (`#8a96a1`) fails the checker's test for a colour that is too grey to count as a hue. It's the Brief's colour, and it is meant as a neutral.
 - **Printing** (Save as PDF), in seven views: the whole City, Shelter, Compare, Trend and net cost at desktop width, and the whole City and Trend from a phone. The bars keep their fills, no control or pointer words are printed, the heading names the measure, and the citation is there with "Taxes and general revenue is Budgetpedia's calculation." The page's title is the selection's name, as for the other measures. I looked at eight of the pages as pictures.
-- **The sentence under a filter,** in 14 views. It shows for the filter's top level in One panel, both Compare panels, Trend and the downloaded table, at desktop width, 360 and 320 pixels. It doesn't show for a program or a group under a filter, for another measure, or with no filter. The figures bear it out: in 2026 the tax-supported programs' total is $16,572.3M and the rate-supported programs' is $2,221.2M, which together is $171.8M more than the whole City's $18,621.8M. In 2021 it's $108.9M more, and in 2019 $148.4M.
+- **The note under a filter,** on the build from e641563, with no page errors: 18 views, 14 at 1280 pixels wide, two at 360 and two at 320.
+  - **Where it shows.** 11 views have it, once in each panel that shows a filter's total, which makes 12 notes: One panel, both Compare panels, Trend, and the top of By org units. 7 views don't have it: a program or a group under a filter, Expenses and the trend of net cost under a filter, and no filter. The words are Henrik's, letter for letter. Every one is below its panel's table and none is under a title. In One and Compare it follows "Most taxes go into one pool…", and in Trend it comes before the notes on years. The old sentence is nowhere.
+  - **The page.** Nothing scrolls sideways at 1280, 360 or 320 pixels, and the note ends at least 47 pixels inside the right edge.
+  - **Downloads.** The 14 desktop views have 18 downloaded tables. The 8 that belong to a panel with the note end with it, once, as a comment line, and their first line doesn't have it. The other 10 don't have it, among them the two measurements tables of Compare.
+  - **Citations.** None of the 16 has it.
+  - **About** has the sentence once, in "A group, and the whole City", and its version line reads "built December 24, 2026 (2), from commit e641563".
+  - **The figures bear the note out in every year.** The two totals together are more than the whole City's by $148.4M in 2019, $153.8M in 2020, $108.9M in 2021, $101.8M in 2022, $112.7M in 2023, $123.6M in 2024, $133.8M in 2025 and $171.8M in 2026. That is 0.7% to 1.2% of the City's total. In 2026 it's $16,572.3M and $2,221.2M against $18,621.8M. Each year's amount is the tax-supported programs' line "From other City programs", to within 51 cents. I took these from the three Trend tables that the check downloaded.
 
 **What the brief got wrong**
 
 - **"The category `Development charges`"** in part 1's table is our adjusted category (`adj_category`), not the City's category name.
 - **Step 5** only gives the mock-up's figures when it's applied to each kind of cost in turn, after first testing whether the costs are below zero in total.
 - **The three rate-supported programs don't match the budget book** in 2021 to 2026 (check 4), though pbrief-017 says that they do in 2026. They get "We work it out." alone.
-- **"Because charges and taxes don't all cancel"** (part 1). In the three years I looked at, the taxes do cancel under either filter. What doesn't is the charges and the dividend between the two sets of programs. So the sentence speaks of money that moves between programs.
+- **"Because charges and taxes don't all cancel"** (part 1). In the three years I looked at, the taxes do cancel under either filter. What doesn't is the charges and the dividend between the two sets of programs. Henrik's note says the same: "money that one group pays the other".
 - **The corporate accounts' note.** Its $6,917.7M holds under By org units, where the four accounts are one group. Under By program each account has a bar of its own, and together they pass on $8,104.5M, because one account also uses money that another collects. That view needed other words (see the decisions).
 - **The mock-up's comparison table** has one balancing line. It also covers costs below zero, and it's negative for the whole City in 2021. Here it's split into lines that each have a name.
 - **About has no list of changes,** so there's no line for 1.3.0.
@@ -274,19 +286,24 @@ Three more, which the Brief doesn't number:
 - **The notice for a selection that a filter leaves out.** A link that names "Corporate accounts" under the rate-supported filter opens the filter's total, and says "so this shows the whole City". The words are from 1.2.1, and apply to every measure, so I left them.
 - **Where the keyboard's focus goes after Enter on a name in the list.** It returns to the top of the page, because the list is drawn again. The table that exists does the same in 1.2.1, so I left it.
 
+**Decisions that Henrik has made** (2026-12-24; the record is in `sessions/agenda.md`, commit 88688ea)
+
+The first Report asked for six decisions. Four are settled.
+
+1. **The sentence under the Programs filter.** Mine is out, on the page and in About. Henrik's sentence is a note below the figures and a sentence of About (e641563).
+2. **The corporate accounts' note under By program** stays as built: "The City collects its taxes in the corporate accounts. A bar marked “(own use)” shows only what that account uses itself. The other $8,104.5M is in the bars of the programs that use it." The Brief's words fit By org units, where they still show.
+3. **Which COVID-19 note three corporate accounts show** stays as built. The note that exists follows the rows on the line "Expected COVID-19 support", so it shows for the whole City, the corporate accounts as a group, and Non-Program Revenues, which has those rows. The other three accounts, selected alone, show the new note, like any program.
+4. **The grey** for "Refunds of taxes and fees" stays the Brief's colour.
+
 **Decisions still needed from Henrik**
 
-1. **The sentence under the Programs filter** (item 5 of "What a reader sees") is my wording, and so is About's: "With the Programs filter on, the total is for the programs that it leaves in. It counts money that moves between them and the City's other programs, so the totals for Tax-supported and Rate-supported add up to more than the whole City's." I recommend approving them, or giving me other words.
-2. **The corporate accounts' note under By program.** The Brief's words fit By org units. Under By program it says: "The City collects its taxes in the corporate accounts. A bar marked “(own use)” shows only what that account uses itself. The other $8,104.5M is in the bars of the programs that use it." I recommend keeping it.
-3. **Which COVID-19 note three corporate accounts show.** The note that exists follows the rows on the line "Expected COVID-19 support", so it shows for the whole City, the corporate accounts as a group, and Non-Program Revenues, which has those rows. The other three accounts, selected alone, show the new note, like any program. I recommend leaving it.
-4. **The grey** for "Refunds of taxes and fees". I recommend keeping the Brief's colour.
-5. **To judge on a phone:**
+1. **To judge on a phone:**
    - names above the bars in the charts that exist, when the chart is under 380 pixels wide. A bar then takes about 42 pixels of height, against 24;
    - sideways, those charts keep their usual layout, and long names are still shortened with "…";
    - the Trend's totals, shortened to "18.6B" and the like, with the line "The totals above the columns are rounded to fit. The table has the exact figures.";
    - in Compare, panel A has an empty space below it when panel B is longer;
    - printed from a phone, the new measures keep the phone's layout, which takes 8 pages for the whole City against 6 from a computer.
-6. **When to deploy,** after the review.
+2. **When to deploy,** after the review.
 
 **Choices of mine, beyond the Brief**
 
@@ -305,6 +322,12 @@ Three more, which the Brief doesn't number:
   - Under the tax-supported filter, the total has a remainder of $0.51. It had the sentence "Taxes and general revenue is what a program needs once its other money is counted." for that year alone. No part of its bars changes.
 
   The rule only decides what is shown. No total, part or remainder is changed, and the output of checks 1 to 6 is the same as before it, character for character. `node ai-scripts/check_all_money.mjs` now ends with a list of what is left out: in check 2's 3,388 selections, 23,501 parts are shown and 109 of half a cent or more are not. The largest is $0.52, and no bar loses more than that. The 11 parts and one remainder above are the only ones of 50 cents or more. A selection is counted once for each grouping that has it, which is how these make 11. No row of a list has a total between 50 cents and a dollar.
+- **The note under the Programs filter** (e641563). The words are Henrik's, and these are mine:
+  - **Where it shows.** Only for the filter's own total, where the sentence it replaces showed. A program or a group under a filter doesn't have it, and nor do the four measures that were there before.
+  - **In a downloaded table** it is the last line, as a comment that starts with "#". The corporate accounts' note goes there too. The first line, which describes the table, no longer has it.
+  - **In a citation** it isn't there. A citation has no notes, only "Taxes and general revenue is Budgetpedia's calculation."
+  - **The two names in it** come from the filter's values in `mappings/filters.csv`, the default one first, so the code names no group. A filter that doesn't have exactly two values gets no note.
+  - **In Compare,** each panel that shows a filter's total has it. The measurements table below them doesn't.
 - **The share-of-City row** in the measurements table has this note: "Money that moves between programs is in each program's bar, but not in the whole City's. So the programs' shares add up to more than 100%."
 - **In the measurements table,** a part too small for the table's unit is shown in dollars.
 - **The Trend** has its Break down as "By part", with By inputs greyed out. Its table shows "$0.0M" where a part has nothing in a year. Its line of words ends with "Taxes and general revenue is Budgetpedia's calculation.", so the download and the citation carry it.
@@ -328,6 +351,8 @@ Three more, which the Brief doesn't number:
 - **In a browser test, wait after a click or a key before measuring.**
 - **Rebuild the all-years zip once,** when the notes are final.
 - **Test the smallest amounts in the data, not only the largest.** A few cents that the City's rows are out by become a line of their own unless the page has a floor for what it shows.
+- **When a change comes after the checks, say which checks ran on which commit.** Run again the ones that the change touches, and name the ones that didn't run, with the reason.
+- **A sentence that sums up several years needs every year tested.** "A little more" was checked against all eight years, not the three that I had looked at.
 
 ## Review
 

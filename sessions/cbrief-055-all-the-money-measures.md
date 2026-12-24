@@ -128,13 +128,15 @@ Add one column at the end, `measures`: empty means every measure, as now, and `f
 
 The notes that exist show under the new measures wherever their lines or codes are among the selection's rows, transfers included.
 
+**One entry to take out of `mappings/program-scope-changes.csv`** (Henrik approved, 2026-12-24): the row `2026,Facilities Management,P12,…,P19,…`. It isn't a move. The service (S028) stayed in Corporate Real Estate Management, and what is under Environment, Climate and Forestry is one row of $0.04, with a code of its own (S043). Take out only that row. The dashboard's list of moves, in the Organization trend's notes, then has 12. The reason for S043 in `mappings/service-functions.budgetpedia.csv` cites this move ("The same service, then under P12, … it moved since"), so it will be wrong. Propose a corrected reason in the Report, for Henrik to approve; its group doesn't change. Look for any other mention.
+
 ### 6. Version
 
 1.3.0, with a line in About's list of changes if there is one. Commit before building.
 
-**Output:** the dashboard's code and About text; `mappings/trend-notes.csv`; `scripts/export_dashboard.py`; and CLAUDE.md's line on `trend-notes.csv` if the new column needs a word there (ask the planner first). A mapping file for the corporate accounts, if you choose one, needs a reason and a source for each row.
+**Output:** the dashboard's code and About text; `mappings/trend-notes.csv`; `mappings/program-scope-changes.csv` (one row fewer); `scripts/export_dashboard.py`; and CLAUDE.md's line on `trend-notes.csv` if the new column needs a word there (ask the planner first). A mapping file for the corporate accounts, if you choose one, needs a reason and a source for each row.
 
-**Then rebuild the table of all eight years** (cbrief-056), because its zip carries the notes. Change "23 notes" to "26 notes" in `docs/2019-2026-all-years-table.md`, and run `.venv/bin/python scripts/export_all_years.py`, which stops until the guide agrees. If the new `measures` column should show in the zip's notes file, ask the planner first. Do this once, when the notes are final, because each rebuild adds about 3 MB to git. A push with a new zip needs `git -c http.postBuffer=20000000 push origin main`.
+**Then rebuild the table of all eight years** (cbrief-056), because its zip carries the notes. Change "23 notes" to "26 notes" in `docs/2019-2026-all-years-table.md`. In its part "Services move between programs", change 13 moves to 12, and take out the Facilities Management 2026 exception, which leaves one. Then run `.venv/bin/python scripts/export_all_years.py`, which stops until the guide agrees. If the new `measures` column should show in the zip's notes file, ask the planner first. Do this once, when the notes are final, because each rebuild adds about 3 MB to git. A push with a new zip needs `git -c http.postBuffer=20000000 push origin main`.
 
 **Order of work:** the arithmetic first, with checks 1 to 5, and commit it. Then one program, the list, Compare, Trend, and the phone.
 

@@ -3,7 +3,7 @@ title: Two points from the phone trial of 1.2.1, the popup over trend charts and
 status: waiting
 written: 2026-12-24
 written_at: ed0450d
-depends_on: Henrik's approval of the two proposals below; and cbrief-055 (done; it changes the same files, and adds charts that need the same treatment)
+depends_on: cbrief-055 (done; it changes the same files, and adds charts that need the same treatment)
 ---
 
 # cbrief-057: The popup over trend charts, and links that replace the dashboard
@@ -16,7 +16,7 @@ depends_on: Henrik's approval of the two proposals below; and cbrief-055 (done; 
 - "The popup over a trend chart can get in the way."
 - "I tapped something and got an editor, and got lost." The dashboard has no editor of its own. We think that it was the link to a statement's Google Sheet, or a "Source" link to a file on GitHub. Both open in the same tab, in place of the dashboard.
 
-**Approval:** both fixes below are the planner's proposals (2026-12-24). Don't start until Henrik's approval is recorded here.
+**Approval:** Henrik approved both fixes below in the planner session on 2026-12-24 ("yes, all approved"). The details of the box, such as its words, are the planner's: list them in the Report, for Henrik to judge on a phone.
 
 **Inputs:** in `web/dashboard/src/`: `Chart.tsx` (`Lines`, `tooltipWith`, `Drawn`), `Trend.tsx`, `App.tsx` (the notes at the foot, and "This view"), `Metrics.tsx`, `Staff.tsx`, `Dialogs.tsx`, `About.tsx`, `phone.ts` and `index.css`.
 

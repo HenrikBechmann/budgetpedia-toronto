@@ -7,7 +7,7 @@ import type { View } from 'vega'
 import type { Citation, Lens, Measure, Scale, Series } from './model'
 import type { Flow } from './allmoney'
 import { flowNotes, flowTrend, noteFor, PARTS } from './allmoney'
-import { BarsSeg, Columns, flowLine, Legend, WORKED_OUT } from './Money'
+import { BarsSeg, Columns, filteredWords, flowLine, Legend, WORKED_OUT } from './Money'
 import {
   FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, NET_NOTE, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, inputsTrend, isTypeLens, listWords,
   money, noteHolds, pathName, pct, retrieved, rowTrendSeries, scaleWords, select, tickRow, trendSeries, unitFor, yearsWords,
@@ -528,7 +528,8 @@ function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fi
     : R ? ` In the ${R.year} structure: each year's figures under the ${R.year} placement of their program's code.` : ' As published: each year\'s figures under that year\'s own placement.'
   const name = pathName(lens, t.named, rootName)
   const title = `${name}: ${FLOW_NAMES[flow].toLowerCase()}, ${span(c)}`
-  const sub = `Approved budgets, ${scaleWords(c, scale)}. ${flowLine(flow, city)}${percent ? " Each part is a share of its year's total, and the totals are in dollars." : ''}${how} ${WORKED_OUT}`
+  const partial = filter && !path.length ? ` ${filteredWords(rootName)}` : ''
+  const sub = `Approved budgets, ${scaleWords(c, scale)}. ${flowLine(flow, city)}${partial}${percent ? " Each part is a share of its year's total, and the totals are in dollars." : ''}${how} ${WORKED_OUT}`
   const dash = sum.values.includes(null) ? "A dash means that the selection has nothing in that year's budget." : ''
   const notes = byYear(flowNotes(c, flow, t.sel))
   const several = t.all.some(a => a && a.codes.length > 1)

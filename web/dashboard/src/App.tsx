@@ -13,7 +13,7 @@ import { fromQuery, LENS_FILTERS, linkProblems, toQuery } from './url'
 import { Outliner } from './Outliner'
 import { Panel } from './Panel'
 import type { KidRow, MoneyList } from './Money'
-import { ALL_ROWS, BarsSeg, MoneyPanel, WORKED_OUT } from './Money'
+import { ALL_ROWS, BarsSeg, filteredWords, MoneyPanel, WORKED_OUT } from './Money'
 import { Metrics } from './Metrics'
 import { Trend } from './Trend'
 import { Seg } from './Seg'
@@ -336,6 +336,7 @@ export default function App() {
       a={x.all} factor={x.f} unit={unit} percent={s.percent}
       scaleTo={s.mode === 'compare' ? flowMax : undefined} listTo={s.mode === 'compare' ? listMax : undefined}
       book={x.book} list={x.list} notes={x.notes} groupings={groupings}
+      partial={s.filter && !x.side.path.length && !x.side.drill.length ? filteredWords(fname) : undefined}
       fileName={fileBase(x.side, x.side.drill.map(st => st.value))}
       citation={citation(x.w)}
       onPick={path => actions.pick(x.w, path)}

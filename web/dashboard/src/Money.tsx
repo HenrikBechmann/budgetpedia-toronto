@@ -30,6 +30,12 @@ export const flowLine = (flow: Flow, city: boolean) => LINE[flow][city ? 1 : 0]
 export const POOL = "Most taxes go into one pool, so this doesn't say that a given tax pays for a given program."
 export const WORKED_OUT = "Taxes and general revenue is Budgetpedia's calculation."
 export const ALL_ROWS = "These are all of the selection's rows: revenue, expense and transfer. “Taxes and general revenue” is worked out from them, and has no rows of its own in a program."
+/**
+ * Under a filter, the top of the outliner is the programs that the filter leaves in, not the City. Money that moves
+ * between them and the other programs is in their bars, so their total is not a part of the City's.
+ */
+export const filteredWords = (name: string) =>
+  `This total is for the ${name.charAt(0).toLowerCase() + name.slice(1)} only, not the whole City. It counts money that moves between them and the City's other programs. The whole City's total leaves that out, because it stays inside the City.`
 const NOTHING = "There is nothing to show: the selection's costs and the amounts taken off them add up to zero."
 
 /**
@@ -215,6 +221,8 @@ interface Props {
   listTo?: number
   /** How one program's remainder compares with the City's budget book, where we have checked. */
   book?: BookNet
+  /** With a filter on and nothing selected: the words that say the total is not the City's. */
+  partial?: string
   list: MoneyList | null
   notes: { mark: boolean; ours: boolean; text: string }[]
   groupings: string
@@ -295,7 +303,7 @@ export function MoneyPanel(p: Props) {
   )
 
   const tableCsv = () => {
-    const out: string[] = [q(`# ${sel}: ${FLOW_NAMES[flow].toLowerCase()}. ${p.year} approved budget, ${p.scaleText}. ${WORKED_OUT} Source: Budgetpedia Toronto, from City of Toronto budgets.${p.groupings ? ` ${p.groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`)]
+    const out: string[] = [q(`# ${sel}: ${FLOW_NAMES[flow].toLowerCase()}. ${p.year} approved budget, ${p.scaleText}.${p.partial ? ` ${p.partial}` : ''} ${WORKED_OUT} Source: Budgetpedia Toronto, from City of Toronto budgets.${p.groupings ? ` ${p.groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`)]
     for (const k of FLOWS) {
       out.push('', q(`${FLOW_NAMES[k]}: ${flowLine(k, city)}`), 'part,line,amount,share')
       PARTS[k].forEach((x, i) => {
@@ -341,6 +349,7 @@ export function MoneyPanel(p: Props) {
       <div className="ptitle">
         <h2>{FLOW_NAMES[flow]}: <span className="big">{money(total, unit)}</span></h2>
         <p className="sub">{p.year} approved budget, {p.scaleText}.</p>
+        {p.partial && <p className="sub">{p.partial}</p>}
       </div>
       <div className="pbody">
         {p.notes.length > 0 && (

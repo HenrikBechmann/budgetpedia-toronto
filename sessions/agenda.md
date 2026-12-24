@@ -8,15 +8,13 @@ Last updated: 2026-12-24
 
 For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforwards below still hold where this doesn't replace them.
 
-**Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was last deployed on December 23 at about 13:36, from d49fb3a (version 1.1.1). cbrief-044 to cbrief-052 are done, and their sessions may be archived. A fresh session reviewed cbrief-048 and cbrief-049: both pass. The front page says "December 23, 2026 (4)": change it on every deploy.
+**Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was last deployed on December 24 at about 04:11, from 84d01d2 (version 1.2.0). cbrief-044 to cbrief-053 are done, and their sessions may be archived. A fresh session reviewed cbrief-048 and cbrief-049: both pass. The front page says "December 24, 2026": change it on every deploy.
 
 **Done and deployed December 23:** [cbrief-051](cbrief-051-counts-from-approved-notes.md) (13 staff counts from the approved budget notes) and [cbrief-052](cbrief-052-review-fixes.md) (the visits notice, and four small fixes). The planner recomputed the staff figures: only Parks, Forestry and Recreation 2020 changes, and our estimated share is 26.0% in 2020 and 40.0% in 2021 (the Brief's 45% was the planner's error). A fresh session reviewed both on December 23 (ee87273): both pass.
 
-**December 24: [cbrief-053](cbrief-053-phone-view.md)** (the dashboard on a phone, and the two small fixes approved on December 23) is built as version 1.2.0 from f94fd33, **not deployed**. A fresh session reviewed it (c28c673): it passes, with five small layout faults on phones.
+**December 24: [cbrief-053](cbrief-053-phone-view.md)** (the dashboard on a phone, and the two small fixes approved on December 23) is live as version 1.2.0. A fresh session reviewed it (c28c673): it passes, with five small layout faults on phones.
 
-**Decided December 24** (Henrik, in the review session; recorded in cbrief-053's Review): deploy cbrief-053 now, and fix the five faults in the next dashboard change. The session "Budgetpedia cbrief run" does the deploy. To see whether it's done, check the front page's date and cbrief-053's row in the queue.
-
-**Put these in the next dashboard brief:** the five findings in [cbrief-053](cbrief-053-phone-view.md)'s Review. Check them at every phone width that the Review names.
+**Put these in the next dashboard brief:** the five findings in [cbrief-053](cbrief-053-phone-view.md)'s Review (Henrik, December 24). Check them at every phone width that the Review names.
 
 **Waiting for Henrik:** nothing.
 

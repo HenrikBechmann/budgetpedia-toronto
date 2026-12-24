@@ -55,7 +55,7 @@ The codes and names are already approved, in the mapping files. This brief makes
 
 3. **The table's columns.** Keep all 23 of the yearly files' columns, with their names and values unchanged except `produced_on`. Add nine:
    - `program_code`, `program_name`, `service_code`, `service_name`, `category_code`, `category_name`, `sub_category_code`, `sub_category_name`
-   - `statement_line`: the line of the statement that the row belongs to, from `line_of()`. It's `group` for revenues and expenses, and `adj_category` for transfers, so one column is enough to add up any line. The planner added this one. It isn't in the eight points, and it repeats what's already in the file.
+   - `statement_line`: the line of the statement that the row belongs to, from `line_of()`. It's `group` for revenues and expenses, and `adj_category` for transfers, so one column is enough to add up any line. It isn't in the eight points: the planner proposed it, and Henrik approved it (2026-12-24: "keep the statement_line column").
 
    Put the year, the codes and names, the City's labels and the amount first, then our treatment, then the source columns, and `produced_on` last. Keep the rows in the order of the yearly files, year by year. `produced_on` is the table's own date, and changes only when the contents change.
 
@@ -75,11 +75,11 @@ The codes and names are already approved, in the mapping files. This brief makes
 
 5. **`README.md` and `CLAUDE.md`:** the new file, script and guide, and the sentence in `README.md` that says there's no single table yet.
 
-**Don't change the front page.** Its new wording is with Henrik, and goes in when they approve it:
+**Don't change the front page.** Its new wording is approved (Henrik, 2026-12-24: "yes, wording approved"). The planner puts it in once the table is finished, and it goes live when Henrik says to deploy:
 
 > **All eight years in one table:** every row of the City's budgets for 2019 to 2026, with our treatment beside it. [Read the guide] first, then [download the table] (.zip, about 3 MB).
 
-It would go under the table of yearly statements, and the sentence beginning "Next: all eight years in one table" would come out.
+It goes under the table of yearly statements, and the sentence beginning "Next: all eight years in one table" comes out. Both links go to GitHub, so there's only one copy to keep current.
 
 **Checks,** each written to fail, and run on the CSV read back from inside the finished zip:
 

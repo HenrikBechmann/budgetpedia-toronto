@@ -1,12 +1,12 @@
 ---
-title: Five small layout faults on phones
+title: Five small layout faults on phones, and one wording fix
 status: queued
 written: 2026-12-24
 written_at: 4a91aac
 depends_on: none
 ---
 
-# cbrief-054: Five small layout faults on phones
+# cbrief-054: Five small layout faults on phones, and one wording fix
 
 ## Brief
 
@@ -36,6 +36,12 @@ depends_on: none
 
 5. **At 320 pixels wide, the staffing table in One panel runs under the side bar.** It has a least width of 20rem (`index.css:283`). Drop that on phones.
 
+### One wording fix, at every size
+
+Added 2026-12-24, before the brief ran (Henrik, 2026-12-24: "the bars expand -- just needs wording. good").
+
+When a panel shows a chart, the line above it says "By program; click a row to look inside it", but a chart has bars. With a chart, say "click a bar to look inside it". With a table, keep "click a row". The sentence is at `Panel.tsx:88`, which serves One panel and both Compare panels. In the About text (`about.md:9`), "Click a row to look inside it" becomes "Click a row or a bar to look inside it".
+
 **One more thing to look into.** At 568 × 320, in Trend as a chart, three sideways drags didn't move the view in a check that was stopped before anyone looked into it. Two started near the list's right edge, and one on the top bar's grip. The finished review found no such fault, so the check itself may be wrong. Find out which. If it's a fault, fix it if the fix is small. If not, describe it in the Report.
 
 **Version:** 1.2.1, in `package.json` and `package-lock.json`.
@@ -53,8 +59,9 @@ Write them so that they would have caught the five faults. Run them on the 1.2.0
   - the "Save the chart" menu is whole when open, and both choices work.
 - **Long names and large figures:** check the measurements with a long program name on each side, and with staffing measures.
 - **What worked still works:** names slide to the right results, including Compare's panel B; arrows don't move the view; turning the phone keeps the selection and the place; text is at its full size; the page itself doesn't scroll.
+- **The wording fix:** "click a bar" with a chart, "click a row" with a table, in One panel and both Compare panels, and a click on a bar does open it.
 - **Figures:** the same address shows the same figures as at 1,400 pixels, and the measurements table has the same figures as in 1.2.0. The downloaded tables don't change.
-- **No change on larger screens:** at 1,400 × 900 and 820 × 1,180, screenshots before and after are the same apart from the version and date.
+- **No change on larger screens:** at 1,400 × 900 and 820 × 1,180, screenshots before and after are the same apart from the version, the date and the wording fix.
 - **Save as PDF and "Save the chart",** from a phone, match the last build's.
 - **The page still sends one visit request,** with nothing that the reader selected.
 - The type check and the build pass, with no console errors.

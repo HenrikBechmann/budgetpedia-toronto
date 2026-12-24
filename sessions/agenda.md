@@ -14,12 +14,14 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **December 24: [cbrief-053](cbrief-053-phone-view.md)** (the dashboard on a phone, and the two small fixes approved on December 23) is live as version 1.2.0. A fresh session reviewed it (c28c673): it passes, with five small layout faults on phones.
 
-**Next: run [cbrief-054](cbrief-054-phone-faults.md)** ("run the next cbrief"). It fixes those five faults, as Henrik decided on December 24. Then Henrik tries it on a phone, a fresh session reviews it, and it's deployed when Henrik says.
+**Next: run [cbrief-054](cbrief-054-phone-faults.md)** ("run the next cbrief"). It fixes those five faults, as Henrik decided on December 24, and the words "click a row" above a chart. Then Henrik tries it on a phone, a fresh session reviews it, and it's deployed when Henrik says.
 
 **Waiting for Henrik:** nothing.
 
-**Small dashboard fixes waiting, for the next dashboard brief:**
-- **"Click a row" under a chart** (Henrik, 2026-12-24, on the live 1.2.0). When One panel shows a chart, the line above it still says "By program; click a row to look inside it." A chart has bars, not rows. The bars do take clicks (`web/dashboard/src/Panel.tsx:121`). Only the words are wrong: line 88 writes the same sentence for the table and the chart. Proposed, for Henrik to approve: "click a bar to look inside it" when the chart shows. Check Compare's panels too, and the About text's "Click a row to look inside it" (`about.md:9`).
+**In discussion: a combined measure, "who pays for it"** (Henrik, 2026-12-24). Henrik finds revenues as negative numbers "a little hard to read" under net cost, and asks about one stacked bar: revenue, expense, and the implied tax support that balances them, perhaps with internal transfers. Nothing is decided. Checked against 2026:
+- With internal transfers and internal charges counted, the remainder equals the net budget in the City's budget book (PDF pp. 262 to 263) for 52 of the 55 programs whose names match. The other three are Toronto Water, Solid Waste and the Parking Authority, where our J01 to J03 add the money that the City's file leaves out.
+- Without the transfers it doesn't. Shelter and Support Services' net cost shows as $504.9M, but $327.7M comes from reserves, and the City's net is $235.2M.
+- The remainder isn't all property tax. It's paid from a pool that also has the land transfer tax and other corporate revenue.
 
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.

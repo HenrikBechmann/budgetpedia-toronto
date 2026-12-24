@@ -155,4 +155,41 @@ The Cite window's Copy button does nothing there, because browsers allow that ki
 
 ## Review
 
-_(added by a fresh session)_
+**Result: passes. Nothing has to be fixed before the deploy.** All eight items work, and larger screens haven't changed. There are five small layout faults on phones. The first two are worth fixing soon, because people will see them on common phones. Reviewed 2026-12-24 by a fresh session (Claude Opus 5.6). Henrik has tried the phone view on their own phone and is happy with it.
+
+**What I checked**
+
+I wrote my own scripts for headless Chromium, used the built files, and compared them with a copy of the live site (1.1.1). I also looked at a sample of the pictures.
+
+- **The files.** The build is from f94fd33, with nothing uncommitted. Only the dashboard's page, script and style sheet differ from the live site. All the data files are the same. The About text has only the approved change. The version is 1.2.0 in all three places. The type check passes.
+- **Larger screens:** 12 views at six sizes (1,400 × 900, 1,000 × 700 and four tablet sizes), 72 pairs. Every element has the same place and size. Nine pairs had tiny differences in the pixels. I repeated seven of those, and the same build varies in the same way from run to run.
+- **Phones:** the same 12 views at eight sizes, 96 in all, including sizes the Report didn't try (320 × 568, 667 × 375, 568 × 320 and 585 × 800). Text is at normal size, the page itself doesn't scroll, the pinned rows take 80 pixels, the page opens on the results, and the tables match the ones at 1,400 pixels. A saved list width of 515 has no effect and is kept.
+- **Touch,** at four sizes. Drags on the top bar, on its buttons, on both side bars, on the list, on the results and on a chart all move the right thing.
+- **Use.** Names slide to the right results, including Compare's panel B. Arrows and lens changes don't move the view. The settings I tried take effect at once, and the panel closes by its button. With "reduce motion" on, selections still land in the right place. Turning the phone and back keeps the selection and the place. Copy link works from the Settings panel, with a fallback when the browser blocks copying. The three dialogs fit the screen.
+- **Save as PDF,** 10 pairs from a phone and one from a large screen. Page counts and text are the same. The pictures differ only in the version line and in the addresses, which carry my two test ports. It also works with the Settings panel open.
+- **Save the chart.** Three charts saved from a phone, as PNG and SVG, match the last build's.
+- **Item 8.** I compared 76 staffing trends, old and new, including the four programs named in the Brief. Every line that went was a "No staffing measure" line whose reason and year are still in the "Left out" entry. The whole City still has 4 entries. No table changed, and the downloads I compared differ only in the version and address lines. The Report's counts are right.
+- **Visits.** One request each time the page opens, on a phone and on a large screen, with nothing about the selection. No other outside address was contacted, and there were no errors in the console.
+
+**Findings, by importance**
+
+None of these should stop the deploy.
+
+1. **In Compare, the "Break down" buttons stay pinned, half hidden under the top bar.** On an upright phone they cover 61 pixels of the panels as you scroll down (20 at 430 pixels wide). The first row of buttons is cut in half. To see it: 390 × 844, `?v=1&mode=compare`, scroll down. Cause: `web/dashboard/src/index.css:346` makes them sticky so that they stay put sideways, which overrides line 343, and they keep the `top: 0` from line 256. Adding `top: auto` for `.rhead` there fixed it when I tried it in the browser. The Report's checks looked for things past the edge, not for this.
+2. **The "Save the chart" menu is cut off at the left in One panel** at 320, 393 and 430 pixels wide, by 47 pixels. The start of each choice is hidden ("…icture (PNG)"), but both can still be tapped. It happens when the button is first on its row, because the menu opens to the left (`index.css:203`). Opening it to the right fixes those widths, but at 360 it would run about 14 pixels under the side bar. So check every width after changing it.
+3. **In Compare, the measurements table scrolls sideways inside itself** on phones up to 390 pixels wide or so (72 pixels past the edge at 390, 102 at 360). Its last column is partly hidden until you drag the table. The Brief wanted one scroll area, and the Report doesn't mention this. Nothing is lost.
+4. **Phones under 700 pixels long, held sideways, show two side bars.** On a 667 × 375 screen, such as an iPhone SE's, the list is 448 pixels wide, not 340, so its own bar shows beside the main one. The Report says that the list is 340 pixels wide when the phone is on its side, and that the reader sees one bar. Both are true only from 700 pixels. Everything still works.
+5. **At 320 pixels wide, the staffing table in One panel runs 28 pixels under the side bar,** so the ends of the numbers are covered (`index.css:284`, `min-width: 20rem`). It fits from 360 pixels up. Very few phones are this narrow.
+
+**Not checked**
+
+- A real phone, Safari and Firefox. Henrik has tried their own Android phone. Nobody has tried an iPhone.
+- A build from a clean copy. Only browser runs were cleared with Workboxes.
+- The staffing trends of 11 programs whose names in the list include a service. My addresses for them didn't open.
+- GoatCounter's settings, which only Henrik can see.
+
+**Before the deploy:** the front page still says "Last updated December 23, 2026 (4)". Change it and commit, then build again, as the Brief says. That build will differ from the one I reviewed only in its date and commit.
+
+**Question for Henrik**
+
+- **When should findings 1 and 2 be fixed?** Recommended: deploy now, and fix all five in the next dashboard change. Fixing 1 and 2 first is also reasonable, but the new build would then need a quick check on phones.

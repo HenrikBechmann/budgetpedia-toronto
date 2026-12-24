@@ -202,6 +202,7 @@ details.menu summary::-webkit-details-marker { display: none; }
 details.menu summary:hover { background: var(--tint); }
 details.menu [role="menu"] { position: absolute; right: 0; bottom: calc(100% + 4px); z-index: 5; background: #fff; border: 1px solid var(--line); border-radius: 6px;
   box-shadow: 0 4px 14px rgba(28,39,51,.15); display: flex; flex-direction: column; min-width: 12rem; padding: .25rem; }
+details.menu.below [role="menu"] { bottom: auto; top: calc(100% + 4px); }
 details.menu [role="menu"] button { border: 0; text-align: left; padding: .35rem .6rem; border-radius: 4px; }
 
 /* The About drawer, from the right */
@@ -301,11 +302,12 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   /* One scroll area. The list is in the first column and the results in the second; the bars lie across both, so that they
      stay pinned the whole way. The last column keeps the side bar's place clear. */
   .phscroll { position: relative; flex: none; height: var(--area); overflow: auto; overscroll-behavior: contain; scroll-padding: var(--bar) var(--side) 0 0; }
-  .phinner { --list: min(100vw, 448px); --res: var(--v); display: grid; width: max-content; min-height: 100%;
+  .phinner { --list: 100vw; --res: var(--v); display: grid; width: max-content; min-height: 100%;
     grid-template-columns: var(--list) var(--res) var(--side); grid-template-rows: var(--bar) 1fr; }
   .ph-compare { --res: calc(2 * var(--v)); }
   .ph-trend { --res: minmax(max(660px, var(--v)), min-content); }   /* wider where the table needs it, so that no year is cut off */
-  /* On its side, the list and one panel fit together */
+  /* On its side, the list and one panel fit together. Below 700 pixels the list is as wide as the screen, so that its side
+     bar covers the other one (cbrief-054) */
   @media (min-width: 700px) {
     .phinner { --list: 340px; }
     .ph-single { --res: calc(var(--v) - var(--list)); }
@@ -345,12 +347,30 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   /* In Compare and Trend, what isn't a panel, a chart or a table stays in view when the results move sideways */
   .ph-compare .right > :not(.cmp), .ph-compare .cmp > .metrics, .ph-trend .right > :is(.rhead, .linknote, .fnote, .staffwhy, .notes) {
     position: sticky; left: .6rem; width: calc(var(--v) - 1.2rem); }
+  /* Sideways only: "Break down" carries a top from larger screens, which would pin it under the top bar (cbrief-054) */
+  .ph-compare .right > .rhead, .ph-trend .right > .rhead { top: auto; }
   .ph-trend .right > section > :is(.notes, .manynote, .ptitle, .reason, .pfoot) { position: sticky; left: 1.3rem; width: calc(var(--v) - 2.75rem); }
+  .ph-trend .right > section > .pfoot { z-index: 1; }   /* its menu opens over the notes below it */
   .ph-trend .right > section > .hscroll { overflow: visible; }
   .ph-trend .onscreen { width: calc(max(660px, var(--v)) - 2.75rem); }
   html.phone .cmp > .pair { margin: 0 0 1rem; grid-template-columns: var(--v) var(--v); }
   html.phone .cmp .pair .panel { margin: 0 .6rem; overflow: visible; }
   html.phone .cmp .pair .pbody { overflow: visible; padding: .5rem; }
+
+  html.phone .staff .fig { min-width: 0; }
+  /* The measurements: each measure's name on a line of its own, then A, B, and the difference with the change under it, so
+     that they fit without scrolling sideways (cbrief-054). The columns are shared by all the rows, as wide as their figures
+     need; a browser without subgrid gets three equal ones. Metrics.tsx gives the roles that a table loses here. */
+  html.phone .fig.stack { display: grid; grid-template-columns: repeat(3, auto); column-gap: .6rem; }
+  html.phone .fig.stack :is(thead, tbody, tr) { display: grid; grid-column: 1 / -1; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-columns: subgrid; column-gap: inherit; }
+  html.phone .fig.stack tr { padding: .35rem 0; border-bottom: 1px solid var(--line); }
+  html.phone .fig.stack tr:not(.staffrow) + tr.staffrow { border-top: 1px solid var(--line); }   /* 2 pixels, with the line above */
+  html.phone .fig.stack tr > * { grid-row: 2 / span 2; min-width: 0; padding: 0; border: 0; }
+  html.phone .fig.stack thead tr { grid-template-rows: auto auto 1fr; }   /* a long heading of A or B doesn't part “A less B” from “Change” */
+  html.phone .fig.stack tr > :nth-child(1) { grid-area: 1 / 1 / auto / -1; }
+  html.phone .fig.stack tr > :nth-child(4) { grid-area: 2 / 3; }
+  html.phone .fig.stack tr > :nth-child(5) { grid-area: 3 / 3; }
+  html.phone .fig.stack th.wrap { overflow-wrap: anywhere; }
 
   /* Room for a finger; and 16 pixels in drop-down lists and text boxes, because Safari on iPhones zooms in on smaller ones */
   html.phone select, html.phone input:not([type="checkbox"]) { font-size: 16px; min-height: 40px; max-width: 100%; }

@@ -85,7 +85,7 @@ export function Panel(p: Props) {
       </div>
       <div className="ptitle">
         <h2>{p.measureName}: <span className="big">{money(total, unit)}</span></h2>
-        <p className="sub">{p.year} approved budget, {p.scaleText}.{level ? ` By ${levelName}; click a row to look inside it.` : ''}</p>
+        <p className="sub">{p.year} approved budget, {p.scaleText}.{level ? ` By ${levelName}; click a ${p.chart ? 'bar' : 'row'} to look inside it.` : ''}</p>
         {p.charges !== null && <p className="sub">{CHARGES_NAME}: {money(p.charges)}</p>}
       </div>
       <div className="pbody">

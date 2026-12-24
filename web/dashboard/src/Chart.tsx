@@ -486,9 +486,28 @@ function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true
 }
 
 /**
+ * On a phone the button can be anywhere on its row, so its menu is moved sideways as far as needed to stay inside the panel,
+ * and inside what shows of it. It opens above the button, or below where the top bar would cover it (cbrief-054).
+ */
+function placeMenu(details: HTMLDetailsElement) {
+  const box = details.querySelector<HTMLElement>('[role="menu"]'), panel = details.closest('.panel')
+  const bar = document.querySelector('.phbar'), side = document.querySelector('.phside')
+  if (!box || !panel || !bar || !side) return
+  details.classList.remove('below')
+  box.style.transform = ''
+  const m = box.getBoundingClientRect(), p = panel.getBoundingClientRect()
+  let lo = Math.max(p.left, bar.getBoundingClientRect().left) + 4, hi = Math.min(p.right, side.getBoundingClientRect().left) - 4
+  // With the view part way between two panels, too little of this one may show: then only the panel counts
+  if (hi - lo < m.width) { lo = p.left + 4; hi = p.right - 4 }
+  const move = Math.max(lo - m.left, Math.min(0, hi - m.right))
+  if (move) box.style.transform = `translateX(${move}px)`
+  details.classList.toggle('below', m.top < bar.getBoundingClientRect().bottom)
+}
+
+/**
  * "Save the chart": the chart as drawn, with its title, subtitle and source, as a PNG (at twice the size,
  * for print) or an SVG. The chart's own menu stays too. The menu closes on a click outside it, and on Escape, which
- * gives the focus back to its button (Henrik, 2026-12-23; cbrief-047, item 5).
+ * gives the focus back to its button (Henrik, 2026-12-23; cbrief-047, item 5). On a phone it is placed as it opens (placeMenu).
  */
 export function SaveChart({ view, fileName }: { view: View | null; fileName: string }) {
   const menu = useRef<HTMLDetailsElement>(null)
@@ -503,14 +522,30 @@ export function SaveChart({ view, fileName }: { view: View | null; fileName: str
       m.open = false
       m.querySelector('summary')?.focus()
     }
+    // A phone turned while the menu is open: the menu's place no longer holds
+    let wide = window.innerWidth
+    const turned = () => {
+      if (window.innerWidth === wide) return
+      wide = window.innerWidth
+      if (PHONE && menu.current) menu.current.open = false
+    }
     // Capturing, so that a part of the page that stops its clicks still closes the menu
     document.addEventListener('pointerdown', outside, true)
     document.addEventListener('keydown', escape)
+    window.addEventListener('resize', turned)
     return () => {
       document.removeEventListener('pointerdown', outside, true)
       document.removeEventListener('keydown', escape)
+      window.removeEventListener('resize', turned)
     }
   }, [])
+  // Opened here on a phone, not by the browser, so that the menu is never drawn in the wrong place first
+  const openPlaced = (e: React.MouseEvent) => {
+    e.preventDefault()
+    const m = menu.current!
+    m.open = !m.open
+    if (m.open) placeMenu(m)
+  }
   const save = async (kind: 'png' | 'svg', e: React.MouseEvent) => {
     e.stopPropagation()
     ;(e.currentTarget.closest('details') as HTMLDetailsElement | null)?.removeAttribute('open')
@@ -524,7 +559,7 @@ export function SaveChart({ view, fileName }: { view: View | null; fileName: str
   }
   return (
     <details className="menu" ref={menu} onClick={e => e.stopPropagation()}>
-      <summary aria-disabled={!view}>Save the chart</summary>
+      <summary aria-disabled={!view} onClick={PHONE ? openPlaced : undefined}>Save the chart</summary>
       <div role="menu">
         <button role="menuitem" disabled={!view} onClick={e => save('png', e)}>As a picture (PNG)</button>
         <button role="menuitem" disabled={!view} onClick={e => save('svg', e)}>As a drawing (SVG)</button>

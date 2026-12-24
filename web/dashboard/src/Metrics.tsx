@@ -124,19 +124,19 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
     for (const n of staffNotes) lines.push(q(`# ${n}`))
     return lines.join('\n') + '\n'
   }
-  const amountRows = rows.map(r => <tr key={r.name}><th>{r.name}</th><td className="n">{r.av}</td><td className="n">{r.bv}</td><td className="n">{r.dv}</td><td className="n">{r.pv}</td></tr>)
+  const amountRows = rows.map(r => <tr role="row" key={r.name}><th role="rowheader">{r.name}</th><td role="cell" className="n">{r.av}</td><td role="cell" className="n">{r.bv}</td><td role="cell" className="n">{r.dv}</td><td role="cell" className="n">{r.pv}</td></tr>)
   const tagRow = (name: string, x: number | null, y: number | null, fmt: (v: number) => string) => (
-    <tr key={name} className="other"><th>{name}</th>
-      <td className="n">{x === null ? '–' : fmt(x)}</td><td className="n">{y === null ? '–' : fmt(y)}</td><td className="n"></td><td className="n"></td></tr>
+    <tr role="row" key={name} className="other"><th role="rowheader">{name}</th>
+      <td role="cell" className="n">{x === null ? '–' : fmt(x)}</td><td role="cell" className="n">{y === null ? '–' : fmt(y)}</td><td role="cell" className="n"></td><td role="cell" className="n"></td></tr>
   )
   const staffRows = [
     ...sRows.map(r => (
-      <tr key={r.name} className="staffrow">
-        <th>{r.name}</th>
-        <td className="n">{r.a === null ? '–' : r.fmt(r.a)}{r.a !== null && r.star[0] && <abbr className="est" title={estimateWords(sa!)}>*</abbr>}</td>
-        <td className="n">{r.b === null ? '–' : r.fmt(r.b)}{r.b !== null && r.star[1] && <abbr className="est" title={estimateWords(sb!)}>*</abbr>}</td>
-        <td className="n">{r.a === null || r.b === null ? '–' : signed(r.a - r.b, r.fmt, r.digits)}</td>
-        <td className="n">{pct(sChange(r.a, r.b))}</td>
+      <tr role="row" key={r.name} className="staffrow">
+        <th role="rowheader">{r.name}</th>
+        <td role="cell" className="n">{r.a === null ? '–' : r.fmt(r.a)}{r.a !== null && r.star[0] && <abbr className="est" title={estimateWords(sa!)}>*</abbr>}</td>
+        <td role="cell" className="n">{r.b === null ? '–' : r.fmt(r.b)}{r.b !== null && r.star[1] && <abbr className="est" title={estimateWords(sb!)}>*</abbr>}</td>
+        <td role="cell" className="n">{r.a === null || r.b === null ? '–' : signed(r.a - r.b, r.fmt, r.digits)}</td>
+        <td role="cell" className="n">{pct(sChange(r.a, r.b))}</td>
       </tr>
     )),
     ...(tags ? [
@@ -149,12 +149,14 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
     <section className="panel metrics" aria-label="Measurements">
       <h2>Measurements: A compared with B</h2>
       {hint && <p className="hint">{hint}</p>}
-      {/* The A and B headings wrap; a table still too wide scrolls inside its own box (cbrief-041, added item) */}
-      <div className="hscroll"><table className="fig">
-        <thead>
-          <tr><th></th><th className="n wrap">A: {a.title}</th><th className="n wrap">B: {b.title}</th><th className="n">A less B</th><th className="n">Change</th></tr>
+      {/* The A and B headings wrap; a table still too wide scrolls inside its own box (cbrief-041, added item). On a phone
+          each measure takes three lines instead (.stack, in index.css). A browser no longer reads that layout as a table, so
+          the roles say that it is one (cbrief-054). */}
+      <div className="hscroll"><table className="fig stack" role="table">
+        <thead role="rowgroup">
+          <tr role="row"><th role="columnheader"></th><th role="columnheader" className="n wrap">A: {a.title}</th><th role="columnheader" className="n wrap">B: {b.title}</th><th role="columnheader" className="n">A less B</th><th role="columnheader" className="n">Change</th></tr>
         </thead>
-        <tbody>
+        <tbody role="rowgroup">
           {staff.first ? staffRows : amountRows}
           {staff.first ? amountRows : staffRows}
         </tbody>
@@ -173,16 +175,16 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
         <>
           <h3>By {levelName}, largest differences first</h3>
           <p className="sub">Compare matches items by name, so a renamed item shows up twice. Trend follows it as one line.</p>
-          <div className="hscroll"><table className="fig">
-            <thead><tr><th>{cap(levelName ?? '')}</th><th className="n">A</th><th className="n">B</th><th className="n">A less B</th><th className="n">Change</th></tr></thead>
-            <tbody>
+          <div className="hscroll"><table className="fig stack" role="table">
+            <thead role="rowgroup"><tr role="row"><th role="columnheader">{cap(levelName ?? '')}</th><th role="columnheader" className="n">A</th><th role="columnheader" className="n">B</th><th role="columnheader" className="n">A less B</th><th role="columnheader" className="n">Change</th></tr></thead>
+            <tbody role="rowgroup">
               {matched.map(x => (
-                <tr key={x.value}>
-                  <td>{x.label}</td>
-                  <td className="n">{x.a === null ? '–' : money(x.a, unit)}</td>
-                  <td className="n">{x.b === null ? '–' : money(x.b, unit)}</td>
-                  <td className="n">{money((x.a ?? 0) - (x.b ?? 0), unit)}</td>
-                  <td className="n">{x.a === null || x.b === null ? (x.a === null ? 'only in B' : 'only in A') : change(x.a, x.b, x.b)}</td>
+                <tr role="row" key={x.value}>
+                  <td role="rowheader">{x.label}</td>
+                  <td role="cell" className="n">{x.a === null ? '–' : money(x.a, unit)}</td>
+                  <td role="cell" className="n">{x.b === null ? '–' : money(x.b, unit)}</td>
+                  <td role="cell" className="n">{money((x.a ?? 0) - (x.b ?? 0), unit)}</td>
+                  <td role="cell" className="n">{x.a === null || x.b === null ? (x.a === null ? 'only in B' : 'only in A') : change(x.a, x.b, x.b)}</td>
                 </tr>
               ))}
             </tbody>

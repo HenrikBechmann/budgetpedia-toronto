@@ -6,7 +6,7 @@ The City of Toronto's approved operating budgets for each year from 2019 to 2026
 
 - **Choose a view.** *One panel* shows one year. *Compare A and B* shows two side by side, with the difference below them. *Trend* shows 2019 to 2026. In Trend, *Break down* splits your selection into its own parts, such as a program's services, or, with *By inputs*, into our statement's lines, such as Outsourcing.
 - **Select on the left.** Click a line in the list to select it. In Compare, the list selects for the panel that is outlined and coloured the same as the list. Click a panel to select for it instead.
-- **Break it down on the right.** The panel splits your selection another way. Click a row to look inside it, and use the trail above the table to step back.
+- **Break it down on the right.** The panel splits your selection another way. Click a row or a bar to look inside it, and use the trail above the table to step back.
 - **Settings.** The figures (amounts or staffing), the measure (expenses, revenues, internal transfers or net cost), dollars of each year or 2026 dollars, per 100,000 population, which programs, and a table or a chart.
 - **Every view has its own address.** Copy the link to share or come back to exactly what you see.
 

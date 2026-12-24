@@ -14,12 +14,18 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 **Data files**
 
 - New: `output/2019-2026.normalized-budget.zip`, with every row of all eight years in one table. The zip also has prices and population, notes on years that can't be compared, a list of services that moved between programs, and [a guide](docs/2019-2026-all-years-table.md). Its figures are the same as in the yearly files.
+- New: `mappings/program-book-net.csv`. It lists the programs and years where what a program needs from taxes and general revenue, as we work it out, matches its net budget in the City's budget book. It also lists where the only difference is the subsidy to Toronto Community Housing.
+- `mappings/trend-notes.csv` has a new last column, `measures`, which names the one measure that a note belongs to. Empty means all of them. It also has three more notes, for 26 in all: federal money for shelters in 2025, court fines in 2025, and COVID-19 support from 2021 to 2023. The notes in the zip have the same changes.
 
 **Dashboard and front page**
 
 - Dashboard 1.2.0: a layout for phones.
 - Dashboard 1.2.1: fixes to the phone layout, and clearer wording about opening a bar to see what's inside it.
 - The front page links to the table of all eight years, and says more about the dashboard and about Alex Freeman's analysis.
+
+**Corrections**
+
+- `mappings/program-scope-changes.csv` has 12 services that moved between programs, not 13. Facilities Management didn't move in 2026: one row of $0.04 has the same name under another program. The list in the zip is corrected too.
 
 ## 2026-12-23
 

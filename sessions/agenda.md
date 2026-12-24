@@ -6,7 +6,7 @@ Last updated: 2026-12-24
 
 ## Carryforward from Wednesday, December 23, 2026
 
-For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforwards below still hold where this doesn't replace them.
+For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforwards of December 20 to 22 were trimmed on December 24: what was still open is in "Still open from earlier days", below. The full text is in this file's git history (c7b7cc0).
 
 **Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was last deployed on December 24 at about 04:11, from 84d01d2 (version 1.2.0). cbrief-044 to cbrief-053 are done, and their sessions may be archived. A fresh session reviewed cbrief-048 and cbrief-049: both pass. The front page says "December 24, 2026": change it on every deploy.
 
@@ -32,167 +32,41 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Usage:** 66% of the week and 98% of Fable at the last reading. Both reset on Sunday, December 27, at 12:00 AM. Use Opus until then. Ask about a cap for the new week.
 
-**Workboxes** has priority on this machine. Ask its planner before any build, browser or full-CPU script, and check `ps` just before starting.
+**Workboxes** has priority on this machine. Ask its planner before any build, browser or full-CPU script, and check `ps` just before starting. When it sends a hold, Budgetpedia runs no browser, build, dev server or full-CPU script until "clear" or a granted gap. Pass each hold to every running coder.
 
-## Carryforward from Tuesday, December 22, 2026
+## Still open from earlier days
 
-For the next planner session, Wednesday December 23. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward from December 21 below still holds where this doesn't replace it, and its paragraphs from "Matching names across years" to "Alex Freeman's analysis" are December 22's decisions in full. Two planner sessions ran on December 22, the second ("Budgetpedia agenda for Tuesday December 22 (2)") from the afternoon; this is its close.
+**The combined table of all eight years** (Henrik, 2026-12-22). The dashboard shows the figures, but people working in their own tools need every row of every year in one file. The front page promises it as "Next". Settle the terms first (question 4, below).
 
-**Where things stand.** Everything is committed and pushed (e59bb52 is the last brief commit). The dashboard is built from e59bb52 in `web/public/dashboard/` (rebuilt 15:56), and **not deployed**: deploy only when Henrik says. All of these are done, with Henrik's approvals recorded in each brief, and their sessions may be archived:
-- [cbrief-040](cbrief-040-codes-in-trends.md) (codes in trends) and its review; [cbrief-041](cbrief-041-trend-chart-fixes.md) (trend chart fixes) and its fresh check (03c3376, nothing blocking).
-- [pbrief-015](pbrief-015-functions-lens-2019-2025.md): every service with money placed in both function groupings, 2019 to 2026; placements approved (a3d4473).
-- [cbrief-042](cbrief-042-staffing-measures.md): staffing measures (operating positions, pay and support per position) for whole programs, groups and the City, in One panel, Compare and Trend; new `output/staffing.csv`; the six budget-note splits and the TTC's 2022 count moved into the staff tables; the three small fixes ("View Fullscreen" removed, a disabled control's name greyed, the "…" button kept under the sticky bars). Henrik added the parking tag operations: Non-Program Expenditures' 394 positions show as their own line, with no ratio and in no total, because P30's pay also holds central benefit, sick pay and separation accounts; the whole-City figures stay as pbrief-011's trial gave them (option A). About "Staffing measures" and the CLAUDE.md lines approved.
-- [cbrief-043](cbrief-043-functions-lens.md): the "By functions" lens with a Grouping choice (Budgetpedia, the default; City service groupings), 2019 to 2026; two City categories renamed; the About term, a weak point and the lens note approved; questions A to E as recommended (A: "Not placed: $0 placeholders" kept; B: $0 rows don't count in the whole-program test, in every lens).
+**Matching activities across years** (agreed, Henrik, 2026-12-22, for after the deploy). Programs, services, categories and sub-categories are matched by code. Commitment items won't be.
+- There are 306 to 337 activities a year and 709 different names over the eight years, of which 96 are in all eight.
+- Only activities in services with two or more named ones need it, because the outliner skips the others. In 2026 those are 216 activities, with 29% of gross expenses.
+- Split it by group of programs, over two or three briefs. Each brief has two lists: names that are the same or differ only in spelling, for approval in bulk, and the judgement calls, for Henrik to read.
+- A name with no partner in other years gets its own code, and its line starts or stops. Nothing is guessed.
 
-**The order to the deploy:**
-1. **Henrik browses the dashboard himself** (light testing): start his dev server with `cd web/dashboard && npx vite --port 5182 --strictPort --host 127.0.0.1`, then http://127.0.0.1:5182/dashboard/. Look at the staffing trend by domain under By functions (cbrief-043 question E: mostly dashes, by design). What he finds is fixed before the review, in a short coding brief if needed. Meanwhile, [cbrief-044](cbrief-044-deploy-text.md) makes the approved text changes: its editing is done (4be6f70), and its build comes after Henrik's look. The Workboxes hold was cleared on December 23 after 07:11. Henrik's findings so far are in [cbrief-045](cbrief-045-staffing-visible.md), done on December 23, with its wording approved. Henrik looked again on the dev server and ended with "that's all" the same day. The one change, the version and build date in the header, is [cbrief-046](cbrief-046-second-look.md). The build is done (from 3481a73, at 10:46; b0d2392 has the Reports) and its checks pass, except one small header fault recorded in cbrief-046, which waits for the next build (Henrik, 2026-12-23). Henrik clicked the two Statistics Canada links, and they work. The joint review is done (63981c7): every figure is right and nothing blocks the deploy. Its wording fixes, the header fix and a menu that Henrik noticed are [cbrief-047](cbrief-047-before-the-deploy.md), done, with the dashboard built from e9c8121 and every check passing. The minor findings waited for the deploy; they're listed below.
-2. **One fresh review of cbrief-042 to cbrief-046 together.** The prompt is written (it names files only), in the planner's scratchpad as `cbrief-042-043-review-prompt.md`; if the scratchpad has been cleared, write it again from the two briefs: it asks the reviewer to clear any build, browser or full-CPU script with the planner first. It also does the checks both Reports list as pending: cbrief-042's Compare staffing rows and their download, and four Trend staffing views.
-3. **The deploy: done 2026-12-23** (Henrik: "yes"), from 12c5484, with the dashboard built from e9c8121. All 18 live files match the local ones, byte for byte. Nobody has clicked through the live dashboard yet, only the same build locally. All its text is drafted in [notes/2026-12-23-deploy-text.md](../notes/2026-12-23-deploy-text.md), all approved by Henrik 2026-12-23. cbrief-044 applies it before the review in step 2, so that the review covers what goes out. Two items go out with the deploy itself: the front page's "Last updated" date and the README's status (item 9). It has: the licence notices; the credit to Alex Freeman, worded as agreed; the front page's "Last updated" date; the "What's next" text held from cbrief-037.
+**Rules that hold since the dashboard's deploy:**
+- Our own labels (statement lines, lens groups, display labels) are fixed, because links use them. A rename needs a line in `web/dashboard/src/link-renames.json`.
+- [Alex Freeman's page](https://freems88.github.io/budgetpedia-toronto-analysis/) reads our files from GitHub every day, so keep them stable (the rule in `CLAUDE.md`). Our credit to him says that his list of points helped us review ours. It doesn't call him a reviewer, because he hasn't checked the restatement. If he does, that can change.
 
-**Workboxes holds.** Workboxes has priority. When its planner sends a hold, Budgetpedia runs no browsers, builds or full-CPU scripts until "clear" or a granted "gap open"; checks of a few seconds are fine. Tell the Workboxes planner which session is Budgetpedia's planner, pass holds to every coder, and give exact times of any heavy run that overlapped. On December 22 a hold ran from 14:47, with two gaps (15:23–15:26, used for cbrief-043's build and click-through; 15:56, used for the rebuild, then released), and was due to last until about 21:00. Ask the Workboxes planner at the start of the day whether a hold is on.
+**For each year's next spreadsheet revision:** add the notice that our own work is under CC BY 4.0 (agreed, Henrik, 2026-12-22). The published revisions have only the City's licence notice.
 
-**After the deploy:**
-- [pbrief-016](pbrief-016-outside-caveats.md), which answers every point in Alex Freeman's caveats list: every point answered 2026-12-23, and its proposals approved as written; they, and the small fixes found around the deploy, are in [cbrief-048](cbrief-048-small-fixes-and-caveats.md), built, checked and deployed 2026-12-23. The list has grown from 20 to 26. **Correction (2026-12-23):** this carryforward said that reserve contributions that work like costs (his K19) aren't discussed on any of our pages. They are: every year's page has them under "Weak points", with the effect on the surplus. Only the dashboard's About text leaves them out, and the deploy text adds a line (approved 2026-12-23). The two real gaps are the World Cup ($187.1M of 2026 expenses, one-time) and City Planning's 2026 drop.
-- [cbrief-049](cbrief-049-count-visits.md): visits are counted with GoatCounter. Done and deployed December 23.
-- The `prepare-staff-positions` skill: done 2026-12-23 (cbrief-050).
-- Activity matching, small multiples and the combined table.
+**Henrik's to send, if not sent yet:** the reply to Alex, in [pbrief-016](pbrief-016-outside-caveats.md), proposal 5.
 
-**Loose ends:**
-- **Alex's page** reads `codes.programs.csv`, `program-scope-changes.csv` and other files from `mappings/` and `output/` on GitHub. Keep their columns and the `approved` wording stable (the CLAUDE.md rule). `output/staffing.csv` is new.
-- **Usage:** 53% of the weekly limit and 77% of the Fable limit at the first planner session's close; 56% and 83% before cbrief-042; 57% and 84% after it; 58% and 85% after cbrief-043 (about 1 point each brief). Both reset Sunday 27 December. No cap this week. Budgetpedia runs on Opus. Henrik's usage panel points at sessions active over many hours and many sessions at once: keep the planner session short, and start a fresh one when it grows long.
+**Not checked:** the links in a PDF saved from Safari.
 
-## Carryforward from Monday, December 21, 2026 (and that night)
+**Small follow-ups from the joint review of December 20,** for the next brief that touches these files:
+- `ai-scripts/check_page.py` has two gaps, which no page used then. It follows a redirect without testing the new address, so it could request secure.toronto.ca. It also doesn't recognize that host name with a dot at the end. Both are still in the code (December 24).
+- Four small wording points on the pages ([cbrief-033](cbrief-033-update-pages.md), follow-up 5).
+- For the skill: after a total moves, list every figure on the page that is about the size of a total, and account for each one. Searching only for the old totals misses the what-ifs.
+- The corrections to the pages after that review (four what-ifs and one sentence) haven't been reviewed. The pages say so.
 
-For the next planner session, whose name should start with "Budgetpedia Agenda". Read this first; the carryforward from December 20 below still holds where this doesn't replace it.
-
-**Where things stand.** Henrik asked for builds with few questions on 2026-12-21. The dashboard runs locally but isn't deployed: "go, but wait for deployment" (Henrik). Deploy only when Henrik says so. To see it, start the dev server from `web/dashboard/`: `npx vite --port 5181 --strictPort --host 127.0.0.1`, then open http://127.0.0.1:5181/dashboard/. Never use port 8080, which Workboxes uses.
-
-- [cbrief-035](cbrief-035-dashboard-first-version.md), the first version: built, and reviewed by a fresh session on 2026-12-22. Its figures all match `output/`. Follow-up 3 and the wording wait for Henrik.
-- [pbrief-010](pbrief-010-organization-lens.md), the Organization lens: approved 2026-12-21, with the Funding filter (tax- or rate-supported).
-- [cbrief-036](cbrief-036-organization-lens-and-filters.md), the Organization lens, lenses and filters from mapping files, and trends by organization: built overnight on 2026-12-22, every check passing, flexibility tested on copies. **Next: a review in a fresh session.**
-- [pbrief-011](pbrief-011-staffing-measures.md), staffing measures (pay and support per operating position): written 2026-12-22 as Henrik asked, queued, not run. It brings the questions on Police (no operating split, 2021 to 2026) and the TTC, and gives the five cbrief-015 lessons a home.
-
-- [pbrief-012](pbrief-012-functions-lens.md), the "By functions" lens: written 2026-12-22, queued, not run. Henrik decided that day: the Program lens stays; the others are "by inputs", "by org units" and "by functions"; functions offers Budgetpedia groupings, the City's service list with parent levels we add, and MRM if useful.
-
-**Decided by Henrik on 2026-12-22** ("agreed to all"): decisions 1 to 6 below, as recommended: the lens files approved; an asterisk on every program with a note; shares of the filtered total, per 100,000 people over the whole population; accept the changed meaning of `?left=inputs`; leave renamed programs as two lines in the trend "as published"; label the 2021 filler rows "2021 filler rows ($0)" rather than hide them. The coding for 6 waits until cbrief-036's review is done. cbrief-035's follow-up 3, also as recommended: hide shares under net and under transfers, and percentage changes where the base is negative or under about $1 million, each with a one-line note saying why; dollar figures and differences stay. Decision 7, the wording: approved the same day ("all agreed"), every item in `notes/2026-12-22-dashboard-wording.md` with its ⚑ suggestion. Henrik also asked for, and got, two small changes (commits 97ec1e1 and b8be8f7): clicking an outliner item selects it and opens or closes it, and the Show buttons have table and chart glyphs. cbrief-036 was reviewed the same day (713da53): figures all match. Henrik approved its three follow-ups, which replace decision 6's label (the filler rows have no rows to label). [cbrief-037](cbrief-037-dashboard-before-deploying.md) makes all the approved changes, and is ready to run. Still open: 8, when to deploy (Henrik, 2026-12-22: "not ready to deploy yet").
-
-**Decisions waiting for Henrik,** each with its recommendation in the brief named:
-
-1. cbrief-036: confirm the status of `mappings/lenses.csv` and `lens-levels.csv`, which restate his 2026-12-21 decisions.
-2. cbrief-036: an asterisk on every program with a note, not only our own placements (Toronto Public Health gets one).
-3. cbrief-036: under a filter, shares are of the filtered programs' total ("Share of all rate-supported programs"), and per 100,000 people uses the whole population.
-4. cbrief-036: the address `?left=inputs` alone now shows Program on the right, not Inputs.
-5. cbrief-036: in the trend "as published", a renamed program is two lines; the 2026 structure joins them. Leave it, or use 2026 names?
-6. cbrief-036: the 2021 filler rows show as a unit named "0" among those not in the 2026 structure. Hide or label it?
-7. cbrief-035 and cbrief-036: all the wording shown to readers, listed in their Reports, and cbrief-035's follow-up 3.
-8. When to deploy the dashboard.
-
-**After cbrief-037** (done 2026-12-22, not deployed): everything Henrik asked for afterwards is in [cbrief-038](cbrief-038-dashboard-about-save-and-layout.md): cbrief-037's questions 1 to 4, the yellow and blue compare panels, the movable divider, "per 100,000 population", an About drawer, Save the chart, Copy link, Save as PDF, the trend download and Cite, and the phone size. One fresh review then covers cbrief-037 and cbrief-038. Deploying is Henrik's call.
-
-**cbrief-038 done** (2026-12-22, built from 6dcef81, not deployed). Henrik agreed to its questions 2 to 5: keep the tints (A #fff9e0, B #eef5fd), keep the panels' default of 480 px, keep the trend citation's form, and keep "A blank cell means" in the trend CSV. Still open: the About text (`web/dashboard/src/about.md`, which Henrik is reading), the links in a PDF saved from Safari, and a check on a real phone. A fresh review of cbrief-037 and cbrief-038 is running. Deploying is Henrik's call.
-
-**cbrief-037 and cbrief-038 reviewed** (c64c9fd): no figure changed. Henrik agreed to every recommendation in the review (2026-12-22), and to trend charts that show the five largest items plus Other, with checkboxes to choose. All of it, with the items below, is in [cbrief-039](cbrief-039-dashboard-fix-pass.md), queued. Then a short fresh review, then the deploy when Henrik says. Still Henrik's: the rest of the About text, links in a PDF saved from Safari, and a check on a real phone.
-
-**Sticky controls** (Henrik, 2026-12-22, while reading the About drawer): the header, the settings bar and the "Break down" row stay in view while the page scrolls, as the outliner already does. Also, the prompts of the control groups in bold: View, Measure, Dollars, Programs, Show, Select, Years, Break down, and the compare panels' own prompts. Use semibold (600), in the ink colour, not the soft grey. The checkbox's "Per 100,000 population" is an option, not a prompt, so it stays plain. Also, in the About text (Henrik, 2026-12-22: the 2021/2022 break is "bogus", so say we've fixed it): take "2021 and 2022 aren't comparable as totals" out of Weak points, and add to "Where the figures come from": "**What our statements fix.** From 2022, the City's detailed budgets show $1.0 to $1.2 billion more revenue than expenses, all of it in Toronto Water, Solid Waste Management Services and the Toronto Parking Authority. They show these programs' surpluses, but not where the money goes. We add it as money moved inside the City, so every year balances and 2021 and 2022 can be compared. One difference remains: before 2022, the City called the money Toronto Water and Solid Waste set aside for capital contributions to reserves, so in those years it sits on a different line." (Source: the 2022 explanation page, change 1 and "Money moved between the City's own accounts".) Do it in the fix pass after the review of cbrief-037 and cbrief-038, not while the review is reading the working folder, and rebuild afterwards.
-
-**Matching names across years** (agreed, Henrik, 2026-12-22). The plan is to match every level of the City's classification across 2019–2026 except commitment items, as programs already are by code. The About text says so (relayed to cbrief-039). Labels in `working/`, counted within their program after small clean-ups (case, "&", spaces):
-
-| Level | Per year | Distinct, 8 years | Same in all 8 |
-|---|---|---|---|
-| Categories | 15–17 | 22 | 10 |
-| Sub-categories | 60–61 | 64 | 59 |
-| Services | 149–167 | 306 | 70 (2026 coded by pbrief-012) |
-| Activities | 306–337 | 709 | 96 |
-| Commitment items | 653–709 | 1,243 | 180 (not planned) |
-
-**Before the deploy** (Henrik, 2026-12-22: "I'd like the name continuity issue addressed before deploy"; scope chosen: all but activities): [pbrief-013](pbrief-013-service-codes-2019-2025.md) for services and [pbrief-014](pbrief-014-category-codes.md) for categories and sub-categories, queued, can run beside cbrief-039. Then a coding brief that makes the trends use the codes, after cbrief-039, then a review, then the deploy. **Activities** (agreed, Henrik, 2026-12-22): keep them in the outliner only where a service has two or more named activities; where a service has only "Not assigned" or a single activity, the outliner skips the level. "See the rows" and the downloads keep the activity column. This goes in the coding brief after cbrief-039, not in cbrief-039. Why: from 2021 about 62% of gross expenses are "Not assigned" (64% in 2026), and 97 of 160 services in 2026 have one activity, but the 216 named activities in services with more than one hold 29% of 2026 gross expenses, including Emergency Shelter & Related Support ($758.5M), social housing provider subsidies ($513.8M), Pre-Hospital Emergency Care ($373.9M) and road Winter Operations ($175.7M). Matching those activities across years comes after the deploy. The About text says so (relayed to cbrief-039).
-
-**Before the deploy, too** (agreed, Henrik, 2026-12-22). For the coding brief after cbrief-039, with the codes in trends and the hidden activity level:
-
-- **Links that keep working.** The address stores a selection as a path of labels (`web/dashboard/src/url.ts`). The City's labels don't change once a year is published, but ours do (statement lines, lens groups, display labels), and hiding the activity level changes paths. So: put a link version in the address (`v=1`); when a selection no longer exists, open the nearest level that does, and say so; after the deploy treat our labels as fixed, and translate any later rename through a small table of old names. Test what a link to a missing path does now.
-- **Figures that change after they're cited.** A citation names the revision, but a link opens the latest data. Add to the About text: "Links show the latest revision. Earlier revisions stay downloadable from each year's page." (wording to confirm with Henrik)
-- **Trends by program code in the By program lens** (agreed, Henrik, 2026-12-22, cbrief-039 decision 5), so that the About text's "a renamed program stays one line in the trends" and "until a level is matched, its trends show a table" are true everywhere.
-- **From pbrief-013's approval** (Henrik, 2026-12-22): add the two missing moves to `mappings/program-scope-changes.csv` (Emergency Management P40 to P33, Toronto Office of Partnerships P43 to P10, both 2020; new rows only, the columns unchanged, because Alex's page reads the file), and to `notes/known-data-problems.md` the Technology Services 2026 split, the Engineering Review timing and the Housing Development grants. Write a trend note for Engineering Transit Review & Acceptance's 2026 drop (S040 keeps its code back to 2019).
-- **From pbrief-014:** the 2026 rise in internal charges ($262.6M without the corporate pair, $74.1M of it in City Manager Services) wasn't traced. Trace it or list it in `notes/known-data-problems.md`.
-
-**Licence, at the deploy** (agreed, Henrik, 2026-12-22). The site, the About text and the pages have no licence notice yet. Add, on the front page and in the About text: (1) the City's attribution statement for the Open Government Licence – Toronto, worded exactly as the City's open data portal gives it, checked at the time; (2) our own work, data and pages, under Creative Commons Attribution 4.0 (CC BY 4.0). The published spreadsheets don't change; each year's next revision carries the notice (in `scripts/product_notes.py`).
-
-**Alex Freeman's analysis** (Bluesky, @northernnerd.bsky.social, 2026-12-22): [github.com/Freems88/budgetpedia-toronto-analysis](https://github.com/Freems88/budgetpedia-toronto-analysis), CC0, with a public page at https://freems88.github.io/budgetpedia-toronto-analysis/. It is built on our repository: every day it reads our `output/`, `data/summaries/` and the program codes and scope changes in `mappings/`, using only rows marked `approved` and years whose spreadsheet is published, and stops its build if our files change shape. It matches no names of its own, so nothing for pbrief-013 or pbrief-014. Agreed (Henrik, 2026-12-22):
-
-1. **Credit it,** at the deploy: a short "Others working with these figures" section in the About text and on the front page, linking his page and repository. His README already credits us. Henrik told Alex on Bluesky (2026-12-22) that we will credit him as a reviewer and review all his points. The wording (agreed, Henrik, 2026-12-22): "Alex Freeman built an independent analysis on these figures, and his list of points for readers helped us review ours." Not "reviewer": he analysed our figures but hasn't checked the restatement, and our pages say no independent person has. If he later checks the figures themselves, "reviewer" becomes accurate.
-2. **Keep our files stable for others:** a rule in `CLAUDE.md` (Git section), added 2026-12-22.
-3. **His `registry/caveats.csv` as an outside reading:** about 20 warnings drawn from our notes. The short review after cbrief-039 compares the About text's weak points with it, as a cross-check only. Give the reviewer the file's address, not what to expect.
-4. **Review all his points** (Henrik to Alex, 2026-12-22): every row of his `registry/caveats.csv`, and anything else in his repository that questions our figures, each answered: already disclosed (where), to add, or not agreed (why). A small planning brief after the deploy's review, or part of it. Henrik also told Alex that names are changing for continuity; our codes add to the published names and don't replace them, so his reading of `codes.programs.csv` keeps working. The order first proposed:
-
-1. **Services**, 2019–2025, against the 2026 codes. The judgement calls are splits, merges and moves, some already in `program-scope-changes.csv`.
-2. **Categories and sub-categories**, in one short brief. The names are easy. Some categories change meaning (salaries and benefits, inter-divisional charges, capital transfers), so those matches need a note, or a trend shows a jump that isn't real. This makes the "By inputs" trends chartable.
-3. **Activities**, after services, split by group of programs over two or three briefs.
-
-Each brief sorts its proposals into two lists: names that are the same or differ only in spelling, for approval in bulk, and the real judgement calls, for Henrik to read. A name with no partner in other years gets its own code, marked as starting or ending, and its line starts or stops in the chart. Nothing is guessed. When that happens, the About text needs a sentence saying so.
-
-**pbrief-012 approved** (70df890), with "Common services" and a City section of its own for the corporate accounts. **pbrief-011 approved**, with every recommendation. Next for each: a coding brief once the dashboard review is done (the functions lens; the staff-table additions and the staffing measures), and a planning brief to code the 2019–2025 services.
-
-**The combined table of all eight years stays** (Henrik, 2026-12-22): the dashboard shows the figures, but people working in their own tools need every row of every year in one file. The front page will say "Next: all eight years in one table to download, for your own analysis."
-
-**Ideas raised, not yet briefs** (also below): where a label appears, sub-totals of picked lines, the function lens, moving services back between units in trends (each move in `program-scope-changes.csv` is a judgement), and small multiples when an area has more than 8 lines.
-
-## Carryforward from Sunday, December 20, 2026
-
-For the next planner session, which should have a name that starts with "Budgetpedia Agenda". Workboxes comes first, so a missed day just means Henrik is busy there. Remove this section once its items are settled or moved below. The settled items of December 19 and 20 are in this file's git history, and in the briefs.
-
-**Where things stand.** The update of all years is done and published (2026-12-20). All eight years have the same rules, output, page and spreadsheet form, and one joint review passed them (in [cbrief-033](cbrief-033-update-pages.md)). On 2026-12-21, [cbrief-034](cbrief-034-special-levies-line-name.md) renamed the property tax line "Property tax and special levies" in all eight years, with no figure changed, and it was reviewed and published. The latest revisions are 2026 revision 4, and revision 3 of 2019 to 2025. budgetpedia.ca links to them and has the inflation-adjusted chart.
-
-**Next: the dashboard.** Built from 2026-12-21; see the carryforward from December 21, above.
+**Tool still missing:** `scripts/export_summaries.py` can't read the 2021 budget book's table headings yet (cbrief-024).
 
 **In January: redraw the chart** when Statistics Canada publishes the 2026 price index. `scripts/export_chart.py` stops until its 2% estimate is taken out, there and in the note on inflation. The words next to the chart are in that script, and Henrik approves changes to them. The chart's figures and the reasons for them:
 
 - The City's budget is the detailed budget adjusted so that it balances (Henrik): 2019 to 2021 balance as published. For 2022 to 2026, J01 to J03 supply what the City's files leave out but imply, which gives the published revenue total.
 - The City's 2026 figure stays as published, with the note about its dip (Henrik).
 - The special levies are in the normalized revenues, as property tax. The contribution to reserves that matches them is a transfer (C04), so they raise the operating surplus by their full amount: $84.6 million of $1,691.9 million in 2019, and $458.8 million of $1,249.1 million in 2026. The note says that they're included (Henrik, 2026-12-20).
-
-**Small follow-ups from the joint review,** for the next brief that touches these files:
-
-- `ai-scripts/check_page.py` has two gaps, which no page uses today. It follows a redirect without testing the new address, so it could request secure.toronto.ca. It also doesn't recognize that host name with a dot at the end.
-- Four small wording points on the pages (follow-up 5).
-- For the skill: after a total moves, list every figure on the page that is about the size of a total, and account for each one. Searching only for the old totals misses the what-ifs.
-- The corrections to the pages after the review (four what-ifs and one sentence) haven't been reviewed. The pages say so.
-
-**Tools still missing:**
-
-- `scripts/export_summaries.py` can't read the 2021 budget book's table headings yet (cbrief-024).
-- A small tool for `ai-scripts/` to render PDF pages as images without poppler, when a brief next needs page images (cbrief-029).
-
-**Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. The Google Sheets and the .ods files are all in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
-
-| File | Google Sheet | Download | Henrik's post |
-|---|---|---|---|
-| 2026 revision 1 (shows only its date and time, 12:02) | [Sheet](https://docs.google.com/spreadsheets/d/1tBd6UUBmIOFo7Ui4v-d4vGST8gjNMdQRDwWPCZ2MXw8/edit) | [.ods](https://drive.google.com/file/d/1SnTaCukySKlpVRH-LiOSqgZquWk-E0UJ/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zyvxy5gs2d) |
-| 2026 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit) | [.ods](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527qtzbbk2r) |
-| 2025 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/10h03hHhVZl51fX--7oDlmFw1CDQVM4oSb1yda4VMpsE/edit) | [.ods](https://drive.google.com/file/d/1-A9wpiPJ6qgUHykaFf5E7W6sAiUGO8Hc/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527nmzr7s2r) |
-| 2024 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) | [.ods](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n52mphxuxs2h) |
-| 2023 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1Qpb_km3P_IEOEDnkyQ7lgQvwIk8f6M40v7vyjbzeAAM/edit) | [.ods](https://drive.google.com/file/d/14Bwx8CGhM4Y-NZawf2QPoJw_ClEoX14N/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n52qnehnq22j) |
-| 2022 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1fejxFtVKPNUqYuPnnZbsPfTBYz0f1fLZxDFnApUB5ps/edit) | [.ods](https://drive.google.com/file/d/1zB1UXEDO_YaG6UMlXCARLYNdmamLoz8a/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54e46d46c2g) |
-| 2021 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1um2TisKeVjcoTNUE5NEfuUIlGs54utF1qa44w78jXic/edit) | [.ods](https://drive.google.com/file/d/1uZiv-Vrt9cO7TZ0zLYHy0ynjH0y-siyp/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54pc3g5vk2b) |
-| 2020 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1c9-mdBgI0EcMXdwZaIeiLbhXbCnIdfZHxhWnjreIZK0/edit) | [.ods](https://drive.google.com/file/d/18SLXZsFV550hvQh9eTohD_UWdrO2jMoF/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54snp7cgc2y) |
-| 2019 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1Qn6X_vjKb1RttSkGzWPsw_rAzjb-3RfGNgBn5IDM4ek/edit) | [.ods](https://drive.google.com/file/d/1_TjkTSMbQEYlb_Nu3Of9g1tvvAMudKqw/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n554f4rmjc2y) |
-| 2026 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/16YoocKl-wqNavWocLzqt6kX2w5wi1aBpmBHSp038Ozg/edit) | [.ods](https://drive.google.com/file/d/1857VpA_oKk0UVANn6Au_yrmtXfu_U8Xv/view) | |
-| 2025 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/12oiRBqjKt75xBuTQAz2rrDkWEqBtIlksKo2p0K3FNa8/edit) | [.ods](https://drive.google.com/file/d/1lpJ7Eqwj_x_iAICkULS36YiL0B4VXk_U/view) | |
-| 2024 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1MbT4PqhjFxq8GoWnb8Ex6tVH55eCG1aqXoacN6xPByE/edit) | [.ods](https://drive.google.com/file/d/1kzLoA1tVGvKJWSgVaM2lgmAjJ12oYedA/view) | |
-| 2023 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1Y1b5Zfqs-gsoRZSlHEdHdtcD0OJrwE4BoZkGMGwWIIs/edit) | [.ods](https://drive.google.com/file/d/1ytg9FJAAtnOHEa6z2ThhHH0ivnAb9nfi/view) | |
-| 2022 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1bRnxQAiaKT_iusvQfXcdPzvDgHOgcRSGTwzZ_cY2IPI/edit) | [.ods](https://drive.google.com/file/d/1odRp5G2fTY1RQXpqAoTjXPEs1e_oU_xw/view) | |
-| 2021 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1aC-ty3xZLehhGwOT_GsPsdSsf85sQ8ZO6ocOml1nwkk/edit) | [.ods](https://drive.google.com/file/d/15oUfpWyiDn7B13vDbDgXmfc8XaEYltjG/view) | |
-| 2020 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1kHJQXljifMN2GDPXUAL-jlHGtaqe02DmTC8qon-SXgI/edit) | [.ods](https://drive.google.com/file/d/1F_effzlX4wvKlUSAwv96OFkL-GYWs9hA/view) | |
-| 2019 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1bz4EQ5SiZhei6VoE8qwqAin1rQiG_815_FbZuQr7CL4/edit) | [.ods](https://drive.google.com/file/d/17pY29mhZwBv0WcLmnDNdxYL9-tPSVNLW/view) | |
-| 2026 revision 4 | [Sheet](https://docs.google.com/spreadsheets/d/1YIa7lubQfg36DBt5-vixsyQWl-N-anQ-fCRAPEfdke8/edit) | [.ods](https://drive.google.com/file/d/1RcDQIeiQKgiYKH_o4_R-T4EW2IYKQZ48/view) | |
-| 2025 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1eBqGepcrFloYQdkfgdPuhMsVWWs80qR9tR01v3q5B1w/edit) | [.ods](https://drive.google.com/file/d/1hkODqTble6hsAEMrB_5C38AUZ4Mo3yh6/view) | |
-| 2024 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1D5BNN5udoQ6uMVz9oAsehq2hds1k2fIbuW3EDnBp9Tw/edit) | [.ods](https://drive.google.com/file/d/1czoxZkWsILBiMOE75stR7rG10EaBkDPI/view) | |
-| 2023 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1E2Gnu6-cWAlO_vFIKEokBFKldeJdi3heJWFgkAY74tc/edit) | [.ods](https://drive.google.com/file/d/1Ypd_IdTG89-icJlaOjD2eZ3735g2gTVf/view) | |
-| 2022 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1Cq38S1YF0NwD3osFO75rC6sDy-X-wZvmHN-m5JtwrCc/edit) | [.ods](https://drive.google.com/file/d/1lqbZ-xq6SY19Si6HHFGcWG7pFXnvoC6x/view) | |
-| 2021 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/11oVoxGJAQLD-V-BHa8014C5qplfXGsyyatfEMM7AcEc/edit) | [.ods](https://drive.google.com/file/d/11oralqITmPV6nnh-TEULtllhkxY_bnly/view) | |
-| 2020 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1YBaRmVmataoIaWhtlu6DYJFaYFCBOh0rs-q-4vxOpBo/edit) | [.ods](https://drive.google.com/file/d/16soi6yUvHOQ4e3cC28VkCc4SJ1YT5U1a/view) | |
-| 2019 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit) | [.ods](https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view) | |
-
-This repository is public too, and [linked from Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zzfubeqk2d).
 
 **Worth remembering**
 
@@ -409,3 +283,37 @@ To explore once the yearly normalized statements are done (Henrik, 2026-12-20): 
     - Salaries are taken after recoveries from capital.
     - The refined products leave out the corporate accounts, unless the point is to compare budget totals.
 - **A normalized capital budget** (Henrik, 2026-12-18, lower priority). The operating budget comes first. What "normalized" means for capital is still to be worked out. Starting points: we have no detailed capital files yet, only what the budget books and council agenda items say. The operating statement already shows the link between the two, $1,120.9M going to capital in 2026. That money should be counted once if the two are ever shown together.
+
+## Published files
+
+**Published files that must stay put.** Don't trash, move, rename or replace them. The checksums are in `data/products/revisions.csv`, and later versions get a new revision number. The Google Sheets and the .ods files are all in the public [Products folder](https://drive.google.com/drive/folders/1MWNpQPfH4vQ2Iy3GdlIYT2yiZ8SON32q).
+
+| File | Google Sheet | Download | Henrik's post |
+|---|---|---|---|
+| 2026 revision 1 (shows only its date and time, 12:02) | [Sheet](https://docs.google.com/spreadsheets/d/1tBd6UUBmIOFo7Ui4v-d4vGST8gjNMdQRDwWPCZ2MXw8/edit) | [.ods](https://drive.google.com/file/d/1SnTaCukySKlpVRH-LiOSqgZquWk-E0UJ/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zyvxy5gs2d) |
+| 2026 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit) | [.ods](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527qtzbbk2r) |
+| 2025 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/10h03hHhVZl51fX--7oDlmFw1CDQVM4oSb1yda4VMpsE/edit) | [.ods](https://drive.google.com/file/d/1-A9wpiPJ6qgUHykaFf5E7W6sAiUGO8Hc/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n527nmzr7s2r) |
+| 2024 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/12ldAG2qJIzG28fw22AkU39W8BslxOGWWYpXpM_3IzAk/edit) | [.ods](https://drive.google.com/file/d/1HDDDQ5-8QQubzqpj0W5CBW_BEci3BfHq/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n52mphxuxs2h) |
+| 2023 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1Qpb_km3P_IEOEDnkyQ7lgQvwIk8f6M40v7vyjbzeAAM/edit) | [.ods](https://drive.google.com/file/d/14Bwx8CGhM4Y-NZawf2QPoJw_ClEoX14N/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n52qnehnq22j) |
+| 2022 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1fejxFtVKPNUqYuPnnZbsPfTBYz0f1fLZxDFnApUB5ps/edit) | [.ods](https://drive.google.com/file/d/1zB1UXEDO_YaG6UMlXCARLYNdmamLoz8a/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54e46d46c2g) |
+| 2021 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1um2TisKeVjcoTNUE5NEfuUIlGs54utF1qa44w78jXic/edit) | [.ods](https://drive.google.com/file/d/1uZiv-Vrt9cO7TZ0zLYHy0ynjH0y-siyp/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54pc3g5vk2b) |
+| 2020 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1c9-mdBgI0EcMXdwZaIeiLbhXbCnIdfZHxhWnjreIZK0/edit) | [.ods](https://drive.google.com/file/d/18SLXZsFV550hvQh9eTohD_UWdrO2jMoF/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n54snp7cgc2y) |
+| 2019 revision 1 | [Sheet](https://docs.google.com/spreadsheets/d/1Qn6X_vjKb1RttSkGzWPsw_rAzjb-3RfGNgBn5IDM4ek/edit) | [.ods](https://drive.google.com/file/d/1_TjkTSMbQEYlb_Nu3Of9g1tvvAMudKqw/view) | [Post](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n554f4rmjc2y) |
+| 2026 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/16YoocKl-wqNavWocLzqt6kX2w5wi1aBpmBHSp038Ozg/edit) | [.ods](https://drive.google.com/file/d/1857VpA_oKk0UVANn6Au_yrmtXfu_U8Xv/view) | |
+| 2025 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/12oiRBqjKt75xBuTQAz2rrDkWEqBtIlksKo2p0K3FNa8/edit) | [.ods](https://drive.google.com/file/d/1lpJ7Eqwj_x_iAICkULS36YiL0B4VXk_U/view) | |
+| 2024 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1MbT4PqhjFxq8GoWnb8Ex6tVH55eCG1aqXoacN6xPByE/edit) | [.ods](https://drive.google.com/file/d/1kzLoA1tVGvKJWSgVaM2lgmAjJ12oYedA/view) | |
+| 2023 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1Y1b5Zfqs-gsoRZSlHEdHdtcD0OJrwE4BoZkGMGwWIIs/edit) | [.ods](https://drive.google.com/file/d/1ytg9FJAAtnOHEa6z2ThhHH0ivnAb9nfi/view) | |
+| 2022 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1bRnxQAiaKT_iusvQfXcdPzvDgHOgcRSGTwzZ_cY2IPI/edit) | [.ods](https://drive.google.com/file/d/1odRp5G2fTY1RQXpqAoTjXPEs1e_oU_xw/view) | |
+| 2021 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1aC-ty3xZLehhGwOT_GsPsdSsf85sQ8ZO6ocOml1nwkk/edit) | [.ods](https://drive.google.com/file/d/15oUfpWyiDn7B13vDbDgXmfc8XaEYltjG/view) | |
+| 2020 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1kHJQXljifMN2GDPXUAL-jlHGtaqe02DmTC8qon-SXgI/edit) | [.ods](https://drive.google.com/file/d/1F_effzlX4wvKlUSAwv96OFkL-GYWs9hA/view) | |
+| 2019 revision 2 | [Sheet](https://docs.google.com/spreadsheets/d/1bz4EQ5SiZhei6VoE8qwqAin1rQiG_815_FbZuQr7CL4/edit) | [.ods](https://drive.google.com/file/d/17pY29mhZwBv0WcLmnDNdxYL9-tPSVNLW/view) | |
+| 2026 revision 4 | [Sheet](https://docs.google.com/spreadsheets/d/1YIa7lubQfg36DBt5-vixsyQWl-N-anQ-fCRAPEfdke8/edit) | [.ods](https://drive.google.com/file/d/1RcDQIeiQKgiYKH_o4_R-T4EW2IYKQZ48/view) | |
+| 2025 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1eBqGepcrFloYQdkfgdPuhMsVWWs80qR9tR01v3q5B1w/edit) | [.ods](https://drive.google.com/file/d/1hkODqTble6hsAEMrB_5C38AUZ4Mo3yh6/view) | |
+| 2024 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1D5BNN5udoQ6uMVz9oAsehq2hds1k2fIbuW3EDnBp9Tw/edit) | [.ods](https://drive.google.com/file/d/1czoxZkWsILBiMOE75stR7rG10EaBkDPI/view) | |
+| 2023 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1E2Gnu6-cWAlO_vFIKEokBFKldeJdi3heJWFgkAY74tc/edit) | [.ods](https://drive.google.com/file/d/1Ypd_IdTG89-icJlaOjD2eZ3735g2gTVf/view) | |
+| 2022 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1Cq38S1YF0NwD3osFO75rC6sDy-X-wZvmHN-m5JtwrCc/edit) | [.ods](https://drive.google.com/file/d/1lqbZ-xq6SY19Si6HHFGcWG7pFXnvoC6x/view) | |
+| 2021 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/11oVoxGJAQLD-V-BHa8014C5qplfXGsyyatfEMM7AcEc/edit) | [.ods](https://drive.google.com/file/d/11oralqITmPV6nnh-TEULtllhkxY_bnly/view) | |
+| 2020 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1YBaRmVmataoIaWhtlu6DYJFaYFCBOh0rs-q-4vxOpBo/edit) | [.ods](https://drive.google.com/file/d/16soi6yUvHOQ4e3cC28VkCc4SJ1YT5U1a/view) | |
+| 2019 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit) | [.ods](https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view) | |
+
+This repository is public too, and [linked from Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zzfubeqk2d).

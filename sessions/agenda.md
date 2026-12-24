@@ -4,92 +4,44 @@ What the daily planner session works from: open questions, what comes next, and 
 
 Last updated: 2026-12-24
 
-## Carryforward from Wednesday, December 23, 2026
+## Carryforward from Thursday, December 24, 2026
 
-For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforwards of December 20 to 22 were trimmed on December 24: what was still open is in "Still open from earlier days", below. The full text is in this file's git history (c7b7cc0).
+For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 23, with the day's notes in full, is in this file's git history (a7de847).
 
-**Where things stand.** The dashboard is public at https://budgetpedia.ca/dashboard/ and was last deployed on December 24 at about 12:39, from b0585ae (version 1.2.1). cbrief-044 to cbrief-054 are done, and their sessions may be archived. A fresh session reviewed cbrief-048 and cbrief-049: both pass. The front page says "December 24, 2026 (2)": change it on every deploy.
+**Where things stand.** Everything finished is pushed, and nothing of ours is running. The dashboard and the front page were last deployed on December 24 at about 18:22, from e9e5fe0 (version 1.3.0). The front page says "December 24, 2026 (3)": change it on every deploy. cbrief-053 to cbrief-056 and pbrief-017 are done, and the four briefs are reviewed. Their sessions may be archived. Nothing is waiting on Henrik.
 
-**Done and deployed December 23:** [cbrief-051](cbrief-051-counts-from-approved-notes.md) (13 staff counts from the approved budget notes) and [cbrief-052](cbrief-052-review-fixes.md) (the visits notice, and four small fixes). The planner recomputed the staff figures: only Parks, Forestry and Recreation 2020 changes, and our estimated share is 26.0% in 2020 and 40.0% in 2021 (the Brief's 45% was the planner's error). A fresh session reviewed both on December 23 (ee87273): both pass.
+**Done on December 24**
+- **The dashboard, 1.2.0 to 1.3.0:** a layout for phones ([cbrief-053](cbrief-053-phone-view.md), [cbrief-054](cbrief-054-phone-faults.md)), then two measures, "Where all the money comes from" and "Where all the money goes" ([cbrief-055](cbrief-055-all-the-money-measures.md)). Henrik tried each version on a phone: good. After the last deploy, the planner compared all 19 live files with the build: the same. It didn't open the live pages in a browser.
+- **All eight years in one table** ([cbrief-056](cbrief-056-all-years-one-table.md)), linked from the front page. A push with a new zip needs `git -c http.postBuffer=20000000 push`.
+- **`CHANGELOG.md`,** which the planner writes when something is pushed or deployed (the rule is in `CLAUDE.md`). It's up to date with 1.3.0.
+- **The front page and About** have new wording about Alex Freeman's page. The planner compared the page's main figures with ours, and they match.
 
-**December 24: [cbrief-053](cbrief-053-phone-view.md)** (the dashboard on a phone, and the two small fixes approved on December 23) is live as version 1.2.0. A fresh session reviewed it (c28c673): it passes, with five small layout faults on phones.
+**Next, in this order**
 
-**[cbrief-054](cbrief-054-phone-faults.md) is live** (deployed December 24 at about 12:39, built from b0585ae, version 1.2.1), with the front page's new wording: the five faults on phones, and "click a bar" above a chart. Henrik tried it on a phone: good. A fresh session reviewed it (b85a0e0): passes. The planner checked after the deploy: every live file equals the build, and both pages open. The review's two small findings on narrow phones are in cbrief-055 (Henrik, 2026-12-24). **cbrief-055 can start.**
+1. **[cbrief-057](cbrief-057-phone-popup-and-links.md) is ready to run,** in a fresh session, as version 1.3.1. Ask Workboxes for a time first. On a phone, a box below a trend chart replaces the popup. Links to other sites open in a new tab. Four small fixes come from cbrief-055's review. All of it is approved (Henrik, 2026-12-24). Then: Henrik tries it on a phone, a fresh session reviews it, and it's deployed when Henrik says.
 
-**Henrik tried 1.2.1 on a phone** (2026-12-24): two points, neither new in 1.2.1, and "everything else is good". The two are in [cbrief-057](cbrief-057-phone-popup-and-links.md): the popup that covers a trend chart, and links that replace the dashboard in the same tab.
+2. **A one-page support table for the whole City** (Henrik, 2026-12-24: "make it the next piece after cbrief-057"). It starts with a design brief, pbrief-018, not written yet, and mock-ups for Henrik to judge. It comes from a 2024 table that Henrik made earlier. One row for each group, and three columns: operating deficit or surplus, internal transfers, and what's left for "Taxes and general revenue". Groups that need support come first, then the ones that provide it, and the last figure is the property tax.
+   - **Scope** (Henrik: "agreed, first two levels first, 'what if' separately"): first the table for one year, then two years side by side, to show which groups drove a change in property tax.
+   - **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
+   - **The property tax includes the special levies** (Henrik: "it's more complete and honest"). They explain the gap from Henrik's earlier table, which had $5,303.8M. The City's levy of $5,658.7M less $354.8M of special levies is $5,303.9M. Today's line, $5,678.5M, also has $19.8M net of supplementary taxes, a smaller levy and tax write-offs. A note on the table should give the levies' amount, because the budget book's total leaves them out.
+   - **Still to trace:** the support that the groups need is $92.3M higher in the earlier table (1.5%), mostly in Community and Social Services ($55.0M) and Agencies ($38.9M).
+   - **Suggested, not decided:** words such as "needs" and "provides" in place of red figures and brackets, because Henrik finds negative numbers hard to read; and no "cash flow" in the title, because these are approved budgets. It would take in the idea of "Taxes and general revenue" as a measure of its own.
 
-Henrik approved both fixes (2026-12-24). cbrief-055 also mends the amounts cut off at the right edge of existing charts on narrow phones (Henrik approved, 2026-12-24).
+3. **Then the rest of the budget backlog:** matching activities (below), small multiples, and the small follow-ups below. One idea: copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
 
-**The table of all eight years is done** ([cbrief-056](cbrief-056-all-years-one-table.md), 89d7dde). The planner checked the committed zip with its own script: every row and label equals the yearly files, every statement line matches, and the six worked answers in the guide are right.
-- **The broken link** in the zip's guide is fixed (eb4b095). The planner compared the two zips: only that link changed.
-- **Reviewed 2026-12-24** (eccb9a6): it passes, and every figure is right. The review session then fixed its six findings, with Henrik's approval (9270478), and the zip now has a list of the 13 services that moved between programs. The planner checked: the table is unchanged, the list equals the mapping, and the guide's new figures are right.
-- **One of the 13 isn't a move:** "Facilities Management", 2026, to Environment, Climate and Forestry is one row of $0.04 with its own code (S043). cbrief-055 takes it out of `mappings/program-scope-changes.csv`, the guide and the dashboard (Henrik approved, 2026-12-24).
-- **For cbrief-055:** its three notes make the guide's "23 notes" 26, and the zip must be rebuilt. A push with a new zip needs `git -c http.postBuffer=20000000 push`.
-- **Front page:** the approved wording for the table and for Alex's page is live. Henrik approved both, and the dashboard's paragraph below the chart (2026-12-24).
-- **The dashboard's About** has the front page's wording about Alex's page, and says that Compare shows any two selections (Henrik approved both, 2026-12-24). Both are live.
+**For 2027:** decide whether to split the TTC's staff between its two programs by the budget book's Wheel-Trans total, instead of by pay (cbrief-050, question 2). It will also be the first real use of the `prepare-staff-positions` skill, which has been tested on 2020 only.
 
-**Problem reports** go to GitHub issues or Henrik's Bluesky profile, as the guide says (Henrik agreed, 2026-12-24).
+**Settled, and worth knowing:** net cost stays in the Measure menu, because it's the only balance for services, activities and functions (Henrik, 2026-12-24). "Expenses" and "Revenues" keep their names, and "where the money goes" and "comes from" are for the combinations. Problem reports go to GitHub issues or Henrik's Bluesky profile.
 
-**The front page's "What's next" is gone** (Henrik, 2026-12-24: the dashboard already exists). Its sentence is now below the chart, and says that any two selections can be compared, not only two years (Henrik). Live.
+**Not checked by anyone:** the dashboard in Safari, in Firefox and on an iPhone. Henrik's trials were on an Android phone.
 
-Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-055 can start. The wording of the three notes in [cbrief-055](cbrief-055-all-the-money-measures.md) is approved (Henrik, 2026-12-24: "ok").
+**Drive:** all 325 source files are there (checked at the close of December 24).
 
-**Two approvals for cbrief-055, which is running** (Henrik, 2026-12-24: "yes, approve the mapping file and the 2022 wording"). Its check 4 compared the remainder with the budget books for all 468 program-years.
-- **A new mapping file, `mappings/program-book-net.csv`:** one row for each program code and range of years where the remainder matches the book, or differs only by the Toronto Community Housing subsidy. Each row has the book's label, the result, a note and the source, and no amounts. The script makes the rows and tests every one against the budget books. A program-year without a row gets no claim on the dashboard.
-- **Words for 2022, for both the Housing Secretariat and Shelter,** in place of the subsidy sentence: "We work it out. In 2022 this program alone doesn't match the City's budget book. The Housing Secretariat and Shelter together do, once the subsidy to Toronto Community Housing, which the book lists on a line of its own, is added." The subsidy sentence stays for Shelter in 2019 to 2021 and the Housing Secretariat in 2023.
-- **Also approved** (Henrik, 2026-12-24: "yes, both approved"): two sentences in `CLAUDE.md` about `program-book-net.csv` and the `measures` column of `trend-notes.csv` (done), and a new reason for S043 in `mappings/service-functions.budgetpedia.csv`: "The service of the same name under P12 (S028) is in this group in the 2021 model. This is a single row of $0.04 under P19 in 2026, not a move." Its source cites `working/2026.operating-budget.csv` in place of `mappings/program-scope-changes.csv`. The cbrief-055 session makes that change.
-- **An idea for later:** copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
-
-**The changelog is approved and committed** (11923b7). Henrik suggested a `CHANGELOG.md`, asked for a draft ("yes, draft the changelog"), and approved it at about 16:55 on 2026-12-24: "yes, all approved". The question was: "Do you approve the changelog, the two README links and the new CLAUDE.md rule, to be committed now and pushed to the public GitHub repository together with cbrief-055's work?"
-- **The planner writes it.** cbrief-055's files and columns are in. Dashboard 1.3.0 is in too, since its deploy.
-
-**cbrief-055 is live** (deployed December 24 at about 18:22, version 1.3.0, built from e9e5fe0). The build differs from the reviewed one only in its commit and its date, "(3)". The planner compared all 19 live files with the build: the same. It didn't open the live pages in a browser.
-- **Reviewed** by a fresh session (10687bb): passes, with seven small findings. Henrik tried it on a phone: good.
-- **The review's four questions are settled** (Henrik, 2026-12-24: "yes to all four recommendations, and deploy tonight"):
-  1. Transit Expansion in 2020 shows nothing, as in 2021.
-  2. A program with money left over also says that its amount matches the City's budget book, where it does, and About's sentence is adjusted to fit.
-  3. The list's table may scroll sideways inside its own box on a phone.
-  4. The fixes go in cbrief-057: the first two, the words that break in the middle when the list is printed, and the wrong notice for a selection that a filter leaves out.
-- **Earlier decisions** (Henrik, 2026-12-24): "a simple filter", with the difference between the groups "relegated to notes". The corporate accounts' note under By program, the COVID-19 note on three of those accounts, and the grey for refunds stay as built.
-- **[cbrief-057](cbrief-057-phone-popup-and-links.md) can start,** once Workboxes gives a time.
-
-**pbrief-017 is done** (8ffaece). Its last look found that the whole City's Trend totals don't fit on a narrow phone, so cbrief-055 now covers that.
-
-**Net cost stays in the Measure menu** (Henrik, 2026-12-24: "I don't want to remove net cost if that loses anything"). It would: it's the only balance for services, activities and functions, the only one that can be charted for several programs, and the whole City's gives the operating surplus. cbrief-055 adds a line saying that it leaves out transfers. An idea for later: "Taxes and general revenue" as a measure of its own, one figure for each program.
-
-**Approved, and [cbrief-055](cbrief-055-all-the-money-measures.md) is written from it** (Henrik, 2026-12-24: "yes to all five recommendations and the two trend notes"). The history: **[pbrief-017](pbrief-017-who-pays-measure.md),** a combined measure that shows who pays for each program (Henrik, 2026-12-24). It can run beside cbrief-054, because it changes no dashboard code. The remainder is named "Taxes and general revenue" (Henrik, 2026-12-24). Since then (Henrik, 2026-12-24): two measures, "Where the money comes from" and "Where the money goes", for the combinations only. Revenues and Expenses keep their names and figures. **Names settled** (Henrik, 2026-12-24: "'all' helps"): "Where all the money comes from" and "Where all the money goes", because Alex's page has sections with the names without "all", which mean outside revenue and expenses only, without transfers. The two notes are on federal shelter funding and Court Services' fines, both 2024 to 2025.
-
-**Approved: new wording about Alex Freeman's page** (Henrik, 2026-12-24: "wording approved", and the last sentence after the check below; the page is "very well done", and its linear layout and our dashboard are "highly complementary"). It's live on the front page and in the About text.
-
-> For a clear-eyed overview of the restated City of Toronto budgets, see [Alex Freeman's independent analysis](https://freems88.github.io/budgetpedia-toronto-analysis/). It takes you through the budget from top to bottom on one page. Our dashboard lets you explore the same budgets for yourself, so the two go well together. His list of points for readers also helped us review ours. His work is [on GitHub](https://github.com/Freems88/budgetpedia-toronto-analysis). We compared the main figures on his page with ours on December 24, 2026, and they matched.
-
-**The figures on Alex's page, checked on December 24** (Henrik asked for it): the main ones match ours. The planner compared the data files that the page loads (built that morning from cf6055d; nothing in `output/`, `mappings/` or `data/` has changed since) with our own files.
-- To the dollar, or within a few dollars of rounding in sums: every statement line for all eight years, after inflation and per resident too; expenses for the 51 programs in every year; revenues and expenses by program and who runs it, 2026; the changes by program; who makes the surplus; reserve transfers by program; the steps from the City's totals; and the staffing figures.
-- The program tables leave out charges between divisions, and say so. That makes some programs differ from the dashboard: Toronto Police Service for 2026 is $1,685.2 million there and $1,619.3 million in ours.
-- Not checked: the parking ticket figures, the detail inside a program, the named reserve funds, the wording of the notes, and how the charts draw the figures. The expenses by kind of service were checked as yearly totals only.
-- It shows that the page copies our figures correctly. It says nothing about whether our restatement is right.
-
-**After that:**
-- Activity matching and small multiples.
-- **A one-page support table for the whole City** (**the next piece after cbrief-057**, Henrik, 2026-12-24; it starts with a design brief, and mock-ups for Henrik to judge; from a 2024 table that Henrik made earlier). One row for each group, and three columns: operating deficit or surplus, internal transfers, and what's left for "Taxes and general revenue". Groups that need support come first, then the ones that provide it, and the last figure is the property tax. It would take in the idea of "Taxes and general revenue" as a measure of its own.
-  - **Scope** (Henrik, 2026-12-24: "agreed, first two levels first, 'what if' separately"): first the table for one year, then two years side by side, to show which groups drove a change in property tax.
-  - **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
-  - **The property tax includes the special levies** (Henrik, 2026-12-24: "I prefer to have them in as we have them now, because it's more complete and honest"). They explain the gap from Henrik's earlier 2024 table, which had $5,303.8M. The City's levy of $5,658.7M less $354.8M of special levies is $5,303.9M. Today's line, $5,678.5M, also has $19.8M net of supplementary taxes, a smaller levy and tax write-offs.
-  - **Still to trace in the design brief:** the support that the groups need is $92.3M higher in the earlier table (1.5%), mostly in Community and Social Services ($55.0M) and Agencies ($38.9M).
-- The TTC's split between its two programs: use the budget book's Wheel-Trans total instead of the split by pay? Decide it when 2027 is prepared (cbrief-050, question 2).
-- The `prepare-staff-positions` skill has been tested on 2020 only. Its first real use will be 2027.
-
-**Not checked by anyone:** the dashboard in Safari, in Firefox and on an iPhone. Henrik has tried cbrief-053's build on an Android phone.
-
-**Drive:** all 325 source files are there (December 23).
-
-**Usage:** 7% of the week and 10% of Fable on December 24, at about 11 AM (Henrik's reading). The reading before it was 66% and 98%. Both reset on Sunday, December 27, at 12:00 AM. Budgetpedia stays on Opus, which leaves Fable to Workboxes (Henrik, 2026-12-22). Ask about a cap for the new week.
+**Usage:** 19% of the week and 32% of Fable on December 24 at 16:42 (Henrik's reading), Workboxes included. Both reset on Sunday, December 27, at 12:00 AM. Ask about a cap for the new week. Budgetpedia stays on Opus, which leaves Fable to Workboxes (Henrik, 2026-12-22), unless Henrik starts a session on another model.
 
 **Workboxes** has priority on this machine. Ask its planner before any build, browser or full-CPU script, and check `ps` just before starting. When it sends a hold, Budgetpedia runs no browser, build, dev server or full-CPU script until "clear" or a granted gap. Pass each hold to every running coder.
 
 ## Still open from earlier days
-
-**The combined table of all eight years** (Henrik, 2026-12-22). The dashboard shows the figures, but people working in their own tools need every row of every year in one file. The front page promises it as "Next". The terms are settled, and [cbrief-056](cbrief-056-all-years-one-table.md) is written from the eight agreed points (Henrik, 2026-12-24). It's done; see the carryforward above.
 
 **Matching activities across years** (agreed, Henrik, 2026-12-22, for after the deploy). Programs, services, categories and sub-categories are matched by code. Commitment items won't be.
 - There are 306 to 337 activities a year and 709 different names over the eight years, of which 96 are in all eight.

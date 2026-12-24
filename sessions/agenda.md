@@ -49,7 +49,7 @@ Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-
 - **Four of its six decisions are settled** (Henrik, 2026-12-24). Henrik asked for "a simple filter", with the difference between the groups "relegated to notes", and then said "ok" to this:
   - The sentence under the Programs filter leaves the main view. One sentence replaces it and About's version, only in the notes below the figures and in About: "The tax-supported and rate-supported totals add up to a little more than the whole City's, because money that one group pays the other is counted in both." No figure changes. It's in (e641563).
   - The corporate accounts' note under By program, the COVID-19 note on three of those accounts, and the grey for refunds stay as built.
-- **Still for Henrik:** the look on a phone (the planner gave Henrik a link on December 24), and when to deploy.
+- **Henrik tried 1.3.0 on a phone: good** (2026-12-24: "it looks good. wait for the review before deploying"). So the deploy waits for the review.
 - **cbrief-057 waits for that review,** because its build would replace the one being reviewed.
 
 **pbrief-017 is done** (8ffaece). Its last look found that the whole City's Trend totals don't fit on a narrow phone, so cbrief-055 now covers that.

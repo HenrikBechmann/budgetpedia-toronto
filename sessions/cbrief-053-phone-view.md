@@ -192,4 +192,4 @@ None of these should stop the deploy.
 
 **Question for Henrik**
 
-- **When should findings 1 and 2 be fixed?** Recommended: deploy now, and fix all five in the next dashboard change. Fixing 1 and 2 first is also reasonable, but the new build would then need a quick check on phones.
+- **When should findings 1 and 2 be fixed?** Decided (Henrik, 2026-12-24): deploy now, and fix all five in the next dashboard change.

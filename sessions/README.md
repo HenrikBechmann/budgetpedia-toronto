@@ -49,7 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-053](cbrief-053-phone-view.md) | The dashboard on a phone: readable size, one scroll area with coloured scroll bars, a jump between the list and the results, and settings within reach; and two small fixes | done 2026-12-24 (commit f94fd33; built, not deployed); tried by Henrik on a phone; reviewed 2026-12-24, passes, with five small faults on phones for a later change |
+| [cbrief-053](cbrief-053-phone-view.md) | The dashboard on a phone: readable size, one scroll area with coloured scroll bars, a jump between the list and the results, and settings within reach; and two small fixes | done 2026-12-24 (commit f94fd33; built, not deployed); tried by Henrik on a phone; reviewed 2026-12-24, passes; deploy approved (Henrik, 2026-12-24), and its five small faults on phones go in the next dashboard change |
 | [cbrief-051](cbrief-051-counts-from-approved-notes.md) | Use the City's own staff counts from the approved budget notes: 13 programs in 2020 and 2021 | done 2026-12-23, deployed; one count changes, by −1.0; reviewed 2026-12-23, passes |
 | [cbrief-052](cbrief-052-review-fixes.md) | The visits notice, and four small fixes from the reviews of cbrief-048 and cbrief-049 | done 2026-12-23, deployed with cbrief-051 as 1.1.1; reviewed 2026-12-23, passes |
 | [cbrief-050](cbrief-050-staff-positions-skill.md) | The `prepare-staff-positions` skill: the method for a year's staff counts, with a cold test | done 2026-12-23; the test matched every approved count, and found 13 estimates that the City prints (cbrief-051) |

@@ -16,21 +16,19 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Next: run [cbrief-054](cbrief-054-phone-faults.md)** ("run the next cbrief"). It fixes those five faults, as Henrik decided on December 24, and the words "click a row" above a chart. Then Henrik tries it on a phone, a fresh session reviews it, and it's deployed when Henrik says.
 
-**Waiting for Henrik:** pbrief-017's six questions (its session is asking them), and one sentence about Alex's page, below.
+**Waiting for Henrik:** pbrief-017's six questions (its session is asking them).
 
 **Mock-ups ready: [pbrief-017](pbrief-017-who-pays-measure.md),** a combined measure that shows who pays for each program (Henrik, 2026-12-24). It can run beside cbrief-054, because it changes no dashboard code. The remainder is named "Taxes and general revenue" (Henrik, 2026-12-24). The layout is still a proposal, for Henrik to judge from the mock-ups. Since then (Henrik, 2026-12-24): two measures, "Where the money comes from" and "Where the money goes", for the combinations only. Revenues and Expenses keep their names and figures. **To settle:** Alex's page has sections with those same two names, but there they mean outside revenue and expenses only, without transfers. pbrief-017 recommends "Where all the money comes from" and "Where all the money goes". It also proposes two trend notes, which need Henrik's approval: federal shelter funding, and Court Services' fines, both 2024 to 2025.
 
-**Approved: new wording about Alex Freeman's page** (Henrik, 2026-12-24: "wording approved"; the page is "very well done", and its linear layout and our dashboard are "highly complementary"). It goes on the front page (`web/public/index.html:137`) and in the About text (`about.md:83`), to go out with cbrief-054's deploy. Don't edit `about.md` until cbrief-054 has finished with it.
+**Approved: new wording about Alex Freeman's page** (Henrik, 2026-12-24: "wording approved", and the last sentence after the check below; the page is "very well done", and its linear layout and our dashboard are "highly complementary"). It goes on the front page (`web/public/index.html:137`) and in the About text (`about.md:83`), to go out with cbrief-054's deploy. Don't edit `about.md` until cbrief-054 has finished with it.
 
-> For a clear-eyed overview of the restated City of Toronto budgets, see [Alex Freeman's independent analysis](https://freems88.github.io/budgetpedia-toronto-analysis/). It takes you through the budget from top to bottom on one page. Our dashboard lets you explore the same budgets for yourself, so the two go well together. His list of points for readers also helped us review ours. His work is [on GitHub](https://github.com/Freems88/budgetpedia-toronto-analysis). We haven't checked the figures on his page.
+> For a clear-eyed overview of the restated City of Toronto budgets, see [Alex Freeman's independent analysis](https://freems88.github.io/budgetpedia-toronto-analysis/). It takes you through the budget from top to bottom on one page. Our dashboard lets you explore the same budgets for yourself, so the two go well together. His list of points for readers also helped us review ours. His work is [on GitHub](https://github.com/Freems88/budgetpedia-toronto-analysis). We compared the main figures on his page with ours on December 24, 2026, and they matched.
 
 **The figures on Alex's page, checked on December 24** (Henrik asked for it): the main ones match ours. The planner compared the data files that the page loads (built that morning from cf6055d; nothing in `output/`, `mappings/` or `data/` has changed since) with our own files.
 - To the dollar, or within a few dollars of rounding in sums: every statement line for all eight years, after inflation and per resident too; expenses for the 51 programs in every year; revenues and expenses by program and who runs it, 2026; the changes by program; who makes the surplus; reserve transfers by program; the steps from the City's totals; and the staffing figures.
 - The program tables leave out charges between divisions, and say so. That makes some programs differ from the dashboard: Toronto Police Service for 2026 is $1,685.2 million there and $1,619.3 million in ours.
 - Not checked: the parking ticket figures, the detail inside a program, the named reserve funds, the wording of the notes, and how the charts draw the figures. The expenses by kind of service were checked as yearly totals only.
 - It shows that the page copies our figures correctly. It says nothing about whether our restatement is right.
-
-**Waiting for Henrik:** the new last sentence, in place of "We haven't checked the figures on his page": "We compared the main figures on his page with ours on December 24, 2026, and they matched." The date matters, because the page rebuilds every day.
 
 **After that:**
 - Activity matching, small multiples, and the combined table of all eight years.

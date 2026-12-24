@@ -17,14 +17,16 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 **Next: run [cbrief-054](cbrief-054-phone-faults.md)** ("run the next cbrief"). It fixes those five faults, as Henrik decided on December 24, and the words "click a row" above a chart. Then Henrik tries it on a phone, a fresh session reviews it, and it's deployed when Henrik says.
 
 **The table of all eight years is done** ([cbrief-056](cbrief-056-all-years-one-table.md), 89d7dde). The planner checked the committed zip with its own script: every row and label equals the yearly files, every statement line matches, and the six worked answers in the guide are right.
-- **To fix before the review:** in the guide inside the zip, the link to the City's files isn't made absolute, so it's broken there. The planner asked the cbrief-056 session to fix it (December 24, 11:45).
-- **Then:** a review in a fresh session.
+- **The broken link** in the zip's guide is fixed (eb4b095). The planner compared the two zips: only that link changed.
+- **Next:** a review in a fresh session.
 - **For cbrief-055:** its three notes make the guide's "23 notes" 26, and the zip must be rebuilt. A push with a new zip needs `git -c http.postBuffer=20000000 push`.
 - **Front page:** the approved wording for the table and for Alex's page is in `web/public/index.html`, not deployed. `about.md` still needs Alex's wording, once cbrief-054 has finished with it.
 
 **Problem reports** go to GitHub issues or Henrik's Bluesky profile, as the guide says (Henrik agreed, 2026-12-24).
 
-**Waiting for Henrik:** what to do with the front page's "What's next", which describes the dashboard, although that already exists. The planner suggests removing the heading and moving its sentence up. Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-055 waits only for cbrief-054, which waits for the Workboxes "clear". The wording of the three notes in [cbrief-055](cbrief-055-all-the-money-measures.md) is approved (Henrik, 2026-12-24: "ok").
+**The front page's "What's next" is gone** (Henrik, 2026-12-24: the dashboard already exists). Its sentence is now below the chart, and says that any two selections can be compared, not only two years (Henrik). In the file, not deployed.
+
+Henrik confirmed pbrief-017's design in its own session (2026-12-24), so cbrief-055 waits only for cbrief-054, which waits for the Workboxes "clear". The wording of the three notes in [cbrief-055](cbrief-055-all-the-money-measures.md) is approved (Henrik, 2026-12-24: "ok").
 
 **pbrief-017 is done** (8ffaece). Its last look found that the whole City's Trend totals don't fit on a narrow phone, so cbrief-055 now covers that.
 

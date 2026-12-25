@@ -81,25 +81,54 @@ depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
 
 ### Where this stands (2026-12-25)
 
-**All four parts are done, and every check passes.** Version 1.5.0 is committed (a067e32, 17abd75, bb966a3, 875f20b, 9c285c8, and the commits after them). Not pushed and not deployed. Henrik still has to approve the wording below, and one approved note has a wrong figure (question 1).
+**All four parts are done. The first review asked for changes, and they're made** (see the next part). A second, short review is next. Version 1.5.0 is committed (a067e32, 17abd75, bb966a3, 875f20b, 9c285c8, ba7b2cf, and after the review 9014ee3, 5778eb5 and 4763e63). Not pushed and not deployed. Henrik still has to approve the wording below.
 
 - **Model:** Claude Opus 5.6, one agent, no subagents. No usage readings were available.
 - **New files:** `mappings/support-parts.csv`, `support-successors.csv` and `support-notes.csv`; `scripts/export_support.py`, which `export_dashboard.py` runs; `web/dashboard/public/data/support.json` (79 KB); `support.ts`, `SupportView.tsx` and `Header.tsx` in `web/dashboard/src/`; and `ai-scripts/check_support.mjs`.
 - **To see it:** `/dashboard/?view=property-tax`, the "Property tax" tab, or the front page's new link.
 
+### After the review (2026-12-25)
+
+I checked each finding against the files and agree with all of them. For finding 2 I changed the suggested words. Every new text is proposed, not approved.
+
+| Finding | Result |
+|---|---|
+| 1. Social housing note | **Changed**, to the text recommended in question 1. Its last sentence holds in all 9 pairs that show it: social housing's $341.3 to $369.8 million is in the shelter division's figure in 2019 to 2021, and from 2024 the two divisions are in different groups |
+| 2. Federal shelter note | **Changed**, to a period note for 2024. It now shows in 2024 alone and in the 7 pairs with 2024, and in no others. The review's sentence about the other years is left out: the corporate accounts also have $26.5 million of federal grants in 2025 whose purpose the file doesn't show, and the shelter division's federal money before 2022 includes social housing. The new text compares 2024 only with itself, so it holds beside any year |
+| 3. COVID-19 reason | **Changed:** "but didn't yet have all of it". True in each year: about 60% was secured in 2021, $19 million of $1,399.1 million three weeks before the 2022 vote, and part had been promised in 2023 |
+| 4. New wording | Waits for Henrik |
+| 5. Source and status cells | **Added** to the list below |
+| 6. Front page date | The planner's, at the deploy |
+| 7. Row buttons on phones | **Changed.** Upright, a row can be tapped on 40 pixels or more, and the table is the same length as before. Sideways it's 36 or 37 pixels, and the closed table is 69 to 83 pixels longer (11 to 17%). 40 there would have added up to 24% |
+| 8. Missing stops | **Added:** a successor without a note, reason or source; a limit on a period note; and a limit that isn't a year on its own side of the break, from 2019 to 2026 |
+| 9. "Waiting for Henrik" | **Changed.** It now counts every row with something still proposed: 22, 1 and 6 |
+| 10 and 11. Shared and approved words | **Proposals only,** in question 5. Nothing changed |
+| 12. Many rows open | Left as it is |
+| 13. Sideways scroll at 950 to 953 pixels | **Changed.** "About" now ends 9 pixels or more inside the edge at every width from 951, and 10 at 950 on the dashboard's views. The property tax page's header takes two lines at 950 and below, as before |
+
+**One slip:** two of my headless browsers ran at the same time for about a minute and a half. The print check took longer than its limit and went on in the background while the next check started. Both passed, and each uses its own browser and files.
+
 ### Questions, each with a recommendation
 
-1. **The approved social housing note has the wrong amount.** It says "most of the City's social housing moved … ($777.2 million of net budget in 2021)". That is the net budget of the whole shelter division in 2021 ($777,271,918). The social housing service, "Social Housing System Management", was **$369.8 million** ($369,840,448). The other $407.4 million was homeless services, which mostly stayed: in 2022 the division still had $454.6 million. The page shows the approved words for now.
-   - *Recommended, before the deploy:* "In 2022 most of the City's social housing moved from the shelter division to the Housing Secretariat ($369.8 million of net budget in 2021), and the two are now in different groups. So the change is too low here for the group with the shelter division, and too high for Development and Growth Services."
-   - The last sentence is changed too, because "rises too little" doesn't fit a pair such as 2021 and 2026, where that group falls by 341.0.
-   - It's one cell in `support-notes.csv`. Then run `scripts/export_dashboard.py`, check and build. The same amount is in pbrief-018's Report.
+1. **Two approved notes were wrong, and are corrected in the files as proposals.** *Recommended:* approve both.
+   - *Social housing:* the approved text gave $777.2 million, which is the net budget of the whole shelter division in 2021 ($777,271,918). The social housing service was $369.8 million ($369,840,448). "Rises too little" didn't fit a pair such as 2021 and 2026, where that group falls by 341.0. The new text: "In 2022 most of the City’s social housing moved from the shelter division to the Housing Secretariat ($369.8 million of net budget in 2021), and the two are now in different groups. So the change is too low here for the group with the shelter division, and too high for Development and Growth Services."
+   - *Federal shelter support:* the approved text was true only when the earlier year is 2024, and it was missing when 2024 is the later year or alone. The new text: "In 2024 federal money for sheltering refugee claimants ($250.3 million, by our reading) was in the corporate accounts, not in the shelter division’s budget. So in 2024 that division needs more, and the corporate accounts provide more, than if the money had been in the division’s budget."
+   - The old texts are also in pbrief-018 and its mock-up.
 2. **The new wording, below.** *Recommended:* approve it as one list.
-3. **Amounts in the notes' text.** The brief says that the mapping files hold no amounts, but four approved notes quote one. *Recommended:* keep them, as `trend-notes.csv` does. No script reads them as figures.
+3. **Amounts in the notes' text.** The brief says that the mapping files hold no amounts, but four notes quote one. *Recommended:* keep them, as `trend-notes.csv` does. No script reads them as figures.
 4. **The move of most of the ferry budget in 2026,** from Parks and Recreation to Fleet Services, about $6.3 million, has no note here. The design doesn't list it, not even among the ones too small for a note. *Recommended:* no note on this page. The dashboard already has one.
+5. **Words that a reader could misread, or that don't quite fit.** The files still have the present words. *Recommended:* approve these three changes, and make them before the deploy.
+   - *Internal charges.* Now: "… recovered less from the others, so it needs more, and the groups it used to charge need less." Proposed: "In 2020 the City stopped charging between most of its tax-supported divisions. The group with the City’s internal services, such as real estate and technology, recovered less from the others. So it needs more than it would have, and the groups it used to charge need less than they would have."
+   - *Water, waste and parking.* Now: "… put aside everything they earn beyond their costs, most of it for capital. The Parking Authority also pays the City a dividend, which the corporate accounts receive." Proposed: "Together, Toronto Water, Solid Waste Management Services and the Toronto Parking Authority put aside everything they earn beyond their costs, most of it for capital. That includes a dividend from the Parking Authority, which the corporate accounts receive. The 2021 budget had none." The last sentence is there because the note also shows in 2021, when the Authority budgeted a deficit and no dividend. The review didn't mention that.
+   - *Shared words (finding 10),* which would then fit every view. The tip on "Copy link to this view": "Copies this page's address, which opens this same view" (now "… which opens the dashboard on this same view"). In the "Cite" window: "The link opens this same view." (now "The link opens the dashboard on this same view."). In About: "The *Property tax* page shows how the budget adds up to the property tax, for one year or two." (now "tab").
 
 ### New words, for approval
 
-Everything in the table, its headings, the choices at the top and the notes under it is in the approved mock-up, word for word. These aren't.
+Everything in the table, its headings, the choices at the top and the notes under it is in the approved mock-up, word for word, except two notes. This is the complete list of what isn't, as the files have it now. The proposals in question 5 aren't in the files.
+
+**Two notes under the table,** corrected after the review
+- Social housing: "In 2022 most of the City’s social housing moved from the shelter division to the Housing Secretariat ($369.8 million of net budget in 2021), and the two are now in different groups. So the change is too low here for the group with the shelter division, and too high for Development and Growth Services."
+- Federal shelter support: "In 2024 federal money for sheltering refugee claimants ($250.3 million, by our reading) was in the corporate accounts, not in the shelter division’s budget. So in 2024 that division needs more, and the corporate accounts provide more, than if the money had been in the division’s budget."
 
 **Header**
 - The tab, and the link on phones: "Property tax"
@@ -145,7 +174,7 @@ Everything in the table, its headings, the choices at the top and the notes unde
 - *`support-parts.csv`, the reasons.* The 15 rows for the approved 12 parts have the status "approved (Henrik, 2026-12-25: the rule, in pbrief-018); the reason is proposed (cbrief-060)". The other seven rows are "proposed (cbrief-060)": they put the design's section 1 into rules. In the file's order:
   - Property tax (proposed row): "The figure that the page adds up to, so it is taken out before the parts are added up. It includes the special levies."
   - Land transfer tax: "Its own group in the statement."
-  - COVID-19 support the City expected: "Its own group in the statement, in 2021 to 2023 only. The City expected this money when it set the budget, but didn’t have it."
+  - COVID-19 support the City expected: "Its own group in the statement, in 2021 to 2023 only. The City expected this money when it set the budget, but didn’t yet have all of it."
   - Money from the federal and provincial governments: "Two groups in the statement, shown as one part."
   - Other revenue, such as investment income, fines and the hotel tax: "Every other revenue of the corporate accounts. In 2025 it is net of a row of the opposite sign in Non-Program Revenues, whose purpose the file doesn’t show."
   - Other revenue, such as investment income, fines and the hotel tax: "User fees in the corporate accounts, except the rebate in P30, which is a cost."
@@ -165,14 +194,22 @@ Everything in the table, its headings, the choices at the top and the notes unde
   - Other programs, set aside (proposed row): "The dividend that the Toronto Parking Authority pays to the City."
   - Other programs, drawn (proposed row): "What a program takes out of reserves."
   - Other programs, drawn (proposed row): "In 2021 the Toronto Parking Authority budgeted a deficit. We show it as covered from what the Authority earned in earlier years."
-- *`support-successors.csv`, one row, proposed.* Its reason: "P13 is only in the 2019 budget. In 2020 it was split into P12 and P19 (Environment and Energy). When 2019 is compared with a later year, P13 goes in the group that holds P12 in that year. P19 is in the same group in every year from 2020 to 2026, so either one gives the same result."
-- *`support-notes.csv`, six rows.* The text is the approved wording. The kinds, years and sources are proposed:
+- *`support-parts.csv`, the "source" cells:*
+  - "pbrief-018, section 1; output/2019 to 2026": Property tax; other programs, costs; other programs, set aside; other programs, set aside (Parking Authority dividend); other programs, drawn (6 rows)
+  - "pbrief-018, the rule table; output/2019 to 2026": Land transfer tax; Money from the federal and provincial governments; Other revenue, such as investment income, fines and the hotel tax; Drawn from reserves; Parking Authority dividend; Special levies, set aside for transit and housing projects; Set aside for other capital; Set aside for reserves; Other costs, such as the solid waste rebate and insurance (12 rows)
+  - "pbrief-018, the rule table; output/2021 to 2023": COVID-19 support the City expected (1 row)
+  - "pbrief-018, the rule table; the page for each year in docs/": Interest on debt; Debt repayment (2 rows)
+  - "pbrief-018, section 1; docs/2021-budget-restated.md; output/2021": other programs, drawn (Parking Authority earlier earnings) (1 row)
+- *`support-parts.csv`, the "status" cells:* "proposed (cbrief-060)" (7 rows) and "approved (Henrik, 2026-12-25: the rule, in pbrief-018); the reason is proposed (cbrief-060)" (15 rows)
+- *`support-successors.csv`, one row, proposed.* Its reason: "P13 is only in the 2019 budget. In 2020 it was split into P12 and P19 (Environment and Energy). When 2019 is compared with a later year, P13 goes in the group that holds P12 in that year. P19 is in the same group in every year from 2020 to 2026, so either one gives the same result." Its source: "mappings/codes.programs.csv; mappings/program-organization.csv; pbrief-018, item 6". Its status: "proposed (cbrief-060); the note is the approved wording of pbrief-018 (Henrik, 2026-12-25)"
+- *`support-notes.csv`, six rows.* Four texts are the approved wording, and two are the corrected ones above. The kinds, years and sources are proposed:
   - covid-support: period, 2021-2023. Source: "docs/2021-budget-restated.md; output/2021 to 2023"
   - internal-charges: break, 2019-2020. Source: "docs/2019-budget-restated.md; 2020 budget book, PDF p. 136; the note internal-charges-2020 in mappings/trend-notes.csv"
   - social-housing: break, 2021-2022, earlier year up to 2021 and later year from 2024. Source: "mappings/program-scope-changes.csv (2022, P42 to P02); output/2021 and 2022; mappings/program-organization.csv"
-  - shelter-federal: break, 2024-2025. Source: "docs/2024-budget-restated.md (row 5218); output/2024 and 2025; the note shelter-federal-support-2025 in mappings/trend-notes.csv"
+  - shelter-federal: period, 2024. Source: "docs/2024-budget-restated.md (row 5218); output/2024; the note shelter-federal-support-2025 in mappings/trend-notes.csv"
   - court-fines: break, 2024-2025. Source: "output/2024 and 2025; 2025 budget book, PDF pp. 106 and 111; the note court-fines-2025 in mappings/trend-notes.csv"
   - urban-forestry: break, 2025-2026. Source: "mappings/program-scope-changes.csv (2026, P39 to P19); output/2025"
+  - Their "status" cells: "proposed (cbrief-060); the text is the approved wording of pbrief-018 (Henrik, 2026-12-25)" for covid-support, internal-charges, court-fines and urban-forestry, and "proposed (cbrief-060, after its review): the text corrects the wording approved in pbrief-018, and Henrik hasn’t approved the correction yet" for social-housing and shelter-federal
 
 ### Choices of mine
 
@@ -187,6 +224,8 @@ Everything in the table, its headings, the choices at the top and the notes unde
 
 ### Checks
 
+Run again after the review's changes: all of these but the 619 views, which the changes don't reach. The header and phone changes were compared with 1.4.0 in the 42, 42 and 16 views instead.
+
 | Check | Result |
 |---|---|
 | Every figure against `output/`, with a separate script that doesn't read `support-parts.csv` | 151,417 rows. 468 program-years × 3 figures, 96 parts, 8 years' property tax and special levies: 0 differ |
@@ -194,11 +233,13 @@ Everything in the table, its headings, the choices at the top and the notes unde
 | Corporate accounts provide | 9.2, 80.0, 1,230.0, 1,035.1, 739.8, 307.6, 292.6 and 636.9, as in the design |
 | 8 years and 28 pairs, in 3 kinds of dollars | 108 tables, 16,185 sums: all add up. 33,120 figures match their words, and none has a minus sign |
 | Each program's need against the dashboard's "Taxes and general revenue" | 468 programs and years, no difference. The corporate accounts were compared together, after the property tax |
-| The build stops when it should | 22 broken copies of the mappings or data: 21 stop with a clear message and write nothing. Taking P58 off the rate-supported list runs, by design, because the page follows that file |
+| The build stops when it should | 35 altered copies of the mappings or data: 32 stop with a clear message and write nothing. Three run, by design: P58 taken off the rate-supported list, because the page follows that file, and two notes with limits that are allowed |
 | Notes | 108 views against `support-notes.csv`, as listed below |
 | Addresses | 108 views there and back. 12 short or wrong addresses fall back quietly |
 | Download | 216 files, 38,406 figures. Every column adds up |
-| Sizes: phones at 320, 360, 390 and 430 upright and 844 sideways, three tablets, computers at 1280 and 1920, and windows at 320, 500 and 700 | 13 sizes × 10 views, closed and open: no sideways scroll, nothing cut off or overlapping. Buttons on phones are at least 40 pixels high |
+| Sizes: phones at 320, 360, 390 and 430 upright and 844 sideways, three tablets, computers at 1280 and 1920, and windows at 320, 500 and 700 | 13 sizes × 10 views, closed and open: no sideways scroll, nothing cut off or overlapping. The buttons above and below the table on phones are at least 40 pixels high |
+| Row buttons on phones, at 7 sizes × 4 views, closed and open | Upright 40 pixels or more, sideways 36 or more. None reaches into the next row. Real taps above and below the words work |
+| Header at 26 widths from 950 to 1200 pixels, 7 views | 182 measured: no sideways scroll |
 | Keyboard, Back, Forward, copied link, "Cite", About, tabs, front page link | All pass. Back and Forward went through 11 states |
 | Screen reader headings, on a phone | The browser's accessibility tree has the table, its rows, and every row and column heading |
 | Development and Growth Services, on 2026's groups | "provides 1.7" in 2020, "provides 1.5" in 2021 |
@@ -211,7 +252,7 @@ Everything in the table, its headings, the choices at the top and the notes unde
 
 **Found and fixed on the way:** the third tab pushed "About" 12 pixels off the edge on tablets, and the first fix made the header two lines high there. The citation for two years with the same revision said "revisions 3 and 3".
 
-**Dated notes shown.** One year: only the COVID-19 note, in 2021, 2022 and 2023. For pairs:
+**Dated notes shown.** One year: the COVID-19 note in 2021, 2022 and 2023, and the federal shelter note in 2024. For pairs:
 
 | Note | Shows when |
 |---|---|
@@ -219,7 +260,8 @@ Everything in the table, its headings, the choices at the top and the notes unde
 | Internal charges | 2019 is compared with any later year |
 | The 2019 program that was split (P13) | 2019 is compared with any later year |
 | Social housing | the earlier year is 2019 to 2021 and the later one 2024 to 2026 |
-| Federal shelter support, court fines | the earlier year is 2024 or before and the later one 2025 or 2026 |
+| Federal shelter support | either year is 2024 |
+| Court fines | the earlier year is 2024 or before and the later one 2025 or 2026 |
 | Urban Forestry | any earlier year is compared with 2026 |
 
 ### Suggested lines for the changelog
@@ -245,6 +287,7 @@ In the commands:
 ### What the skill should learn
 
 - **Check the amounts inside a note against the thing the note names.** The social housing note's amount was a real figure, from the right year and division, but it was the whole division's. Checks of the table can't find that.
+- **Read a note about particular years beside every year or pair that will show it.** The federal shelter note was true for 2024 and 2025, and untrue for the other pairs with a later year of 2025 or 2026.
 - **Name every label that a rule for "everything else" matches today,** so that a new label stops the build and isn't sorted silently.
 - **A new item in a shared header or menu changes every page.** Check the others at each width, too.
 

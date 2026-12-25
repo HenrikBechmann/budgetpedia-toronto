@@ -16,6 +16,16 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - **`CHANGELOG.md`,** which the planner writes when something is pushed or deployed (the rule is in `CLAUDE.md`). It's up to date with 1.3.0.
 - **The front page and About** have new wording about Alex Freeman's page. The planner compared the page's main figures with ours, and they match.
 
+**After the restart of December 25 (about 11:20): how to go on**
+
+The Mac restarts for system updates, which ends the planner session and its agent. When Henrik reopens the chat:
+
+1. Check that the planner runs on Opus. The machine is free (Workboxes' planner, 2026-12-25): one browser at a time, never ports 8080 or 9223. Another hold is likely in the afternoon.
+2. **cbrief-058 is part done, as version 1.4.0.** Read "Where this stands" in the Report of [its brief](cbrief-058-breadcrumb-and-staffing-list.md), check `git status` and `git log`, and go on in a new Opus agent. Its commits, from 015fea4 on, aren't pushed, because the browser checks aren't finished. Push them when they are.
+3. The live version is 1.3.2, built from f2996e5. What is in `web/public/dashboard/` may be a part-done 1.4.0: **don't deploy it.** Build again from a clean commit first.
+4. When 058 is done: send Henrik its new wording to approve (away from about 17:00 to 21:00 or 22:00), start a review in a fresh Opus agent, and deploy under the standing OK below. The front page then says "December 25, 2026 (2)." Then cbrief-060, the same way.
+5. Tell the Workboxes planner when 058's review finishes. Its address changes with the restart, so find it with ListAgents.
+
 **Next, in this order**
 
 **Henrik's standing OK for these three updates** (2026-12-25: "agreed"): the planner runs cbrief-058 and cbrief-060, and the reviews of all three updates, as Opus agents from its own session. It deploys 1.3.2, 1.4.0 and 1.5.0 as each one passes its review with no wrong figure, nothing broken and no wording that Henrik hasn't approved. Otherwise it goes to Henrik first. The OK doesn't cover later updates, such as activity trends.

@@ -1,6 +1,6 @@
 ---
 title: "How the budget adds up to the property tax": a one-page view in the dashboard, for one year or two
-status: running (2026-12-25; approved by Henrik 2026-12-25)
+status: done
 written: 2026-12-25
 written_at: 4d71f8d
 depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
@@ -78,6 +78,181 @@ depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
 **Done when:** the checks are in the Report with their numbers, and the work is committed. A fresh session then reviews it, and it's deployed when Henrik says.
 
 ## Report
+
+### Where this stands (2026-12-25)
+
+**All four parts are done, and every check passes.** Version 1.5.0 is committed (a067e32, 17abd75, bb966a3, 875f20b, 9c285c8, and the commits after them). Not pushed and not deployed. Henrik still has to approve the wording below, and one approved note has a wrong figure (question 1).
+
+- **Model:** Claude Opus 5.6, one agent, no subagents. No usage readings were available.
+- **New files:** `mappings/support-parts.csv`, `support-successors.csv` and `support-notes.csv`; `scripts/export_support.py`, which `export_dashboard.py` runs; `web/dashboard/public/data/support.json` (79 KB); `support.ts`, `SupportView.tsx` and `Header.tsx` in `web/dashboard/src/`; and `ai-scripts/check_support.mjs`.
+- **To see it:** `/dashboard/?view=property-tax`, the "Property tax" tab, or the front page's new link.
+
+### Questions, each with a recommendation
+
+1. **The approved social housing note has the wrong amount.** It says "most of the City's social housing moved … ($777.2 million of net budget in 2021)". That is the net budget of the whole shelter division in 2021 ($777,271,918). The social housing service, "Social Housing System Management", was **$369.8 million** ($369,840,448). The other $407.4 million was homeless services, which mostly stayed: in 2022 the division still had $454.6 million. The page shows the approved words for now.
+   - *Recommended, before the deploy:* "In 2022 most of the City's social housing moved from the shelter division to the Housing Secretariat ($369.8 million of net budget in 2021), and the two are now in different groups. So the change is too low here for the group with the shelter division, and too high for Development and Growth Services."
+   - The last sentence is changed too, because "rises too little" doesn't fit a pair such as 2021 and 2026, where that group falls by 341.0.
+   - It's one cell in `support-notes.csv`. Then run `scripts/export_dashboard.py`, check and build. The same amount is in pbrief-018's Report.
+2. **The new wording, below.** *Recommended:* approve it as one list.
+3. **Amounts in the notes' text.** The brief says that the mapping files hold no amounts, but four approved notes quote one. *Recommended:* keep them, as `trend-notes.csv` does. No script reads them as figures.
+4. **The move of most of the ferry budget in 2026,** from Parks and Recreation to Fleet Services, about $6.3 million, has no note here. The design doesn't list it, not even among the ones too small for a note. *Recommended:* no note on this page. The dashboard already has one.
+
+### New words, for approval
+
+Everything in the table, its headings, the choices at the top and the notes under it is in the approved mock-up, word for word. These aren't.
+
+**Header**
+- The tab, and the link on phones: "Property tax"
+- On phones, the dashboard's header has "Overview" and "Property tax". The new page's has "Overview" and "Dashboard".
+- For screen readers, the group of links: "Pages"
+
+**The page**
+- The browser tab's title: "How the budget adds up to the property tax, 2026 · Budgetpedia Toronto", and with two years "…, 2025 and 2026 · Budgetpedia Toronto"
+- At the top of a print: "Budgetpedia Toronto · December 25, 2026"
+- The citation: "Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statement of the City of Toronto's 2026 approved operating budget, revision 4. How the budget adds up to the property tax, in dollars of each year. Statement base: City of Toronto budgets. Groupings as of December 25, 2026. Budgetpedia dashboard version 1.5.0 (beta). [address] (retrieved December 25, 2026)."
+- The citation with two years: "… pro forma normalized statements of the City of Toronto's 2025 and 2026 approved operating budgets, revision 3 (2025) and revision 4 (2026). …", or "revision 3." where both have the same one
+- The title of the "Cite" window: "Cite this table"
+- At the foot, shortened from the dashboard's: "The figures are pro forma normalized statements: our rearrangement of the City of Toronto's approved operating budgets into ordinary income statements, partly estimated. Statement base: City of Toronto budgets. Groupings as of December 25, 2026."
+- The rest is the dashboard's own, unchanged: the links for each year, "It's a draft, made with an AI assistant…", the version line, "Copy link to this view", "Save as PDF", "About", "Loading…" and "Try reloading the page."
+
+**The download**
+- File names: `property-tax-2026-table.csv` and `property-tax-2025-and-2026-table.csv`
+- First line: "# How the budget adds up to the property tax. 2026 approved budget, in dollars of each year. Source: Budgetpedia Toronto, from City of Toronto budgets. From output/2026.normalized-budget.csv (2026-12-21). Groupings as of December 25, 2026. Budgetpedia dashboard version 1.5.0 (beta). [address]". With two years: "2025 and 2026 approved budgets", and "From output/2025.normalized-budget.csv and output/2026.normalized-budget.csv (2026-12-21)".
+- Second line, one year: "# In every row, the costs beyond its own revenue, plus what is set aside, less what is drawn, are what it needs from taxes and general revenue. Costs below zero are revenue beyond its costs, and a need below zero is money that it provides. For the corporate accounts, what is set aside includes debt repayment, and what is drawn includes the parking dividend. For water, waste and parking, what is set aside includes that dividend."
+- Second line, two years: "# A figure below zero is money that a row provides, or, in costs beyond its own revenue, a surplus. The change is the later year less the earlier one."
+- Columns, one year: "Section", "Row", "Part of", "Costs beyond its own revenue", "Set aside for reserves and capital", "Drawn from reserves", "Needs from taxes and general revenue"
+- Columns, two years: "Section", "Row", "Part of", the two years, "Change"
+- In "Part of": a group's name; "Agencies: where the change comes from" and "Agencies: its programs", and the same for each group; "Corporate accounts: what comes in" and "Corporate accounts: what goes out"; "Water, waste and parking"
+- In "Section": "Needs", "Provides", "Pays its own way", and nothing for "Property tax pays the rest"
+- The page's notes are at the end, each after "# ".
+
+**About,** a new section before "Staffing measures":
+
+> **The property tax page**
+>
+> The *Property tax* tab shows how the budget adds up to the property tax, for one year or two.
+>
+> - **What it shows.** What each group of programs needs from taxes and general revenue, how much of that the City's corporate accounts provide, and the property tax that pays the rest. Open a row to see its programs, or what comes into and goes out of the corporate accounts.
+> - **What a group needs** is its costs beyond its own revenue, plus what it sets aside for reserves and capital, less what it draws from reserves. For each program, it's the same amount as *Taxes and general revenue* in *Where all the money comes from*. If a program takes in more than it uses, the page says how much it provides.
+> - **These are approved budgets,** not what was actually spent.
+> - **Most taxes go into one pool,** so the page doesn't say that a given tax pays for a given group.
+> - **Two years use one set of groups.** The groups are the City's own, and they change. When you compare two years, both use the groups of the later year, so that a group holds the same programs in each. The City's own documents for the earlier year may group them differently.
+> - **Water, waste and parking** pay their own way, so they are listed by themselves in one year, and left out when you compare two.
+> - **The decisions behind it** are in three files, on GitHub: [which rows are in which part of the corporate accounts], [where a program that has ended is placed], and [the notes about particular years].
+
+**The mapping files**
+
+- *`support-parts.csv`, the reasons.* The 15 rows for the approved 12 parts have the status "approved (Henrik, 2026-12-25: the rule, in pbrief-018); the reason is proposed (cbrief-060)". The other seven rows are "proposed (cbrief-060)": they put the design's section 1 into rules. In the file's order:
+  - Property tax (proposed row): "The figure that the page adds up to, so it is taken out before the parts are added up. It includes the special levies."
+  - Land transfer tax: "Its own group in the statement."
+  - COVID-19 support the City expected: "Its own group in the statement, in 2021 to 2023 only. The City expected this money when it set the budget, but didn’t have it."
+  - Money from the federal and provincial governments: "Two groups in the statement, shown as one part."
+  - Other revenue, such as investment income, fines and the hotel tax: "Every other revenue of the corporate accounts. In 2025 it is net of a row of the opposite sign in Non-Program Revenues, whose purpose the file doesn’t show."
+  - Other revenue, such as investment income, fines and the hotel tax: "User fees in the corporate accounts, except the rebate in P30, which is a cost."
+  - Drawn from reserves: "Money taken out of reserves to pay for the year’s budget."
+  - Parking Authority dividend: "Money that the Toronto Parking Authority pays the City. It stays inside the City, so it isn’t revenue."
+  - Interest on debt: "The interest part of the City’s debt payments. The split between interest and repayment is our estimate."
+  - Debt repayment: "The rest of the debt payments. It repays borrowing, so it isn’t an expense."
+  - Special levies, set aside for transit and housing projects: "The corporate account for the tax levy (P32) puts the whole of the special levies into reserves."
+  - Set aside for other capital: "Money that goes straight to capital."
+  - Set aside for other capital: "Contributions to reserves that we marked as capital from current: money for capital that goes through a reserve."
+  - Set aside for reserves: "The other contributions to reserves. The rule names the flags that they have, so that a new flag stops the build."
+  - Other costs, such as the solid waste rebate and insurance: "Every other cost of the corporate accounts, less the recoveries and charges to other programs that offset them."
+  - Other costs, such as the solid waste rebate and insurance: "The solid waste rebate. The City lists it under revenues, with a positive amount, so it is a cost. There is one such row in every year."
+  - Other programs, costs (proposed row): "What a program’s costs come to beyond its own revenue: its expenses, less the revenue in the next row of this table."
+  - Other programs, costs (proposed row): "A program’s own revenue, which lowers what it needs."
+  - Other programs, set aside (proposed row): "What a program puts into reserves and capital. Debt principal is one row, in 2022."
+  - Other programs, set aside (proposed row): "The dividend that the Toronto Parking Authority pays to the City."
+  - Other programs, drawn (proposed row): "What a program takes out of reserves."
+  - Other programs, drawn (proposed row): "In 2021 the Toronto Parking Authority budgeted a deficit. We show it as covered from what the Authority earned in earlier years."
+- *`support-successors.csv`, one row, proposed.* Its reason: "P13 is only in the 2019 budget. In 2020 it was split into P12 and P19 (Environment and Energy). When 2019 is compared with a later year, P13 goes in the group that holds P12 in that year. P19 is in the same group in every year from 2020 to 2026, so either one gives the same result."
+- *`support-notes.csv`, six rows.* The text is the approved wording. The kinds, years and sources are proposed:
+  - covid-support: period, 2021-2023. Source: "docs/2021-budget-restated.md; output/2021 to 2023"
+  - internal-charges: break, 2019-2020. Source: "docs/2019-budget-restated.md; 2020 budget book, PDF p. 136; the note internal-charges-2020 in mappings/trend-notes.csv"
+  - social-housing: break, 2021-2022, earlier year up to 2021 and later year from 2024. Source: "mappings/program-scope-changes.csv (2022, P42 to P02); output/2021 and 2022; mappings/program-organization.csv"
+  - shelter-federal: break, 2024-2025. Source: "docs/2024-budget-restated.md (row 5218); output/2024 and 2025; the note shelter-federal-support-2025 in mappings/trend-notes.csv"
+  - court-fines: break, 2024-2025. Source: "output/2024 and 2025; 2025 budget book, PDF pp. 106 and 111; the note court-fines-2025 in mappings/trend-notes.csv"
+  - urban-forestry: break, 2025-2026. Source: "mappings/program-scope-changes.csv (2026, P39 to P19); output/2025"
+
+### Choices of mine
+
+- **"Rows shown, opened or not"** I read as the rows that are on the page: a group's programs are in the download when the group is open.
+- **The download has signs, where the page has words.** Money that a row provides is below zero, so that a column adds up to the property tax. So the corporate accounts' change from 2025 to 2026 is "344.3 more" on the page and −344.3 million in the file. The file's second line explains it.
+- **"Save as PDF,"** the dashboard's own button, instead of the mock-up's "Print".
+- **The year is always in the address,** so that a link made now still opens 2026 when 2027 is added.
+- **Every choice is a step for Back,** opened rows included.
+- **The page also fits narrow windows on a computer,** down to 320 pixels.
+- **Tighter spacing in the dashboard's header,** at 1,100 pixels or less, to make room for the third tab on tablets.
+- **`Header.tsx`** holds the header, moved out of `App.tsx`, so that both pages share it.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| Every figure against `output/`, with a separate script that doesn't read `support-parts.csv` | 151,417 rows. 468 program-years × 3 figures, 96 parts, 8 years' property tax and special levies: 0 differ |
+| Against the mock-up | 1,516 figures, 0 differ by more than $1 |
+| Corporate accounts provide | 9.2, 80.0, 1,230.0, 1,035.1, 739.8, 307.6, 292.6 and 636.9, as in the design |
+| 8 years and 28 pairs, in 3 kinds of dollars | 108 tables, 16,185 sums: all add up. 33,120 figures match their words, and none has a minus sign |
+| Each program's need against the dashboard's "Taxes and general revenue" | 468 programs and years, no difference. The corporate accounts were compared together, after the property tax |
+| The build stops when it should | 22 broken copies of the mappings or data: 21 stop with a clear message and write nothing. Taking P58 off the rate-supported list runs, by design, because the page follows that file |
+| Notes | 108 views against `support-notes.csv`, as listed below |
+| Addresses | 108 views there and back. 12 short or wrong addresses fall back quietly |
+| Download | 216 files, 38,406 figures. Every column adds up |
+| Sizes: phones at 320, 360, 390 and 430 upright and 844 sideways, three tablets, computers at 1280 and 1920, and windows at 320, 500 and 700 | 13 sizes × 10 views, closed and open: no sideways scroll, nothing cut off or overlapping. Buttons on phones are at least 40 pixels high |
+| Keyboard, Back, Forward, copied link, "Cite", About, tabs, front page link | All pass. Back and Forward went through 11 states |
+| Screen reader headings, on a phone | The browser's accessibility tree has the table, its rows, and every row and column heading |
+| Development and Growth Services, on 2026's groups | "provides 1.7" in 2020, "provides 1.5" in 2021 |
+| Print, rows closed: all 36 years and pairs × 3 kinds of dollars, from a computer and a phone | 216 prints, one letter page each |
+| Print, all rows open | 3 or 4 pages. Rows are kept whole by a print rule, and the first page break of one print was looked at |
+| Nothing else moved, against 1.4.0 (f924235) | 619 views in the five groupings, with 1,036 tables, 799 downloads and 131 charts: no difference but the version and dates |
+| The same, opened fresh: address, layout, copied link, citation and printed text | 42 views, no difference. One print height differed once, and then matched in 8 tries out of 8 |
+| The same, on a phone; and the layout at 1000, 1024, 1100 and 1101 pixels | 42 and 16 views, no difference below the header |
+| Type check, build, console | Pass. No messages on the new page, and as many chart warnings on the dashboard as in 1.4.0 (24 and 24) |
+
+**Found and fixed on the way:** the third tab pushed "About" 12 pixels off the edge on tablets, and the first fix made the header two lines high there. The citation for two years with the same revision said "revisions 3 and 3".
+
+**Dated notes shown.** One year: only the COVID-19 note, in 2021, 2022 and 2023. For pairs:
+
+| Note | Shows when |
+|---|---|
+| COVID-19 support | either year is 2021, 2022 or 2023 |
+| Internal charges | 2019 is compared with any later year |
+| The 2019 program that was split (P13) | 2019 is compared with any later year |
+| Social housing | the earlier year is 2019 to 2021 and the later one 2024 to 2026 |
+| Federal shelter support, court fines | the earlier year is 2024 or before and the later one 2025 or 2026 |
+| Urban Forestry | any earlier year is compared with 2026 |
+
+### Suggested lines for the changelog
+
+*Dashboard and front page*
+- Dashboard 1.5.0: a new page, [How the budget adds up to the property tax](https://budgetpedia.ca/dashboard/?view=property-tax). It shows what each group of programs needs from taxes and general revenue, what the City's corporate accounts provide, and the property tax that pays the rest, for any year from 2019 to 2026 or any two side by side. The table can be downloaded, cited and printed on one page. The other views' figures haven't changed.
+- The front page links to it, below the chart.
+
+*Data files*
+- New: `mappings/support-parts.csv`, `support-successors.csv` and `support-notes.csv`, the decisions behind that page: which rows are in which part of the corporate accounts, where a program that has ended is placed, and the notes about particular years.
+
+### Suggested lines for CLAUDE.md
+
+In the `mappings/` row of the table: "`support-parts.csv` sorts the rows of the corporate accounts into the 12 parts of the property tax page, and every other program's rows into its three figures. Every label is named, so that a new one stops the build. `support-successors.csv` gives a program found only in earlier years the group of the one that replaced it, for comparing two years. `support-notes.csv` holds that page's notes on particular years. Some quote an amount in their text, as `trend-notes.csv` does."
+
+In the commands:
+
+```sh
+# Work out the property tax page's figures and check them (export_dashboard.py also runs it). It writes nothing if a check fails
+.venv/bin/python scripts/export_support.py
+```
+
+### What the skill should learn
+
+- **Check the amounts inside a note against the thing the note names.** The social housing note's amount was a real figure, from the right year and division, but it was the whole division's. Checks of the table can't find that.
+- **Name every label that a rule for "everything else" matches today,** so that a new label stops the build and isn't sorted silently.
+- **A new item in a shared header or menu changes every page.** Check the others at each width, too.
+
+### Not checked
+
+- A real phone or tablet, Safari, Firefox and a screen reader. Everything ran in Chromium, with phones and tablets simulated.
+- The other views only by sample: 619 of the many thousands of selections.
+- Links to other sites weren't opened. The three GitHub links to the mapping files work only after a push.
 
 ## Review
 

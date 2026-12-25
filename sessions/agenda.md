@@ -26,7 +26,13 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - then ("yes, approve the About sentence and the eight reasons"): About says "When a service moves from one program to another, the two programs' counts can't be compared across the change; the notes say where", and the reasons for P04, P10, P27, P29, P31, P34, P39 and P49 say "All its services with money".
 - then ("yes, approve "staffing figures" in the three sentences"): those three sentences say "staffing figures" in place of "counts", because a move changes the averages too.
 
-**The review of cbrief-058** runs in two halves, in one fresh Opus agent. The first, on 54f4efa and without a browser, found no wrong figure. The second, in a browser, started at about 16:15 on 89df575, the coder's last commit. It also covers c671fd3, a late fix that keeps By functions available at a program.
+**Version 1.4.0 is live** (deployed 2026-12-25 at about 16:55, built from f924235; all 19 live files match the build). The review of cbrief-058 passed. Henrik approved the download's column names "Share of positions" and "Estimated count" just before ("yes, approve both column names, deploy 1.4.0"). Four small things from the review wait for a later update:
+- Corporate accounts under By org units, with Staffing: the parking tag explanation shows twice, and the Break down buttons have no list to change.
+- An old link whose breakdown can be followed only partway: the notice says that there's no breakdown, though part of it shows (1.3.2 did this too).
+- "Services aren't shown in these groupings. Break it down By program to see them." doesn't say that the City service groupings show them. Any change needs Henrik's approval.
+- Streets, Parking & Transportation has no staffing in 2026 because of one FIFA item of −$2.5M. The approved rule does that; ask Henrik whether to leave it.
+
+**The review of cbrief-058** ran in two halves, in one fresh Opus agent. The first, on 54f4efa and without a browser, found no wrong figure. The second, in a browser, started at about 16:15 on 89df575, the coder's last commit. It also covers c671fd3, a late fix that keeps By functions available at a program.
 
 The front page says "December 25, 2026 (2)." when 1.4.0 is deployed today. Henrik is away from about 17:00 to 21:00 or 22:00.
 

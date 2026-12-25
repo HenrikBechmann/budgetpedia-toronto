@@ -19,7 +19,7 @@ depends_on: cbrief-057 (to be run and reviewed first)
 - **Budgetpedia groupings:** "yes, keep each program whole. Services should only show up in the City Service Groupings." Then, for the seven programs that change, with Environment, Climate and Forestry in Public commons for every year: "yes, approved, rewrite part 4 of cbrief-058". This replaces "Assign services, not whole programs" (Henrik, 2026-12-20) for these groupings. It also replaces the home-group rule for staff that Henrik approved earlier on 2026-12-25, which was never built.
 - **City groupings:** whole programs only, and at least half of the positions.
 
-Exact words on the page are the planner's: list them all in the Report. The exception is the new note on the groupings in part 4, whose wording Henrik approved on 2026-12-25 ("yes, wording approved").
+Part 8 is Henrik's own request, later the same day. Exact words on the page are the planner's: list them all in the Report. The exception is the new note on the groupings in part 4, whose wording Henrik approved on 2026-12-25 ("yes, wording approved").
 
 **Inputs:** in `web/dashboard/src/`: `Panel.tsx`, `Money.tsx`, `Staff.tsx` (each has its own copy of the year and the trail), `App.tsx` (`selectionName`, and the actions `trail`, `drill` and `pick`), `Outliner.tsx`, `model.ts` (`pathName`), `staffing.ts` (`staffCodes`, `wholePrograms`, `staffFor`), `Metrics.tsx`, `PhoneView.tsx`, `about.md` and `index.css`. In `mappings/`: `lens-groupings.csv`, `lens-grouping-levels.csv`, `lens-notes.csv`, `service-functions.budgetpedia.csv`, `service-functions.city.csv` and `codes.programs.csv`. Also `scripts/export_dashboard.py`, `ai-scripts/check_function_groupings.py` and `output/staffing.csv`.
 
@@ -157,6 +157,20 @@ Correct the sentences in `about.md` that these parts change, and leave the rest:
 
 The planner writes the `CHANGELOG.md` entry when this is deployed, because these are changed figures. Give the totals for it in the Report: by group and year, the expenses before and after.
 
+### 8. A note where a service moved between programs (asked for by Henrik, 2026-12-25)
+
+Henrik: "Could there be a note where appropriate like 'Forestry was moved to <program> in <year>'?" Today the moves are only in a list under the trends By org units. A reader who sees Parks fall and Environment rise in 2026 isn't told why.
+
+- **The words,** built from `mappings/program-scope-changes.csv`, with the amounts worked out from `output/` by the export: "Urban Forestry moved from Parks, Recreation and Forestry to Environment, Climate and Forestry in 2026. Its expenses were $83.0 million in 2025 and $81.5 million in 2026."
+- **Names:** the old program has the name it had the year before the move, and the new one the name it had in the year of the move. The file's own names are the latest ones, so take them from `codes.programs.csv` by code and year. A service that was renamed as it moved gives both names.
+- **For either program, or the service itself:** where it's the selection, or a line or row that is shown.
+- **Trend:** when both years are in the chart. **Compare:** when the two years fall on either side of the move. **One panel:** in the year of the move only.
+- **Staffing too.** The City doesn't count staff by service, so give no number: "Its staff moved with it, so the two programs' counts can't be compared across the change."
+- **Not for a group or a total that holds both programs,** because the move changes nothing there. It still shows if the two programs are its lines.
+- **One note, not two.** Where a note in `trend-notes.csv` already describes the same move on the same screen, show only that one.
+- Include the notes in the citation and the downloads, as the other notes are.
+- `program-scope-changes.csv` has 12 moves, from 2020 to 2026. The ferries aren't one of them, because they were an activity in Parks, not a service.
+
 **Version:** 1.4.0.
 
 **Checks**
@@ -172,6 +186,7 @@ The planner writes the `CHANGELOG.md` entry when this is deployed, because these
 - **Part 4, older links:** links made with 1.3.1 to a service, an activity and a commitment item under the Budgetpedia groupings, to a group and to each of the seven programs, with and without breakdown steps, in One panel, Compare and Trend. None gives an error or an empty page.
 - **Part 4, City groupings:** compare every group in all eight years with 1.3.1. List how many gain figures. No group that had figures changes. Each program left out is named, with the right number.
 - **Nothing else moved:** outside the Budgetpedia groupings, the amounts, the two measures of all the money, trends, downloads, saved charts and PDFs are the same as in 1.3.1.
+- **Part 8:** all 12 moves show the right names, years and amounts for both programs, in One panel, Compare and Trend. None shows for a year or a group that the move doesn't affect, and none shows twice.
 - **Width:** 900 to 1,440 pixels, with the longest names, in One panel and Compare.
 - The type check and the build pass, with no console errors.
 

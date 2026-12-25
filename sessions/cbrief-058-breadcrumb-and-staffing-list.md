@@ -19,7 +19,7 @@ depends_on: cbrief-057 and cbrief-059 (to be reviewed and deployed first)
 - **Budgetpedia groupings:** "yes, keep each program whole. Services should only show up in the City Service Groupings." Then, for the seven programs that change, with Environment, Climate and Forestry in Public commons for every year: "yes, approved, rewrite part 4 of cbrief-058". This replaces "Assign services, not whole programs" (Henrik, 2026-12-20) for these groupings. It also replaces the home-group rule for staff that Henrik approved earlier on 2026-12-25, which was never built.
 - **City groupings:** whole programs only, and at least half of the positions.
 
-Part 8 is Henrik's own request, later the same day. Exact words on the page are the planner's: list them all in the Report. The exception is the new note on the groupings in part 4, whose wording Henrik approved on 2026-12-25 ("yes, wording approved").
+Parts 8 and 9 are Henrik's own requests, later the same day. Exact words on the page are the planner's: list them all in the Report. The exception is the new note on the groupings in part 4, whose wording Henrik approved on 2026-12-25 ("yes, wording approved").
 
 **Inputs:** in `web/dashboard/src/`: `Panel.tsx`, `Money.tsx`, `Staff.tsx` (each has its own copy of the year and the trail), `App.tsx` (`selectionName`, and the actions `trail`, `drill` and `pick`), `Outliner.tsx`, `model.ts` (`pathName`), `staffing.ts` (`staffCodes`, `wholePrograms`, `staffFor`), `Metrics.tsx`, `PhoneView.tsx`, `about.md` and `index.css`. In `mappings/`: `lens-groupings.csv`, `lens-grouping-levels.csv`, `lens-notes.csv`, `service-functions.budgetpedia.csv`, `service-functions.city.csv` and `codes.programs.csv`. Also `scripts/export_dashboard.py`, `ai-scripts/check_function_groupings.py` and `output/staffing.csv`.
 
@@ -172,6 +172,14 @@ Henrik: "Could there be a note where appropriate like 'Forestry was moved to <pr
 - `program-scope-changes.csv` has 12 moves, from 2020 to 2026. The ferries aren't one of them, because they were an activity in Parks, not a service.
 - **The ferries get a note of their own,** in `trend-notes.csv`: a break, 2025-2026, for P39, P22, S104 and S053 (approved, Henrik, 2026-12-25: "ok"). "In 2026 most of the ferry budget moved from Parks, Recreation and Forestry to Fleet Services. Ferry expenses were $13.2 million in 2025, all in Parks. In 2026 they are $16.5 million in Fleet Services and $0.7 million in Parks and Recreation." Rebuild the all-years zip afterwards, because it holds the trend notes and its guide may count them.
 
+### 9. The full version number (asked for by Henrik, 2026-12-25)
+
+Henrik: "I think the version designation on the dashboard could have the three point version." Today it shows only the first number, "1 (beta)", so a reader can't tell one update from the next.
+
+- **Show all three numbers and the label:** "1.4.0 (beta)". The number still comes from `package.json` only.
+- **Everywhere the version shows,** because all of it comes from `web/dashboard/src/version.ts`: the header, the foot of the page, About, citations, downloads and saved charts. Correct the comments there and in `vite.config.ts`, which describe the short form.
+- The number in links (`v=1`) is the link format, not the version. Leave it.
+
 **Version:** 1.4.0.
 
 **Checks**
@@ -186,8 +194,9 @@ Henrik: "Could there be a note where appropriate like 'Forestry was moved to <pr
 - **Part 4, the two measures of all the money:** for every Budgetpedia group and year, the two bars are equal.
 - **Part 4, older links:** links made with 1.3.1 to a service, an activity and a commitment item under the Budgetpedia groupings, to a group and to each of the seven programs, with and without breakdown steps, in One panel, Compare and Trend. None gives an error or an empty page.
 - **Part 4, City groupings:** compare every group in all eight years with 1.3.1. List how many gain figures. No group that had figures changes. Each program left out is named, with the right number.
-- **Nothing else moved:** outside the Budgetpedia groupings, the amounts, the two measures of all the money, trends, downloads, saved charts and PDFs are the same as in 1.3.1.
+- **Nothing else moved:** outside the Budgetpedia groupings, the amounts, the two measures of all the money, trends, downloads, saved charts and PDFs are the same as in 1.3.1, except for the version number (part 9).
 - **Part 8:** all 12 moves show the right names, years and amounts for both programs, in One panel, Compare and Trend. None shows for a year or a group that the move doesn't affect, and none shows twice.
+- **Part 9:** "1.4.0 (beta)" in each of the places listed, and the header still fits on a phone.
 - **Width:** 900 to 1,440 pixels, with the longest names, in One panel and Compare.
 - The type check and the build pass, with no console errors.
 

@@ -18,6 +18,8 @@ depends_on: cbrief-055 (done, reviewed and deployed; it changes the same files, 
 
 **Approval:** Henrik approved both fixes below in the planner session on 2026-12-24 ("yes, all approved"). The details of the box, such as its words, are the planner's: list them in the Report, for Henrik to judge on a phone. Henrik approved part 3 the same day ("yes to all four recommendations, and deploy tonight"). Its exact words are the planner's too, so list those as well.
 
+**The words in the Report are approved** (Henrik, planner session, 2026-12-25: "agreed"): the link words "on GitHub", "on Google Drive" and "on Bluesky", the filter notice and the budget book sentence. The box's words don't matter any more, because cbrief-059 removes the box.
+
 **Inputs:** in `web/dashboard/src/`: `Chart.tsx` (`Lines`, `tooltipWith`, `Drawn`), `Trend.tsx`, `App.tsx` (the notes at the foot, and "This view"), `Metrics.tsx`, `Staff.tsx`, `Dialogs.tsx`, `About.tsx`, `phone.ts` and `index.css`.
 
 ### 1. The popup, on phones only

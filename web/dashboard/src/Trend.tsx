@@ -406,7 +406,7 @@ function StaffNotes({ c, t, lens, path, scale, whole, children }: { c: Common; t
       <YearNotes c={c} notes={notes} />
       {(notes.length > 0 || R) && (
         <ul className="notes">
-          {own.length > 0 && <li>Staff counts follow each program's code. Where a note above says that services moved between units, those units' counts can't be compared across the move.</li>}
+          {own.length > 0 && <li>Staff counts follow each program's code. Where a note above says that services moved between units, those units' staffing figures can't be compared across the move.</li>}
           {R && <li>Staff counts are by program, so “As published” and “In the {R.year} structure” give the same line for each program; a group's line changes only where a program moved between groups.</li>}
         </ul>
       )}

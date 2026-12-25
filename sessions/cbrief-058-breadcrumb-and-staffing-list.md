@@ -1,6 +1,6 @@
 ---
 title: The year beside its figure, a breadcrumb that works at every level, and staffing that opens into groups and programs
-status: waiting (on cbrief-057, which changes the same files)
+status: waiting (on cbrief-057, which changes the same files; and on a rewrite of part 4, so don't run it yet)
 written: 2026-12-25
 written_at: 16c0f2e
 depends_on: cbrief-057 (to be run and reviewed first)
@@ -49,6 +49,8 @@ Today the whole selection is one button, so "Toronto Transit Commission - Conven
 - Back and Forward undo and redo each click, and a copied link opens the same view.
 
 ### 4. Staffing for a group that holds part of a program (approved, Henrik, 2026-12-25)
+
+> **Being replaced (Henrik, 2026-12-25): "yes, keep each program whole."** In the Budgetpedia groupings, each program will sit whole in one group, for its dollars as well as its staff, and services will show only in the City groupings of By functions. The home-group rule below is then not needed. The planner rewrites this part, and the lines in part 5 and the Checks that depend on it, once Henrik approves the group of each of the seven programs. The rule for the City groupings stays.
 
 **The problem.** By functions › Support services, in 2026, has no staffing. One program causes it. The Housing Secretariat (260.0 operating positions) has two services in Human services and three in Corporate management. The City counts staff by program, so the present rule (cbrief-043, item 8) refuses the whole group.
 

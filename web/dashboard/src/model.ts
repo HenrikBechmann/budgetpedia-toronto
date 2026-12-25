@@ -235,6 +235,12 @@ export function copiesNext(d: YearData, s: Selected, lens: Lens, i: number): boo
   return true
 }
 
+/** Whether a level is the program's: its published name, or the one a restated lens gives it. */
+export const isProgram = (col: Col) => col === 'program' || col.startsWith('program@')
+
+/** At a program under the Budgetpedia groupings of By functions, which hold whole programs. */
+export const NO_SERVICES = "Services aren't shown in these groupings. Break it down By program to see them."
+
 export interface Breakdown {
   level: Col | null          // the column the panel breaks down by, or null if nothing splits
   groups: Group[]
@@ -247,7 +253,7 @@ export interface Breakdown {
  * The right side: the selection's rows broken down by the right lens, after the drill steps.
  * A level where everything has the same value is skipped.
  */
-export function breakdown(d: YearData, leftLens: Lens, path: string[], m: Measure, rightLens: Lens, drill: Step[]): Breakdown {
+export function breakdown(d: YearData, leftLens: Lens, path: string[], m: RowMeasure, rightLens: Lens, drill: Step[]): Breakdown {
   const rows = select(d, leftLens, path, m, drill)
   const total = rows.val.reduce((a, b) => a + b, 0)
   const levels = LEVELS[rightLens]
@@ -266,6 +272,11 @@ export function breakdown(d: YearData, leftLens: Lens, path: string[], m: Measur
     if (distinct(d, rows, levels[i]) > 1 && !copiesNext(d, rows, rightLens, i)) return { level: levels[i], groups: groupBy(d, rows, levels[i]), total, rows }
   }
   const last = levels[Math.min(Math.max(start, 0), levels.length - 1)]
+  // At a program, under groupings that hold whole programs (cbrief-058)
+  const at = drill.length ? drill[drill.length - 1].col : LEVELS[leftLens][path.length - 1]
+  if (LENS_INFO[rightLens]?.def.grouping && LENS_INFO[rightLens].def.key_level === 'program' && at && isProgram(at) && distinct(d, rows, 'program_code') === 1) {
+    return { level: null, groups: [], total, rows, reason: NO_SERVICES }
+  }
   const reason = start >= levels.length
     ? 'This is already the lowest level of this lens.'
     : `Everything here is in one ${LEVEL_NAMES[last] ?? last}, so this lens has nothing to split.`
@@ -273,7 +284,7 @@ export function breakdown(d: YearData, leftLens: Lens, path: string[], m: Measur
 }
 
 /** Keeps the drill steps that still exist after the selection changes, and drops the rest. */
-export function keepDrill(d: YearData, leftLens: Lens, path: string[], m: Measure, drill: Step[]): Step[] {
+export function keepDrill(d: YearData, leftLens: Lens, path: string[], m: RowMeasure, drill: Step[]): Step[] {
   const kept: Step[] = []
   for (const s of drill) {
     const next = [...kept, s]
@@ -382,6 +393,40 @@ export function resolvePath(d: YearData, lens: Lens, path: string[]): { path: st
   return { path: cur, missing: i >= 0 ? display(levels[i], path[i]) : null, missingCol: i >= 0 ? levels[i] : null }
 }
 
+/**
+ * The outliner's row for a level of the breadcrumb, under the outliner's measure (cbrief-058): a level that a row passes over,
+ * because it's the only item there, is that row, with the same rows. Without one, what a link with this path would open.
+ */
+export function rowPath(d: YearData, lens: Lens, path: string[], m: Measure): string[] {
+  const along = (p: string[]) => p.every((v, i) => v === path[i])
+  let cur: string[] = []
+  while (cur.length < path.length) {
+    const n = children(d, lens, cur, m).find(k => k.path.length <= path.length && along(k.path))
+    if (!n) return resolvePath(d, lens, path).path
+    if (n.full.length >= path.length && along(n.full.slice(0, path.length))) return n.path
+    cur = n.path
+  }
+  return cur
+}
+
+/**
+ * A link's selection under groupings that hold whole programs (cbrief-058). Before 1.4.0 those groupings went on below the
+ * program, and split seven programs between groups. A path that is too long stops at its program, and a program that isn't
+ * under the group named is looked up in its own. Gives what was cut off, by name, and whether the program was moved.
+ */
+export function wholeProgramPath(d: YearData, lens: Lens, path: string[]): { path: string[]; below: string | null; moved: boolean } {
+  const levels = LEVELS[lens], at = levels.findIndex(isProgram)
+  const cut = path.slice(at + 1).filter(v => v !== ANY && v !== NOT_ASSIGNED)
+  let to = path.slice(0, levels.length)
+  const program = to[at]
+  let moved = false
+  if (program !== undefined && select(d, lens, to, 'all').idx.length === 0) {
+    const r = d.labels.program.indexOf(program) < 0 ? -1 : d.cols.program.indexOf(d.labels.program.indexOf(program))
+    if (r >= 0) { to = levels.slice(0, at + 1).map(c => label(d, c, r)); moved = true }
+  }
+  return { path: to, below: cut.length ? cut[cut.length - 1].trim() : null, moved }
+}
+
 /** The codes that rows carry in the given columns: for finding the trend notes on a selection and its breakdown. */
 export function rowCodes(d: YearData, s: Selected, cols: (Col | null)[]): string[] {
   const out = new Set<string>()
@@ -393,14 +438,23 @@ export function rowCodes(d: YearData, s: Selected, cols: (Col | null)[]): string
   return [...out]
 }
 
+/** One level of the breadcrumb: the name shown, and the path that it goes to. */
+export interface Level { name: string; path: string[] }
+
+/**
+ * A selection as the breadcrumb shows it (cbrief-058): the whole City, or the filter's programs, then each level that has a
+ * name. Repeated names, such as a program with one service of the same name, are shown once, and go to the upper level.
+ */
+export function trailLevels(lens: Lens, path: string[], filterName = ''): Level[] {
+  const levels = LEVELS[lens]
+  const shown = path.map((v, i) => ({ name: display(levels[i], v), path: path.slice(0, i + 1) })).filter(l => l.name !== NOT_ASSIGNED && l.name !== ANY)
+  return [{ name: filterName || 'City of Toronto', path: [] }, ...shown.filter((l, i) => l.name !== shown[i - 1]?.name)]
+}
+
 /** A readable name for a selection path. With a filter on, its name comes first: "Rate-supported programs › Toronto Water". */
 export function pathName(lens: Lens, path: string[], filterName = ''): string {
-  if (path.length === 0) return filterName || 'City of Toronto'
-  const levels = LEVELS[lens]
-  const shown = path.map((v, i) => display(levels[i], v)).filter(v => v !== NOT_ASSIGNED && v !== ANY)
-  // Repeated names, such as a program with one service of the same name, are shown once
-  const name = shown.filter((v, i) => v !== shown[i - 1]).join(' › ')
-  return filterName ? `${filterName} › ${name}` : name
+  const names = trailLevels(lens, path, filterName).map(l => l.name)
+  return (path.length && !filterName ? names.slice(1) : names).join(' › ')
 }
 
 // Filters: one at a time, as "filter:value", applied to the rows before anything else (data.ts, filtered)
@@ -692,6 +746,8 @@ export interface CodeLines {
   total: Series
   parts: Series[]
   named: string[]        // the path, with each coded level under its code's name
+  sel: { d: YearData; idx: number[] }[]   // the selection's rows in each year
+  programs: number       // how many programs it has, in any year
   codes: string[]        // the codes of the selection and of its lines: a trend note on any of them is shown
   reason?: string        // why the trend is a table, not a chart
 }
@@ -795,7 +851,14 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
   const total: Series = { name: named[named.length - 1] ?? '', values: sel.map(s => (s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)) }
   const charted = !!level && (!!cc || levels.indexOf(level) < lookups)
   const reason = level && !charted ? UNMATCHED[level] ?? UNMATCHED.commitment_item : undefined
-  return { level, charted, total, parts, named, codes: [...codes], reason }
+  return { level, charted, total, parts, named, codes: [...codes], reason, ...selected(ds, sel) }
+}
+
+/** A trend's selection for the notes on it: its rows in each year, and how many programs they have. */
+function selected(ds: YearData[], sel: Selected[]): Pick<CodeLines, 'sel' | 'programs'> {
+  const programs = new Set<string>()
+  ds.forEach((d, i) => sel[i].idx.forEach(r => programs.add(label(d, 'program_code', r))))
+  return { sel: ds.map((d, i) => ({ d, idx: sel[i].idx })), programs: programs.size }
 }
 
 /**
@@ -826,7 +889,7 @@ export function inputsTrend(c: Common, ds: YearData[], year: number, lens: Lens,
     level: lines.length ? level : null, charted: lines.length > 0,
     total: { name: named[named.length - 1] ?? '', values: sel.map(s => (s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)) },
     parts: lines.map(([k, values]) => ({ name: display(level, k), values })),
-    named, codes: [...codes],
+    named, codes: [...codes], ...selected(ds, sel),
   }
 }
 

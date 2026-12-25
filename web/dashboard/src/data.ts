@@ -65,6 +65,17 @@ export interface TrendNote {
   text: string; source: string
 }
 
+/**
+ * A service that moved from one program to another (mappings/program-scope-changes.csv), with the names each budget used:
+ * the old ones from the year before, the new ones from the year of the move. before, after and stayed are the service's
+ * expenses in dollars: the year before, then in the new program, and what stayed in the old one (stay_name) that year.
+ */
+export interface Move {
+  year: number; service: string; from: string; to: string
+  old_service: string; new_service: string; from_name: string; to_name: string; stay_name: string | null
+  before: number; after: number; stayed: number
+}
+
 /** A code's name for people (the display name of its latest year), and whether it is only a placeholder that never shows. */
 export interface CodeInfo { name: string; hidden?: boolean }
 
@@ -91,6 +102,7 @@ export interface Common {
   population: Record<string, number>
   estimates: string[]
   trend_notes: TrendNote[]
+  moves: Move[]
   revision: Record<string, number>
   links: Record<string, { explanation: string; sheet: string; ods: string }>
   statements: Record<string, StatementLine[]>

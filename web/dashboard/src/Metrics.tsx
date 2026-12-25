@@ -9,7 +9,7 @@ import type { TrendNote } from './data'
 import type { Unit } from './Panel'
 import { cap } from './Panel'
 import type { StaffFigures } from './staffing'
-import { dollars, estimateWords, leftWords, perPosition, positions, positionsText, scaledPositions, STAFF_AVERAGES, staffDollars, staffFileLink, STAFF_NAMES, STAFF_TERMS, staffName } from './staffing'
+import { dollars, estimateWords, leftWords, partWords, perPosition, positions, positionsText, scaledPositions, STAFF_AVERAGES, staffDollars, staffFileLink, STAFF_NAMES, STAFF_TERMS, staffName } from './staffing'
 import { download } from './Dialogs'
 
 export interface SideFigures {
@@ -33,7 +33,7 @@ interface Props {
   shareName?: string    // "Share of the City's total", or of the filter's programs
   shares: boolean       // false under net cost and internal transfers
   changeFrom: (b: number) => boolean   // whether a percentage change from B's amount (scaled) is shown
-  yearNotes: { kind: TrendNote['kind']; years: number[]; text: string; link?: string; linkYear?: string }[]   // years that can't be compared simply
+  yearNotes: { kind: TrendNote['kind']; years: number[]; text: string; link?: string; linkYear?: string; moved?: boolean }[]   // years that can't be compared simply
   /** Staffing measures for A and B: null on a side where they aren't given (cbrief-042). */
   staff: { c: Common; scale: Scale; a: StaffFigures | null; b: StaffFigures | null; first: boolean }   // first: Figures is Staffing, so its rows come first
   /** The two measures of all the money (cbrief-055): a row for each part of the bar, scaled. */
@@ -45,6 +45,9 @@ interface Props {
   fileName: string      // without "-measurements.csv"
   csvHead: string       // the comment line at the top of the downloaded table
 }
+
+const partNames = (f: StaffFigures) => f.parts.map(x => x.code).sort().join(' ')
+const PARTS_DIFFER = "A and B don't leave out the same programs, so their staffing figures don't cover the same ones."
 
 /** A difference with its sign: "−12.5" or "+3", never "−0". */
 function signed(v: number, fmt: (x: number) => string, digits: number): string {
@@ -116,9 +119,11 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
   const staffNotes = both ? [
     ...(['A', 'B'] as const).flatMap(t => {
       const f = t === 'A' ? sa! : sb!
-      return [estimateWords(f), ...f.notes, leftWords(f), f.n === null && f.tags === null ? `No staffing measure: ${f.none}` : '']
+      return [estimateWords(f), partWords(f), ...f.notes, leftWords(f), f.n === null && f.tags === null ? `No staffing measure: ${f.none}` : '']
         .filter(Boolean).map(w => `${t}: ${w}`)
     }),
+    // Two groups of the City groupings, or one in two years, can leave out different programs (cbrief-058, part 4)
+    ...(partNames(sa!) !== partNames(sb!) ? [PARTS_DIFFER] : []),
   ] : []
   const tags = both && (sa!.tags !== null || sb!.tags !== null)
   const csv = () => {
@@ -145,7 +150,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
     }
     lines.push(...(staff.first ? [...staffing, ...amounts] : [...amounts, ...staffing]))
     if (sRows.length) lines.push(q(`# Staffing: ${staffDollars(staff.c, sa!.year, staff.scale).replace(/ of \d{4}$/, ' of each year')}, from ${staff.c.staffing.file} (${staff.c.staffing.produced_on}). ${STAFF_TERMS}`))
-    for (const n of [...staffNotes, ...extra]) lines.push(q(`# ${n}`))
+    for (const n of [...staffNotes, ...extra, ...yearNotes.filter(x => x.moved).map(x => x.text)]) lines.push(q(`# ${n}`))
     return lines.join('\n') + '\n'
   }
   const amountRows = rows.map(r => <tr role="row" key={r.name} className={r.part ? 'in' : undefined}><th role="rowheader">{r.name}</th><td role="cell" className="n">{r.av}</td><td role="cell" className="n">{r.bv}</td><td role="cell" className="n">{r.dv}</td><td role="cell" className="n">{r.pv}</td></tr>)

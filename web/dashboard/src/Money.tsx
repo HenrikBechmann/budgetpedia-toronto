@@ -9,6 +9,9 @@ import { comparison, PART_FROM, PARTS, subLines, TO } from './allmoney'
 import type { Citation, Step } from './model'
 import { cents, display, FLOW_NAMES, money, pct } from './model'
 import { FONT, textWidth } from './Chart'
+import type { HeadProps } from './Head'
+import { MoveNotes } from './MoveNotes'
+import { Head } from './Head'
 import { CiteLine, download } from './Dialogs'
 import type { Unit } from './Panel'
 import { cap, unitWords } from './Panel'
@@ -204,11 +207,10 @@ interface Props {
   onActivate?: () => void
   tint?: 'a' | 'b'
   year: number
-  years: number[]
-  onYear: (y: number) => void
+  /** The breadcrumb and the year's menu. */
+  head: HeadProps
   selection: string
   trail: Step[]
-  onTrail: (n: number) => void
   scaleText: string
   a: AllMoney
   factor: number
@@ -224,6 +226,8 @@ interface Props {
   filterNote?: string
   list: MoneyList | null
   notes: { mark: boolean; ours: boolean; text: string }[]
+  /** Services that moved between programs in this year (One panel; Compare has them in its measurements). */
+  moves: string[]
   groupings: string
   fileName: string
   citation: Citation | null
@@ -327,30 +331,15 @@ export function MoneyPanel(p: Props) {
     }
     // A note goes at the end of the file, as a comment line
     if (p.filterNote) out.push(q(`# ${p.filterNote}`))
+    for (const n of p.moves) out.push(q(`# ${n}`))
     return out.join('\n') + '\n'
   }
 
   return (
     <section className={'panel money' + (p.active ? ' active' : '') + (p.tint ? ` tinted tint-${p.tint}` : '')} onClick={p.onActivate} aria-label={p.tag ? `Panel ${p.tag}` : 'Analysis'}>
-      <div className="phead">
-        {p.tag && <span className="tag" title={p.active ? 'The outliner selects for this panel' : 'Click to select for this panel'}>{p.tag}</span>}
-        <label className="year">
-          <span className="sr">Year</span>
-          <select value={p.year} onChange={e => p.onYear(Number(e.target.value))}>
-            {p.years.map(y => <option key={y} value={y}>{y}</option>)}
-          </select>
-        </label>
-        <div className="trail">
-          <button className="crumb" disabled={p.trail.length === 0} onClick={e => { e.stopPropagation(); p.onTrail(0) }}>{p.selection}</button>
-          {crumbs.map((c, i) => (
-            <span key={i}> › <button className="crumb" disabled={i === crumbs.length - 1} onClick={e => { e.stopPropagation(); p.onTrail(i + 1) }}>{c}</button></span>
-          ))}
-        </div>
-      </div>
-      <div className="ptitle">
-        <h2>{FLOW_NAMES[flow]}: <span className="big">{money(total, unit)}</span></h2>
+      <Head {...p.head} heading={<>{FLOW_NAMES[flow]}: <span className="big">{money(total, unit)}</span></>}>
         <p className="sub">{p.year} approved budget, {p.scaleText}.</p>
-      </div>
+      </Head>
       <div className="pbody">
         {p.notes.length > 0 && (
           <ul className="pnotes small">
@@ -422,6 +411,7 @@ export function MoneyPanel(p: Props) {
             {corporateNote && <p className="small soft mnote">{corporateNote}</p>}
           </div>
         )}
+        <MoveNotes notes={p.moves} year={p.year} />
       </div>
       <div className="pfoot">
         <span className="soft">{a.rows.toLocaleString('en-CA')} rows</span>

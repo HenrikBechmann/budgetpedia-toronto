@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 import { Away } from './Away'
 import { breakableName } from './breakable'
-import type { Common, TrendNote, YearData } from './data'
+import type { Col, Common, Move, TrendNote, YearData } from './data'
 import { filtered, loadYear } from './data'
 import type { View } from 'vega'
 import type { Citation, Lens, Measure, Scale, Series } from './model'
@@ -11,18 +11,20 @@ import type { Flow } from './allmoney'
 import { flowNotes, flowTrend, noteFor, PART_FROM, PARTS } from './allmoney'
 import { BarsSeg, Columns, flowLine, Legend, WORKED_OUT } from './Money'
 import {
-  FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, NET_NOTE, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, filterOverlapNote, inputsTrend, isTypeLens, listWords,
+  FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, NET_NOTE, NO_SERVICES, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, filterOverlapNote, inputsTrend, isTypeLens, listWords,
   money, noteHolds, pathName, pct, retrieved, rowTrendSeries, scaleWords, select, tickRow, trendSeries, unitFor, yearsWords,
 } from './model'
 import { Lines, OTHER, SaveChart, SERIES } from './Chart'
 import { CiteLine, download } from './Dialogs'
 import { unitWords } from './Panel'
 import { PHONE } from './phone'
+import type { MoveView } from './moves'
+import { MOVE_ID, moveNotes, MOVES_OPEN, movesOf, movesSummary, unitsShown } from './moves'
 import { VERSION_WORDS } from './version'
 import { Seg } from './Seg'
 import type { StaffChoice, StaffFigures, StaffLine, StaffMeasure, StaffTrend } from './staffing'
 import {
-  METHOD_WORDS, partPrograms, positions, positionsText, reasonsByYears, scaledPositions, STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_MEASURES, STAFF_NAMES, STAFF_TERMS, staffIndex, staffName, staffText, staffTrend, staffValues,
+  METHOD_WORDS, partPrograms, positions, positionsText, reasonsByYears, scaledPositions, STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_MEASURES, STAFF_NAMES, STAFF_TERMS, STAFF_TREND_GAPS, staffIndex, staffName, staffText, staffTrend, staffValues,
 } from './staffing'
 
 interface Props {
@@ -68,6 +70,7 @@ interface Foot {
   staffing?: boolean     // the staffing measures: another source and citation (cbrief-042)
   index?: Series[]       // the rows of an index, after the real figures, in the downloaded table
   extra?: string[]       // more comment lines at the end of the downloaded table
+  moved?: string[]       // where the selection itself is a program or a service that moved: the notes, for the citation (cbrief-058)
   shares?: boolean       // the rows are shown as shares of each year's total, so the file has them so too
 }
 
@@ -157,10 +160,11 @@ function YearTable({ c, head, rows, foot = [], ticks = false, last }: {
 }
 
 function trendCitation(f: Foot): Citation {
+  const moved = f.moved?.length ? ` ${f.moved.join(' ')}` : ''
   if (f.staffing) {
     return {
       text: `Budgetpedia Toronto, Henrik Bechmann, staffing measures from the City of Toronto's approved operating budgets, ${span(f.c)}. ` +
-        `${f.title}. ${f.sub}${chartedWords(f)} From ${f.c.staffing.file} (${f.c.staffing.produced_on}), from the City's counts of positions and its detailed budgets.` +
+        `${f.title}. ${f.sub}${chartedWords(f)} From ${f.c.staffing.file} (${f.c.staffing.produced_on}), from the City's counts of positions and its detailed budgets.${moved}` +
         `${f.groupings ? ` ${f.groupings}.` : ''} ${VERSION_WORDS}.`,
       url: location.href,
       after: retrieved(),
@@ -169,7 +173,7 @@ function trendCitation(f: Foot): Citation {
   }
   return {
     text: `Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statements of the City of Toronto's approved operating budgets, ${span(f.c)}, ${revisions(f.c)}. ` +
-      `${f.title}. ${f.sub}${chartedWords(f)} Statement base: ${f.c.statement_base}.${f.groupings ? ` ${f.groupings}.` : ''} ${VERSION_WORDS}.`,
+      `${f.title}. ${f.sub}${chartedWords(f)} Statement base: ${f.c.statement_base}.${moved}${f.groupings ? ` ${f.groupings}.` : ''} ${VERSION_WORDS}.`,
     url: location.href,
     after: retrieved(),
     revision: true,
@@ -290,6 +294,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
   const dotOf = (l: StaffLine) => (drawn ? lines.find(x => x.name === l.name)?.color : null)
   const row = (l: StaffLine, label = l.name): YearRow => ({ key: label, name: label, dot: dotOf(l), cells: c.years.map((_y, i) => cell(l, i)) })
   const { extra } = staffNotes(c, lens, t, tags, scale)
+  const moved = trendMoves(c, t.sel, lens, path, t.level, 'staffing', codeNotes(c, lens, path, t.codes))
   const head = many ? cap(t.levelName) : ''
   const series = (l: StaffLine): Series => ({ name: l.name, values: vals(l) })
   const charted = many && t.rest ? t.charted.map(l => l.name) : null
@@ -318,7 +323,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
       <StaffNotes c={c} t={t} lens={lens} path={path} scale={scale}>
         {tags && <li>Parking tag operations (Non-Program Expenditures) have positions but no figures per position, so they are left out of the totals and shown on a line of their own.</li>}
       </StaffNotes>
-      <TrendFoot c={c} groupings={groupings} fileName={`${fileName}-staffing-${m}`} onCite={onCite} staffing extra={extra}
+      <TrendFoot c={c} groupings={groupings} fileName={`${fileName}-staffing-${m}`} onCite={onCite} staffing extra={[...extra, ...moved.all.map(n => n.text)]} moved={moved.own}
         title={title} sub={sub} dash={dash} head={head} rows={many ? t.parts.map(series) : []} total={{ ...series(t.total), name: many ? 'Total' : name }}
         rest={rest ? { ...series(rest.line), name: rest.name } : undefined}
         view={drawn ? view : undefined} charted={charted} other={t.rest?.name} />
@@ -359,7 +364,7 @@ function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: 
   const part = partPrograms(lens, whole ? { ...t, parts: [] } : t)
   // The same notes as comment lines, for the downloaded table
   const extra = [
-    ...(part ? [STAFF_BY_FUNCTIONS] : []),
+    ...(part ? [`${STAFF_BY_FUNCTIONS} ${STAFF_TREND_GAPS}`] : []),
     ...(tags ? [`Plus parking tag operations, which have no measure${scale.per100k ? ' (per 100,000 population)' : ''}: ${t.total.figs.map(f => `${f.year} ${f.tags === null ? '–' : positionsText(scaledPositions(c, f.year, f.tags, scale), scale)}`).join('; ')}`] : []),
     ...estimated.map(e => `Estimated count, ${yearsWords(e.years)}: ${e.text}`),
     ...left.map(x => `Left out of both the positions and the dollars: ${x}`),
@@ -371,13 +376,15 @@ function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: 
 /** Those notes as shown below a staffing trend, then the notes on years that can't be compared. children: the view's own. */
 function StaffNotes({ c, t, lens, path, scale, whole, children }: { c: Common; t: StaffTrend; lens: Lens; path: string[]; scale: Scale; whole?: boolean; children?: React.ReactNode }) {
   const { estimated, byMethod, left, how, none, part } = staffNotes(c, lens, t, false, scale, whole)
-  const notes = codeNotes(c, lens, path, t.codes)
+  const own = codeNotes(c, lens, path, t.codes)
+  const moved = trendMoves(c, t.sel, lens, path, whole ? null : t.level, 'staffing', own).all
+  const notes = byYear([...own, ...moved])
   // Lenses with an “In the 2026 structure” choice
   const R = LENS_INFO[lens]?.def.restated
   return (
     <>
       <ul className="notes">
-        {part && <li>{STAFF_BY_FUNCTIONS}</li>}
+        {part && <li>{STAFF_BY_FUNCTIONS} {STAFF_TREND_GAPS}</li>}
         {byMethod.length > 0 && (
           <li>
             * Some counts are our estimates:
@@ -399,7 +406,7 @@ function StaffNotes({ c, t, lens, path, scale, whole, children }: { c: Common; t
       <YearNotes c={c} notes={notes} />
       {(notes.length > 0 || R) && (
         <ul className="notes">
-          {notes.length > 0 && <li>Staff counts follow each program's code. Where a note above says that services moved between units, their positions moved with them.</li>}
+          {own.length > 0 && <li>Staff counts follow each program's code. Where a note above says that services moved between units, their positions moved with them.</li>}
           {R && <li>Staff counts are by program, so “As published” and “In the {R.year} structure” give the same line for each program; a group's line changes only where a program moved between groups.</li>}
         </ul>
       )}
@@ -442,6 +449,7 @@ function StaffIndexView({ c, lens, path, rootName, scale, chart, groupings, file
   const signed = (v: number) => (v > 0 && pct(v) !== pct(0) ? '+' : '') + pct(v)
   const words = staffNotes(c, lens, t, false, scale, true)
   const tags = figs.some(f => f.tags !== null)
+  const moved = trendMoves(c, t.sel, lens, path, null, 'staffing', codeNotes(c, lens, path, t.codes))
   const series = (l: (typeof x.lines)[number]): Series => ({ name: staffName(l.m, scale), values: l.real })
   return (
     <section className="panel">
@@ -469,7 +477,7 @@ function StaffIndexView({ c, lens, path, rootName, scale, chart, groupings, file
         {scale.per100k && <li>{STAFF_AVERAGES}</li>}
       </StaffNotes>
       <TrendFoot c={c} groupings={groupings} fileName={`${fileName}-staffing-all-three`} onCite={onCite} staffing
-        extra={[STAFF_TERMS, ...words.extra]}
+        extra={[STAFF_TERMS, ...words.extra, ...moved.all.map(n => n.text)]} moved={moved.own}
         title={title} sub={`${sub}${what}`} dash={dash} head="" rows={x.lines.map(series)}
         index={x.base === null ? undefined : x.lines.map(l => ({ name: `${staffName(l.m, scale)}, index, ${at}`, values: l.index }))}
         view={drawn ? view : undefined} />
@@ -573,7 +581,9 @@ function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fi
   const overlap = filter && !path.length ? filterOverlapNote(c, filter) : ''
   const sub = `Approved budgets, ${scaleWords(c, scale)}. ${flowLine(flow, city)}${percent ? " Each part is a share of its year's total, and the totals are in dollars." : ''}${how} ${WORKED_OUT}`
   const dash = sum.values.includes(null) ? "A dash means that the selection has nothing in that year's budget." : ''
-  const notes = byYear(flowNotes(c, flow, t.sel))
+  const own = flowNotes(c, flow, t.sel)
+  const moved = trendMoves(c, t.sel.map(x => ({ d: x.d, idx: x.s.idx })), lens, path, null, 'amounts', own)
+  const notes = byYear([...own, ...moved.all])
   const several = t.all.some(a => a && a.codes.length > 1)
   return (
     <>
@@ -593,7 +603,7 @@ function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fi
         {overlap && <p className="small soft mnote">{overlap}</p>}
         <YearNotes c={c} notes={notes} />
         <TrendFoot c={c} groupings={groupings} fileName={fileName} onCite={onCite} title={title} sub={sub} dash={dash} head="Part" rows={rows} total={sum} shares={percent}
-          extra={overlap ? [overlap] : undefined} />
+          extra={[...(overlap ? [overlap] : []), ...moved.all.map(n => n.text)]} moved={moved.own} />
       </section>
     </>
   )
@@ -616,9 +626,18 @@ function BreakDown({ parts, byInputs, onByInputs, off, children }: {
 /** The notes on years that can't be compared simply (mappings/trend-notes.csv), with a link to their source. */
 function YearNotes({ c, notes }: { c: Common; notes: TrendNote[] }) {
   if (!notes.length) return null
+  // Many services that moved are folded under one line (cbrief-058, part 8)
+  const moves = notes.filter(n => n.id.startsWith(MOVE_ID)), fold = moves.length > MOVES_OPEN
   return (
     <ul className="notes">
-      {notes.map(n => {
+      {fold && (
+        <li>
+          <details><summary>{movesSummary(moves.length, `between ${Math.min(...moves.map(n => n.years[0]))} and ${Math.max(...moves.map(n => n.years[1]))}`)}</summary>
+            <ul>{moves.map(n => <li key={n.id}>{n.text}</li>)}</ul>
+          </details>
+        </li>
+      )}
+      {notes.filter(n => !fold || !moves.includes(n)).map(n => {
         const y = /(\d{4})-budget-restated/.exec(n.source)?.[1], link = y ? c.links[y]?.explanation : undefined
         // A break falls between two years; a period keeps its years (cbrief-039 review, follow-up 7)
         const when = n.kind === 'break' ? `Between ${n.years[0]} and ${n.years[1]}` : n.years.join(', ')
@@ -711,6 +730,16 @@ function codeNotes(c: Common, lens: Lens, path: string[], codes: string[], shown
   return byYear(shown.filter(n => !(n.id.endsWith('-codes') && ids.has(n.id.replace(/-codes$/, '')))))
 }
 
+/**
+ * The services that moved between programs in the years of a trend: all, for the selection and its lines, and own, the
+ * words for the selection itself, which its citation gives too. shown: the other notes on years, which may tell the same.
+ */
+function trendMoves(c: Common, rows: { d: YearData; idx: number[] }[], lens: Lens, path: string[], level: Col | null, view: MoveView, shown: TrendNote[]) {
+  const inside = (m: Move) => c.years.includes(m.year - 1) && c.years.includes(m.year)
+  const notes = (lv: Col | null) => moveNotes(movesOf(c, unitsShown(rows, lens, path, [], lv), inside), view, shown)
+  return { all: notes(level), own: notes(null).map(n => n.text) }
+}
+
 /** Notes in the order of their years, earliest first, whatever their kind or file row (cbrief-041, item 7). */
 const byYear = (ns: TrendNote[]) => [...ns].sort((a, b) => a.years[0] - b.years[0] || (a.years[1] ?? a.years[0]) - (b.years[1] ?? b.years[0]))
 
@@ -745,12 +774,13 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
   const what = isTypeLens(lens) ? '' : `: ${MEASURE_NAMES[measure].replace(/ \(.*\)$/, '').toLowerCase()}`
   const title = `${name}${what}${level ? `, by ${levelName}` : ''}, ${span(c)}`
   const coded = !!codeCol(level)
-  // A lens with groupings places each service code the same way in every year: as published and restated are the same (cbrief-043, item 7)
-  const grouped = !!info?.def.grouping
+  // A lens with groupings places each code the same way in every year: as published and restated are the same (cbrief-043, item 7).
+  // The code is a program's or a service's (cbrief-058, part 4)
+  const grouped = !!info?.def.grouping, byProgram = grouped && info.def.key_level === 'program'
   // The whole City's inputs don't depend on where the lens places a program
   const placed = !!info?.lookups && !(inputs && !path.length)
   const how = !placed ? ''
-    : grouped ? ` Each service is in the same place in every year, so there is no choice of structure here.`
+    : grouped ? ` Each ${byProgram ? 'program' : 'service'} is in the same place in every year, so there is no choice of structure here.`
     : R ? ` In the ${R.year} structure: each year's figures under the ${R.year} placement of their program's code.` : ` As published: each year's figures under that year's own placement.`
   const follow = inputs
     ? level === 'line' ? ` The lines are our statement's, not the City's categories.${rows.length === 1 ? ` All of it is in one line: ${rows[0].name}.` : ''}` : level === 'type' ? ' Net cost is expenses less revenues, so revenues are negative here.' : ''
@@ -765,15 +795,20 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
     : `A dash means the label isn't in that year's budget: the amount may be under another name, and the list of ${plural(levelName)} changes too.`
   const charted = chart && t.charted
   const many = charted ? chartedRows(rows, ticked) : null
-  const notes = codeNotes(c, lens, path, t.codes, inputs ? rows.map(r => r.name) : [],
+  const yearly = codeNotes(c, lens, path, t.codes, inputs ? rows.map(r => r.name) : [],
     n => noteHolds(n, ds.map(d => ({ d, s: select(d, lens, path, effectiveMeasure(lens, path, measure)) }))))
+  const moved = trendMoves(c, t.sel, lens, path, level, 'amounts', yearly)
+  const notes = byYear([...yearly, ...moved.all])
   const head = level === 'type' ? '' : level ? cap(levelName) : ''
+  // At a program, under groupings that hold whole programs: where its services are
+  const deepest = byProgram && !inputs && !own.level && own.programs === 1
   const ownName = own.level ? `By ${own.level === 'line' ? 'statement line' : LEVEL_NAMES[own.level] ?? own.level}` : 'As a whole'
   return (
     <>
     <BreakDown parts={ownName} byInputs={inputs} onByInputs={onByInputs} off={isTypeLens(lens) ? BY_INPUTS_ALREADY : undefined} />
     <section className="panel">
       {!charted && <div className="ptitle"><h2>{title}</h2><p className="sub">{sub}{dash && ` ${dash}`}</p></div>}
+      {deepest && <p className="reason">{NO_SERVICES}</p>}
       {chart && t.reason && <p className="reason">{t.reason}</p>}
       {many && (
         <ManyLines c={c} title={title} subtitle={[sub + (dash && !many.many ? ` ${dash}` : ''), 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
@@ -783,7 +818,12 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
       <YearNotes c={c} notes={notes} />
       {placed ? (
         <ul className="notes">
-          {grouped ? (
+          {byProgram ? (
+            <li>
+              {info.def.grouping_label}: each program is whole, in one group, the same one in every year. An asterisk in the list marks a placement of
+              our own, and its note gives the reason.
+            </li>
+          ) : grouped ? (
             <li>
               {info.def.grouping_label}: each service is placed by its code, the same way in every year. An earlier year's service sits with the
               service that took its place, or in a place of our own. An asterisk in the list marks a placement of our own, and its note gives the reason.
@@ -813,7 +853,7 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
         </ul>
       ) : null}
       <TrendFoot {...foot} title={title} sub={sub} dash={dash} head={head}
-        rows={level ? rows : []} total={sum}
+        rows={level ? rows : []} total={sum} extra={moved.all.map(n => n.text)} moved={moved.own}
         view={charted ? view : undefined} charted={many?.many ? chartedNames(many) : null} other={many?.other?.name} />
     </section>
     </>

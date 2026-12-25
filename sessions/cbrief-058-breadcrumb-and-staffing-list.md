@@ -1,6 +1,6 @@
 ---
 title: The year beside its figure, a breadcrumb that works at every level, whole programs in the Budgetpedia groupings, and a staffing list
-status: approved, starting 2026-12-25 after the deploy of 1.3.2
+status: running
 written: 2026-12-25
 written_at: 16c0f2e
 depends_on: cbrief-057 and cbrief-059 (to be reviewed and deployed first)
@@ -253,7 +253,126 @@ Operating positions. Corporate accounts have none:
 
 ## Report
 
-_(added by the session that runs it)_
+_Being written. The code for all eleven parts is written. Parts 9 to 11 and the mapping files are tested. **The rest has not been type-checked, built or opened in a browser yet,** because the machine is on hold for Workboxes. Still to do: see the end of this Report._
+
+Run 2026-12-25 (Claude Opus 5.6), version 1.4.0, compared with 1.3.2 (f2996e5).
+
+### For Henrik to judge: new and changed words
+
+**Panel top (breadcrumb, year, headings)**
+- Staffing and the two measures of all the money now have the same top as the amounts. For a screen reader, the breadcrumb is called "Where you are".
+
+**Older links that can't be followed exactly** (the line above the figures)
+- "This link asked for “X”, inside a program. The Budgetpedia groupings now show whole programs only, so this shows P."
+- "P is now whole in one group, Domain › Group." After the sentence above, "It is now whole in one group, …".
+- "This link asks for a breakdown by service in the Budgetpedia groupings, which show whole programs only, so it stops above “X”."
+- "This link asks for a breakdown that the dashboard doesn't have, so it stops above it."
+
+**Budgetpedia groupings**
+- At a program: "Services aren't shown in these groupings. Break it down By program to see them." (the brief's words)
+- Trend, where there is no choice of structure: "Each program is in the same place in every year, so there is no choice of structure here."
+- Trend's note on the grouping: "Budgetpedia groupings: each program is whole, in one group, the same one in every year. An asterisk in the list marks a placement of our own, and its note gives the reason."
+- The two measures of all the money, in the City groupings: "This measure covers whole programs, and the City service groupings hold services."
+
+**Staffing in the City groupings**
+- Beside the figures, and in the citation, the download and Compare: "Left out: Environment, Climate and Forestry (524.6 positions). Part of it is in another group, and the City counts staff by program." With two or more, "Part of each is in another group". An estimated count says "positions, estimated".
+- Why Staffing is greyed out:
+  - "The City counts staff by program, and no program is whole here: part of each is in another group."
+  - "The City counts staff by program, and the programs that are whole here have less than half of the positions."
+  - "The City counts staff by program, and no program that is whole here has a staffing measure."
+  - In Compare, the reason follows "A:" or "B:", and ends "Both A and B need to have staffing."
+- Compare, when the two notes differ: "A and B don't leave out the same programs, so their staffing figures don't cover the same ones."
+- Trend, after the present sentence: "One panel and Compare also give figures where the whole programs have at least half of the positions, and name each program left out."
+
+**The staffing list** (One panel, below the three figures)
+- "By program; click a row to look inside it." Columns: Program (or the level's name), Positions, Share, Average pay, Average support. Per 100,000: "Positions per 100,000".
+- At a program: "The City counts staff by program, so this is as far as staffing goes."
+- By inputs, greyed out: "The City counts staff by program, not by kind of cost, so staffing can't be broken down By inputs".
+- Rows below the list, in the City groupings: "In more than one group" and "Whole programs in the groups with a dash".
+- Their note: "In more than one group: P (n positions). Part of it is in each of two or more of the groups listed, and the City counts staff by program."
+- A City category, where only services are below: "These groupings have only services below this, and the City counts staff by program. Break it down By program to see the programs."
+
+**Services that moved between programs** (One panel, Compare, Trend)
+- "Urban Forestry moved from Parks, Recreation and Forestry to Environment, Climate and Forestry in 2026. Its expenses were $83.0 million in 2025 and $81.5 million in 2026."
+- Renamed as it moved: "… in 2020, where it is called Z."
+- Only part of it moved (two cases, both in 2022): "Part of S moved from X to Y in 2022. The service's expenses were $655.8 million in 2021. In 2022 they are $16.3 million in Y and $665.7 million in X." It says "Most of S" where more than half moved.
+- With staffing: "Its staff moved with it, so the two programs' counts can't be compared across the change." Where part moved: "The staff of that part moved with it, …".
+- More than three are folded under one line: "5 services moved between programs in 2020", or "… between 2019 and 2026".
+
+**Trend:** the new row in staffing trends is "The rest, the rows not charted".
+
+**About**
+- *Break it down on the right:* "The links at the top of the panel say where you are: click one to go back to that level. If the level is part of your selection, the list on the left follows. The year, below them, is a menu."
+- *By functions,* Budgetpedia groupings: "Each program is whole, in the group where most of its work is in its latest year, and in that same group every year. They stop at the program: to see its services, break it down *By program*." City groupings: "Here each service is placed by its code, …". The link goes to `program-functions.budgetpedia.csv`.
+- *Why they stop at whole programs:* "… under *By inputs* and the City service groupings of *By functions* …".
+- *Staffing measures,* two new points:
+  - "**A list of the programs.** In One panel, a table under the three figures gives them for each program or group in your selection, with its share of the positions. Click a row to look inside it, down to a single program."
+  - "**In the City service groupings, some programs are left out.** A group there can hold only part of a program, and we don't split a program's staff. So One panel and Compare count the programs that are whole in the group, and name each one left out, with its positions. If the whole programs have less than half of the positions, the group has no staffing figures. Trend shows such a group only in the years when all its programs are whole."
+- *Weak points,* one new point: "**The Budgetpedia groupings keep each program whole.** So some services sit in a group that doesn't suit them alone, such as the ferries in Internal services, or Business Services in Public commons. Two programs are placed in earlier years by what they became later: the Housing Secretariat to 2021, and Environment, Climate and Forestry to 2025, before Urban Forestry joined it. And when a service moves to another program, its budget can change group. In 2020, Environment & Energy went from Internal services to Public commons ($42.5 million in 2019, $16.8 million in 2020), and Emergency Management and the partnerships office from Planning and development to Corporate management ($3.1 million and $0.9 million in 2019). In 2026, most of the ferry budget went from Public commons to Internal services ($16.5 million in 2026)."
+
+### Questions, each with a recommendation
+
+1. **The note on the groupings still says "A service of an earlier year sits with the service that took its place, or in a place of our own."** That now fits the City groupings only. The brief approved the note's other words, so I left this sentence. Recommendation: begin it "In the City service groupings, a service of an earlier year …".
+
+### Choices of mine
+
+- **Notes on moves show for programs and services only,** where one is the selection, a row or a line. A group that holds one of the two programs doesn't get the note, though its figures change too. The brief asks for "either program, or the service itself".
+- **The amounts in those notes are always dollars of each year,** whatever the setting, like the other notes on years.
+- **A citation gives the moves of its own selection only.** A download gives every one shown.
+- **One note, not two:** `environment-energy-2020` already describes the moves of S042 (Environment & Energy) and S028 in 2020, so where it shows, the new notes for those two don't.
+- **A City group with a dash in the staffing list can't be opened,** the same as when it's selected. Its whole programs' positions are on a line of their own, so that the rows add up to the total.
+- **Pulse:** also for clicks on the breadcrumb itself. After a click, the keyboard's focus goes to the level shown, and after a year is changed, back to the year's menu.
+- **A name that repeats in the breadcrumb** shows once, and stands for the upper level.
+- **P16 is marked as our placement,** because Henrik's 2021 model doesn't have it.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| The mapping: 61 programs, each in one group, the same every year | Pass. Corporate management 14, Public commons 12, Internal services 8, Emergency and security 5, Human services 4, Planning and development 4, Mobility 4, Corporate accounts 4, Health 2, Permits 2, Utilities 2 |
+| `check_function_groupings.py` | Pass, eight years, both groupings, with and without `--approved-only` |
+| Expenses and positions by group and year | No difference from the planner's tables: 88 amounts of expenses and 80 counts, and the totals |
+| The expenses that move | The same as the brief's table, for all seven programs |
+| The dashboard's data, exported again | Every year adds up to its statement, and the yearly files are the same as 1.3.2's |
+| All-years zip | Every check in the script passes: 151,417 rows, 27 notes on years, 12 moves |
+| Everything else | Not run yet |
+
+### Expenses by Budgetpedia group, before and after ($ millions)
+
+Six groups don't change. After is the table in the brief. Before, in 1.3.2:
+
+| Group | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|
+| Corporate management | 245.7 | 256.5 | 319.7 | 407.3 | 512.7 | 632.6 | 420.0 | 596.4 |
+| Human services | 2,754.8 | 2,617.7 | 2,951.1 | 3,043.0 | 3,580.1 | 3,804.7 | 4,673.0 | 4,455.6 |
+| Internal services | 225.3 | 359.0 | 373.8 | 389.5 | 394.9 | 433.3 | 456.6 | 485.0 |
+| Planning and development | 143.7 | 154.4 | 157.9 | 177.5 | 201.9 | 233.9 | 254.5 | 298.6 |
+| Public commons | 892.2 | 847.9 | 823.3 | 893.3 | 916.4 | 978.9 | 1,061.0 | 1,163.7 |
+
+After:
+
+| Group | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|
+| Corporate management | 188.3 | 225.4 | 261.5 | 319.0 | 300.8 | 323.5 | 385.0 | 555.2 |
+| Human services | 2,765.7 | 2,632.0 | 2,993.5 | 3,114.5 | 3,774.1 | 4,092.6 | 4,684.7 | 4,469.3 |
+| Internal services | 267.8 | 359.0 | 373.8 | 389.5 | 394.9 | 433.3 | 456.6 | 501.5 |
+| Planning and development | 127.8 | 128.2 | 135.4 | 147.8 | 168.2 | 205.0 | 223.2 | 268.3 |
+| Public commons | 912.0 | 890.8 | 861.6 | 939.8 | 968.0 | 1,028.9 | 1,115.7 | 1,204.9 |
+
+### Suggested lines for the changelog
+
+- **Budgetpedia groupings, under By functions: each program is now whole, in one group, the same one every year.** Seven programs change: … (the table above has the groups' totals). `mappings/program-functions.budgetpedia.csv` replaces `service-functions.budgetpedia.csv`, which stays, marked as replaced. Services show only in the City service groupings.
+- Staffing: a list of the programs under the three figures, and figures for every Budgetpedia group. A City group has them where its whole programs have at least half of the positions, and each program left out is named.
+- Notes where a service moved from one program to another, and a note on the ferries in 2026. The all-years table has that note too.
+- The breadcrumb is made of links, and the year is beside its figure.
+- The full version number shows. Staffing trends have a row for "The rest". Clicks near a line in a trend chart pick the nearest one.
+
+### Still to do
+
+1. Type check and lint, then fix what they find.
+2. All the browser checks in the brief, against 1.3.2, and the no-browser ones for the staffing list and rule.
+3. Part 6, the window's minimum width: it needs a browser to measure.
+4. Finish this Report, and build from the last commit.
 
 ## Review
 

@@ -1,5 +1,5 @@
 // A panel on the right: the selection broken down by the right lens.
-// Clicking a row drills down; the trail steps back.
+// Clicking a row drills down; the breadcrumb steps back.
 
 import { useState } from 'react'
 import type { View } from 'vega'
@@ -7,7 +7,10 @@ import type { Breakdown, Citation, Step } from './model'
 import { cents, CHARGES_NAME, display, LEVEL_NAMES, money, NO_SHARES, pct, unitFor } from './model'
 import { VERSION_WORDS } from './version'
 import { Bars, SaveChart } from './Chart'
+import type { HeadProps } from './Head'
+import { Head } from './Head'
 import { CiteLine, download } from './Dialogs'
+import { MoveNotes } from './MoveNotes'
 
 export type Unit = ReturnType<typeof unitFor>
 export const unitWords = (u: Unit) => (u.suffix === 'M' ? 'Millions of dollars' : u.suffix === 'K' ? 'Thousands of dollars' : 'Dollars')
@@ -15,13 +18,12 @@ export const unitWords = (u: Unit) => (u.suffix === 'M' ? 'Millions of dollars' 
 interface Props {
   tag?: string
   year: number
-  years: number[]
-  onYear: (y: number) => void
+  /** The breadcrumb and the year's menu. */
+  head: HeadProps
   selection: string
   measureName: string
   scaleText: string
   trail: Step[]
-  onTrail: (n: number) => void
   bd: Breakdown
   factor: number
   unit: Unit
@@ -37,6 +39,8 @@ interface Props {
   active?: boolean
   onActivate?: () => void
   notes: { mark: boolean; ours: boolean; text: string }[]
+  /** Services that moved between programs in this year (One panel; Compare has them in its measurements). */
+  moves: string[]
   groupings: string
   fileName: string      // without the extension: "-table.csv" or "-chart.png" is added
   citation: Citation | null
@@ -65,32 +69,16 @@ export function Panel(p: Props) {
     const lines = [cap(levelName), 'amount', ...(p.shares ? ['share'] : [])].join(',')
     const body = groups.map(g => [q(display(level!, g.value)), cents(g.scaled), ...share(g.scaled)].join(','))
     return [...head, lines, ...body, ['Total', cents(total), ...share(total)].join(','),
-      ...(p.charges !== null ? [`# ${CHARGES_NAME}: ${cents(p.charges)}`] : [])].map(x => (x.startsWith('# ') ? q(x) : x)).join('\n') + '\n'
+      ...(p.charges !== null ? [`# ${CHARGES_NAME}: ${cents(p.charges)}`] : []), ...p.moves.map(n => `# ${n}`)].map(x => (x.startsWith('# ') ? q(x) : x)).join('\n') + '\n'
   }
 
   return (
     <section className={'panel' + (p.active ? ' active' : '') + (p.tint ? ` tinted tint-${p.tint}` : '')} onClick={p.onActivate} aria-label={p.tag ? `Panel ${p.tag}` : 'Analysis'}>
-      <div className="phead">
-        {p.tag && <span className="tag" title={p.active ? 'The outliner selects for this panel' : 'Click to select for this panel'}>{p.tag}</span>}
-        <label className="year">
-          <span className="sr">Year</span>
-          <select value={p.year} onChange={e => p.onYear(Number(e.target.value))}>
-            {p.years.map(y => <option key={y} value={y}>{y}</option>)}
-          </select>
-        </label>
-        <div className="trail">
-          <button className="crumb" disabled={p.trail.length === 0} onClick={e => { e.stopPropagation(); p.onTrail(0) }}>{p.selection}</button>
-          {crumbs.map((c, i) => (
-            <span key={i}> › <button className="crumb" disabled={i === crumbs.length - 1} onClick={e => { e.stopPropagation(); p.onTrail(i + 1) }}>{c}</button></span>
-          ))}
-        </div>
-      </div>
-      <div className="ptitle">
-        <h2>{p.measureName}: <span className="big">{money(total, unit)}</span></h2>
+      <Head {...p.head} heading={<>{p.measureName}: <span className="big">{money(total, unit)}</span></>}>
         <p className="sub">{p.year} approved budget, {p.scaleText}.{level ? ` By ${levelName}; click a ${p.chart ? 'bar' : 'row'} to look inside it.` : ''}</p>
         {p.charges !== null && <p className="sub">{CHARGES_NAME}: {money(p.charges)}</p>}
         {p.note && <p className="sub">{p.note}</p>}
-      </div>
+      </Head>
       <div className="pbody">
       {p.notes.length > 0 && (
         <ul className="pnotes small">
@@ -125,6 +113,7 @@ export function Panel(p: Props) {
           onView={setView}
         />
       )}
+      <MoveNotes notes={p.moves} year={p.year} />
       </div>
       <div className="pfoot">
         <span className="soft">{bd.rows.idx.length.toLocaleString('en-CA')} rows</span>

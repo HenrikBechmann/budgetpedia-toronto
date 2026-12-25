@@ -1,0 +1,92 @@
+// The top of a panel on the right (cbrief-058): the breadcrumb on a line of its own, with the A or B tag in Compare, then
+// the year's menu beside the figure. Built once, for the amounts, the two measures of all the money, and staffing.
+
+import { useEffect, useRef } from 'react'
+import type { Level, Step } from './model'
+import { display } from './model'
+
+type Which = 'a' | 'b'
+
+/**
+ * What the next drawing of a panel's top does, once: put the focus back (the link clicked is gone, or the panel was taken
+ * away while a year loaded), and pulse the breadcrumb's border. It's kept out of the components because a click can swap
+ * one kind of panel for another. Nothing is asked for when the page opens, or by the Select panel, Back or Forward.
+ */
+let next: { side: Which; focus: 'here' | 'year'; pulse: boolean } | null = null
+/** A click in a panel changed its breadcrumb. */
+export const trailChanged = (side: Which) => { next = { side, focus: 'here', pulse: true } }
+/** A panel's year was changed. */
+export const yearChanged = (side: Which) => { next = { side, focus: 'year', pulse: false } }
+/** Something else changed the view: ask for nothing. */
+export const nothingChanged = () => { next = null }
+
+export interface HeadProps {
+  side: Which
+  /** "A" or "B", in Compare. */
+  tag?: string
+  active?: boolean
+  year: number
+  years: number[]
+  onYear: (y: number) => void
+  /** The selection, as the levels of the breadcrumb: the whole City or the filter's programs first (trailLevels). */
+  levels: Level[]
+  onLevel: (path: string[]) => void
+  /** The breakdown's steps after it. */
+  steps: Step[]
+  onStep: (n: number) => void
+}
+
+/** heading: what is shown, and its figure. children: the lines under it. */
+export function Head({ side, tag, active, year, years, onYear, levels, onLevel, steps, onStep, heading, children }:
+  HeadProps & { heading: React.ReactNode; children?: React.ReactNode }) {
+  const trail = useRef<HTMLElement>(null), menu = useRef<HTMLSelectElement>(null)
+  useEffect(() => {
+    if (next?.side !== side) return
+    const { focus, pulse } = next
+    next = null
+    // Only if the focus is nowhere: a reader who has moved on keeps their place
+    if (!document.activeElement || document.activeElement === document.body) {
+      const el = focus === 'year' ? menu.current : trail.current?.querySelector<HTMLElement>('[aria-current]')
+      el?.focus({ preventScroll: true })
+    }
+    const el = trail.current
+    if (pulse && el && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.classList.remove('pulse')
+      void el.offsetWidth   // so that a second click soon after starts it again
+      el.classList.add('pulse')
+    }
+  })
+  const names = [
+    ...levels.map(l => ({ name: l.name, bold: true, go: () => onLevel(l.path) })),
+    ...steps.map((s, i) => ({ name: display(s.col, s.value), bold: false, go: () => onStep(i + 1) })),
+  ]
+  return (
+    <>
+      <div className="phead">
+        {tag && <span className="tag" title={active ? 'The outliner selects for this panel' : 'Click to select for this panel'}>{tag}</span>}
+        <nav className="trail" aria-label="Where you are" ref={trail} onAnimationEnd={e => e.currentTarget.classList.remove('pulse')}>
+          {names.map((n, i) => (
+            <span key={i} className={n.bold ? 'sel' : undefined}>
+              {i > 0 && <span className="sep"> › </span>}
+              {i === names.length - 1
+                ? <span className="here" aria-current="location" tabIndex={-1}>{n.name}</span>
+                : <button className="crumb" onClick={e => { e.stopPropagation(); n.go() }}>{n.name}</button>}
+            </span>
+          ))}
+        </nav>
+      </div>
+      <div className="ptitle">
+        <div className="yearline">
+          <label className="year">
+            <span className="sr">Year</span>
+            <select ref={menu} value={year} onChange={e => onYear(Number(e.target.value))}>
+              {years.map(y => <option key={y} value={y}>{y}</option>)}
+            </select>
+          </label>
+          <h2>{heading}</h2>
+        </div>
+        {children}
+      </div>
+    </>
+  )
+}

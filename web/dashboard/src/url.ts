@@ -64,11 +64,16 @@ const allCols = () => new Set<string>(Object.values(LEVELS).flat())
 const encPath = (p: string[]) => p.join(SEP)
 const decPath = (s: string | null) => (s ? s.split(SEP) : [])
 const encDrill = (d: Step[]) => d.map(s => `${s.col}:${s.value}`).join(SEP)
-const decDrill = (s: string | null): Step[] =>
+const steps = (s: string | null): Step[] =>
   !s ? [] : s.split(SEP).map(x => {
     const i = x.indexOf(':')
     return { col: x.slice(0, i) as Col, value: x.slice(i + 1) }
-  }).filter(x => allCols().has(x.col))
+  })
+/** The steps up to the first with a level that the dashboard doesn't have: the ones after it were steps inside it. */
+const decDrill = (s: string | null): Step[] => {
+  const all = steps(s), cols = allCols(), at = all.findIndex(x => !cols.has(x.col))
+  return at < 0 ? all : all.slice(0, at)
+}
 
 export function toQuery(s: State): string {
   const q = new URLSearchParams()
@@ -121,7 +126,8 @@ const withGrouping = (base: Lens, grouping: string | null) =>
 
 /**
  * What a link asks for that the dashboard doesn't have, in a sentence each: a grouping, a staffing measure
- * (cbrief-048, item 8) or a measure (cbrief-055). fromQuery() opens the default instead.
+ * (cbrief-048, item 8), a measure (cbrief-055), or a breakdown by a level that is gone, such as the services that the
+ * Budgetpedia groupings had before 1.4.0 (cbrief-058). fromQuery() opens the default instead.
  */
 export function linkProblems(search: string): string[] {
   const q = new URLSearchParams(search), out: string[] = []
@@ -140,6 +146,12 @@ export function linkProblems(search: string): string[] {
   }
   if (q.has('measure') && !(CHOICES as string[]).includes(q.get('measure')!)) {
     out.push("This link asks for a measure that the dashboard doesn't have, so it shows expenses.")
+  }
+  if (!trend) {
+    const cols = allCols(), gone = [q.get('drill'), ...(q.get('mode') === 'compare' ? [q.get('drill2')] : [])].flatMap(d => steps(d).find(x => !cols.has(x.col)) ?? [])
+    if (gone.some(x => x.col === 'service@functions')) {
+      out.push(`This link asks for a breakdown by service in the Budgetpedia groupings, which show whole programs only, so it stops above “${gone.find(x => x.col === 'service@functions')!.value.trim()}”.`)
+    } else if (gone.length) out.push("This link asks for a breakdown that the dashboard doesn't have, so it stops above it.")
   }
   return out
 }

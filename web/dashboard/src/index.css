@@ -82,12 +82,23 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 .panel { border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; background: #fff; min-width: 0; margin-bottom: 1rem; }
 .pair .panel { cursor: default; }
 .pair .panel.active { border-color: var(--band); box-shadow: 0 0 0 1px var(--band); }
-.phead { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; flex-wrap: wrap; }
-.phead .tag { background: var(--band); color: #fff; border-radius: 4px; padding: 0 .45rem; font-weight: 700; font-size: .85rem; }
-.phead select { padding: .2rem .35rem; border: 1px solid var(--line); border-radius: 5px; background: #fff; font-weight: 600; }
-.trail { font-size: .9rem; color: var(--soft); }
-.crumb { border: 0; background: none; padding: 0; color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
-.crumb:disabled { color: var(--ink); text-decoration: none; font-weight: 600; }
+.phead { display: flex; align-items: baseline; gap: .6rem; margin-bottom: .55rem; }
+.phead .tag { flex: none; background: var(--band); color: #fff; border-radius: 4px; padding: 0 .45rem; font-weight: 700; font-size: .85rem; }
+.yearline select { padding: .2rem .35rem; border: 1px solid var(--line); border-radius: 5px; background: #fff; font-weight: 600; }
+/* The breadcrumb (cbrief-058): a line of its own, or more, from the left. The selection's levels are bold and the breakdown's
+   steps after them aren't; the last level is where the reader is, so it isn't a link. */
+.trail { font-size: .9rem; color: var(--soft); flex: 0 1 auto; min-width: 0; text-align: left; border: 1px solid var(--line); border-radius: 6px; padding: .15rem .55rem; }
+.trail .sep { font-weight: 400; }
+.crumb { border: 0; background: none; padding: 0; text-align: left; color: var(--link); text-decoration: underline; text-underline-offset: .15em; }
+.trail .here { color: var(--ink); }
+.trail .sel { font-weight: 600; }
+.trail .sel .crumb { font-weight: inherit; }
+/* A click in the panel that changes the breadcrumb: its border shows once, in the panel's own colour */
+.trail.pulse { animation: trailpulse 1.1s ease-out 1; }
+@keyframes trailpulse { 25% { border-color: var(--tedge, var(--band)); box-shadow: 0 0 0 3px var(--tedge, var(--band)); } }
+@media (prefers-reduced-motion: reduce) { .trail.pulse { animation: none; } }
+.yearline { display: flex; align-items: baseline; gap: .6rem; }
+.yearline .year { flex: none; }
 .ptitle .big { font-variant-numeric: tabular-nums; }
 .ptitle .sub, .sub { color: var(--soft); font-size: .88rem; margin: 0 0 .6rem; }
 .reason { color: var(--soft); font-style: italic; }
@@ -178,6 +189,7 @@ table.rows { border-collapse: collapse; font-size: .8rem; }
 .tint-b { --tbg: #eef5fd; --thover: #dfeaf7; --tpick: #cddff3; --tedge: #2f5f8f; --ttag: #2f5f8f; --tline: #bcd2ea; }
 .panel.tinted { background: var(--tbg); border-color: var(--tline); }
 .panel.tinted .phead .tag { background: var(--ttag); }
+.panel.tinted .trail { border-color: var(--tline); }
 .pair .panel.tinted.active { border-color: var(--tedge); box-shadow: 0 0 0 2px var(--tedge); }
 .panel.tinted .pbody { background: #fff; border: 1px solid var(--tline); border-radius: 6px; padding: .6rem .75rem; }
 .left.tinted, .left.tinted .lhead { background: var(--tbg); }
@@ -244,7 +256,8 @@ dialog.drawer .dhead { position: sticky; top: 0; background: #fff; }
   a { color: var(--link); }
   /* Backgrounds don't print: the tag and the year are drawn as plain text */
   .phead .tag, .panel.tinted .phead .tag { background: none !important; color: var(--ink); border: 1px solid var(--ink); }
-  .phead select { appearance: none; border: 0; padding: 0; background: none; }
+  .yearline select { appearance: none; border: 0; padding: 0; background: none; }
+  .trail, .panel.tinted .trail { border: 0; padding: 0; animation: none; }
   h2, .ptitle { break-after: avoid; }
   h3, .metrics > .hint, .metrics > .sub { break-after: avoid; }
   .metrics > table:first-of-type { break-inside: avoid; }
@@ -287,7 +300,8 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
 /* Staffing measures (cbrief-042): the Staff block below One panel, the mark on an estimated count */
 .staffwhy { margin: 0 0 .75rem; }
 .staff h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
-.staff .fig { width: auto; min-width: 20rem; }
+.staff .fig.three { width: auto; min-width: 20rem; }
+.staff .fig.three + p, .staff .slist { margin-top: .5rem; }
 .staff .notes { margin-top: .6rem; padding-left: 1.1rem; }
 .est { color: var(--band); font-weight: 700; text-decoration: none; cursor: help; margin-left: .1rem; }
 .fig tr:not(.staffrow) + tr.staffrow > * { border-top: 2px solid var(--line); }
@@ -450,7 +464,7 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   html.phone .cmp .pair .panel { margin: 0 .6rem; overflow: visible; }
   html.phone .cmp .pair .pbody { overflow: visible; padding: .5rem; }
 
-  html.phone .staff .fig { min-width: 0; }
+  html.phone .staff .fig.three { min-width: 0; }
   /* The two measures of all the money (cbrief-055) */
   html.phone .mcols { height: 240px; }
   html.phone .mline .rowbtn { min-height: 32px; }

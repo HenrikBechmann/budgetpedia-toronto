@@ -1,6 +1,8 @@
-// The left side: the selection. It drives the panels on the right and never follows them.
+// The left side: the selection. It drives the panels on the right. It follows them in one case (cbrief-058): a level of
+// the selection clicked in a breadcrumb, or a row of a list of programs, is a new selection, so it is shown here, with its
+// branch open. The breakdown's steps never move it.
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { YearData } from './data'
 import type { Lens, Measure, Node } from './model'
 import { ANY, children, display, isTypeLens, LENS_INFO, LEVELS, money } from './model'
@@ -17,9 +19,11 @@ interface Props {
   onSelect: (path: string[]) => void
   /** On a phone, a tap on a name only selects it: the arrow opens and closes it (cbrief-053). */
   arrowOnly?: boolean
+  /** Goes up when a click on the right changes the selection: then it's opened and scrolled into view. */
+  follow: number
 }
 
-export function Outliner({ d, lens, measure, selected, factor, rootName, onSelect, arrowOnly }: Props) {
+export function Outliner({ d, lens, measure, selected, factor, rootName, onSelect, arrowOnly, follow }: Props) {
   const [open, setOpen] = useState<Set<string>>(new Set())
   const [closed, setClosed] = useState<Set<string>>(new Set())
   // A selected item's parents are open unless the user has closed them
@@ -34,6 +38,24 @@ export function Outliner({ d, lens, measure, selected, factor, rootName, onSelec
     if (now) { o.delete(k); c.add(k) } else { o.add(k); c.delete(k) }
     setOpen(o); setClosed(c)
   }
+  // The first drawing isn't a click: a reader who opens a link sees the list from its top, as before
+  const tree = useRef<HTMLDivElement>(null), followed = useRef(follow), [shown, setShown] = useState(0)
+  useEffect(() => {
+    if (followed.current === follow) return
+    followed.current = follow
+    const branch = selected.map((_v, i) => key(selected.slice(0, i + 1)))
+    setOpen(o => new Set([...o, ...branch]))
+    setClosed(c => new Set([...c].filter(k => !branch.includes(k))))
+    setShown(follow)
+  }, [follow])
+  // Once the branch is open: scroll the list by itself, never the page
+  useEffect(() => {
+    const on = shown ? tree.current?.querySelector('.node.on') : null, box = tree.current?.closest('.left')
+    if (!on || !box) return
+    const r = on.getBoundingClientRect(), b = box.getBoundingClientRect()
+    const top = Math.max(0, b.top, box.querySelector('.lhead')?.getBoundingClientRect().bottom ?? 0), bottom = Math.min(b.bottom, innerHeight)
+    if (r.top < top || r.bottom > bottom) box.scrollTop += r.top - top - Math.max(0, bottom - top - r.height) / 3
+  }, [shown])
   const cache = useMemo(() => new Map<string, Node[]>(), [d, lens, measure])
   const kids = (p: string[]) => {
     const k = key(p)
@@ -84,7 +106,7 @@ export function Outliner({ d, lens, measure, selected, factor, rootName, onSelec
   )
 
   return (
-    <div className="tree" role="tree" aria-label="Selection">
+    <div className="tree" ref={tree} role="tree" aria-label="Selection">
       <div className={'node root' + (selected.length === 0 ? ' on' : '')}>
         <span className="twist" />
         <button className="pick" onClick={() => onSelect([])}>

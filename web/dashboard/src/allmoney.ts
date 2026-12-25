@@ -210,7 +210,7 @@ export const flowLens = (lens: Lens) =>
  */
 export function flowSelection(d: YearData, lens: Lens, path: string[], drill: Step[] = []): { codes: string[]; why?: undefined } | { codes?: undefined; why: string } {
   if (isTypeLens(lens)) return { why: FLOW_INPUTS }
-  if (!flowLens(lens)) return { why: `${FLOW_WHOLE.slice(0, -1)}, and the groups under “${LENS_INFO[lens]?.def.label ?? lens}” hold services.` }
+  if (!flowLens(lens)) return { why: `${FLOW_WHOLE.slice(0, -1)}, and the ${LENS_INFO[lens]?.def.grouping_label ?? `groups under “${LENS_INFO[lens]?.def.label ?? lens}”`} hold services.` }
   const codes = staffCodes(d, lens, path, drill)
   if (!codes) return { why: FLOW_WHOLE }
   return codes.length ? { codes } : { why: '' }

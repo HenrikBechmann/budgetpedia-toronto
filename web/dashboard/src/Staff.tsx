@@ -1,14 +1,19 @@
 // One panel with Figures: Staffing (cbrief-042, cbrief-045): operating positions, average pay per position and average
 // support per position for a whole program, a group of programs or the whole City, in place of the amounts table, with the
-// estimate mark, the source and a citation. The year and the trail are the amounts panel's.
+// estimate mark, the source and a citation. The year and the trail are the amounts panel's. Below the three figures is a
+// list of the programs or groups in the selection, with the same measures; a row opens it (cbrief-058, part 5).
 
 import { Away } from './Away'
 import type { Common } from './data'
 import type { Citation, Scale, Step } from './model'
-import { display, retrieved } from './model'
-import type { StaffFigures } from './staffing'
-import { dollars, estimateWords, leftWords, perPosition, positionsText, scaledPositions, STAFF_AVERAGES, staffDollars, staffFileLink, STAFF_NAMES, STAFF_TERMS, staffName, tagsLine } from './staffing'
-import { CiteLine } from './Dialogs'
+import { display, listWords, pct, retrieved } from './model'
+import type { StaffFigures, StaffList } from './staffing'
+import { dollars, estimateWords, leftWords, partWords, perPosition, positionsText, scaledPositions, STAFF_AVERAGES, staffDollars, staffFileLink, STAFF_NAMES, STAFF_TERMS, staffName, tagsLine } from './staffing'
+import { CiteLine, download } from './Dialogs'
+import type { HeadProps } from './Head'
+import { Head } from './Head'
+import { MoveNotes } from './MoveNotes'
+import { cap } from './Panel'
 import { VERSION_WORDS } from './version'
 
 /** The mark on an estimated figure, with the reason on hover. */
@@ -17,7 +22,7 @@ export function Est({ f }: { f: StaffFigures }) {
   return w ? <abbr className="est" title={w}>*</abbr> : null
 }
 
-function staffCitation(c: Common, f: StaffFigures, selection: string, scale: Scale, groupings: string): Citation {
+function staffCitation(c: Common, f: StaffFigures, selection: string, scale: Scale, groupings: string, moves: string[]): Citation {
   const p = perPosition(c, f, scale)
   const count = (n: number) => positionsText(scaledPositions(c, f.year, n, scale), scale)
   const what = scale.per100k ? 'operating positions per 100,000 population' : 'operating positions'
@@ -28,6 +33,7 @@ function staffCitation(c: Common, f: StaffFigures, selection: string, scale: Sca
   return {
     text: `Budgetpedia Toronto, Henrik Bechmann, staffing measures from the City of Toronto's ${f.year} approved operating budget. ` +
       `${selection}: ${figures}. From ${c.staffing.file} (${c.staffing.produced_on}), from the City's counts of positions and its detailed budget.` +
+      [partWords(f), ...moves].filter(Boolean).map(n => ` ${n}`).join('') +
       `${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}.`,
     url: location.href,
     after: retrieved(),
@@ -35,47 +41,77 @@ function staffCitation(c: Common, f: StaffFigures, selection: string, scale: Sca
   }
 }
 
+/** The reasons for the dashes in the list, with the rows that share one named together. */
+function dashWords(list: StaffList): string[] {
+  const by = new Map<string, string[]>()
+  for (const r of list.rows) if ((r.f?.n ?? null) === null && r.why) by.set(r.why, [...(by.get(r.why) ?? []), r.name])
+  return [...by].map(([why, names]) => `${listWords(names)}: ${why}`)
+}
+
+const OTHERS = 'Whole programs in the groups with a dash'
+const SHARED = 'In more than one group'
+
 interface Props {
   c: Common
   f: StaffFigures
-  years: number[]
-  onYear: (y: number) => void
+  /** The breadcrumb and the year's menu. */
+  head: HeadProps
   selection: string
   trail: Step[]
-  onTrail: (n: number) => void
   scale: Scale
   groupings: string
+  list: StaffList
+  /** Services that moved between programs in this year: for the selection or a row, and for the selection alone. */
+  moves: string[]
+  citeMoves: string[]
+  fileName: string      // without the extension
+  onDrill: (step: Step) => void
   onCite: (ct: Citation) => void
 }
 
-export function StaffPanel({ c, f, years, onYear, selection, trail, onTrail, scale, groupings, onCite }: Props) {
+export function StaffPanel({ c, f, head, selection, trail, scale, groupings, list, moves, citeMoves, fileName, onDrill, onCite }: Props) {
   const p = perPosition(c, f, scale)
   const crumbs = trail.map(s => display(s.col, s.value))
-  const citation = staffCitation(c, f, [selection, ...crumbs].join(' › '), scale, groupings)
+  const citation = staffCitation(c, f, [selection, ...crumbs].join(' › '), scale, groupings, citeMoves)
   const count = (n: number) => positionsText(scaledPositions(c, f.year, n, scale), scale)
-  const notes = [estimateWords(f) && `* ${estimateWords(f)}`, ...f.notes, leftWords(f)].filter(Boolean)
+  const { level } = list
+  const rowNotes = level ? [list.sharedWords, ...dashWords(list), ...list.rows.flatMap(r => (r.f?.n != null ? r.f.notes : []))] : []
+  const notes = [...new Set([estimateWords(f) && `* ${estimateWords(f)}`, ...f.notes, leftWords(f), ...rowNotes])].filter(Boolean)
+  const share = (x: StaffFigures | null) => (f.n && x?.n != null ? x.n / f.n : null)
+  // The lines below the rows, so that the list adds up to the figures above
+  const extra = ([[SHARED, list.shared], [OTHERS, list.others]] as [string, StaffFigures | null][]).flatMap(([name, x]) => (x?.n != null ? [{ name, f: x }] : []))
+  const cells = (x: StaffFigures | null) => {
+    const q = x?.n != null ? perPosition(c, x, scale) : null
+    return q && x ? (
+      <>
+        <td className="n">{count(x.n!)}<Est f={x} /></td>
+        <td className="n soft">{pct(share(x))}</td>
+        <td className="n">{dollars(q.ppp ?? 0)}<Est f={x} /></td>
+        <td className="n">{dollars(q.spp ?? 0)}<Est f={x} /></td>
+      </>
+    ) : <><td className="n">–</td><td className="n soft">–</td><td className="n">–</td><td className="n">–</td></>
+  }
+  const listCsv = () => {
+    const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
+    const row = (name: string, x: StaffFigures | null) => {
+      if (x?.n == null) return [q(name), '', '', '', '', ''].join(',')
+      const v = perPosition(c, x, scale)
+      return [q(name), Number(scaledPositions(c, f.year, x.n, scale).toFixed(4)), share(x)?.toFixed(6) ?? '', (v.ppp ?? 0).toFixed(2), (v.spp ?? 0).toFixed(2), x.estimated.length ? 'yes' : ''].join(',')
+    }
+    return [
+      q(`# ${[selection, ...crumbs].join(' › ')}: staffing. ${f.year} approved budget, ${staffDollars(c, f.year, scale)}. From ${c.staffing.file} (${c.staffing.produced_on}), from the City's counts of positions and its detailed budget.${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`),
+      [cap(list.levelName), staffName('positions', scale), 'Share of positions', STAFF_NAMES.pay, STAFF_NAMES.support, 'Estimated count'].map(q).join(','),
+      ...list.rows.map(r => row(r.name, r.f)), ...extra.map(x => row(x.name, x.f)), row('Total', f),
+      ...[partWords(f), f.tags !== null ? `${tagsLine(c, f.year, f.tags, scale).replace(/^p/, 'P')}.` : '', ...notes, scale.per100k ? STAFF_AVERAGES : '', STAFF_TERMS, ...moves].filter(Boolean).map(n => q(`# ${n}`)),
+    ].join('\n') + '\n'
+  }
   return (
     <section className="panel staff" aria-label="Staffing">
-      <div className="phead">
-        <label className="year">
-          <span className="sr">Year</span>
-          <select value={f.year} onChange={e => onYear(Number(e.target.value))}>
-            {years.map(y => <option key={y} value={y}>{y}</option>)}
-          </select>
-        </label>
-        <div className="trail">
-          <button className="crumb" disabled={trail.length === 0} onClick={() => onTrail(0)}>{selection}</button>
-          {crumbs.map((x, i) => (
-            <span key={i}> › <button className="crumb" disabled={i === crumbs.length - 1} onClick={() => onTrail(i + 1)}>{x}</button></span>
-          ))}
-        </div>
-      </div>
-      <div className="ptitle">
-        <h2>Staffing</h2>
+      <Head {...head} heading="Staffing">
         <p className="sub">{f.year} approved budget, {staffDollars(c, f.year, scale)}{scale.per100k ? ', positions per 100,000 population' : ''}.</p>
-      </div>
+      </Head>
       {f.n !== null && (
-        <table className="fig">
+        <table className="fig three">
           <tbody>
             <tr><th>{staffName('positions', scale)}</th><td className="n">{count(f.n)}<Est f={f} /></td></tr>
             <tr><th>{STAFF_NAMES.pay}</th><td className="n">{dollars(p.ppp ?? 0)}<Est f={f} /></td></tr>
@@ -87,13 +123,33 @@ export function StaffPanel({ c, f, years, onYear, selection, trail, onTrail, sca
       {f.n !== null && f.tags !== null && <p className="small">{tagsLine(c, f.year, f.tags, scale).replace(/^p/, 'P')}.</p>}
       {f.n === null && f.tags !== null && <p>{count(f.tags)} operating positions{scale.per100k ? ' per 100,000 population' : ''} in parking tag operations, with no figure per position.</p>}
       {f.n === null && f.tags === null && <p>No staffing measure here. {f.none}</p>}
+      {f.parts.length > 0 && <p className="small">{partWords(f)}</p>}
+      {!level && <p className="reason">{list.why}</p>}
+      {level && f.n !== null && (
+        <>
+          <p className="sub">By {list.levelName}; click a row to look inside it.</p>
+          <div className="hscroll"><table className="fig slist">
+            <thead><tr><th>{cap(list.levelName)}</th><th className="n">{scale.per100k ? 'Positions per 100,000' : 'Positions'}</th><th className="n">Share</th><th className="n">Average pay</th><th className="n">Average support</th></tr></thead>
+            <tbody>
+              {list.rows.map(r => (r.f
+                ? <tr key={r.value} className="click" onClick={() => onDrill({ col: level, value: r.value })}><td><button className="rowbtn">{r.name}</button></td>{cells(r.f)}</tr>
+                : <tr key={r.value}><td title={r.why}>{r.name}</td>{cells(null)}</tr>
+              ))}
+              {extra.map(x => <tr key={x.name} className="other"><th>{x.name}</th>{cells(x.f)}</tr>)}
+            </tbody>
+            <tfoot><tr><th>Total</th>{cells(f)}</tr></tfoot>
+          </table></div>
+        </>
+      )}
       <ul className="notes small">
         {notes.map(n => <li key={n}>{n}</li>)}
         {f.n !== null && <li>Approved budgets, not actual staffing: positions the budget pays for, {staffDollars(c, f.year, scale)}. {STAFF_TERMS}</li>}
         <li className="soft">Source: <Away href={staffFileLink(c)}>{c.staffing.file}, on GitHub</Away> ({c.staffing.produced_on}). About this dashboard explains the measures and their weak points.</li>
       </ul>
+      <MoveNotes notes={moves} year={f.year} />
       <div className="pfoot">
         <span />
+        {level && f.n !== null && <button onClick={() => download(`${fileName}.csv`, listCsv())}>Download the table</button>}
         <button onClick={() => onCite(citation)}>Cite</button>
       </div>
       <CiteLine c={citation} />

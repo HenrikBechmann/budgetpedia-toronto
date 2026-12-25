@@ -49,7 +49,8 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 ## Still open from earlier days
 
 **Matching activities across years** (agreed, Henrik, 2026-12-22, for after the deploy). Programs, services, categories and sub-categories are matched by code. Commitment items won't be.
-- The planning brief, [pbrief-019](pbrief-019-activity-codes.md), is ready to run (written 2026-12-25). It needs no build or browser, so it can run beside other sessions.
+- **The codes are approved** (Henrik, 2026-12-25): 293 rows in `mappings/codes.activities.csv`, and the recommended answers to the seven questions in [pbrief-019](pbrief-019-activity-codes.md).
+- **Next:** a coding brief for trends that follow activities, to run after Henrik's live review. It should let `trend-notes.csv` take activity codes, add `activity_code` to the all-years table, and follow a service or activity to its new program. With it, Henrik approves the wording of the trend notes: 14 of the Report's 23 (the first nine are covered by cbrief-058), one for Social Policy & Analysis, renamed in 2024, and AC215 added to `city-planning-2026`. New codes start at AC261.
 - Only activities in services with two or more named ones need it, because the outliner skips the others. That's 290 names in 75 services, 185 of them in all eight years, so one brief is enough. It has two lists: names that are the same or differ only in spelling, for approval in bulk, and the judgement calls, for Henrik to read.
 - A name with no partner in other years gets its own code, and its line starts or stops. Nothing is guessed.
 

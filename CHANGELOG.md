@@ -9,6 +9,12 @@ What has changed in Budgetpedia Toronto's figures, data files, [front page](http
 
 The list starts on December 19, 2026, when the first spreadsheet was published. Each yearly spreadsheet has a revision number, and the earlier revisions stay available. The pages in `docs/` link to them, and explain the changes in more detail.
 
+## 2026-12-25
+
+**Data files**
+
+- New: `mappings/codes.activities.csv`. It gives each activity one code across the years, for the 75 services that have two or more named activities in any year, so that an activity can be followed when its name changes. It gives a reason for each match. The dashboard and the table of all eight years don't use these codes yet.
+
 ## 2026-12-24
 
 **Data files**

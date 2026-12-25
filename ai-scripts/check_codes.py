@@ -1,4 +1,4 @@
-"""Check that every row gets exactly one code at a level (service, category or sub-category), in every year.
+"""Check that every row gets exactly one code at a level (service, activity, category or sub-category), in every year.
 
 For each year it reads the rows of working/{year}.operating-budget.csv and output/{year}.normalized-budget.csv
 (the output also has the labels that journal entries add), looks up each row's code, and checks:
@@ -10,8 +10,19 @@ For each year it reads the rows of working/{year}.operating-budget.csv and outpu
 Levels, their files and keys:
 
   service       mappings/codes.services.csv        (program code, service)   program codes from codes.programs.csv
+  activity      mappings/codes.activities.csv      (service code, activity)  service codes from codes.services.csv
   category      mappings/codes.categories.csv      (expense_revenue, category)
   sub_category  mappings/codes.sub-categories.csv  (expense_revenue, sub_category)
+
+Only some activities have codes: those of every service that has two or more named ones ("Not assigned" isn't a
+name) in any year of output/. The script works out which services those are, so a service left out of the file is
+found. At this level:
+
+  - only the rows of those services are checked, and the totals are theirs, service by service. The rows and dollars
+    of the other services are printed, and are not a failure;
+  - a code row fails if no row uses it in a year it lists, or if its service isn't one of those services;
+  - a code may belong to one service only, except AC000, for rows that give no activity;
+  - every from_code must be a code in the file.
 
 Names are matched exactly as published. Each code row has a `years` range such as 2019-2025 or 2019-2021;2023.
 Proposed rows are read too, unless --approved-only is given. It changes nothing.
@@ -23,11 +34,12 @@ Proposed rows are read too, unless --approved-only is given. It changes nothing.
 
 --jumps lists each code whose gross amount (expenses, or revenues for a revenue code) in working/ changes from one
 year to the next by more than 25% and $1 million, and by 25 points more than its parent did: the program code
-for a service, the year's total expenses or revenues for a category. Such a code may have changed scope, so a
+for a service, the service for an activity, the year's total expenses or revenues for a category. Such a code may have changed scope, so a
 person should look. Labels that only journal entries add are not in working/, so they are not compared.
 """
 import argparse
 import csv
+import functools
 import sys
 from collections import defaultdict
 from decimal import Decimal
@@ -38,9 +50,12 @@ M = ROOT / "mappings"
 YEARS = range(2019, 2027)
 LEVELS = {
     "service": ("codes.services.csv", "service"),
+    "activity": ("codes.activities.csv", "activity"),
     "category": ("codes.categories.csv", "category"),
     "sub_category": ("codes.sub-categories.csv", "sub_category"),
 }
+NO_ACTIVITY = "Not assigned"  # the City's label where it gives no activity
+NO_ACTIVITY_CODE = "AC000"
 
 
 def span(s):
@@ -71,6 +86,8 @@ def codes_for(level, year, approved_only):
             continue
         if level == "service":
             k = (r["program_code"], r["published_name"])
+        elif level == "activity":
+            k = (r["service_code"], r["published_name"])
         else:
             k = (r["expense_revenue"], r["published_name"])
         if k in table and table[k] != r["code"]:
@@ -88,10 +105,50 @@ def programs_for(year):
     return out
 
 
-def key_of(level, r, programs):
-    if level == "service":
-        return (programs.get(r["program"], f"? {r['program']}"), r["service"])
+def services_for(year):
+    """{(program code, service): service code} for one year."""
+    return codes_for("service", year, False)[0]
+
+
+def key_of(level, r, programs, services=None):
+    if level in ("service", "activity"):
+        k = (programs.get(r["program"], f"? {r['program']}"), r["service"])
+        return k if level == "service" else (services.get(k, f"? {k}"), r["activity"])
     return (r["expense_revenue"], r[LEVELS[level][1]])
+
+
+@functools.cache
+def services_with_activities():
+    """The service codes with two or more named activities in any year of output/."""
+    out = set()
+    for y in YEARS:
+        programs, services, names = programs_for(y), services_for(y), defaultdict(set)
+        for r in read(ROOT / "output" / f"{y}.normalized-budget.csv"):
+            s, a = key_of("activity", r, programs, services)
+            if a != NO_ACTIVITY:
+                names[s].add(a)
+        out |= {s for s, n in names.items() if len(n) > 1}
+    return out
+
+
+def check_activity_file(approved_only):
+    """Problems in codes.activities.csv that don't depend on a year's rows."""
+    rows = [r for r in read(M / LEVELS["activity"][0]) if not approved_only or r["status"].startswith("approved")]
+    covered, codes, owner, problems = services_with_activities(), {r["code"] for r in rows}, defaultdict(set), []
+    for r in rows:
+        owner[r["code"]].add(r["service_code"])
+        if r["service_code"] not in covered:
+            problems.append(f"{r['code']}: {r['service_code']} doesn't have two or more named activities in any year")
+        if (r["code"] == NO_ACTIVITY_CODE) != (r["published_name"] == NO_ACTIVITY):
+            problems.append(f"{r['code']}: {NO_ACTIVITY_CODE} is for \"{NO_ACTIVITY}\" only")
+        for f in filter(None, r["from_code"].split(";")):
+            if f not in codes:
+                problems.append(f"{r['code']}: from_code {f} isn't in the file")
+    problems += [f"{c}: belongs to more than one service: {', '.join(sorted(s))}"
+                 for c, s in sorted(owner.items()) if len(s) > 1 and c != NO_ACTIVITY_CODE]
+    problems += [f"{s}: has two or more named activities, but no codes" for s in
+                 sorted(covered - {r["service_code"] for r in rows})]
+    return problems
 
 
 def check(level, year, source, approved_only):
@@ -99,16 +156,27 @@ def check(level, year, source, approved_only):
             else ROOT / "output" / f"{year}.normalized-budget.csv")
     rows = read(path)
     table, listed = codes_for(level, year, approved_only)
-    programs = programs_for(year) if level == "service" else None
+    programs = programs_for(year) if level in ("service", "activity") else None
+    services = services_for(year) if level == "activity" else None
+    others = []
+    if level == "activity":
+        covered, everything, rows, others = services_with_activities(), rows, [], []
+        for r in everything:
+            (rows if key_of(level, r, programs, services)[0] in covered else others).append(r)
 
     total_rows, total = len(rows), sum(Decimal(r["amount"] or 0) for r in rows)
     per_code = defaultdict(lambda: [0, Decimal(0)])
     missing = defaultdict(lambda: [0, Decimal(0)])
+    per_service = defaultdict(lambda: [0, Decimal(0), 0, Decimal(0)])  # rows and dollars, then those with a code
     used_keys = set()
     for r in rows:
-        k = key_of(level, r, programs)
+        k = key_of(level, r, programs, services)
         a = Decimal(r["amount"] or 0)
+        per_service[k[0]][0] += 1
+        per_service[k[0]][1] += a
         if k in table:
+            per_service[k[0]][2] += 1
+            per_service[k[0]][3] += a
             per_code[table[k]][0] += 1
             per_code[table[k]][1] += a
             used_keys.add(k)
@@ -126,6 +194,11 @@ def check(level, year, source, approved_only):
           f"uncoded {miss_rows:,} rows ${money(miss)}")
     for k, (n, a) in sorted(missing.items()):
         print(f"    NO CODE: {k} ({n} rows, ${money(a)})")
+    if level == "activity":
+        off = [s for s, (n, a, cn, ca) in sorted(per_service.items()) if (n, a) != (cn, ca)]
+        print(f"        {len(per_service)} services, {len(per_service) - len(off)} adding up"
+              f"{': not ' + ', '.join(off) if off else ''}; not checked: {len(others):,} rows "
+              f"${money(sum(Decimal(r['amount'] or 0) for r in others))} in services with fewer than two named activities")
     return ok, per_code, used_keys, listed
 
 
@@ -139,16 +212,17 @@ def jumps(level, years, approved_only, pct=25, floor=1000000):
     amt, parent_amt, parent_of = defaultdict(Decimal), defaultdict(Decimal), {}
     for y in years:
         table, _ = codes_for(level, y, approved_only)
-        programs = programs_for(y) if level == "service" else None
+        programs = programs_for(y) if level in ("service", "activity") else None
+        services = services_for(y) if level == "activity" else None
         for r in read(ROOT / "working" / f"{y}.operating-budget.csv"):
-            k = key_of(level, r, programs)
+            k = key_of(level, r, programs, services)
             if k not in table:
                 continue
             expense = r["expense_revenue"].lower().startswith("exp")
-            if level == "service" and not expense:
-                continue  # services: gross expenses only
+            if level in ("service", "activity") and not expense:
+                continue  # services and activities: gross expenses only
             a = Decimal(r["amount"] or 0) * (1 if expense else -1)  # revenues are negative in the files
-            parent = k[0] if level == "service" else r["expense_revenue"]
+            parent = k[0] if level in ("service", "activity") else r["expense_revenue"]
             amt[(table[k], y)] += a
             parent_amt[(parent, y)] += a
             parent_of[(table[k], y)] = parent
@@ -180,6 +254,10 @@ def main():
 
     print(f"level: {a.level}  ({LEVELS[a.level][0]}{', approved rows only' if a.approved_only else ''})")
     all_ok, grid = True, defaultdict(dict)
+    if a.level == "activity":
+        for problem in check_activity_file(a.approved_only):
+            print(f"    FAIL {problem}")
+            all_ok = False
     for y in a.years:
         used = set()
         for source in ("working", "output"):
@@ -192,6 +270,7 @@ def main():
         # a listed key may be in working/ only (2021 filler rows) or output/ only (labels added by journal entries)
         for c, k in sorted({(c, k) for c, k in listed if k not in used}):
             print(f"    listed for {y} but no rows in working/ or output/: {c} {k}")
+            all_ok &= a.level != "activity"
     if a.by_code:
         print("\nby code (output/): rows / $ millions")
         print("code    " + "".join(f"{y:>16}" for y in a.years))
@@ -204,7 +283,7 @@ def main():
         for c, y, x0, x1, ch, p, pch in jumps(a.level, a.years, a.approved_only):
             pc = "new" if pch is None else f"{pch:+.0f}%"
             print(f"  {c:6} {y - 1}-{y}  {x0 / 1000000:>9.1f} -> {x1 / 1000000:>9.1f} $M  {ch:+7.0f}%   ({p} {pc})")
-    print("\nall years ok" if all_ok else "\nFAILED: see the lines marked FAIL")
+    print("\nall years ok" if all_ok else "\nFAILED: see the lines marked FAIL, NO CODE or listed")
     sys.exit(0 if all_ok else 1)
 
 

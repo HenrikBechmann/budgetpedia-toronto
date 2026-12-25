@@ -68,6 +68,8 @@ depends_on: cbrief-057 (done, commit b78e899; not reviewed or deployed)
 
 **Done when:** the checks are in the Report with their numbers, and the work is committed. A fresh session then reviews cbrief-057 and cbrief-059 together, leaving out the box that this one removes. It's deployed when Henrik says, and then Henrik tries it on a phone.
 
+**The new words are approved** (Henrik, planner session, 2026-12-25: "yes, all approved, deploy 1.3.2 and start cbrief-058"): the four in the Report, and the breakdown notice that names the filter, from the Review. "The rest" gets a row, and the click fix is made, in cbrief-058. The sideways swipe stays as it is until Henrik has tried it.
+
 ## Report
 
 Run 2026-12-25 (Claude Opus 5.6), commit 6e1b014, version 1.3.2. All the checks pass, on a computer and in a simulated phone. **Not tried on a real phone, or in Safari.** Built, not deployed. The build takes "Last updated" from the front page, which still says December 24, so change that line and build again before deploying.

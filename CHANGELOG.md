@@ -15,6 +15,18 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 
 - New: `mappings/codes.activities.csv`. It gives each activity one code across the years, for the 75 services that have two or more named activities in any year, so that an activity can be followed when its name changes. It gives a reason for each match. The dashboard and the table of all eight years don't use these codes yet.
 
+**Dashboard and front page**
+
+- Dashboard 1.3.2: every trend chart now has a table of all the years below it, with a dot in each line's colour. On phones, the table scrolls sideways while the names stay in view, and tapping a line's name highlights the line. The popup over the chart is gone on phones.
+- Links to other sites open in a new tab.
+- When a link asks for something that the chosen filter leaves out, the notice now says so. It used to say that the selection wasn't in that year's budget.
+- More programs now say when their *Taxes and general revenue* matches the net budget in the City's budget book.
+- Printed trend tables no longer break words in the middle.
+
+**Corrections**
+
+- Dashboard: under the two measures added in 1.3.0, Transit Expansion in 2020 showed $705,439.85 coming in and going out. Its costs add up to 37 cents below zero, so there is nothing to show, and the page now says so. An offset larger than the cost it reduces had been counted as revenue. No other figure changed.
+
 ## 2026-12-24
 
 **Data files**

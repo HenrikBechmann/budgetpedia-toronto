@@ -1,6 +1,6 @@
 ---
 title: The year beside its figure, a breadcrumb that works at every level, whole programs in the Budgetpedia groupings, and a staffing list
-status: waiting (on cbrief-057 and cbrief-059, which change the same files)
+status: approved, starting 2026-12-25 after the deploy of 1.3.2
 written: 2026-12-25
 written_at: 16c0f2e
 depends_on: cbrief-057 and cbrief-059 (to be reviewed and deployed first)
@@ -19,7 +19,7 @@ depends_on: cbrief-057 and cbrief-059 (to be reviewed and deployed first)
 - **Budgetpedia groupings:** "yes, keep each program whole. Services should only show up in the City Service Groupings." Then, for the seven programs that change, with Environment, Climate and Forestry in Public commons for every year: "yes, approved, rewrite part 4 of cbrief-058". This replaces "Assign services, not whole programs" (Henrik, 2026-12-20) for these groupings. It also replaces the home-group rule for staff that Henrik approved earlier on 2026-12-25, which was never built.
 - **City groupings:** whole programs only, and at least half of the positions.
 
-Parts 8 and 9 are Henrik's own requests, later the same day. Exact words on the page are the planner's: list them all in the Report. The exception is the new note on the groupings in part 4, whose wording Henrik approved on 2026-12-25 ("yes, wording approved").
+Parts 8 and 9 are Henrik's own requests, later the same day. Parts 10 and 11 come from cbrief-059's Report and its review, and Henrik approved them on 2026-12-25 ("yes, all approved, deploy 1.3.2 and start cbrief-058"). Where the Checks say 1.3.1, compare with 1.3.2, the version that is live. Exact words on the page are the planner's: list them all in the Report. The exception is the new note on the groupings in part 4, whose wording Henrik approved on 2026-12-25 ("yes, wording approved").
 
 **Inputs:** in `web/dashboard/src/`: `Panel.tsx`, `Money.tsx`, `Staff.tsx` (each has its own copy of the year and the trail), `App.tsx` (`selectionName`, and the actions `trail`, `drill` and `pick`), `Outliner.tsx`, `model.ts` (`pathName`), `staffing.ts` (`staffCodes`, `wholePrograms`, `staffFor`), `Metrics.tsx`, `PhoneView.tsx`, `about.md` and `index.css`. In `mappings/`: `lens-groupings.csv`, `lens-grouping-levels.csv`, `lens-notes.csv`, `service-functions.budgetpedia.csv`, `service-functions.city.csv` and `codes.programs.csv`. Also `scripts/export_dashboard.py`, `ai-scripts/check_function_groupings.py` and `output/staffing.csv`.
 
@@ -180,6 +180,14 @@ Henrik: "I think the version designation on the dashboard could have the three p
 - **Everywhere the version shows,** because all of it comes from `web/dashboard/src/version.ts`: the header, the foot of the page, About, citations, downloads and saved charts. Correct the comments there and in `vite.config.ts`, which describe the short form.
 - The number in links (`v=1`) is the link format, not the version. Leave it.
 
+### 10. A row for "The rest" in staffing trends (approved, Henrik, 2026-12-25)
+
+A staffing chart in Trend draws a line called "The rest", but it has no row in the table below the chart or in the download. On a phone, its amounts show nowhere. Add the row to both, as dollar trends have for "Other", so that the rows account for every line in the chart. The amounts equal the ones in the popup on a computer.
+
+### 11. Clicking near a line in a trend chart (approved, Henrik, 2026-12-25)
+
+On a computer, clicking near a line to pick it is about 5 pixels off. Fix `nearestLine` in `Chart.tsx`, as cbrief-059's Report describes.
+
 **Version:** 1.4.0.
 
 **Checks**
@@ -197,6 +205,8 @@ Henrik: "I think the version designation on the dashboard could have the three p
 - **Nothing else moved:** outside the Budgetpedia groupings, the amounts, the two measures of all the money, trends, downloads, saved charts and PDFs are the same as in 1.3.1, except for the version number (part 9).
 - **Part 8:** all 12 moves show the right names, years and amounts for both programs, in One panel, Compare and Trend. None shows for a year or a group that the move doesn't affect, and none shows twice.
 - **Part 9:** "1.4.0 (beta)" in each of the places listed, and the header still fits on a phone.
+- **Part 10:** in every staffing trend that draws "The rest", its row, the download and the popup agree in every year. No trend without that line gains a row.
+- **Part 11:** clicks just above and just below a line pick the nearest line.
 - **Width:** 900 to 1,440 pixels, with the longest names, in One panel and Compare.
 - The type check and the build pass, with no console errors.
 
@@ -237,7 +247,7 @@ Operating positions. Corporate accounts have none:
 
 **Workboxes** has priority on this machine. Ask its planner, through ours, for a time before builds, dev servers or browsers.
 
-**Out of scope:** splitting a program's staff between services or groups; changing the City groupings, or any Budgetpedia group other than the seven programs' in part 4; a new rule for staffing in Trend; a chart of the staffing list; the front page; and deploying, which waits for Henrik.
+**Out of scope:** splitting a program's staff between services or groups; the sideways swipe at the end of a trend table on phones, which waits until Henrik has tried it; changing the City groupings, or any Budgetpedia group other than the seven programs' in part 4; a new rule for staffing in Trend; a chart of the staffing list; the front page; and deploying, which waits for Henrik.
 
 **Done when:** the checks are in the Report with their numbers, the work is committed, and Henrik can try it. A fresh session then reviews it, and it's deployed when Henrik says.
 

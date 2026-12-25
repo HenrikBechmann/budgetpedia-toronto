@@ -323,7 +323,8 @@ function nearestLine(view: View, e: MouseEvent, lines: Line[], gaps: boolean): s
   if (!svg) return null
   const box = svg.getBoundingClientRect()
   const [ox, oy] = view.origin()
-  const px = e.clientX - box.left - ox, py = e.clientY - box.top - oy
+  const pad = view.padding() as { left: number; top: number }  // the plot starts inside the chart's own margin
+  const px = e.clientX - box.left - pad.left - ox, py = e.clientY - box.top - pad.top - oy
   if (px < 0 || py < 0 || px > view.signal('width') || py > view.signal('height')) return null
   const xs = view.scale('x'), ys = view.scale('y')
   const half = xs.bandwidth ? xs.bandwidth() / 2 : 0

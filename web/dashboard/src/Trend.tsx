@@ -57,6 +57,7 @@ interface Foot {
   dash?: string          // the sentence on dashes, shown on screen but left out of the citation (038-4)
   head: string           // the first column's heading
   charted?: string[] | null  // with many rows, the rows charted beside Other; null otherwise
+  rest?: Series          // the rest added up, as a row of its own before the total (cbrief-058, part 10)
   other?: string         // the name of the rest added up, when it isn't Other (model.ts, OTHER_NAME)
   rows: Series[]
   total?: Series
@@ -180,13 +181,13 @@ function TrendFoot(f: Foot) {
   const csv = () => {
     const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
     // With many rows, a column says which ones are charted
-    const mark = (s: Series, row: boolean) => (f.charted ? [row && f.charted.includes(s.name) ? 'yes' : ''] : [])
+    const mark = (s: Series, row: boolean, rest: boolean) => (f.charted ? [rest || row && f.charted.includes(s.name) ? 'yes' : ''] : [])
     // Where any line is published under other names, a last column gives them
     const pub = f.rows.some(r => r.published?.length)
     const names = (s: Series) => (pub ? [q(publishedWords(s))] : [])
     // Shown as shares of each year's total: the rows are shares in the file too, and the total stays in dollars
     const val = (v: number, i: number, row: boolean) => (f.shares && row ? (f.total?.values[i] ? (v / f.total.values[i]!).toFixed(6) : '') : cents(v))
-    const line = (s: Series, row = true) => [q(s.name), ...s.values.map((v, i) => (v === null ? '' : val(v, i, row))), ...mark(s, row), ...names(s)].join(',')
+    const line = (s: Series, row = true, rest = false) => [q(s.name), ...s.values.map((v, i) => (v === null ? '' : val(v, i, row))), ...mark(s, row, rest), ...names(s)].join(',')
     // In the file a missing year is a blank cell, not a dash
     const blank = f.dash ? ` ${f.dash.replace('A dash means', 'A blank cell means')}` : ''
     const source = f.staffing ? `Source: Budgetpedia Toronto, ${f.c.staffing.file} (${f.c.staffing.produced_on}).` : 'Source: Budgetpedia Toronto, from City of Toronto budgets.'
@@ -194,6 +195,7 @@ function TrendFoot(f: Foot) {
       q(`# ${f.title}. ${f.sub}${blank}${chartedWords(f)} ${source}${f.groupings ? ` ${f.groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`),
       [q(f.head), ...f.c.years, ...(f.charted ? ['charted'] : []), ...(pub ? ['published names'] : [])].join(','),
       ...f.rows.map(r => line(r)),
+      ...(f.rest ? [line(f.rest, false, true)] : []),
       ...(f.total ? [line(f.total, false)] : []),
       ...(f.index ?? []).map(r => line(r)),
       ...(f.extra ?? []).map(x => q(`# ${x}`)),
@@ -291,6 +293,8 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
   const head = many ? cap(t.levelName) : ''
   const series = (l: StaffLine): Series => ({ name: l.name, values: vals(l) })
   const charted = many && t.rest ? t.charted.map(l => l.name) : null
+  // Where the chart draws "The rest", its figures are a row too, in the table and the download, as Other is for dollars
+  const rest = drawn && t.rest && lines.some(l => l.rest) ? { line: t.rest, name: `${t.rest.name}, the rows not charted` } : null
   return (
     <section className="panel">
       {!drawn && <div className="ptitle"><h2>{title}</h2><p className="sub">{sub}{dash && ` ${dash}`}</p></div>}
@@ -304,6 +308,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
         </p>
       )}
       <YearTable c={c} head={head} rows={many ? t.parts.map(l => row(l)) : []} foot={[
+        ...(rest ? [{ ...row(rest.line, rest.name), other: true }] : []),
         row(t.total, many ? 'Total' : name),
         ...(tags ? [{
           key: 'tags', name: 'Plus parking tag operations, which have no measure', other: true,
@@ -315,6 +320,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
       </StaffNotes>
       <TrendFoot c={c} groupings={groupings} fileName={`${fileName}-staffing-${m}`} onCite={onCite} staffing extra={extra}
         title={title} sub={sub} dash={dash} head={head} rows={many ? t.parts.map(series) : []} total={{ ...series(t.total), name: many ? 'Total' : name }}
+        rest={rest ? { ...series(rest.line), name: rest.name } : undefined}
         view={drawn ? view : undefined} charted={charted} other={t.rest?.name} />
     </section>
   )

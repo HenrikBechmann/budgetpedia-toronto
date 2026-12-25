@@ -1,6 +1,6 @@
 ---
 title: The year beside its figure, a breadcrumb that works at every level, and staffing that opens into groups and programs
-status: waiting (on cbrief-057, which changes the same files; and on Henrik's answer to part 4's rule)
+status: waiting (on cbrief-057, which changes the same files)
 written: 2026-12-25
 written_at: 16c0f2e
 depends_on: cbrief-057 (to be run and reviewed first)
@@ -14,7 +14,7 @@ depends_on: cbrief-057 (to be run and reviewed first)
 
 **Why:** Henrik's suggestions on 2026-12-25, from using version 1.3.0 on a computer.
 
-**Approval:** Henrik approved parts 1, 2, 3 and 5 in the planner session on 2026-12-25 ("yes, all approved, write cbrief-058"). In the same message Henrik asked for part 4, staffing for a group such as Support services. **Part 4's rule is Claude's proposal and still needs Henrik's OK.** The rest can be built without it. Exact words on the page are the planner's: list them all in the Report.
+**Approval:** Henrik approved parts 1, 2, 3 and 5 in the planner session on 2026-12-25 ("yes, all approved, write cbrief-058"). In the same message Henrik asked for part 4, staffing for a group such as Support services. Henrik approved part 4's rule later the same day ("yes, approved"), over splitting a program's positions by pay. Exact words on the page are the planner's: list them all in the Report.
 
 **Inputs:** in `web/dashboard/src/`: `Panel.tsx`, `Money.tsx`, `Staff.tsx` (each has its own copy of the year and the trail), `App.tsx` (`selectionName`, and the actions `trail`, `drill` and `pick`), `Outliner.tsx`, `model.ts` (`pathName`), `staffing.ts` (`staffCodes`, `wholePrograms`, `staffFor`), `Metrics.tsx`, `PhoneView.tsx`, `about.md` and `index.css`.
 
@@ -46,11 +46,11 @@ Today the whole selection is one button, so "Toronto Transit Commission - Conven
 - On a phone, a click in the trail stays with the results. It doesn't jump to the list.
 - Back and Forward undo and redo each click, and a copied link opens the same view.
 
-### 4. Staffing for a group that holds part of a program (the rule needs Henrik's OK)
+### 4. Staffing for a group that holds part of a program (approved, Henrik, 2026-12-25)
 
 **The problem.** By functions › Support services, in 2026, has no staffing. One program causes it. The Housing Secretariat (260.0 operating positions) has two services in Human services and three in Corporate management. The City counts staff by program, so the present rule (cbrief-043, item 8) refuses the whole group. The other ten programs in it with a measure are whole, and have 24,402.1 positions.
 
-**The proposed rule**
+**The rule**
 - A group shows the staffing of the programs that it holds whole. It leaves out each program that it holds only in part, and doesn't split it.
 - The page names each one left out beside the figures, with its positions. For example: "Left out: Housing Secretariat (260 positions). Part of it is in another group, and the City counts staff by program." The citation and the download say it too.
 - A group shows figures only if its whole programs have at least half of the positions, counting each program left out at its full number. Otherwise Staffing stays greyed out, with a reason that fits.

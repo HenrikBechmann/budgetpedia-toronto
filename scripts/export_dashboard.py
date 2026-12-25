@@ -35,6 +35,8 @@ Writes into web/dashboard/public/data/:
   from, pay and support, and the figures per position. The long notes are stored
   once, in a list. Nothing is added up here: the dashboard adds up groups.
   Checks, and stops on failure: every code in it has rows in that year.
+- support.json: the figures of the page "How the budget adds up to the property
+  tax" (cbrief-060). scripts/export_support.py works them out and checks them.
 
 The year files keep the City's labels as published. mappings/display-labels.csv
 says how the dashboard shows a few of them, such as names with a stray "z" or "x"
@@ -808,6 +810,8 @@ def main():
           f"groupings as of {as_of['date']}{'' if as_of['complete'] else ' (some files not committed: ' + ', '.join(f for f, d in as_of['files'].items() if not d[:1].isdigit()) + ')'}")
     print(f"common.json: {len(notes)} notes on years that can't be compared ({sum(n['kind'] == 'break' for n in notes)} breaks, "
           f"{sum(n['kind'] == 'period' for n in notes)} periods)" + (f"; waiting for Henrik: {'; '.join(waiting)}" if waiting else ""))
+    import export_support
+    export_support.write(OUT, MAPPINGS)
     for f in sorted(OUT.iterdir()):
         print(f"{f.name}: {f.stat().st_size/1e6:.2f} MB")
 

@@ -1,6 +1,6 @@
 ---
 title: "How the budget adds up to the property tax": a one-page view in the dashboard, for one year or two
-status: approved (Henrik, 2026-12-25); waiting on cbrief-058's review and deploy
+status: running (2026-12-25; approved by Henrik 2026-12-25)
 written: 2026-12-25
 written_at: 4d71f8d
 depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058

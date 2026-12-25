@@ -14,9 +14,16 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 **Data files**
 
 - New: `mappings/codes.activities.csv`. It gives each activity one code across the years, for the 75 services that have two or more named activities in any year, so that an activity can be followed when its name changes. It gives a reason for each match. The dashboard and the table of all eight years don't use these codes yet.
+- New: `mappings/program-functions.budgetpedia.csv`. It places each program, whole, in one of the Budgetpedia groups, the same one in every year, with a reason. It replaces `service-functions.budgetpedia.csv`, which placed services one by one. The old file stays, with every row marked as replaced.
+- `mappings/trend-notes.csv` has a new note, for 27 in all: the ferries in 2026. The notes in `output/2019-2026.normalized-budget.zip` have it too. No figure in the zip changed.
 
 **Dashboard and front page**
 
+- Dashboard 1.4.0: **some group totals changed** in the Budgetpedia groupings, under *By functions*. Each program is now whole, in one group, where its services used to be split among groups. Seven programs are affected: Housing Secretariat; Facilities, Real Estate, Environment and Energy; Economic Development and Culture; Environment, Climate and Forestry; Fleet Services; Policy, Planning, Finance and Administration; and Social Development. Five of the eleven groups have new totals. For example, Support services in 2021 was $5,530.4M and is now $5,572.8M. An older link to one of these groups opens with the new figure. The City's totals, and the figures of each program, didn't change. Services now show only in the City service groupings.
+- Staffing figures now show for every Budgetpedia group that has staff, with a list of its programs. A group in the City service groupings has them where its whole programs hold at least half of the positions, and the programs left out are named.
+- A note says when a service moved from one program to another.
+- The path above the figures is now made of links, and the year is beside its figure.
+- Staffing trends have a row for *The rest*, clicks near a line in a trend chart pick the nearest line, the full version number shows, and the dashboard fits windows down to 950 pixels wide.
 - Dashboard 1.3.2: every trend chart now has a table of all the years below it, with a dot in each line's colour. On phones, the table scrolls sideways while the names stay in view, and tapping a line's name highlights the line. The popup over the chart is gone on phones.
 - Links to other sites open in a new tab.
 - When a link asks for something that the chosen filter leaves out, the notice now says so. It used to say that the selection wasn't in that year's budget.

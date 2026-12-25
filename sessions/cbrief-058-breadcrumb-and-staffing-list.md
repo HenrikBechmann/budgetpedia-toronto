@@ -451,4 +451,56 @@ After:
 
 ## Review
 
-_(added by a fresh session)_
+Reviewed 2026-12-25 (Claude Opus 5.6), in a fresh session, in two halves: the data, mappings and code without a browser, on 54f4efa; then the dashboard in a browser, on 89df575 and the build made from it, beside 1.3.2 (f2996e5). **It passes, and nothing has to change in the code or the data before the deploy.**
+
+| Test | Result |
+|---|---|
+| No wrong figure | Pass |
+| Nothing broken | Pass, with one small fault (S1) |
+| No wording that Henrik hasn't approved | Pass for everything on the page. Two column names in a download aren't in the approved list (W1) |
+
+### To settle before or at the deploy
+
+- **W1. Two column names to approve.** The staffing list's "Download the table" file has the columns "Share of positions" and "Estimated count". I can't find either in the brief, the Report's lists or the agenda. The other columns use approved names. A third text, "positions in parking tag operations" inside a "Left out" sentence, is in the code, but no selection I found reaches it.
+- **The front page's date.** `web/public/index.html` still says "Last updated December 25, 2026." without "(2)", and the dashboard's build takes its date from there. So the deploy needs that line changed, committed, and a new build. That build won't be the exact files I looked at: only the date line, the update number and the commit should differ.
+- **For the changelog.** Links to a Budgetpedia group whose total changed open with the new figure and no notice, as designed (Support services in 2021: $5,530.4M in 1.3.2, $5,572.8M now). The changelog should say so. Its line 74 also names the mapping file that this brief replaced.
+
+### Findings, none of which holds up the deploy
+
+- **S1 (small, new in 1.4.0). A paragraph shows twice.** Open `?v=1&left=organization&select=Corporate+accounts&figures=staffing`. The explanation of the parking tag positions shows once by itself and once after "Non-Program Expenditures:". 1.3.2 showed it once. The Break down buttons can also be clicked there, though there is no list for them to change. The figures are right.
+- **S2 (small, the same in 1.3.2). A notice says more than it should.** Open `?v=1&select=Toronto+Water&right=inputs&drill=line:Direct+service+costs|category:Nonsense`. The notice says that the view is shown without a breakdown, though it keeps "Direct service costs", the part it could follow.
+- **S3 (a remark on approved words).** At a program, By functions says "Services aren't shown in these groupings. Break it down By program to see them." It doesn't mention that the City service groupings, in the menu beside it, do show them. And a program with a single service opens By program into its kinds of cost, not into services.
+- **S4 (a remark on the approved rule).** Streets, Parking & Transportation has no staffing figures in 2026 because of one FIFA item of −$2.5M, against $2,807.7M in all. The rule is applied correctly.
+
+The three findings of the first half are fixed: the notes no longer say that staff moved with a service, and the reasons for P02, P19 and P12 are now supported. The text in the code and the mapping file is the text that Henrik approved.
+
+### What was checked
+
+**Figures and mappings**
+- `program-functions.budgetpedia.csv` has 61 programs, each once, in one group, all approved. I tested every reason against `output/` and the old mapping, and each is true. The nine that say "All its services with money" do have rows of $0 elsewhere, and no money there.
+- Expenses, revenues and transfers by the 11 groups add up to the City's totals to the cent in all 8 years, and positions do too (52,224.1 in 2019 to 61,224.2 in 2026). Only the brief's seven programs change group, plus $0.04 of P19 and rows of $0.
+- 1,812 staffing lists (546 of them with a filter) add up to the figures above them. In the staffing trend, the lines and "The rest" add up to the total, and the row, the popup and the download agree.
+- In the City groupings, the count of categories by whether staffing shows is 75 whole, 20 at least half, 138 under half and 8 with none. That agrees with the Report. The planner's 21 and 137 don't, and I couldn't explain them.
+- **A correction to my first half.** I said that City Government in 2023 passes narrowly, 2,974.7 positions against 2,973.4. That came from my own script, which counted rows of $0. By the rule in the code it is 3,915.6 against 2,032.5, and the page shows that.
+- The 12 moved services and the ferries note have the right amounts, names and years, and none is missing. Each shows once, only in the year of the move or between its two years, on the page and in the downloads and citations. More than three are folded.
+- The yearly data files are the same, byte for byte, as in 1.3.2.
+
+**Beside 1.3.2**
+- 591 views in both versions (One panel, Compare, Trend, staffing and staffing trend, with filters, 2026 dollars, per 100,000 and charts): every difference is one that the brief asks for. No errors.
+- 100 old links made by clicking in 1.3.2 all open, with a notice wherever one is due. About 3,000 old addresses lead to the right program.
+
+**By functions at a program (c671fd3).** It is offered or greyed out as in 1.3.2 for all selections down to four levels in 2019, 2022 and 2026. In the browser, 130 selections in One panel (with and without filters), 60 views in Compare and 160 in staffing showed no option that leads to nothing, and none greyed out by mistake, except S1. By inputs is greyed out in staffing, and comes back with Amounts.
+
+**Breadcrumb and year.** In 97 views, all 375 links went to the right level with the right figures, as did Back after each. The outline shows only on the panel clicked, and not for people who turn motion off. The keyboard works through the links, the year and the rows.
+
+**Layout.** Nothing is cut off or overlaps at 950, 1,000, 1,180 and 1,440 pixels, or at 390 and 320 on a simulated phone. Wide tables scroll in their own box. A click 4 pixels from a trend line now picks the right line in a case where 1.3.2 picked its neighbour.
+
+**Version.** "1.4.0 (beta)" is in the header, the foot, About, the citations, the downloads, and Settings on a phone.
+
+### Not checked
+
+- A real phone, Safari, Firefox, and a real screen reader.
+- The live site, and the final build with "(2)".
+- `sessions/pbrief-020` and the queue and agenda lines, which are the planner's.
+
+One slip of mine: for about two minutes from 16:35, two of my own browsers without windows ran at the same time, against the machine rules. It didn't affect the results. Nothing outside this section was changed.

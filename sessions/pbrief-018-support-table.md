@@ -104,7 +104,7 @@ So the groups need $536.7M more, the corporate accounts provide $344.3M more, an
 
 1. **Negative figures, or words?** *Recommended:* B, words. Use "Needs" and "Provides" as the two sections, and split the middle column in two, "Set aside for reserves and capital" and "Drawn from reserves", so that nothing is negative. Negative numbers were "a little hard to read" in the dashboard.
 2. **What is it called?** *Recommended:* "How the budget adds up to the property tax". Leave out "cash flow", because these are approved budgets.
-3. **Which groups are the rows?** *Recommended:* the City's organizational groups, as in Henrik's table, each opening into its programs. The functions groupings hold parts of programs, and transfers aren't reliable below the program (pbrief-017).
+3. **Which groups are the rows?** *Recommended:* the City's organizational groups, as in Henrik's table, each opening into its programs. The Budgetpedia function groups will also hold whole programs once cbrief-058 is built, so they could be a second choice later. The City service groupings can't be used, because they hold parts of programs, and transfers aren't reliable below the program (pbrief-017).
 4. **Where do the rate-supported programs go?** *Recommended:* in a section of their own, "Pays its own way", because what they leave for others is zero. Henrik's table has them with the providers.
 5. **How much of the corporate accounts is shown?** *Recommended:* one row that opens into its main parts, such as the land transfer tax, other revenue, debt charges, and money set aside for capital. It moves the most from year to year, and a reader will ask why.
 6. **Two years: whose groups?** *Recommended:* the later year's, for both years, with a note that says so.

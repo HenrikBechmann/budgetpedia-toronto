@@ -26,7 +26,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - then ("yes, approve the About sentence and the eight reasons"): About says "When a service moves from one program to another, the two programs' counts can't be compared across the change; the notes say where", and the reasons for P04, P10, P27, P29, P31, P34, P39 and P49 say "All its services with money".
 - then ("yes, approve "staffing figures" in the three sentences"): those three sentences say "staffing figures" in place of "counts", because a move changes the averages too.
 
-**The review of cbrief-058** runs in two halves, in one fresh Opus agent. The first, on 54f4efa and without a browser, found no wrong figure. The second, in a browser, starts when the coder's last commit is in.
+**The review of cbrief-058** runs in two halves, in one fresh Opus agent. The first, on 54f4efa and without a browser, found no wrong figure. The second, in a browser, started at about 16:15 on 89df575, the coder's last commit. It also covers c671fd3, a late fix that keeps By functions available at a program.
 
 The front page says "December 25, 2026 (2)." when 1.4.0 is deployed today. Henrik is away from about 17:00 to 21:00 or 22:00.
 

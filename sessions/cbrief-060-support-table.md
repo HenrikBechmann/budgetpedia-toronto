@@ -1,8 +1,8 @@
 ---
 title: "How the budget adds up to the property tax": a one-page view in the dashboard, for one year or two
-status: draft, not ready to run (Henrik is still changing the design in pbrief-018's session, 2026-12-25). Then waiting on Henrik's OK for the rules in part 1, and on cbrief-058's review and deploy
+status: approved (Henrik, 2026-12-25); waiting on cbrief-058's review and deploy
 written: 2026-12-25
-written_at: 612a287
+written_at: 4d71f8d
 depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
 ---
 
@@ -14,9 +14,7 @@ depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
 
 **The design is [pbrief-018](pbrief-018-support-table.md)'s,** in its Report and Approval. This brief says how to build it, and doesn't repeat it. The mock-up, [notes/2026-12-25-support-table-mockup.html](../notes/2026-12-25-support-table-mockup.html), version B, shows the layout and has the full wording of the notes. Version A isn't built.
 
-**The design may still change** (2026-12-25): Henrik is still working on it in pbrief-018's session. Check this brief against the final design before it runs.
-
-**Approval:** Henrik approved all eight recommendations and the wording on 2026-12-25 ("yes to all eight recommendations and the wording"). Still to be approved, and recorded here before any code: the rules that sort the corporate accounts' rows into 12 parts. Words that aren't in the design, such as the tab's name, are the planner's: list them in the Report.
+**Approval,** in pbrief-018's session, 2026-12-25: "yes to all eight recommendations and the wording", then "yes, the design is final and I approve the rules". The rules are the ones that sort the corporate accounts' rows into 12 parts, in pbrief-018's Report under "The rule for each figure". Words that aren't in the design, such as the tab's name, are the planner's: list them in the Report.
 
 **Inputs:** `output/{year}.normalized-budget.csv`; `mappings/program-organization.csv`, `program-filters.csv` and `codes.programs.csv`; the price and population tables that the dashboard uses; `scripts/export_dashboard.py`; and in `web/dashboard/src/`: `App.tsx`, `url.ts`, `data.ts`, `model.ts`, `Dialogs.tsx`, `PhoneView.tsx`, `about.md` and `index.css`. Also `web/public/index.html`.
 
@@ -24,7 +22,10 @@ depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
 
 ### 1. The mappings, so that nothing is fixed in code
 
-- **`support-parts.csv`:** the rules for the corporate accounts' 12 parts, from the table in pbrief-018's Report: the part, its order, its side (in or out), its column (costs or revenue, set aside, drawn), what it matches, the years, the reason, the source and the status.
+- **`support-parts.csv`:** the approved rules for the corporate accounts' 12 parts, from "The rule for each figure" in pbrief-018's Report: the part, its order, its side (in or out), what it counts as (costs, revenue, set aside, drawn), what it matches (`adj_type`, `adj_category`, `group`, `flag`, and program codes to include or leave out), the reason, the source and the status. No rule depends on the year.
+- **Name every label, so that a new one stops the build.** The approved rules have two that take "every other" row. Write out what they match today, in all eight years:
+  - *Other costs:* the expense groups "Internal charges", "Offsets", "Direct service costs", "Outsourcing" and "Grants and transfers", and the one P30 row in "User fees and licences".
+  - *Set aside,* outside the corporate accounts: "Contributions to reserves", "To capital", "Debt principal" (2022 only), and "Parking Authority dividend" in P51. *Drawn:* "Contributions from reserves", and "Parking Authority earlier earnings" in P51 (2021 only).
 - **`support-successors.csv`:** for a program found only in earlier years, the program whose group it takes. One row now: `P13` takes the group of `P12`.
 - **`support-notes.csv`:** the six dated notes in the mock-up, with their kind (break or period), years, source and status. Social housing also needs its condition: only when the earlier year is 2021 or before and the later one is 2024 or after. The notes that always show, or show for one year, two years or a choice of dollars, can stay in the page's code, with their amounts worked out from the data.
 - **Groups come from `program-organization.csv`:** the area, or "Agencies" for every agency. The rate-supported programs come from `program-filters.csv`, and the corporate accounts from the group of that name. So a change in those files changes this page too.
@@ -33,10 +34,11 @@ depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
 
 - `scripts/export_support.py` works out each program's three figures for each year (costs beyond its own revenue, set aside, drawn from reserves), the 12 parts, the property tax, and the special levies. It writes one small file for the dashboard, which `export_dashboard.py` includes, so that the page doesn't have to load eight yearly files.
 - It stops, and writes nothing, if any of these fails, in any year:
-  - every row of the year is used once
+  - every row of the year is used once, and every row of the corporate accounts, apart from the property tax, fits exactly one part
   - the groups, the corporate accounts, the rate-supported programs and the property tax add up to zero, within a dollar
   - the 12 parts add up to the corporate accounts' three figures
   - every program has a group, or a successor with one, in every later year
+- **The property tax** is every row in the group "Property tax and special levies", taken out before anything else. **The special levies' amount,** for the note, is the P32 contribution to reserves, not a tax row.
 - Keep each figure to the cent, and round only on the page.
 
 ### 3. The page
@@ -60,6 +62,7 @@ depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
 **Checks**
 
 - **Every figure** for every program, group and part, in all eight years, against `output/` with a separate script, and against the mock-up. Explain any difference.
+- **The corporate accounts** against pbrief-018's eight-year table: provides 9.2, 80.0, 1,230.0, 1,035.1, 739.8, 307.6, 292.6 and 636.9 ($ millions). The planner got the same from the approved rules with a separate script.
 - **All 28 pairs of years,** in all three kinds of dollars: every pair adds up to both years' property tax, and every change is the later figure less the earlier one.
 - **The remainder** for each program is the same as the dashboard's "Taxes and general revenue" under "Where all the money comes from".
 - **The checks in part 2 fail when they should:** try each with a broken copy of a mapping, outside the repository.

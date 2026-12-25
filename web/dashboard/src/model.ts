@@ -238,6 +238,9 @@ export function copiesNext(d: YearData, s: Selected, lens: Lens, i: number): boo
 /** Whether a level is the program's: its published name, or the one a restated lens gives it. */
 export const isProgram = (col: Col) => col === 'program' || col.startsWith('program@')
 
+/** Whether a level is the program's or one above it, such as an agency or a group, in any lens. */
+const atOrAboveProgram = (col: Col) => Object.values(LEVELS).some(ls => { const i = ls.indexOf(col); return i >= 0 && i <= ls.findIndex(isProgram) })
+
 /** At a program under the Budgetpedia groupings of By functions, which hold whole programs. */
 export const NO_SERVICES = "Services aren't shown in these groupings. Break it down By program to see them."
 
@@ -272,9 +275,10 @@ export function breakdown(d: YearData, leftLens: Lens, path: string[], m: RowMea
     if (distinct(d, rows, levels[i]) > 1 && !copiesNext(d, rows, rightLens, i)) return { level: levels[i], groups: groupBy(d, rows, levels[i]), total, rows }
   }
   const last = levels[Math.min(Math.max(start, 0), levels.length - 1)]
-  // At a program, under groupings that hold whole programs (cbrief-058)
-  const at = drill.length ? drill[drill.length - 1].col : LEVELS[leftLens][path.length - 1]
-  if (LENS_INFO[rightLens]?.def.grouping && LENS_INFO[rightLens].def.key_level === 'program' && at && isProgram(at) && distinct(d, rows, 'program_code') === 1) {
+  // At a program, or a level above it that holds only one, under groupings that hold whole programs (cbrief-058)
+  const cols = [...path.map((_, i) => LEVELS[leftLens][i]), ...drill.map(s => s.col)], at = cols[cols.length - 1]
+  if (LENS_INFO[rightLens]?.def.grouping && LENS_INFO[rightLens].def.key_level === 'program' && at && atOrAboveProgram(at) &&
+    !cols.some(c => /^(service|activity)/.test(c)) && distinct(d, rows, 'program_code') === 1) {
     return { level: null, groups: [], total, rows, reason: NO_SERVICES }
   }
   const reason = start >= levels.length

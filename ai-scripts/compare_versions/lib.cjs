@@ -1,5 +1,6 @@
 // A headless browser for serve.py's two builds. Playwright comes from the folder you run in, not from the project:
-//   mkdir scratch && cd scratch && npm install playwright && npx playwright install chromium
+//   mkdir scratch && cd scratch && npm install playwright@1.63.0 && npx playwright install chromium
+// 1.63.0 uses the Chromium 1243 that is in this Mac's cache.
 // open() gives a page with its console errors in p.errs. go() changes the address and waits until the page settles.
 // Requests to anywhere but this computer are blocked.
 const {chromium,devices}=require('module').createRequire(process.cwd()+'/')('playwright');

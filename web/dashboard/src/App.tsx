@@ -263,8 +263,13 @@ export default function App() {
     }
     const m = measureOf(side)
     const bd = breakdown(d, L, side.path, m, s.rlens, side.drill)
-    // Each other lens is offered only if it has something to split here
-    const others = Object.fromEntries(LENSES.filter(l => l.base !== baseOf(s.rlens)).map(l => [l.id, breakdown(d, L, side.path, m, l.id, side.drill)]))
+    // Each other lens is offered only if it has something to split here, in any of its groupings: at a program, only the
+    // City service groupings do, and they are reached through By functions (cbrief-058)
+    const others = Object.fromEntries(LENSES.filter(l => l.base !== baseOf(s.rlens)).map(l => {
+      const splits = (id: Lens) => breakdown(d, L, side.path, m, id, side.drill)
+      const own = splits(l.id)
+      return [l.id, { reason: own.reason, some: own.level !== null || groupingsOf(l.id).some(g => g.id !== l.id && splits(g.id).level !== null) }]
+    }))
     // The two measures of all the money: the selection's programs, or why it can't show them
     const fsel = flow ? flowSelection(d, L, side.path, side.drill) : null
     const whole = !side.path.length && !side.drill.length && !s.filter
@@ -344,10 +349,10 @@ export default function App() {
   const staffOff: [Lens, string][] = !slist || deepest ? [] : LENSES.filter(l => l.base !== baseOf(right)).flatMap((l): [Lens, string][] => {
     if (isTypeLens(l.id)) return [[l.id, STAFF_BY_INPUTS]]
     const x = listBy(l.id)
-    return x.level ? [] : [[l.id, x.why]]
+    return x.level || groupingsOf(l.id).some(g => listBy(g.id).level) ? [] : [[l.id, x.why]]
   })
   const offLenses = slist ? staffOff.map(([id]) => id)
-    : LENSES.filter(l => l.base !== baseOf(s.rlens) && figs.length > 0 && figs.every(x => x.others[l.id]?.level === null)).map(l => l.id)
+    : LENSES.filter(l => l.base !== baseOf(s.rlens) && figs.length > 0 && figs.every(x => x.others[l.id]?.some === false)).map(l => l.id)
   const offReasons = slist ? Object.fromEntries(staffOff) : Object.fromEntries(offLenses.map(id => [id, figs.find(x => x.others[id])?.others[id].reason ?? '']))
 
   const selectionName = (side: Side) => pathName(L, side.path, fname)

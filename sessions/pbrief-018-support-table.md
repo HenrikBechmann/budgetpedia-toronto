@@ -1,6 +1,6 @@
 ---
 title: A one-page support table for the whole City, from each group's budget down to the property tax
-status: done (approved by Henrik, 2026-12-25); the coding brief isn't written yet
+status: done (approved by Henrik, 2026-12-25); the coding brief is cbrief-060
 written: 2026-12-25
 depends_on: none (it doesn't touch the dashboard's files, so it can run beside cbrief-057 or cbrief-058)
 ---
@@ -134,6 +134,8 @@ So the groups need $536.7M more, the corporate accounts provide $344.3M more, an
 
 **Wording:** as in the mock-up and the Report, including the dated notes.
 
+**Design final, and the rules for the corporate accounts' 12 parts approved, by Henrik, 2026-12-25:** "yes, the design is final and I approve the rules". The rules are in the Report, under "The rule for each figure". Henrik was shown the five that took judgement: the solid waste rebate as a cost, the special levies, other capital, the Parking Authority dividend, and "Other costs" as a net figure.
+
 ## Report
 
 _(run and approved by Henrik 2026-12-25)_
@@ -180,6 +182,63 @@ _(run and approved by Henrik 2026-12-25)_
 - The groups' costs beyond their own revenue rise by 858.2, but they also draw 329.8 more from reserves. Their need rises by only 536.7.
 - In Community and Emergency Services, costs rise by 282.3 and draws by 241.7, so the need rises by 49.2.
 - The corporate accounts provide 344.3 more. Little of that is new revenue: they draw 94.2 more from reserves, and the land transfer tax falls by 136.2. Mostly they pay out less: other costs fall by 173.0, money for other capital by 124.1 and money for reserves by 86.7. This brief didn't trace why.
+
+### The rule for each figure
+
+_(added 2026-12-25 for the coding brief, and approved by Henrik the same day)_
+
+**Sections,** the same codes in all eight years:
+
+| Section | Program codes | Where the code list comes from |
+|---|---|---|
+| Corporate accounts | P06, P30, P31, P32 | group "Corporate accounts" in `mappings/program-organization.csv` |
+| Pays its own way | P44, P51, P58 | "rate-supported" in `mappings/program-filters.csv` |
+| Needs | every other program | its area in `program-organization.csv`, or "Agencies" |
+
+**Property tax and special levies:** every row whose `group` is "Property tax and special levies". They are all revenue rows in P30, P31 and P32, five a year. Take them out before anything else, so that no section includes them. The write-off rows, one each in P30 and P31, are positive and reduce the total. **The amount of the special levies,** for the note, is the P32 row described below, not a tax row.
+
+**The three middle figures,** in every section, from the rows that are left:
+
+1. **Costs beyond its own revenue** (or, with the sign turned, revenue beyond its costs): `adj_type` "expense" and "revenue".
+2. **Drawn from reserves:** `adj_type` "transfer" with `adj_category` "Contributions from reserves". Also "Parking Authority earlier earnings" (P51, 2021 only), and in the corporate accounts "Parking Authority dividend".
+3. **Set aside:** every other "transfer" row. In P51 this includes the dividend that it pays.
+
+**The corporate accounts' 12 parts.** Every row falls in exactly one. No rule depends on the year. The figure is the sum of `amount`, with the sign turned for the parts that come in.
+
+| Part | Side | Counts as | `adj_type` | Rows |
+|---|---|---|---|---|
+| Land transfer tax | in | revenue | revenue | `group` "Land transfer tax" |
+| COVID-19 support the City expected | in | revenue | revenue | `group` "Expected COVID-19 support" (found in 2021 to 2023) |
+| Money from the federal and provincial governments | in | revenue | revenue | `group` "Federal support" or "Provincial support" |
+| Other revenue, such as investment income, fines and the hotel tax | in | revenue | revenue | `group` "All other revenue", or "User fees and licences" except in P30 |
+| Drawn from reserves | in | drawn | transfer | `adj_category` "Contributions from reserves" |
+| Parking Authority dividend | in | drawn | transfer | `adj_category` "Parking Authority dividend" |
+| Interest on debt | out | costs | expense | `group` "Debt interest" |
+| Debt repayment | out | set aside | transfer | `adj_category` "Debt principal" |
+| Special levies, set aside for transit and housing projects | out | set aside | transfer | P32, `adj_category` "Contributions to reserves" |
+| Set aside for other capital | out | set aside | transfer | `adj_category` "To capital"; or, outside P32, "Contributions to reserves" with `flag` "capital from current" |
+| Set aside for reserves | out | set aside | transfer | outside P32, `adj_category` "Contributions to reserves" without that flag |
+| Other costs, such as the solid waste rebate and insurance | out | costs | expense, revenue | every other expense row, and the one P30 row in `group` "User fees and licences" |
+
+**Things to watch:**
+
+- **The solid waste rebate** is that one P30 row ("Waste Collect Rebate", $75.4M in 2026). It's a positive amount among the revenues, so it's shown as a cost.
+- **"Other costs" is a net figure.** It includes offsets and internal charges, some of them negative, such as −$60.0M in P06 in 2026.
+- **"Other revenue" in 2025** is net of one positive row in P31, $34.0M, whose purpose the file doesn't show.
+- **Stop on a new label.** If a row fits none of the parts, or more than one, the build should fail and not put it in "other".
+
+**How this was checked.** A second script, written from the rules above and not from the mock-up's code, ran on all eight years. Every corporate row fell in exactly one part. The parts add up exactly to the three figures, and each part is within $0.50 of the mock-up's, which holds whole dollars. In $ millions:
+
+| Year | Revenue beyond its costs | − Set aside | + Drawn, and dividend | = Provides |
+|---|---|---|---|---|
+| 2019 | 707.2 | 944.6 | 246.6 | 9.2 |
+| 2020 | 822.4 | 1,008.0 | 265.6 | 80.0 |
+| 2021 | 2,157.4 | 1,135.8 | 208.4 | 1,230.0 |
+| 2022 | 2,052.4 | 1,243.8 | 226.6 | 1,035.1 |
+| 2023 | 1,876.5 | 1,425.8 | 289.1 | 739.8 |
+| 2024 | 1,015.8 | 1,433.2 | 725.0 | 307.6 |
+| 2025 | 1,041.6 | 1,635.9 | 887.0 | 292.6 |
+| 2026 | 1,120.5 | 1,497.9 | 1,014.3 | 636.9 |
 
 ### Wording
 

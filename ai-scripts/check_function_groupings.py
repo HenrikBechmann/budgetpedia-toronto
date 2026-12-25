@@ -2,13 +2,15 @@
 
 Every row of output/{year}.normalized-budget.csv must get one service code (mappings/codes.services.csv,
 through the program codes) and one place in each grouping listed in mappings/lens-groupings.csv.
+A grouping places either services or programs: the `key` column of lens-groupings.csv says which code its
+lookup file is keyed by, service_code or program_code.
 The totals of each grouping's top level must add up to the statement's (output/{year}.statement.csv),
 in rows and dollars. It prints, for each top-level group and its groups below: rows, revenues, gross
 expenses, internal charges (inside the expenses, shown on their own because they count some costs twice),
 operating net and internal transfers.
 
 A placement row covers the years in its `years` column, so any year from 2019 to 2026 can be checked.
-A service code that has no place in a grouping, and only $0 rows in that year (a placeholder), is skipped:
+A code that has no place in a grouping, and only $0 rows in that year (a placeholder), is skipped:
 its rows are counted in the check against the statement but shown in no group, and the number skipped is
 printed. A code without a place that has money in that year fails the check.
 
@@ -69,7 +71,7 @@ def main(year, approved_only=False):
     for r in rows:
         k = (program.get(r["program"]), r["service"])
         if k in service:
-            coded.append((service[k], r))
+            coded.append(({"service_code": service[k], "program_code": k[0]}, r))
         else:
             missing[(r["program"], r["service"])] += 1
     print(f"{year}: {len(rows)} rows, {len(service)} service codes, {len(coded)} rows coded"
@@ -77,7 +79,7 @@ def main(year, approved_only=False):
     if missing:
         for k, n in sorted(missing.items()):
             print(f"  NO CODE: {k} ({n} rows)")
-    unused = set(service.values()) - {c for c, _ in coded}
+    unused = set(service.values()) - {c["service_code"] for c, _ in coded}
     if unused:
         print(f"  codes with no rows in {year}: {sorted(unused)}")
 
@@ -95,21 +97,24 @@ def main(year, approved_only=False):
                          if r["lens"] == g["lens"] and r["grouping"] == g["grouping"] and r["lookup_column"]),
                         key=lambda r: int(r["position"]))
         cols = [r["lookup_column"] for r in levels]
+        key = g["key"]  # what this grouping places: services or programs
+        what = {"service_code": "services", "program_code": "programs"}[key]
+        codes = set(service.values()) if key == "service_code" else {c[key] for c, _ in coded}
         place = {}
         for i, r in enumerate(read(M / g["lookup_file"]), start=2):
             if year in span(r["years"]) and ok_status(r):
-                if r[g["key"]] in place:
-                    sys.exit(f"{g['lookup_file']} line {i}: {r[g['key']]} is placed twice in {year}")
-                place[r[g["key"]]] = tuple(r[c] for c in cols)
-        unplaced = set(service.values()) - set(place)
+                if r[key] in place:
+                    sys.exit(f"{g['lookup_file']} line {i}: {r[key]} is placed twice in {year}")
+                place[r[key]] = tuple(r[c] for c in cols)
+        unplaced = codes - set(place)
         # a code with no place and only $0 rows this year is a placeholder: skipped, not a failure
-        has_money = {code for code, r in coded if Decimal(r["amount"]) != 0}
+        has_money = {c[key] for c, r in coded if Decimal(r["amount"]) != 0}
         skipped = sorted(unplaced - has_money)
         unplaced = sorted(unplaced & has_money)
-        extra = sorted(set(place) - set(service.values()))
-        print(f"\n== {g['lens']} / {g['grouping']} ({g['label']}): {len(place)} services placed")
+        extra = sorted(set(place) - codes)
+        print(f"\n== {g['lens']} / {g['grouping']} ({g['label']}): {len(place)} {what} placed")
         if skipped:
-            n = sum(1 for code, _ in coded if code in skipped)
+            n = sum(1 for c, _ in coded if c[key] in skipped)
             print(f"  skipped {len(skipped)} codes with no place and $0 only in {year} ({n} rows): {skipped}")
         if unplaced:
             failed = True
@@ -120,7 +125,8 @@ def main(year, approved_only=False):
 
         agg = defaultdict(lambda: defaultdict(Decimal))
         skip = defaultdict(Decimal)  # the skipped placeholders' rows, for the check only
-        for code, r in coded:
+        for c, r in coded:
+            code = c[key]
             p = place.get(code)
             if p is None and code not in skipped:
                 continue

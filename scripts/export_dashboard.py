@@ -13,6 +13,14 @@ Writes into web/dashboard/public/data/:
   compared, from mappings/trend-notes.csv. Each note is a lasting break between
   two years in a row, or a period of years; the file says which, so changing it
   changes no code. Notes still waiting for Henrik are written too, and listed.
+- common.json also gets "moves", from mappings/program-scope-changes.csv
+  (cbrief-058): each service that moved to another program, with the names that
+  the service and the two programs had in the year before the move and in the
+  year of it, and the service's expenses in each, added up from output/, with
+  what stayed in the old program where only part of it moved. Checks, and stops
+  on failure: under one service code, the service has rows in the old program
+  the year before and in the new one that year, and none with money in the new
+  one the year before.
 - lenses.json: the lenses and filters, from the mapping files, and nothing about
   them is written here. mappings/lenses.csv lists the lenses and
   mappings/lens-levels.csv their levels. A lens whose top levels come from a
@@ -433,6 +441,42 @@ def filters(name_of):
     return out, files
 
 
+def moves(name_of, display, level_tables):
+    """The services that moved between programs (program-scope-changes.csv), for the notes on them: the names in use
+    in the year before and in the year of the move, and the service's expenses in each."""
+    out = []
+    for i, m in enumerate(mread("program-scope-changes.csv"), start=2):
+        if not approved(m):
+            continue
+        y, a, b = int(m["year"]), m["from_code"], m["to_code"]
+        where = f"program-scope-changes.csv line {i} ({m['service']}, {y})"
+        code = level_tables[y]["service"].get((b, m["service"]))
+        if code is None:
+            raise SystemExit(f"{where}: {b} has no service of that name in {y}")
+        found = {}
+        for yy, here, other in ((y - 1, a, b), (y, b, a)):
+            rows = {pc: [r for r in read(f"output/{yy}.normalized-budget.csv")
+                         if r["program"].strip() == name_of[pc].get(yy) and level_tables[yy]["service"].get((pc, r["service"])) == code]
+                    for pc in (here, other)}
+            by_name = defaultdict(D)
+            for r in rows[here]:
+                by_name[r["service"]] += D(r["amount"]) if r["adj_type"] == "expense" else D(0)
+            # The year before, all of it is in the old program. In the year of the move part of it can stay there.
+            if not by_name or yy < y and any(D(r["amount"]) != 0 for r in rows[other]):
+                raise SystemExit(f"{where}: {code} in {yy}: {len(rows[here])} rows in {here}, {len(rows[other])} in {other}")
+            # Where the year has two names for it (S185 in 2020, with 3 rows under its old one), the one with the money
+            found[yy] = (max(by_name, key=lambda n: abs(by_name[n])), sum(by_name.values(), D(0)),
+                         sum((D(r["amount"]) for r in rows[other] if r["adj_type"] == "expense"), D(0)))
+        out.append({"year": y, "service": code, "from": a, "to": b,
+                    "old_service": display["service"].get(found[y - 1][0], found[y - 1][0]),
+                    "new_service": display["service"].get(found[y][0], found[y][0]),
+                    "from_name": display["program"].get(name_of[a][y - 1], name_of[a][y - 1]),
+                    "to_name": display["program"].get(name_of[b][y], name_of[b][y]),
+                    "stay_name": display["program"].get(name_of[a].get(y), name_of[a].get(y)),
+                    "before": float(found[y - 1][1]), "after": float(found[y][1]), "stayed": float(found[y][2])})
+    return out
+
+
 def display_labels():
     """The table of display labels: {column: {published label: display label}}, and its years."""
     table, years = defaultdict(dict), {}
@@ -585,7 +629,8 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list, codes
         for g, place in ways:
             names = defaultdict(set)
             for c, ys in name_of.items():
-                if y in ys:
+                # A grouping by program has no place for a code with no rows (the 2021 filler rows)
+                if y in ys and ("grouping" not in L or c in L["lookup"][y]):
                     names[ys[y]].add((tuple(place(c)), c))
             again, n = defaultdict(D), 0
             for r in rows:
@@ -741,7 +786,8 @@ def main():
               "price_index": {y: float(idx[y]) for y in YEARS}, "population": {y: pop[y] for y in YEARS},
               "estimates": est, "trend_notes": notes, "revision": rev, "links": links, "statements": statements,
               "display": table, "codes": code_info, "staffing": staffing(with_rows),
-              "corporate_accounts": corporate_accounts(with_rows), "book_net": book_net(with_rows)}
+              "corporate_accounts": corporate_accounts(with_rows), "book_net": book_net(with_rows),
+              "moves": moves(name_of, table, level_tables)}
     (OUT / "common.json").write_text(json.dumps(common, indent=1, ensure_ascii=False))
     print("common.json: corporate accounts, from program-organization.csv: "
           + "; ".join(f"{y} {', '.join(v)}" for y, v in common["corporate_accounts"].items()))
@@ -750,6 +796,11 @@ def main():
     st = common["staffing"]
     print(f"common.json: staffing from {st['file']} ({st['produced_on']}), "
           + ", ".join(f"{y} {len(c)} codes" for y, c in st["by_year"].items()))
+    print("common.json: services that moved between programs, from program-scope-changes.csv:")
+    for m in common["moves"]:
+        print(f"  {m['year']} {m['service']} {m['old_service']}{'' if m['old_service'] == m['new_service'] else ' > ' + m['new_service']}: "
+              f"{m['from']} {m['from_name']} ({m['before']/1000000:,.1f}M) > {m['to']} {m['to_name']} ({m['after']/1000000:,.1f}M)"
+              + (f"; {m['stayed']/1000000:,.1f}M stayed" if m["stayed"] else ""))
     as_of = groupings_as_of(lens_files | filter_files)
     (OUT / "lenses.json").write_text(json.dumps({"groupings_as_of": as_of, "lenses": lens_list, "filters": filter_list},
                                                 indent=1, ensure_ascii=False))

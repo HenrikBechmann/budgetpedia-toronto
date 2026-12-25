@@ -21,6 +21,8 @@ Background and earlier ideas are in `notes/2026-12-18-claude-chat-handoff.md`. W
 
 Work runs from numbered briefs in `sessions/`. Read `sessions/README.md` before running, reviewing or writing one; it has the rules and the queue.
 
+**Opus only** (Henrik, 2026-12-25). Every session here runs on Claude Opus: agendas, runs, reviews and subagents. If you are running on Fable, stop before any work, say so, and ask Henrik to switch with `/model opus`. Go on with Fable only if Henrik says so for that session.
+
 Don't use mappings from the original Budgetpedia site for now. Work from the City's files.
 
 ## Skills

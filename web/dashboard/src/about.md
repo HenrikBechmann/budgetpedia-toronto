@@ -53,6 +53,18 @@ The City of Toronto's approved operating budgets for each year from 2019 to 2026
 - **Why they stop at whole programs.** Transfers often don't sit with the services that use them, so a service or an activity can't be given its own share. There, and under *By inputs* and the City service groupings of *By functions*, the dashboard shows Revenues or Expenses instead, and says so.
 - **Some fills are pale,** so a table is always shown with the bars.
 
+## The property tax page
+
+The *Property tax* tab shows how the budget adds up to the property tax, for one year or two.
+
+- **What it shows.** What each group of programs needs from taxes and general revenue, how much of that the City's corporate accounts provide, and the property tax that pays the rest. Open a row to see its programs, or what comes into and goes out of the corporate accounts.
+- **What a group needs** is its costs beyond its own revenue, plus what it sets aside for reserves and capital, less what it draws from reserves. For each program, it's the same amount as *Taxes and general revenue* in *Where all the money comes from*. If a program takes in more than it uses, the page says how much it provides.
+- **These are approved budgets,** not what was actually spent.
+- **Most taxes go into one pool,** so the page doesn't say that a given tax pays for a given group.
+- **Two years use one set of groups.** The groups are the City's own, and they change. When you compare two years, both use the groups of the later year, so that a group holds the same programs in each. The City's own documents for the earlier year may group them differently.
+- **Water, waste and parking** pay their own way, so they are listed by themselves in one year, and left out when you compare two.
+- **The decisions behind it** are in three files, on GitHub: [which rows are in which part of the corporate accounts](https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/mappings/support-parts.csv), [where a program that has ended is placed](https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/mappings/support-successors.csv), and [the notes about particular years](https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/mappings/support-notes.csv).
+
 ## Staffing measures
 
 - **Three measures, for whole programs only.** *Operating positions*, *average pay per position* and *average support per position*. To see them, choose *Figures: Staffing* at the top. One panel then shows them in place of the amounts, Compare lists them first in its measurements, and Trend charts one of them, or all three. They're given for a whole program, a group of programs or the whole City, never for a service, an activity or a category, because the City counts its positions by program only.

@@ -30,7 +30,8 @@ import { About } from './About'
 import { PhoneView } from './PhoneView'
 import type { PhoneApi } from './PhoneView'
 import { PHONE } from './phone'
-import { BUILT_WORDS, VERSION, VERSION_LINE, VERSION_WORDS } from './version'
+import { Header, PhoneHeader, ViewButtons } from './Header'
+import { VERSION_LINE, VERSION_WORDS } from './version'
 
 const LAYOUT_KEY = 'budgetpedia-dashboard-layout'
 /** left: the selection's width; split: panel A's share of the width; pairH: the compare panels' height, above the measurements. */
@@ -719,79 +720,6 @@ function groupingWords(): string {
 
 /** The compare panels' height, in pixels, within which the divider below them moves. */
 const PAIR_MIN = 240, PAIR_MAX = 1200
-
-const HOME = import.meta.env.DEV ? 'http://127.0.0.1:5183/' : '/'
-
-function Header({ onAbout }: { onAbout: () => void }) {
-  return (
-    <header className="top">
-      <div className="brand"><a href={HOME}>Budgetpedia Toronto</a></div>
-      <nav className="tabs" aria-label="Pages">
-        <a href={HOME}>Overview</a>
-        <a href="./" aria-current="page">Dashboard</a>
-      </nav>
-      <span className="ver" title={VERSION_LINE}>Version {VERSION}<br />{BUILT_WORDS}</span>
-      <div className="hbtns"><ViewButtons onAbout={onAbout} /></div>
-    </header>
-  )
-}
-
-/** On a phone: one thin row. The rest of the header is in the Settings panel. */
-function PhoneHeader() {
-  return (
-    <header className="top">
-      <div className="brand"><a href={HOME}>Budgetpedia Toronto</a></div>
-      <a className="over" href={HOME}>Overview</a>
-    </header>
-  )
-}
-
-/** Copy link to this view, Save as PDF and About. */
-function ViewButtons({ onAbout }: { onAbout: () => void }) {
-  const [copied, setCopied] = useState<'' | 'yes' | 'failed'>('')
-  useEffect(() => {
-    if (copied !== 'yes') return
-    const t = setTimeout(() => setCopied(''), 2000)
-    return () => clearTimeout(t)
-  }, [copied])
-  const [address, setAddress] = useState('')
-  const copy = () => {
-    // Copying failed: the address is shown selected, to copy by hand (038-7)
-    const failed = () => { setAddress(location.href); setCopied('failed') }
-    // Over plain http (not localhost) the browser has no clipboard API: the older way of copying still works there
-    // (cbrief-039 review, follow-up 6)
-    if (!navigator.clipboard?.writeText) {
-      const t = document.createElement('textarea')
-      t.value = location.href
-      t.setAttribute('readonly', '')
-      t.style.position = 'fixed'; t.style.opacity = '0'
-      // While a dialog is open (Settings, on a phone) only what is inside it can take the focus
-      ;(document.querySelector('dialog[open]') ?? document.body).appendChild(t)
-      t.select()
-      let ok = false
-      try { ok = document.execCommand('copy') } catch { ok = false }
-      t.remove()
-      if (ok) setCopied('yes')
-      else failed()
-      return
-    }
-    navigator.clipboard.writeText(location.href).then(() => setCopied('yes'), failed)
-  }
-  return (
-    <>
-      {copied === 'failed' && (
-        <input className="addr" readOnly value={address} aria-label="This view's address" size={28}
-          ref={el => { if (el && document.activeElement !== el) { el.focus(); el.select() } }}
-          onBlur={() => setCopied('')} />
-      )}
-      <button onClick={copy} title="Copies this page's address, which opens the dashboard on this same view">
-        <span aria-live="polite">{copied === 'yes' ? 'Copied' : copied === 'failed' ? "Couldn't copy" : 'Copy link to this view'}</span>
-      </button>
-      <button onClick={() => window.print()} title="Opens the print dialog: choose Save as PDF there">Save as PDF</button>
-      <button onClick={onAbout} aria-haspopup="dialog">About</button>
-    </>
-  )
-}
 
 // Small glyphs for the Show buttons; they take the button's text colour
 const glyph = { width: 14, height: 14, viewBox: '0 0 14 14', fill: 'none', stroke: 'currentColor', strokeWidth: 1.3, 'aria-hidden': true, className: 'glyph' } as const

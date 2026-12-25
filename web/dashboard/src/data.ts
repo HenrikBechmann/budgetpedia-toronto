@@ -8,6 +8,8 @@
 // Their columns are added here, from each row's program code (or service code, for a lens with groupings): nothing
 // about a lens's groups is in the code.
 
+import type { SupportFile } from './support'
+
 /** A column: one of the row's own (program, category, ...), or one added from a lens or filter. */
 export type Col = string
 
@@ -127,6 +129,14 @@ export function loadCommon(): Promise<Common> {
   })
   commonPromise ??= Promise.all([get('common.json'), get('lenses.json')]).then(([c, l]) => ({ ...c, lensFile: l }))
   return commonPromise
+}
+
+/** The property tax page's figures, loaded only when that page is opened. */
+export function loadSupport(): Promise<SupportFile> {
+  return fetch(base() + 'support.json').then(r => {
+    if (!r.ok) throw new Error('Could not load the dashboard data')
+    return r.json()
+  })
 }
 
 const yearCache = new Map<number, Promise<YearData>>()

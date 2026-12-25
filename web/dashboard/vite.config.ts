@@ -4,16 +4,16 @@ import { readFileSync } from 'node:fs'
 import { defineConfig, type Plugin } from 'vite'
 
 // The built copy must never say its groupings are "not yet committed" (Henrik, 2026-12-22, wording item 8):
-// the build stops unless the exported lenses.json dates every mapping file from a commit.
+// the build stops unless the exported lenses.json and support.json date every mapping file from a commit.
 // Commit the mapping files, run scripts/export_dashboard.py, then build.
 function committedGroupings(): Plugin {
   return {
     name: 'committed-groupings',
     apply: 'build',
     buildStart() {
-      const g = JSON.parse(readFileSync(new URL('./public/data/lenses.json', import.meta.url), 'utf8')).groupings_as_of
-      if (!g?.date || !g.complete) {
-        this.error('public/data/lenses.json has groupings from mapping files not yet committed. '
+      for (const file of ['lenses.json', 'support.json']) {
+        const g = JSON.parse(readFileSync(new URL(`./public/data/${file}`, import.meta.url), 'utf8')).groupings_as_of
+        if (!g?.date || !g.complete) this.error(`public/data/${file} has groupings from mapping files not yet committed. `
           + 'Commit the mapping files, run scripts/export_dashboard.py again, then build.')
       }
     },

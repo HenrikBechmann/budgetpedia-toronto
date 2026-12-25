@@ -492,8 +492,10 @@ export function filterOverlapNote(c: Common, filter: string): string {
 export const filterSlug = (filter: string) => (filter ? '-' + filter.slice(filter.indexOf(':') + 1) : '')
 
 /** "December 21, 2026", the date of the last change to the files that define the lenses and filters. */
-export function groupingsAsOf(c: Common): string {
-  const g = c.lensFile.groupings_as_of
+export const groupingsAsOf = (c: Common): string => groupingsWords(c.lensFile.groupings_as_of)
+
+/** The same for any exported file that dates its mapping files. */
+export function groupingsWords(g: { date: string; complete: boolean }): string {
   const d = g.date ? new Date(g.date + 'T12:00:00').toLocaleDateString('en-CA', { year: 'numeric', month: 'long', day: 'numeric' }) : ''
   if (!d) return 'Groupings from mapping files not yet committed'
   return `Groupings as of ${d}${g.complete ? '' : ', with changes not yet committed'}`

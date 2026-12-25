@@ -1,9 +1,9 @@
 ---
 title: The year beside its figure, a breadcrumb that works at every level, whole programs in the Budgetpedia groupings, and a staffing list
-status: waiting (on cbrief-057, which changes the same files)
+status: waiting (on cbrief-057 and cbrief-059, which change the same files)
 written: 2026-12-25
 written_at: 16c0f2e
-depends_on: cbrief-057 (to be run and reviewed first)
+depends_on: cbrief-057 and cbrief-059 (to be reviewed and deployed first)
 ---
 
 # cbrief-058: The breadcrumb, whole programs, and the staffing list

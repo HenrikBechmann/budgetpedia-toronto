@@ -23,6 +23,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - the note on a service that moved stays off groups (question 1 in the Report).
 - the front page's sentence for cbrief-060.
 - after the first half of the review (about 15:20: "yes, approve the two sentences and the three reasons"): the notes on moves say "The City doesn't count staff by service, so the two programs' counts can't be compared across the change", and Trend's staffing notes say "those units' counts can't be compared across the move". The files don't show where the staff went. Also the reasons for P02, P19 and P12 in `program-functions.budgetpedia.csv`.
+- then ("yes, approve the About sentence and the eight reasons"): About says "When a service moves from one program to another, the two programs' counts can't be compared across the change; the notes say where", and the reasons for P04, P10, P27, P29, P31, P34, P39 and P49 say "All its services with money".
 
 **The review of cbrief-058** runs in two halves, in one fresh Opus agent. The first, on 54f4efa and without a browser, found no wrong figure. The second, in a browser, starts when the coder's last commit is in.
 

@@ -46,7 +46,9 @@ The front page says "December 25, 2026 (2)." when 1.4.0 is deployed today. Henri
    - **The property tax includes the special levies** (Henrik: "it's more complete and honest"). They explain the gap from Henrik's earlier table, which had $5,303.8M. The City's levy of $5,658.7M less $354.8M of special levies is $5,303.9M. Today's line, $5,678.5M, also has $19.8M net of supplementary taxes, a smaller levy and tax write-offs. A note on the table should give the levies' amount, because the budget book's total leaves them out.
    - **In the brief:** eight questions for Henrik, each with a recommendation; the tracing of the $92.3M by which the earlier table's need is higher (1.5%); and the table's figures for all eight years, which add up.
 
-3. **Then the rest of the budget backlog:** matching activities (below), small multiples, and the small follow-ups below. One idea: copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
+3. **Staff counts in the year that a service moves** (Henrik, 2026-12-25: "yes, write that brief, to run after 1.5.0"). [pbrief-020](pbrief-020-staff-counts-after-moves.md) starts from the Housing Secretariat and Shelter in 2022: Council's count is from before the move and the detailed budget from after it, so Shelter's average pay for 2022, live now, is probably too low. The City restated both counts in the 2023 budget notes. It only reads and proposes. Any change goes live later, with Henrik's approval.
+
+4. **Then the rest of the budget backlog:** matching activities (below), small multiples, and the small follow-ups below. One idea: copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
 
 **For 2027:** decide whether to split the TTC's staff between its two programs by the budget book's Wheel-Trans total, instead of by pay (cbrief-050, question 2). It will also be the first real use of the `prepare-staff-positions` skill, which has been tested on 2020 only.
 

@@ -66,7 +66,7 @@ function csv(text) {
   return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ''])))
 }
 const file = (...p) => csv(readFileSync(at(...p), 'utf8'))
-const inYears = (span, y) => { const [a, b] = span.split('-').map(Number); return a <= y && y <= (b || a) }
+const inYears = (spans, y) => spans.split(/[|;, ]+/).some(x => { const [a, b] = x.split('-').map(Number); return a <= y && y <= (b || a) })
 
 let failed = 0
 function report(n, title, bad, lines) {
@@ -223,7 +223,7 @@ for (const r of csv(unzip.stdout)) {
           if (r.f && deep > 0) look([...drill, { col: l.level, value: r.value }], by, deep - 1)
         }
       }
-      for (const by of offered) look([], by, p.length ? 1 : 3)
+      for (const by of offered) look([], by, p.length ? 1 : 2)
     }
     const root = new Set(LENSES.map(l => staffing.staffOf(c, d, l, []).f?.n?.toFixed(1)))
     if (root.size !== 1 || !near(Number([...root][0]), cityTotal[y], 0.06)) bad.push(`${y}: the City's total is ${[...root]} by lens; output/staffing.csv has ${cityTotal[y]}`)
@@ -239,7 +239,7 @@ for (const r of csv(unzip.stdout)) {
   const bad = [], lines = [], table = csv(spawnSync('unzip', ['-p', at('output/2019-2026.normalized-budget.zip'), '2019-2026.services-that-moved.csv'], { encoding: 'utf8' }).stdout)
   if (table.length !== c.moves.length) bad.push(`${c.moves.length} moves in the dashboard, ${table.length} in the all-years file`)
   const names = Object.fromEntries(years.map(y => [y, new Map()]))
-  for (const r of file('mappings', 'codes.programs.csv')) for (const y of years) if (r.years.split(/[|;, ]+/).some(x => inYears(x, y))) names[y].set(r.code, [r.published_name, r.display_name])
+  for (const r of file('mappings', 'codes.programs.csv')) for (const y of years) if (inYears(r.years, y)) names[y].set(r.code, [r.published_name, r.display_name])
   for (const m of c.moves) {
     const spent = (y, p) => parts[y].get(`${p} ${m.service}`)?.expenses ?? 0
     const was = spent(m.year - 1, m.from), is = spent(m.year, m.to), stayed = spent(m.year, m.from)

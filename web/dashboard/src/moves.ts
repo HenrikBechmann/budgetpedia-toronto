@@ -17,7 +17,8 @@ const million = (v: number) => `$${(v / 1e6).toLocaleString('en-CA', { minimumFr
 export function moveText(m: Move, view: MoveView): string {
   const part = m.stayed > 0
   const name = part ? `${m.after > m.stayed ? 'Most' : 'Part'} of ${m.old_service}` : m.old_service
-  const renamed = m.new_service === m.old_service ? '' : `, where it is called ${m.new_service}`
+  // The Office of Emergency Management is both the program and the service, so its name is there already
+  const renamed = m.new_service === m.old_service || m.new_service === m.to_name ? '' : `, where it is called ${m.new_service}`
   const words = [`${name} moved from ${m.from_name} to ${m.to_name} in ${m.year}${renamed}.`]
   if (view !== 'staffing') {
     words.push(part

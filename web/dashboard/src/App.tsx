@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { Away } from './Away'
-import type { Common, YearData } from './data'
+import type { Col, Common, YearData } from './data'
 import { filtered, loadCommon, loadYear } from './data'
 import type { Choice, Citation, Lens, Measure, Mode, Step } from './model'
 import {

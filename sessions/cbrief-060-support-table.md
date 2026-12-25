@@ -1,6 +1,6 @@
 ---
 title: "How the budget adds up to the property tax": a one-page view in the dashboard, for one year or two
-status: waiting (on cbrief-058's review and deploy, which changes the same files; and on Henrik's OK for the rules in part 1)
+status: draft, not ready to run (Henrik is still changing the design in pbrief-018's session, 2026-12-25). Then waiting on Henrik's OK for the rules in part 1, and on cbrief-058's review and deploy
 written: 2026-12-25
 written_at: 612a287
 depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
@@ -13,6 +13,8 @@ depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
 **Goal:** one page in the dashboard shows, for the whole City, what each group needs from taxes and general revenue, what the corporate accounts provide, and the property tax that pays the rest. It works for one year, or for two years side by side.
 
 **The design is [pbrief-018](pbrief-018-support-table.md)'s,** in its Report and Approval. This brief says how to build it, and doesn't repeat it. The mock-up, [notes/2026-12-25-support-table-mockup.html](../notes/2026-12-25-support-table-mockup.html), version B, shows the layout and has the full wording of the notes. Version A isn't built.
+
+**The design may still change** (2026-12-25): Henrik is still working on it in pbrief-018's session. Check this brief against the final design before it runs.
 
 **Approval:** Henrik approved all eight recommendations and the wording on 2026-12-25 ("yes to all eight recommendations and the wording"). Still to be approved, and recorded here before any code: the rules that sort the corporate accounts' rows into 12 parts. Words that aren't in the design, such as the tab's name, are the planner's: list them in the Report.
 

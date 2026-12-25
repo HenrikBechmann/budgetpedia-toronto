@@ -25,9 +25,8 @@ export function moveText(m: Move, view: MoveView): string {
       ? `The service's expenses were ${million(m.before)} in ${m.year - 1}. In ${m.year} they are ${million(m.after)} in ${m.to_name} and ${million(m.stayed)} in ${m.stay_name ?? m.from_name}.`
       : `Its expenses were ${million(m.before)} in ${m.year - 1} and ${million(m.after)} in ${m.year}.`)
   }
-  if (view !== 'amounts') {
-    words.push(`${part ? 'The staff of that part' : 'Its staff'} moved with it, so the two programs' counts can't be compared across the change.`)
-  }
+  // The files don't show where the staff went, so this doesn't say that they moved too (Henrik, 2026-12-25)
+  if (view !== 'amounts') words.push("The City doesn't count staff by service, so the two programs' counts can't be compared across the change.")
   return words.join(' ')
 }
 

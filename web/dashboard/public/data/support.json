@@ -1,0 +1,4063 @@
+{
+ "groupings_as_of": {
+  "date": "2026-12-25",
+  "complete": true,
+  "files": {
+   "codes.programs.csv": "2026-12-21",
+   "program-filters.csv": "2026-12-21",
+   "program-organization.csv": "2026-12-21",
+   "support-notes.csv": "2026-12-25",
+   "support-parts.csv": "2026-12-25",
+   "support-successors.csv": "2026-12-25"
+  }
+ },
+ "produced_on": {
+  "2019": "2026-12-21",
+  "2020": "2026-12-21",
+  "2021": "2026-12-21",
+  "2022": "2026-12-21",
+  "2023": "2026-12-21",
+  "2024": "2026-12-21",
+  "2025": "2026-12-21",
+  "2026": "2026-12-21"
+ },
+ "years": [
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "programs": {
+  "P01": {
+   "section": "needs",
+   "names": {
+    "2019": "311 Toronto",
+    "2020": "311 Toronto",
+    "2021": "311 Toronto",
+    "2022": "311 Toronto",
+    "2023": "311 Toronto",
+    "2024": "Customer Experience",
+    "2025": "Customer Experience",
+    "2026": "Customer Experience"
+   },
+   "figures": {
+    "2019": [
+     10410179.05,
+     27828.64,
+     290495.0
+    ],
+    "2020": [
+     10436593.79,
+     28713.5,
+     290495.0
+    ],
+    "2021": [
+     10805690.56,
+     31547.8,
+     290495.0
+    ],
+    "2022": [
+     10951971.36,
+     0.0,
+     290495.0
+    ],
+    "2023": [
+     11382611.47,
+     0.0,
+     290495.0
+    ],
+    "2024": [
+     14520416.88,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     15625269.77,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     16544271.5,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Internal Corporate Services",
+    "2020": "Internal Corporate Services",
+    "2021": "Internal Corporate Services",
+    "2022": "Internal Corporate Services",
+    "2023": "Corporate Services",
+    "2024": "Corporate Services",
+    "2025": "Corporate Services",
+    "2026": "Corporate Services"
+   }
+  },
+  "P02": {
+   "section": "needs",
+   "names": {
+    "2019": "Affordable Housing Office",
+    "2020": "Housing Secretariat",
+    "2021": "Housing Secretariat",
+    "2022": "Housing Secretariat",
+    "2023": "Housing Secretariat",
+    "2024": "Housing Secretariat",
+    "2025": "Housing Secretariat",
+    "2026": "Housing Secretariat"
+   },
+   "figures": {
+    "2019": [
+     8662936.52,
+     6187.63,
+     7498999.0
+    ],
+    "2020": [
+     12693343.93,
+     6187.63,
+     11529406.12
+    ],
+    "2021": [
+     3524697.53,
+     20863.2,
+     2359413.79
+    ],
+    "2022": [
+     416937010.89,
+     332070.17,
+     9738963.19
+    ],
+    "2023": [
+     428451774.54,
+     422599.17,
+     8803325.12
+    ],
+    "2024": [
+     549388856.31,
+     1136134.22,
+     46671480.99
+    ],
+    "2025": [
+     591640245.02,
+     1136134.23,
+     12372401.12
+    ],
+    "2026": [
+     604682810.8,
+     1047229.79,
+     7909601.12
+    ]
+   },
+   "groups": {
+    "2019": "Community and Social Services",
+    "2020": "Community and Social Services",
+    "2021": "Community and Social Services",
+    "2022": "Community and Social Services",
+    "2023": "Community and Social Services",
+    "2024": "Development and Growth Services",
+    "2025": "Development and Growth Services",
+    "2026": "Development and Growth Services"
+   }
+  },
+  "P03": {
+   "section": "needs",
+   "names": {
+    "2019": "Arena Boards of Management",
+    "2020": "Arena Boards of Management",
+    "2021": "Arena Boards of Management",
+    "2022": "Arena Boards of Management",
+    "2023": "Arena Boards of Management",
+    "2024": "Arena Boards of Management",
+    "2025": "Arena Boards of Management",
+    "2026": "Arena Boards of Management"
+   },
+   "figures": {
+    "2019": [
+     -829358.12,
+     811683.99,
+     0.0
+    ],
+    "2020": [
+     -941896.99,
+     833948.04,
+     0.0
+    ],
+    "2021": [
+     -126.61,
+     780630.14,
+     266702.38
+    ],
+    "2022": [
+     787998.41,
+     749987.02,
+     50000.38
+    ],
+    "2023": [
+     -811932.84,
+     746200.04,
+     0.0
+    ],
+    "2024": [
+     -179362.98,
+     941084.04,
+     0.0
+    ],
+    "2025": [
+     633523.82,
+     825200.04,
+     0.0
+    ],
+    "2026": [
+     735003.46,
+     775242.96,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P04": {
+   "section": "needs",
+   "names": {
+    "2019": "Association of Community Centres",
+    "2020": "Association of Community Centres",
+    "2021": "Association of Community Centres",
+    "2022": "Association of Community Centres",
+    "2023": "Association of Community Centres",
+    "2024": "Association of Community Centres",
+    "2025": "Association of Community Centres",
+    "2026": "Association of Community Centres"
+   },
+   "figures": {
+    "2019": [
+     8249701.33,
+     31049.36,
+     0.0
+    ],
+    "2020": [
+     8644500.48,
+     16253.12,
+     0.0
+    ],
+    "2021": [
+     8882513.44,
+     15167.39,
+     0.0
+    ],
+    "2022": [
+     9425712.08,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     9792553.98,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     11230605.46,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     12908650.48,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     14538041.23,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P05": {
+   "section": "needs",
+   "names": {
+    "2019": "Auditor General's Office",
+    "2020": "Auditor General's Office",
+    "2021": "Auditor General's Office",
+    "2022": "Auditor General's Office",
+    "2023": "Auditor General's Office",
+    "2024": "Auditor General's Office",
+    "2025": "Auditor General's Office",
+    "2026": "Auditor General's Office"
+   },
+   "figures": {
+    "2019": [
+     6630461.97,
+     8160.91,
+     0.0
+    ],
+    "2020": [
+     7365175.22,
+     10624.8,
+     0.0
+    ],
+    "2021": [
+     6640572.23,
+     11069.11,
+     0.0
+    ],
+    "2022": [
+     7728676.15,
+     0.0,
+     71000.0
+    ],
+    "2023": [
+     7349914.13,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     7991142.53,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     8651313.71,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     9119061.08,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Accountability Offices",
+    "2020": "Accountability Offices",
+    "2021": "Accountability Offices",
+    "2022": "Accountability Offices",
+    "2023": "Accountability Offices",
+    "2024": "Accountability Offices",
+    "2025": "Accountability Offices",
+    "2026": "Accountability Offices"
+   }
+  },
+  "P06": {
+   "section": "corporate",
+   "names": {
+    "2019": "Capital and Corporate Financing",
+    "2020": "Capital and Corporate Financing",
+    "2021": "Capital and Corporate Financing",
+    "2022": "Capital and Corporate Financing",
+    "2023": "Capital and Corporate Financing",
+    "2024": "Capital and Corporate Financing",
+    "2025": "Capital and Corporate Financing",
+    "2026": "Capital and Corporate Financing"
+   },
+   "figures": {
+    "2019": [
+     243275813.69,
+     723253196.35,
+     34361768.39
+    ],
+    "2020": [
+     269235010.5,
+     722287537.25,
+     35749008.39
+    ],
+    "2021": [
+     253086364.06,
+     797610976.64,
+     42296199.39
+    ],
+    "2022": [
+     97714271.97,
+     802251316.9,
+     38573967.37
+    ],
+    "2023": [
+     155216963.26,
+     863221694.36,
+     98236035.58
+    ],
+    "2024": [
+     193664165.72,
+     834220790.77,
+     143710307.24
+    ],
+    "2025": [
+     224880301.28,
+     854317266.34,
+     199464661.3
+    ],
+    "2026": [
+     321658843.23,
+     768685584.43,
+     254039592.17
+    ]
+   }
+  },
+  "P07": {
+   "section": "needs",
+   "names": {
+    "2019": "Children's Services",
+    "2020": "Children's Services",
+    "2021": "Children's Services",
+    "2022": "Children's Services",
+    "2023": "Children's Services",
+    "2024": "Children's Services",
+    "2025": "Children's Services",
+    "2026": "Children's Services"
+   },
+   "figures": {
+    "2019": [
+     75914035.43,
+     18422919.17,
+     7581201.0
+    ],
+    "2020": [
+     90214833.28,
+     2561325.81,
+     1400000.0
+    ],
+    "2021": [
+     90263153.99,
+     2549854.97,
+     1400000.0
+    ],
+    "2022": [
+     91121832.73,
+     2571115.53,
+     1400000.0
+    ],
+    "2023": [
+     90250852.29,
+     1551292.76,
+     1400000.0
+    ],
+    "2024": [
+     92899723.44,
+     2122232.18,
+     1400000.0
+    ],
+    "2025": [
+     94082228.99,
+     2096074.28,
+     1400000.0
+    ],
+    "2026": [
+     100293667.78,
+     2704800.83,
+     1400000.0
+    ]
+   },
+   "groups": {
+    "2019": "Community and Social Services",
+    "2020": "Community and Social Services",
+    "2021": "Community and Social Services",
+    "2022": "Community and Social Services",
+    "2023": "Community and Social Services",
+    "2024": "Community and Social Services",
+    "2025": "Community and Social Services",
+    "2026": "Community Development and Social Services"
+   }
+  },
+  "P08": {
+   "section": "needs",
+   "names": {
+    "2019": "City Clerk's Office",
+    "2020": "City Clerk's Office",
+    "2021": "City Clerk's Office",
+    "2022": "City Clerk's Office",
+    "2023": "City Clerk's Office",
+    "2024": "City Clerk's Office",
+    "2025": "City Clerk's Office",
+    "2026": "City Clerk's Office"
+   },
+   "figures": {
+    "2019": [
+     38639138.96,
+     226632.78,
+     6546492.73
+    ],
+    "2020": [
+     45512296.43,
+     128743.54,
+     6967665.46
+    ],
+    "2021": [
+     43942975.85,
+     157893.64,
+     6606372.13
+    ],
+    "2022": [
+     59638454.02,
+     67200.0,
+     21829093.25
+    ],
+    "2023": [
+     45075136.97,
+     78000.0,
+     6667724.73
+    ],
+    "2024": [
+     43876029.63,
+     107000.0,
+     7233036.42
+    ],
+    "2025": [
+     47033711.83,
+     413500.0,
+     8614059.74
+    ],
+    "2026": [
+     66263488.06,
+     441100.0,
+     24935588.06
+    ]
+   },
+   "groups": {
+    "2019": "Other City Programs",
+    "2020": "Other City Programs",
+    "2021": "Other City Programs",
+    "2022": "Other City Programs",
+    "2023": "Other City Programs",
+    "2024": "Other City Programs",
+    "2025": "Other City Programs",
+    "2026": "Other City Programs"
+   }
+  },
+  "P09": {
+   "section": "needs",
+   "names": {
+    "2019": "City Council",
+    "2020": "City Council",
+    "2021": "City Council",
+    "2022": "City Council",
+    "2023": "City Council",
+    "2024": "City Council",
+    "2025": "City Council",
+    "2026": "City Council"
+   },
+   "figures": {
+    "2019": [
+     22030252.76,
+     105351.23,
+     540150.0
+    ],
+    "2020": [
+     21803951.91,
+     84793.06,
+     107500.0
+    ],
+    "2021": [
+     21751752.15,
+     85492.82,
+     56000.0
+    ],
+    "2022": [
+     24202236.29,
+     0.0,
+     2340000.0
+    ],
+    "2023": [
+     24954934.95,
+     0.0,
+     362830.91
+    ],
+    "2024": [
+     25789176.63,
+     0.0,
+     421509.05
+    ],
+    "2025": [
+     26317019.19,
+     0.0,
+     390292.94
+    ],
+    "2026": [
+     33516000.39,
+     0.0,
+     3660000.19
+    ]
+   },
+   "groups": {
+    "2019": "Other City Programs",
+    "2020": "Other City Programs",
+    "2021": "Other City Programs",
+    "2022": "Other City Programs",
+    "2023": "Other City Programs",
+    "2024": "Other City Programs",
+    "2025": "Other City Programs",
+    "2026": "Other City Programs"
+   }
+  },
+  "P10": {
+   "section": "needs",
+   "names": {
+    "2019": "City Manager's Office",
+    "2020": "City Manager's Office",
+    "2021": "City Manager's Office",
+    "2022": "City Manager's Office",
+    "2023": "City Manager's Office",
+    "2024": "City Manager's Office",
+    "2025": "City Manager Services",
+    "2026": "City Manager Services"
+   },
+   "figures": {
+    "2019": [
+     49747563.88,
+     93950.46,
+     833738.38
+    ],
+    "2020": [
+     58732887.63,
+     100992.91,
+     833223.18
+    ],
+    "2021": [
+     66765049.16,
+     109972.31,
+     5000000.0
+    ],
+    "2022": [
+     81525817.08,
+     0.0,
+     15894567.56
+    ],
+    "2023": [
+     70974481.65,
+     0.0,
+     11488015.58
+    ],
+    "2024": [
+     83315268.39,
+     0.0,
+     17651131.9
+    ],
+    "2025": [
+     95520374.08,
+     0.0,
+     16253882.68
+    ],
+    "2026": [
+     120107939.89,
+     0.0,
+     43383350.84
+    ]
+   },
+   "groups": {
+    "2019": "City Manager",
+    "2020": "City Manager",
+    "2021": "City Manager",
+    "2022": "City Manager",
+    "2023": "City Manager",
+    "2024": "City Manager",
+    "2025": "City Manager",
+    "2026": "City Manager"
+   }
+  },
+  "P11": {
+   "section": "needs",
+   "names": {
+    "2019": "City Planning",
+    "2020": "City Planning",
+    "2021": "City Planning",
+    "2022": "City Planning",
+    "2023": "City Planning",
+    "2024": "City Planning",
+    "2025": "City Planning",
+    "2026": "City Planning"
+   },
+   "figures": {
+    "2019": [
+     18879310.39,
+     90999.29,
+     3532727.0
+    ],
+    "2020": [
+     16761229.37,
+     102585.75,
+     3623400.08
+    ],
+    "2021": [
+     16588632.95,
+     102284.37,
+     3250410.34
+    ],
+    "2022": [
+     14696076.97,
+     0.0,
+     1357853.76
+    ],
+    "2023": [
+     17157607.42,
+     0.0,
+     7436900.0
+    ],
+    "2024": [
+     23777208.77,
+     0.0,
+     13826200.0
+    ],
+    "2025": [
+     21151228.42,
+     0.0,
+     10665500.0
+    ],
+    "2026": [
+     16413025.22,
+     0.0,
+     3761000.0
+    ]
+   },
+   "groups": {
+    "2019": "Infrastructure and Development Services",
+    "2020": "Infrastructure and Development Services",
+    "2021": "Infrastructure and Development Services",
+    "2022": "Infrastructure and Development Services",
+    "2023": "Infrastructure and Development Services",
+    "2024": "Development and Growth Services",
+    "2025": "Development and Growth Services",
+    "2026": "Development and Growth Services"
+   }
+  },
+  "P12": {
+   "section": "needs",
+   "names": {
+    "2020": "Corporate Real Estate Management",
+    "2021": "Corporate Real Estate Management",
+    "2022": "Corporate Real Estate Management",
+    "2023": "Corporate Real Estate Management",
+    "2024": "Corporate Real Estate Management",
+    "2025": "Corporate Real Estate Management",
+    "2026": "Corporate Real Estate Management"
+   },
+   "figures": {
+    "2020": [
+     101136684.79,
+     3577533.97,
+     703506.83
+    ],
+    "2021": [
+     103996907.32,
+     2741885.38,
+     703506.83
+    ],
+    "2022": [
+     113010289.11,
+     689540.03,
+     1249072.46
+    ],
+    "2023": [
+     110373633.14,
+     2204399.82,
+     1572045.66
+    ],
+    "2024": [
+     123732821.44,
+     2676804.31,
+     4874299.06
+    ],
+    "2025": [
+     124053444.11,
+     3068563.35,
+     2658925.76
+    ],
+    "2026": [
+     126767978.42,
+     3957268.15,
+     648975.15
+    ]
+   },
+   "groups": {
+    "2020": "Internal Corporate Services",
+    "2021": "Internal Corporate Services",
+    "2022": "Internal Corporate Services",
+    "2023": "Corporate Services",
+    "2024": "Corporate Services",
+    "2025": "Corporate Services",
+    "2026": "Corporate Services"
+   }
+  },
+  "P13": {
+   "section": "needs",
+   "names": {
+    "2019": "Facilities, Real Estate, Environment and Energy"
+   },
+   "figures": {
+    "2019": [
+     76699972.98,
+     2110151.38,
+     6261277.59
+    ]
+   },
+   "groups": {
+    "2019": "Internal Corporate Services"
+   }
+  },
+  "P14": {
+   "section": "needs",
+   "names": {
+    "2019": "Court Services",
+    "2020": "Court Services",
+    "2021": "Court Services",
+    "2022": "Court Services",
+    "2023": "Court Services",
+    "2024": "Court Services",
+    "2025": "Court Services",
+    "2026": "Court Services"
+   },
+   "figures": {
+    "2019": [
+     -6528378.72,
+     92289.58,
+     0.0
+    ],
+    "2020": [
+     -40034878.41,
+     103765.48,
+     83000.0
+    ],
+    "2021": [
+     -44080582.92,
+     79433.11,
+     0.0
+    ],
+    "2022": [
+     -36327677.43,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     -55231866.52,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     -61932804.61,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     6492152.61,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     3295765.78,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Community and Social Services",
+    "2020": "Community and Social Services",
+    "2021": "Community and Social Services",
+    "2022": "Community and Social Services",
+    "2023": "Community and Social Services",
+    "2024": "Community and Social Services",
+    "2025": "Community and Social Services",
+    "2026": "Other City Programs"
+   }
+  },
+  "P15": {
+   "section": "needs",
+   "names": {
+    "2019": "CreateTO",
+    "2020": "CreateTO",
+    "2021": "CreateTO",
+    "2022": "CreateTO",
+    "2023": "CreateTO",
+    "2024": "CreateTO",
+    "2025": "CreateTO",
+    "2026": "CreateTO"
+   },
+   "figures": {
+    "2019": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2020": [
+     392000.0,
+     0.0,
+     392000.0
+    ],
+    "2021": [
+     392000.15,
+     0.0,
+     392000.0
+    ],
+    "2022": [
+     -0.23,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     0.01,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P16": {
+   "section": "needs",
+   "names": {
+    "2025": "Development Review",
+    "2026": "Development Review"
+   },
+   "figures": {
+    "2025": [
+     4522527.7,
+     0.0,
+     4522527.69
+    ],
+    "2026": [
+     11064847.77,
+     0.0,
+     8776800.0
+    ]
+   },
+   "groups": {
+    "2025": "Development and Growth Services",
+    "2026": "Development and Growth Services"
+   }
+  },
+  "P17": {
+   "section": "needs",
+   "names": {
+    "2019": "Economic Development and Culture",
+    "2020": "Economic Development and Culture",
+    "2021": "Economic Development and Culture",
+    "2022": "Economic Development and Culture",
+    "2023": "Economic Development and Culture",
+    "2024": "Economic Development and Culture",
+    "2025": "Economic Development and Culture",
+    "2026": "Economic Development and Culture"
+   },
+   "figures": {
+    "2019": [
+     72067014.73,
+     176176.17,
+     1497500.0
+    ],
+    "2020": [
+     78104214.91,
+     389825.54,
+     1901750.0
+    ],
+    "2021": [
+     80214014.02,
+     369548.08,
+     1122500.0
+    ],
+    "2022": [
+     81877158.32,
+     183938.55,
+     821480.0
+    ],
+    "2023": [
+     81658930.06,
+     94628.0,
+     0.0
+    ],
+    "2024": [
+     82944671.86,
+     70832.0,
+     0.0
+    ],
+    "2025": [
+     89933848.31,
+     2094999.04,
+     0.0
+    ],
+    "2026": [
+     93326598.45,
+     4779484.0,
+     278000.0
+    ]
+   },
+   "groups": {
+    "2019": "Community and Social Services",
+    "2020": "Community and Social Services",
+    "2021": "Community and Social Services",
+    "2022": "Community and Social Services",
+    "2023": "Community and Social Services",
+    "2024": "Community and Social Services",
+    "2025": "Community and Social Services",
+    "2026": "Community and Emergency Services"
+   }
+  },
+  "P18": {
+   "section": "needs",
+   "names": {
+    "2019": "Engineering and Construction Services",
+    "2020": "Engineering and Construction Services",
+    "2021": "Engineering and Construction Services",
+    "2022": "Engineering and Construction Services",
+    "2023": "Engineering and Construction Services",
+    "2024": "Engineering and Construction Services",
+    "2025": "Engineering and Construction Services",
+    "2026": "Engineering and Construction Services"
+   },
+   "figures": {
+    "2019": [
+     3333434.08,
+     769241.3,
+     0.0
+    ],
+    "2020": [
+     927220.55,
+     906217.07,
+     0.0
+    ],
+    "2021": [
+     688521.31,
+     921278.36,
+     0.0
+    ],
+    "2022": [
+     -402954.67,
+     970424.63,
+     0.0
+    ],
+    "2023": [
+     206259.38,
+     1128265.89,
+     755353.0
+    ],
+    "2024": [
+     831383.65,
+     1148125.98,
+     755353.0
+    ],
+    "2025": [
+     1059223.23,
+     1607628.26,
+     755353.0
+    ],
+    "2026": [
+     -769979.49,
+     1682979.49,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Infrastructure and Development Services",
+    "2020": "Infrastructure and Development Services",
+    "2021": "Infrastructure and Development Services",
+    "2022": "Infrastructure and Development Services",
+    "2023": "Infrastructure and Development Services",
+    "2024": "Infrastructure Services",
+    "2025": "Infrastructure Services",
+    "2026": "Infrastructure Services"
+   }
+  },
+  "P19": {
+   "section": "needs",
+   "names": {
+    "2020": "Environment and Energy",
+    "2021": "Environment and Energy",
+    "2022": "Environment and Climate",
+    "2023": "Environment and Climate",
+    "2024": "Environment and Climate",
+    "2025": "Environment and Climate",
+    "2026": "Environment, Climate and Forestry"
+   },
+   "figures": {
+    "2020": [
+     16170232.11,
+     42677.05,
+     3210808.78
+    ],
+    "2021": [
+     14859447.08,
+     362675.75,
+     3379408.78
+    ],
+    "2022": [
+     15693558.96,
+     338454.56,
+     2309083.51
+    ],
+    "2023": [
+     15930224.59,
+     338454.56,
+     2678475.02
+    ],
+    "2024": [
+     18474265.3,
+     338454.56,
+     4223493.58
+    ],
+    "2025": [
+     19793823.45,
+     338454.56,
+     4441240.3
+    ],
+    "2026": [
+     93731179.28,
+     1106642.36,
+     28945273.95
+    ]
+   },
+   "groups": {
+    "2020": "Internal Corporate Services",
+    "2021": "Internal Corporate Services",
+    "2022": "Internal Corporate Services",
+    "2023": "Corporate Services",
+    "2024": "Corporate Services",
+    "2025": "Corporate Services",
+    "2026": "Corporate Services"
+   }
+  },
+  "P20": {
+   "section": "needs",
+   "names": {
+    "2019": "Exhibition Place",
+    "2020": "Exhibition Place",
+    "2021": "Exhibition Place",
+    "2022": "Exhibition Place",
+    "2023": "Exhibition Place",
+    "2024": "Exhibition Place",
+    "2025": "Exhibition Place",
+    "2026": "Exhibition Place"
+   },
+   "figures": {
+    "2019": [
+     -513498.06,
+     2140998.06,
+     1787500.0
+    ],
+    "2020": [
+     -1093430.22,
+     2430929.75,
+     1837500.0
+    ],
+    "2021": [
+     11610290.0,
+     1530709.0,
+     5140999.0
+    ],
+    "2022": [
+     3125000.0,
+     1682500.0,
+     1507500.0
+    ],
+    "2023": [
+     2024999.86,
+     1682500.0,
+     1507500.0
+    ],
+    "2024": [
+     625000.0,
+     1682500.0,
+     1507500.0
+    ],
+    "2025": [
+     250000.0,
+     1707500.0,
+     1507500.0
+    ],
+    "2026": [
+     -2600000.19,
+     899878.0,
+     499878.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P21": {
+   "section": "needs",
+   "names": {
+    "2019": "Toronto Fire Services",
+    "2020": "Toronto Fire Services",
+    "2021": "Toronto Fire Services",
+    "2022": "Toronto Fire Services",
+    "2023": "Toronto Fire Services",
+    "2024": "Toronto Fire Services",
+    "2025": "Toronto Fire Services",
+    "2026": "Toronto Fire Services"
+   },
+   "figures": {
+    "2019": [
+     465789765.21,
+     10123461.64,
+     130000.0
+    ],
+    "2020": [
+     472709344.29,
+     3892983.76,
+     0.0
+    ],
+    "2021": [
+     478371380.41,
+     10246506.09,
+     0.0
+    ],
+    "2022": [
+     495067383.73,
+     7630400.0,
+     0.0
+    ],
+    "2023": [
+     501279223.51,
+     1827400.0,
+     101760.0
+    ],
+    "2024": [
+     516203158.55,
+     1827400.0,
+     0.0
+    ],
+    "2025": [
+     546597162.53,
+     1827400.0,
+     0.0
+    ],
+    "2026": [
+     557074989.86,
+     1827400.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Infrastructure and Development Services",
+    "2020": "Infrastructure and Development Services",
+    "2021": "Infrastructure and Development Services",
+    "2022": "Infrastructure and Development Services",
+    "2023": "Community and Social Services",
+    "2024": "Community and Social Services",
+    "2025": "Community and Social Services",
+    "2026": "Community and Emergency Services"
+   }
+  },
+  "P22": {
+   "section": "needs",
+   "names": {
+    "2019": "Fleet Services",
+    "2020": "Fleet Services",
+    "2021": "Fleet Services",
+    "2022": "Fleet Services",
+    "2023": "Fleet Services",
+    "2024": "Fleet Services",
+    "2025": "Fleet Services",
+    "2026": "Fleet Services"
+   },
+   "figures": {
+    "2019": [
+     -2056638.03,
+     2225155.91,
+     0.0
+    ],
+    "2020": [
+     25201514.45,
+     2244194.72,
+     129200.65
+    ],
+    "2021": [
+     23207087.26,
+     1175546.96,
+     129200.64
+    ],
+    "2022": [
+     27553867.34,
+     1648799.76,
+     0.0
+    ],
+    "2023": [
+     29859465.4,
+     2706000.0,
+     0.0
+    ],
+    "2024": [
+     32009329.73,
+     2983000.0,
+     0.0
+    ],
+    "2025": [
+     31318492.61,
+     3483000.0,
+     0.0
+    ],
+    "2026": [
+     36730678.92,
+     3683000.0,
+     2469579.0
+    ]
+   },
+   "groups": {
+    "2019": "Internal Corporate Services",
+    "2020": "Internal Corporate Services",
+    "2021": "Internal Corporate Services",
+    "2022": "Internal Corporate Services",
+    "2023": "Corporate Services",
+    "2024": "Corporate Services",
+    "2025": "Corporate Services",
+    "2026": "Corporate Services"
+   }
+  },
+  "P23": {
+   "section": "needs",
+   "names": {
+    "2019": "Heritage Toronto",
+    "2020": "Heritage Toronto",
+    "2021": "Heritage Toronto",
+    "2022": "Heritage Toronto",
+    "2023": "Heritage Toronto",
+    "2024": "Heritage Toronto",
+    "2025": "Heritage Toronto",
+    "2026": "Heritage Toronto"
+   },
+   "figures": {
+    "2019": [
+     399884.04,
+     1360.53,
+     0.0
+    ],
+    "2020": [
+     429502.49,
+     1579.87,
+     0.0
+    ],
+    "2021": [
+     449951.24,
+     1558.24,
+     0.0
+    ],
+    "2022": [
+     511207.76,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     574521.03,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     638965.24,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     682902.27,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     742171.5,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P24": {
+   "section": "needs",
+   "names": {
+    "2019": "Information and Technology",
+    "2020": "Technology Services",
+    "2021": "Technology Services",
+    "2022": "Technology Services",
+    "2023": "Technology Services",
+    "2024": "Technology Services",
+    "2025": "Technology Services",
+    "2026": "Technology Services"
+   },
+   "figures": {
+    "2019": [
+     83676400.54,
+     138842.0,
+     4675267.26
+    ],
+    "2020": [
+     95858383.59,
+     211776.75,
+     4789381.57
+    ],
+    "2021": [
+     109832265.65,
+     203851.94,
+     4994881.57
+    ],
+    "2022": [
+     114301000.36,
+     10207.0,
+     4994881.57
+    ],
+    "2023": [
+     115617212.23,
+     10207.0,
+     4994881.57
+    ],
+    "2024": [
+     136542391.81,
+     10207.0,
+     9393881.57
+    ],
+    "2025": [
+     153633669.94,
+     10207.0,
+     13996852.2
+    ],
+    "2026": [
+     164726008.35,
+     10207.0,
+     16358174.61
+    ]
+   },
+   "groups": {
+    "2019": "Internal Corporate Services",
+    "2020": "Internal Corporate Services",
+    "2021": "Internal Corporate Services",
+    "2022": "Internal Corporate Services",
+    "2023": "Corporate Services",
+    "2024": "Corporate Services",
+    "2025": "Corporate Services",
+    "2026": "Corporate Services"
+   }
+  },
+  "P25": {
+   "section": "needs",
+   "names": {
+    "2019": "Office of the Integrity Commissioner",
+    "2020": "Office of the Integrity Commissioner",
+    "2021": "Office of the Integrity Commissioner",
+    "2022": "Office of the Integrity Commissioner",
+    "2023": "Office of the Integrity Commissioner",
+    "2024": "Office of the Integrity Commissioner",
+    "2025": "Office of the Integrity Commissioner",
+    "2026": "Office of the Integrity Commissioner"
+   },
+   "figures": {
+    "2019": [
+     571260.81,
+     4464.53,
+     0.0
+    ],
+    "2020": [
+     761001.62,
+     1405.16,
+     0.0
+    ],
+    "2021": [
+     649670.85,
+     91642.39,
+     100000.0
+    ],
+    "2022": [
+     671587.2,
+     90000.0,
+     100000.0
+    ],
+    "2023": [
+     669596.32,
+     90000.0,
+     100000.0
+    ],
+    "2024": [
+     717163.7,
+     90000.0,
+     100000.0
+    ],
+    "2025": [
+     730790.62,
+     100000.0,
+     100000.0
+    ],
+    "2026": [
+     847520.3,
+     25000.0,
+     100000.0
+    ]
+   },
+   "groups": {
+    "2019": "Accountability Offices",
+    "2020": "Accountability Offices",
+    "2021": "Accountability Offices",
+    "2022": "Accountability Offices",
+    "2023": "Accountability Offices",
+    "2024": "Accountability Offices",
+    "2025": "Accountability Offices",
+    "2026": "Accountability Offices"
+   }
+  },
+  "P26": {
+   "section": "needs",
+   "names": {
+    "2019": "Legal Services",
+    "2020": "Legal Services",
+    "2021": "Legal Services",
+    "2022": "Legal Services",
+    "2023": "Legal Services",
+    "2024": "Legal Services",
+    "2025": "Legal Services",
+    "2026": "Legal Services"
+   },
+   "figures": {
+    "2019": [
+     21316478.02,
+     75570.09,
+     1790097.0
+    ],
+    "2020": [
+     48994909.67,
+     115013.42,
+     7621752.9
+    ],
+    "2021": [
+     45090950.35,
+     120348.4,
+     7621752.9
+    ],
+    "2022": [
+     42421993.1,
+     0.0,
+     7697019.9
+    ],
+    "2023": [
+     45688553.84,
+     0.0,
+     7886388.02
+    ],
+    "2024": [
+     47796207.83,
+     0.0,
+     7607596.63
+    ],
+    "2025": [
+     49563494.9,
+     0.0,
+     7004741.5
+    ],
+    "2026": [
+     58401204.65,
+     0.0,
+     6409313.8
+    ]
+   },
+   "groups": {
+    "2019": "Other City Programs",
+    "2020": "Other City Programs",
+    "2021": "Other City Programs",
+    "2022": "Other City Programs",
+    "2023": "Other City Programs",
+    "2024": "Other City Programs",
+    "2025": "Other City Programs",
+    "2026": "Other City Programs"
+   }
+  },
+  "P27": {
+   "section": "needs",
+   "names": {
+    "2019": "Long-Term Care Homes and Services",
+    "2020": "Seniors Services and Long-Term Care",
+    "2021": "Seniors Services and Long-Term Care",
+    "2022": "Seniors Services and Long-Term Care",
+    "2023": "Seniors Services and Long-Term Care",
+    "2024": "Seniors Services and Long-Term Care",
+    "2025": "Seniors Services and Long-Term Care",
+    "2026": "Seniors Services and Long-Term Care"
+   },
+   "figures": {
+    "2019": [
+     47469138.54,
+     1959788.19,
+     0.0
+    ],
+    "2020": [
+     47347564.25,
+     1071652.82,
+     466330.76
+    ],
+    "2021": [
+     67448086.83,
+     1088697.93,
+     0.0
+    ],
+    "2022": [
+     72128146.23,
+     1186393.99,
+     0.0
+    ],
+    "2023": [
+     92221131.42,
+     1268134.06,
+     0.0
+    ],
+    "2024": [
+     78072252.03,
+     1332871.89,
+     0.0
+    ],
+    "2025": [
+     79342239.25,
+     1410323.38,
+     0.0
+    ],
+    "2026": [
+     114324864.39,
+     1383934.41,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Community and Social Services",
+    "2020": "Community and Social Services",
+    "2021": "Community and Social Services",
+    "2022": "Community and Social Services",
+    "2023": "Community and Social Services",
+    "2024": "Community and Social Services",
+    "2025": "Community and Social Services",
+    "2026": "Community Development and Social Services"
+   }
+  },
+  "P28": {
+   "section": "needs",
+   "names": {
+    "2019": "Mayor's Office",
+    "2020": "Mayor's Office",
+    "2021": "Mayor's Office",
+    "2022": "Mayor's Office",
+    "2023": "Mayor's Office",
+    "2024": "Mayor's Office",
+    "2025": "Mayor's Office",
+    "2026": "Mayor's Office"
+   },
+   "figures": {
+    "2019": [
+     2567004.65,
+     0.0,
+     0.0
+    ],
+    "2020": [
+     2567004.65,
+     0.0,
+     0.0
+    ],
+    "2021": [
+     2567004.66,
+     0.0,
+     0.0
+    ],
+    "2022": [
+     2567004.74,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     2936536.04,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     3008771.31,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     3061385.25,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     3194000.08,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Other City Programs",
+    "2020": "Other City Programs",
+    "2021": "Other City Programs",
+    "2022": "Other City Programs",
+    "2023": "Other City Programs",
+    "2024": "Other City Programs",
+    "2025": "Other City Programs",
+    "2026": "Other City Programs"
+   }
+  },
+  "P29": {
+   "section": "needs",
+   "names": {
+    "2019": "Municipal Licensing and Standards",
+    "2020": "Municipal Licensing and Standards",
+    "2021": "Municipal Licensing and Standards",
+    "2022": "Municipal Licensing and Standards",
+    "2023": "Municipal Licensing and Standards",
+    "2024": "Municipal Licensing and Standards",
+    "2025": "Municipal Licensing and Standards",
+    "2026": "Municipal Licensing and Standards"
+   },
+   "figures": {
+    "2019": [
+     19182822.61,
+     873101.07,
+     0.0
+    ],
+    "2020": [
+     6740882.44,
+     6564466.66,
+     1260762.8
+    ],
+    "2021": [
+     22870456.43,
+     2378119.12,
+     7739165.19
+    ],
+    "2022": [
+     27443072.51,
+     1820202.45,
+     6928564.19
+    ],
+    "2023": [
+     26036660.55,
+     1831224.45,
+     4453474.19
+    ],
+    "2024": [
+     27492983.97,
+     4070224.45,
+     4532943.92
+    ],
+    "2025": [
+     23844862.48,
+     6670224.45,
+     2992307.73
+    ],
+    "2026": [
+     25156294.92,
+     7570224.45,
+     2992307.73
+    ]
+   },
+   "groups": {
+    "2019": "Infrastructure and Development Services",
+    "2020": "Infrastructure and Development Services",
+    "2021": "Infrastructure and Development Services",
+    "2022": "Infrastructure and Development Services",
+    "2023": "Infrastructure and Development Services",
+    "2024": "Infrastructure Services",
+    "2025": "Infrastructure Services",
+    "2026": "Infrastructure Services"
+   }
+  },
+  "P30": {
+   "section": "corporate",
+   "names": {
+    "2019": "Non-Program Expenditures",
+    "2020": "Non-Program Expenditures",
+    "2021": "Non-Program Expenditures",
+    "2022": "Non-Program Expenditures",
+    "2023": "Non-Program Expenditures",
+    "2024": "Non-Program Expenditures",
+    "2025": "Non-Program Expenditures",
+    "2026": "Non-Program Expenditures"
+   },
+   "figures": {
+    "2019": [
+     437633273.06,
+     89104600.0,
+     160503440.44
+    ],
+    "2020": [
+     375784764.66,
+     85528274.0,
+     174365122.39
+    ],
+    "2021": [
+     377482408.84,
+     88453389.79,
+     153424648.21
+    ],
+    "2022": [
+     595323262.45,
+     139961751.45,
+     180221942.31
+    ],
+    "2023": [
+     447567308.24,
+     147033072.31,
+     173505308.8
+    ],
+    "2024": [
+     571057518.59,
+     189171462.2,
+     237065845.31
+    ],
+    "2025": [
+     530577753.18,
+     163460592.02,
+     177090362.4
+    ],
+    "2026": [
+     356971580.0,
+     147579036.1,
+     179269016.71
+    ]
+   }
+  },
+  "P31": {
+   "section": "corporate",
+   "names": {
+    "2019": "Non-Program Revenues",
+    "2020": "Non-Program Revenues",
+    "2021": "Non-Program Revenues",
+    "2022": "Non-Program Revenues",
+    "2023": "Non-Program Revenues",
+    "2024": "Non-Program Revenues",
+    "2025": "Non-Program Revenues",
+    "2026": "Non-Program Revenues"
+   },
+   "figures": {
+    "2019": [
+     -1388096209.15,
+     47608421.0,
+     51711652.3
+    ],
+    "2020": [
+     -1467448419.96,
+     68046170.0,
+     55463843.5
+    ],
+    "2021": [
+     -2787931406.62,
+     67718479.94,
+     12724700.2
+    ],
+    "2022": [
+     -2745414567.61,
+     68038752.0,
+     7804690.12
+    ],
+    "2023": [
+     -2479236281.32,
+     123038752.0,
+     17344596.45
+    ],
+    "2024": [
+     -1780501654.44,
+     55000000.0,
+     344256202.41
+    ],
+    "2025": [
+     -1797023926.38,
+     193700000.0,
+     510420826.99
+    ],
+    "2026": [
+     -1799152567.4,
+     122900000.0,
+     581006672.45
+    ]
+   }
+  },
+  "P32": {
+   "section": "corporate",
+   "names": {
+    "2019": "Non-Program Taxation Tax Levy",
+    "2020": "Non-Program Taxation Tax Levy",
+    "2021": "Non-Program Taxation Tax Levy",
+    "2022": "Non-Program Taxation Tax Levy",
+    "2023": "Non-Program Taxation Tax Levy",
+    "2024": "Non-Program Taxation Tax Levy",
+    "2025": "Non-Program Taxation Tax Levy",
+    "2026": "Non-Program Taxation Tax Levy"
+   },
+   "figures": {
+    "2019": [
+     0.0,
+     84586103.6,
+     0.0
+    ],
+    "2020": [
+     0.0,
+     132159865.0,
+     0.0
+    ],
+    "2021": [
+     0.0,
+     181988829.0,
+     0.0
+    ],
+    "2022": [
+     0.0,
+     233587843.0,
+     0.0
+    ],
+    "2023": [
+     0.0,
+     292482479.27,
+     0.0
+    ],
+    "2024": [
+     0.0,
+     354795345.27,
+     0.0
+    ],
+    "2025": [
+     0.0,
+     424456346.27,
+     0.0
+    ],
+    "2026": [
+     0.0,
+     458753609.27,
+     0.0
+    ]
+   }
+  },
+  "P33": {
+   "section": "needs",
+   "names": {
+    "2020": "Office of Emergency Management",
+    "2021": "Office of Emergency Management",
+    "2022": "Office of Emergency Management",
+    "2023": "Office of Emergency Management",
+    "2024": "Toronto Emergency Management",
+    "2025": "Toronto Emergency Management",
+    "2026": "Toronto Emergency Management"
+   },
+   "figures": {
+    "2020": [
+     2605757.77,
+     338.95,
+     0.0
+    ],
+    "2021": [
+     3251580.3,
+     4627.41,
+     0.0
+    ],
+    "2022": [
+     3006183.99,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     5127886.54,
+     0.0,
+     333743.0
+    ],
+    "2024": [
+     5678189.71,
+     0.0,
+     699364.3
+    ],
+    "2025": [
+     5246631.86,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     5719812.86,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2020": "Infrastructure and Development Services",
+    "2021": "Infrastructure and Development Services",
+    "2022": "Infrastructure and Development Services",
+    "2023": "Infrastructure and Development Services",
+    "2024": "Infrastructure Services",
+    "2025": "Infrastructure Services",
+    "2026": "Community and Emergency Services"
+   }
+  },
+  "P34": {
+   "section": "needs",
+   "names": {
+    "2019": "Office of the Chief Financial Officer and Treasurer",
+    "2020": "Office of the Chief Financial Officer and Treasurer",
+    "2021": "Office of the Chief Financial Officer and Treasurer",
+    "2022": "Office of the Chief Financial Officer and Treasurer",
+    "2023": "Office of the Chief Financial Officer and Treasurer",
+    "2024": "Office of the Chief Financial Officer and Treasurer",
+    "2025": "Office of the Chief Financial Officer and Treasurer",
+    "2026": "Office of the Chief Financial Officer and Treasurer"
+   },
+   "figures": {
+    "2019": [
+     13277615.28,
+     80141.99,
+     1974742.05
+    ],
+    "2020": [
+     14532137.89,
+     38203.54,
+     1818930.49
+    ],
+    "2021": [
+     14446451.67,
+     32455.22,
+     1782318.96
+    ],
+    "2022": [
+     14729626.23,
+     0.0,
+     1785144.96
+    ],
+    "2023": [
+     15902163.52,
+     0.0,
+     2598970.07
+    ],
+    "2024": [
+     17233534.45,
+     0.0,
+     2792511.94
+    ],
+    "2025": [
+     36704486.95,
+     135509.0,
+     3431011.61
+    ],
+    "2026": [
+     41609516.53,
+     135509.0,
+     3436907.77
+    ]
+   },
+   "groups": {
+    "2019": "Finance and Treasury Services",
+    "2020": "Finance and Treasury Services",
+    "2021": "Finance and Treasury Services",
+    "2022": "Finance and Treasury Services",
+    "2023": "Finance and Treasury Services",
+    "2024": "Finance and Treasury Services",
+    "2025": "Finance and Treasury Services",
+    "2026": "Finance and Treasury Services"
+   }
+  },
+  "P35": {
+   "section": "needs",
+   "names": {
+    "2021": "Office of the Chief Information Security Officer",
+    "2022": "Office of the Chief Information Security Officer",
+    "2023": "Office of the Chief Information Security Officer",
+    "2024": "Office of the Chief Information Security Officer",
+    "2025": "Toronto Cyber Security",
+    "2026": "Toronto Cyber Security"
+   },
+   "figures": {
+    "2021": [
+     28437688.36,
+     0.0,
+     382523.85
+    ],
+    "2022": [
+     44662483.2,
+     0.0,
+     5000000.0
+    ],
+    "2023": [
+     37976824.84,
+     65527.25,
+     3000000.0
+    ],
+    "2024": [
+     33872690.1,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     35127203.84,
+     0.0,
+     601058.0
+    ],
+    "2026": [
+     35992429.81,
+     0.0,
+     429340.0
+    ]
+   },
+   "groups": {
+    "2021": "Internal Corporate Services",
+    "2022": "Internal Corporate Services",
+    "2023": "Corporate Services",
+    "2024": "Corporate Services",
+    "2025": "Corporate Services",
+    "2026": "Corporate Services"
+   }
+  },
+  "P36": {
+   "section": "needs",
+   "names": {
+    "2019": "Office of the Controller",
+    "2020": "Office of the Controller",
+    "2021": "Office of the Controller",
+    "2022": "Office of the Controller",
+    "2023": "Office of the Controller",
+    "2024": "Office of the Controller",
+    "2025": "Financial Operations and Control",
+    "2026": "Financial Operations and Control"
+   },
+   "figures": {
+    "2019": [
+     32465423.26,
+     138915.22,
+     4390381.11
+    ],
+    "2020": [
+     42425102.02,
+     272057.32,
+     3072844.62
+    ],
+    "2021": [
+     42036002.26,
+     221094.29,
+     2743148.8
+    ],
+    "2022": [
+     44996900.31,
+     50608.81,
+     1728734.11
+    ],
+    "2023": [
+     46972044.04,
+     116778.03,
+     5370256.32
+    ],
+    "2024": [
+     50259803.48,
+     148404.0,
+     4910490.09
+    ],
+    "2025": [
+     35260354.37,
+     0.0,
+     6086825.13
+    ],
+    "2026": [
+     37949635.34,
+     0.0,
+     7016098.61
+    ]
+   },
+   "groups": {
+    "2019": "Finance and Treasury Services",
+    "2020": "Finance and Treasury Services",
+    "2021": "Finance and Treasury Services",
+    "2022": "Finance and Treasury Services",
+    "2023": "Finance and Treasury Services",
+    "2024": "Finance and Treasury Services",
+    "2025": "Finance and Treasury Services",
+    "2026": "Finance and Treasury Services"
+   }
+  },
+  "P37": {
+   "section": "needs",
+   "names": {
+    "2019": "Office of the Lobbyist Registrar",
+    "2020": "Office of the Lobbyist Registrar",
+    "2021": "Office of the Lobbyist Registrar",
+    "2022": "Office of the Lobbyist Registrar",
+    "2023": "Office of the Lobbyist Registrar",
+    "2024": "Office of the Lobbyist Registrar",
+    "2025": "Office of the Lobbyist Registrar",
+    "2026": "Office of the Lobbyist Registrar"
+   },
+   "figures": {
+    "2019": [
+     1233394.06,
+     1687.68,
+     0.0
+    ],
+    "2020": [
+     1250209.06,
+     1754.68,
+     0.0
+    ],
+    "2021": [
+     1234235.08,
+     1773.78,
+     0.0
+    ],
+    "2022": [
+     1256629.95,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     1267736.66,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     1381346.38,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     1420000.0,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     1482934.82,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Accountability Offices",
+    "2020": "Accountability Offices",
+    "2021": "Accountability Offices",
+    "2022": "Accountability Offices",
+    "2023": "Accountability Offices",
+    "2024": "Accountability Offices",
+    "2025": "Accountability Offices",
+    "2026": "Accountability Offices"
+   }
+  },
+  "P38": {
+   "section": "needs",
+   "names": {
+    "2019": "Office of the Ombudsman",
+    "2020": "Office of the Ombudsman",
+    "2021": "Office of the Ombudsman",
+    "2022": "Office of the Ombudsman",
+    "2023": "Office of the Ombudsman",
+    "2024": "Office of the Ombudsman",
+    "2025": "Office of the Ombudsman",
+    "2026": "Office of the Ombudsman"
+   },
+   "figures": {
+    "2019": [
+     1988650.13,
+     2244.85,
+     0.0
+    ],
+    "2020": [
+     2185362.58,
+     10365.59,
+     0.0
+    ],
+    "2021": [
+     2257771.15,
+     13537.54,
+     0.0
+    ],
+    "2022": [
+     2688479.27,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     3664575.41,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     3792062.71,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     3985608.04,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     4253698.33,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Accountability Offices",
+    "2020": "Accountability Offices",
+    "2021": "Accountability Offices",
+    "2022": "Accountability Offices",
+    "2023": "Accountability Offices",
+    "2024": "Accountability Offices",
+    "2025": "Accountability Offices",
+    "2026": "Accountability Offices"
+   }
+  },
+  "P39": {
+   "section": "needs",
+   "names": {
+    "2019": "Parks, Forestry and Recreation",
+    "2020": "Parks, Forestry and Recreation",
+    "2021": "Parks, Forestry and Recreation",
+    "2022": "Parks, Forestry and Recreation",
+    "2023": "Parks, Forestry and Recreation",
+    "2024": "Parks, Forestry and Recreation",
+    "2025": "Parks, Recreation and Forestry",
+    "2026": "Parks and Recreation"
+   },
+   "figures": {
+    "2019": [
+     329338634.99,
+     15824349.31,
+     20127994.16
+    ],
+    "2020": [
+     324166259.59,
+     14155953.13,
+     15254734.11
+    ],
+    "2021": [
+     343957944.8,
+     15382371.47,
+     14988246.51
+    ],
+    "2022": [
+     353997639.96,
+     9123806.21,
+     18946937.88
+    ],
+    "2023": [
+     349111023.68,
+     8866743.22,
+     18297150.35
+    ],
+    "2024": [
+     362816287.51,
+     8676830.93,
+     28369464.85
+    ],
+    "2025": [
+     401374903.74,
+     10089013.14,
+     30525170.79
+    ],
+    "2026": [
+     368981867.93,
+     7836555.63,
+     1391757.45
+    ]
+   },
+   "groups": {
+    "2019": "Community and Social Services",
+    "2020": "Community and Social Services",
+    "2021": "Community and Social Services",
+    "2022": "Community and Social Services",
+    "2023": "Community and Social Services",
+    "2024": "Community and Social Services",
+    "2025": "Community and Social Services",
+    "2026": "Community and Emergency Services"
+   }
+  },
+  "P40": {
+   "section": "needs",
+   "names": {
+    "2019": "Policy, Planning, Finance and Administration",
+    "2020": "Policy, Planning, Finance and Administration",
+    "2021": "Policy, Planning, Finance and Administration",
+    "2022": "Policy, Planning, Finance and Administration",
+    "2023": "Policy, Planning, Finance and Administration",
+    "2024": "Policy, Planning, Finance and Administration",
+    "2025": "Policy, Planning, Finance and Administration",
+    "2026": "Policy, Planning, Finance and Administration"
+   },
+   "figures": {
+    "2019": [
+     9098263.45,
+     108777.22,
+     0.0
+    ],
+    "2020": [
+     5300008.24,
+     50625.24,
+     0.0
+    ],
+    "2021": [
+     5010363.92,
+     36872.24,
+     0.0
+    ],
+    "2022": [
+     4860363.62,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     5209074.55,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     7860068.26,
+     0.0,
+     2364707.0
+    ],
+    "2025": [
+     8223063.63,
+     0.0,
+     2236146.71
+    ],
+    "2026": [
+     8709392.57,
+     0.0,
+     1500392.57
+    ]
+   },
+   "groups": {
+    "2019": "Infrastructure and Development Services",
+    "2020": "Infrastructure and Development Services",
+    "2021": "Infrastructure and Development Services",
+    "2022": "Infrastructure and Development Services",
+    "2023": "Infrastructure and Development Services",
+    "2024": "Infrastructure Services",
+    "2025": "Infrastructure Services",
+    "2026": "Infrastructure Services"
+   }
+  },
+  "P41": {
+   "section": "needs",
+   "names": {
+    "2019": "Yonge-Dundas Square",
+    "2020": "Yonge-Dundas Square",
+    "2021": "Yonge-Dundas Square",
+    "2022": "Yonge-Dundas Square",
+    "2023": "Yonge-Dundas Square",
+    "2024": "Yonge-Dundas Square",
+    "2025": "Sankofa Square",
+    "2026": "Sankofa Square"
+   },
+   "figures": {
+    "2019": [
+     -53100.28,
+     53100.33,
+     0.0
+    ],
+    "2020": [
+     61251.3,
+     125748.48,
+     187000.0
+    ],
+    "2021": [
+     1314170.99,
+     25522.79,
+     0.0
+    ],
+    "2022": [
+     1265283.0,
+     0.0,
+     100000.0
+    ],
+    "2023": [
+     1331885.99,
+     0.0,
+     33519.0
+    ],
+    "2024": [
+     1739920.67,
+     0.0,
+     230000.0
+    ],
+    "2025": [
+     1496942.2,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     1496942.0,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P42": {
+   "section": "needs",
+   "names": {
+    "2019": "Shelter, Support and Housing Administration",
+    "2020": "Shelter, Support and Housing Administration",
+    "2021": "Shelter, Support and Housing Administration",
+    "2022": "Shelter, Support and Housing Administration",
+    "2023": "Shelter, Support and Housing Administration",
+    "2024": "Toronto Shelter and Support Services",
+    "2025": "Toronto Shelter and Support Services",
+    "2026": "Toronto Shelter and Support Services"
+   },
+   "figures": {
+    "2019": [
+     483112917.44,
+     1371439.38,
+     21522653.04
+    ],
+    "2020": [
+     509382778.48,
+     1668015.03,
+     4261996.0
+    ],
+    "2021": [
+     776496588.99,
+     1729937.4,
+     954608.0
+    ],
+    "2022": [
+     453156570.43,
+     1456079.72,
+     0.0
+    ],
+    "2023": [
+     504412261.74,
+     1422582.56,
+     14095432.9
+    ],
+    "2024": [
+     486363608.98,
+     2592165.17,
+     0.0
+    ],
+    "2025": [
+     234374163.88,
+     64705121.69,
+     57091083.24
+    ],
+    "2026": [
+     504912902.65,
+     57982296.74,
+     327654263.37
+    ]
+   },
+   "groups": {
+    "2019": "Community and Social Services",
+    "2020": "Community and Social Services",
+    "2021": "Community and Social Services",
+    "2022": "Community and Social Services",
+    "2023": "Community and Social Services",
+    "2024": "Community and Social Services",
+    "2025": "Community and Social Services",
+    "2026": "Community and Emergency Services"
+   }
+  },
+  "P43": {
+   "section": "needs",
+   "names": {
+    "2019": "Social Development, Finance and Administration",
+    "2020": "Social Development, Finance and Administration",
+    "2021": "Social Development, Finance and Administration",
+    "2022": "Social Development, Finance and Administration",
+    "2023": "Social Development, Finance and Administration",
+    "2024": "Social Development, Finance and Administration",
+    "2025": "Social Development",
+    "2026": "Social Development"
+   },
+   "figures": {
+    "2019": [
+     52776158.05,
+     126860.11,
+     4485517.0
+    ],
+    "2020": [
+     61194229.37,
+     179432.55,
+     2408936.35
+    ],
+    "2021": [
+     69517674.84,
+     181839.65,
+     2412159.7
+    ],
+    "2022": [
+     80238491.58,
+     184916.56,
+     818223.78
+    ],
+    "2023": [
+     85162266.3,
+     67100.0,
+     3208801.44
+    ],
+    "2024": [
+     110068504.34,
+     67100.0,
+     0.0
+    ],
+    "2025": [
+     121431614.4,
+     67100.0,
+     0.0
+    ],
+    "2026": [
+     147255060.73,
+     66250.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Community and Social Services",
+    "2020": "Community and Social Services",
+    "2021": "Community and Social Services",
+    "2022": "Community and Social Services",
+    "2023": "Community and Social Services",
+    "2024": "Community and Social Services",
+    "2025": "Community and Social Services",
+    "2026": "Community Development and Social Services"
+   }
+  },
+  "P44": {
+   "section": "rate",
+   "names": {
+    "2019": "Solid Waste Management Services",
+    "2020": "Solid Waste Management Services",
+    "2021": "Solid Waste Management Services",
+    "2022": "Solid Waste Management Services",
+    "2023": "Solid Waste Management Services",
+    "2024": "Solid Waste Management Services",
+    "2025": "Solid Waste Management Services",
+    "2026": "Solid Waste Management Services"
+   },
+   "figures": {
+    "2019": [
+     -74743856.49,
+     74743855.97,
+     0.0
+    ],
+    "2020": [
+     -74990201.28,
+     74990201.4,
+     0.0
+    ],
+    "2021": [
+     -75542602.66,
+     75542602.79,
+     0.0
+    ],
+    "2022": [
+     -75948013.98,
+     75948013.98,
+     0.0
+    ],
+    "2023": [
+     -87389605.48,
+     87389605.48,
+     0.0
+    ],
+    "2024": [
+     -115974189.69,
+     115974189.69,
+     0.0
+    ],
+    "2025": [
+     -113825433.23,
+     113825433.23,
+     0.0
+    ],
+    "2026": [
+     -83787745.36,
+     83787745.36,
+     0.0
+    ]
+   }
+  },
+  "P45": {
+   "section": "needs",
+   "names": {
+    "2019": "Theatres",
+    "2020": "TO Live",
+    "2021": "TO Live",
+    "2022": "TO Live",
+    "2023": "TO Live",
+    "2024": "TO Live",
+    "2025": "TO Live",
+    "2026": "TO Live"
+   },
+   "figures": {
+    "2019": [
+     5975087.47,
+     2392371.99,
+     3092999.96
+    ],
+    "2020": [
+     4759459.74,
+     3531149.61,
+     2691457.96
+    ],
+    "2021": [
+     11795327.86,
+     181633.15,
+     999999.96
+    ],
+    "2022": [
+     6574885.49,
+     3532178.77,
+     2047999.96
+    ],
+    "2023": [
+     6875554.55,
+     3234445.77,
+     3937999.96
+    ],
+    "2024": [
+     5239801.79,
+     3612197.77,
+     3252999.96
+    ],
+    "2025": [
+     6387840.24,
+     3992429.77,
+     4232019.96
+    ],
+    "2026": [
+     6406375.6,
+     3294630.77,
+     3302755.96
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P46": {
+   "section": "needs",
+   "names": {
+    "2019": "Toronto and Region Conservation Authority",
+    "2020": "Toronto and Region Conservation Authority",
+    "2021": "Toronto and Region Conservation Authority",
+    "2022": "Toronto and Region Conservation Authority",
+    "2023": "Toronto and Region Conservation Authority",
+    "2024": "Toronto and Region Conservation Authority",
+    "2025": "Toronto and Region Conservation Authority",
+    "2026": "Toronto and Region Conservation Authority"
+   },
+   "figures": {
+    "2019": [
+     3832814.85,
+     0.0,
+     0.0
+    ],
+    "2020": [
+     4267613.9,
+     0.0,
+     0.0
+    ],
+    "2021": [
+     4865044.9,
+     0.0,
+     0.0
+    ],
+    "2022": [
+     5459252.9,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     5545477.32,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     5850669.39,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     6048952.62,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     6259383.24,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P47": {
+   "section": "needs",
+   "names": {
+    "2020": "Toronto Atmospheric Fund",
+    "2021": "Toronto Atmospheric Fund",
+    "2022": "Toronto Atmospheric Fund",
+    "2023": "Toronto Atmospheric Fund",
+    "2024": "Toronto Atmospheric Fund",
+    "2025": "Toronto Atmospheric Fund",
+    "2026": "Toronto Atmospheric Fund"
+   },
+   "figures": {
+    "2020": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2021": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2022": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P48": {
+   "section": "needs",
+   "names": {
+    "2019": "Toronto Building",
+    "2020": "Toronto Building",
+    "2021": "Toronto Building",
+    "2022": "Toronto Building",
+    "2023": "Toronto Building",
+    "2024": "Toronto Building",
+    "2025": "Toronto Building",
+    "2026": "Toronto Building"
+   },
+   "figures": {
+    "2019": [
+     -10203362.75,
+     1949271.73,
+     7640117.01
+    ],
+    "2020": [
+     -8170176.92,
+     2128653.73,
+     10105364.9
+    ],
+    "2021": [
+     -7565606.71,
+     1686401.58,
+     10267683.52
+    ],
+    "2022": [
+     -1560167.76,
+     740201.62,
+     15326922.51
+    ],
+    "2023": [
+     2366212.78,
+     1029790.64,
+     19542891.57
+    ],
+    "2024": [
+     12377298.74,
+     980590.18,
+     29504742.42
+    ],
+    "2025": [
+     6431988.76,
+     1050330.74,
+     23248748.6
+    ],
+    "2026": [
+     12994641.44,
+     1064810.04,
+     29421879.94
+    ]
+   },
+   "groups": {
+    "2019": "Infrastructure and Development Services",
+    "2020": "Infrastructure and Development Services",
+    "2021": "Infrastructure and Development Services",
+    "2022": "Infrastructure and Development Services",
+    "2023": "Infrastructure and Development Services",
+    "2024": "Development and Growth Services",
+    "2025": "Development and Growth Services",
+    "2026": "Development and Growth Services"
+   }
+  },
+  "P49": {
+   "section": "needs",
+   "names": {
+    "2019": "Toronto Employment and Social Services",
+    "2020": "Toronto Employment and Social Services",
+    "2021": "Toronto Employment and Social Services",
+    "2022": "Toronto Employment and Social Services",
+    "2023": "Toronto Employment and Social Services",
+    "2024": "Toronto Employment and Social Services",
+    "2025": "Toronto Employment and Social Services",
+    "2026": "Toronto Employment and Social Services"
+   },
+   "figures": {
+    "2019": [
+     105264899.6,
+     1147191.11,
+     15408942.67
+    ],
+    "2020": [
+     98197596.07,
+     2005738.02,
+     10217603.82
+    ],
+    "2021": [
+     95170626.35,
+     1925166.28,
+     16305060.26
+    ],
+    "2022": [
+     100420734.76,
+     1983902.93,
+     20973710.76
+    ],
+    "2023": [
+     96860412.22,
+     2042373.47,
+     21267858.76
+    ],
+    "2024": [
+     102836240.4,
+     2009744.01,
+     24348314.85
+    ],
+    "2025": [
+     116787904.11,
+     2067282.33,
+     28356202.66
+    ],
+    "2026": [
+     124711463.85,
+     2172472.07,
+     26605238.14
+    ]
+   },
+   "groups": {
+    "2019": "Community and Social Services",
+    "2020": "Community and Social Services",
+    "2021": "Community and Social Services",
+    "2022": "Community and Social Services",
+    "2023": "Community and Social Services",
+    "2024": "Community and Social Services",
+    "2025": "Community and Social Services",
+    "2026": "Community Development and Social Services"
+   }
+  },
+  "P50": {
+   "section": "needs",
+   "names": {
+    "2019": "Toronto Paramedic Services",
+    "2020": "Toronto Paramedic Services",
+    "2021": "Toronto Paramedic Services",
+    "2022": "Toronto Paramedic Services",
+    "2023": "Toronto Paramedic Services",
+    "2024": "Toronto Paramedic Services",
+    "2025": "Toronto Paramedic Services",
+    "2026": "Toronto Paramedic Services"
+   },
+   "figures": {
+    "2019": [
+     76559569.52,
+     9175931.18,
+     0.0
+    ],
+    "2020": [
+     80127271.89,
+     10587982.75,
+     2008723.0
+    ],
+    "2021": [
+     88123731.31,
+     11487602.82,
+     3253607.0
+    ],
+    "2022": [
+     90242115.04,
+     12036555.53,
+     2149872.0
+    ],
+    "2023": [
+     98443328.79,
+     12407771.97,
+     2292668.0
+    ],
+    "2024": [
+     100106205.04,
+     14516057.7,
+     2856918.18
+    ],
+    "2025": [
+     111890435.68,
+     18554942.96,
+     0.0
+    ],
+    "2026": [
+     141681006.98,
+     33506160.69,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Community and Social Services",
+    "2020": "Community and Social Services",
+    "2021": "Community and Social Services",
+    "2022": "Community and Social Services",
+    "2023": "Community and Social Services",
+    "2024": "Community and Social Services",
+    "2025": "Community and Social Services",
+    "2026": "Community and Emergency Services"
+   }
+  },
+  "P51": {
+   "section": "rate",
+   "names": {
+    "2019": "Toronto Parking Authority",
+    "2020": "Toronto Parking Authority",
+    "2021": "Toronto Parking Authority",
+    "2022": "Toronto Parking Authority",
+    "2023": "Toronto Parking Authority",
+    "2024": "Toronto Parking Authority",
+    "2025": "Toronto Parking Authority",
+    "2026": "Toronto Parking Authority"
+   },
+   "figures": {
+    "2019": [
+     -66538245.78,
+     66538245.78,
+     0.0
+    ],
+    "2020": [
+     -70099999.9,
+     70099999.78,
+     0.0
+    ],
+    "2021": [
+     2237000.24,
+     0.0,
+     2237000.24
+    ],
+    "2022": [
+     -14401441.32,
+     14401441.32,
+     0.0
+    ],
+    "2023": [
+     -25443837.55,
+     25443837.55,
+     0.0
+    ],
+    "2024": [
+     -31921459.13,
+     31921459.13,
+     0.0
+    ],
+    "2025": [
+     -41920489.92,
+     41920489.92,
+     0.0
+    ],
+    "2026": [
+     -61127149.87,
+     61127149.87,
+     0.0
+    ]
+   }
+  },
+  "P52": {
+   "section": "needs",
+   "names": {
+    "2019": "Toronto Police Service",
+    "2020": "Toronto Police Service",
+    "2021": "Toronto Police Service",
+    "2022": "Toronto Police Service",
+    "2023": "Toronto Police Service",
+    "2024": "Toronto Police Service",
+    "2025": "Toronto Police Service",
+    "2026": "Toronto Police Service"
+   },
+   "figures": {
+    "2019": [
+     1005352928.65,
+     51259067.74,
+     29840500.0
+    ],
+    "2020": [
+     1053640829.96,
+     52504200.13,
+     29950300.04
+    ],
+    "2021": [
+     1066759249.1,
+     45499850.88,
+     32165800.04
+    ],
+    "2022": [
+     1116806100.13,
+     35995299.92,
+     34582900.04
+    ],
+    "2023": [
+     1170108307.0,
+     35995299.92,
+     39577400.04
+    ],
+    "2024": [
+     1221791200.23,
+     13712699.92,
+     61589400.04
+    ],
+    "2025": [
+     1317124299.23,
+     13712699.92,
+     47402400.04
+    ],
+    "2026": [
+     1467015520.26,
+     13712699.92,
+     47856100.04
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P53": {
+   "section": "needs",
+   "names": {
+    "2019": "Toronto Police Service Board",
+    "2020": "Toronto Police Service Board",
+    "2021": "Toronto Police Service Board",
+    "2022": "Toronto Police Service Board",
+    "2023": "Toronto Police Service Board",
+    "2024": "Toronto Police Service Board",
+    "2025": "Toronto Police Service Board",
+    "2026": "Toronto Police Service Board"
+   },
+   "figures": {
+    "2019": [
+     4232000.0,
+     529000.0,
+     2300000.04
+    ],
+    "2020": [
+     4342599.96,
+     424800.0,
+     2837000.04
+    ],
+    "2021": [
+     2906299.96,
+     424800.0,
+     1400000.04
+    ],
+    "2022": [
+     2620699.96,
+     424800.0,
+     1075700.04
+    ],
+    "2023": [
+     2827699.96,
+     424800.0,
+     1075700.04
+    ],
+    "2024": [
+     2996199.96,
+     424800.0,
+     1065700.04
+    ],
+    "2025": [
+     3105599.96,
+     424800.0,
+     1065700.04
+    ],
+    "2026": [
+     3283199.96,
+     424800.0,
+     1065700.04
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P54": {
+   "section": "needs",
+   "names": {
+    "2019": "Toronto Public Health",
+    "2020": "Toronto Public Health",
+    "2021": "Toronto Public Health",
+    "2022": "Toronto Public Health",
+    "2023": "Toronto Public Health",
+    "2024": "Toronto Public Health",
+    "2025": "Toronto Public Health",
+    "2026": "Toronto Public Health"
+   },
+   "figures": {
+    "2019": [
+     63121718.25,
+     1377103.92,
+     0.0
+    ],
+    "2020": [
+     68031411.16,
+     1377425.43,
+     0.0
+    ],
+    "2021": [
+     123079943.35,
+     1311440.04,
+     0.0
+    ],
+    "2022": [
+     128345789.13,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     159073048.8,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     77708657.19,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     85705474.4,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     103489213.61,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P55": {
+   "section": "needs",
+   "names": {
+    "2019": "Toronto Public Library",
+    "2020": "Toronto Public Library",
+    "2021": "Toronto Public Library",
+    "2022": "Toronto Public Library",
+    "2023": "Toronto Public Library",
+    "2024": "Toronto Public Library",
+    "2025": "Toronto Public Library",
+    "2026": "Toronto Public Library"
+   },
+   "figures": {
+    "2019": [
+     184929479.81,
+     2729542.68,
+     0.0
+    ],
+    "2020": [
+     191961491.66,
+     3218214.68,
+     0.0
+    ],
+    "2021": [
+     202413500.66,
+     1703141.93,
+     0.0
+    ],
+    "2022": [
+     209020740.13,
+     764260.0,
+     0.0
+    ],
+    "2023": [
+     213158979.67,
+     400000.0,
+     0.0
+    ],
+    "2024": [
+     229250012.78,
+     1463984.0,
+     0.0
+    ],
+    "2025": [
+     244879666.82,
+     2254984.0,
+     0.0
+    ],
+    "2026": [
+     274377999.73,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P56": {
+   "section": "needs",
+   "names": {
+    "2019": "TTC Conventional",
+    "2020": "TTC Conventional",
+    "2021": "TTC Conventional",
+    "2022": "TTC Conventional",
+    "2023": "TTC Conventional",
+    "2024": "TTC Conventional",
+    "2025": "TTC Conventional",
+    "2026": "TTC Conventional"
+   },
+   "figures": {
+    "2019": [
+     619448799.21,
+     25200000.0,
+     22691000.0
+    ],
+    "2020": [
+     626681798.92,
+     25200000.0,
+     9300000.0
+    ],
+    "2021": [
+     1470698300.0,
+     17000000.0,
+     15760400.0
+    ],
+    "2022": [
+     1284222967.59,
+     21764248.0,
+     20672300.0
+    ],
+    "2023": [
+     1204857151.48,
+     20000000.0,
+     35585084.0
+    ],
+    "2024": [
+     1122369584.16,
+     19706000.0,
+     66475584.0
+    ],
+    "2025": [
+     1242782394.47,
+     22450400.0,
+     51651484.0
+    ],
+    "2026": [
+     1348610332.98,
+     18116000.0,
+     77487613.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P57": {
+   "section": "needs",
+   "names": {
+    "2019": "TTC Wheel-Trans",
+    "2020": "TTC Wheel-Trans",
+    "2021": "TTC Wheel-Trans",
+    "2022": "TTC Wheel-Trans",
+    "2023": "TTC Wheel-Trans",
+    "2024": "TTC Wheel-Trans",
+    "2025": "TTC Wheel-Trans",
+    "2026": "TTC Wheel-Trans"
+   },
+   "figures": {
+    "2019": [
+     140558197.38,
+     350000.0,
+     0.0
+    ],
+    "2020": [
+     146676399.96,
+     570000.0,
+     0.0
+    ],
+    "2021": [
+     113650099.96,
+     640000.0,
+     0.0
+    ],
+    "2022": [
+     126565599.98,
+     590000.0,
+     0.0
+    ],
+    "2023": [
+     135732576.58,
+     590000.0,
+     0.0
+    ],
+    "2024": [
+     155648969.57,
+     590000.0,
+     590000.0
+    ],
+    "2025": [
+     173165770.17,
+     590000.0,
+     590000.0
+    ],
+    "2026": [
+     191351249.21,
+     590000.0,
+     590000.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P58": {
+   "section": "rate",
+   "names": {
+    "2019": "Toronto Water",
+    "2020": "Toronto Water",
+    "2021": "Toronto Water",
+    "2022": "Toronto Water",
+    "2023": "Toronto Water",
+    "2024": "Toronto Water",
+    "2025": "Toronto Water",
+    "2026": "Toronto Water"
+   },
+   "figures": {
+    "2019": [
+     -873567501.83,
+     877651106.84,
+     4083605.0
+    ],
+    "2020": [
+     -924929335.8,
+     931916311.85,
+     6986976.05
+    ],
+    "2021": [
+     -950583157.67,
+     957202442.03,
+     6619284.36
+    ],
+    "2022": [
+     -984034521.24,
+     988190551.86,
+     4156030.62
+    ],
+    "2023": [
+     -1009299843.47,
+     1011355506.9,
+     2055663.43
+    ],
+    "2024": [
+     -1049920944.6,
+     1051979174.93,
+     2058230.33
+    ],
+    "2025": [
+     -1093996270.52,
+     1096187414.85,
+     2191144.33
+    ],
+    "2026": [
+     -1123593882.29,
+     1123593882.29,
+     0.0
+    ]
+   }
+  },
+  "P59": {
+   "section": "needs",
+   "names": {
+    "2019": "Toronto Zoo",
+    "2020": "Toronto Zoo",
+    "2021": "Toronto Zoo",
+    "2022": "Toronto Zoo",
+    "2023": "Toronto Zoo",
+    "2024": "Toronto Zoo",
+    "2025": "Toronto Zoo",
+    "2026": "Toronto Zoo"
+   },
+   "figures": {
+    "2019": [
+     11687239.39,
+     1153087.3,
+     386000.0
+    ],
+    "2020": [
+     11986059.84,
+     1172241.81,
+     386000.0
+    ],
+    "2021": [
+     18707538.45,
+     1160625.74,
+     400000.0
+    ],
+    "2022": [
+     16902256.32,
+     916829.29,
+     400000.0
+    ],
+    "2023": [
+     14168993.55,
+     895999.63,
+     400000.0
+    ],
+    "2024": [
+     12443620.84,
+     895999.63,
+     400000.0
+    ],
+    "2025": [
+     12893621.74,
+     746000.0,
+     700000.0
+    ],
+    "2026": [
+     12817726.33,
+     645000.0,
+     35000.0
+    ]
+   },
+   "groups": {
+    "2019": "Agencies",
+    "2020": "Agencies",
+    "2021": "Agencies",
+    "2022": "Agencies",
+    "2023": "Agencies",
+    "2024": "Agencies",
+    "2025": "Agencies",
+    "2026": "Agencies"
+   }
+  },
+  "P60": {
+   "section": "needs",
+   "names": {
+    "2020": "Transit Expansion",
+    "2021": "Transit Expansion",
+    "2022": "Transit Expansion",
+    "2023": "Transit Expansion",
+    "2024": "Transit Expansion",
+    "2025": "Transit Expansion",
+    "2026": "Transit Expansion"
+   },
+   "figures": {
+    "2020": [
+     -0.37,
+     0.0,
+     0.0
+    ],
+    "2021": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "2022": [
+     2336954.6,
+     0.0,
+     0.0
+    ],
+    "2023": [
+     2336954.55,
+     0.0,
+     0.0
+    ],
+    "2024": [
+     2426093.91,
+     0.0,
+     0.0
+    ],
+    "2025": [
+     2693810.18,
+     0.0,
+     0.0
+    ],
+    "2026": [
+     2738506.0,
+     0.0,
+     0.0
+    ]
+   },
+   "groups": {
+    "2020": "Infrastructure and Development Services",
+    "2021": "Infrastructure and Development Services",
+    "2022": "Infrastructure and Development Services",
+    "2023": "Infrastructure and Development Services",
+    "2024": "Infrastructure Services",
+    "2025": "Infrastructure Services",
+    "2026": "Infrastructure Services"
+   }
+  },
+  "P61": {
+   "section": "needs",
+   "names": {
+    "2019": "Transportation Services",
+    "2020": "Transportation Services",
+    "2021": "Transportation Services",
+    "2022": "Transportation Services",
+    "2023": "Transportation Services",
+    "2024": "Transportation Services",
+    "2025": "Transportation Services",
+    "2026": "Transportation Services"
+   },
+   "figures": {
+    "2019": [
+     225017932.33,
+     28667943.57,
+     28265551.14
+    ],
+    "2020": [
+     220591522.84,
+     38239757.07,
+     32429638.72
+    ],
+    "2021": [
+     214499080.86,
+     54436132.9,
+     23653284.65
+    ],
+    "2022": [
+     223468509.26,
+     36463599.43,
+     25822707.94
+    ],
+    "2023": [
+     240100234.19,
+     38153430.43,
+     46170165.01
+    ],
+    "2024": [
+     261340559.68,
+     39819888.43,
+     47175119.15
+    ],
+    "2025": [
+     299450441.55,
+     42768788.43,
+     46987372.85
+    ],
+    "2026": [
+     298323486.42,
+     47233064.96,
+     41344619.21
+    ]
+   },
+   "groups": {
+    "2019": "Infrastructure and Development Services",
+    "2020": "Infrastructure and Development Services",
+    "2021": "Infrastructure and Development Services",
+    "2022": "Infrastructure and Development Services",
+    "2023": "Infrastructure and Development Services",
+    "2024": "Infrastructure Services",
+    "2025": "Infrastructure Services",
+    "2026": "Infrastructure Services"
+   }
+  }
+ },
+ "successors": {
+  "P13": {
+   "to": "P12",
+   "note": "Facilities, Real Estate, Environment and Energy was split into two programs in 2020. Both are in the same group as it is here."
+  }
+ },
+ "parts": [
+  {
+   "id": "land-transfer-tax",
+   "label": "Land transfer tax",
+   "side": "in",
+   "amounts": {
+    "2019": 729520546.98,
+    "2020": 794020547.41,
+    "2021": 694020547.41,
+    "2022": 944020547.41,
+    "2023": 944020547.41,
+    "2024": 880085000.0,
+    "2025": 986058563.0,
+    "2026": 849938024.0
+   }
+  },
+  {
+   "id": "covid-support",
+   "label": "COVID-19 support the City expected",
+   "side": "in",
+   "amounts": {
+    "2019": 0.0,
+    "2020": 0.0,
+    "2021": 1518974996.5,
+    "2022": 1399071000.0,
+    "2023": 932776827.9,
+    "2024": 0.0,
+    "2025": 0.0,
+    "2026": 0.0
+   }
+  },
+  {
+   "id": "federal-provincial",
+   "label": "Money from the federal and provincial governments",
+   "side": "in",
+   "amounts": {
+    "2019": 98202805.2,
+    "2020": 95270282.0,
+    "2021": 95270282.0,
+    "2022": 95270282.0,
+    "2023": 91600000.0,
+    "2024": 341900000.0,
+    "2025": 118149324.0,
+    "2026": 158060000.0
+   }
+  },
+  {
+   "id": "other-revenue",
+   "label": "Other revenue, such as investment income, fines and the hotel tax",
+   "side": "in",
+   "amounts": {
+    "2019": 557412866.73,
+    "2020": 574308631.6,
+    "2021": 488758177.21,
+    "2022": 462406084.65,
+    "2023": 666407598.53,
+    "2024": 714971805.66,
+    "2025": 879674281.2,
+    "2026": 892922566.34
+   }
+  },
+  {
+   "id": "from-reserves",
+   "label": "Drawn from reserves",
+   "side": "in",
+   "amounts": {
+    "2019": 194865208.83,
+    "2020": 210838830.98,
+    "2021": 196445547.8,
+    "2022": 219520609.68,
+    "2023": 272619744.38,
+    "2024": 703060347.96,
+    "2025": 860696335.69,
+    "2026": 954867131.46
+   }
+  },
+  {
+   "id": "parking-dividend",
+   "label": "Parking Authority dividend",
+   "side": "in",
+   "amounts": {
+    "2019": 51711652.3,
+    "2020": 54739143.3,
+    "2021": 12000000.0,
+    "2022": 7079990.12,
+    "2023": 16466196.45,
+    "2024": 21972007.0,
+    "2025": 26279515.0,
+    "2026": 59448149.87
+   }
+  },
+  {
+   "id": "debt-interest",
+   "label": "Interest on debt",
+   "side": "out",
+   "amounts": {
+    "2019": 274084531.57,
+    "2020": 299999245.67,
+    "2021": 293394572.14,
+    "2022": 292048492.14,
+    "2023": 341631011.94,
+    "2024": 380813400.98,
+    "2025": 416468536.96,
+    "2026": 427565572.98
+   }
+  },
+  {
+   "id": "debt-repayment",
+   "label": "Debt repayment",
+   "side": "out",
+   "amounts": {
+    "2019": 363321355.81,
+    "2020": 366665744.71,
+    "2021": 440091858.21,
+    "2022": 438072738.21,
+    "2023": 491615358.64,
+    "2024": 525885172.77,
+    "2025": 552062944.35,
+    "2026": 590447696.01
+   }
+  },
+  {
+   "id": "special-levies",
+   "label": "Special levies, set aside for transit and housing projects",
+   "side": "out",
+   "amounts": {
+    "2019": 84586103.6,
+    "2020": 132159865.0,
+    "2021": 181988829.0,
+    "2022": 233587843.0,
+    "2023": 292482479.27,
+    "2024": 354795345.27,
+    "2025": 424456346.27,
+    "2026": 458753609.27
+   }
+  },
+  {
+   "id": "other-capital",
+   "label": "Set aside for other capital",
+   "side": "out",
+   "amounts": {
+    "2019": 340020202.54,
+    "2020": 335710154.54,
+    "2021": 336989118.43,
+    "2022": 342881933.69,
+    "2023": 344719572.36,
+    "2024": 287038973.0,
+    "2025": 280957676.99,
+    "2026": 156941243.42
+   }
+  },
+  {
+   "id": "to-reserves",
+   "label": "Set aside for reserves",
+   "side": "out",
+   "amounts": {
+    "2019": 156624659.0,
+    "2020": 173486082.0,
+    "2021": 176701869.73,
+    "2022": 229297148.45,
+    "2023": 296958587.67,
+    "2024": 265468107.2,
+    "2025": 378457237.02,
+    "2026": 291775681.1
+   }
+  },
+  {
+   "id": "other-costs",
+   "label": "Other costs, such as the solid waste rebate and insurance",
+   "side": "out",
+   "amounts": {
+    "2019": 403864564.94,
+    "2020": 341171570.54,
+    "2021": 346266797.26,
+    "2022": 556342388.73,
+    "2023": 416721952.08,
+    "2024": 540363434.55,
+    "2025": 525847759.32,
+    "2026": 352832873.19
+   }
+  }
+ ],
+ "property_tax": {
+  "2019": 4351174028.65,
+  "2020": 4522459902.05,
+  "2021": 4652601218.05,
+  "2022": 4873791334.05,
+  "2023": 5207658876.83,
+  "2024": 5678521620.13,
+  "2025": 6088347041.58,
+  "2026": 6280741668.83
+ },
+ "special_levies": {
+  "2019": 84586103.6,
+  "2020": 132159865.0,
+  "2021": 181988829.0,
+  "2022": 233587843.0,
+  "2023": 292482479.27,
+  "2024": 354795345.27,
+  "2025": 424456346.27,
+  "2026": 458753609.27
+ },
+ "notes": [
+  {
+   "id": "covid-support",
+   "kind": "period",
+   "years": [
+    2021,
+    2023
+   ],
+   "text": "From 2021 to 2023 the City expected COVID-19 support from the federal and provincial governments. All of it is in the corporate accounts, so they provide more, and programs whose costs rose or revenue fell in the pandemic need more.",
+   "source": "docs/2021-budget-restated.md; output/2021 to 2023"
+  },
+  {
+   "id": "internal-charges",
+   "kind": "break",
+   "years": [
+    2019,
+    2020
+   ],
+   "text": "In 2020 the City stopped charging between most of its tax-supported divisions. The group with the City’s internal services, such as real estate and technology, recovered less from the others, so it needs more, and the groups it used to charge need less.",
+   "source": "docs/2019-budget-restated.md; 2020 budget book, PDF p. 136; the note internal-charges-2020 in mappings/trend-notes.csv"
+  },
+  {
+   "id": "social-housing",
+   "kind": "break",
+   "years": [
+    2021,
+    2022
+   ],
+   "earlier_up_to": 2021,
+   "later_from": 2024,
+   "text": "In 2022 most of the City’s social housing moved from the shelter division to the Housing Secretariat ($777.2 million of net budget in 2021), and the two are now in different groups. So the group with the shelter division rises too little here, and Development and Growth Services too much.",
+   "source": "mappings/program-scope-changes.csv (2022, P42 to P02); output/2021 and 2022; mappings/program-organization.csv"
+  },
+  {
+   "id": "shelter-federal",
+   "kind": "break",
+   "years": [
+    2024,
+    2025
+   ],
+   "text": "Federal money for sheltering refugee claimants ($250.3 million in 2024, by our reading) was in the corporate accounts in 2024, and is in the shelter division’s budget from 2025. So that division needs less, and the corporate accounts provide less.",
+   "source": "docs/2024-budget-restated.md (row 5218); output/2024 and 2025; the note shelter-federal-support-2025 in mappings/trend-notes.csv"
+  },
+  {
+   "id": "court-fines",
+   "kind": "break",
+   "years": [
+    2024,
+    2025
+   ],
+   "text": "We think that most of the drop in Court Services’ fines in 2025 ($69.3 million) is fines that moved to the corporate accounts. So Court Services needs more, and the corporate accounts provide more.",
+   "source": "output/2024 and 2025; 2025 budget book, PDF pp. 106 and 111; the note court-fines-2025 in mappings/trend-notes.csv"
+  },
+  {
+   "id": "urban-forestry",
+   "kind": "break",
+   "years": [
+    2025,
+    2026
+   ],
+   "text": "In 2026 Urban Forestry ($46.9 million of net budget in 2025) moved from Parks and Recreation to Environment, Climate and Forestry, which is in another group. So Corporate Services rises by that much more, and the group with Parks and Recreation by that much less.",
+   "source": "mappings/program-scope-changes.csv (2026, P39 to P19); output/2025"
+  }
+ ]
+}

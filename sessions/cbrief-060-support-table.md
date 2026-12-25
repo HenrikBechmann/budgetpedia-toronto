@@ -54,7 +54,7 @@ depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
 
 ### 4. The front page and About
 
-- The front page links to this page, near the chart. Suggested words: "How the budget adds up to the property tax: what each part of the City needs, and who pays, on one page." The deploy changes the "Last updated" line, not this brief.
+- The front page links to this page, near the chart. The words, approved (Henrik, 2026-12-25): "How the budget adds up to the property tax: what each part of the City needs, and who pays, on one page." The deploy changes the "Last updated" line, not this brief.
 - About gains a short section: what the page shows, that it's approved budgets and one pool of taxes, how the City's groups are used in two years, and links to the three new mapping files.
 
 **Version:** 1.5.0.

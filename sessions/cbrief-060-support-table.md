@@ -256,4 +256,58 @@ In the commands:
 
 ## Review
 
-_(added by a fresh session)_
+Reviewed 2026-12-25 (Claude Opus 5.6), in a fresh session, on 13e7726 and the build made from it, beside 1.4.0 (f924235). The checks used scripts of the review's own, written before this Report was read. Nothing was fixed, committed or deployed.
+
+**It doesn't pass yet.** The table and the code are sound. Two of the dated notes under the table have to be settled first, and the new wording is waiting for Henrik.
+
+| Test | Result |
+|---|---|
+| No wrong figure | **Not met, for one amount in a note** (finding 1). Every figure in the table is right |
+| Nothing broken | **Met** |
+| No wording that Henrik hasn't approved | **Not met yet:** the new words wait for Henrik. The Report's list of them is accurate, and complete but for finding 5 |
+
+### Settle before the deploy
+
+1. **The social housing note has the wrong amount: $777.2 million should be $369.8 million.** The Report's question 1 is right. `output/2021.normalized-budget.csv` gives the shelter division $407.4 million for "Homeless and Housing First Solutions" and $369.8 million for "Social Housing System Management". Only the second is social housing.
+   - *To see it:* `?view=property-tax&year=2026&compare=2019`. It shows in 9 pairs, and it's also in the download, the print and `support-notes.csv`.
+   - *Change:* the Report's recommended text. Its new last sentence holds in all 9 pairs. The present one ("rises too little") doesn't, because the group falls in several, such as by 203.5 from 2021 to 2024.
+2. **The federal shelter note is wrong for 10 of the 12 pairs that show it, and missing from 5 that need it.** This isn't in the Report. The note says that the shelter division "needs less, and the corporate accounts provide less". That is true only when the earlier year is 2024. The approved mock-up shows it for the same pairs, so it's a gap in the design, not a slip in the build.
+   - *Evidence:* the division's own federal support was $172.8, 212.3, 234.9, 86.5 and 107.8 million from 2019 to 2023, $11.2 million in 2024 and $311.2 million in 2025. The corporate accounts had none from 2019 to 2023, and $250.3 million in 2024. So from 2019 to 2026, for example, no such move affects the change.
+   - *Missing:* when 2019 to 2023 is compared with 2024, the division needs more and the corporate accounts provide $250.3 million more for this reason, and no note says so.
+   - *Change:* one row in `support-notes.csv`, and no code. Make it a `period` note for 2024, so that it shows whenever 2024 is on the page. Suggested words, for Henrik: "In 2024 federal money for sheltering refugee claimants ($250.3 million, by our reading) was in the corporate accounts. In the other years, the shelter division's federal support is in its own budget. So in 2024 that division needs more, and the corporate accounts provide more." `export_support.py` accepts such a row (tried on a copy).
+3. **The reason for the COVID-19 part is untrue for 2021.** `support-parts.csv` says that the City "expected this money when it set the budget, but didn't have it". In 2021 about 60% was already secured ($907.5 of $1,519.0 million, `docs/2021-budget-restated.md`). It's in the mapping file only, not on the page. *Change:* "but didn't yet have all of it".
+4. **The new wording** in the Report needs Henrik's approval.
+5. **The list leaves out the "source" and "status" cells** of `support-parts.csv` and `support-successors.csv`, and the "status" cells of `support-notes.csv`. They're public on GitHub. They are plain references and claim no approval that wasn't given, so naming them is enough.
+6. **The front page still says "Last updated December 25, 2026 (2)",** which is 1.4.0's. The deploy has to change it first and then build again, because the dashboard takes its date from there. So the reviewed build isn't the one that goes out. After building, compare `support.json` and the page's notes with the reviewed ones.
+
+### Smaller, and can wait
+
+7. **Row openers are 21 pixels high on phones** (42 where the name takes two lines). The other buttons are 40, as the Report says. More padding would make them easier to tap.
+8. **Four mistakes in `support-notes.csv` pass without a stop:** a blank note for a successor; `earlier_up_to` set to a year before 2019, so the note never shows; and either limit on a `period` note, where it's ignored. Worth a check each.
+9. **"Waiting for Henrik" counts too little.** `export_support.py` counts 7 rows of `support-parts.csv`, but in the other 15 the reason is only proposed.
+10. **Shared words that don't quite fit the new page:** the tip on "Copy link to this view" and a line in the "Cite" window say that the link "opens the dashboard on this same view". About says "tab", and on phones it's a link.
+11. **Approved words that a reader could misread:**
+    - *Internal charges:* "the groups it used to charge need less". From 2019 to 2020 most of those groups show "more", because other costs rose. "Need less than they would have" is clearer.
+    - *Water, waste and parking:* "most of it for capital" is true of the three together. In several years most of the Parking Authority's own money is the dividend ($59.4 of $61.1 million in 2026).
+12. **With many rows open:** a print doesn't repeat the column headings on later pages, and the address in the citation runs to four lines.
+13. **In windows 950 to 953 pixels wide,** every view of the dashboard now scrolls sideways by up to 4 pixels, because of the third tab.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| Three figures for 468 program-years, names, groups, 12 parts, property tax and special levies in 8 years, from `output/` | 0 differ. Every corporate row fits exactly one part |
+| What the page shows: 8 years and 28 pairs in 3 kinds of dollars, all rows open | 18,162 figures, words, names and counts: 0 differ |
+| The same 108 views against the approved mock-up, row by row | Every row's words and figures are the same. Only the order of tied rows differs |
+| Need against the dashboard's "Taxes and general revenue" | 436 program-years, 0 differ |
+| Rules, sources and statuses against pbrief-018 and the files | The rules are the approved ones, the note texts are the mock-up's, and no status claims too much. Findings 1 to 3 are the only untrue statements found |
+| `export_support.py` with 33 altered copies | A clean copy gives the same file. 28 faults stop it, with nothing written. Four are finding 8. Taking P51 off the rate-supported list runs, as P58 does in the Report |
+| Addresses, Back and Forward, fallbacks, tabs, front page link, "Copy link", "Cite", About, download, missing data file | All behave, with no console errors |
+| Keyboard, and table headings in the browser's accessibility tree, on a computer and a phone | Every control can be reached and shows its focus, Enter and Space open rows, and every heading is there |
+| 18 sizes from 320 pixels, 4 views each | No sideways scroll on the new page, nothing cut off |
+| Print | One letter page closed, 3 or 4 open, no row cut in half in the pages looked at |
+| Firefox | The two-year page opens, opens all rows, goes back and fits 360 pixels |
+| Other views against 1.4.0: 24 addresses, old and wrong ones included, at 1280, 1000, 960, 820 (tablet), 390, 320 and 844 sideways; and 12 at 700 | Same text, layout and addresses, except finding 13. On computers and the tablet the pixels below the header match too. On phones some first screenshots differed; repeated with a longer wait, seven of the eight addresses tried matched (one of them but for a single pixel that also varies between two loads of 1.4.0), and one chart differed faintly in one try of two |
+| Print of 5 other views, the front page, About | Only the version, the new sentence and the new section differ |
+
+**Not checked:** a real phone or tablet, Safari, a real screen reader, links to other sites, and the three GitHub links in About, which work only after a push. The other views were sampled, not covered. The coder's own check script wasn't run or reviewed.

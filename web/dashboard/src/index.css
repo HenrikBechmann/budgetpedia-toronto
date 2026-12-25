@@ -32,12 +32,13 @@ header.top { background: var(--band); color: #fff; display: flex; align-items: f
 header.top .brand { white-space: nowrap; font-weight: 650; font-size: 1.15rem; padding-bottom: .55rem; }
 header.top .brand a { color: #fff; text-decoration: none; }
 .tabs { display: flex; gap: .25rem; }
-.tabs a { color: #fff; text-decoration: none; padding: .45rem .9rem .5rem; border-radius: 6px 6px 0 0; opacity: .85; }
+.tabs a { white-space: nowrap; color: #fff; text-decoration: none; padding: .45rem .9rem .5rem; border-radius: 6px 6px 0 0; opacity: .85; }
 .tabs a:hover { opacity: 1; background: rgba(255,255,255,.12); }
 .tabs a[aria-current="page"] { background: var(--bg); color: var(--ink); opacity: 1; font-weight: 600; }
 header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padding-bottom: .5rem; margin-left: -1rem; white-space: nowrap; }
 /* The third tab must not push the buttons off a tablet, which gets a page 1,000 pixels wide */
 @media (max-width: 1100px) { header.top { gap: 1.25rem; } .tabs a { padding-left: .6rem; padding-right: .6rem; } header.top .ver { margin-left: -.5rem; } }
+@media (max-width: 1023px) { header.top { gap: .8rem; } .tabs { gap: .1rem; } .tabs a { padding-left: .5rem; padding-right: .5rem; } header.top .ver { margin-left: -.2rem; } }
 
 .controls { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding: .6rem 1.25rem; border-bottom: 1px solid var(--line); }
 .ctl { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }

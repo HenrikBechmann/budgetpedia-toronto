@@ -2,7 +2,7 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill. Older versions, with the settled items in full, are in this file's git history.
 
-Last updated: 2026-12-24
+Last updated: 2026-12-25
 
 ## Carryforward from Thursday, December 24, 2026
 
@@ -19,6 +19,8 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 **Next, in this order**
 
 1. **[cbrief-057](cbrief-057-phone-popup-and-links.md) is ready to run,** in a fresh session, as version 1.3.1. Ask Workboxes for a time first. On a phone, a box below a trend chart replaces the popup. Links to other sites open in a new tab. Four small fixes come from cbrief-055's review. All of it is approved (Henrik, 2026-12-24). Then: Henrik tries it on a phone, a fresh session reviews it, and it's deployed when Henrik says.
+
+   **After it, [cbrief-058](cbrief-058-breadcrumb-and-staffing-list.md),** version 1.4.0, from Henrik's suggestions of 2026-12-25: the year beside its figure, a breadcrumb that works at every level, and a staffing list. It's approved, except for part 4's rule on groups that hold part of a program, which waits for Henrik.
 
 2. **A one-page support table for the whole City** (Henrik, 2026-12-24: "make it the next piece after cbrief-057"). It starts with a design brief, pbrief-018, not written yet, and mock-ups for Henrik to judge. It comes from a 2024 table that Henrik made earlier. One row for each group, and three columns: operating deficit or surplus, internal transfers, and what's left for "Taxes and general revenue". Groups that need support come first, then the ones that provide it, and the last figure is the property tax.
    - **Scope** (Henrik: "agreed, first two levels first, 'what if' separately"): first the table for one year, then two years side by side, to show which groups drove a change in property tax.
@@ -160,7 +162,7 @@ After that, something similar for the audited statements. The `statement_base` c
 
 **Dashboard design** (agreed, Henrik, 2026-12-21, unless marked). Where it differs from the core thoughts and notes below, follow this.
 
-- **Main rule:** the left side drives the right, and the right never changes the left.
+- **Main rule:** the left side drives the right, and the right never changes the left. One exception (approved, Henrik, 2026-12-25; cbrief-058 builds it): the selection's part of the breadcrumb is the selection, so clicking it moves the left side too.
 - **Tabs** on budgetpedia.ca: "Overview" is the present front page, which stays as it is. "Dashboard" is the new part.
 - **Left, selection:** an outliner with a lens (inputs, structure or outputs). Changing this lens starts over.
 - **Right, analysis:** its own lens, for how the selection is broken down. Clicking a row drills deeper within that lens. Changing the left selection keeps the right lens. It also keeps the drill depth as far as it exists, and otherwise steps back to the nearest level that does. Test that last part with the prototype.

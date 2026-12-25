@@ -7,7 +7,7 @@ The City of Toronto's approved operating budgets for each year from 2019 to 2026
 - **Choose a view.** *One panel* shows one year. *Compare A and B* shows any two selections side by side, such as two programs, or one program in two different years, with the difference below them. *Trend* shows 2019 to 2026. In Trend, *Break down* splits your selection into its own parts, such as a program's services, or, with *By inputs*, into our statement's lines, such as Outsourcing.
 - **Select on the left.** Click a line in the list to select it. In Compare, the list selects for the panel that is outlined and coloured the same as the list. Click a panel to select for it instead.
 - **Break it down on the right.** The panel splits your selection another way. Click a row or a bar to look inside it, and use the trail above the table to step back.
-- **Settings.** The figures (amounts or staffing), the measure (expenses, revenues, internal transfers, net cost, or one of the two that count all the money), dollars of each year or 2026 dollars, per 100,000 population, which programs, and a table or a chart.
+- **Settings.** The figures (amounts or staffing), the measure (expenses, revenues, internal transfers, net cost, or one of the two that count all the money), dollars of each year or 2026 dollars, per 100,000 population, which programs, and a table or a chart. In Trend, the table is always there, below the chart if you choose one.
 - **Every view has its own address.** Copy the link to share or come back to exactly what you see.
 
 ## The terms
@@ -34,7 +34,7 @@ The City of Toronto's approved operating budgets for each year from 2019 to 2026
 
 ## How we follow names across years
 
-- **Codes.** The City renames and reorganizes its programs, services, categories and sub-categories. Only 32 of the 88 program names appear in all eight years. We give each one a code that stays the same through its renames, so it stays one line in a trend. Under the line, "Published as …" gives its earlier names and their years.
+- **Codes.** The City renames and reorganizes its programs, services, categories and sub-categories. Only 32 of the 88 program names appear in all eight years. We give each one a code that stays the same through its renames, so it stays one line in a trend. Under its name in the table, "Published as …" gives its earlier names and their years.
 - **A code follows the name; a note follows the contents.** When a name stays the same but what goes into it changes, such as a service that moves between units or a category the City redefines, the code stays the same, and the trend carries a note. A note between two years marks a break: the line isn't comparable across it. A note over several years marks a period that differs from the rest.
 - **Lines that start and end.** A name with no partner in other years gets a code of its own, so its line starts or ends, such as the services Technology Services and Toronto Public Health replaced in 2026. We don't join lines the files don't let us trace.
 - **Moves between units.** We list the services that moved from one program to another. *As published* shows each year under that year's own structure. *In the 2026 structure* places every year as 2026 does.

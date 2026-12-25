@@ -15,7 +15,6 @@ import { cap, unitWords } from './Panel'
 import { PHONE } from './phone'
 import { Seg } from './Seg'
 import { VERSION_WORDS } from './version'
-import { YearBox } from './YearBox'
 
 const INK = '#1c2733'
 const FLOWS: Flow[] = ['from', 'to']
@@ -100,7 +99,7 @@ interface StackProps {
   size?: number
   className?: string
   style?: React.CSSProperties
-  /** Shows nothing for a part when it's tapped: the box below the chart does (Columns, on a phone). */
+  /** Shows nothing for a part when it's tapped: the table below the chart has the figures (Columns, on a phone). */
   still?: boolean
 }
 
@@ -450,16 +449,11 @@ interface ColumnsProps {
 /**
  * A trend of one of the two measures: a stacked column for each year, with its total above it. Where the full totals
  * don't fit above the columns, as on a phone, they are shortened, and the table has the exact figures.
- * On a phone, a tap marks the nearest year, and a box below the chart has its amounts, as under the lines (cbrief-057).
+ * On a phone, a tap on a column does nothing: the table below has every amount (cbrief-059).
  */
 export function Columns({ years, parts, values, factors, unit, percent, name }: ColumnsProps) {
   const plot = useRef<HTMLDivElement>(null)
   const [w, setW] = useState(0)
-  const [tapped, setTapped] = useState<number | null>(null)
-  const tap = (e: React.MouseEvent) => {
-    const off = [...plot.current!.children].map(x => { const b = x.getBoundingClientRect(); return Math.abs((b.left + b.right) / 2 - e.clientX) })
-    setTapped(years[off.indexOf(Math.min(...off))])
-  }
   useLayoutEffect(() => {
     const el = plot.current
     if (!el) return
@@ -476,12 +470,11 @@ export function Columns({ years, parts, values, factors, unit, percent, name }: 
   const form = fitting < 0 ? forms.length - 1 : fitting, [fn, size] = forms[form]
   return (
     <div className="mchart">
-      <div onClick={PHONE ? tap : undefined}>
       <div className="mcols stkbounds" ref={plot} style={{ gap }}>
         {years.map((y, i) => {
           const v = values[i], t = totals[i]
           return (
-            <div className={'mcol' + (y === tapped ? ' on' : '')} key={y}>
+            <div className="mcol" key={y}>
               <span className="mcoltot" style={{ fontSize: size }}>{t ? fn(t) : '–'}</span>
               {v && t > 0 && (
                 <Stack dir="y" segs={segsOf(parts, v, factors[i])} total={t} name={`${name}, ${y}`}
@@ -492,15 +485,7 @@ export function Columns({ years, parts, values, factors, unit, percent, name }: 
           )
         })}
       </div>
-      <div className="myears" style={{ gap }} aria-hidden="true">{years.map(y => <span key={y} className={y === tapped ? 'on' : undefined}>{y}</span>)}</div>
-      </div>
-      {PHONE && <YearBox year={tapped} years={years.map((year, i) => {
-        const v = values[i], t = totals[i]
-        return { year, rows: v && t > 0 ? [
-          ...segsOf(parts, v, factors[i]).map(s => ({ name: s.name, colour: s.fill, amount: inUnit(s.value, unit), share: share(s.value / t) })),
-          { name: 'Total', amount: inUnit(t, unit), share: '' },
-        ] : [] }
-      })} />}
+      <div className="myears" style={{ gap }} aria-hidden="true">{years.map(y => <span key={y}>{y}</span>)}</div>
       {form > 0 && <p className="small soft mnote">The totals above the columns are rounded to fit. The table has the exact figures.</p>}
     </div>
   )

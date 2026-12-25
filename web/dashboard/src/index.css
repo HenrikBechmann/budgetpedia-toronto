@@ -270,12 +270,18 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
 .manynote { margin: .5rem 0 .4rem; }
 .fig .tick { width: 3.2rem; white-space: nowrap; padding-right: .25rem; }
 .fig .tick input { vertical-align: -2px; margin: 0 .35rem 0 0; }
-.fig .swatch { display: inline-block; width: 9px; height: 9px; border-radius: 50%; vertical-align: 0; }
+.fig .swatch { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 50%; vertical-align: 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; forced-color-adjust: none; }
+/* A trend's table (cbrief-059): the dot of a charted line, with its name beside it when the name takes more than one line */
+.years .dotted { display: flex; align-items: baseline; gap: .45rem; }
 .fig tr.other th { font-weight: 500; color: var(--soft); }
 
 @media print {
   .stick, .rhead { position: static !important; }
   .fig .tick input { display: none; }
+  /* A trend's table has nine or ten columns: closer together, so that no word breaks and every year is on the page (cbrief-059) */
+  .years :is(th, td) { padding-right: .3rem; }
+  .years th { overflow-wrap: normal; }
+  .years .tick { width: 1rem; }
 }
 
 /* Staffing measures (cbrief-042): the Staff block below One panel, the mark on an estimated count */
@@ -347,7 +353,7 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
 .myears { display: flex; font-size: 12px; margin-top: .15rem; }
 .myears span { flex: 1 1 0; min-width: 0; max-width: 104px; text-align: center; }
 @media print {
-  .stktip, .yearbox { display: none !important; }
+  .stktip { display: none !important; }
   .mbar, .mrow, .mchart, .mleg { break-inside: avoid; }
   /* The list's table has up to nine columns: smaller, so that each is as wide as its longest word and none breaks (cbrief-057) */
   .mlisttable { font-size: .75rem; }
@@ -375,7 +381,7 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   .phinner { --list: 100vw; --res: var(--v); display: grid; width: max-content; min-height: 100%;
     grid-template-columns: var(--list) var(--res) var(--side); grid-template-rows: var(--bar) 1fr; }
   .ph-compare { --res: calc(2 * var(--v)); }
-  .ph-trend { --res: minmax(max(660px, var(--v)), min-content); }   /* wider where the table needs it, so that no year is cut off */
+  .ph-trend:has(.onscreen) { --res: max(660px, var(--v)); }   /* wider than the screen for the chart alone: the table has a frame of its own */
   /* On its side, the list and one panel fit together. Below 700 pixels the list is as wide as the screen, so that its side
      bar covers the other one (cbrief-054) */
   @media (min-width: 700px) {
@@ -421,7 +427,24 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   .ph-compare .right > .rhead, .ph-trend .right > .rhead { top: auto; }
   .ph-trend .right > section > :is(.notes, .manynote, .ptitle, .reason, .pfoot, .mleg, .mchart, .mnote) { position: sticky; left: 1.3rem; width: calc(var(--v) - 2.75rem); }
   .ph-trend .right > section > .pfoot { z-index: 1; }   /* its menu opens over the notes below it */
-  .ph-trend .right > section > .hscroll { overflow: visible; }
+  /* The table's frame is as wide as the rest of the results that show, and scrolls sideways by itself. The names stay at its
+     left edge, over the amounts, and take at most 40% of it. Borders are the cells' own, because shared ones don't move with
+     a cell that stays (cbrief-059) */
+  .ph-trend .right > section > .hscroll { --frame: calc(var(--v) - 2.75rem); --tick: 0px; position: sticky; left: 1.3rem; width: var(--frame); }
+  .ph-trend .right > section > .hscroll:has(> .ticks) { --tick: 28px; }
+  .ph-trend .years { border-collapse: separate; border-spacing: 0; }
+  .ph-trend .years tbody:not(:last-child) tr:last-child > * { border-bottom: 0; }
+  .ph-trend .years :is(.tick, th:first-child, .tick + th) { position: sticky; left: 0; z-index: 1; background: #fff; }
+  .ph-trend .years .tick + th { left: var(--tick); }
+  /* A shadow at the names' edge, so that an amount partly under them doesn't pass for a smaller one */
+  .ph-trend .years :is(th:first-child, .tick + th) { box-shadow: 7px 0 6px -5px rgb(0 0 0 / .2); }
+  .ph-trend .years :is(th:first-child, .tick + th) + .n { padding-left: .4rem; }
+  .ph-trend .years .tick { width: var(--tick); min-width: var(--tick); padding-right: 0; white-space: normal; }
+  .ph-trend .years .tick input { display: block; margin: 0; }
+  .ph-trend .years .tick .swatch { display: block; margin: 4px 0 0 5px; }
+  .ph-trend .years .rowname { width: max-content; max-width: calc(var(--frame) * .4); overflow-wrap: break-word; }
+  .ph-trend .years .rowname:not(.dotted) { display: block; }
+  .ph-trend .years .dotted > :last-child { min-width: 0; }
   .ph-trend .onscreen { width: calc(max(660px, var(--v)) - 2.75rem); }
   html.phone .cmp > .pair { margin: 0 0 1rem; grid-template-columns: var(--v) var(--v); }
   html.phone .cmp .pair .panel { margin: 0 .6rem; overflow: visible; }
@@ -460,26 +483,6 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   html.phone .seg { flex-wrap: wrap; }
   html.phone .seg > div { flex-wrap: wrap; max-width: 100%; gap: 1px; background: var(--line); }
   html.phone .seg button { flex: 1 1 auto; border-left: 0; }
-
-  /* The box below a trend chart, with the amounts of the year tapped (cbrief-057). Its layers share one place, so it is
-     as tall as the tallest. In Trend it stays in view when the chart moves sideways. */
-  .yearbox { display: grid; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); padding: .45rem .6rem; margin: .5rem 0 .75rem; font-size: 13px; line-height: 1.35; }
-  .yearbox > * { grid-area: 1 / 1; min-width: 0; }
-  .yearbox .unseen { visibility: hidden; }
-  .yearbox p { margin: 0; }
-  .yearbox table { width: 100%; border-collapse: collapse; }
-  .yearbox caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: .15rem; }
-  .yearbox :is(th, td) { padding: .14rem 0; vertical-align: top; }
-  .yearbox th { text-align: left; font-weight: 400; }
-  .yearbox th > span:last-child { overflow-wrap: break-word; }
-  .yearbox td { text-align: right; padding-left: .7rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
-  .yearbox .ybnote { display: block; color: var(--soft); white-space: normal; }
-  .yearbox .tot > * { font-weight: 600; }
-  .yearbox .swatch { float: left; width: 9px; height: 9px; border-radius: 50%; margin: .35em 6px 0 0; }
-  .yearbox .swatch + span { display: block; overflow: hidden; }
-  .ph-trend .onscreen .yearbox { position: sticky; left: 1.3rem; width: calc(var(--v) - 2.75rem); }
-  .mcol.on { background: linear-gradient(var(--tint), var(--tint)); box-shadow: 0 0 0 2px var(--soft); }
-  .myears .on { font-weight: 700; }
 
   /* The dialogs, and the settings as wide as the screen */
   html.phone dialog { max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }

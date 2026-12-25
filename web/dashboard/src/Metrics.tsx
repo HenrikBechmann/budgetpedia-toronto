@@ -1,5 +1,6 @@
 // The measurements panel below a comparison: the same measures for both sides, and the difference.
 
+import { breakable } from './breakable'
 import { Away } from './Away'
 import type { Group, Scale } from './model'
 import type { Col, Common } from './data'
@@ -54,15 +55,6 @@ const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
 const num = (v: number | null, digits = 2) => (v === null || !isFinite(v) ? '' : (Math.abs(v) < 0.5 * 10 ** -digits ? 0 : v).toFixed(digits))
 
 const diffPct = (a: number, b: number) => (b === 0 ? null : (a - b) / Math.abs(b))
-
-/**
- * On a narrow phone, a long word in A's or B's heading can be wider than its column, and the browser then breaks it after
- * whichever letter still fits (“Administratio”, “n”). A soft hyphen before a common ending lets it break there instead,
- * with a hyphen (“Administra-tion”). It shows only where the word does break. Words of 12 letters or more only: shorter
- * ones fit at 320 pixels.
- */
-const ENDING = /^(.{4,}?)((?:tion|sion|ment|ture|ship|hood|bilit)(?:s|y|ies|al|er|ers)?)$/
-const breakable = (text: string) => text.replace(/[A-Za-z]{12,}/g, w => w.replace(ENDING, '$1\u00ad$2'))
 
 // A part too small for the table's unit is shown in a smaller one, as in the panel's own table, so no row reads "$0.0M" all the way across
 const fine = (v: number, u: Unit) => (Number((v / u.div).toFixed(u.digits)) === 0 && Math.abs(v) >= 0.5 ? money(v) : money(v, u))

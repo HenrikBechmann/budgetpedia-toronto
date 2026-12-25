@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { Away } from './Away'
+import { breakableName } from './breakable'
 import type { Common, TrendNote, YearData } from './data'
 import { filtered, loadYear } from './data'
 import type { View } from 'vega'
@@ -16,6 +17,7 @@ import {
 import { Lines, OTHER, SaveChart, SERIES } from './Chart'
 import { CiteLine, download } from './Dialogs'
 import { unitWords } from './Panel'
+import { PHONE } from './phone'
 import { VERSION_WORDS } from './version'
 import { Seg } from './Seg'
 import type { StaffChoice, StaffFigures, StaffLine, StaffMeasure, StaffTrend } from './staffing'
@@ -95,7 +97,62 @@ const publishedWords = (s: Series) => (s.published ?? []).map(p => `${p.name} ($
 /** A line's name, with the names each year's budget publishes it under where they differ. */
 function LineName({ s }: { s: Series }) {
   const w = publishedWords(s)
-  return <>{s.name}{w && <span className="published">Published as {w}</span>}</>
+  return <>{onPhone(s.name)}{w && <span className="published">Published as {w}</span>}</>
+}
+
+/** The names' column is narrow on a phone, so long words can be divided there. */
+const onPhone = (name: string) => (PHONE ? breakableName(name) : name)
+
+interface YearRow {
+  key: string
+  name: React.ReactNode
+  /** One for each year, and one more where the table has a last column of its own. */
+  cells: React.ReactNode[]
+  /** The colour of the row's line, where the chart above draws it. */
+  dot?: string | null
+  /** The box that charts the row, where the table has them; the dot is then beside the box, not the name. */
+  tick?: React.ReactNode
+  other?: boolean      // the rows not charted, added up: in a softer colour
+}
+
+/**
+ * The table of a trend: a row for each line, a column for each year (cbrief-059). Every trend has it, below its chart where
+ * there is one, so the exact figures are always on the page. On a phone it scrolls sideways in a frame of its own,
+ * with the names staying in view (index.css).
+ */
+function YearTable({ c, head, rows, foot = [], ticks = false, last }: {
+  c: Common; head: string; rows: YearRow[]; foot?: YearRow[]; ticks?: boolean; last?: string
+}) {
+  const dot = (color: string) => <span className="swatch" style={{ background: color }} aria-hidden="true" />
+  // Where some rows have a line, the names of the others line up with theirs
+  const dotted = !ticks && rows.some(r => r.dot)
+  const row = (r: YearRow, inBody: boolean) => {
+    const name = typeof r.name === 'string' ? onPhone(r.name) : r.name
+    const beside = !ticks && (r.dot || (dotted && inBody))
+    return (
+      <tr key={r.key} className={r.other ? 'other' : undefined}>
+        {ticks && <td className="tick">{r.tick}{r.dot && dot(r.dot)}</td>}
+        <th><span className={'rowname' + (beside ? ' dotted' : '')}>{beside ? <>{dot(r.dot ?? 'transparent')}<span>{name}</span></> : name}</span></th>
+        {r.cells.map((x, i) => <td key={i} className="n">{x}</td>)}
+      </tr>
+    )
+  }
+  return (
+    <div className="hscroll">
+      <table className={'fig years' + (ticks ? ' ticks' : '')}>
+        <thead>
+          <tr>
+            {ticks && <th className="tick"><span className="sr">Charted</span></th>}
+            <th><span className="rowname">{head}</span></th>
+            {c.years.map(y => <th key={y} className="n">{y}</th>)}
+            {last && <th className="n">{last}</th>}
+          </tr>
+        </thead>
+        <tbody>{rows.map(r => row(r, true))}</tbody>
+        {foot.length > 0 && <tfoot>{foot.map(r => row(r, false))}</tfoot>}
+      </table>
+    </div>
+  )
 }
 
 function trendCitation(f: Foot): Citation {
@@ -227,41 +284,38 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
   const dash = t.total.figs.some(f => f.n === null) || t.parts.some(l => l.figs.some(f => f.n === null))
     ? 'A dash means no measure that year: the reasons are in the notes.' : ''
 
+  const drawn = chart && anyValue
+  const dotOf = (l: StaffLine) => (drawn ? lines.find(x => x.name === l.name)?.color : null)
+  const row = (l: StaffLine, label = l.name): YearRow => ({ key: label, name: label, dot: dotOf(l), cells: c.years.map((_y, i) => cell(l, i)) })
   const { extra } = staffNotes(c, lens, t, tags, scale)
   const head = many ? cap(t.levelName) : ''
   const series = (l: StaffLine): Series => ({ name: l.name, values: vals(l) })
   const charted = many && t.rest ? t.charted.map(l => l.name) : null
   return (
     <section className="panel">
-      {(!chart || !anyValue) && <div className="ptitle"><h2>{title}</h2><p className="sub">{sub}{dash && ` ${dash}`}</p></div>}
-      {chart && anyValue && (
+      {!drawn && <div className="ptitle"><h2>{title}</h2><p className="sub">{sub}{dash && ` ${dash}`}</p></div>}
+      {drawn && (
         <Lines title={title} subtitle={[sub, `Source: Budgetpedia Toronto, ${c.staffing.file}.`]} lines={lines}
           unit={money ? 'Average dollars per position' : what} onView={setView} />
       )}
-      {chart && t.rest && (
-        <p className="sub manynote">Too many items to read in one chart. It shows the five with the most positions in any year, and {t.rest.name.toLowerCase()} added up first, then divided.</p>
+      {drawn && (t.rest || dash) && (
+        <p className="sub manynote">
+          {t.rest && `Too many items to read in one chart. It shows the five with the most positions in any year, and ${t.rest.name.toLowerCase()} added up first, then divided. `}{dash}
+        </p>
       )}
-      <div className="hscroll">
-        <table className="fig">
-          <thead><tr><th>{head}</th>{c.years.map(y => <th key={y} className="n">{y}</th>)}</tr></thead>
-          <tbody>
-            {many && t.parts.map(l => <tr key={l.name}><th>{l.name}</th>{c.years.map((_y, i) => <td key={i} className="n">{cell(l, i)}</td>)}</tr>)}
-          </tbody>
-          <tfoot>
-            <tr><th>{many ? 'Total' : name}</th>{c.years.map((_y, i) => <td key={i} className="n">{cell(t.total, i)}</td>)}</tr>
-            {tags && (
-              <tr className="other"><th>Plus parking tag operations, which have no measure</th>
-                {t.total.figs.map((f, i) => <td key={i} className="n">{f.tags === null ? '–' : positionsText(scaledPositions(c, f.year, f.tags, scale), scale)}</td>)}</tr>
-            )}
-          </tfoot>
-        </table>
-      </div>
+      <YearTable c={c} head={head} rows={many ? t.parts.map(l => row(l)) : []} foot={[
+        row(t.total, many ? 'Total' : name),
+        ...(tags ? [{
+          key: 'tags', name: 'Plus parking tag operations, which have no measure', other: true,
+          cells: t.total.figs.map(f => (f.tags === null ? '–' : positionsText(scaledPositions(c, f.year, f.tags, scale), scale))),
+        }] : []),
+      ]} />
       <StaffNotes c={c} t={t} lens={lens} path={path} scale={scale}>
         {tags && <li>Parking tag operations (Non-Program Expenditures) have positions but no figures per position, so they are left out of the totals and shown on a line of their own.</li>}
       </StaffNotes>
       <TrendFoot c={c} groupings={groupings} fileName={`${fileName}-staffing-${m}`} onCite={onCite} staffing extra={extra}
         title={title} sub={sub} dash={dash} head={head} rows={many ? t.parts.map(series) : []} total={{ ...series(t.total), name: many ? 'Total' : name }}
-        view={chart && anyValue ? view : undefined} charted={charted} other={t.rest?.name} />
+        view={drawn ? view : undefined} charted={charted} other={t.rest?.name} />
     </section>
   )
 }
@@ -390,28 +444,19 @@ function StaffIndexView({ c, lens, path, rootName, scale, chart, groupings, file
       {drawn && (
         <>
           <Lines title={title} subtitle={[`${sub}${what}`, `Source: Budgetpedia Toronto, ${c.staffing.file}.`]} lines={lines} unit={at} base={100} onView={setView} />
-          <p className="sub manynote">Each line starts at 100 in {x.base}, so the chart compares changes, not sizes.</p>
+          <p className="sub manynote">Each line starts at 100 in {x.base}, so the chart compares changes, not sizes.{dash && ` ${dash}`}</p>
         </>
       )}
-      <div className="hscroll">
-        <table className="fig">
-          <thead><tr><th></th>{c.years.map(y => <th key={y} className="n">{y}</th>)}{x.base !== null && <th className="n">Change from {x.base}</th>}</tr></thead>
-          <tbody>
-            {x.lines.map(l => {
-              const ch = change(l)
-              return (
-                <tr key={l.m}>
-                  <th>{staffName(l.m, scale)}</th>
-                  {l.real.map((v, i) => (
-                    <td key={i} className="n">{v === null ? '–' : <>{staffText(l.m, v, scale)}{est(figs[i]) && <abbr className="est" title={estimateOf(figs[i])}>*</abbr>}</>}</td>
-                  ))}
-                  {x.base !== null && <td className="n">{ch ? `${signed(ch.v)}${ch.to !== lastYear ? ` (to ${ch.to})` : ''}` : '–'}</td>}
-                </tr>
-              )
-            })}
-          </tbody>
-        </table>
-      </div>
+      <YearTable c={c} head="" last={x.base === null ? undefined : `Change from ${x.base}`} rows={x.lines.map((l, j) => {
+        const ch = change(l)
+        return {
+          key: l.m, name: staffName(l.m, scale), dot: drawn ? SERIES[j] : null,
+          cells: [
+            ...l.real.map((v, i) => (v === null ? '–' : <>{staffText(l.m, v, scale)}{est(figs[i]) && <abbr className="est" title={estimateOf(figs[i])}>*</abbr>}</>)),
+            ...(x.base === null ? [] : [ch ? `${signed(ch.v)}${ch.to !== lastYear ? ` (to ${ch.to})` : ''}` : '–']),
+          ],
+        }
+      })} />
       <StaffNotes c={c} t={t} lens={lens} path={path} scale={scale} whole>
         {drawn && <li>{STAFF_TERMS}</li>}
         {tags && <li>Parking tag operations (Non-Program Expenditures) have positions but no figures per position, so they are left out.</li>}
@@ -474,20 +519,9 @@ function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, c
       </div>}
       {many && (
         <ManyLines c={c} title={title} subtitle={[sub + (dash && !many.many ? ` ${dash}` : ''), 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
-          rows={scaled} many={many} ticked={ticked} onTick={onTick} unit={unit} cell={cell} head="Statement line" dash={dash} onView={setView} />
+          many={many} ticked={ticked} unit={unit} cell={cell} dash={dash} onView={setView} />
       )}
-      {!chart && (
-        <div className="hscroll">
-          <table className="fig">
-            <thead><tr><th></th>{c.years.map(y => <th key={y} className="n">{y}</th>)}</tr></thead>
-            <tbody>
-              {scaled.map(s => (
-                <tr key={s.name}><th>{s.name}</th>{s.values.map((v, i) => <td key={i} className="n">{cell(v)}</td>)}</tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+      <AmountsTable c={c} head={many?.many ? 'Statement line' : ''} rows={scaled} many={many} ticked={ticked} onTick={onTick} cell={cell} />
       <YearNotes c={c} notes={notes} />
       <TrendFoot {...foot} title={title} sub={sub} dash={dash} head="Statement line" rows={scaled} view={chart ? view : undefined}
         charted={many?.many ? chartedNames(many) : null} other={many?.other?.name} />
@@ -546,20 +580,9 @@ function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fi
         <Legend parts={parts} />
         <Columns years={c.years} parts={parts} values={vals.map(v => v && shown.map(i => v[i]))} factors={factors} unit={unit} percent={percent}
           name={`${FLOW_NAMES[flow]}, ${name}`} />
-        <div className="hscroll">
-          <table className="fig">
-            <thead><tr><th>{percent ? "Share of each year's total" : 'Part'}</th>{c.years.map(y => <th key={y} className="n">{y}</th>)}</tr></thead>
-            <tbody>
-              {rows.map((r, k) => (
-                <tr key={r.name}>
-                  <th><span className="msw" style={{ background: parts[k].fill }} />{r.name}</th>
-                  {r.values.map((v, j) => <td key={j} className="n">{part(v, j)}</td>)}
-                </tr>
-              ))}
-            </tbody>
-            <tfoot><tr><th>Total</th>{sum.values.map((v, j) => <td key={j} className="n">{cell(v)}</td>)}</tr></tfoot>
-          </table>
-        </div>
+        <YearTable c={c} head={percent ? "Share of each year's total" : 'Part'}
+          rows={rows.map((r, k) => ({ key: r.name, name: <><span className="msw" style={{ background: parts[k].fill }} />{r.name}</>, cells: r.values.map(part) }))}
+          foot={[{ key: 'Total', name: 'Total', cells: sum.values.map(v => cell(v)) }]} />
         {several && <p className="small soft mnote">This follows the selection as a whole. To follow each of its programs, choose “{MEASURE_NAMES.net}”.</p>}
         {overlap && <p className="small soft mnote">{overlap}</p>}
         <YearNotes c={c} notes={notes} />
@@ -603,13 +626,11 @@ const chartedNames = (m: ReturnType<typeof chartedRows>) => m.slots.filter((s): 
 
 /**
  * A chart of a trend's rows. Up to six rows: a line each, named at its end. Seven or more: the rows ticked in the
- * table below the chart (at first, the five largest) and Other for the rest added up. A row keeps its colour
- * while others are ticked or unticked; Other is grey.
+ * table below the chart (at first, the five largest) and Other for the rest added up.
  */
-function ManyLines({ c, title, subtitle, rows, many, ticked, onTick, unit, cell, head, dash, total, onView }: {
-  c: Common; title: string; subtitle: string[]; rows: Series[]; many: ReturnType<typeof chartedRows>; ticked: string[] | null
-  onTick: (t: string[]) => void; unit: ReturnType<typeof unitFor>; cell: (v: number | null) => string; head: string; dash: string
-  total?: Series; onView: (v: View | null) => void
+function ManyLines({ c, title, subtitle, many, ticked, unit, cell, dash, onView }: {
+  c: Common; title: string; subtitle: string[]; many: ReturnType<typeof chartedRows>; ticked: string[] | null
+  unit: ReturnType<typeof unitFor>; cell: (v: number | null) => string; dash: string; onView: (v: View | null) => void
 }) {
   const line = (s: Series, color: string) => ({
     name: s.name, color, values: s.values.map((v, i) => ({ year: c.years[i], value: v === null ? null : v / unit.div, text: cell(v) })),
@@ -618,57 +639,53 @@ function ManyLines({ c, title, subtitle, rows, many, ticked, onTick, unit, cell,
     ...many.slots.flatMap((s, i) => (s ? [line(s, SERIES[i])] : [])),
     ...(many.other ? [{ ...line(many.other, OTHER), rest: true }] : []),
   ]
-  const colourOf = (name: string) => { const i = many.slots.findIndex(s => s?.name === name); return i >= 0 ? SERIES[i] : null }
-  const full = many.slots.filter(Boolean).length >= MAX_LINES
   const other = many.other?.name ?? OTHER_NAME
   return (
     <>
-      <Lines title={title} subtitle={subtitle} lines={lines} unit={unitWords(unit)} tableBelow={many.many} onView={onView} />
+      <Lines title={title} subtitle={subtitle} lines={lines} unit={unitWords(unit)} onView={onView} />
       {many.many && (
-        <>
-          <p className="sub manynote">
-            {ticked === null
-              ? <>Too many items to read in one chart. It shows the five largest in any year shown, and adds up the rest as {other}.<span className="noprint"> Tick rows in the table to choose others.</span></>
-              : `${other} adds up the rows not ticked.`}
-            {dash && ` ${dash}`}
-          </p>
-          <div className="hscroll">
-            <table className="fig ticks">
-              <thead><tr><th className="tick"><span className="sr">Charted</span></th><th>{head}</th>{c.years.map(y => <th key={y} className="n">{y}</th>)}</tr></thead>
-              <tbody>
-                {rows.map(r => {
-                  const colour = colourOf(r.name), off = !colour && full
-                  return (
-                    <tr key={r.name}>
-                      <td className="tick">
-                        <input type="checkbox" checked={!!colour} disabled={off} aria-label={`Chart ${r.name}`}
-                          title={off ? `Up to ${MAX_LINES} rows can be charted. Untick one first.` : undefined}
-                          onChange={() => onTick(tickRow(rows, ticked, r.name))} />
-                        {colour && <span className="swatch" style={{ background: colour }} aria-hidden="true" />}
-                      </td>
-                      <th><LineName s={r} /></th>
-                      {r.values.map((v, i) => <td key={i} className="n">{cell(v)}</td>)}
-                    </tr>
-                  )
-                })}
-              </tbody>
-              {(many.other || total) && (
-                <tfoot>
-                  {many.other && (
-                    <tr className="other">
-                      <td className="tick"><span className="swatch" style={{ background: OTHER }} aria-hidden="true" /></td>
-                      <th>{many.other.name === OTHER_NAME ? 'Other, the rows not charted' : many.other.name}</th>
-                      {many.other.values.map((v, i) => <td key={i} className="n">{cell(v)}</td>)}
-                    </tr>
-                  )}
-                  {total && <tr><td className="tick" /><th>Total</th>{total.values.map((v, i) => <td key={i} className="n">{cell(v)}</td>)}</tr>}
-                </tfoot>
-              )}
-            </table>
-          </div>
-        </>
+        <p className="sub manynote">
+          {ticked === null
+            ? <>Too many items to read in one chart. It shows the five largest in any year shown, and adds up the rest as {other}.<span className="noprint"> Tick rows in the table to choose others.</span></>
+            : `${other} adds up the rows not ticked.`}
+          {dash && ` ${dash}`}
+        </p>
       )}
     </>
+  )
+}
+
+/**
+ * The table of an amounts trend, the same as a table and below its chart (cbrief-059). many: the rows as the chart draws
+ * them, or null where there is no chart. Up to six rows have a dot of their line's colour. With seven or more, each has a
+ * box that charts it, and the rows not charted are added up at the foot. A row keeps its colour while others are ticked or
+ * unticked; Other is grey.
+ */
+function AmountsTable({ c, head, rows, many, ticked, onTick, cell, total }: {
+  c: Common; head: string; rows: Series[]; many: ReturnType<typeof chartedRows> | null; ticked: string[] | null
+  onTick: (t: string[]) => void; cell: (v: number | null) => string; total?: Series
+}) {
+  const ticks = !!many?.many, other = many?.other
+  const colourOf = (name: string) => { const i = many ? many.slots.findIndex(s => s?.name === name) : -1; return i >= 0 ? SERIES[i] : null }
+  const full = !!many && many.slots.filter(Boolean).length >= MAX_LINES
+  const cells = (s: Series) => s.values.map(v => cell(v))
+  return (
+    <YearTable c={c} head={head} ticks={ticks}
+      rows={rows.map(r => {
+        const dot = colourOf(r.name), off = !dot && full
+        return {
+          key: r.name, name: <LineName s={r} />, cells: cells(r), dot,
+          tick: ticks && (
+            <input type="checkbox" checked={!!dot} disabled={off} aria-label={`Chart ${r.name}`}
+              title={off ? `Up to ${MAX_LINES} rows can be charted. Untick one first.` : undefined}
+              onChange={() => onTick(tickRow(rows, ticked, r.name))} />
+          ),
+        }
+      })}
+      foot={[
+        ...(ticks && other ? [{ key: 'other', name: other.name === OTHER_NAME ? 'Other, the rows not charted' : other.name, cells: cells(other), dot: OTHER, other: true }] : []),
+        ...(total ? [{ key: 'total', name: 'Total', cells: cells(total) }] : []),
+      ]} />
   )
 }
 
@@ -745,7 +762,6 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
   const notes = codeNotes(c, lens, path, t.codes, inputs ? rows.map(r => r.name) : [],
     n => noteHolds(n, ds.map(d => ({ d, s: select(d, lens, path, effectiveMeasure(lens, path, measure)) }))))
   const head = level === 'type' ? '' : level ? cap(levelName) : ''
-  const renamed = rows.filter(r => r.published?.length)
   const ownName = own.level ? `By ${own.level === 'line' ? 'statement line' : LEVEL_NAMES[own.level] ?? own.level}` : 'As a whole'
   return (
     <>
@@ -755,27 +771,9 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
       {chart && t.reason && <p className="reason">{t.reason}</p>}
       {many && (
         <ManyLines c={c} title={title} subtitle={[sub + (dash && !many.many ? ` ${dash}` : ''), 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
-          rows={rows} many={many} ticked={ticked} onTick={onTick} unit={unit} cell={cell} head={head} dash={dash} total={sum}
-          onView={setView} />
+          many={many} ticked={ticked} unit={unit} cell={cell} dash={dash} onView={setView} />
       )}
-      {many && !many.many && renamed.length > 0 && (
-        <ul className="notes">{renamed.map(r => <li key={r.name}>{r.name}: published as {publishedWords(r)}.</li>)}</ul>
-      )}
-      {!charted && (
-        <div className="hscroll">
-          <table className="fig">
-            <thead><tr><th>{head}</th>{c.years.map(y => <th key={y} className="n">{y}</th>)}</tr></thead>
-            <tbody>
-              {level && rows.map(r => (
-                <tr key={r.name}><th><LineName s={r} /></th>{r.values.map((v, i) => <td key={i} className="n">{cell(v)}</td>)}</tr>
-              ))}
-            </tbody>
-            <tfoot>
-              <tr><th>Total</th>{sum.values.map((v, i) => <td key={i} className="n">{cell(v)}</td>)}</tr>
-            </tfoot>
-          </table>
-        </div>
-      )}
+      <AmountsTable c={c} head={head} rows={level ? rows : []} many={many} ticked={ticked} onTick={onTick} cell={cell} total={sum} />
       <YearNotes c={c} notes={notes} />
       {placed ? (
         <ul className="notes">

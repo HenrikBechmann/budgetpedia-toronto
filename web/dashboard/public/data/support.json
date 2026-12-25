@@ -4026,18 +4026,18 @@
    ],
    "earlier_up_to": 2021,
    "later_from": 2024,
-   "text": "In 2022 most of the City’s social housing moved from the shelter division to the Housing Secretariat ($777.2 million of net budget in 2021), and the two are now in different groups. So the group with the shelter division rises too little here, and Development and Growth Services too much.",
+   "text": "In 2022 most of the City’s social housing moved from the shelter division to the Housing Secretariat ($369.8 million of net budget in 2021), and the two are now in different groups. So the change is too low here for the group with the shelter division, and too high for Development and Growth Services.",
    "source": "mappings/program-scope-changes.csv (2022, P42 to P02); output/2021 and 2022; mappings/program-organization.csv"
   },
   {
    "id": "shelter-federal",
-   "kind": "break",
+   "kind": "period",
    "years": [
     2024,
-    2025
+    2024
    ],
-   "text": "Federal money for sheltering refugee claimants ($250.3 million in 2024, by our reading) was in the corporate accounts in 2024, and is in the shelter division’s budget from 2025. So that division needs less, and the corporate accounts provide less.",
-   "source": "docs/2024-budget-restated.md (row 5218); output/2024 and 2025; the note shelter-federal-support-2025 in mappings/trend-notes.csv"
+   "text": "In 2024 federal money for sheltering refugee claimants ($250.3 million, by our reading) was in the corporate accounts, not in the shelter division’s budget. So in 2024 that division needs more, and the corporate accounts provide more, than if the money had been in the division’s budget.",
+   "source": "docs/2024-budget-restated.md (row 5218); output/2024; the note shelter-federal-support-2025 in mappings/trend-notes.csv"
   },
   {
    "id": "court-fines",

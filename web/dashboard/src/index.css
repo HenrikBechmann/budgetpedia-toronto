@@ -39,6 +39,7 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 /* The third tab must not push the buttons off a tablet, which gets a page 1,000 pixels wide */
 @media (max-width: 1100px) { header.top { gap: 1.25rem; } .tabs a { padding-left: .6rem; padding-right: .6rem; } header.top .ver { margin-left: -.5rem; } }
 @media (max-width: 1023px) { header.top { gap: .8rem; } .tabs { gap: .1rem; } .tabs a { padding-left: .5rem; padding-right: .5rem; } header.top .ver { margin-left: -.2rem; } }
+@media (max-width: 970px) { header.top { gap: .5rem; } }   /* the page is at least 950 wide, and must fit there too */
 
 .controls { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding: .6rem 1.25rem; border-bottom: 1px solid var(--line); }
 .ctl { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
@@ -568,6 +569,12 @@ html.taxpage .app { min-width: 0; }
   html.phone.taxpage, html.phone.taxpage body { overflow: visible; }
   html.phone.taxpage .app { height: auto; min-height: 100dvh; }
   html.phone.taxpage .acts button, html.phone.taxpage .onpage button { min-height: 40px; }
+  /* A row's button can be tapped on 40 pixels of its row, more than its words. Below, narrow rows need no more height */
+  html.phone .taxfig .tog { position: relative; }
+  html.phone .taxfig .tog::after { content: ""; position: absolute; inset: -.6rem 0; }
+}
+@media screen and (min-width: 641px) {
+  html.phone .taxfig tr:has(.tog) :is(th, td) { padding-top: .6rem; padding-bottom: .6rem; }
 }
 /* A narrow window: the header's parts and the choices go below each other */
 @media screen and (max-width: 950px) {
@@ -600,6 +607,8 @@ html.taxpage .app { min-width: 0; }
   .taxfig tr.tax { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
   .taxfig tr.tax .last { font-size: 16px; }
   .taxfig :is(.in, .lab) .name, .taxfig .in .mid:nth-child(2) { padding-left: 1.1rem !important; }
+  /* The room above a row's name, and the line of figures under it */
+  html.phone .taxfig .tog::after { inset: -.4rem 0 -.8rem; }
 }
 @media print {
   .taxmain { max-width: none; padding: 0; font-size: 12px; }

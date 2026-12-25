@@ -19,7 +19,7 @@ depends_on: cbrief-057 (to be run and reviewed first)
 - **Budgetpedia groupings:** "yes, keep each program whole. Services should only show up in the City Service Groupings." Then, for the seven programs that change, with Environment, Climate and Forestry in Public commons for every year: "yes, approved, rewrite part 4 of cbrief-058". This replaces "Assign services, not whole programs" (Henrik, 2026-12-20) for these groupings. It also replaces the home-group rule for staff that Henrik approved earlier on 2026-12-25, which was never built.
 - **City groupings:** whole programs only, and at least half of the positions.
 
-Exact words on the page are the planner's: list them all in the Report. **One text still waits for Henrik:** the new note on the groupings, in part 4.
+Exact words on the page are the planner's: list them all in the Report. The exception is the new note on the groupings in part 4, whose wording Henrik approved on 2026-12-25 ("yes, wording approved").
 
 **Inputs:** in `web/dashboard/src/`: `Panel.tsx`, `Money.tsx`, `Staff.tsx` (each has its own copy of the year and the trail), `App.tsx` (`selectionName`, and the actions `trail`, `drill` and `pick`), `Outliner.tsx`, `model.ts` (`pathName`), `staffing.ts` (`staffCodes`, `wholePrograms`, `staffFor`), `Metrics.tsx`, `PhoneView.tsx`, `about.md` and `index.css`. In `mappings/`: `lens-groupings.csv`, `lens-grouping-levels.csv`, `lens-notes.csv`, `service-functions.budgetpedia.csv`, `service-functions.city.csv` and `codes.programs.csv`. Also `scripts/export_dashboard.py`, `ai-scripts/check_function_groupings.py` and `output/staffing.csv`.
 
@@ -101,7 +101,7 @@ P19 also has one row of $0.04 in Internal services in 2026, which moves with it.
 - Some services sit in a group that doesn't suit them alone, such as the ferries in Internal services, or Business Services in Public commons.
 - **When a service moves to another program, its budget can change group.** It happens in two years. In 2020, Environment & Energy went from Internal services to Public commons ($42.5M in 2019, $16.8M in 2020), and Emergency Management and the partnerships office from Planning and development to Corporate management ($3.1M and $0.9M in 2019). In 2026, most of the ferry budget went from Public commons to Internal services ($16.5M in 2026).
 
-**The note on the groupings** (`two-groupings` in `lens-notes.csv`), **waiting for Henrik's approval.** Replace the sentence "Each service is placed by its code, the same way in every year." with:
+**The note on the groupings** (`two-groupings` in `lens-notes.csv`), **wording approved (Henrik, 2026-12-25).** Replace the sentence "Each service is placed by its code, the same way in every year." with:
 
 > In the Budgetpedia groupings, each program is whole, in the group where most of its work is in its latest year, and in that same group every year. In the City service groupings, each service is placed on its own, so one program's services can be in different groups. When a service moves to another program, its budget can change group in the Budgetpedia groupings: Environment & Energy, Emergency Management and the partnerships office did in 2020, and most of the ferry budget did in 2026.
 

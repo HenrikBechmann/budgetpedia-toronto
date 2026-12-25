@@ -1,6 +1,6 @@
 ---
 title: A one-page support table for the whole City, from each group's budget down to the property tax
-status: queued
+status: done (approved by Henrik, 2026-12-25); the coding brief isn't written yet
 written: 2026-12-25
 depends_on: none (it doesn't touch the dashboard's files, so it can run beside cbrief-057 or cbrief-058)
 ---
@@ -121,14 +121,160 @@ So the groups need $536.7M more, the corporate accounts provide $344.3M more, an
 
 ## Approval
 
-_(Henrik's decision on each question, with the date)_
+**Approved by Henrik, 2026-12-25,** after opening the mock-up: "yes to all eight recommendations and the wording".
+
+1. **Words, not negative figures** (version B), with the sections "Needs" and "Provides", and the middle column split into "Set aside for reserves and capital" and "Drawn from reserves".
+2. **Name:** "How the budget adds up to the property tax".
+3. **Rows:** the City's organizational groups, each opening into its programs.
+4. **Rate-supported programs:** a section of their own, "Pays its own way".
+5. **Corporate accounts:** one row that opens into its main parts.
+6. **Two years:** the later year's groups for both, with a note.
+7. **Where it lives:** a view of its own in the dashboard, linked from the front page, with "Download the table", "Cite" and a one-page print. A yearly PDF or `.ods` file could come later.
+8. **Dollars:** all three choices, starting with dollars as budgeted.
+
+**Wording:** as in the mock-up and the Report, including the dated notes.
 
 ## Report
 
-- **Model and usage:**
-- **Produced:**
-- **Decisions still needed from Henrik:**
-- **What the skill should learn:**
+_(run and approved by Henrik 2026-12-25)_
+
+- **Model and usage:** Claude Opus 5.6, one session, no subagents, about 55,000 tokens written.
+- **Produced:** [notes/2026-12-25-support-table-mockup.html](../notes/2026-12-25-support-table-mockup.html), a throwaway page. Open the file in a browser. Nothing in `output/`, `mappings/` or the dashboard changed.
+- **Decisions still needed from Henrik:** none. All eight were answered on 2026-12-25 (see Approval).
+- **What the skill should learn:** nothing for `prepare-budget-year`. For later designs: test a page's sums over every choice it offers, not only the ones in the screenshots.
+
+### The mock-ups
+
+- **What it holds:** versions A and B, every year from 2019 to 2026, any two years side by side, the three kinds of dollars, every row opened or closed, a phone preview 360 pixels wide, a Print button, and 2024 beside Henrik's earlier table.
+- **Phone:** B fits, because each row's middle figures move under its name. A loses its last two columns unless the reader scrolls sideways.
+- **Print:** one letter page with the rows closed, for one year or two. With the corporate accounts, the rate-supported programs or Agencies opened, it takes two pages. So the one-page print is the closed table.
+
+### Answers to the questions, from the mock-ups
+
+| | Question | Recommended | What the mock-ups showed |
+|---|---|---|---|
+| 1 | Negatives or words? | **B, words** | It works in every year and pair. A single program in surplus reads "provides 16.1" |
+| 2 | Name? | **"How the budget adds up to the property tax"** | Fits a phone on two lines |
+| 3 | Which groups? | **The City's organizational groups,** opening into programs | 9 rows in 2024 and 10 in 2026 |
+| 4 | Rate-supported? | **Their own section, "Pays its own way"** | Always 0.0 left for others, so the two-year view leaves them out |
+| 5 | Corporate accounts? | **One row that opens** into "What comes in" and "What goes out" | 12 parts, listed below |
+| 6 | Two years: whose groups? | **The later year's,** with a note | Needs one rule for programs in only one year, below |
+| 7 | Where does it live? | **Its own dashboard view,** linked from the front page, with "Download the table", "Cite" and a one-page print | A yearly PDF or `.ods` can come later |
+| 8 | Which dollars? | **All three,** dollars as budgeted first | Per 100,000 population needs two decimals |
+
+### The design
+
+1. **One year.** Three sections, then the notes:
+   - **Needs:** costs beyond its own revenue, + set aside for reserves and capital, − drawn from reserves, = needs from taxes and general revenue, with a bar. Largest first.
+   - **Provides:** the corporate accounts, then the line "Property tax pays the rest".
+   - **Pays its own way:** water, waste and parking.
+2. **Two years.** Each year's need, and the change in words ("288.5 more"), with the largest increase first. An opened group shows **"Where the change comes from"** (costs, set aside, drawn from reserves) and then its programs.
+3. **The corporate accounts' parts:**
+   - *In:* land transfer tax; COVID-19 support the City expected; money from the federal and provincial governments; other revenue, such as investment income, fines and the hotel tax; drawn from reserves; Parking Authority dividend.
+   - *Out:* interest on debt; debt repayment; special levies, set aside for transit and housing projects; set aside for other capital; set aside for reserves; other costs, such as the solid waste rebate and insurance.
+4. **The corporate accounts' headings name debt repayment and the parking dividend,** because "Set aside for reserves and capital" doesn't cover them.
+5. **Colour:** one, the approved blue for taxes and general revenue, `#257de0`.
+
+**Why the two-year view opens into causes.** From 2025 to 2026, in $ millions:
+
+- The groups' costs beyond their own revenue rise by 858.2, but they also draw 329.8 more from reserves. Their need rises by only 536.7.
+- In Community and Emergency Services, costs rise by 282.3 and draws by 241.7, so the need rises by 49.2.
+- The corporate accounts provide 344.3 more. Little of that is new revenue: they draw 94.2 more from reserves, and the land transfer tax falls by 136.2. Mostly they pay out less: other costs fall by 173.0, money for other capital by 124.1 and money for reserves by 86.7. This brief didn't trace why.
+
+### Wording
+
+- **How to read it, one year:** "What a group's costs come to beyond its own revenue, plus what it sets aside, less what it draws from reserves, is what it needs from taxes and general revenue. The corporate accounts provide part of that, and property tax pays the rest."
+- **Two years:** "What each group needs from taxes and general revenue, in two years. When the groups need more, the corporate accounts provide more, property tax rises, or both."
+- **Notes always shown:**
+  - "These are approved budgets, not actual spending. The table shows what each group needs, not whether that is the right amount."
+  - "Most taxes go into one pool, so this doesn't say that a given tax pays for a given group."
+  - "Property tax here includes special levies, such as the City Building Fund, which the City's budget book leaves out of its total: $458.8 million in 2026. The corporate accounts put the same amount into reserves, for transit and housing projects."
+  - "Figures are rounded, so they may not add up exactly."
+- **One year only:**
+  - "Corporate accounts hold the City's money and costs that belong to no program, such as the land transfer tax, investment income and debt. The split of debt payments between interest and repayment is our estimate."
+  - "Toronto Water, Solid Waste Management Services and the Toronto Parking Authority put aside everything they earn beyond their costs, most of it for capital. The Parking Authority also pays the City a dividend, which the corporate accounts receive."
+- **Two years only:**
+  - "Both years use the City's groups of 2026, so that a group holds the same programs in each. The City's own 2025 documents may group them differently."
+  - "The change in property tax includes tax from new buildings, so it isn't the tax rate increase."
+- **With 2026 in the other two dollar choices:** the dashboard's 2026 estimates, 2% inflation and the 2025 population.
+
+The dated notes are in the mock-up, with their full wording. They cover what is listed under "Which notes matter".
+
+### Checks
+
+| Check | Result |
+|---|---|
+| The planner's eight-year table, recomputed from `output/` by a separate script | Every figure is the same. Each year adds up to zero within $0.41 |
+| Each program's last column against the note of 2026-12-24 | All 468 programs and years agree within $0.02 |
+| 2024 by group, against the City's rows in `working/` | The same, except rate-supported, where our added rows count capital contributions |
+| All seven neighbouring pairs, and 2019 with 2026 | Each adds up to both years' property tax. 2025 to 2026 gives the brief's table |
+| The page itself: both versions, three kinds of dollars, every year and every pair, with every row open (216 views) | Sums hold, no missing figures, and nothing negative in B |
+
+**Against the budget book,** read from the approved `mappings/program-book-net.csv`, not worked out again. The programs that need support match within $50,000, except:
+
+- **Toronto Community Housing subsidy:** the shelter division from 2019 to 2021 and the Housing Secretariat in 2023 differ by it. In 2022 the two match only when taken together with it.
+- **No book figure listed:** Toronto Atmospheric Fund (2020 to 2026), Transit Expansion (2021) and CreateTO (2024 to 2026).
+
+**Changes in each pair,** in $ millions, on the later year's groups:
+
+| Years | Groups need | Corporate accounts provide | Property tax and special levies |
+|---|---|---|---|
+| 2019 to 2020 | +242.1 | +70.8 | +171.3 |
+| 2020 to 2021 | +1,280.2 | +1,150.1 | +130.1 |
+| 2021 to 2022 | +26.3 | −194.9 | +221.2 |
+| 2022 to 2023 | +38.5 | −295.4 | +333.9 |
+| 2023 to 2024 | +38.7 | −432.1 | +470.9 |
+| 2024 to 2025 | +394.8 | −15.0 | +409.8 |
+| 2025 to 2026 | +536.7 | +344.3 | +192.4 |
+| 2019 to 2026 | +2,557.3 | +627.7 | +1,929.6 |
+
+### The rule for two years
+
+1. Place every program in its group of the later year, for both years.
+2. A program found only in the earlier year goes in the later-year group of the programs that replaced it. Facilities, Real Estate, Environment and Energy (P13, 2019) is the only one, and both of its successors are in one group. If successors were ever in different groups, that would need a decision.
+3. A program found only in the later year shows "not separate" in the earlier one. This applies to its two successors, Toronto Emergency Management, Toronto Atmospheric Fund and Transit Expansion (from 2020), the Chief Information Security Officer (2021) and Development Review (2025).
+
+**One case to word:** on the groups of 2024 to 2026, Development and Growth Services has a small surplus in 2020 ($1.7M) and 2021 ($1.5M). The page says "provides 1.7".
+
+### Which notes matter
+
+**They change what a group needs, so the page shows a note:**
+
+- COVID-19 support, 2021 to 2023: all of it is in the corporate accounts.
+- Internal charges, 2020: Corporate Services recovered less from others, so it needs more and they need less.
+- Social housing, 2022 ($777.2M in 2021): shown only when a year up to 2021 is compared with 2024 or later. In other pairs both programs are in one group.
+- Federal shelter support, 2025 ($250.3M).
+- Court fines, 2025 ($69.3M).
+- Urban Forestry, 2026 ($46.9M in 2025).
+
+**Too small for a note:** Strategic Partnerships in 2020 ($0.7M), Toronto Emergency Management (about $2.9M), and the Development Review and City Planning moves in 2025 and 2026 (up to about $2.3M).
+
+**They cancel out inside a column or a group:** capital for water and waste (2022), capital from current (2024), capital recoveries (2026), conservation authority (2020), child care (2023), environment and energy (2020), purchasing (2025) and financial strategies (2020).
+
+**They move money between columns, but hardly change the need:** housing revitalization (2025) and the World Cup (2026).
+
+### The $92.3M
+
+**Found.** Henrik's earlier table matches the Mayor's proposed budget of February 1, 2024. Today's data is the budget that Council approved on February 14. In thousands of dollars, the two reasons give 92,303.8, against a difference of 92,304.8:
+
+| Reason | Amount |
+|---|---|
+| **Placed differently:** counted as corporate in one table and in a group in the other | **+117,428.3** |
+| Court Services' surplus, 61,932.8, and Toronto Building's, 16,146.9: with the providers then, inside their groups now | +78,079.7 |
+| Parking enforcement: in Agencies then, in the corporate accounts now, as in the City's file | +51,340.9 |
+| Community centres, 11,230.6, and arenas, 761.7: corporate then, in Agencies now | −11,992.3 |
+| **Added between the proposed and approved budgets** | **−25,124.5** |
+| Housing Secretariat 12,235.5; Transportation 4,100; Parks 2,970; shelter 1,413; Economic Development 1,380; Social Development 1,195; Municipal Licensing 750; City Manager's Office 440; Library 241; conservation authority 200; Environment and Climate 200 | |
+
+- **Sources:** `2024.Mayor's Report on the Proposed Budget.backgroundfile-242895.pdf`, PDF pages 3 (Court Services), 13 (Toronto Building), 23 (parking enforcement) and 25 (centres and arenas), and Council's decision, 2024.MPB15.1, for the changes (PDF page 11 for housing).
+- **The planner's two leads,** rows 5195 and 5209, aren't the reason.
+- **The property tax differs too:** 5,303.8 million then and 5,678.5 million now. The earlier figure leaves out the special levies ($354.8M) and about $19.8M of supplementary taxes less write-offs.
+
+### Limits
+
+- The debt split between interest and repayment is our estimate.
+- The City's 2025 and 2026 documents may show other groupings for the same year.
+- The mock-up was looked at in Chrome only, and on a simulated phone, not a real one.
 
 ## Review
 

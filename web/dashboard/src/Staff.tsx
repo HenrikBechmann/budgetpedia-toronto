@@ -2,6 +2,7 @@
 // support per position for a whole program, a group of programs or the whole City, in place of the amounts table, with the
 // estimate mark, the source and a citation. The year and the trail are the amounts panel's.
 
+import { Away } from './Away'
 import type { Common } from './data'
 import type { Citation, Scale, Step } from './model'
 import { display, retrieved } from './model'
@@ -89,7 +90,7 @@ export function StaffPanel({ c, f, years, onYear, selection, trail, onTrail, sca
       <ul className="notes small">
         {notes.map(n => <li key={n}>{n}</li>)}
         {f.n !== null && <li>Approved budgets, not actual staffing: positions the budget pays for, {staffDollars(c, f.year, scale)}. {STAFF_TERMS}</li>}
-        <li className="soft">Source: <a href={staffFileLink(c)}>{c.staffing.file}</a> ({c.staffing.produced_on}). About this dashboard explains the measures and their weak points.</li>
+        <li className="soft">Source: <Away href={staffFileLink(c)}>{c.staffing.file}, on GitHub</Away> ({c.staffing.produced_on}). About this dashboard explains the measures and their weak points.</li>
       </ul>
       <div className="pfoot">
         <span />

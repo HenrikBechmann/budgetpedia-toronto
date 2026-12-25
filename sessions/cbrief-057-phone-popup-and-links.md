@@ -1,6 +1,6 @@
 ---
 title: Two points from the phone trial of 1.2.1, the popup over trend charts and links that replace the dashboard; and four fixes from cbrief-055's review
-status: queued
+status: running
 written: 2026-12-24
 written_at: ed0450d (part 3 added at e9e5fe0)
 depends_on: cbrief-055 (done, reviewed and deployed; it changes the same files, and adds charts that need the same treatment)

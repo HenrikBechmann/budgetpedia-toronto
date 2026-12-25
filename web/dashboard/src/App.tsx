@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Away } from './Away'
 import type { Common, YearData } from './data'
 import { filtered, loadCommon, loadYear } from './data'
 import type { Choice, Citation, Lens, Measure, Mode, Step } from './model'
 import {
   retrieved, today, breakdown, children, cityTotal, display, effectiveMeasure, factor, filterName, filterOverlapNote, filterSlug, filterValue, fullPath, groupingsAsOf, internalCharges, keepDrill,
-  baseOf, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE,
+  baseOf, codeCol, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE,
   noteHolds, otherLens, pathName, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, scaleWords, select, sharesShown, unitFor,
 } from './model'
 import { allMoneyFor, corporateAccounts, flowNotes, flowSelection, listRows, noteFor, PART_FROM, PARTS, programSums } from './allmoney'
@@ -49,19 +50,27 @@ type Which = 'a' | 'b'
 /** The years a state shows. */
 const sidesOf = (st: State) => [st.a.year, ...(st.mode === 'compare' ? [st.b.year] : [])]
 
-/** A state from an address, with each side's selection and drill steps as they exist in its year, and what changed. */
-function checkLink(st: State, data: Record<number, YearData>): { next: State; said: string } {
+/**
+ * A state from an address, with each side's selection and drill steps as they exist in its year, and what changed.
+ * A selection that is in the year's budget, but that the filter leaves out, is told apart from one that isn't there.
+ */
+function checkLink(c: Common, st: State, data: Record<number, YearData>): { next: State; said: string } {
   const L = lensIn(st), said: string[] = []
+  const fname = filterName(c, st.filter), group = fname.charAt(0).toLowerCase() + fname.slice(1)   // "tax-supported programs"
   const fix = (side: Side): Side => {
     const d = filtered(data[side.year], st.filter)
     const r = resolvePath(d, L, side.path)
     if (r.missing !== null) {
-      const above = r.path.length ? `the nearest level above it, ${pathName(L, r.path)}` : 'the whole City'
-      said.push(`This link asked for “${r.missing}”, which isn't in the ${side.year} budget, so this shows ${above}.`)
+      const leftOut = !!fname && resolvePath(data[side.year], L, side.path).missing !== r.missing
+      const program = r.missingCol !== null && codeCol(r.missingCol) === 'program_code'
+      const why = !leftOut ? `isn't in the ${side.year} budget` : program ? `isn't one of the ${group}` : `has nothing in the ${side.year} budget of the ${group}`
+      const shown = r.path.length ? `the nearest level above it, ${pathName(L, r.path, fname)}`
+        : !fname ? 'the whole City' : leftOut ? 'all of those programs' : `all of the ${group}`
+      said.push(`This link asked for “${r.missing}”, which ${why}, so this shows ${shown}.`)
     }
     const drill = keepDrill(d, L, r.path, effectiveMeasure(L, r.path, plainMeasure(st.measure)), side.drill)
     if (drill.length < side.drill.length && r.missing === null) {
-      said.push(`This link asked for a breakdown that isn't in the ${side.year} budget under “${pathName(L, r.path)}”, so this shows it without one.`)
+      said.push(`This link asked for a breakdown that isn't in the ${side.year} budget under “${pathName(L, r.path, fname)}”, so this shows it without one.`)
     }
     return { ...side, path: r.path, drill }
   }
@@ -102,8 +111,8 @@ export default function App() {
    * A state read from the address is shown once its years have loaded, checked: a selection that no longer exists
    * opens the nearest level above it, and the address is corrected in place, with one line saying so.
    */
-  const arrive = (st: State, problems: string[]) => Promise.all(sidesOf(st).map(loadYear)).then(ds => {
-    const { next, said } = checkLink(st, Object.fromEntries(ds.map(d => [d.year, d])))
+  const arrive = (common: Common, st: State, problems: string[]) => Promise.all(sidesOf(st).map(loadYear)).then(ds => {
+    const { next, said } = checkLink(common, st, Object.fromEntries(ds.map(d => [d.year, d])))
     if (problems.length || JSON.stringify(next) !== JSON.stringify(st)) history.replaceState(null, '', location.pathname + toQuery(next))
     setData(p => ({ ...p, ...Object.fromEntries(ds.map(d => [d.year, d])) }))
     setState(next)
@@ -115,12 +124,12 @@ export default function App() {
       registerLenses(common.lensFile)
       if (!LENS_FILTERS.length) LENS_FILTERS.push(...common.lensFile.filters.map(f => ({ id: f.id, values: f.values.map(v => v.value) })))
       setC(common)
-      return arrive(fromQuery(location.search, common.years), linkProblems(location.search))
+      return arrive(common, fromQuery(location.search, common.years), linkProblems(location.search))
     }).catch(e => setError(e.message))
   }, [])
   useEffect(() => {
     if (!c) return
-    const back = () => { arrive(fromQuery(location.search, c.years), linkProblems(location.search)).catch(e => setError(e.message)) }
+    const back = () => { arrive(c, fromQuery(location.search, c.years), linkProblems(location.search)).catch(e => setError(e.message)) }
     window.addEventListener('popstate', back)
     return () => window.removeEventListener('popstate', back)
   }, [c])
@@ -564,7 +573,7 @@ export default function App() {
           const l = c.links[String(y)]
           return l && (
             <p key={y}>
-              {y}: <a href={l.explanation}>how the figures were made</a> · <a href={l.sheet}>the statement as a Google Sheet</a> · <a href={l.ods}>as an .ods file</a> (revision {c.revision[String(y)]})
+              {y}: <Away href={l.explanation}>how the figures were made, on GitHub</Away> · <Away href={l.sheet}>the statement as a Google Sheet</Away> · <Away href={l.ods}>as an .ods file, on Google Drive</Away> (revision {c.revision[String(y)]})
             </p>
           )
         })}
@@ -572,7 +581,7 @@ export default function App() {
         {groupings && <p className="soft">{cityGroupings ? CITY_GROUPINGS : `${groupingWords()}, from the mapping files, and can change.`} {groupings}.</p>}
         <p className="soft">
           <strong>It's a draft, made with an AI assistant.</strong> Separate AI sessions have checked it, but no separate person has.
-          Made by <a href="https://bsky.app/profile/henrikbechmann.bsky.social">Henrik Bechmann</a>. Budgetpedia isn't part of the City of Toronto.
+          Made by <Away href="https://bsky.app/profile/henrikbechmann.bsky.social">Henrik Bechmann, on Bluesky</Away>. Budgetpedia isn't part of the City of Toronto.
         </p>
         <p className="soft small">{VERSION_LINE}</p>
       </footer>

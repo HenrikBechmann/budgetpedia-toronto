@@ -15,6 +15,7 @@ import { cap, unitWords } from './Panel'
 import { PHONE } from './phone'
 import { Seg } from './Seg'
 import { VERSION_WORDS } from './version'
+import { YearBox } from './YearBox'
 
 const INK = '#1c2733'
 const FLOWS: Flow[] = ['from', 'to']
@@ -38,15 +39,18 @@ const NOTHING = "There is nothing to show: the selection's costs and the amounts
  */
 export function remainderWords(a: AllMoney, book: BookNet | undefined): string[] {
   const out: string[] = []
+  const one = a.scope === 'program' ? book : undefined
   if (a.scope !== 'city' && a.remainder >= PART_FROM) {
-    const one = a.scope === 'program' ? book : undefined
     out.push('Taxes and general revenue is what a program needs once its other money is counted. ' + (
       one === 'matches' ? "We work it out, and it matches the program's net budget in the City's budget book."
         : one === 'subsidy' ? "We work it out. The City's budget book lists the subsidy to Toronto Community Housing on a line of its own, and we count it here."
           : one === 'subsidy together' ? "We work it out. In 2022 this program alone doesn't match the City's budget book. The Housing Secretariat and Shelter together do, once the subsidy to Toronto Community Housing, which the book lists on a line of its own, is added."
             : 'We work it out.'))
   }
-  if (a.scope !== 'city' && a.to[TO.gen] >= PART_FROM) out.push('To general revenue is what a program has left once everything that it uses is counted. We work it out.')
+  if (a.scope !== 'city' && a.to[TO.gen] >= PART_FROM) {
+    out.push('To general revenue is what a program has left once everything that it uses is counted. ' + (
+      one === 'matches' ? "We work it out, and it matches the program's net budget in the City's budget book." : 'We work it out.'))
+  }
   out.push(POOL)
   return out
 }
@@ -96,6 +100,8 @@ interface StackProps {
   size?: number
   className?: string
   style?: React.CSSProperties
+  /** Shows nothing for a part when it's tapped: the box below the chart does (Columns, on a phone). */
+  still?: boolean
 }
 
 /**
@@ -104,7 +110,7 @@ interface StackProps {
  * part's figure only where it fits (.sg .lb), so that holds on paper too. One tab stop: the arrow keys move from part
  * to part, and pointing, tapping or the keyboard shows a part's name, amount and percent.
  */
-export function Stack({ segs, total, name, label, tip, dir = 'x', size = 11, className = '', style }: StackProps) {
+export function Stack({ segs, total, name, label, tip, dir = 'x', size = 11, className = '', style, still = false }: StackProps) {
   const bar = useRef<HTMLDivElement>(null), tipEl = useRef<HTMLDivElement>(null)
   const [len, setLen] = useState(0)
   const [at, setAt] = useState<number | null>(null)
@@ -154,12 +160,12 @@ export function Stack({ segs, total, name, label, tip, dir = 'x', size = 11, cla
   const said = segs.filter(s => s.value > 0).map(s => `${s.name} ${tip(s.value)}, ${share(s.value / total)}`).join('; ')
   return (
     <div className={`stkw ${className}`} style={style}>
-      <div ref={bar} className={`stk stk-${dir}`} tabIndex={0} role="img" aria-label={`${name}: ${said || 'nothing'}`} onKeyDown={keys}
-        onFocus={() => setAt(v => v ?? laid[0]?.i ?? null)} onBlur={() => setAt(null)} onPointerLeave={e => { if (e.pointerType === 'mouse') setAt(null) }}>
+      <div ref={bar} className={`stk stk-${dir}`} tabIndex={still ? undefined : 0} role="img" aria-label={`${name}: ${said || 'nothing'}`} onKeyDown={keys}
+        onFocus={still ? undefined : () => setAt(v => v ?? laid[0]?.i ?? null)} onBlur={() => setAt(null)} onPointerLeave={e => { if (e.pointerType === 'mouse') setAt(null) }}>
         {laid.map((s, j) => (
           <span key={s.i} className={'sg' + (j === laid.length - 1 ? ' last' : '') + (s.i === at ? ' on' : '')}
             style={{ flexGrow: drawn ? (s.value / drawn) * 1000 : 1, background: s.fill, color: s.dark ? INK : '#fff', fontSize: size }}
-            onPointerEnter={() => setAt(s.i)} onClick={() => setAt(s.i)}><span className="lb">{label(s.value, s.value / total)}</span></span>
+            onPointerEnter={still ? undefined : () => setAt(s.i)} onClick={still ? undefined : () => setAt(s.i)}><span className="lb">{label(s.value, s.value / total)}</span></span>
         ))}
       </div>
       <div ref={tipEl} className="stktip" aria-live="polite"
@@ -444,10 +450,16 @@ interface ColumnsProps {
 /**
  * A trend of one of the two measures: a stacked column for each year, with its total above it. Where the full totals
  * don't fit above the columns, as on a phone, they are shortened, and the table has the exact figures.
+ * On a phone, a tap marks the nearest year, and a box below the chart has its amounts, as under the lines (cbrief-057).
  */
 export function Columns({ years, parts, values, factors, unit, percent, name }: ColumnsProps) {
   const plot = useRef<HTMLDivElement>(null)
   const [w, setW] = useState(0)
+  const [tapped, setTapped] = useState<number | null>(null)
+  const tap = (e: React.MouseEvent) => {
+    const off = [...plot.current!.children].map(x => { const b = x.getBoundingClientRect(); return Math.abs((b.left + b.right) / 2 - e.clientX) })
+    setTapped(years[off.indexOf(Math.min(...off))])
+  }
   useLayoutEffect(() => {
     const el = plot.current
     if (!el) return
@@ -464,22 +476,31 @@ export function Columns({ years, parts, values, factors, unit, percent, name }: 
   const form = fitting < 0 ? forms.length - 1 : fitting, [fn, size] = forms[form]
   return (
     <div className="mchart">
+      <div onClick={PHONE ? tap : undefined}>
       <div className="mcols stkbounds" ref={plot} style={{ gap }}>
         {years.map((y, i) => {
           const v = values[i], t = totals[i]
           return (
-            <div className="mcol" key={y}>
+            <div className={'mcol' + (y === tapped ? ' on' : '')} key={y}>
               <span className="mcoltot" style={{ fontSize: size }}>{t ? fn(t) : '–'}</span>
               {v && t > 0 && (
                 <Stack dir="y" segs={segsOf(parts, v, factors[i])} total={t} name={`${name}, ${y}`}
-                  label={(x, s) => (percent ? wholePct(s) : plain(x, unit).replace('–', ''))} tip={x => inUnit(x, unit)}
+                  label={(x, s) => (percent ? wholePct(s) : plain(x, unit).replace('–', ''))} tip={x => inUnit(x, unit)} still={PHONE}
                   style={{ height: `calc((100% - 18px) * ${percent || !max ? 1 : t / max})` }} />
               )}
             </div>
           )
         })}
       </div>
-      <div className="myears" style={{ gap }} aria-hidden="true">{years.map(y => <span key={y}>{y}</span>)}</div>
+      <div className="myears" style={{ gap }} aria-hidden="true">{years.map(y => <span key={y} className={y === tapped ? 'on' : undefined}>{y}</span>)}</div>
+      </div>
+      {PHONE && <YearBox year={tapped} years={years.map((year, i) => {
+        const v = values[i], t = totals[i]
+        return { year, rows: v && t > 0 ? [
+          ...segsOf(parts, v, factors[i]).map(s => ({ name: s.name, colour: s.fill, amount: inUnit(s.value, unit), share: share(s.value / t) })),
+          { name: 'Total', amount: inUnit(t, unit), share: '' },
+        ] : [] }
+      })} />}
       {form > 0 && <p className="small soft mnote">The totals above the columns are rounded to fit. The table has the exact figures.</p>}
     </div>
   )

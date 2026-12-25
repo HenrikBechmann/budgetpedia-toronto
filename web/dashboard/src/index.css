@@ -347,8 +347,12 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
 .myears { display: flex; font-size: 12px; margin-top: .15rem; }
 .myears span { flex: 1 1 0; min-width: 0; max-width: 104px; text-align: center; }
 @media print {
-  .stktip { display: none !important; }
+  .stktip, .yearbox { display: none !important; }
   .mbar, .mrow, .mchart, .mleg { break-inside: avoid; }
+  /* The list's table has up to nine columns: smaller, so that each is as wide as its longest word and none breaks (cbrief-057) */
+  .mlisttable { font-size: .75rem; }
+  .mlisttable :is(th, td) { padding-left: .3rem; padding-right: .3rem; }
+  .mlisttable th, .mlisttable thead th.wrap { overflow-wrap: normal; min-width: 0; }
   .money h3 { break-after: avoid; }
 }
 
@@ -456,6 +460,26 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   html.phone .seg { flex-wrap: wrap; }
   html.phone .seg > div { flex-wrap: wrap; max-width: 100%; gap: 1px; background: var(--line); }
   html.phone .seg button { flex: 1 1 auto; border-left: 0; }
+
+  /* The box below a trend chart, with the amounts of the year tapped (cbrief-057). Its layers share one place, so it is
+     as tall as the tallest. In Trend it stays in view when the chart moves sideways. */
+  .yearbox { display: grid; border: 1px solid var(--line); border-radius: 6px; background: var(--tint); padding: .45rem .6rem; margin: .5rem 0 .75rem; font-size: 13px; line-height: 1.35; }
+  .yearbox > * { grid-area: 1 / 1; min-width: 0; }
+  .yearbox .unseen { visibility: hidden; }
+  .yearbox p { margin: 0; }
+  .yearbox table { width: 100%; border-collapse: collapse; }
+  .yearbox caption { text-align: left; font-weight: 600; font-size: 14px; padding-bottom: .15rem; }
+  .yearbox :is(th, td) { padding: .14rem 0; vertical-align: top; }
+  .yearbox th { text-align: left; font-weight: 400; }
+  .yearbox th > span:last-child { overflow-wrap: break-word; }
+  .yearbox td { text-align: right; padding-left: .7rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .yearbox .ybnote { display: block; color: var(--soft); white-space: normal; }
+  .yearbox .tot > * { font-weight: 600; }
+  .yearbox .swatch { float: left; width: 9px; height: 9px; border-radius: 50%; margin: .35em 6px 0 0; }
+  .yearbox .swatch + span { display: block; overflow: hidden; }
+  .ph-trend .onscreen .yearbox { position: sticky; left: 1.3rem; width: calc(var(--v) - 2.75rem); }
+  .mcol.on { background: linear-gradient(var(--tint), var(--tint)); box-shadow: 0 0 0 2px var(--soft); }
+  .myears .on { font-weight: 700; }
 
   /* The dialogs, and the settings as wide as the screen */
   html.phone dialog { max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }

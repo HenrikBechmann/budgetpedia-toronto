@@ -1,6 +1,7 @@
 // Trends, 2019 to 2026: the statement's lines, or a selection's lines below them, followed by code where the level has one.
 
 import { useEffect, useState } from 'react'
+import { Away } from './Away'
 import type { Common, TrendNote, YearData } from './data'
 import { filtered, loadYear } from './data'
 import type { View } from 'vega'
@@ -592,7 +593,7 @@ function YearNotes({ c, notes }: { c: Common; notes: TrendNote[] }) {
         const y = /(\d{4})-budget-restated/.exec(n.source)?.[1], link = y ? c.links[y]?.explanation : undefined
         // A break falls between two years; a period keeps its years (cbrief-039 review, follow-up 7)
         const when = n.kind === 'break' ? `Between ${n.years[0]} and ${n.years[1]}` : n.years.join(', ')
-        return <li key={n.id}><strong>{when}:</strong> {n.text} {link && <span className="soft">Source: <a href={link}>the {y} explanation page</a>.</span>}</li>
+        return <li key={n.id}><strong>{when}:</strong> {n.text} {link && <span className="soft">Source: <Away href={link}>the {y} explanation page, on GitHub</Away>.</span>}</li>
       })}
     </ul>
   )

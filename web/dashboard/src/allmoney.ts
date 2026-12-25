@@ -127,9 +127,10 @@ const cents = (v: number) => Math.round(v * 100) / 100
  * 3. The remainder is everything that goes, less everything that comes from elsewhere. Above zero it is taxes and
  *    general revenue; below zero it is money paid to general revenue, on the "goes" bar.
  * 4. Any other source below zero is a refund too.
- * 5. A kind of cost below zero comes off the largest kind of cost. Where the costs are below zero in total, a kind
- *    below zero is money coming in instead, with the selection's own revenue. "Below zero in total" is judged to the
- *    cent: costs that add up to zero, as CreateTO's do, leave an error of a billionth of a dollar either way.
+ * 5. A kind of cost below zero comes off the largest kind of cost. Where the costs are below zero in total, the kinds
+ *    come off each other first, so none of them shows, and what is left is money coming in, with the selection's own
+ *    revenue. "Below zero in total" is judged to the cent: costs that add up to zero, as CreateTO's do, leave an error
+ *    of a billionth of a dollar either way.
  */
 export function allMoney(programs: ProgramSums[], scope: Scope): AllMoney {
   const sub = zero()
@@ -165,8 +166,9 @@ export function allMoney(programs: ProgramSums[], scope: Scope): AllMoney {
   if (res < 0) { ref -= res; res = 0 }
   // 5
   if (cents(add(costs)) < 0) {
-    // The kinds below zero are money coming in; a kind above zero stays a cost
-    costs.forEach((v, i) => { if (v < 0) { costsIn -= v; costs[i] = 0 } })
+    // Only what is left once the kinds are taken off each other is money coming in
+    costsIn = -add(costs)
+    costs.fill(0)
     own += costsIn
   } else {
     for (;;) {

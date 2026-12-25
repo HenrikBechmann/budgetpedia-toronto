@@ -290,7 +290,12 @@ function selections(y, filter = '') {
   const near = (a, b) => Math.abs(a / 1e6 - b) <= 0.00051     // the mock-up's figures are in millions, to three decimals
   // CreateTO's costs add up to zero in 2025, to within a billionth of a dollar. The mock-up's arithmetic took that
   // error for costs below zero, and drew a bar. The dashboard judges it to the cent, and has nothing to draw.
-  const EXCEPT = { 'P15 2025': "Its costs add up to zero, so the dashboard's bar is empty: the mock-up's bar comes from a rounding error." }
+  // Transit Expansion's costs add up to 37 cents below zero in 2020. The mock-up drew each kind of cost on its own side.
+  // The dashboard takes the kinds off each other first (cbrief-057), and has only the 37 cents left.
+  const EXCEPT = {
+    'P15 2025': "Its costs add up to zero, so the dashboard's bar is empty: the mock-up's bar comes from a rounding error.",
+    'P60 2020': "Its costs add up to 37 cents below zero, so the dashboard's bar is empty: the mock-up drew the kinds of cost on both sides.",
+  }
   const excepted = []
   let n = 0, figures = 0
   for (const [id, node] of Object.entries(D)) {
@@ -300,7 +305,7 @@ function selections(y, filter = '') {
       const a = am.allMoneyFor(c, data[y], codes, id === 'city')
       const got = { s: a.from, u: a.to }
       n++
-      // One program-year is known to differ, and is counted apart
+      // Two program-years are known to differ, and are counted apart
       const known = EXCEPT[`${codes.join('+')} ${y}`]
       if (known) {
         const differs = ['s', 'u'].flatMap(k => got[k].map((v, i) => !near(v, w[k][i]))).filter(Boolean).length
@@ -320,7 +325,7 @@ function selections(y, filter = '') {
   lines.push(`${n} selection-years (${Object.keys(D).length} programs, groups and the whole City), ${figures.toLocaleString('en-CA')} figures in ${n - excepted.length} of them equal ${file}`)
   lines.push(`${excepted.length} selection-year${excepted.length === 1 ? ' differs' : 's differ'} as expected`)
   for (const l of excepted) lines.push('  ' + l)
-  if (!excepted.length) bad.push('the known difference (CreateTO, 2025) was not found')
+  if (excepted.length !== Object.keys(EXCEPT).length) bad.push(`${excepted.length} of the ${Object.keys(EXCEPT).length} known differences were found`)
   report(5, "the parts equal the mock-up's figures", bad, lines)
 }
 
@@ -383,7 +388,9 @@ function selections(y, filter = '') {
 // Not numbered in the brief: what the dashboard leaves out because it is under a dollar. A part shows from
 // PART_FROM up, and the sentence on a remainder shows from the same amount. The totals keep every cent.
 {
-  const bad = [], lines = [], close = []
+  const bad = [], lines = [], close = [], empty = []
+  // Selections that hold only these are shown as empty although they hold a few cents (see check 5)
+  const CENTS = { 'P60 2020': 0.37 }
   let shown = 0, left = 0, worst = 0, most = 0, n = 0
   const filters = ['', ...c.lensFile.filters.flatMap(f => f.values.map(v => `${f.id}:${v.value}`))]
   for (const filter of filters) for (const y of years) {
@@ -404,13 +411,15 @@ function selections(y, filter = '') {
         if (gone >= 1) bad.push(`${who}: the parts left out of "${k}" add up to $${gone.toFixed(2)}, so the table's parts are a dollar or more short of its total`)
       }
       if (!s.city && a.remainder >= 0.5 && a.remainder < am.PART_FROM) close.push(`${who}: the remainder is $${a.remainder.toFixed(2)}, so there is no sentence on "Taxes and general revenue"`)
-      if (a.total >= 0.005 && a.total < am.PART_FROM) bad.push(`${who}: the whole bar is $${a.total.toFixed(2)}, and is shown as empty`)
+      if (a.total >= 0.005 && a.total < am.PART_FROM) (Math.abs(a.total - (CENTS[`${s.codes.join('+')} ${y}`] ?? NaN)) < 0.005 ? empty : bad).push(`${who}: the whole bar is $${a.total.toFixed(2)}, and is shown as empty`)
     }
   }
   lines.push(`${n} selections, as in check 2. A part shows from $${am.PART_FROM} up: ${shown.toLocaleString('en-CA')} parts are shown, and ${left} of half a cent or more are left out`)
   lines.push(`The largest part left out is $${worst.toFixed(2)}, and the most left out of one bar is $${most.toFixed(2)}`)
   lines.push(`At 50 cents or more, ${close.length} amounts are left out or go without their sentence:`)
   for (const l of close) lines.push('  ' + l)
+  lines.push(`${empty.length} selections are shown as empty, as expected:`)
+  for (const l of empty) lines.push('  ' + l)
   report('extra', 'what is left out for being under a dollar', bad, lines)
 }
 

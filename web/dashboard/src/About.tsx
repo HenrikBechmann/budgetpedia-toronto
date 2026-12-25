@@ -3,6 +3,7 @@
 // "## " headings, paragraphs, "- " lists, **bold**, *italics* and [links](address).
 
 import { useEffect, useRef } from 'react'
+import { Away } from './Away'
 import text from './about.md?raw'
 import { COMMIT, VERSION_LINE } from './version'
 
@@ -29,7 +30,7 @@ function inline(s: string): React.ReactNode[] {
     const k = out.length
     if (m[1] !== undefined) out.push(<strong key={k}>{inline(m[1])}</strong>)
     else if (m[2] !== undefined) out.push(<em key={k}>{m[2]}</em>)
-    else out.push(<a key={k} href={m[4]} target="_blank" rel="noopener">{m[3]}</a>)
+    else out.push(<Away key={k} href={m[4]}>{m[3]}</Away>)
     at = m.index + m[0].length
   }
   if (at < s.length) out.push(s.slice(at))

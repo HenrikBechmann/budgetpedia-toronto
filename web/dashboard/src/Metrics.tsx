@@ -1,5 +1,6 @@
 // The measurements panel below a comparison: the same measures for both sides, and the difference.
 
+import { Away } from './Away'
 import type { Group, Scale } from './model'
 import type { Col, Common } from './data'
 import { cents, CHARGES_NAME, display, money, NO_CHANGE, NO_SHARES, pct, unitFor } from './model'
@@ -196,7 +197,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
       {both && (
         <p className="small soft">
           Staffing: approved positions, not actual staffing; averages {staffDollars(staff.c, sa!.year, staff.scale).replace(/ of \d{4}$/, ' of each year')}. {STAFF_AVERAGES} {STAFF_TERMS}{' '}
-          Source: <a href={staffFileLink(staff.c)}>{staff.c.staffing.file}</a>.
+          Source: <Away href={staffFileLink(staff.c)}>{staff.c.staffing.file}, on GitHub</Away>.
         </p>
       )}
       <div className="pfoot">
@@ -230,7 +231,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
           {!shares && <li>{NO_SHARES}</li>}
           {hidden && <li>{NO_CHANGE}</li>}
           {yearNotes.map(n => (
-            <li key={n.text}><strong>{n.kind === 'break' ? `Between ${n.years[0]} and ${n.years[1]}` : n.years.join(', ')}:</strong> {n.text} {n.link && <span className="soft">Source: <a href={n.link}>the {n.linkYear} explanation page</a>.</span>}</li>
+            <li key={n.text}><strong>{n.kind === 'break' ? `Between ${n.years[0]} and ${n.years[1]}` : n.years.join(', ')}:</strong> {n.text} {n.link && <span className="soft">Source: <Away href={n.link}>the {n.linkYear} explanation page, on GitHub</Away>.</span>}</li>
           ))}
         </ul>
       )}

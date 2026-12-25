@@ -350,9 +350,9 @@ export function children(d: YearData, lens: Lens, path: string[], m: RowMeasure)
  * What a link's path selects in a year (cbrief-040, item 4; cbrief-041, items 4 and 7). A path whose rows exist gives the
  * outliner's row with the same rows, in the row's own form: the level clicked, not the levels it passes over. So a link
  * written in the longer form, down through single items, opens the row it was made from. A path with no rows gives
- * the nearest row above it that exists, and the element that wasn't found. Rows are found whatever the measure.
+ * the nearest row above it that exists, and the element that wasn't found, with its column. Rows are found whatever the measure.
  */
-export function resolvePath(d: YearData, lens: Lens, path: string[]): { path: string[]; missing: string | null } {
+export function resolvePath(d: YearData, lens: Lens, path: string[]): { path: string[]; missing: string | null; missingCol: Col | null } {
   const levels = LEVELS[lens]
   // A type as the outliner names it, such as "Expenses", or "Transfers" for internal transfers (cbrief-041, item 7)
   if (levels[0] === 'type' && path.length) path = [TYPE_BY_NAME[path[0].toLowerCase()] ?? path[0], ...path.slice(1)]
@@ -377,9 +377,9 @@ export function resolvePath(d: YearData, lens: Lens, path: string[]): { path: st
     if (!next) break
     cur = next.path
   }
-  if (exists) return { path: cur.length && rows(cur) === n ? cur : path, missing: null }
+  if (exists) return { path: cur.length && rows(cur) === n ? cur : path, missing: null, missingCol: null }
   const i = path.findIndex((v, j) => j >= cur.length && v !== ANY)
-  return { path: cur, missing: i >= 0 ? display(levels[i], path[i]) : null }
+  return { path: cur, missing: i >= 0 ? display(levels[i], path[i]) : null, missingCol: i >= 0 ? levels[i] : null }
 }
 
 /** The codes that rows carry in the given columns: for finding the trend notes on a selection and its breakdown. */

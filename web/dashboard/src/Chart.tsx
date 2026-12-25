@@ -7,6 +7,7 @@ import type { VisualizationSpec } from 'vega-embed'
 import { logger, Warn } from 'vega'
 import type { View } from 'vega'
 import { PHONE } from './phone'
+import { YearBox } from './YearBox'
 
 export const INK = '#1c2733', SOFT = '#55636f', GRID = '#e6eaee', LINE = '#d5dce2'
 export const SERIES = ['#257de0', '#f47230', '#00b894', '#f2a600', '#ee7fac', '#008a17', '#6a4ce2', '#ec4647']
@@ -85,6 +86,7 @@ const HEIGHT = 320, LABEL_LH = 14, LABEL_LINES = 3
  * Clicking a line, or its name, makes the line heavier and fades the others a little; clicking it again
  * clears it, and so does a click in an empty part of the plot. More than one line can be picked.
  * The tooltip shows each line's colour beside its name.
+ * On a phone's screen there is no tooltip: a tap marks the nearest year, and a box below the chart has its amounts (forTaps).
  * tableBelow: false where the page has no table of the figures below the chart, for the message shown if it can't be drawn.
  * base: the lines are an index that starts at this value (100). The scale then needn't take in zero, the gridline at the
  * base is darker, and a year with no figure leaves a gap in the line; otherwise the line is joined across it.
@@ -92,7 +94,7 @@ const HEIGHT = 320, LABEL_LH = 14, LABEL_LINES = 3
 interface LinesProps { title: string; subtitle: string[]; lines: Line[]; unit: string; base?: number; tableBelow?: boolean; onView?: (view: View | null) => void }
 export function Lines(props: LinesProps) {
   const { spec, swatches } = linesSpec(props)
-  return <Vega spec={spec} swatches={swatches} picker={props.lines.length > 1 ? props.lines : undefined} gaps={props.base !== undefined} tableBelow={props.tableBelow} onView={props.onView} />
+  return <Vega spec={spec} swatches={swatches} byYear={props.lines} picker={props.lines.length > 1 ? props.lines : undefined} gaps={props.base !== undefined} tableBelow={props.tableBelow} onView={props.onView} />
 }
 
 /** The spec of a Lines chart, and each line's name and colour by its key. */
@@ -115,7 +117,7 @@ export function linesSpec({ title, subtitle, lines, unit, base }: LinesProps): {
     ...(base !== undefined && { gridColor: { condition: { test: `datum.value === ${base}`, value: OTHER }, value: GRID } }),
   } }
   // Each line's name goes in one column at the right, level with its last amount; a line that ended early says when
-  const years = [...new Set(lines.flatMap(l => l.values.map(v => v.year)))].sort((a, b) => a - b)
+  const years = yearsOf(lines)
   const lastYear = years[years.length - 1]
   const ends = many ? lines.flatMap((l, i) => {
     const last = [...l.values].reverse().find(v => v.value !== null)
@@ -168,6 +170,37 @@ export function linesSpec({ title, subtitle, lines, unit, base }: LinesProps): {
   } as VisualizationSpec
   return { spec, swatches: Object.fromEntries(lines.map((l, i) => [keys[i], { name: l.name, colour: colours[i] }])) }
 }
+
+/**
+ * A Lines chart as a phone's screen has it (cbrief-057): nothing floats over it, not even a shortened name's tooltip,
+ * because the box below the chart has the whole names. The year marked is the signal "tapped", set by the click handler
+ * in Drawn, in place of the year pointed at. Changes the spec given, which is the fitted copy.
+ */
+function forTaps(out: any) {
+  const here = 'datum.year === tapped'
+  out.params = [...out.params, { name: 'tapped', value: null }]
+  out.layer = out.layer.map((l: any) => {
+    const { params, encoding: { tooltip: _tip, ...encoding }, ...rest } = l
+    if (params) return { ...rest, encoding: { ...encoding, opacity: { condition: { test: here, value: 0.5 }, value: 0 } } }
+    if (rest.transform?.[0]?.filter?.param === 'hover') return { ...rest, transform: [{ filter: here }], encoding }
+    return { ...rest, encoding }
+  })
+  return out
+}
+
+/** The year whose place is nearest a tap in the plot or on the years below it; null anywhere else, such as on the names. */
+function nearestYear(view: View, e: MouseEvent, years: number[]): number | null {
+  const svg = view.container()?.querySelector('svg')
+  if (!svg) return null
+  const box = svg.getBoundingClientRect(), [ox, oy] = view.origin()
+  const px = e.clientX - box.left - ox, py = e.clientY - box.top - oy
+  if (px < 0 || py < 0 || px > view.signal('width') || py > view.signal('height') + YEARS_H) return null
+  const xs = view.scale('x'), half = xs.bandwidth ? xs.bandwidth() / 2 : 0
+  const off = (y: number) => Math.abs(xs(y) + half - px)
+  return years.reduce((a, b) => (off(b) < off(a) ? b : a))
+}
+/** The height of the years below the plot, in pixels. */
+const YEARS_H = 28
 
 /** Each line's name and colour, by its key in the spec. */
 type Swatches = Record<string, { name: string; colour: string }>
@@ -465,6 +498,11 @@ interface VegaProps {
   /** Told the lines picked, by name; and, for the printed copy, the lines picked in the chart on the screen. */
   onPicked?: (names: string[]) => void
   picked?: string[]
+  /** The lines of a chart over the years: on a phone's screen, the box below it has the amounts of the year tapped. */
+  byYear?: Line[]
+  /** The year tapped, and who to tell of a tap. */
+  tapped?: number | null
+  onTapped?: (year: number) => void
   /** The chart drawn on a phone's screen, which may be laid out for its width; never the copy that prints and is saved. */
   phone?: boolean
 }
@@ -477,16 +515,26 @@ interface VegaProps {
  */
 function Vega(p: VegaProps) {
   const [picked, setPicked] = useState<string[]>([])
+  const [tapped, setTapped] = useState<number | null>(null)
   if (!PHONE) return <Drawn {...p} />
+  const colour = Object.values(p.swatches ?? {}).map(s => s.colour)
   return (
     <>
-      <div className="onscreen"><Drawn {...p} onView={undefined} onPicked={setPicked} phone /></div>
+      <div className="onscreen"><Drawn {...p} onView={undefined} onPicked={setPicked} tapped={tapped} onTapped={setTapped} phone />
+        {p.byYear && <YearBox year={tapped} years={yearsOf(p.byYear).map(year => ({ year, rows: p.byYear!.flatMap((l, i) => {
+          const v = l.values.find(x => x.year === year)
+          return v && v.value !== null ? [{ name: l.name, colour: colour[i], amount: v.text }] : []
+        }) }))} />}
+      </div>
       <div className="forprint" aria-hidden="true"><Drawn {...p} onPick={undefined} picked={picked} /></div>
     </>
   )
 }
 
-function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true, onView, onPicked, picked, phone = false }: VegaProps) {
+/** The years of some lines, in order. */
+const yearsOf = (lines: Line[]) => [...new Set(lines.flatMap(l => l.values.map(v => v.year)))].sort((a, b) => a - b)
+
+function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true, onView, onPicked, picked, byYear, tapped = null, onTapped, phone = false }: VegaProps) {
   const ref = useRef<HTMLDivElement>(null)
   const viewTo = useRef(onView)
   useEffect(() => { viewTo.current = onView })
@@ -496,6 +544,8 @@ function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true
   lines.current = picker
   const chosen = useRef<string[]>([]) // the picked lines' names, kept when the chart is redrawn
   if (picked) chosen.current = picked
+  const taps = useRef({ lines: byYear, year: tapped, to: onTapped })
+  taps.current = { lines: phone ? byYear : undefined, year: tapped, to: onTapped }
   const pickedTo = useRef(onPicked)
   pickedTo.current = onPicked
   const [width, setWidth] = useState(0)
@@ -506,7 +556,8 @@ function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true
     ro.observe(ref.current)
     return () => ro.disconnect()
   }, [])
-  const fitted = JSON.stringify(fitTitle(spec, width, phone))
+  const fit = fitTitle(spec, width, phone)
+  const fitted = JSON.stringify(phone && byYear && width ? forTaps(fit) : fit)
   const colours = JSON.stringify(swatches ?? {})
   useEffect(() => {
     if (!ref.current || !width) return
@@ -547,7 +598,13 @@ function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true
         chosen.current = chosen.current.filter(n => names.includes(n))
         if (chosen.current.length) signalPick(view)
       }
+      if (taps.current.lines && taps.current.year !== null) view.signal('tapped', taps.current.year).runAsync()
       view.addEventListener('click', (e, item) => {
+        const year = taps.current.lines ? nearestYear(view, e as MouseEvent, yearsOf(taps.current.lines)) : null
+        if (year !== null) {
+          view.signal('tapped', year).runAsync()
+          taps.current.to?.(year)
+        }
         const key = (item as { datum?: { key?: string } } | null)?.datum?.key
         if (key !== undefined && pick.current) pick.current(key)
         if (!lines.current) return

@@ -569,12 +569,13 @@ html.taxpage .app { min-width: 0; }
   html.phone.taxpage, html.phone.taxpage body { overflow: visible; }
   html.phone.taxpage .app { height: auto; min-height: 100dvh; }
   html.phone.taxpage .acts button, html.phone.taxpage .onpage button { min-height: 40px; }
-  /* A row's button can be tapped on 40 pixels of its row, more than its words. Below, narrow rows need no more height */
+  /* A row's button can be tapped above and below its words too: 40 pixels upright, where the rows are high enough as
+     they are, and 37 sideways, where they get a little higher */
   html.phone .taxfig .tog { position: relative; }
-  html.phone .taxfig .tog::after { content: ""; position: absolute; inset: -.6rem 0; }
+  html.phone .taxfig .tog::after { content: ""; position: absolute; inset: -.5rem 0; }
 }
 @media screen and (min-width: 641px) {
-  html.phone .taxfig tr:has(.tog) :is(th, td) { padding-top: .6rem; padding-bottom: .6rem; }
+  html.phone .taxfig tr:has(.tog) :is(th, td) { padding-top: .5rem; padding-bottom: .5rem; }
 }
 /* A narrow window: the header's parts and the choices go below each other */
 @media screen and (max-width: 950px) {

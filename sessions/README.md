@@ -50,7 +50,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 | Brief | Title | Status |
 |---|---|---|
 | [cbrief-057](cbrief-057-phone-popup-and-links.md) | On a phone, no popup over a trend chart: the amounts go in a box below it; and links to other sites open in a new tab; and four small fixes from cbrief-055's review | done 2026-12-25 (commit b78e899, version 1.3.1; checks pass), not deployed. cbrief-059 replaces its box, and one review will cover both (Henrik approved both fixes, and the four from the review, 2026-12-24) |
-| [cbrief-059](cbrief-059-trend-tables.md) | A table of all the years under every trend chart, in place of the box for one year on phones | queued, approved (Henrik, 2026-12-25); runs before cbrief-058 |
+| [cbrief-059](cbrief-059-trend-tables.md) | A table of all the years under every trend chart, in place of the box for one year on phones | done 2026-12-25 (commit 6e1b014, version 1.3.2; checks pass), not deployed. One review covers it and cbrief-057 |
 | [cbrief-058](cbrief-058-breadcrumb-and-staffing-list.md) | The year beside its figure, a breadcrumb that works at every level and keeps the Select panel in step, and staffing that opens into groups and programs | waiting on the review and deploy of cbrief-057 and cbrief-059; all of it is approved (Henrik, 2026-12-25) |
 | [pbrief-018](pbrief-018-support-table.md) | Design a one-page support table for the whole City: which groups need support from taxes and general revenue, and which provide it; mock-ups for Henrik to judge | running 2026-12-25 |
 | [pbrief-019](pbrief-019-activity-codes.md) | Propose activity codes for 2019 to 2026, so trends can follow activities | queued; needs no build or browser |

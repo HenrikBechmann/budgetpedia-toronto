@@ -1,6 +1,6 @@
 ---
 title: A table of all the years under every trend chart, in place of the box for one year on phones
-status: queued
+status: done
 written: 2026-12-25
 written_at: f1cb125
 depends_on: cbrief-057 (done, commit b78e899; not reviewed or deployed)
@@ -69,6 +69,76 @@ depends_on: cbrief-057 (done, commit b78e899; not reviewed or deployed)
 **Done when:** the checks are in the Report with their numbers, and the work is committed. A fresh session then reviews cbrief-057 and cbrief-059 together, leaving out the box that this one removes. It's deployed when Henrik says, and then Henrik tries it on a phone.
 
 ## Report
+
+Run 2026-12-25 (Claude Opus 5.6), commit 6e1b014, version 1.3.2. All the checks pass, on a computer and in a simulated phone. **Not tried on a real phone, or in Safari.** Built, not deployed. The build takes "Last updated" from the front page, which still says December 24, so change that line and build again before deploying.
+
+### For Henrik to judge
+
+**New words, both in About**
+- Settings: "In Trend, the table is always there, below the chart if you choose one."
+- Codes: "Under its name in the table, “Published as …” gives its earlier names and their years." It said "Under the line, …".
+
+**Words you know, in a new place**
+- "A dash means no measure that year: the reasons are in the notes." now shows below the staffing charts too, because they now have dashes in view.
+- "This chart couldn't be drawn. The table below has the figures." is now the message for every trend. Some said "Choose Show: Table to see the figures."
+
+**What else a reader would notice**
+- A trend chart with six lines or fewer now has its table below it. So do its earlier names ("Published as …"), under each name in the table, and the separate list of them is gone.
+- Each name that the chart draws has its line's coloured dot. The dots print in colour.
+- On phones, the names at the right of a chart stand further apart, at least 30 pixels for each. Saved and printed charts keep the old spacing.
+- On phones, the names column has a faint shadow at its edge, so that an amount partly under it doesn't pass for a smaller one.
+- On phones, long words in the names divide with a hyphen ("Administra-tion") when they don't fit.
+
+**Two questions**
+1. **"The rest" in staffing charts has no row in the table or the download.** The box used to show its amounts on phones. Now only the computer's popup has them. Proposal: add a row for it, as dollar trends have for "Other".
+2. **At the end of the table, a second sideways swipe can move the page.** On a phone, once the table is at 2026, swiping further sometimes moves the whole results area by 105 to 173 pixels, and sometimes not. That's how phones usually behave, and swiping back undoes it. Proposal: leave it until you've tried it. One line of CSS would stop it.
+
+### Checks
+
+All were run on the committed build, against b78e899 where the last column says so.
+
+| Check | Result |
+|---|---|
+| One table, computer | 351 views, each as a chart and as a table: 702 pages, exactly one table on each. 20,824 amounts agree with the downloaded CSV. All 351 tables are the same as b78e899's Show: Table |
+| One table, phone | 232 views, 464 pages, one table on each. 14,552 amounts agree with the CSV, and all 232 tables are the same as b78e899's |
+| What those cover | Six lenses and groupings, all six measures, by statement line, the four staffing choices, a filter, 2026 dollars, per 100,000, percents and chosen lines. Tables of 1 to 115 rows, including 1, 2, 6 and 7. The dash sentence never shows twice |
+| The frame | 80 views at 320, 360, 390, 430 and 844 px. All 645 year columns can be reached. 266,340 points on the names, at 3,038 scroll positions: none covered. The names take at most 40% of the frame, and at least one whole year shows beside them. No word breaks without a hyphen, and nothing is cut off |
+| Taps in the chart | 33 views at 320, 390 and 844 px, 3,061 taps on lines, points, columns and between them: nothing changed, no popup |
+| Taps on names | 102 names, 714 taps, seven places on and around each: the right line every time, and a second tap undid it. Two can be picked together, 24 of 24 |
+| Swipes on phones | Swiping up over the names and over the amounts scrolls the page, 66 of 66. Swiping left scrolls the table wherever it's wider than the frame. At 844 px two tables fit whole, and a third has 55 px to scroll |
+| Computers | 22 views, on a computer and a tablet: 220 places pointed at and 98 clicks give the same popups and pick the same lines as b78e899 |
+| Printing | 10 views, from a computer and a phone, at Letter and A4 widths: every year on the page, nothing cut off, **no broken words**. b78e899 broke 67 on Letter and 156 on A4 |
+| Nothing else moved | 16 views at three sizes: 93 downloads and saved charts are the same. The words are the same apart from those above and the box's |
+| Pictures of views that aren't trends | 20 on a computer and 20 on a tablet are the same. One on each differed once, and three more tries of each gave 0 pixels |
+| A chart that can't be drawn | Drawing was made to fail on purpose: nine trends, on a computer and a phone, show the message and one table |
+| Nothing left of the box | None of its names or words in the code or the built files |
+| Type check, build, console | Pass, no errors |
+
+### Choices of mine
+
+- **Broken words in the printed trend table are fixed,** which cbrief-057 had left. Words no longer break inside, and the columns stand a little closer.
+- **`breakable` moved** from `Metrics.tsx` to its own file, `breakable.ts`, so that the names in the table can use it. The measurements panel's headings don't change.
+
+### Found and fixed
+
+- **Taps landed 5 pixels off.** The chart library's origin leaves out the space around the chart, so near the edge of a name a tap could pick its neighbour. The tap check found it.
+
+### Found, not changed
+
+- **The same 5 pixels are off when you click near a line on a computer.** It's live now, and was before 1.3.1. A click just below or to the right of a line can miss it, or pick one that's a little further. I left it, because the Brief says computers work as before. The fix is one line in `nearestLine` in `Chart.tsx`, as in `tappedName` beside it.
+- **Index values in "All three" staffing charts** show only in the computer's popup and in the download. The table has the real figures, as Show: Table does.
+
+### What the skill should learn
+
+- When a tap check fails at the edges only, suspect an offset. Testing the middle of each name would have passed.
+- A style rule can do nothing and still look right. Two of mine were overridden by older, more specific rules. Read the size the browser gives, not the one you wrote.
+- When many pages load at once on a busy machine, they time out. The one-table check failed twice that way, and passed when run alone.
+
+### Not checked
+
+- A real phone, and Safari.
+- A screen reader reading the table, or a name divided by a soft hyphen.
+- Usage: no `/usage` reading was taken.
 
 ## Review
 

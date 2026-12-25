@@ -142,4 +142,55 @@ All were run on the committed build, against b78e899 where the last column says 
 
 ## Review
 
-_(added by a fresh session)_
+Reviewed 2026-12-25 (Claude Opus 5.6), together with [cbrief-057](cbrief-057-phone-popup-and-links.md), as one version: 1.3.2 against the live 1.3.0 (e9e5fe0).
+
+**Result: passes. Nothing in the code has to change before the deploy.** Every figure, download, saved chart and address I compared is the same as in 1.3.0, except Transit Expansion in 2020, which was meant to change. **Before deploying,** change "Last updated" on the front page, commit, and build again. It still says "December 24, 2026 (3)".
+
+**How I worked.** I built both versions from exports of the repository, outside the shared folder, and served them on this Mac. Requests to other sites were blocked, so no visits were counted. The scripts are my own.
+
+### Findings, most serious first
+
+None is a wrong figure, and none has to hold up the deploy.
+
+1. **"The rest" has a line in staffing charts, but no figures on a phone.** Trend, Staffing, whole City, as a chart: the grey line is the highest on the chart, and has no row in the table or the download. In 1.3.0 a tap showed its amounts. On a computer the popup still does. This is the Report's question 1. *Fix:* add a row for it at the foot of the table and in the download, as dollar trends have for "Other". It's worth doing next.
+2. **On a phone, the index values in "All three" show only in the download.** Trend, Staffing, All three, Toronto Water: the chart is an index from 100, and the table has the real figures. In 1.3.0 a tap showed both. *Fix:* leave it. The table's last column gives the change from the first year, and the real figures matter more.
+3. **At the end of the table, one more swipe moves the page.** Confirmed at 390 pixels: with the table at 2026, the next swipe moved the results by 202 pixels. Swiping back moves the table first, then the page. New, because the table's frame is new on phones. This is the Report's question 2. *Fix:* `overscroll-behavior-x: contain` on the frame, if it bothers Henrik on a real phone.
+4. **Names copied from a phone's table can hold invisible characters.** Copying "Community Development and Social Services" takes a soft hyphen with it, so a search for the pasted name can fail. The download has clean names. New, on phones only. *Fix:* leave it.
+5. **A phone with Safari from before March 2022 (15.4) lays out the tables with ticks badly.** From reading the code, not tried: the names would slide over the ticks, because two rules use `:has()`. *Fix:* put a class on the frame instead. Low priority.
+6. **Clicks near a line on a computer are 5 pixels off.** 1.3.0 has it too, and the Report explains it. *Fix:* the one line that the Report gives.
+
+### Words that neither brief records as approved
+
+- About, Settings: "In Trend, the table is always there, below the chart if you choose one."
+- About, Codes: "Under its name in the table, "Published as …" gives its earlier names and their years."
+- The notice about a breakdown now begins the name with the filter: "This link asked for a breakdown that isn't in the 2026 budget under “Rate-supported programs › Toronto Water”, so this shows it without one." Neither Report lists it. I read this in the code, and didn't bring it up on a page.
+- Approved words in a new place: "A dash means no measure that year: the reasons are in the notes." below staffing charts, and "This chart couldn't be drawn. The table below has the figures." for every trend.
+
+"A year in brackets links to that year's explanation page, on GitHub." is in cbrief-057's Report among the approved link words. I count it as approved.
+
+### What I checked
+
+| Check | Result |
+|---|---|
+| Trends, on a computer | 1,780 views, each as a chart and as a table, in both versions: every lens and grouping, all measures, staffing, by inputs, filters, 2026 dollars and per 100,000. One table on every page. The chart's table is the same as Show: Table. 421,168 cells agree with the downloads |
+| Dots and lines | 832 charts: 19,635 points on the lines and 2,918 dots agree with the table's rows, by colour and value. The exception is "The rest" (finding 1), in 32 views. 118 tables with ticks agree with the download's "charted" column |
+| Everything else, against 1.3.0 | 937 views on a computer, a tablet and a phone, in One panel, Compare and Trend: 1,100 downloads, 225 saved charts, all citations, titles and addresses. Only Transit Expansion in 2020 differs. The words differ only as the briefs say |
+| Costs below zero | 2,144 selections: only Transit Expansion in 2020 changed, from $705,439.85 to $0.37. Both bars are equal everywhere, and no part is negative |
+| Budget book sentence | 419 programs and years match in the mapping: 382 had it, 28 gain it, and 9 have no amount to show. I read 12 against the budget books, and they agree. The six Toronto Community Housing cases never reach the new sentence |
+| Filter notice | 20 links with a filter or a wrong name, in both versions: the right words, on the right side |
+| Links to other sites | 4,659, all in a new tab with `noopener` |
+| Phone tables | 18 views as a chart and a table, at 320, 360, 390, 430 and 844 pixels, 180 in all: every year can be reached, and nothing covers the names |
+| Taps on phones | 116 on the charts changed nothing. 107 on names picked the right line, and a second tap undid each |
+| Popups on a computer and a tablet | 160 places pointed at and 30 clicks: the same as 1.3.0 |
+| Printing | 60 PDFs from 1.3.2, against the same 60 from 1.3.0, on Letter and A4: every figure is there, nothing is off the page, and no word is broken. The whole City's trend takes 8 A4 pages, not 20. Some short trends now take two pages, not one, because the table prints too |
+| Keyboard, Back, links with chosen rows | The same as 1.3.0. The ticks work with the space bar and keep the focus. Back, Forward and Reload keep the rows |
+| A chart that can't be drawn | Drawing made to fail in three trends and one other view, on a computer and a phone: the message shows, with one table under each trend |
+| Narrow windows on a computer | 700 to 1,280 pixels: every year can be reached |
+| Build, types, console | Pass. No errors in the pages tried |
+
+### Not checked
+
+- A real phone, Safari and Firefox. Phones were simulated in Chromium.
+- A screen reader.
+- Whether each link's address still opens. Only the address and how it opens were read.
+- The amounts themselves against `output/`, apart from Transit Expansion in 2020. The data files are identical to 1.3.0's.

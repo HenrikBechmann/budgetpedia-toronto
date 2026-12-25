@@ -172,4 +172,4 @@ Links that stay on the site: "Overview", "Budgetpedia Toronto" and "Dashboard" o
 
 ## Review
 
-_(added by a fresh session)_
+Reviewed 2026-12-25 (Claude Opus 5.6), with cbrief-059, as one version: **passes, and nothing in the code has to change before the deploy.** The findings and the checks are in the Review of [cbrief-059](cbrief-059-trend-tables.md). The box in part 1 was left out, because cbrief-059 removed it.

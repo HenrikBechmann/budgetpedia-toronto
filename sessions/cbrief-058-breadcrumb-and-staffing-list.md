@@ -278,7 +278,9 @@ Operating positions. Corporate accounts have none:
 
 Run 2026-12-25 (Claude Opus 5.6), version 1.4.0, compared with 1.3.2 (f2996e5).
 
-### For Henrik to judge: new and changed words
+### New and changed words (approved, Henrik, 2026-12-25)
+
+Henrik approved every wording in this section on 2026-12-25, as it stood at commit 2483b33, through the planner session. Any wording changed or added after that commit is listed separately, under "Wording changed after the approval".
 
 **Panel top (breadcrumb, year, headings)**
 - Staffing and the two measures of all the money now have the same top as the amounts. For a screen reader, the breadcrumb is called "Where you are".
@@ -335,7 +337,7 @@ Run 2026-12-25 (Claude Opus 5.6), version 1.4.0, compared with 1.3.2 (f2996e5).
 
 ### Questions, each with a recommendation
 
-1. **Should a group that holds just one of the two programs in a move have the note too?** The brief rules it out for a group that holds both, and doesn't cover this case. As built, the note shows only for the two programs and the service. Example: in the Budgetpedia groupings, Environment & Energy leaves Internal services for Public commons in 2020 ($42.5 million in 2019, $16.8 million in 2020), and neither group's own total says so. The program's row in the group does have the note. Recommendation: leave it. A group can have several moves in one year, and the note on the groupings, beside the list, already names these moves, as About does with their amounts.
+1. **Should a group that holds just one of the two programs in a move have the note too?** The brief rules it out for a group that holds both, and doesn't cover this case. As built, the note shows only for the two programs and the service. Example: in the Budgetpedia groupings, Environment & Energy leaves Internal services for Public commons in 2020 ($42.5 million in 2019, $16.8 million in 2020), and neither group's own total says so. The program's row in the group does have the note. Recommendation: leave it. A group can have several moves in one year, and the note on the groupings, beside the list, already names these moves, as About does with their amounts. **Decided (Henrik, 2026-12-25): leave it, as built. The note stays off groups.**
 
 ### Choices of mine
 

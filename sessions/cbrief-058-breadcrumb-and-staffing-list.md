@@ -1,6 +1,6 @@
 ---
 title: The year beside its figure, a breadcrumb that works at every level, whole programs in the Budgetpedia groupings, and a staffing list
-status: running
+status: done
 written: 2026-12-25
 written_at: 16c0f2e
 depends_on: cbrief-057 and cbrief-059 (to be reviewed and deployed first)
@@ -253,28 +253,19 @@ Operating positions. Corporate accounts have none:
 
 ## Report
 
-### Where this stands (2026-12-25, 11:05, stopped for a restart of the Mac)
+### Where this stands (2026-12-25)
 
-**Done:** the code for ten of the eleven parts, all but part 6, and the mapping files, the all-years zip and the dashboard's data. The type check and the build pass, and the lint has no errors. All the checks that need no browser pass (see Checks). All of it is committed.
+**All eleven parts are done and checked in a browser.** Not pushed and not deployed. Two agents did the work: the first wrote the code and stopped for a restart of the Mac, and the second tested it as if it were someone else's, and finished it.
 
-**Seen in a browser, by eye only:** ten views of 1.4.0 (the staffing list for the City, a Budgetpedia group, a program and a City category; the list by City section; the notes on moves in One panel, Compare and Trend; a group with Staffing greyed out). The words and figures were as intended, with no console errors. No comparison with 1.3.2 has run.
+**One bug found in the browser, and fixed (c671fd3).** With whole programs in the Budgetpedia groupings, the By functions button was greyed out at every single program, and its Grouping menu with it. So a reader could no longer get from a program to the City service groupings, as they can in 1.3.2. Now By functions can be chosen wherever either of its groupings has something to split.
 
-**Left, in this order:**
-
-1. Browser checks that could change the words or figures: the staffing list and City groupings in One panel, Compare and Trend, with downloads and citations; the 12 moves (each once, and only where it belongs); older links into the Budgetpedia groupings, for a service, an activity, a commitment item, a group and the seven programs, with and without breakdown steps, in the three views.
-2. The breadcrumb at every depth in each lens, with the TTC's repeated name, a filter, both groupings, Compare, a phone, Back and Forward; the pulse, and none with reduced motion; the keyboard's order and focus.
-3. Nothing else moved, against 1.3.2: `ai-scripts/compare_versions/`, one lens at a time, then PDFs.
-4. Parts 9, 10 and 11 in the browser: the version number in each place and on a phone; "The rest" in the table, download and popup; clicks just above and below a line.
-5. Part 6: measure how far `.app { min-width: 1000px }` in `index.css` can go down, then the widths from 900 to 1,440 pixels with the longest names.
-6. Finish this Report (add "What the skill should learn", "Not checked" and the usage), set the status to `done`, commit, and build from that commit.
-
-**To set up again,** in a new scratch folder (the old one may be gone):
+**To set up the comparison again,** in a scratch folder outside the project:
 
 - The old version: `mkdir base`, then `git archive f2996e5 | tar -x -C base` from the project, copy `web/dashboard/node_modules` into `base/web/dashboard/`, and run `npm run build` there.
-- The new version: `npm run build` in the project's `web/dashboard/`. It's built now, from 54f4efa.
-- Playwright: `npm install playwright` in the scratch folder, not in the project. Chromium 1243 is in its cache on this Mac.
-- Serve both with `python3 ai-scripts/compare_versions/serve.py base/web/public web/public` (ports 5291 and 5292).
-- `views.mjs` lists the selections. It takes more than two minutes for a version, so run it in the background. `gen.cjs` and `cmp.cjs` are written and their syntax is checked, but they haven't run yet. In `cmp.cjs`, the expected differences are the panel's top, the notes on moves, the staffing list and the note on the groupings.
+- Playwright: `npm install playwright@1.63.0` in the scratch folder, not in the project. That version uses the Chromium 1243 in this Mac's cache.
+- Serve both with `python3 ai-scripts/compare_versions/serve.py`, giving the full paths of `base/web/public` and `web/public` (ports 5291 and 5292).
+- Run `views.mjs` by its full path, in the background, because it takes more than two minutes. Then `gen.cjs LENS N`, one lens at a time, and `cmp.cjs`.
+- With this many expected differences, sort them by kind first and read one of each kind. The list of kinds is under Checks.
 
 Run 2026-12-25 (Claude Opus 5.6), version 1.4.0, compared with 1.3.2 (f2996e5).
 
@@ -321,7 +312,7 @@ Henrik approved every wording in this section on 2026-12-25, as it stood at comm
 - "Urban Forestry moved from Parks, Recreation and Forestry to Environment, Climate and Forestry in 2026. Its expenses were $83.0 million in 2025 and $81.5 million in 2026."
 - Renamed as it moved: "… in 2020, where it is called Z." If the service takes its new program's own name, the note leaves that out: "Emergency Management moved from … to Office of Emergency Management in 2020."
 - Only part of it moved (two cases, both in 2022): "Part of S moved from X to Y in 2022. The service's expenses were $655.8 million in 2021. In 2022 they are $16.3 million in Y and $665.7 million in X." It says "Most of S" where more than half moved.
-- With staffing: "Its staff moved with it, so the two programs' counts can't be compared across the change." Where part moved: "The staff of that part moved with it, …".
+- With staffing, in every case: "The City doesn't count staff by service, so the two programs' staffing figures can't be compared across the change." (changed after the approval; see below)
 - More than three are folded under one line: "5 services moved between programs in 2020", or "… between 2019 and 2026".
 
 **Trend:** the new row in staffing trends is "The rest, the rows not charted".
@@ -334,6 +325,29 @@ Henrik approved every wording in this section on 2026-12-25, as it stood at comm
   - "**A list of the programs.** In One panel, a table under the three figures gives them for each program or group in your selection, with its share of the positions. Click a row to look inside it, down to a single program."
   - "**In the City service groupings, some programs are left out.** A group there can hold only part of a program, and we don't split a program's staff. So One panel and Compare count the programs that are whole in the group, and name each one left out, with its positions. If the whole programs have less than half of the positions, the group has no staffing figures. Trend shows such a group only in the years when all its programs are whole."
 - *Weak points,* one new point: "**The Budgetpedia groupings keep each program whole.** So some services sit in a group that doesn't suit them alone, such as the ferries in Internal services, or Business Services in Public commons. Two programs are placed in earlier years by what they became later: the Housing Secretariat to 2021, and Environment, Climate and Forestry to 2025, before Urban Forestry joined it. And when a service moves to another program, its budget can change group. In 2020, Environment & Energy went from Internal services to Public commons ($42.5 million in 2019, $16.8 million in 2020), and Emergency Management and the partnerships office from Planning and development to Corporate management ($3.1 million and $0.9 million in 2019). In 2026, most of the ferry budget went from Public commons to Internal services ($16.5 million in 2026)."
+
+### Wording changed after the approval
+
+Henrik approved each of these on 2026-12-25, through the planner session. His words were "yes, approve the two sentences and the three reasons", then "yes, approve the About sentence and the eight reasons", then "yes, approve "staffing figures" in the three sentences".
+
+1. **Notes on services that moved, with staffing** (One panel, Compare and Trend, with their citations and downloads; the same for all 12 moves).
+   - Old: "Its staff moved with it, so the two programs' counts can't be compared across the change." Where part moved: "The staff of that part moved with it, …".
+   - New: "The City doesn't count staff by service, so the two programs' staffing figures can't be compared across the change."
+   - Why: the files don't show where the staff went. In four of the 12 moves, the count of the program that lost the service goes up. It says "staffing figures", not "counts", because a move changes the averages too.
+2. **Trend, the notes under staffing.**
+   - Old: "Staff counts follow each program's code. Where a note above says that services moved between units, their positions moved with them."
+   - New: "Staff counts follow each program's code. Where a note above says that services moved between units, those units' staffing figures can't be compared across the move."
+3. **About, "Better over time than between programs".**
+   - Old: "When services move between programs, their positions move too; the trend notes say where."
+   - New: "When a service moves from one program to another, the two programs' staffing figures can't be compared across the change; the notes say where."
+4. **Reasons in `mappings/program-functions.budgetpedia.csv`.** The dashboard shows those of P02 and P19 in its notes on placements.
+   - P02 now ends "The 2021 model placed the program in Corporate management."
+   - P19 now ends "The 2021 model placed Environment & Energy in Corporate management."
+   - P04, P10, P12, P27, P29, P31, P34, P39 and P49. Old: "All its services were already in this group, …". New: "All its services with money were already in this group, where the 2021 model places the program." P12 has two $0 rows of Environment & Energy in 2023 (source rows 1776 and 1777). The other eight have $0 services that the old file placed in no group.
+
+**No new words, but one approved sentence shows in more places:** "Services aren't shown in these groupings. Break it down By program to see them." It now shows at every program when By functions is chosen, because of the bug fixed above. It also shows at a level above the program that holds only that program, such as an agency by org units. That said "Everything here is in one domain, so this lens has nothing to split."
+
+The note `city-planning-2026` in `trend-notes.csv` still says "The staff moved too." The counts support it: from 2025 to 2026, 547.9 to 340.9, 159.1 to 81.7, and 50.0 to 392.9.
 
 ### Questions, each with a recommendation
 
@@ -348,6 +362,11 @@ Henrik approved every wording in this section on 2026-12-25, as it stood at comm
 - **A City group with a dash in the staffing list can't be opened,** the same as when it's selected. Its whole programs' positions are on a line of their own, so that the rows add up to the total.
 - **Pulse:** also for clicks on the breadcrumb itself. After a click, the keyboard's focus goes to the level shown, and after a year is changed, back to the year's menu.
 - **A name that repeats in the breadcrumb** shows once, and stands for the upper level.
+- **A level that the list on the left passes over** because it's the only one there, such as "Corporate Accounts" in the property tax levy, is still in the breadcrumb. Its link opens the level above, with the same figures, so the trail ends one name earlier. The list on the left has worked that way since cbrief-041.
+- **By functions at a program** opens in the Budgetpedia groupings, which say that services aren't shown there. The Grouping menu beside it leads to the City service groupings.
+- **The narrowest window is now 950 pixels,** down from 1,000. At 950 the settings keep to two rows and every table column shows. At 940 the settings take a third row, and Compare's tables lose part of the Share column. At 900 the header's buttons don't fit either. Below 950 the page scrolls sideways, as it did below 1,000.
+- **Saved charts carry no version number,** in 1.3.2 or now. The brief lists them, but no chart has ever had one, so I added nothing.
+- **More than three notes on moves are folded in print too,** unless the reader opens them first, like the other folded lines.
 - **P16 is marked as our placement,** because Henrik's 2021 model doesn't have it.
 
 ### Checks
@@ -364,9 +383,25 @@ Henrik approved every wording in this section on 2026-12-25, as it stood at comm
 | Budgetpedia groupings, staffing (`check_staffing.mjs`) | Pass. 80 groups with staff over the eight years, each equal to its programs' figures in `output/staffing.csv`. The groups add up to the City's total in every year (61,224.2 in 2026) |
 | City groupings, staffing (`check_staffing.mjs`) | Pass. 40 sections: none whole, 20 with at least half, 20 under half, the same as the planner's. 233 categories: 75 whole, 20 with at least half, 138 under half; 8 more groups at each level have no staff. 40 groups gain figures (20 sections and 20 categories), and no group that had figures changed. Every program left out is named, with the right number |
 | The staffing list (`check_staffing.mjs`) | Pass. 5,573 lists with 27,182 rows, 18,449 of them programs. All add up, and the City's total is the same in every lens in every year |
-| The 12 moves (`check_staffing.mjs`) | Pass: names, years and amounts, in the dashboard's data and words. Where they show on the page isn't checked yet |
+| The 12 moves (`check_staffing.mjs`) | Pass: names, years and amounts, in the dashboard's data and words. For the page, see below |
 | The two measures of all the money (`check_all_money.mjs`) | Pass, now with the Budgetpedia groupings: 4,544 selections, 792 lists with 4,400 bars, equal bars, no negative part |
-| The browser checks | Not run yet |
+| **In a browser** (Chromium 1243, 1.4.0 beside 1.3.2) | |
+| Staffing in One panel, every group in eight years, against a separate calculation | Pass. Budgetpedia: 120 views, 104 with a list and a download, 16 with no measure. City: 289 views, of which 131 have figures (75 as in 1.3.2, 40 new, 16 with no measure) and 158 are greyed out with the right reason. The 40 new ones have "Left out" on the page, in the citation and in the download |
+| Staffing in Compare and Trend | Pass. 119 comparisons, 47 with figures; 53 trends, 24 with figures. All 38 City totals are the same as in 1.3.2 |
+| The 12 moves: right place, once each, in citations and downloads | Pass, run again with the final words. 200 amount and 104 staffing views in One panel, 99 and 83 in Compare, and the trends. Of the groups: 444 City and 270 Budgetpedia views, and 55 trends |
+| The breadcrumb, five lenses, every depth, a filter, a second measure, and a phone | Pass. 177 selections, 676 links and 350 uses of Back and Forward. Each link opens the level it names, with the same figures as its address opened afresh and as the Select panel |
+| The breadcrumb in Compare | Pass, 33 clicks. Only the panel clicked changes, pulses in its own colour, and becomes the active one. Back undoes it |
+| The pulse, the keyboard, the Select panel, print | Pass. No pulse on opening (63 views), from the Select panel, or with reduced motion. Tab goes through the links in order, then to the year. Focus lands on the level shown, or stays on the year. The list scrolls inside itself. In print there is no border, and the bold stays. The TTC's repeated name steps up to the program |
+| Links made with 1.3.2 | Pass, 740 links: 407 in One panel, 147 in Compare, 186 in Trend, 280 of them with breakdown steps. No error or empty page, and a message wherever one is due |
+| Nothing else moved, against 1.3.2 | Pass, 957 views (text, tables, downloads, charts, titles). Outside the Budgetpedia groupings, no amount and no chart differs. In them, 119 views: 667 rows are the same, and the others are the seven programs or totals that hold them |
+| PDFs | Pass. 20 views printed in both versions, with the same number of pages. Only expected words differ |
+| Width | Pass. The 32 longest views at 950, 965, 980, 1,040, 1,200, 1,360 and 1,440 pixels: nothing runs over |
+| Part 9, the version | Pass. "1.4.0 (beta)" in the header, the foot, About, citations and downloads, and in Settings on a phone. Nothing runs over at 390, 360 or 320 pixels |
+| Part 10, "The rest" | Pass. 198 staffing trends, 97 with a chart, 22 with that line. The row is there only with the line. Its 176 figures agree with the download, and the 168 compared with the popup agree too, with the same marks for estimates. On a phone (390 pixels), the row shows in the table |
+| Part 11, clicks near a line | Pass. 422 clicks 4 to 9 pixels from a line all pick the nearest (1.3.2: 291 of 422). 146 clicks further off pick nothing (1.3.2 picked a line in 74) |
+| Console | No errors. The chart library's warnings are of the same kinds as in 1.3.2 |
+
+**The kinds of difference from 1.3.2, all expected:** the panel's top; notes on moves and on the ferries; the staffing list and its download; City groups that gain staffing; reasons for a greyed-out button; the sentence on services at a program; the note on the groupings; Trend's staffing sentences; the version, and the date of the groupings.
 
 **One difference from the planner's figures:** the planner has 21 City categories with at least half and 137 under half. I get 20 and 138, both from the dashboard's code and from a separate script on the all-years table. The nearest to the line is City Government › Accountability, City Administration & Customer Service. In 2021 it has figures (2,293.8 positions in whole programs, 2,247.2 left out). In 2022 to 2025 it doesn't (in 2022, 2,335.4 and 2,409.0). I don't know which category the planner counted.
 
@@ -398,7 +433,21 @@ After:
 - Staffing: a list of the programs under the three figures, and figures for every Budgetpedia group. A City group has them where its whole programs have at least half of the positions, and each program left out is named.
 - Notes where a service moved from one program to another, and a note on the ferries in 2026. The all-years table has that note too.
 - The breadcrumb is made of links, and the year is beside its figure.
+- The dashboard fits windows down to 950 pixels wide, from 1,000.
 - The full version number shows. Staffing trends have a row for "The rest". Clicks near a line in a trend chart pick the nearest one.
+
+### What the skill should learn
+
+- When a rule takes a choice away in one place, check what else was reached through it. Making programs whole also closed the only way from a program to the City service groupings.
+- Don't say why a figure moved unless the files show it. "Its staff moved with it" sounded safe, and in four of the 12 moves the counts went the other way.
+- A check that compares two versions needs its list of expected differences before it runs, sorted by kind. Otherwise a real one is lost among hundreds.
+- When a check fails, test the check first. Most failures here were the test script's: a click too soon after another, or $0.0K against $0.00M.
+
+### Not checked
+
+- A real phone, Safari and Firefox. Phones were simulated in Chromium.
+- A screen reader. The breadcrumb's name and `aria-current` were read in the page's code only.
+- Usage: no `/usage` reading was taken. The planner session's log, which includes both agents, the review and its own work, has 557 replies and 627,000 tokens written by 16:07.
 
 ## Review
 

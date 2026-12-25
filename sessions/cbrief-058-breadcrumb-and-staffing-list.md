@@ -170,6 +170,7 @@ Henrik: "Could there be a note where appropriate like 'Forestry was moved to <pr
 - **One note, not two.** Where a note in `trend-notes.csv` already describes the same move on the same screen, show only that one.
 - Include the notes in the citation and the downloads, as the other notes are.
 - `program-scope-changes.csv` has 12 moves, from 2020 to 2026. The ferries aren't one of them, because they were an activity in Parks, not a service.
+- **The ferries get a note of their own,** in `trend-notes.csv`: a break, 2025-2026, for P39, P22, S104 and S053 (approved, Henrik, 2026-12-25: "ok"). "In 2026 most of the ferry budget moved from Parks, Recreation and Forestry to Fleet Services. Ferry expenses were $13.2 million in 2025, all in Parks. In 2026 they are $16.5 million in Fleet Services and $0.7 million in Parks and Recreation." Rebuild the all-years zip afterwards, because it holds the trend notes and its guide may count them.
 
 **Version:** 1.4.0.
 

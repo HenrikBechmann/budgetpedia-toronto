@@ -498,6 +498,24 @@
    "measures": [
     "from"
    ]
+  },
+  {
+   "id": "ferries-2026",
+   "kind": "break",
+   "years": [
+    2025,
+    2026
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "P39",
+    "P22",
+    "S104",
+    "S053"
+   ],
+   "text": "In 2026 most of the ferry budget moved from Parks, Recreation and Forestry to Fleet Services. Ferry expenses were $13.2 million in 2025, all in Parks. In 2026 they are $16.5 million in Fleet Services and $0.7 million in Parks and Recreation.",
+   "source": "output/2025.normalized-budget.csv (Parks, activity Ferry); output/2026.normalized-budget.csv (Ferry Management, and Parks, activity Ferry)"
   }
  ],
  "revision": {
@@ -10618,5 +10636,175 @@
    "P60": "matches",
    "P61": "matches"
   }
- }
+ },
+ "moves": [
+  {
+   "year": 2020,
+   "service": "S185",
+   "from": "P34",
+   "to": "P36",
+   "old_service": "CPF-Financial Strategies, Analysis & Policy Development",
+   "new_service": "TR-Corporate Financial Strategies & Policy",
+   "from_name": "Office of the Chief Financial Officer",
+   "to_name": "Office of the Controller",
+   "stay_name": "Office of the Chief Financial Officer",
+   "before": 2341170.73,
+   "after": 2716630.82,
+   "stayed": 0.0
+  },
+  {
+   "year": 2020,
+   "service": "S042",
+   "from": "P13",
+   "to": "P19",
+   "old_service": "Environment & Energy",
+   "new_service": "Environment & Energy",
+   "from_name": "Facilities, Real Estate, Environment & Energy",
+   "to_name": "Environment & Energy",
+   "stay_name": null,
+   "before": 42509789.33,
+   "after": 16755450.86,
+   "stayed": 0.0
+  },
+  {
+   "year": 2020,
+   "service": "S028",
+   "from": "P13",
+   "to": "P12",
+   "old_service": "Facilities Management",
+   "new_service": "Facilities Management",
+   "from_name": "Facilities, Real Estate, Environment & Energy",
+   "to_name": "Corporate Real Estate Management",
+   "stay_name": null,
+   "before": 73227044.69,
+   "after": 143097626.93,
+   "stayed": 0.0
+  },
+  {
+   "year": 2020,
+   "service": "S029",
+   "from": "P13",
+   "to": "P12",
+   "old_service": "Real Estate",
+   "new_service": "Real Estate",
+   "from_name": "Facilities, Real Estate, Environment & Energy",
+   "to_name": "Corporate Real Estate Management",
+   "stay_name": null,
+   "before": 18433861.41,
+   "after": 17453928.33,
+   "stayed": 0.0
+  },
+  {
+   "year": 2020,
+   "service": "S075",
+   "from": "P40",
+   "to": "P33",
+   "old_service": "Emergency Management",
+   "new_service": "Office of Emergency Management",
+   "from_name": "Policy, Planning, Finance & Administration",
+   "to_name": "Office of Emergency Management",
+   "stay_name": "Policy, Planning, Finance & Administration",
+   "before": 3111862.28,
+   "after": 3265757.77,
+   "stayed": 0.0
+  },
+  {
+   "year": 2020,
+   "service": "S172",
+   "from": "P43",
+   "to": "P10",
+   "old_service": "Toronto Office of Partnerships",
+   "new_service": "Strategic Partnership",
+   "from_name": "Social Development, Finance & Administration",
+   "to_name": "City Manager's Office",
+   "stay_name": "Social Development, Finance & Administration",
+   "before": 854825.52,
+   "after": 839982.55,
+   "stayed": 0.0
+  },
+  {
+   "year": 2022,
+   "service": "S111",
+   "from": "P42",
+   "to": "P02",
+   "old_service": "Homeless and Housing First Solutions",
+   "new_service": "Homeless and Housing First Solutions",
+   "from_name": "Shelter, Support & Housing Administration",
+   "to_name": "Housing Secretariat",
+   "stay_name": "Shelter, Support & Housing Administration",
+   "before": 655796951.65,
+   "after": 16314917.0,
+   "stayed": 665697447.2
+  },
+  {
+   "year": 2022,
+   "service": "S005",
+   "from": "P42",
+   "to": "P02",
+   "old_service": "Social Housing System Management",
+   "new_service": "Social Housing System Management",
+   "from_name": "Shelter, Support & Housing Administration",
+   "to_name": "Housing Secretariat",
+   "stay_name": "Shelter, Support & Housing Administration",
+   "before": 520343092.99,
+   "after": 556386362.53,
+   "stayed": 4608664.23
+  },
+  {
+   "year": 2025,
+   "service": "S034",
+   "from": "P40",
+   "to": "P16",
+   "old_service": "DG Development Review",
+   "new_service": "DG Development Review",
+   "from_name": "Policy, Planning, Finance & Administration",
+   "to_name": "Development Review",
+   "stay_name": "Policy, Planning, Finance and Admin",
+   "before": 564404.09,
+   "after": 9676001.52,
+   "stayed": 0.0
+  },
+  {
+   "year": 2025,
+   "service": "S085",
+   "from": "P36",
+   "to": "P34",
+   "old_service": "PMM-Materials Management Stores & Distribution",
+   "new_service": "PMM-Materials Management Stores & Distribution",
+   "from_name": "Office of the Controller",
+   "to_name": "Office of the Chief Financial Officer and Treasurer",
+   "stay_name": "Financial Operations and Control",
+   "before": 3204548.47,
+   "after": 3476492.7,
+   "stayed": 0.0
+  },
+  {
+   "year": 2025,
+   "service": "S086",
+   "from": "P36",
+   "to": "P34",
+   "old_service": "PMM-Purchasing",
+   "new_service": "PMM-Purchasing",
+   "from_name": "Office of the Controller",
+   "to_name": "Office of the Chief Financial Officer and Treasurer",
+   "stay_name": "Financial Operations and Control",
+   "before": 12351958.33,
+   "after": 13310273.84,
+   "stayed": 0.0
+  },
+  {
+   "year": 2026,
+   "service": "S044",
+   "from": "P39",
+   "to": "P19",
+   "old_service": "Urban Forestry",
+   "new_service": "Urban Forestry",
+   "from_name": "Parks, Recreation and Forestry",
+   "to_name": "Environment, Climate and Forestry",
+   "stay_name": "Parks and Recreation",
+   "before": 82981083.46,
+   "after": 81464177.21,
+   "stayed": 0.0
+  }
+ ]
 }

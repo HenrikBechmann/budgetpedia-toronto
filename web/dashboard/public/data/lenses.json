@@ -1,20 +1,20 @@
 {
  "groupings_as_of": {
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "complete": true,
   "files": {
    "codes.programs.csv": "2026-12-21",
    "codes.services.csv": "2026-12-22",
    "filters.csv": "2026-12-22",
-   "lens-grouping-levels.csv": "2026-12-22",
-   "lens-groupings.csv": "2026-12-22",
+   "lens-grouping-levels.csv": "2026-12-25",
+   "lens-groupings.csv": "2026-12-25",
    "lens-levels.csv": "2026-12-22",
-   "lens-notes.csv": "2026-12-22",
+   "lens-notes.csv": "2026-12-25",
    "lenses.csv": "2026-12-22",
    "program-filters.csv": "2026-12-21",
+   "program-functions.budgetpedia.csv": "2026-12-25",
    "program-organization.csv": "2026-12-21",
    "program-scope-changes.csv": "2026-12-24",
-   "service-functions.budgetpedia.csv": "2026-12-24",
    "service-functions.city.csv": "2026-12-22"
   }
  },
@@ -3116,9 +3116,9 @@
    "grouping": "budgetpedia",
    "grouping_label": "Budgetpedia groupings",
    "grouping_default": true,
-   "grouping_source": "Henrik's domains and groups from his 2021 model (notes/2026-12-18-integrated-budget-model.md), applied to each service",
-   "key": "service_code",
-   "key_level": "service",
+   "grouping_source": "Henrik's domains and groups from his 2021 model (notes/2026-12-18-integrated-budget-model.md), applied to each program as a whole",
+   "key": "program_code",
+   "key_level": "program",
    "levels": [
     {
      "column": "fn_domain",
@@ -3134,5129 +3134,1902 @@
      "column": "program",
      "name": "program",
      "lookup": false
-    },
-    {
-     "column": "service",
-     "name": "service",
-     "lookup": false
-    },
-    {
-     "column": "activity",
-     "name": "activity",
-     "lookup": false
-    },
-    {
-     "column": "commitment_item",
-     "name": "commitment item",
-     "lookup": false
     }
    ],
    "notes": [
     {
      "id": "two-groupings",
-     "text": "Two ways of grouping the City's services, chosen under Grouping. Budgetpedia groupings: the domains and groups of the 2021 Budgetpedia model. City service groupings: the sections and categories of the main menu of toronto.ca, as read on December 22, 2026, used for every year. Each service is placed by its code, the same way in every year. A service of an earlier year sits with the service that took its place, or in a place of our own. The four corporate accounts, which hold the City's own revenues and costs, such as property tax and debt charges, are a section of their own, not services. An asterisk marks a placement of our own, and its note gives the reason.",
-     "source": "mappings/lens-groupings.csv; mappings/service-functions.budgetpedia.csv; mappings/service-functions.city.csv; https://www.toronto.ca/globalnav/header/ (read 2026-12-22)",
+     "text": "Two ways of grouping the City's services, chosen under Grouping. Budgetpedia groupings: the domains and groups of the 2021 Budgetpedia model. City service groupings: the sections and categories of the main menu of toronto.ca, as read on December 22, 2026, used for every year. In the Budgetpedia groupings, each program is whole, in the group where most of its work is in its latest year, and in that same group every year. In the City service groupings, each service is placed on its own, so one program's services can be in different groups. When a service moves to another program, its budget can change group in the Budgetpedia groupings: Environment & Energy, Emergency Management and the partnerships office did in 2020, and most of the ferry budget did in 2026. A service of an earlier year sits with the service that took its place, or in a place of our own. The four corporate accounts, which hold the City's own revenues and costs, such as property tax and debt charges, are a section of their own, not services. An asterisk marks a placement of our own, and its note gives the reason.",
+     "source": "mappings/lens-groupings.csv; mappings/program-functions.budgetpedia.csv; mappings/service-functions.city.csv; https://www.toronto.ca/globalnav/header/ (read 2026-12-22); sessions/cbrief-058-breadcrumb-and-staffing-list.md (part 4)",
      "lens": true,
      "codes": []
     }
    ],
    "lookup": {
     "2019": {
-     "S001": [
+     "P01": [
       "Administration services",
       "Internal services"
      ],
-     "S002": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S003": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S004": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S005": [
+     "P02": [
       "Support services",
       "Human services"
      ],
-     "S006": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S008": [
+     "P03": [
       "Common services",
       "Public commons"
      ],
-     "S009": [
+     "P04": [
       "Common services",
       "Public commons"
      ],
-     "S011": [
+     "P05": [
       "Administration services",
       "Corporate management"
      ],
-     "S012": [
+     "P06": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S013": [
+     "P07": [
       "Support services",
       "Human services"
      ],
-     "S014": [
-      "Support services",
-      "Human services"
-     ],
-     "S015": [
+     "P08": [
       "Administration services",
       "Corporate management"
      ],
-     "S016": [
+     "P09": [
       "Administration services",
       "Corporate management"
      ],
-     "S017": [
+     "P10": [
       "Administration services",
       "Corporate management"
      ],
-     "S018": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S019": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S023": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S025": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S026": [
+     "P11": [
       "Administration services",
       "Planning and development"
      ],
-     "S027": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S028": [
+     "P13": [
       "Administration services",
       "Internal services"
      ],
-     "S029": [
+     "P14": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P15": [
       "Administration services",
       "Internal services"
      ],
-     "S030": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S031": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S032": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S033": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S035": [
+     "P17": [
       "Common services",
       "Public commons"
      ],
-     "S036": [
+     "P18": [
       "Administration services",
-      "Planning and development"
+      "Internal services"
      ],
-     "S037": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S038": [
+     "P20": [
       "Common services",
       "Public commons"
      ],
-     "S039": [
+     "P21": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P22": [
       "Administration services",
       "Internal services"
      ],
-     "S040": [
+     "P23": [
+      "Common services",
+      "Public commons"
+     ],
+     "P24": [
       "Administration services",
       "Internal services"
      ],
-     "S041": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S042": [
+     "P25": [
       "Administration services",
       "Corporate management"
      ],
-     "S044": [
-      "Common services",
-      "Public commons"
-     ],
-     "S045": [
-      "Common services",
-      "Public commons"
-     ],
-     "S046": [
-      "Common services",
-      "Public commons"
-     ],
-     "S047": [
-      "Common services",
-      "Public commons"
-     ],
-     "S048": [
-      "Common services",
-      "Public commons"
-     ],
-     "S050": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S051": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S052": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S054": [
+     "P26": [
       "Administration services",
       "Internal services"
      ],
-     "S055": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S056": [
-      "Common services",
-      "Public commons"
-     ],
-     "S057": [
-      "Common services",
-      "Public commons"
-     ],
-     "S061": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S062": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S063": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S064": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S065": [
+     "P27": [
       "Support services",
       "Health services"
      ],
-     "S066": [
-      "Support services",
-      "Health services"
-     ],
-     "S067": [
+     "P28": [
       "Administration services",
       "Corporate management"
      ],
-     "S068": [
+     "P29": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S069": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S070": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S071": [
+     "P30": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S072": [
+     "P31": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S073": [
+     "P32": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S075": [
+     "P34": [
       "Administration services",
       "Corporate management"
      ],
-     "S076": [
+     "P36": [
       "Administration services",
       "Corporate management"
      ],
-     "S077": [
+     "P37": [
       "Administration services",
       "Corporate management"
      ],
-     "S078": [
+     "P38": [
       "Administration services",
       "Corporate management"
      ],
-     "S079": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S081": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S082": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S083": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S084": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S085": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S086": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S088": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S089": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S090": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S092": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S093": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S094": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S095": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S096": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S097": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S098": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S099": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S100": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S101": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S102": [
+     "P39": [
       "Common services",
       "Public commons"
      ],
-     "S104": [
+     "P40": [
+      "Administration services",
+      "Planning and development"
+     ],
+     "P41": [
       "Common services",
       "Public commons"
      ],
-     "S105": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S107": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S108": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S109": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S110": [
-      "Common services",
-      "Public commons"
-     ],
-     "S111": [
+     "P42": [
       "Support services",
       "Human services"
      ],
-     "S112": [
+     "P43": [
       "Administration services",
       "Planning and development"
      ],
-     "S113": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S115": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S117": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S119": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S120": [
+     "P44": [
       "Common services",
       "Utilities"
      ],
-     "S121": [
-      "Common services",
-      "Utilities"
-     ],
-     "S122": [
-      "Common services",
-      "Utilities"
-     ],
-     "S123": [
-      "Common services",
-      "Utilities"
-     ],
-     "S124": [
-      "Common services",
-      "Utilities"
-     ],
-     "S125": [
-      "Common services",
-      "Utilities"
-     ],
-     "S126": [
+     "P45": [
       "Common services",
       "Public commons"
      ],
-     "S127": [
+     "P46": [
       "Common services",
       "Public commons"
      ],
-     "S129": [
+     "P48": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S130": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S131": [
+     "P49": [
       "Support services",
       "Human services"
      ],
-     "S132": [
-      "Support services",
-      "Human services"
-     ],
-     "S133": [
-      "Support services",
-      "Human services"
-     ],
-     "S134": [
+     "P50": [
       "Support services",
       "Emergency and security services"
      ],
-     "S135": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S136": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S138": [
+     "P51": [
       "Common services",
       "Mobility"
      ],
-     "S139": [
-      "Common services",
-      "Mobility"
-     ],
-     "S140": [
-      "Common services",
-      "Mobility"
-     ],
-     "S141": [
-      "Common services",
-      "Mobility"
-     ],
-     "S143": [
+     "P52": [
       "Support services",
       "Emergency and security services"
      ],
-     "S144": [
+     "P53": [
       "Support services",
       "Emergency and security services"
      ],
-     "S146": [
+     "P54": [
       "Support services",
       "Health services"
      ],
-     "S147": [
-      "Support services",
-      "Health services"
+     "P55": [
+      "Common services",
+      "Public commons"
      ],
-     "S148": [
-      "Support services",
-      "Health services"
-     ],
-     "S152": [
+     "P56": [
       "Common services",
       "Mobility"
      ],
-     "S153": [
+     "P57": [
       "Common services",
       "Mobility"
      ],
-     "S154": [
+     "P58": [
       "Common services",
       "Utilities"
      ],
-     "S155": [
-      "Common services",
-      "Utilities"
-     ],
-     "S156": [
-      "Common services",
-      "Utilities"
-     ],
-     "S157": [
-      "Common services",
-      "Utilities"
-     ],
-     "S158": [
+     "P59": [
       "Common services",
       "Public commons"
      ],
-     "S159": [
-      "Common services",
-      "Public commons"
-     ],
-     "S162": [
+     "P61": [
       "Common services",
       "Mobility"
-     ],
-     "S163": [
-      "Common services",
-      "Mobility"
-     ],
-     "S164": [
-      "Common services",
-      "Mobility"
-     ],
-     "S165": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S166": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S170": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S171": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S172": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S176": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S177": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S178": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S185": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S193": [
-      "Support services",
-      "Health services"
-     ],
-     "S194": [
-      "Support services",
-      "Health services"
-     ],
-     "S195": [
-      "Support services",
-      "Health services"
-     ],
-     "S197": [
-      "Common services",
-      "Public commons"
-     ],
-     "S198": [
-      "Common services",
-      "Public commons"
-     ],
-     "S199": [
-      "Common services",
-      "Public commons"
-     ],
-     "S200": [
-      "Common services",
-      "Public commons"
      ]
     },
     "2020": {
-     "S001": [
+     "P01": [
       "Administration services",
       "Internal services"
      ],
-     "S002": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S003": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S004": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S005": [
+     "P02": [
       "Support services",
       "Human services"
      ],
-     "S006": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S008": [
+     "P03": [
       "Common services",
       "Public commons"
      ],
-     "S009": [
+     "P04": [
       "Common services",
       "Public commons"
      ],
-     "S011": [
+     "P05": [
       "Administration services",
       "Corporate management"
      ],
-     "S012": [
+     "P06": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S013": [
+     "P07": [
       "Support services",
       "Human services"
      ],
-     "S014": [
-      "Support services",
-      "Human services"
-     ],
-     "S015": [
+     "P08": [
       "Administration services",
       "Corporate management"
      ],
-     "S016": [
+     "P09": [
       "Administration services",
       "Corporate management"
      ],
-     "S017": [
+     "P10": [
       "Administration services",
       "Corporate management"
      ],
-     "S018": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S019": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S023": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S025": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S026": [
+     "P11": [
       "Administration services",
       "Planning and development"
      ],
-     "S027": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S028": [
+     "P12": [
       "Administration services",
       "Internal services"
      ],
-     "S029": [
+     "P14": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P15": [
       "Administration services",
       "Internal services"
      ],
-     "S030": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S031": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S032": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S033": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S035": [
+     "P17": [
       "Common services",
       "Public commons"
      ],
-     "S036": [
+     "P18": [
       "Administration services",
-      "Planning and development"
+      "Internal services"
      ],
-     "S037": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S038": [
+     "P19": [
       "Common services",
       "Public commons"
      ],
-     "S039": [
+     "P20": [
+      "Common services",
+      "Public commons"
+     ],
+     "P21": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P22": [
       "Administration services",
       "Internal services"
      ],
-     "S040": [
+     "P23": [
+      "Common services",
+      "Public commons"
+     ],
+     "P24": [
       "Administration services",
       "Internal services"
      ],
-     "S041": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S042": [
+     "P25": [
       "Administration services",
       "Corporate management"
      ],
-     "S044": [
-      "Common services",
-      "Public commons"
-     ],
-     "S045": [
-      "Common services",
-      "Public commons"
-     ],
-     "S046": [
-      "Common services",
-      "Public commons"
-     ],
-     "S047": [
-      "Common services",
-      "Public commons"
-     ],
-     "S048": [
-      "Common services",
-      "Public commons"
-     ],
-     "S050": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S051": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S052": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S054": [
+     "P26": [
       "Administration services",
       "Internal services"
      ],
-     "S055": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S056": [
-      "Common services",
-      "Public commons"
-     ],
-     "S057": [
-      "Common services",
-      "Public commons"
-     ],
-     "S061": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S062": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S063": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S064": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S065": [
+     "P27": [
       "Support services",
       "Health services"
      ],
-     "S066": [
-      "Support services",
-      "Health services"
-     ],
-     "S067": [
+     "P28": [
       "Administration services",
       "Corporate management"
      ],
-     "S068": [
+     "P29": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S069": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S070": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S071": [
+     "P30": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S072": [
+     "P31": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S073": [
+     "P32": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S075": [
+     "P33": [
       "Administration services",
       "Corporate management"
      ],
-     "S076": [
+     "P34": [
       "Administration services",
       "Corporate management"
      ],
-     "S077": [
+     "P36": [
       "Administration services",
       "Corporate management"
      ],
-     "S078": [
+     "P37": [
       "Administration services",
       "Corporate management"
      ],
-     "S079": [
+     "P38": [
       "Administration services",
       "Corporate management"
      ],
-     "S081": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S082": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S083": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S084": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S085": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S086": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S088": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S089": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S090": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S092": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S093": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S094": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S095": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S096": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S097": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S098": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S099": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S100": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S101": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S102": [
+     "P39": [
       "Common services",
       "Public commons"
      ],
-     "S104": [
+     "P40": [
+      "Administration services",
+      "Planning and development"
+     ],
+     "P41": [
       "Common services",
       "Public commons"
      ],
-     "S105": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S107": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S108": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S109": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S110": [
-      "Common services",
-      "Public commons"
-     ],
-     "S111": [
+     "P42": [
       "Support services",
       "Human services"
      ],
-     "S112": [
+     "P43": [
       "Administration services",
       "Planning and development"
      ],
-     "S113": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S115": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S117": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S118": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S119": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S120": [
+     "P44": [
       "Common services",
       "Utilities"
      ],
-     "S121": [
-      "Common services",
-      "Utilities"
-     ],
-     "S122": [
-      "Common services",
-      "Utilities"
-     ],
-     "S123": [
-      "Common services",
-      "Utilities"
-     ],
-     "S124": [
-      "Common services",
-      "Utilities"
-     ],
-     "S125": [
-      "Common services",
-      "Utilities"
-     ],
-     "S126": [
+     "P45": [
       "Common services",
       "Public commons"
      ],
-     "S127": [
+     "P46": [
       "Common services",
       "Public commons"
      ],
-     "S128": [
+     "P47": [
       "Administration services",
       "Corporate management"
      ],
-     "S129": [
+     "P48": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S130": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S131": [
+     "P49": [
       "Support services",
       "Human services"
      ],
-     "S132": [
-      "Support services",
-      "Human services"
-     ],
-     "S133": [
-      "Support services",
-      "Human services"
-     ],
-     "S134": [
+     "P50": [
       "Support services",
       "Emergency and security services"
      ],
-     "S135": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S136": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S138": [
+     "P51": [
       "Common services",
       "Mobility"
      ],
-     "S139": [
-      "Common services",
-      "Mobility"
-     ],
-     "S140": [
-      "Common services",
-      "Mobility"
-     ],
-     "S141": [
-      "Common services",
-      "Mobility"
-     ],
-     "S143": [
+     "P52": [
       "Support services",
       "Emergency and security services"
      ],
-     "S144": [
+     "P53": [
       "Support services",
       "Emergency and security services"
      ],
-     "S146": [
+     "P54": [
       "Support services",
       "Health services"
      ],
-     "S147": [
-      "Support services",
-      "Health services"
+     "P55": [
+      "Common services",
+      "Public commons"
      ],
-     "S148": [
-      "Support services",
-      "Health services"
-     ],
-     "S152": [
+     "P56": [
       "Common services",
       "Mobility"
      ],
-     "S153": [
+     "P57": [
       "Common services",
       "Mobility"
      ],
-     "S154": [
+     "P58": [
       "Common services",
       "Utilities"
      ],
-     "S155": [
-      "Common services",
-      "Utilities"
-     ],
-     "S156": [
-      "Common services",
-      "Utilities"
-     ],
-     "S157": [
-      "Common services",
-      "Utilities"
-     ],
-     "S158": [
+     "P59": [
       "Common services",
       "Public commons"
      ],
-     "S159": [
-      "Common services",
-      "Public commons"
-     ],
-     "S160": [
+     "P60": [
       "Administration services",
       "Corporate management"
      ],
-     "S161": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S162": [
+     "P61": [
       "Common services",
       "Mobility"
-     ],
-     "S163": [
-      "Common services",
-      "Mobility"
-     ],
-     "S164": [
-      "Common services",
-      "Mobility"
-     ],
-     "S165": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S166": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S171": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S172": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S176": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S177": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S178": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S185": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S188": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S189": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S193": [
-      "Support services",
-      "Health services"
-     ],
-     "S194": [
-      "Support services",
-      "Health services"
-     ],
-     "S195": [
-      "Support services",
-      "Health services"
-     ],
-     "S197": [
-      "Common services",
-      "Public commons"
-     ],
-     "S198": [
-      "Common services",
-      "Public commons"
-     ],
-     "S199": [
-      "Common services",
-      "Public commons"
      ]
     },
     "2021": {
-     "S001": [
+     "P01": [
       "Administration services",
       "Internal services"
      ],
-     "S002": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S003": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S004": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S005": [
+     "P02": [
       "Support services",
       "Human services"
      ],
-     "S006": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S008": [
+     "P03": [
       "Common services",
       "Public commons"
      ],
-     "S009": [
+     "P04": [
       "Common services",
       "Public commons"
      ],
-     "S011": [
+     "P05": [
       "Administration services",
       "Corporate management"
      ],
-     "S012": [
+     "P06": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S013": [
+     "P07": [
       "Support services",
       "Human services"
      ],
-     "S014": [
-      "Support services",
-      "Human services"
-     ],
-     "S015": [
+     "P08": [
       "Administration services",
       "Corporate management"
      ],
-     "S016": [
+     "P09": [
       "Administration services",
       "Corporate management"
      ],
-     "S017": [
+     "P10": [
       "Administration services",
       "Corporate management"
      ],
-     "S018": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S019": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S023": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S025": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S026": [
+     "P11": [
       "Administration services",
       "Planning and development"
      ],
-     "S027": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S028": [
+     "P12": [
       "Administration services",
       "Internal services"
      ],
-     "S029": [
+     "P14": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P15": [
       "Administration services",
       "Internal services"
      ],
-     "S030": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S031": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S032": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S033": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S035": [
+     "P17": [
       "Common services",
       "Public commons"
      ],
-     "S036": [
+     "P18": [
       "Administration services",
-      "Planning and development"
+      "Internal services"
      ],
-     "S037": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S038": [
+     "P19": [
       "Common services",
       "Public commons"
      ],
-     "S039": [
+     "P20": [
+      "Common services",
+      "Public commons"
+     ],
+     "P21": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P22": [
       "Administration services",
       "Internal services"
      ],
-     "S040": [
+     "P23": [
+      "Common services",
+      "Public commons"
+     ],
+     "P24": [
       "Administration services",
       "Internal services"
      ],
-     "S041": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S042": [
+     "P25": [
       "Administration services",
       "Corporate management"
      ],
-     "S044": [
-      "Common services",
-      "Public commons"
-     ],
-     "S045": [
-      "Common services",
-      "Public commons"
-     ],
-     "S046": [
-      "Common services",
-      "Public commons"
-     ],
-     "S047": [
-      "Common services",
-      "Public commons"
-     ],
-     "S048": [
-      "Common services",
-      "Public commons"
-     ],
-     "S050": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S051": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S052": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S054": [
+     "P26": [
       "Administration services",
       "Internal services"
      ],
-     "S055": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S056": [
-      "Common services",
-      "Public commons"
-     ],
-     "S057": [
-      "Common services",
-      "Public commons"
-     ],
-     "S061": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S062": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S063": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S064": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S065": [
+     "P27": [
       "Support services",
       "Health services"
      ],
-     "S066": [
-      "Support services",
-      "Health services"
-     ],
-     "S067": [
+     "P28": [
       "Administration services",
       "Corporate management"
      ],
-     "S068": [
+     "P29": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S069": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S070": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S071": [
+     "P30": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S072": [
+     "P31": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S073": [
+     "P32": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S075": [
+     "P33": [
       "Administration services",
       "Corporate management"
      ],
-     "S076": [
+     "P34": [
       "Administration services",
       "Corporate management"
      ],
-     "S077": [
+     "P35": [
       "Administration services",
       "Corporate management"
      ],
-     "S078": [
+     "P36": [
       "Administration services",
       "Corporate management"
      ],
-     "S079": [
+     "P37": [
       "Administration services",
       "Corporate management"
      ],
-     "S081": [
+     "P38": [
       "Administration services",
       "Corporate management"
      ],
-     "S082": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S083": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S084": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S085": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S086": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S087": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S088": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S089": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S090": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S092": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S093": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S094": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S095": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S096": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S097": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S098": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S099": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S100": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S101": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S102": [
+     "P39": [
       "Common services",
       "Public commons"
      ],
-     "S104": [
+     "P40": [
+      "Administration services",
+      "Planning and development"
+     ],
+     "P41": [
       "Common services",
       "Public commons"
      ],
-     "S105": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S107": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S108": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S109": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S110": [
-      "Common services",
-      "Public commons"
-     ],
-     "S111": [
+     "P42": [
       "Support services",
       "Human services"
      ],
-     "S112": [
+     "P43": [
       "Administration services",
       "Planning and development"
      ],
-     "S113": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S115": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S117": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S118": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S119": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S120": [
+     "P44": [
       "Common services",
       "Utilities"
      ],
-     "S121": [
-      "Common services",
-      "Utilities"
-     ],
-     "S122": [
-      "Common services",
-      "Utilities"
-     ],
-     "S123": [
-      "Common services",
-      "Utilities"
-     ],
-     "S124": [
-      "Common services",
-      "Utilities"
-     ],
-     "S125": [
-      "Common services",
-      "Utilities"
-     ],
-     "S126": [
+     "P45": [
       "Common services",
       "Public commons"
      ],
-     "S127": [
+     "P46": [
       "Common services",
       "Public commons"
      ],
-     "S128": [
+     "P47": [
       "Administration services",
       "Corporate management"
      ],
-     "S129": [
+     "P48": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S130": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S131": [
+     "P49": [
       "Support services",
       "Human services"
      ],
-     "S132": [
-      "Support services",
-      "Human services"
-     ],
-     "S133": [
-      "Support services",
-      "Human services"
-     ],
-     "S134": [
+     "P50": [
       "Support services",
       "Emergency and security services"
      ],
-     "S135": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S136": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S138": [
+     "P51": [
       "Common services",
       "Mobility"
      ],
-     "S139": [
-      "Common services",
-      "Mobility"
-     ],
-     "S140": [
-      "Common services",
-      "Mobility"
-     ],
-     "S141": [
-      "Common services",
-      "Mobility"
-     ],
-     "S143": [
+     "P52": [
       "Support services",
       "Emergency and security services"
      ],
-     "S144": [
+     "P53": [
       "Support services",
       "Emergency and security services"
      ],
-     "S146": [
+     "P54": [
       "Support services",
       "Health services"
      ],
-     "S147": [
-      "Support services",
-      "Health services"
-     ],
-     "S148": [
-      "Support services",
-      "Health services"
-     ],
-     "S150": [
+     "P55": [
       "Common services",
       "Public commons"
      ],
-     "S152": [
+     "P56": [
       "Common services",
       "Mobility"
      ],
-     "S153": [
+     "P57": [
       "Common services",
       "Mobility"
      ],
-     "S154": [
+     "P58": [
       "Common services",
       "Utilities"
      ],
-     "S155": [
-      "Common services",
-      "Utilities"
-     ],
-     "S156": [
-      "Common services",
-      "Utilities"
-     ],
-     "S157": [
-      "Common services",
-      "Utilities"
-     ],
-     "S158": [
+     "P59": [
       "Common services",
       "Public commons"
      ],
-     "S159": [
-      "Common services",
-      "Public commons"
-     ],
-     "S160": [
+     "P60": [
       "Administration services",
       "Corporate management"
      ],
-     "S161": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S162": [
+     "P61": [
       "Common services",
       "Mobility"
-     ],
-     "S163": [
-      "Common services",
-      "Mobility"
-     ],
-     "S164": [
-      "Common services",
-      "Mobility"
-     ],
-     "S165": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S166": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S167": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S171": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S172": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S173": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S176": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S177": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S178": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S185": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S188": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S189": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S193": [
-      "Support services",
-      "Health services"
-     ],
-     "S194": [
-      "Support services",
-      "Health services"
-     ],
-     "S195": [
-      "Support services",
-      "Health services"
-     ],
-     "S196": [
-      "Support services",
-      "Health services"
-     ],
-     "S200": [
-      "Common services",
-      "Public commons"
      ]
     },
     "2022": {
-     "S001": [
+     "P01": [
       "Administration services",
       "Internal services"
      ],
-     "S002": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S003": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S004": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S005": [
+     "P02": [
       "Support services",
       "Human services"
      ],
-     "S006": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S008": [
+     "P03": [
       "Common services",
       "Public commons"
      ],
-     "S009": [
+     "P04": [
       "Common services",
       "Public commons"
      ],
-     "S011": [
+     "P05": [
       "Administration services",
       "Corporate management"
      ],
-     "S012": [
+     "P06": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S013": [
+     "P07": [
       "Support services",
       "Human services"
      ],
-     "S014": [
-      "Support services",
-      "Human services"
-     ],
-     "S015": [
+     "P08": [
       "Administration services",
       "Corporate management"
      ],
-     "S016": [
+     "P09": [
       "Administration services",
       "Corporate management"
      ],
-     "S017": [
+     "P10": [
       "Administration services",
       "Corporate management"
      ],
-     "S018": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S019": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S023": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S025": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S026": [
+     "P11": [
       "Administration services",
       "Planning and development"
      ],
-     "S027": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S028": [
+     "P12": [
       "Administration services",
       "Internal services"
      ],
-     "S029": [
+     "P14": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P15": [
       "Administration services",
       "Internal services"
      ],
-     "S030": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S031": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S032": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S033": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S035": [
+     "P17": [
       "Common services",
       "Public commons"
      ],
-     "S036": [
+     "P18": [
       "Administration services",
-      "Planning and development"
+      "Internal services"
      ],
-     "S037": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S038": [
+     "P19": [
       "Common services",
       "Public commons"
      ],
-     "S039": [
+     "P20": [
+      "Common services",
+      "Public commons"
+     ],
+     "P21": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P22": [
       "Administration services",
       "Internal services"
      ],
-     "S040": [
+     "P23": [
+      "Common services",
+      "Public commons"
+     ],
+     "P24": [
       "Administration services",
       "Internal services"
      ],
-     "S041": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S042": [
+     "P25": [
       "Administration services",
       "Corporate management"
      ],
-     "S044": [
-      "Common services",
-      "Public commons"
-     ],
-     "S045": [
-      "Common services",
-      "Public commons"
-     ],
-     "S046": [
-      "Common services",
-      "Public commons"
-     ],
-     "S047": [
-      "Common services",
-      "Public commons"
-     ],
-     "S048": [
-      "Common services",
-      "Public commons"
-     ],
-     "S050": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S051": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S052": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S054": [
+     "P26": [
       "Administration services",
       "Internal services"
      ],
-     "S055": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S056": [
-      "Common services",
-      "Public commons"
-     ],
-     "S057": [
-      "Common services",
-      "Public commons"
-     ],
-     "S061": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S062": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S063": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S064": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S065": [
+     "P27": [
       "Support services",
       "Health services"
      ],
-     "S066": [
-      "Support services",
-      "Health services"
-     ],
-     "S067": [
+     "P28": [
       "Administration services",
       "Corporate management"
      ],
-     "S068": [
+     "P29": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S069": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S070": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S071": [
+     "P30": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S072": [
+     "P31": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S073": [
+     "P32": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S075": [
+     "P33": [
       "Administration services",
       "Corporate management"
      ],
-     "S076": [
+     "P34": [
       "Administration services",
       "Corporate management"
      ],
-     "S077": [
+     "P35": [
       "Administration services",
       "Corporate management"
      ],
-     "S078": [
+     "P36": [
       "Administration services",
       "Corporate management"
      ],
-     "S079": [
+     "P37": [
       "Administration services",
       "Corporate management"
      ],
-     "S081": [
+     "P38": [
       "Administration services",
       "Corporate management"
      ],
-     "S082": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S083": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S084": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S085": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S086": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S087": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S088": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S089": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S090": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S092": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S093": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S094": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S095": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S096": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S097": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S098": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S099": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S100": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S101": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S102": [
+     "P39": [
       "Common services",
       "Public commons"
      ],
-     "S104": [
+     "P40": [
+      "Administration services",
+      "Planning and development"
+     ],
+     "P41": [
       "Common services",
       "Public commons"
      ],
-     "S105": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S107": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S108": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S109": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S110": [
-      "Common services",
-      "Public commons"
-     ],
-     "S111": [
+     "P42": [
       "Support services",
       "Human services"
      ],
-     "S112": [
+     "P43": [
       "Administration services",
       "Planning and development"
      ],
-     "S113": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S115": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S117": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S118": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S119": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S120": [
+     "P44": [
       "Common services",
       "Utilities"
      ],
-     "S121": [
-      "Common services",
-      "Utilities"
-     ],
-     "S122": [
-      "Common services",
-      "Utilities"
-     ],
-     "S123": [
-      "Common services",
-      "Utilities"
-     ],
-     "S124": [
-      "Common services",
-      "Utilities"
-     ],
-     "S125": [
-      "Common services",
-      "Utilities"
-     ],
-     "S126": [
+     "P45": [
       "Common services",
       "Public commons"
      ],
-     "S127": [
+     "P46": [
       "Common services",
       "Public commons"
      ],
-     "S128": [
+     "P47": [
       "Administration services",
       "Corporate management"
      ],
-     "S129": [
+     "P48": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S130": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S131": [
+     "P49": [
       "Support services",
       "Human services"
      ],
-     "S132": [
-      "Support services",
-      "Human services"
-     ],
-     "S133": [
-      "Support services",
-      "Human services"
-     ],
-     "S134": [
+     "P50": [
       "Support services",
       "Emergency and security services"
      ],
-     "S135": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S136": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S138": [
+     "P51": [
       "Common services",
       "Mobility"
      ],
-     "S139": [
-      "Common services",
-      "Mobility"
-     ],
-     "S140": [
-      "Common services",
-      "Mobility"
-     ],
-     "S141": [
-      "Common services",
-      "Mobility"
-     ],
-     "S143": [
+     "P52": [
       "Support services",
       "Emergency and security services"
      ],
-     "S144": [
+     "P53": [
       "Support services",
       "Emergency and security services"
      ],
-     "S146": [
+     "P54": [
       "Support services",
       "Health services"
      ],
-     "S147": [
-      "Support services",
-      "Health services"
-     ],
-     "S148": [
-      "Support services",
-      "Health services"
-     ],
-     "S150": [
+     "P55": [
       "Common services",
       "Public commons"
      ],
-     "S152": [
+     "P56": [
       "Common services",
       "Mobility"
      ],
-     "S153": [
+     "P57": [
       "Common services",
       "Mobility"
      ],
-     "S154": [
+     "P58": [
       "Common services",
       "Utilities"
      ],
-     "S155": [
-      "Common services",
-      "Utilities"
-     ],
-     "S156": [
-      "Common services",
-      "Utilities"
-     ],
-     "S157": [
-      "Common services",
-      "Utilities"
-     ],
-     "S158": [
+     "P59": [
       "Common services",
       "Public commons"
      ],
-     "S159": [
-      "Common services",
-      "Public commons"
-     ],
-     "S160": [
+     "P60": [
       "Administration services",
       "Corporate management"
      ],
-     "S161": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S162": [
+     "P61": [
       "Common services",
       "Mobility"
-     ],
-     "S163": [
-      "Common services",
-      "Mobility"
-     ],
-     "S164": [
-      "Common services",
-      "Mobility"
-     ],
-     "S167": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S171": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S172": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S173": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S176": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S177": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S178": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S185": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S188": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S189": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S193": [
-      "Support services",
-      "Health services"
-     ],
-     "S194": [
-      "Support services",
-      "Health services"
-     ],
-     "S195": [
-      "Support services",
-      "Health services"
-     ],
-     "S196": [
-      "Support services",
-      "Health services"
-     ],
-     "S200": [
-      "Common services",
-      "Public commons"
-     ],
-     "S169": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S180": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S181": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S182": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S183": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S186": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S184": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
      ]
     },
     "2023": {
-     "S001": [
+     "P01": [
       "Administration services",
       "Internal services"
      ],
-     "S002": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S003": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S004": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S005": [
+     "P02": [
       "Support services",
       "Human services"
      ],
-     "S006": [
+     "P03": [
+      "Common services",
+      "Public commons"
+     ],
+     "P04": [
+      "Common services",
+      "Public commons"
+     ],
+     "P05": [
       "Administration services",
       "Corporate management"
      ],
-     "S008": [
-      "Common services",
-      "Public commons"
-     ],
-     "S009": [
-      "Common services",
-      "Public commons"
-     ],
-     "S010": [
-      "Common services",
-      "Public commons"
-     ],
-     "S011": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S012": [
+     "P06": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S013": [
+     "P07": [
       "Support services",
       "Human services"
      ],
-     "S014": [
-      "Support services",
-      "Human services"
-     ],
-     "S015": [
+     "P08": [
       "Administration services",
       "Corporate management"
      ],
-     "S016": [
+     "P09": [
       "Administration services",
       "Corporate management"
      ],
-     "S017": [
+     "P10": [
       "Administration services",
       "Corporate management"
      ],
-     "S018": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S019": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S023": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S025": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S026": [
+     "P11": [
       "Administration services",
       "Planning and development"
      ],
-     "S027": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S028": [
+     "P12": [
       "Administration services",
       "Internal services"
      ],
-     "S029": [
+     "P14": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P15": [
       "Administration services",
       "Internal services"
      ],
-     "S030": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S031": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S032": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S033": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S035": [
+     "P17": [
       "Common services",
       "Public commons"
      ],
-     "S036": [
+     "P18": [
       "Administration services",
-      "Planning and development"
+      "Internal services"
      ],
-     "S037": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S038": [
+     "P19": [
       "Common services",
       "Public commons"
      ],
-     "S039": [
+     "P20": [
+      "Common services",
+      "Public commons"
+     ],
+     "P21": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P22": [
       "Administration services",
       "Internal services"
      ],
-     "S040": [
+     "P23": [
+      "Common services",
+      "Public commons"
+     ],
+     "P24": [
       "Administration services",
       "Internal services"
      ],
-     "S041": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S042": [
+     "P25": [
       "Administration services",
       "Corporate management"
      ],
-     "S044": [
-      "Common services",
-      "Public commons"
-     ],
-     "S045": [
-      "Common services",
-      "Public commons"
-     ],
-     "S046": [
-      "Common services",
-      "Public commons"
-     ],
-     "S047": [
-      "Common services",
-      "Public commons"
-     ],
-     "S048": [
-      "Common services",
-      "Public commons"
-     ],
-     "S050": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S051": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S052": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S054": [
+     "P26": [
       "Administration services",
       "Internal services"
      ],
-     "S055": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S056": [
-      "Common services",
-      "Public commons"
-     ],
-     "S057": [
-      "Common services",
-      "Public commons"
-     ],
-     "S061": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S062": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S063": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S064": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S065": [
+     "P27": [
       "Support services",
       "Health services"
      ],
-     "S066": [
-      "Support services",
-      "Health services"
-     ],
-     "S067": [
+     "P28": [
       "Administration services",
       "Corporate management"
      ],
-     "S068": [
+     "P29": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S069": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S070": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S071": [
+     "P30": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S072": [
+     "P31": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S073": [
+     "P32": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S075": [
+     "P33": [
       "Administration services",
       "Corporate management"
      ],
-     "S076": [
+     "P34": [
       "Administration services",
       "Corporate management"
      ],
-     "S077": [
+     "P35": [
       "Administration services",
       "Corporate management"
      ],
-     "S078": [
+     "P36": [
       "Administration services",
       "Corporate management"
      ],
-     "S079": [
+     "P37": [
       "Administration services",
       "Corporate management"
      ],
-     "S081": [
+     "P38": [
       "Administration services",
       "Corporate management"
      ],
-     "S082": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S083": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S084": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S085": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S086": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S087": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S088": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S089": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S090": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S092": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S093": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S094": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S095": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S096": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S097": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S098": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S099": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S100": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S101": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S102": [
+     "P39": [
       "Common services",
       "Public commons"
      ],
-     "S104": [
+     "P40": [
+      "Administration services",
+      "Planning and development"
+     ],
+     "P41": [
       "Common services",
       "Public commons"
      ],
-     "S105": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S107": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S108": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S109": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S110": [
-      "Common services",
-      "Public commons"
-     ],
-     "S111": [
+     "P42": [
       "Support services",
       "Human services"
      ],
-     "S112": [
+     "P43": [
       "Administration services",
       "Planning and development"
      ],
-     "S113": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S115": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S117": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S118": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S119": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S120": [
+     "P44": [
       "Common services",
       "Utilities"
      ],
-     "S121": [
-      "Common services",
-      "Utilities"
-     ],
-     "S122": [
-      "Common services",
-      "Utilities"
-     ],
-     "S123": [
-      "Common services",
-      "Utilities"
-     ],
-     "S124": [
-      "Common services",
-      "Utilities"
-     ],
-     "S125": [
-      "Common services",
-      "Utilities"
-     ],
-     "S126": [
+     "P45": [
       "Common services",
       "Public commons"
      ],
-     "S127": [
+     "P46": [
       "Common services",
       "Public commons"
      ],
-     "S128": [
+     "P47": [
       "Administration services",
       "Corporate management"
      ],
-     "S129": [
+     "P48": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S130": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S131": [
+     "P49": [
       "Support services",
       "Human services"
      ],
-     "S132": [
-      "Support services",
-      "Human services"
-     ],
-     "S133": [
-      "Support services",
-      "Human services"
-     ],
-     "S134": [
+     "P50": [
       "Support services",
       "Emergency and security services"
      ],
-     "S135": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S136": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S138": [
+     "P51": [
       "Common services",
       "Mobility"
      ],
-     "S139": [
-      "Common services",
-      "Mobility"
-     ],
-     "S140": [
-      "Common services",
-      "Mobility"
-     ],
-     "S141": [
-      "Common services",
-      "Mobility"
-     ],
-     "S143": [
+     "P52": [
       "Support services",
       "Emergency and security services"
      ],
-     "S144": [
+     "P53": [
       "Support services",
       "Emergency and security services"
      ],
-     "S146": [
+     "P54": [
       "Support services",
       "Health services"
      ],
-     "S147": [
-      "Support services",
-      "Health services"
-     ],
-     "S148": [
-      "Support services",
-      "Health services"
-     ],
-     "S150": [
+     "P55": [
       "Common services",
       "Public commons"
      ],
-     "S152": [
+     "P56": [
       "Common services",
       "Mobility"
      ],
-     "S153": [
+     "P57": [
       "Common services",
       "Mobility"
      ],
-     "S154": [
+     "P58": [
       "Common services",
       "Utilities"
      ],
-     "S155": [
-      "Common services",
-      "Utilities"
-     ],
-     "S156": [
-      "Common services",
-      "Utilities"
-     ],
-     "S157": [
-      "Common services",
-      "Utilities"
-     ],
-     "S158": [
+     "P59": [
       "Common services",
       "Public commons"
      ],
-     "S159": [
-      "Common services",
-      "Public commons"
-     ],
-     "S160": [
+     "P60": [
       "Administration services",
       "Corporate management"
      ],
-     "S161": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S162": [
+     "P61": [
       "Common services",
       "Mobility"
-     ],
-     "S163": [
-      "Common services",
-      "Mobility"
-     ],
-     "S164": [
-      "Common services",
-      "Mobility"
-     ],
-     "S167": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S171": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S172": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S173": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S176": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S177": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S178": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S185": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S188": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S189": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S193": [
-      "Support services",
-      "Health services"
-     ],
-     "S194": [
-      "Support services",
-      "Health services"
-     ],
-     "S195": [
-      "Support services",
-      "Health services"
-     ],
-     "S196": [
-      "Support services",
-      "Health services"
-     ],
-     "S200": [
-      "Common services",
-      "Public commons"
-     ],
-     "S181": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S182": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S183": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S187": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S190": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S179": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S191": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
      ]
     },
     "2024": {
-     "S001": [
+     "P01": [
       "Administration services",
       "Internal services"
      ],
-     "S002": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S003": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S004": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S005": [
+     "P02": [
       "Support services",
       "Human services"
      ],
-     "S006": [
+     "P03": [
+      "Common services",
+      "Public commons"
+     ],
+     "P04": [
+      "Common services",
+      "Public commons"
+     ],
+     "P05": [
       "Administration services",
       "Corporate management"
      ],
-     "S007": [
-      "Support services",
-      "Human services"
-     ],
-     "S008": [
-      "Common services",
-      "Public commons"
-     ],
-     "S009": [
-      "Common services",
-      "Public commons"
-     ],
-     "S010": [
-      "Common services",
-      "Public commons"
-     ],
-     "S011": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S012": [
+     "P06": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S013": [
+     "P07": [
       "Support services",
       "Human services"
      ],
-     "S014": [
-      "Support services",
-      "Human services"
-     ],
-     "S015": [
+     "P08": [
       "Administration services",
       "Corporate management"
      ],
-     "S016": [
+     "P09": [
       "Administration services",
       "Corporate management"
      ],
-     "S017": [
+     "P10": [
       "Administration services",
       "Corporate management"
      ],
-     "S018": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S019": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S020": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S023": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S025": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S026": [
+     "P11": [
       "Administration services",
       "Planning and development"
      ],
-     "S027": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S028": [
+     "P12": [
       "Administration services",
       "Internal services"
      ],
-     "S029": [
+     "P14": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P15": [
       "Administration services",
       "Internal services"
      ],
-     "S030": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S031": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S032": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S033": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S034": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S035": [
+     "P17": [
       "Common services",
       "Public commons"
      ],
-     "S036": [
+     "P18": [
       "Administration services",
-      "Planning and development"
+      "Internal services"
      ],
-     "S037": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S038": [
+     "P19": [
       "Common services",
       "Public commons"
      ],
-     "S039": [
+     "P20": [
+      "Common services",
+      "Public commons"
+     ],
+     "P21": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P22": [
       "Administration services",
       "Internal services"
      ],
-     "S040": [
+     "P23": [
+      "Common services",
+      "Public commons"
+     ],
+     "P24": [
       "Administration services",
       "Internal services"
      ],
-     "S041": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S042": [
+     "P25": [
       "Administration services",
       "Corporate management"
      ],
-     "S044": [
-      "Common services",
-      "Public commons"
-     ],
-     "S045": [
-      "Common services",
-      "Public commons"
-     ],
-     "S046": [
-      "Common services",
-      "Public commons"
-     ],
-     "S047": [
-      "Common services",
-      "Public commons"
-     ],
-     "S048": [
-      "Common services",
-      "Public commons"
-     ],
-     "S050": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S051": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S052": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S054": [
+     "P26": [
       "Administration services",
       "Internal services"
      ],
-     "S055": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S056": [
-      "Common services",
-      "Public commons"
-     ],
-     "S057": [
-      "Common services",
-      "Public commons"
-     ],
-     "S061": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S062": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S063": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S064": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S065": [
+     "P27": [
       "Support services",
       "Health services"
      ],
-     "S066": [
-      "Support services",
-      "Health services"
-     ],
-     "S067": [
+     "P28": [
       "Administration services",
       "Corporate management"
      ],
-     "S068": [
+     "P29": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S069": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S070": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S071": [
+     "P30": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S072": [
+     "P31": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S073": [
+     "P32": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S074": [
+     "P33": [
       "Administration services",
       "Corporate management"
      ],
-     "S075": [
+     "P34": [
       "Administration services",
       "Corporate management"
      ],
-     "S076": [
+     "P35": [
       "Administration services",
       "Corporate management"
      ],
-     "S077": [
+     "P36": [
       "Administration services",
       "Corporate management"
      ],
-     "S078": [
+     "P37": [
       "Administration services",
       "Corporate management"
      ],
-     "S079": [
+     "P38": [
       "Administration services",
       "Corporate management"
      ],
-     "S081": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S082": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S083": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S084": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S085": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S086": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S087": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S088": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S089": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S090": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S092": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S093": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S094": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S095": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S096": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S097": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S098": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S099": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S100": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S101": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S102": [
+     "P39": [
       "Common services",
       "Public commons"
      ],
-     "S104": [
+     "P40": [
+      "Administration services",
+      "Planning and development"
+     ],
+     "P41": [
       "Common services",
       "Public commons"
      ],
-     "S105": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S106": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S107": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S108": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S109": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S110": [
-      "Common services",
-      "Public commons"
-     ],
-     "S111": [
+     "P42": [
       "Support services",
       "Human services"
      ],
-     "S112": [
+     "P43": [
       "Administration services",
       "Planning and development"
      ],
-     "S113": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S114": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S115": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S117": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S118": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S119": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S120": [
+     "P44": [
       "Common services",
       "Utilities"
      ],
-     "S121": [
-      "Common services",
-      "Utilities"
-     ],
-     "S122": [
-      "Common services",
-      "Utilities"
-     ],
-     "S123": [
-      "Common services",
-      "Utilities"
-     ],
-     "S124": [
-      "Common services",
-      "Utilities"
-     ],
-     "S125": [
-      "Common services",
-      "Utilities"
-     ],
-     "S126": [
+     "P45": [
       "Common services",
       "Public commons"
      ],
-     "S127": [
+     "P46": [
       "Common services",
       "Public commons"
      ],
-     "S128": [
+     "P47": [
       "Administration services",
       "Corporate management"
      ],
-     "S129": [
+     "P48": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S130": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S131": [
+     "P49": [
       "Support services",
       "Human services"
      ],
-     "S132": [
-      "Support services",
-      "Human services"
-     ],
-     "S133": [
-      "Support services",
-      "Human services"
-     ],
-     "S134": [
+     "P50": [
       "Support services",
       "Emergency and security services"
      ],
-     "S135": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S136": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S137": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S138": [
+     "P51": [
       "Common services",
       "Mobility"
      ],
-     "S139": [
-      "Common services",
-      "Mobility"
-     ],
-     "S140": [
-      "Common services",
-      "Mobility"
-     ],
-     "S141": [
-      "Common services",
-      "Mobility"
-     ],
-     "S142": [
+     "P52": [
       "Support services",
       "Emergency and security services"
      ],
-     "S143": [
+     "P53": [
       "Support services",
       "Emergency and security services"
      ],
-     "S144": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S146": [
+     "P54": [
       "Support services",
       "Health services"
      ],
-     "S147": [
-      "Support services",
-      "Health services"
-     ],
-     "S148": [
-      "Support services",
-      "Health services"
-     ],
-     "S150": [
+     "P55": [
       "Common services",
       "Public commons"
      ],
-     "S152": [
+     "P56": [
       "Common services",
       "Mobility"
      ],
-     "S153": [
+     "P57": [
       "Common services",
       "Mobility"
      ],
-     "S154": [
+     "P58": [
       "Common services",
       "Utilities"
      ],
-     "S155": [
-      "Common services",
-      "Utilities"
-     ],
-     "S156": [
-      "Common services",
-      "Utilities"
-     ],
-     "S157": [
-      "Common services",
-      "Utilities"
-     ],
-     "S158": [
+     "P59": [
       "Common services",
       "Public commons"
      ],
-     "S159": [
-      "Common services",
-      "Public commons"
-     ],
-     "S160": [
+     "P60": [
       "Administration services",
       "Corporate management"
      ],
-     "S161": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S162": [
+     "P61": [
       "Common services",
       "Mobility"
-     ],
-     "S163": [
-      "Common services",
-      "Mobility"
-     ],
-     "S164": [
-      "Common services",
-      "Mobility"
-     ],
-     "S171": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S172": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S173": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S176": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S177": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S178": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S188": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S189": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S193": [
-      "Support services",
-      "Health services"
-     ],
-     "S194": [
-      "Support services",
-      "Health services"
-     ],
-     "S195": [
-      "Support services",
-      "Health services"
      ]
     },
     "2025": {
-     "S001": [
+     "P01": [
       "Administration services",
       "Internal services"
      ],
-     "S002": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S003": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S004": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S005": [
+     "P02": [
       "Support services",
       "Human services"
      ],
-     "S006": [
+     "P03": [
+      "Common services",
+      "Public commons"
+     ],
+     "P04": [
+      "Common services",
+      "Public commons"
+     ],
+     "P05": [
       "Administration services",
       "Corporate management"
      ],
-     "S007": [
-      "Support services",
-      "Human services"
-     ],
-     "S008": [
-      "Common services",
-      "Public commons"
-     ],
-     "S009": [
-      "Common services",
-      "Public commons"
-     ],
-     "S010": [
-      "Common services",
-      "Public commons"
-     ],
-     "S011": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S012": [
+     "P06": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S013": [
+     "P07": [
       "Support services",
       "Human services"
      ],
-     "S014": [
-      "Support services",
-      "Human services"
-     ],
-     "S015": [
+     "P08": [
       "Administration services",
       "Corporate management"
      ],
-     "S016": [
+     "P09": [
       "Administration services",
       "Corporate management"
      ],
-     "S017": [
+     "P10": [
       "Administration services",
       "Corporate management"
      ],
-     "S018": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S019": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S020": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S023": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S025": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S026": [
+     "P11": [
       "Administration services",
       "Planning and development"
      ],
-     "S027": [
+     "P12": [
+      "Administration services",
+      "Internal services"
+     ],
+     "P14": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P15": [
+      "Administration services",
+      "Internal services"
+     ],
+     "P16": [
       "Administration services",
       "Planning and development"
      ],
-     "S028": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S029": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S030": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S031": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S032": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S033": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S034": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S035": [
+     "P17": [
       "Common services",
       "Public commons"
      ],
-     "S036": [
+     "P18": [
       "Administration services",
-      "Planning and development"
+      "Internal services"
      ],
-     "S037": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S038": [
+     "P19": [
       "Common services",
       "Public commons"
      ],
-     "S039": [
+     "P20": [
+      "Common services",
+      "Public commons"
+     ],
+     "P21": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P22": [
       "Administration services",
       "Internal services"
      ],
-     "S040": [
+     "P23": [
+      "Common services",
+      "Public commons"
+     ],
+     "P24": [
       "Administration services",
       "Internal services"
      ],
-     "S041": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S042": [
+     "P25": [
       "Administration services",
       "Corporate management"
      ],
-     "S044": [
-      "Common services",
-      "Public commons"
-     ],
-     "S045": [
-      "Common services",
-      "Public commons"
-     ],
-     "S046": [
-      "Common services",
-      "Public commons"
-     ],
-     "S047": [
-      "Common services",
-      "Public commons"
-     ],
-     "S048": [
-      "Common services",
-      "Public commons"
-     ],
-     "S049": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S050": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S051": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S052": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S054": [
+     "P26": [
       "Administration services",
       "Internal services"
      ],
-     "S055": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S056": [
-      "Common services",
-      "Public commons"
-     ],
-     "S057": [
-      "Common services",
-      "Public commons"
-     ],
-     "S061": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S062": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S063": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S064": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S065": [
+     "P27": [
       "Support services",
       "Health services"
      ],
-     "S066": [
-      "Support services",
-      "Health services"
-     ],
-     "S067": [
+     "P28": [
       "Administration services",
       "Corporate management"
      ],
-     "S068": [
+     "P29": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S069": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S070": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S071": [
+     "P30": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S072": [
+     "P31": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S073": [
+     "P32": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S074": [
+     "P33": [
       "Administration services",
       "Corporate management"
      ],
-     "S075": [
+     "P34": [
       "Administration services",
       "Corporate management"
      ],
-     "S076": [
+     "P35": [
       "Administration services",
       "Corporate management"
      ],
-     "S077": [
+     "P36": [
       "Administration services",
       "Corporate management"
      ],
-     "S078": [
+     "P37": [
       "Administration services",
       "Corporate management"
      ],
-     "S079": [
+     "P38": [
       "Administration services",
       "Corporate management"
      ],
-     "S080": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S081": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S082": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S083": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S084": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S085": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S086": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S087": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S088": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S089": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S090": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S091": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S092": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S093": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S094": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S095": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S096": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S097": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S098": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S099": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S100": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S101": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S102": [
+     "P39": [
       "Common services",
       "Public commons"
      ],
-     "S103": [
+     "P40": [
+      "Administration services",
+      "Planning and development"
+     ],
+     "P41": [
       "Common services",
       "Public commons"
      ],
-     "S104": [
-      "Common services",
-      "Public commons"
-     ],
-     "S105": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S106": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S107": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S108": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S109": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S110": [
-      "Common services",
-      "Public commons"
-     ],
-     "S111": [
+     "P42": [
       "Support services",
       "Human services"
      ],
-     "S112": [
+     "P43": [
       "Administration services",
       "Planning and development"
      ],
-     "S113": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S114": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S115": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S116": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S117": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S118": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S119": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S120": [
+     "P44": [
       "Common services",
       "Utilities"
      ],
-     "S121": [
-      "Common services",
-      "Utilities"
-     ],
-     "S122": [
-      "Common services",
-      "Utilities"
-     ],
-     "S123": [
-      "Common services",
-      "Utilities"
-     ],
-     "S124": [
-      "Common services",
-      "Utilities"
-     ],
-     "S125": [
-      "Common services",
-      "Utilities"
-     ],
-     "S126": [
+     "P45": [
       "Common services",
       "Public commons"
      ],
-     "S127": [
+     "P46": [
       "Common services",
       "Public commons"
      ],
-     "S128": [
+     "P47": [
       "Administration services",
       "Corporate management"
      ],
-     "S129": [
+     "P48": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S130": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S131": [
+     "P49": [
       "Support services",
       "Human services"
      ],
-     "S132": [
-      "Support services",
-      "Human services"
-     ],
-     "S133": [
-      "Support services",
-      "Human services"
-     ],
-     "S134": [
+     "P50": [
       "Support services",
       "Emergency and security services"
      ],
-     "S135": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S136": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S137": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S138": [
+     "P51": [
       "Common services",
       "Mobility"
      ],
-     "S139": [
-      "Common services",
-      "Mobility"
-     ],
-     "S140": [
-      "Common services",
-      "Mobility"
-     ],
-     "S141": [
-      "Common services",
-      "Mobility"
-     ],
-     "S142": [
+     "P52": [
       "Support services",
       "Emergency and security services"
      ],
-     "S143": [
+     "P53": [
       "Support services",
       "Emergency and security services"
      ],
-     "S144": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S146": [
+     "P54": [
       "Support services",
       "Health services"
      ],
-     "S147": [
-      "Support services",
-      "Health services"
-     ],
-     "S148": [
-      "Support services",
-      "Health services"
-     ],
-     "S150": [
+     "P55": [
       "Common services",
       "Public commons"
      ],
-     "S152": [
+     "P56": [
       "Common services",
       "Mobility"
      ],
-     "S153": [
+     "P57": [
       "Common services",
       "Mobility"
      ],
-     "S154": [
+     "P58": [
       "Common services",
       "Utilities"
      ],
-     "S155": [
-      "Common services",
-      "Utilities"
-     ],
-     "S156": [
-      "Common services",
-      "Utilities"
-     ],
-     "S157": [
-      "Common services",
-      "Utilities"
-     ],
-     "S158": [
+     "P59": [
       "Common services",
       "Public commons"
      ],
-     "S159": [
-      "Common services",
-      "Public commons"
-     ],
-     "S160": [
+     "P60": [
       "Administration services",
       "Corporate management"
      ],
-     "S161": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S162": [
+     "P61": [
       "Common services",
       "Mobility"
-     ],
-     "S163": [
-      "Common services",
-      "Mobility"
-     ],
-     "S164": [
-      "Common services",
-      "Mobility"
-     ],
-     "S171": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S172": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S173": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S176": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S177": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S178": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S188": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S189": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S193": [
-      "Support services",
-      "Health services"
-     ],
-     "S194": [
-      "Support services",
-      "Health services"
-     ],
-     "S195": [
-      "Support services",
-      "Health services"
-     ],
-     "S174": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S168": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
-     ],
-     "S192": [
-      "Not placed: $0 placeholders",
-      "Not placed: $0 placeholders"
      ]
     },
     "2026": {
-     "S001": [
+     "P01": [
       "Administration services",
       "Internal services"
      ],
-     "S002": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S003": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S004": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S005": [
+     "P02": [
       "Support services",
       "Human services"
      ],
-     "S006": [
+     "P03": [
+      "Common services",
+      "Public commons"
+     ],
+     "P04": [
+      "Common services",
+      "Public commons"
+     ],
+     "P05": [
       "Administration services",
       "Corporate management"
      ],
-     "S007": [
-      "Support services",
-      "Human services"
-     ],
-     "S008": [
-      "Common services",
-      "Public commons"
-     ],
-     "S009": [
-      "Common services",
-      "Public commons"
-     ],
-     "S010": [
-      "Common services",
-      "Public commons"
-     ],
-     "S011": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S012": [
+     "P06": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S013": [
+     "P07": [
       "Support services",
       "Human services"
      ],
-     "S014": [
-      "Support services",
-      "Human services"
-     ],
-     "S015": [
+     "P08": [
       "Administration services",
       "Corporate management"
      ],
-     "S016": [
+     "P09": [
       "Administration services",
       "Corporate management"
      ],
-     "S017": [
+     "P10": [
       "Administration services",
       "Corporate management"
      ],
-     "S018": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S019": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S020": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S021": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S022": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S023": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S024": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S025": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S026": [
+     "P11": [
       "Administration services",
       "Planning and development"
      ],
-     "S027": [
+     "P12": [
+      "Administration services",
+      "Internal services"
+     ],
+     "P14": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P15": [
+      "Administration services",
+      "Internal services"
+     ],
+     "P16": [
       "Administration services",
       "Planning and development"
      ],
-     "S028": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S029": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S030": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S031": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S032": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S033": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S034": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S035": [
+     "P17": [
       "Common services",
       "Public commons"
      ],
-     "S036": [
+     "P18": [
       "Administration services",
-      "Planning and development"
+      "Internal services"
      ],
-     "S037": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S038": [
+     "P19": [
       "Common services",
       "Public commons"
      ],
-     "S039": [
+     "P20": [
+      "Common services",
+      "Public commons"
+     ],
+     "P21": [
+      "Support services",
+      "Emergency and security services"
+     ],
+     "P22": [
       "Administration services",
       "Internal services"
      ],
-     "S040": [
+     "P23": [
+      "Common services",
+      "Public commons"
+     ],
+     "P24": [
       "Administration services",
       "Internal services"
      ],
-     "S041": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S042": [
+     "P25": [
       "Administration services",
       "Corporate management"
      ],
-     "S043": [
+     "P26": [
       "Administration services",
       "Internal services"
      ],
-     "S044": [
-      "Common services",
-      "Public commons"
-     ],
-     "S045": [
-      "Common services",
-      "Public commons"
-     ],
-     "S046": [
-      "Common services",
-      "Public commons"
-     ],
-     "S047": [
-      "Common services",
-      "Public commons"
-     ],
-     "S048": [
-      "Common services",
-      "Public commons"
-     ],
-     "S049": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S050": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S051": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S052": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S053": [
-      "Common services",
-      "Public commons"
-     ],
-     "S054": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S055": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S056": [
-      "Common services",
-      "Public commons"
-     ],
-     "S057": [
-      "Common services",
-      "Public commons"
-     ],
-     "S058": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S059": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S060": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S061": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S062": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S063": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S064": [
-      "Administration services",
-      "Internal services"
-     ],
-     "S065": [
+     "P27": [
       "Support services",
       "Health services"
      ],
-     "S066": [
-      "Support services",
-      "Health services"
-     ],
-     "S067": [
+     "P28": [
       "Administration services",
       "Corporate management"
      ],
-     "S068": [
+     "P29": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S069": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S070": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S071": [
+     "P30": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S072": [
+     "P31": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S073": [
+     "P32": [
       "Corporate accounts",
       "Corporate accounts"
      ],
-     "S074": [
+     "P33": [
       "Administration services",
       "Corporate management"
      ],
-     "S075": [
+     "P34": [
       "Administration services",
       "Corporate management"
      ],
-     "S076": [
+     "P35": [
       "Administration services",
       "Corporate management"
      ],
-     "S077": [
+     "P36": [
       "Administration services",
       "Corporate management"
      ],
-     "S078": [
+     "P37": [
       "Administration services",
       "Corporate management"
      ],
-     "S079": [
+     "P38": [
       "Administration services",
       "Corporate management"
      ],
-     "S080": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S081": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S082": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S083": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S084": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S085": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S086": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S087": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S088": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S089": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S090": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S091": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S092": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S093": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S094": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S095": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S096": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S097": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S098": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S099": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S100": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S101": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S102": [
+     "P39": [
       "Common services",
       "Public commons"
      ],
-     "S103": [
+     "P40": [
+      "Administration services",
+      "Planning and development"
+     ],
+     "P41": [
       "Common services",
       "Public commons"
      ],
-     "S104": [
-      "Common services",
-      "Public commons"
-     ],
-     "S105": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S106": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S107": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S108": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S109": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S110": [
-      "Common services",
-      "Public commons"
-     ],
-     "S111": [
+     "P42": [
       "Support services",
       "Human services"
      ],
-     "S112": [
+     "P43": [
       "Administration services",
       "Planning and development"
      ],
-     "S113": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S114": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S115": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S116": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S117": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S118": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S119": [
-      "Administration services",
-      "Planning and development"
-     ],
-     "S120": [
+     "P44": [
       "Common services",
       "Utilities"
      ],
-     "S121": [
-      "Common services",
-      "Utilities"
-     ],
-     "S122": [
-      "Common services",
-      "Utilities"
-     ],
-     "S123": [
-      "Common services",
-      "Utilities"
-     ],
-     "S124": [
-      "Common services",
-      "Utilities"
-     ],
-     "S125": [
-      "Common services",
-      "Utilities"
-     ],
-     "S126": [
+     "P45": [
       "Common services",
       "Public commons"
      ],
-     "S127": [
+     "P46": [
       "Common services",
       "Public commons"
      ],
-     "S128": [
+     "P47": [
       "Administration services",
       "Corporate management"
      ],
-     "S129": [
+     "P48": [
       "Administration services",
       "Permits, licensing and standards"
      ],
-     "S130": [
-      "Administration services",
-      "Permits, licensing and standards"
-     ],
-     "S131": [
+     "P49": [
       "Support services",
       "Human services"
      ],
-     "S132": [
-      "Support services",
-      "Human services"
-     ],
-     "S133": [
-      "Support services",
-      "Human services"
-     ],
-     "S134": [
+     "P50": [
       "Support services",
       "Emergency and security services"
      ],
-     "S135": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S136": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S137": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S138": [
+     "P51": [
       "Common services",
       "Mobility"
      ],
-     "S139": [
-      "Common services",
-      "Mobility"
-     ],
-     "S140": [
-      "Common services",
-      "Mobility"
-     ],
-     "S141": [
-      "Common services",
-      "Mobility"
-     ],
-     "S142": [
+     "P52": [
       "Support services",
       "Emergency and security services"
      ],
-     "S143": [
+     "P53": [
       "Support services",
       "Emergency and security services"
      ],
-     "S144": [
-      "Support services",
-      "Emergency and security services"
-     ],
-     "S145": [
+     "P54": [
       "Support services",
       "Health services"
      ],
-     "S146": [
-      "Support services",
-      "Health services"
-     ],
-     "S147": [
-      "Support services",
-      "Health services"
-     ],
-     "S148": [
-      "Support services",
-      "Health services"
-     ],
-     "S149": [
-      "Support services",
-      "Health services"
-     ],
-     "S150": [
+     "P55": [
       "Common services",
       "Public commons"
      ],
-     "S151": [
+     "P56": [
       "Common services",
       "Mobility"
      ],
-     "S152": [
+     "P57": [
       "Common services",
       "Mobility"
      ],
-     "S153": [
-      "Common services",
-      "Mobility"
-     ],
-     "S154": [
+     "P58": [
       "Common services",
       "Utilities"
      ],
-     "S155": [
-      "Common services",
-      "Utilities"
-     ],
-     "S156": [
-      "Common services",
-      "Utilities"
-     ],
-     "S157": [
-      "Common services",
-      "Utilities"
-     ],
-     "S158": [
+     "P59": [
       "Common services",
       "Public commons"
      ],
-     "S159": [
-      "Common services",
-      "Public commons"
-     ],
-     "S160": [
+     "P60": [
       "Administration services",
       "Corporate management"
      ],
-     "S161": [
-      "Administration services",
-      "Corporate management"
-     ],
-     "S162": [
-      "Common services",
-      "Mobility"
-     ],
-     "S163": [
-      "Common services",
-      "Mobility"
-     ],
-     "S164": [
+     "P61": [
       "Common services",
       "Mobility"
      ]
@@ -8264,598 +5037,141 @@
    },
    "notes_by_code": {
     "2019": {
-     "S001": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S002": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S003": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S004": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S005": "Appears to succeed Social Housing System Management: in Shelter, Support & Housing Administration in 2021 (Human services in the 2021 model), moved to the Housing Secretariat in 2022, named AF-Social Housing System Management in 2023 ($651 million gross) and Housing Stability Services from 2024 ($729 million). Social housing subsidies are a human service.",
-     "S006": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S019": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S023": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S025": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S035": "Arts programs and grants open to the public, like TO Live and the 2021 model's public destinations (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S038": "The City's museums and historic sites, like Heritage Toronto and the 2021 model's conservation and heritage group (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S040": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S076": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S077": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S083": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S096": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S120": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S138": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S146": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S147": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S148": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S154": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S170": "Merged into People Equity & Human Rights (S023) in 2020; placed with it. Not in the 2021 model under this name.",
-     "S197": "Merged into Toronto Public Library (S150) in 2021; placed with it. Not in the 2021 model under this name.",
-     "S198": "Merged into Toronto Public Library (S150) in 2021; placed with it. Not in the 2021 model under this name.",
-     "S199": "Merged into Toronto Public Library (S150) in 2021; placed with it. Not in the 2021 model under this name."
+     "P02": "Most of the program's work in 2026, its latest year, is in this group. It brings along the services that were placed in Corporate management: Housing Development and Improvement, Housing Development and Revitalization, Housing System Policy & Strategy, Finance and Business Strategic Support. To 2021 those are the whole program, so in those years it's placed by what it became in 2022, when it took on Homeless and Housing First Solutions and Social Housing System Management.",
+     "P13": "Most of the program's work in 2019, its only year, is in this group. It brings along Environment & Energy, which was placed in Corporate management.",
+     "P17": "Most of the program's work in 2026, its latest year, is in this group. It brings along Business Services and Entertainment Industries Services, which were placed in Planning and development. The 2021 model placed the whole program there.",
+     "P22": "Most of the program's work in 2026, its latest year, is in this group. It brings along Ferry Management, new in the program in 2026, which was placed in Public commons.",
+     "P40": "Most of the program's work in 2026, its latest year, is in this group. It brings along Emergency Management, in the program in 2019 only, which was placed in Corporate management.",
+     "P43": "Most of the program's work in 2026, its latest year, is in this group. It brings along the Toronto Office of Partnerships, in the program in 2019 only, which was placed in Corporate management."
     },
     "2020": {
-     "S001": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S002": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S003": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S004": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S005": "Appears to succeed Social Housing System Management: in Shelter, Support & Housing Administration in 2021 (Human services in the 2021 model), moved to the Housing Secretariat in 2022, named AF-Social Housing System Management in 2023 ($651 million gross) and Housing Stability Services from 2024 ($729 million). Social housing subsidies are a human service.",
-     "S006": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S019": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S023": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S025": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S035": "Arts programs and grants open to the public, like TO Live and the 2021 model's public destinations (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S038": "The City's museums and historic sites, like Heritage Toronto and the 2021 model's conservation and heritage group (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S040": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S076": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S077": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S083": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S096": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S118": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S120": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S138": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S146": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S147": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S148": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S154": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S160": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S161": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S197": "Merged into Toronto Public Library (S150) in 2021; placed with it. Not in the 2021 model under this name.",
-     "S198": "Merged into Toronto Public Library (S150) in 2021; placed with it. Not in the 2021 model under this name.",
-     "S199": "Merged into Toronto Public Library (S150) in 2021; placed with it. Not in the 2021 model under this name."
+     "P02": "Most of the program's work in 2026, its latest year, is in this group. It brings along the services that were placed in Corporate management: Housing Development and Improvement, Housing Development and Revitalization, Housing System Policy & Strategy, Finance and Business Strategic Support. To 2021 those are the whole program, so in those years it's placed by what it became in 2022, when it took on Homeless and Housing First Solutions and Social Housing System Management.",
+     "P17": "Most of the program's work in 2026, its latest year, is in this group. It brings along Business Services and Entertainment Industries Services, which were placed in Planning and development. The 2021 model placed the whole program there.",
+     "P19": "Most of the program's work in 2026, its latest year, is in this group. It brings along Environment & Energy, which was placed in Corporate management, and a Facilities Management row of $0.04 in 2026. To 2025, Environment & Energy is the whole program, so in those years it's placed by what it became in 2026, when Urban Forestry joined it.",
+     "P22": "Most of the program's work in 2026, its latest year, is in this group. It brings along Ferry Management, new in the program in 2026, which was placed in Public commons.",
+     "P40": "Most of the program's work in 2026, its latest year, is in this group. It brings along Emergency Management, in the program in 2019 only, which was placed in Corporate management.",
+     "P43": "Most of the program's work in 2026, its latest year, is in this group. It brings along the Toronto Office of Partnerships, in the program in 2019 only, which was placed in Corporate management."
     },
     "2021": {
-     "S001": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S002": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S003": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S004": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S005": "Appears to succeed Social Housing System Management: in Shelter, Support & Housing Administration in 2021 (Human services in the 2021 model), moved to the Housing Secretariat in 2022, named AF-Social Housing System Management in 2023 ($651 million gross) and Housing Stability Services from 2024 ($729 million). Social housing subsidies are a human service.",
-     "S006": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S019": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S023": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S025": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S035": "Arts programs and grants open to the public, like TO Live and the 2021 model's public destinations (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S038": "The City's museums and historic sites, like Heritage Toronto and the 2021 model's conservation and heritage group (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S040": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S076": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S077": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S083": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S087": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S096": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S118": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S120": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S138": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S146": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S147": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S148": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S154": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S160": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S161": "Not in the 2021 model under this name; follows its program's 2021 placement."
+     "P02": "Most of the program's work in 2026, its latest year, is in this group. It brings along the services that were placed in Corporate management: Housing Development and Improvement, Housing Development and Revitalization, Housing System Policy & Strategy, Finance and Business Strategic Support. To 2021 those are the whole program, so in those years it's placed by what it became in 2022, when it took on Homeless and Housing First Solutions and Social Housing System Management.",
+     "P17": "Most of the program's work in 2026, its latest year, is in this group. It brings along Business Services and Entertainment Industries Services, which were placed in Planning and development. The 2021 model placed the whole program there.",
+     "P19": "Most of the program's work in 2026, its latest year, is in this group. It brings along Environment & Energy, which was placed in Corporate management, and a Facilities Management row of $0.04 in 2026. To 2025, Environment & Energy is the whole program, so in those years it's placed by what it became in 2026, when Urban Forestry joined it.",
+     "P22": "Most of the program's work in 2026, its latest year, is in this group. It brings along Ferry Management, new in the program in 2026, which was placed in Public commons.",
+     "P40": "Most of the program's work in 2026, its latest year, is in this group. It brings along Emergency Management, in the program in 2019 only, which was placed in Corporate management.",
+     "P43": "Most of the program's work in 2026, its latest year, is in this group. It brings along the Toronto Office of Partnerships, in the program in 2019 only, which was placed in Corporate management."
     },
     "2022": {
-     "S001": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S002": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S003": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S004": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S005": "Appears to succeed Social Housing System Management: in Shelter, Support & Housing Administration in 2021 (Human services in the 2021 model), moved to the Housing Secretariat in 2022, named AF-Social Housing System Management in 2023 ($651 million gross) and Housing Stability Services from 2024 ($729 million). Social housing subsidies are a human service.",
-     "S006": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S019": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S023": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S025": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S035": "Arts programs and grants open to the public, like TO Live and the 2021 model's public destinations (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S038": "The City's museums and historic sites, like Heritage Toronto and the 2021 model's conservation and heritage group (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S040": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S076": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S077": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S083": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S087": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S096": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S118": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S120": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S138": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S146": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S147": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S148": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S154": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S160": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S161": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S169": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S180": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S181": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S182": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S183": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S186": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S184": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping."
+     "P02": "Most of the program's work in 2026, its latest year, is in this group. It brings along the services that were placed in Corporate management: Housing Development and Improvement, Housing Development and Revitalization, Housing System Policy & Strategy, Finance and Business Strategic Support. To 2021 those are the whole program, so in those years it's placed by what it became in 2022, when it took on Homeless and Housing First Solutions and Social Housing System Management.",
+     "P17": "Most of the program's work in 2026, its latest year, is in this group. It brings along Business Services and Entertainment Industries Services, which were placed in Planning and development. The 2021 model placed the whole program there.",
+     "P19": "Most of the program's work in 2026, its latest year, is in this group. It brings along Environment & Energy, which was placed in Corporate management, and a Facilities Management row of $0.04 in 2026. To 2025, Environment & Energy is the whole program, so in those years it's placed by what it became in 2026, when Urban Forestry joined it.",
+     "P22": "Most of the program's work in 2026, its latest year, is in this group. It brings along Ferry Management, new in the program in 2026, which was placed in Public commons.",
+     "P40": "Most of the program's work in 2026, its latest year, is in this group. It brings along Emergency Management, in the program in 2019 only, which was placed in Corporate management.",
+     "P43": "Most of the program's work in 2026, its latest year, is in this group. It brings along the Toronto Office of Partnerships, in the program in 2019 only, which was placed in Corporate management."
     },
     "2023": {
-     "S001": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S002": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S003": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S004": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S005": "Appears to succeed Social Housing System Management: in Shelter, Support & Housing Administration in 2021 (Human services in the 2021 model), moved to the Housing Secretariat in 2022, named AF-Social Housing System Management in 2023 ($651 million gross) and Housing Stability Services from 2024 ($729 million). Social housing subsidies are a human service.",
-     "S006": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S010": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S019": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S023": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S025": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S035": "Arts programs and grants open to the public, like TO Live and the 2021 model's public destinations (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S038": "The City's museums and historic sites, like Heritage Toronto and the 2021 model's conservation and heritage group (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S040": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S076": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S077": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S083": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S087": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S096": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S118": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S120": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S138": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S146": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S147": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S148": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S154": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S160": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S161": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S181": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S182": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S183": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S187": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S190": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S179": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S191": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping."
+     "P02": "Most of the program's work in 2026, its latest year, is in this group. It brings along the services that were placed in Corporate management: Housing Development and Improvement, Housing Development and Revitalization, Housing System Policy & Strategy, Finance and Business Strategic Support. To 2021 those are the whole program, so in those years it's placed by what it became in 2022, when it took on Homeless and Housing First Solutions and Social Housing System Management.",
+     "P17": "Most of the program's work in 2026, its latest year, is in this group. It brings along Business Services and Entertainment Industries Services, which were placed in Planning and development. The 2021 model placed the whole program there.",
+     "P19": "Most of the program's work in 2026, its latest year, is in this group. It brings along Environment & Energy, which was placed in Corporate management, and a Facilities Management row of $0.04 in 2026. To 2025, Environment & Energy is the whole program, so in those years it's placed by what it became in 2026, when Urban Forestry joined it.",
+     "P22": "Most of the program's work in 2026, its latest year, is in this group. It brings along Ferry Management, new in the program in 2026, which was placed in Public commons.",
+     "P40": "Most of the program's work in 2026, its latest year, is in this group. It brings along Emergency Management, in the program in 2019 only, which was placed in Corporate management.",
+     "P43": "Most of the program's work in 2026, its latest year, is in this group. It brings along the Toronto Office of Partnerships, in the program in 2019 only, which was placed in Corporate management."
     },
     "2024": {
-     "S001": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S002": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S003": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S004": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S005": "Appears to succeed Social Housing System Management: in Shelter, Support & Housing Administration in 2021 (Human services in the 2021 model), moved to the Housing Secretariat in 2022, named AF-Social Housing System Management in 2023 ($651 million gross) and Housing Stability Services from 2024 ($729 million). Social housing subsidies are a human service.",
-     "S006": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S007": "New in 2024. Support for tenants, a human service, like Housing Stability Services. The Housing Secretariat's other services follow its 2021 placement (Corporate management).",
-     "S010": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S019": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S020": "Hosting the 2026 World Cup: a time-limited office, placed like the 2021 model's special initiative offices (Corporate management). Hard case: toronto.ca lists it under Explore & Enjoy, which would suggest Public commons.",
-     "S023": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S025": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S034": "In Policy, Planning, Finance and Administration until 2024 (Planning and development in the 2021 model), moved to its own program in 2025 (program-scope-changes.csv). Development review, like City Planning's Development Review, Decision & Implementation.",
-     "S035": "Arts programs and grants open to the public, like TO Live and the 2021 model's public destinations (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S038": "The City's museums and historic sites, like Heritage Toronto and the 2021 model's conservation and heritage group (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S040": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S074": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S076": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S077": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S083": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S087": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S096": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S106": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S114": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S118": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S120": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S137": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S138": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S142": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S146": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S147": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S148": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S154": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S160": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S161": "Not in the 2021 model under this name; follows its program's 2021 placement."
+     "P02": "Most of the program's work in 2026, its latest year, is in this group. It brings along the services that were placed in Corporate management: Housing Development and Improvement, Housing Development and Revitalization, Housing System Policy & Strategy, Finance and Business Strategic Support. To 2021 those are the whole program, so in those years it's placed by what it became in 2022, when it took on Homeless and Housing First Solutions and Social Housing System Management.",
+     "P17": "Most of the program's work in 2026, its latest year, is in this group. It brings along Business Services and Entertainment Industries Services, which were placed in Planning and development. The 2021 model placed the whole program there.",
+     "P19": "Most of the program's work in 2026, its latest year, is in this group. It brings along Environment & Energy, which was placed in Corporate management, and a Facilities Management row of $0.04 in 2026. To 2025, Environment & Energy is the whole program, so in those years it's placed by what it became in 2026, when Urban Forestry joined it.",
+     "P22": "Most of the program's work in 2026, its latest year, is in this group. It brings along Ferry Management, new in the program in 2026, which was placed in Public commons.",
+     "P40": "Most of the program's work in 2026, its latest year, is in this group. It brings along Emergency Management, in the program in 2019 only, which was placed in Corporate management.",
+     "P43": "Most of the program's work in 2026, its latest year, is in this group. It brings along the Toronto Office of Partnerships, in the program in 2019 only, which was placed in Corporate management."
     },
     "2025": {
-     "S001": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S002": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S003": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S004": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S005": "Appears to succeed Social Housing System Management: in Shelter, Support & Housing Administration in 2021 (Human services in the 2021 model), moved to the Housing Secretariat in 2022, named AF-Social Housing System Management in 2023 ($651 million gross) and Housing Stability Services from 2024 ($729 million). Social housing subsidies are a human service.",
-     "S006": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S007": "New in 2024. Support for tenants, a human service, like Housing Stability Services. The Housing Secretariat's other services follow its 2021 placement (Corporate management).",
-     "S010": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S019": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S020": "Hosting the 2026 World Cup: a time-limited office, placed like the 2021 model's special initiative offices (Corporate management). Hard case: toronto.ca lists it under Explore & Enjoy, which would suggest Public commons.",
-     "S023": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S025": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S034": "In Policy, Planning, Finance and Administration until 2024 (Planning and development in the 2021 model), moved to its own program in 2025 (program-scope-changes.csv). Development review, like City Planning's Development Review, Decision & Implementation.",
-     "S035": "Arts programs and grants open to the public, like TO Live and the 2021 model's public destinations (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S038": "The City's museums and historic sites, like Heritage Toronto and the 2021 model's conservation and heritage group (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S040": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S049": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S074": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S076": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S077": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S080": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S083": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S087": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S091": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S096": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S103": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S106": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S114": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S116": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S118": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S120": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S137": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S138": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S142": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S146": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S147": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S148": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S154": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S160": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S161": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S174": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S168": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping.",
-     "S192": "A placeholder with $0 only in the City's detailed budget for this year. It has no place in this grouping."
+     "P02": "Most of the program's work in 2026, its latest year, is in this group. It brings along the services that were placed in Corporate management: Housing Development and Improvement, Housing Development and Revitalization, Housing System Policy & Strategy, Finance and Business Strategic Support. To 2021 those are the whole program, so in those years it's placed by what it became in 2022, when it took on Homeless and Housing First Solutions and Social Housing System Management.",
+     "P16": "Not in the 2021 model: new in 2025. Its one service was in Policy, Planning, Finance and Administration until 2024 (Planning and development in the 2021 model). Development review, like City Planning's Development Review, Decision & Implementation.",
+     "P17": "Most of the program's work in 2026, its latest year, is in this group. It brings along Business Services and Entertainment Industries Services, which were placed in Planning and development. The 2021 model placed the whole program there.",
+     "P19": "Most of the program's work in 2026, its latest year, is in this group. It brings along Environment & Energy, which was placed in Corporate management, and a Facilities Management row of $0.04 in 2026. To 2025, Environment & Energy is the whole program, so in those years it's placed by what it became in 2026, when Urban Forestry joined it.",
+     "P22": "Most of the program's work in 2026, its latest year, is in this group. It brings along Ferry Management, new in the program in 2026, which was placed in Public commons.",
+     "P40": "Most of the program's work in 2026, its latest year, is in this group. It brings along Emergency Management, in the program in 2019 only, which was placed in Corporate management.",
+     "P43": "Most of the program's work in 2026, its latest year, is in this group. It brings along the Toronto Office of Partnerships, in the program in 2019 only, which was placed in Corporate management."
     },
     "2026": {
-     "S001": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S002": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S003": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S004": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S005": "Appears to succeed Social Housing System Management: in Shelter, Support & Housing Administration in 2021 (Human services in the 2021 model), moved to the Housing Secretariat in 2022, named AF-Social Housing System Management in 2023 ($651 million gross) and Housing Stability Services from 2024 ($729 million). Social housing subsidies are a human service.",
-     "S006": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S007": "New in 2024. Support for tenants, a human service, like Housing Stability Services. The Housing Secretariat's other services follow its 2021 placement (Corporate management).",
-     "S010": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S019": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S020": "Hosting the 2026 World Cup: a time-limited office, placed like the 2021 model's special initiative offices (Corporate management). Hard case: toronto.ca lists it under Explore & Enjoy, which would suggest Public commons.",
-     "S021": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S022": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S023": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S024": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S025": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S034": "In Policy, Planning, Finance and Administration until 2024 (Planning and development in the 2021 model), moved to its own program in 2025 (program-scope-changes.csv). Development review, like City Planning's Development Review, Decision & Implementation.",
-     "S035": "Arts programs and grants open to the public, like TO Live and the 2021 model's public destinations (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S038": "The City's museums and historic sites, like Heritage Toronto and the 2021 model's conservation and heritage group (Public commons). The 2021 model placed the whole of Economic Development & Culture in Planning and development; this moves its two cultural services out.",
-     "S040": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S049": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S053": "New in 2026 in Fleet Services. In 2021 the island ferries were part of Parks, Forestry & Recreation's Parks service (99 rows), which the 2021 model placed in Public commons.",
-     "S058": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S059": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S060": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S074": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S076": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S077": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S080": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S083": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S087": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S091": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S096": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S103": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S106": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S114": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S116": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S118": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S120": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S137": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S138": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S142": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S145": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S146": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S147": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S148": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S149": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S151": "The program's share of the 2026 World Cup (near zero); follows its program's 2021 placement.",
-     "S154": "A balancing line's label, added by a journal entry; follows its program's 2021 placement.",
-     "S160": "Not in the 2021 model under this name; follows its program's 2021 placement.",
-     "S161": "Not in the 2021 model under this name; follows its program's 2021 placement."
+     "P02": "Most of the program's work in 2026, its latest year, is in this group. It brings along the services that were placed in Corporate management: Housing Development and Improvement, Housing Development and Revitalization, Housing System Policy & Strategy, Finance and Business Strategic Support. To 2021 those are the whole program, so in those years it's placed by what it became in 2022, when it took on Homeless and Housing First Solutions and Social Housing System Management.",
+     "P16": "Not in the 2021 model: new in 2025. Its one service was in Policy, Planning, Finance and Administration until 2024 (Planning and development in the 2021 model). Development review, like City Planning's Development Review, Decision & Implementation.",
+     "P17": "Most of the program's work in 2026, its latest year, is in this group. It brings along Business Services and Entertainment Industries Services, which were placed in Planning and development. The 2021 model placed the whole program there.",
+     "P19": "Most of the program's work in 2026, its latest year, is in this group. It brings along Environment & Energy, which was placed in Corporate management, and a Facilities Management row of $0.04 in 2026. To 2025, Environment & Energy is the whole program, so in those years it's placed by what it became in 2026, when Urban Forestry joined it.",
+     "P22": "Most of the program's work in 2026, its latest year, is in this group. It brings along Ferry Management, new in the program in 2026, which was placed in Public commons.",
+     "P40": "Most of the program's work in 2026, its latest year, is in this group. It brings along Emergency Management, in the program in 2019 only, which was placed in Corporate management.",
+     "P43": "Most of the program's work in 2026, its latest year, is in this group. It brings along the Toronto Office of Partnerships, in the program in 2019 only, which was placed in Corporate management."
     }
    },
    "ours": {
     "2019": {
-     "S001": true,
-     "S002": true,
-     "S003": true,
-     "S004": true,
-     "S005": true,
-     "S006": true,
-     "S019": true,
-     "S023": true,
-     "S025": true,
-     "S035": true,
-     "S038": true,
-     "S040": true,
-     "S076": true,
-     "S077": true,
-     "S083": true,
-     "S096": true,
-     "S120": true,
-     "S138": true,
-     "S146": true,
-     "S147": true,
-     "S148": true,
-     "S154": true,
-     "S170": true,
-     "S197": true,
-     "S198": true,
-     "S199": true
+     "P02": true,
+     "P13": true,
+     "P17": true,
+     "P22": true,
+     "P40": true,
+     "P43": true
     },
     "2020": {
-     "S001": true,
-     "S002": true,
-     "S003": true,
-     "S004": true,
-     "S005": true,
-     "S006": true,
-     "S019": true,
-     "S023": true,
-     "S025": true,
-     "S035": true,
-     "S038": true,
-     "S040": true,
-     "S076": true,
-     "S077": true,
-     "S083": true,
-     "S096": true,
-     "S118": true,
-     "S120": true,
-     "S138": true,
-     "S146": true,
-     "S147": true,
-     "S148": true,
-     "S154": true,
-     "S160": true,
-     "S161": true,
-     "S197": true,
-     "S198": true,
-     "S199": true
+     "P02": true,
+     "P17": true,
+     "P19": true,
+     "P22": true,
+     "P40": true,
+     "P43": true
     },
     "2021": {
-     "S001": true,
-     "S002": true,
-     "S003": true,
-     "S004": true,
-     "S005": true,
-     "S006": true,
-     "S019": true,
-     "S023": true,
-     "S025": true,
-     "S035": true,
-     "S038": true,
-     "S040": true,
-     "S076": true,
-     "S077": true,
-     "S083": true,
-     "S087": true,
-     "S096": true,
-     "S118": true,
-     "S120": true,
-     "S138": true,
-     "S146": true,
-     "S147": true,
-     "S148": true,
-     "S154": true,
-     "S160": true,
-     "S161": true
+     "P02": true,
+     "P17": true,
+     "P19": true,
+     "P22": true,
+     "P40": true,
+     "P43": true
     },
     "2022": {
-     "S001": true,
-     "S002": true,
-     "S003": true,
-     "S004": true,
-     "S005": true,
-     "S006": true,
-     "S019": true,
-     "S023": true,
-     "S025": true,
-     "S035": true,
-     "S038": true,
-     "S040": true,
-     "S076": true,
-     "S077": true,
-     "S083": true,
-     "S087": true,
-     "S096": true,
-     "S118": true,
-     "S120": true,
-     "S138": true,
-     "S146": true,
-     "S147": true,
-     "S148": true,
-     "S154": true,
-     "S160": true,
-     "S161": true
+     "P02": true,
+     "P17": true,
+     "P19": true,
+     "P22": true,
+     "P40": true,
+     "P43": true
     },
     "2023": {
-     "S001": true,
-     "S002": true,
-     "S003": true,
-     "S004": true,
-     "S005": true,
-     "S006": true,
-     "S010": true,
-     "S019": true,
-     "S023": true,
-     "S025": true,
-     "S035": true,
-     "S038": true,
-     "S040": true,
-     "S076": true,
-     "S077": true,
-     "S083": true,
-     "S087": true,
-     "S096": true,
-     "S118": true,
-     "S120": true,
-     "S138": true,
-     "S146": true,
-     "S147": true,
-     "S148": true,
-     "S154": true,
-     "S160": true,
-     "S161": true
+     "P02": true,
+     "P17": true,
+     "P19": true,
+     "P22": true,
+     "P40": true,
+     "P43": true
     },
     "2024": {
-     "S001": true,
-     "S002": true,
-     "S003": true,
-     "S004": true,
-     "S005": true,
-     "S006": true,
-     "S007": true,
-     "S010": true,
-     "S019": true,
-     "S020": true,
-     "S023": true,
-     "S025": true,
-     "S034": true,
-     "S035": true,
-     "S038": true,
-     "S040": true,
-     "S074": true,
-     "S076": true,
-     "S077": true,
-     "S083": true,
-     "S087": true,
-     "S096": true,
-     "S106": true,
-     "S114": true,
-     "S118": true,
-     "S120": true,
-     "S137": true,
-     "S138": true,
-     "S142": true,
-     "S146": true,
-     "S147": true,
-     "S148": true,
-     "S154": true,
-     "S160": true,
-     "S161": true
+     "P02": true,
+     "P17": true,
+     "P19": true,
+     "P22": true,
+     "P40": true,
+     "P43": true
     },
     "2025": {
-     "S001": true,
-     "S002": true,
-     "S003": true,
-     "S004": true,
-     "S005": true,
-     "S006": true,
-     "S007": true,
-     "S010": true,
-     "S019": true,
-     "S020": true,
-     "S023": true,
-     "S025": true,
-     "S034": true,
-     "S035": true,
-     "S038": true,
-     "S040": true,
-     "S049": true,
-     "S074": true,
-     "S076": true,
-     "S077": true,
-     "S080": true,
-     "S083": true,
-     "S087": true,
-     "S091": true,
-     "S096": true,
-     "S103": true,
-     "S106": true,
-     "S114": true,
-     "S116": true,
-     "S118": true,
-     "S120": true,
-     "S137": true,
-     "S138": true,
-     "S142": true,
-     "S146": true,
-     "S147": true,
-     "S148": true,
-     "S154": true,
-     "S160": true,
-     "S161": true
+     "P02": true,
+     "P16": true,
+     "P17": true,
+     "P19": true,
+     "P22": true,
+     "P40": true,
+     "P43": true
     },
     "2026": {
-     "S001": true,
-     "S002": true,
-     "S003": true,
-     "S004": true,
-     "S005": true,
-     "S006": true,
-     "S007": true,
-     "S010": true,
-     "S019": true,
-     "S020": true,
-     "S021": true,
-     "S022": true,
-     "S023": true,
-     "S024": true,
-     "S025": true,
-     "S034": true,
-     "S035": true,
-     "S038": true,
-     "S040": true,
-     "S049": true,
-     "S053": true,
-     "S058": true,
-     "S059": true,
-     "S060": true,
-     "S074": true,
-     "S076": true,
-     "S077": true,
-     "S080": true,
-     "S083": true,
-     "S087": true,
-     "S091": true,
-     "S096": true,
-     "S103": true,
-     "S106": true,
-     "S114": true,
-     "S116": true,
-     "S118": true,
-     "S120": true,
-     "S137": true,
-     "S138": true,
-     "S142": true,
-     "S145": true,
-     "S146": true,
-     "S147": true,
-     "S148": true,
-     "S149": true,
-     "S151": true,
-     "S154": true,
-     "S160": true,
-     "S161": true
+     "P02": true,
+     "P16": true,
+     "P17": true,
+     "P19": true,
+     "P22": true,
+     "P40": true,
+     "P43": true
     }
    },
-   "not_placed": {
-    "2022": [
-     "S169",
-     "S180",
-     "S181",
-     "S182",
-     "S183",
-     "S186",
-     "S184"
-    ],
-    "2023": [
-     "S181",
-     "S182",
-     "S183",
-     "S187",
-     "S190",
-     "S179",
-     "S191"
-    ],
-    "2025": [
-     "S174",
-     "S168",
-     "S192"
-    ]
-   }
+   "not_placed": {}
   },
   {
    "id": "functions.city",
@@ -8898,8 +5214,8 @@
    "notes": [
     {
      "id": "two-groupings",
-     "text": "Two ways of grouping the City's services, chosen under Grouping. Budgetpedia groupings: the domains and groups of the 2021 Budgetpedia model. City service groupings: the sections and categories of the main menu of toronto.ca, as read on December 22, 2026, used for every year. Each service is placed by its code, the same way in every year. A service of an earlier year sits with the service that took its place, or in a place of our own. The four corporate accounts, which hold the City's own revenues and costs, such as property tax and debt charges, are a section of their own, not services. An asterisk marks a placement of our own, and its note gives the reason.",
-     "source": "mappings/lens-groupings.csv; mappings/service-functions.budgetpedia.csv; mappings/service-functions.city.csv; https://www.toronto.ca/globalnav/header/ (read 2026-12-22)",
+     "text": "Two ways of grouping the City's services, chosen under Grouping. Budgetpedia groupings: the domains and groups of the 2021 Budgetpedia model. City service groupings: the sections and categories of the main menu of toronto.ca, as read on December 22, 2026, used for every year. In the Budgetpedia groupings, each program is whole, in the group where most of its work is in its latest year, and in that same group every year. In the City service groupings, each service is placed on its own, so one program's services can be in different groups. When a service moves to another program, its budget can change group in the Budgetpedia groupings: Environment & Energy, Emergency Management and the partnerships office did in 2020, and most of the ferry budget did in 2026. A service of an earlier year sits with the service that took its place, or in a place of our own. The four corporate accounts, which hold the City's own revenues and costs, such as property tax and debt charges, are a section of their own, not services. An asterisk marks a placement of our own, and its note gives the reason.",
+     "source": "mappings/lens-groupings.csv; mappings/program-functions.budgetpedia.csv; mappings/service-functions.city.csv; https://www.toronto.ca/globalnav/header/ (read 2026-12-22); sessions/cbrief-058-breadcrumb-and-staffing-list.md (part 4)",
      "lens": true,
      "codes": []
     }

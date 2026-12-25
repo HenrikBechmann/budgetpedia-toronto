@@ -95,7 +95,7 @@ Each answer is for 2026, so you can check your method against it.
 
 - **Two different services can have the same name.** The table's 199 services share 187 names, so a service's name alone isn't enough. Use `service_code`.
 - **Activities and commitment items have no codes.** Their names may change from year to year, so a name that disappears isn't always a cost that ended. One activity, `Financial and employment benefits administration`, ends in a hidden non-breaking space in 847 rows from 2019 to 2023, as in the City's files. From 2024 on it doesn't, so clean the ends of names before you match them.
-- **The same code doesn't prove the same scope.** A program can keep its name and take on new work, or give some up. The 26 notes in `2019-2026.notes-on-years.csv` say where we know that a change affects a comparison. They mention few of the services that moved between programs, which are in a list of their own.
+- **The same code doesn't prove the same scope.** A program can keep its name and take on new work, or give some up. The 27 notes in `2019-2026.notes-on-years.csv` say where we know that a change affects a comparison. They mention few of the services that moved between programs, which are in a list of their own.
 
 **Services move between programs.** When one does, the totals of both programs jump. Housing Secretariat's expenses went from $42.4 million in 2021 to $644.2 million in 2022, mostly because it took over Social Housing System Management, with $556.4 million of expenses in 2022, from Toronto Shelter and Support Services.
 

@@ -47,7 +47,9 @@ Checks. It stops and writes nothing if, in any year:
   in that year, its own or its successor's
 - a program changes between needing taxes, paying its own way and the corporate
   accounts.
-It lists the rows of the three mapping files that Henrik hasn't approved yet.
+It also stops if a note has no text, or has limits that aren't years on either
+side of its break. A period can't have limits.
+It counts the rows of the three mapping files where something is still proposed.
 
 Run it alone, or on a copy of the mappings: --mappings DIR --out DIR.
 """
@@ -147,6 +149,8 @@ def successors(codes):
             stop(f"support-successors.csv line {i}: {a!r} to {b!r}")
         if not r["status"].startswith(STATUSES):
             stop(f"support-successors.csv line {i}: status is {r['status']!r}")
+        if empty := [c for c in ("note", "reason", "source") if not r[c].strip()]:
+            stop(f"support-successors.csv line {i}: {' and '.join(empty)} missing")
         out[a] = {"to": b, "note": r["note"]}
     return out
 
@@ -165,7 +169,15 @@ def dated_notes():
             stop(f"{where}: a break names the two years on either side of it, not {r['years']!r}")
         if not r["text"].strip() or not r["source"].strip() or not r["status"].startswith(STATUSES):
             stop(f"{where}: the text, the source or the status is missing")
-        limits = {k: int(r[k]) for k in ("earlier_up_to", "later_from") if r[k]}
+        limits = {k: r[k] for k in ("earlier_up_to", "later_from") if r[k]}
+        if limits and r["kind"] == "period":
+            stop(f"{where}: only a break can have {' or '.join(limits)}")
+        # Outside these years a limit would hide the note for good, or show it for two years on the same side of the break
+        may_be = {"earlier_up_to": (YEARS[0], years[0]), "later_from": (years[-1], YEARS[-1])}
+        for k, v in limits.items():
+            if not v.isdigit() or not may_be[k][0] <= int(v) <= may_be[k][1]:
+                stop(f"{where}: {k} is {v!r}, not a year from {may_be[k][0]} to {may_be[k][1]}")
+            limits[k] = int(v)
         out.append({"id": r["note_id"], "kind": r["kind"], "years": [years[0], years[-1]], **limits, "text": r["text"], "source": r["source"]})
     return out
 
@@ -276,7 +288,8 @@ def build(mappings=None):
     data = {"groupings_as_of": E.groupings_as_of(FILES), "produced_on": produced, "years": list(YEARS), "programs": programs, "successors": follow,
             "parts": [{**p, "amounts": {y: float(amounts[p["id"], y]) for y in YEARS}} for p in parts],
             "property_tax": {y: float(tax[y]) for y in YEARS}, "special_levies": {y: float(amounts[LEVIES, y]) for y in YEARS}, "notes": notes}
-    waiting = {f: n for f in FILES[:3] if (n := sum(not E.approved(r) for r in E.mread(f)))}
+    # A row can be approved in part, such as its rule but not its reason: it waits while its status says "proposed"
+    waiting = {f: n for f in FILES[:3] if (n := sum(not E.approved(r) or "proposed" in r["status"] for r in E.mread(f)))}
     lines += [f"  {len(programs)} programs, {len(parts)} parts and {len(notes)} dated notes",
               "  waiting for Henrik: " + (", ".join(f"{n} rows of {f}" for f, n in waiting.items()) or "nothing")]
     return data, lines

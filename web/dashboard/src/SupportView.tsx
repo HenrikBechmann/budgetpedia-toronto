@@ -67,9 +67,12 @@ function Loaded({ c, f, onAbout }: { c: Common; f: SupportFile; onAbout: () => v
   const notes = supportNotes(f, s)
   const years = yearsOf(s), one = s.compare === null
   const groupings = groupingsWords(f.groupings_as_of)
+  // "revision 3", or "revision 3 (2025) and revision 4 (2026)", as in the citation of a trend
+  const revision = years.map(y => `revision ${c.revision[String(y)]}`)
+  const revisions = new Set(revision).size === 1 ? revision[0] : revision.map((r, i) => `${r} (${years[i]})`).join(' and ')
   const citation: Citation = {
     text: `Budgetpedia Toronto, Henrik Bechmann, pro forma normalized statement${one ? '' : 's'} of the City of Toronto's ${yearWords(s)} approved operating budget${one ? '' : 's'}, `
-      + `revision${one ? '' : 's'} ${years.map(y => c.revision[String(y)]).join(' and ')}. ${TITLE}, ${scaleWords(c, scaleOf(s.dollars))}. Statement base: ${c.statement_base}. ${groupings}. ${VERSION_WORDS}.`,
+      + `${revisions}. ${TITLE}, ${scaleWords(c, scaleOf(s.dollars))}. Statement base: ${c.statement_base}. ${groupings}. ${VERSION_WORDS}.`,
     url: location.origin + location.pathname + supportToQuery(s), after: retrieved(), revision: true,
   }
   const allIds = rows.flatMap(r => r.id ?? [])

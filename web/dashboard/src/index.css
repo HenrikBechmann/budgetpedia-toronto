@@ -25,7 +25,8 @@ h3 { font-size: .95rem; margin: 1.25rem 0 .25rem; }
 
 /* Phones get a fixed desktop size, about 1,000 × 700 px, and scroll around it and zoom (index.html). */
 html.fixed { --screen-h: 700px; }
-.app { min-width: 1000px; min-height: var(--screen-h); display: flex; flex-direction: column; }
+/* On a computer, 950px is the narrowest at which the settings keep to two rows and Compare's tables show every column (cbrief-058). */
+.app { min-width: 950px; min-height: var(--screen-h); display: flex; flex-direction: column; }
 
 header.top { background: var(--band); color: #fff; display: flex; align-items: flex-end; gap: 2rem; padding: .6rem 1.25rem 0; }
 header.top .brand { white-space: nowrap; font-weight: 650; font-size: 1.15rem; padding-bottom: .55rem; }

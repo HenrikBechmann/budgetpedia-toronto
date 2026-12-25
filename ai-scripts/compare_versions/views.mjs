@@ -1,5 +1,5 @@
 // Lists the selections in each lens, to four levels, from a source tree's own code and data. Writes views.json in the current folder.
-//   node views.mjs TREE     (TREE holds web/dashboard/. It takes more than two minutes: run it in the background.)
+//   node views.mjs TREE     (TREE is the full path of a folder that holds web/dashboard/. It takes more than two minutes: run it in the background.)
 import { register } from 'node:module'
 import { readFileSync, writeFileSync } from 'node:fs'
 register('data:text/javascript,' + encodeURIComponent(`export async function resolve(s,c,n){ if(/^\\.\\.?\\//.test(s)&&!/\\.[a-z]+$/.test(s)) return n(s+'.ts',c); return n(s,c)}`))

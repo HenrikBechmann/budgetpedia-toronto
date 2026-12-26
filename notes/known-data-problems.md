@@ -253,7 +253,8 @@ Found while settling the staffing measures (pbrief-011, approved 2026-12-22). Th
 
 - Some years give a program's total without the split into operating and capital, such as Toronto Police Service from 2021, and from 2020 one count for the whole TTC rather than for its two programs.
 - Some staff tables give a total from before changes made later in the same item, or in 2023 by Council, so the budget book's total differs. For ten programs in 2020 and three in 2021, the approved budget notes give the split after the changes, and we use it (cbrief-051). For the rest we estimate it.
-- Some counts don't fit the pay beside them: City Council and the Mayor's Office appear to count elected officials only, the Housing Secretariat's 2022 count leaves out a service that moved in that year, and the TRCA's 2019 count is for an outside authority.
+- Some counts don't fit the pay beside them: City Council and the Mayor's Office appear to count elected officials only, and the TRCA's 2019 count is for an outside authority.
+- In 2022 the counts for the Housing Secretariat (50 operating) and for Shelter, Support and Housing Administration (1,090) are from before services moved between them, and the detailed budget's pay is from after most of the move. Neither count fits its own program's pay, so the two share one average (`measured together`, pbrief-020 and cbrief-061).
 - Non-Program Expenditures counts the staff of parking tag operations, but its pay also holds accounts for the whole City that the detailed budget doesn't separate.
 
 Each estimate, its method and its source, and the reason for each program-year with no measure, are in pbrief-011's Report and in `output/staffing.csv` (columns `count_method`, `count_note` and `measure_note`), which cbrief-042 writes.

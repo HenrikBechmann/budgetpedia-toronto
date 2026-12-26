@@ -63,7 +63,26 @@ Add the rule under pbrief-020's question C to step 5 of `prepare-staff-positions
 The planner adds small findings here, each with Henrik's words.
 
 1. "can you put 'Break down' and the lens buttons on separate lines to mirror the 'Select' side?" (2026-12-26). The label is now above its buttons, level with Select, in One panel, Compare and Trend.
-2. "Can you make the lens selected buttons a different colour from the Settings buttons?" (2026-12-26). The chosen lens in Select and in Break down is now dark green (`#1f6f5c`; white text on it has a contrast of 6 to 1). The settings stay blue. Yellow and blue already mark panels A and B in Compare, so neither was used.
+2. "Can you make the lens selected buttons a different colour from the Settings buttons?" (2026-12-26). The chosen lens in Select and in Break down was first dark green (`#1f6f5c`). Then, with a screenshot: "so here the by program and by inputs colors should be different from the Settings area buttons". The green was as dark as the blue and looked much like it, so it's now burnt orange (`#a8480a`; white text on it has a contrast of 5.8 to 1). The settings stay blue. Yellow and blue already mark panels A and B in Compare, so neither was used.
+3. "Can you title the settings buttons area with 'Settings'?" (2026-12-26). The title is on a line of its own above the settings, as Select and Break down are above their buttons. On a phone, the Settings panel already has it.
+4. "Next the settings and lens buttons should only ever be changed by the user. The system can disable certain button selections. This to minimize inference required of the user" (2026-12-26). This replaces two earlier choices: that amounts show where staffing isn't available (cbrief-045), and that By inputs gives way to By program under Staffing (cbrief-058, part 5). It also replaces part of this brief: the Break down row is greyed out, not left out, where staffing has no figure. What changed:
+   - **Figures:** Staffing stays on when a selection has none. One panel and Trend then give the reason in place of the figures. Compare still shows its amounts panels, with the reason above them.
+   - **Break down:** By inputs stays on under Staffing. The three figures show, and a sentence takes the place of the list.
+   - **Select:** choosing the lens that Break down already has no longer changes Break down.
+   - **Show:** Chart stays on, greyed out, where there is no chart.
+   - **Trend:** By inputs stays on, greyed out, where it has no effect. The Years setting stays as it was when the lens changes.
+   - **Grouping:** coming back to a lens finds the grouping last chosen, on each side, until the page is reloaded.
+5. **The Measure setting**, as part of the same rule: "yes, approve the new words and both Measure changes" (2026-12-26). What changed:
+   - **All the money:** where a selection can't have *Where all the money comes from* or *Where all the money goes*, the page gives the reason and no figures. Before, it showed Revenues or Expenses instead. In Compare, each panel decides for itself. If one side can't have the measure, the measurements leave out the amounts, and show staffing if both sides have it.
+   - **Compare with Staffing on:** the panels show the measure chosen, all the money included. Before, they showed Revenues or Expenses without saying so.
+   - **Selection sets the measure:** with a type selected under By inputs, or in any trend under By inputs, Measure is greyed out and says "Set by your selection". The reader's own choice comes back afterwards. In Compare, this needs a type selected in both A and B.
+   - **Whole City:** with nothing selected, all the money now shows under every lens. Before, By inputs and the City service groupings refused it, although the selection was the whole City. This was the planner's addition, and Henrik approved it: "yes, approve the new wording and the whole City change" (2026-12-26).
+
+   "The new words" are those of item 4: "To see amounts instead, choose “Amounts” in Settings."; the sentence in place of the list under By inputs; "There are no staffing figures here to break down."; and the About bullet "Only you change the settings and the lenses." Henrik also approved "Set by your selection".
+
+   Approved with the whole City change: "To see other amounts, choose another measure in Settings.", and the new end of the About bullet *Why they stop at whole programs*.
+
+Henrik approved the two sentences written during the build (2026-12-26): the notice for an old link followed partway, and the guide's sentence on `staffing`.
 
 ### 7. Rebuild
 

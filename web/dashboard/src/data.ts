@@ -63,7 +63,7 @@ export interface StatementLine { section: string; item: string; group: string; a
 export interface TrendNote {
   id: string; kind: 'break' | 'period'; years: number[]; lines: string[]; below: string[]
   codes: string[]     // the program, service, category and sub-category codes it is shown on (cbrief-040)
-  measures?: string[] // the only measures it shows under, as the address names them ("from"); none: every measure (cbrief-055)
+  measures?: string[] // the only measures it shows under, as the address names them ("from"), or "staffing" for the staffing figures alone; none: every measure (cbrief-055, cbrief-061)
   text: string; source: string
 }
 

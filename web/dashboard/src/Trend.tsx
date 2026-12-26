@@ -9,7 +9,7 @@ import type { View } from 'vega'
 import type { Citation, Lens, Measure, Scale, Series } from './model'
 import type { Flow } from './allmoney'
 import { flowNotes, flowTrend, noteFor, PART_FROM, PARTS } from './allmoney'
-import { BarsSeg, Columns, flowLine, Legend, WORKED_OUT } from './Money'
+import { BarsSeg, Columns, FlowGap, flowLine, Legend, WORKED_OUT } from './Money'
 import {
   FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, NET_NOTE, NO_SERVICES, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, filterOverlapNote, inputsTrend, isTypeLens, listWords,
   money, noteHolds, pathName, pct, retrieved, rowTrendSeries, scaleWords, select, tickRow, trendSeries, unitFor, yearsWords,
@@ -22,9 +22,10 @@ import type { MoveView } from './moves'
 import { MOVE_ID, moveNotes, MOVES_OPEN, movesOf, movesSummary, unitsShown } from './moves'
 import { VERSION_WORDS } from './version'
 import { Seg } from './Seg'
+import { StaffGap } from './Staff'
 import type { StaffChoice, StaffFigures, StaffLine, StaffMeasure, StaffTrend } from './staffing'
 import {
-  METHOD_WORDS, partPrograms, positions, positionsText, reasonsByYears, scaledPositions, STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_MEASURES, STAFF_NAMES, STAFF_TERMS, STAFF_TREND_GAPS, staffIndex, staffName, staffText, staffTrend, staffValues,
+  METHOD_WORDS, partPrograms, positions, positionsText, reasonsByYears, scaledPositions, STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_MEASURES, STAFF_NAMES, STAFF_TERMS, STAFF_TREND_GAPS, staffIndex, staffNoteFor, staffName, staffText, staffTrend, staffValues,
 } from './staffing'
 
 interface Props {
@@ -43,10 +44,12 @@ interface Props {
   fileName: string       // without the extension
   onCite: (c: Citation) => void
   staff: StaffChoice | null            // the staffing measure charted, or all three; null for amounts (cbrief-045)
+  staffGap: string                     // staffing is chosen, and the selection has none in any year: why
   onStaff: (m: StaffChoice) => void
   byInputs: boolean                    // amounts: one line for each statement line, not for each part of the selection
   onByInputs: (v: boolean) => void
-  flow: Flow | null                    // one of the two measures of all the money, where the selection has it (cbrief-055)
+  flow: Flow | null                    // one of the two measures of all the money (cbrief-055)
+  flowGap: string                      // it is chosen, and the selection can't have it: why
   percent: boolean                     // its columns as percents of each year's total
   onPercent: (v: boolean) => void
 }
@@ -240,17 +243,18 @@ const span = (c: Common) => `${c.years[0]} to ${c.years[c.years.length - 1]}`
  * City, or all three measures as an index. The settings bar holds the choice (cbrief-045).
  */
 export function Trend(p: Props) {
-  const { c, year, lens, path, filter, staff, onStaff, onByInputs } = p
+  const { c, year, lens, path, filter, staff, staffGap, onStaff, byInputs, onByInputs } = p
   const ds = useYears(c, filter, staff !== null)
   if (!staff) return p.flow ? <FlowTrend {...p} flow={p.flow} /> : <AmountsTrend {...p} />
-  const t = ds && ds !== 'failed' ? staffTrend(c, ds, year, lens, path) : null
+  const t = ds && ds !== 'failed' && !staffGap ? staffTrend(c, ds, year, lens, path) : null
   return (
     <>
-      <BreakDown parts={staff !== 'all' && t?.levelName ? `By ${t.levelName}` : 'As a whole'} byInputs={false} onByInputs={onByInputs}
+      <BreakDown parts={staff !== 'all' && t?.levelName ? `By ${t.levelName}` : 'As a whole'} byInputs={byInputs} onByInputs={onByInputs}
         off="Staffing isn't given by inputs">
         <Seg label="Staffing" value={staff} onChange={onStaff} options={[...STAFF_MEASURES.map((m): [StaffChoice, string] => [m, STAFF_NAMES[m]]), ['all', 'All three']]} />
       </BreakDown>
-      {ds === 'failed' ? <p className="loading">Could not load the years.</p>
+      {staffGap ? <StaffGap why={staffGap} />
+        : ds === 'failed' ? <p className="loading">Could not load the years.</p>
         : !t ? <p className="loading">Loading {span(c)}…</p>
         : staff === 'all' ? <StaffIndexView {...p} t={t} /> : <StaffTrendView {...p} m={staff} t={t} />}
     </>
@@ -294,7 +298,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
   const dotOf = (l: StaffLine) => (drawn ? lines.find(x => x.name === l.name)?.color : null)
   const row = (l: StaffLine, label = l.name): YearRow => ({ key: label, name: label, dot: dotOf(l), cells: c.years.map((_y, i) => cell(l, i)) })
   const { extra } = staffNotes(c, lens, t, tags, scale)
-  const moved = trendMoves(c, t.sel, lens, path, t.level, 'staffing', codeNotes(c, lens, path, t.codes))
+  const moved = trendMoves(c, t.sel, lens, path, t.level, 'staffing', staffYearNotes(c, lens, path, t))
   const head = many ? cap(t.levelName) : ''
   const series = (l: StaffLine): Series => ({ name: l.name, values: vals(l) })
   const charted = many && t.rest ? t.charted.map(l => l.name) : null
@@ -376,7 +380,7 @@ function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: 
 /** Those notes as shown below a staffing trend, then the notes on years that can't be compared. children: the view's own. */
 function StaffNotes({ c, t, lens, path, scale, whole, children }: { c: Common; t: StaffTrend; lens: Lens; path: string[]; scale: Scale; whole?: boolean; children?: React.ReactNode }) {
   const { estimated, byMethod, left, how, none, part } = staffNotes(c, lens, t, false, scale, whole)
-  const own = codeNotes(c, lens, path, t.codes)
+  const own = staffYearNotes(c, lens, path, t, whole)
   const moved = trendMoves(c, t.sel, lens, path, whole ? null : t.level, 'staffing', own).all
   const notes = byYear([...own, ...moved])
   // Lenses with an “In the 2026 structure” choice
@@ -449,7 +453,7 @@ function StaffIndexView({ c, lens, path, rootName, scale, chart, groupings, file
   const signed = (v: number) => (v > 0 && pct(v) !== pct(0) ? '+' : '') + pct(v)
   const words = staffNotes(c, lens, t, false, scale, true)
   const tags = figs.some(f => f.tags !== null)
-  const moved = trendMoves(c, t.sel, lens, path, null, 'staffing', codeNotes(c, lens, path, t.codes))
+  const moved = trendMoves(c, t.sel, lens, path, null, 'staffing', staffYearNotes(c, lens, path, t, true))
   const series = (l: (typeof x.lines)[number]): Series => ({ name: staffName(l.m, scale), values: l.real })
   return (
     <section className="panel">
@@ -503,7 +507,7 @@ function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, c
       ticked={ticked} onTick={onTick} foot={foot} byInputs={byInputs} onByInputs={onByInputs} />
   }
   // The selection is already by inputs: the choice shows, greyed out
-  const split = <BreakDown parts="By statement line" byInputs={false} onByInputs={onByInputs} off={BY_INPUTS_ALREADY} />
+  const split = <BreakDown parts="By statement line" byInputs={byInputs} onByInputs={onByInputs} off={BY_INPUTS_ALREADY} />
   if (filter && !ds) return <>{split}<p className="loading">Loading {span(c)}…</p></>
   const series = filter && ds ? rowTrendSeries(ds, path) : trendSeries(c, path).series
   const scaled = series.map(s => ({ name: s.name, values: s.values.map((v, i) => (v === null ? null : v * factor(c, c.years[i], scale))) }))
@@ -551,13 +555,14 @@ const BY_INPUTS_ALREADY = 'The selection is already by inputs'
  * each year with its total above it, and the table of its parts by year. The bars are drawn by the page, not by the
  * charting library, so there is no chart to save; some fills are pale, so the table always shows with them.
  */
-function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fileName, onCite, flow, percent, onPercent, onByInputs }: Props & { flow: Flow }) {
-  const ds = useYears(c, filter, true)
+function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fileName, onCite, flow, flowGap, percent, onPercent, byInputs, onByInputs }: Props & { flow: Flow }) {
+  const ds = useYears(c, filter, !flowGap)
   const split = (
-    <BreakDown parts="By part" byInputs={false} onByInputs={onByInputs} off="This measure has parts of its own">
+    <BreakDown parts="By part" byInputs={byInputs} onByInputs={onByInputs} off="This measure has parts of its own">
       <BarsSeg percent={percent} onChange={onPercent} />
     </BreakDown>
   )
+  if (flowGap) return <>{split}<FlowGap flow={flow} why={flowGap} /></>
   if (ds === 'failed') return <p className="loading">Could not load the years.</p>
   if (!ds) return <>{split}<p className="loading">Loading {span(c)}…</p></>
   const city = !path.length && !filter
@@ -730,13 +735,19 @@ function codeNotes(c: Common, lens: Lens, path: string[], codes: string[], shown
   return byYear(shown.filter(n => !(n.id.endsWith('-codes') && ids.has(n.id.replace(/-codes$/, '')))))
 }
 
+/** The notes on years for a staffing trend: the ones on its codes, and the ones for staffing alone that a line is about. whole: only the selection's own line shows. */
+function staffYearNotes(c: Common, lens: Lens, path: string[], t: StaffTrend, whole = false): TrendNote[] {
+  const lines = [t.total, ...(whole ? [] : t.parts)]
+  return byYear([...codeNotes(c, lens, path, t.codes), ...c.trend_notes.filter(n => staffNoteFor(n, lines.flatMap(l => l.figs)))])
+}
+
 /**
  * The services that moved between programs in the years of a trend: all, for the selection and its lines, and own, the
  * words for the selection itself, which its citation gives too. shown: the other notes on years, which may tell the same.
  */
 function trendMoves(c: Common, rows: { d: YearData; idx: number[] }[], lens: Lens, path: string[], level: Col | null, view: MoveView, shown: TrendNote[]) {
   const inside = (m: Move) => c.years.includes(m.year - 1) && c.years.includes(m.year)
-  const notes = (lv: Col | null) => moveNotes(movesOf(c, unitsShown(rows, lens, path, [], lv), inside), view, shown)
+  const notes = (lv: Col | null) => moveNotes(c, movesOf(c, unitsShown(rows, lens, path, [], lv), inside), view, shown)
   return { all: notes(level), own: notes(null).map(n => n.text) }
 }
 
@@ -805,7 +816,7 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
   const ownName = own.level ? `By ${own.level === 'line' ? 'statement line' : LEVEL_NAMES[own.level] ?? own.level}` : 'As a whole'
   return (
     <>
-    <BreakDown parts={ownName} byInputs={inputs} onByInputs={onByInputs} off={isTypeLens(lens) ? BY_INPUTS_ALREADY : undefined} />
+    <BreakDown parts={ownName} byInputs={byInputs} onByInputs={onByInputs} off={isTypeLens(lens) ? BY_INPUTS_ALREADY : undefined} />
     <section className="panel">
       {!charted && <div className="ptitle"><h2>{title}</h2><p className="sub">{sub}{dash && ` ${dash}`}</p></div>}
       {deepest && <p className="reason">{NO_SERVICES}</p>}

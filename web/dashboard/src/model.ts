@@ -242,7 +242,7 @@ export const isProgram = (col: Col) => col === 'program' || col.startsWith('prog
 const atOrAboveProgram = (col: Col) => Object.values(LEVELS).some(ls => { const i = ls.indexOf(col); return i >= 0 && i <= ls.findIndex(isProgram) })
 
 /** At a program under the Budgetpedia groupings of By functions, which hold whole programs. */
-export const NO_SERVICES = "Services aren't shown in these groupings. Break it down By program to see them."
+export const NO_SERVICES = "Services aren't shown in these groupings. To see them, break it down By program, or choose the City service groupings."
 
 export interface Breakdown {
   level: Col | null          // the column the panel breaks down by, or null if nothing splits

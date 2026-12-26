@@ -11,7 +11,7 @@ import { cents, display, FLOW_NAMES, money, pct } from './model'
 import { FONT, textWidth } from './Chart'
 import type { HeadProps } from './Head'
 import { MoveNotes } from './MoveNotes'
-import { Head } from './Head'
+import { Gap, Head } from './Head'
 import { CiteLine, download } from './Dialogs'
 import type { Unit } from './Panel'
 import { cap, unitWords } from './Panel'
@@ -181,6 +181,11 @@ export function Stack({ segs, total, name, label, tip, dir = 'x', size = 11, cla
 /** Bars in dollars, or each as percents of its own total (the link's bars=percent). */
 export function BarsSeg({ percent, onChange }: { percent: boolean; onChange: (percent: boolean) => void }) {
   return <Seg label="Bars" value={percent ? 'percent' : 'dollars'} onChange={v => onChange(v === 'percent')} options={[['dollars', 'Dollars'], ['percent', 'Percent of each bar']]} />
+}
+
+/** One of the two measures is chosen, and the selection can't have it (cbrief-061). empty: it has nothing in that year, and why says so. */
+export function FlowGap({ flow, why, empty = false, ...panel }: { flow: Flow; why: string; empty?: boolean; head?: HeadProps; tint?: 'a' | 'b'; onActivate?: () => void }) {
+  return <Gap {...panel} title={FLOW_NAMES[flow]} name={empty ? '' : `“${FLOW_NAMES[flow]}”`} why={why} instead={empty ? undefined : 'To see other amounts, choose another measure in Settings.'} />
 }
 
 /** The names of the colours: only the parts that are drawn somewhere. */

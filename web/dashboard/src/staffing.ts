@@ -12,13 +12,19 @@
 // Positions can be shown per 100,000 population, as amounts can (cbrief-045, item 5, replacing cbrief-042's rule). The two
 // dollar figures are averages over the positions, so population never applies to them.
 
-import type { Col, Common, StaffEntry, YearData } from './data'
+import type { Col, Common, StaffEntry, TrendNote, YearData } from './data'
 import { label } from './data'
 import type { Lens, Scale, Step } from './model'
-import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, breakdown, codeName, copiesNext, display, factor, hiddenCode, isProgram, listWords, select, trendSelection, yearsWords } from './model'
+import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, breakdown, codeName, copiesNext, display, factor, hiddenCode, isProgram, isTypeLens, listWords, select, trendSelection, yearsWords } from './model'
 
 /** Non-Program Expenditures: its staff are parking tag operations, counted but with no figures per position. */
 export const TAGS = 'P30'
+
+/** Two programs whose counts and dollars fit only together (output/staffing.csv, count_method): both have the pair's averages. */
+const TOGETHER = 'measured together'
+/** The programs measured together in a year, or none. */
+export const measuredTogether = (c: Common, year: number): string[] =>
+  Object.entries(c.staffing?.by_year[String(year)] ?? {}).filter(([, e]) => e.method === TOGETHER).map(([code]) => code)
 
 /** Why nothing shows for a selection below the program. */
 export const STAFF_WHERE = 'Staffing measures are given for whole programs and groups of programs only.'
@@ -207,6 +213,7 @@ export function staffList(c: Common, d: YearData, lens: Lens, path: string[], dr
   const none = (why: string): StaffList => ({ level: null, levelName: '', rows: [], shared: null, sharedWords: '', others: null, why })
   const { whole, part } = splitPrograms(d, select(d, lens, path, 'all', drill).idx)
   if (whole.length + part.length === 1) return none(STAFF_DEEPEST)
+  if (isTypeLens(by)) return none(`${STAFF_BY_INPUTS}. To see a list here, choose another lens under Break down.`)
   const bd = breakdown(d, lens, path, 'all', by, drill)
   const level = bd.level
   if (!level || !programLevels().has(level)) return none(LENS_INFO[by]?.def.grouping === 'city' ? STAFF_NO_LIST : bd.reason ?? STAFF_DEEPEST)
@@ -259,6 +266,7 @@ export interface StaffFigures {
   ppp: number | null; spp: number | null   // per position, in dollars of the year
   count: number               // programs with a measure
   single: string | null       // the code, where one program has a measure
+  codes: string[]             // the programs with a measure
   estimated: { code: string; name: string; method: string; n: number; note: string }[]
   estimatedN: number
   left: { code: string; name: string; reason: string }[]   // programs with pay but no measure
@@ -275,11 +283,11 @@ const programName = (c: Common, code: string) => codeName(c, 'program_code', cod
 export function staffFor(c: Common, year: number, codes: Iterable<string>): StaffFigures {
   const by = c.staffing?.by_year[String(year)] ?? {}
   const f: StaffFigures = {
-    year, n: null, pay: 0, support: 0, ppp: null, spp: null, count: 0, single: null,
+    year, n: null, pay: 0, support: 0, ppp: null, spp: null, count: 0, single: null, codes: [],
     estimated: [], estimatedN: 0, left: [], parts: [], tags: null, notes: [], none: '',
   }
   let n = 0
-  const measured: string[] = [], reasons: string[] = []
+  const measured = f.codes, reasons: string[] = []
   for (const code of codes) {
     const e = by[code]
     if (!e || hiddenCode(c, 'program_code', code)) continue
@@ -298,6 +306,15 @@ export function staffFor(c: Common, year: number, codes: Iterable<string>): Staf
       f.left.push({ code, name: programName(c, code), reason: staffNote(c, e.note) || e.method })
     } else reasons.push(staffNote(c, e.note))
   }
+  // Two programs measured together, with only one of them here: its own dollars don't fit its count, so the pair's averages
+  // stand in for them. With both here, their dollars add up as they are (cbrief-061)
+  const pair = measuredTogether(c, year), alone = measured.filter(k => pair.includes(k))
+  if (alone.length < pair.length) for (const k of alone) {
+    const e = by[k]
+    f.pay += e.ppp! * e.n! - (e.pay ?? 0)
+    f.support += e.spp! * e.n! - (e.support ?? 0)
+    if (measured.length > 1 && e.mnote >= 0) f.notes.push(staffNote(c, e.mnote))
+  }
   if (f.count) {
     f.n = n
     const one = f.count === 1 ? by[measured[0]] : null
@@ -313,6 +330,16 @@ export function staffFor(c: Common, year: number, codes: Iterable<string>): Staf
   }
   return f
 }
+
+/**
+ * Whether a note on years for staffing alone (measures: staffing) is about some figures: where they have one of its
+ * programs without the others. Figures that hold all of them don't change when a service moves between them.
+ */
+export const staffNoteFor = (n: TrendNote, figs: (StaffFigures | null)[]) =>
+  !!n.measures?.includes('staffing') && figs.some(f => {
+    const has = (n.codes ?? []).filter(k => f?.codes.includes(k)).length
+    return has > 0 && has < n.codes!.length
+  })
 
 /** The file the measures come from, on GitHub. */
 export const staffFileLink = (c: Common) => `https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/${c.staffing.file}`

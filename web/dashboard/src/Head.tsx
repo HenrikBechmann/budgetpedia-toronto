@@ -36,6 +36,32 @@ export interface HeadProps {
   onStep: (n: number) => void
 }
 
+/**
+ * What was chosen has nothing to show for the selection: the reason, and no other figures in its place, so that a reader
+ * never has to work out what the page shows (cbrief-061). head: in One panel and Compare; a trend has only the title.
+ */
+export function Gap({ head, title, name, why, instead, tint, onActivate }: {
+  head?: HeadProps
+  title: string
+  /** What isn't available, as a sentence names it; '' where the reason says it all. */
+  name: string
+  why: string
+  /** How to see something else. */
+  instead?: string
+  tint?: 'a' | 'b'
+  onActivate?: () => void
+}) {
+  return (
+    <section className={'panel' + (head?.active ? ' active' : '') + (tint ? ` tinted tint-${tint}` : '')} onClick={onActivate} aria-label={head?.tag ? `Panel ${head.tag}` : title}>
+      {head ? <Head {...head} heading={title} /> : <div className="ptitle"><h2>{title}</h2></div>}
+      <div className="pbody">
+        <p>{name && `${name} isn't available here. `}{why}</p>
+        {instead && <p className="soft">{instead}</p>}
+      </div>
+    </section>
+  )
+}
+
 /** heading: what is shown, and its figure. children: the lines under it. */
 export function Head({ side, tag, active, year, years, onYear, levels, onLevel, steps, onStep, heading, children }:
   HeadProps & { heading: React.ReactNode; children?: React.ReactNode }) {

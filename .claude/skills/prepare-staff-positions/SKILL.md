@@ -99,6 +99,12 @@ Every `total` and `book only` row needs one code from `mappings/codes.programs.c
 
 **Compare what the count covers, not only the name.** A program can keep its name while a service moves in or out. If a unit isn't in the codes (apart from parking tags, which step 6 covers), or a match depends on a reorganization, stop and ask.
 
+**Check that the count and the dollars cover the same services, in every year.** Council's decision, or the budget note, prints each program's budget by service beside its count. Compare the services and the gross total with the detailed budget's. Allow for the changes that the same decision makes. If they still differ, the count is on another structure:
+- Find the program that has the rest, and test the two together.
+- Next year's note may restate the count. Use a restated count only if the detailed budget's pay is on the restated structure too: compare the note's salaries with the detailed budget's.
+- If only the two together fit, give one average for both, with the approved counts. If nothing fits, give no measure.
+- Some of these tables are pictures, which a text search misses. Look at the page.
+
 ### 6. Settle the counts that don't fit
 
 If the City states the operating count, after all changes, use it. It needs no row in the estimates file. An item that calls all of a program's positions "operating positions" states 0 capital positions.
@@ -112,6 +118,7 @@ Otherwise, take the first method that applies. The cases with no usable count co
 | Positions inside a corporate account whose pay also holds other things (parking tag operations) | `corporate account` | The count is shown on a line of its own, with no figure per position, and stays out of every total |
 | A count with no budget lines that year | `no budget lines` | None |
 | One operating count for the TTC's two programs | `TTC split by pay` | The count, split by each program's share of pay after capital recoveries. Tested on 2019, where the City gives both: 0.9% off. Pay per position is then the same for both, so give it for the pair |
+| The count and the dollars cover different services, and only two programs together fit | `measured together` | Council's counts, with one average for both |
 | The stated split is from before changes in the same decision, or before Council's changes, and no approved note gives it after them | `book total less capital` | The book's total less the item's capital positions, including any among the changes |
 | Only a total, and the program has capital positions in other years | `book total less capital share` | The book's total less the average capital share in the nearest years that state one |
 | Only a total, and the nearest year with a split has no capital positions | `all operating` | The total after changes |

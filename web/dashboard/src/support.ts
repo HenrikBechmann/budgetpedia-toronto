@@ -14,7 +14,7 @@ import { BASE_YEAR, LINK_FORMAT } from './url'
 /** Costs beyond its own revenue (below zero for a surplus), set aside for reserves and capital, drawn from reserves. */
 type Three = [number, number, number]
 
-export interface SupportNote { id: string; kind: 'period' | 'break'; years: [number, number]; earlier_up_to?: number; later_from?: number; text: string; source: string }
+export interface SupportNote { id: string; kind: 'period' | 'break' | 'alone'; years: [number, number]; earlier_up_to?: number; later_from?: number; text: string; source: string }
 export interface SupportPart { id: string; label: string; side: 'in' | 'out'; amounts: Record<string, number> }
 export interface SupportFile {
   groupings_as_of: { date: string; complete: boolean }
@@ -304,6 +304,7 @@ const millions = (v: number) => `$${(v / 1e6).toLocaleString('en-CA', { minimumF
 /** Whether a note about particular years belongs with the years shown (mappings/support-notes.csv says how it is decided). */
 function noteShows(n: SupportNote, s: SupportState): boolean {
   const [first, last] = n.years
+  if (n.kind === 'alone') return s.compare === null && s.year === first
   if (n.kind === 'period') return yearsOf(s).some(y => first <= y && y <= last)
   return s.compare !== null && s.compare < last && s.year >= last
     && (n.earlier_up_to === undefined || s.compare <= n.earlier_up_to) && (n.later_from === undefined || s.year >= n.later_from)

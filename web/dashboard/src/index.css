@@ -1,7 +1,7 @@
 /* The front page's colours and type, so the two pages read as one site. */
 :root {
   --ink: #1c2733; --soft: #55636f; --line: #d5dce2; --link: #1f5a94; --band: #2f5f8f; --bg: #fff;
-  --tint: #eef3f8; --pick: #dce8f4; --focus: #e0a100;
+  --tint: #eef3f8; --pick: #dce8f4; --focus: #e0a100; --lens: #a8480a;
   /* The height the layout is built for. Phones get a fixed desktop size (see index.html), so no height there depends on the screen. */
   --screen-h: 100vh;
   color-scheme: light;
@@ -42,6 +42,8 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 @media (max-width: 970px) { header.top { gap: .5rem; } }   /* the page is at least 950 wide, and must fit there too */
 
 .controls { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center; padding: .6rem 1.25rem; border-bottom: 1px solid var(--line); }
+/* The bar's title, on a line of its own, as Select and Break down are above their buttons (Henrik, 2026-12-26). On a phone the panel has its own */
+.controls > .ctitle { flex: 0 0 100%; color: var(--ink); font-weight: 600; line-height: 1.2; margin-bottom: -.1rem; }
 .ctl { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
 /* Every control group's prompt is semibold, in ink; a checkbox's label stays plain (cbrief-039) */
 .ctl > span { color: var(--ink); font-weight: 600; }
@@ -54,6 +56,8 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 .seg button { border: 0; background: #fff; padding: .25rem .7rem; border-left: 1px solid var(--line); font-size: .9rem; }
 .seg button:first-child { border-left: 0; }
 .seg button.on { background: var(--band); color: #fff; }
+/* The lens chosen, in Select and in Break down, has a colour of its own, apart from the settings (Henrik, 2026-12-26). White on it is 5.8:1 */
+.seg:is([aria-label="Select"], [aria-label="Break down"]) button.on:enabled { background: var(--lens); }
 .seg .glyph { vertical-align: -2px; margin-right: .35rem; }
 .seg button:disabled { color: #aab4bd; background: #f6f8fa; }
 /* A choice that has no effect now still shows which option is on */
@@ -83,6 +87,10 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 .node.root { padding-left: .25rem; }
 
 .rhead { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; flex-wrap: wrap; }
+/* Break down, above its buttons as Select is on the left (Henrik, 2026-12-26). What stands beside them lines up with the buttons */
+.rhead:has(> .seg[aria-label="Break down"]) { align-items: flex-end; row-gap: .4rem; }
+.rhead > .seg[aria-label="Break down"] { flex-direction: column; align-items: flex-start; gap: .3rem; }
+.rhead > .seg[aria-label="Break down"] ~ .soft { padding-bottom: .3rem; }
 .pair { display: grid; align-items: start; }
 .panel { border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; background: #fff; min-width: 0; margin-bottom: 1rem; }
 .pair .panel { cursor: default; }
@@ -272,11 +280,11 @@ dialog.drawer .dhead { position: sticky; top: 0; background: #fff; }
    "Break down" row stays below them. The outliner sticks below them too. At the fixed phone size nothing sticks:
    zoomed in, the bars would cover much of a small screen. Nothing sticks in print. */
 .stick { position: sticky; top: 0; z-index: 10; background: var(--bg); }
-.rhead { position: sticky; top: var(--stick-h, 0px); z-index: 5; background: var(--bg); padding: .5rem 0; margin-top: -.5rem; }
+.rhead { position: sticky; top: var(--stick-h, 0px); z-index: 5; background: var(--bg); padding: .5rem 0; margin-top: -.65rem; }   /* its label is level with Select's */
 html.fixed .app { --stick-h: 0px !important; }
 html.fixed .stick, html.fixed .rhead { position: static; }
 /* what is scrolled into view lands below the bars and the "Break down" row */
-html { scroll-padding-top: calc(var(--page-stick-h, 0px) + 3.5rem); }
+html { scroll-padding-top: calc(var(--page-stick-h, 0px) + 5.25rem); }
 html.fixed { scroll-padding-top: 0; }
 @media print { html { scroll-padding-top: 0; } }
 html.fixed .rhead { padding: 0; margin-top: 0; }

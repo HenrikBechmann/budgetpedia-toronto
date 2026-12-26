@@ -11,7 +11,7 @@ import type { StaffFigures, StaffList } from './staffing'
 import { dollars, estimateWords, leftWords, partWords, perPosition, positionsText, scaledPositions, STAFF_AVERAGES, staffDollars, staffFileLink, STAFF_NAMES, STAFF_TERMS, staffName, tagsLine } from './staffing'
 import { CiteLine, download } from './Dialogs'
 import type { HeadProps } from './Head'
-import { Head } from './Head'
+import { Gap, Head } from './Head'
 import { MoveNotes } from './MoveNotes'
 import { cap } from './Panel'
 import { VERSION_WORDS } from './version'
@@ -41,10 +41,10 @@ function staffCitation(c: Common, f: StaffFigures, selection: string, scale: Sca
   }
 }
 
-/** The reasons for the dashes in the list, with the rows that share one named together. */
-function dashWords(list: StaffList): string[] {
+/** The reasons for the dashes in the list, with the rows that share one named together. said: what the notes above say already. */
+function dashWords(list: StaffList, said: string[]): string[] {
   const by = new Map<string, string[]>()
-  for (const r of list.rows) if ((r.f?.n ?? null) === null && r.why) by.set(r.why, [...(by.get(r.why) ?? []), r.name])
+  for (const r of list.rows) if ((r.f?.n ?? null) === null && r.why && !said.includes(r.why)) by.set(r.why, [...(by.get(r.why) ?? []), r.name])
   return [...by].map(([why, names]) => `${listWords(names)}: ${why}`)
 }
 
@@ -69,13 +69,18 @@ interface Props {
   onCite: (ct: Citation) => void
 }
 
+/** Staffing is chosen, and the selection has none (cbrief-061). head: in One panel. */
+export function StaffGap({ head, why }: { head?: HeadProps; why: string }) {
+  return <Gap head={head} title="Staffing" name="Staffing" why={why} instead="To see amounts instead, choose “Amounts” in Settings." />
+}
+
 export function StaffPanel({ c, f, head, selection, trail, scale, groupings, list, moves, citeMoves, fileName, onDrill, onCite }: Props) {
   const p = perPosition(c, f, scale)
   const crumbs = trail.map(s => display(s.col, s.value))
   const citation = staffCitation(c, f, [selection, ...crumbs].join(' › '), scale, groupings, citeMoves)
   const count = (n: number) => positionsText(scaledPositions(c, f.year, n, scale), scale)
   const { level } = list
-  const rowNotes = level ? [list.sharedWords, ...dashWords(list), ...list.rows.flatMap(r => (r.f?.n != null ? r.f.notes : []))] : []
+  const rowNotes = level ? [list.sharedWords, ...dashWords(list, f.notes), ...list.rows.flatMap(r => (r.f?.n != null ? r.f.notes : []))] : []
   const notes = [...new Set([estimateWords(f) && `* ${estimateWords(f)}`, ...f.notes, leftWords(f), ...rowNotes])].filter(Boolean)
   const share = (x: StaffFigures | null) => (f.n && x?.n != null ? x.n / f.n : null)
   // The lines below the rows, so that the list adds up to the figures above
@@ -124,7 +129,7 @@ export function StaffPanel({ c, f, head, selection, trail, scale, groupings, lis
       {f.n === null && f.tags !== null && <p>{count(f.tags)} operating positions{scale.per100k ? ' per 100,000 population' : ''} in parking tag operations, with no figure per position.</p>}
       {f.n === null && f.tags === null && <p>No staffing measure here. {f.none}</p>}
       {f.parts.length > 0 && <p className="small">{partWords(f)}</p>}
-      {!level && <p className="reason">{list.why}</p>}
+      {!level && f.n !== null && <p className="reason">{list.why}</p>}
       {level && f.n !== null && (
         <>
           <p className="sub">By {list.levelName}; click a row to look inside it.</p>

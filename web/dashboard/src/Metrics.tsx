@@ -40,6 +40,8 @@ interface Props {
   parts?: { name: string; a: number; b: number }[]
   /** Those rows as shares of each side's bar, with the difference in points. */
   percent?: boolean
+  /** A or B can't have the measure chosen, so there are no amounts to compare: only staffing (cbrief-061). */
+  noAmounts?: boolean
   /** More notes under the table. */
   extra?: string[]
   fileName: string      // without "-measurements.csv"
@@ -62,7 +64,7 @@ const diffPct = (a: number, b: number) => (b === 0 ? null : (a - b) / Math.abs(b
 // A part too small for the table's unit is shown in a smaller one, as in the panel's own table, so no row reads "$0.0M" all the way across
 const fine = (v: number, u: Unit) => (Number((v / u.div).toFixed(u.digits)) === 0 && Math.abs(v) >= 0.5 ? money(v) : money(v, u))
 
-export function Metrics({ a, b, unit, level, levelName, measureName, hint, shareName = "Share of the City's total", shares, changeFrom, yearNotes, staff, parts = [], percent = false, extra = [], fileName, csvHead }: Props) {
+export function Metrics({ a, b, unit, level, levelName, measureName, hint, shareName = "Share of the City's total", shares, changeFrom, yearNotes, staff, parts = [], percent = false, noAmounts = false, extra = [], fileName, csvHead }: Props) {
   const small = unitFor(Math.max(Math.abs(a.per100k), Math.abs(b.per100k)))
   // Percentage changes from a negative or very small amount are hidden, with a note (Henrik, 2026-12-22)
   // And to a negative one: $12.2 million to −$0.7 million isn't a fall of 106% (cbrief-048, item 9)
@@ -88,7 +90,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
     }),
   ]
   let matched: { value: string; label: string; a: number | null; b: number | null }[] = []
-  if (a.groups && b.groups && level) {
+  if (!noAmounts && a.groups && b.groups && level) {
     // Matched by the label as shown, so that a stray space in one year doesn't split an item in two
     const m = new Map<string, { value: string; label: string; a: number | null; b: number | null }>()
     const shown = (v: string) => display(level, v).replace(/\s+/g, ' ').trim()
@@ -148,12 +150,12 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
       staffing.push(['Positions in parking tag operations (no measure)', num(sa!.tags, 1), num(sb!.tags, 1), '', ''].join(','))
       staffing.push([q('Positions in parking tag operations per 100,000 population (no measure)'), num(rate(sa!, sa!.tags), 2), num(rate(sb!, sb!.tags), 2), '', ''].join(','))
     }
-    lines.push(...(staff.first ? [...staffing, ...amounts] : [...amounts, ...staffing]))
+    lines.push(...(noAmounts ? staffing : staff.first ? [...staffing, ...amounts] : [...amounts, ...staffing]))
     if (sRows.length) lines.push(q(`# Staffing: ${staffDollars(staff.c, sa!.year, staff.scale).replace(/ of \d{4}$/, ' of each year')}, from ${staff.c.staffing.file} (${staff.c.staffing.produced_on}). ${STAFF_TERMS}`))
     for (const n of [...staffNotes, ...extra, ...yearNotes.filter(x => x.moved).map(x => x.text)]) lines.push(q(`# ${n}`))
     return lines.join('\n') + '\n'
   }
-  const amountRows = rows.map(r => <tr role="row" key={r.name} className={r.part ? 'in' : undefined}><th role="rowheader">{r.name}</th><td role="cell" className="n">{r.av}</td><td role="cell" className="n">{r.bv}</td><td role="cell" className="n">{r.dv}</td><td role="cell" className="n">{r.pv}</td></tr>)
+  const amountRows = (noAmounts ? [] : rows).map(r => <tr role="row" key={r.name} className={r.part ? 'in' : undefined}><th role="rowheader">{r.name}</th><td role="cell" className="n">{r.av}</td><td role="cell" className="n">{r.bv}</td><td role="cell" className="n">{r.dv}</td><td role="cell" className="n">{r.pv}</td></tr>)
   const tagRow = (name: string, x: number | null, y: number | null, fmt: (v: number) => string) => (
     <tr role="row" key={name} className="other"><th role="rowheader">{name}</th>
       <td role="cell" className="n">{x === null ? '–' : fmt(x)}</td><td role="cell" className="n">{y === null ? '–' : fmt(y)}</td><td role="cell" className="n"></td><td role="cell" className="n"></td></tr>
@@ -173,8 +175,8 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
       tagRow('Those positions per 100,000 population', rate(sa!, sa!.tags), rate(sb!, sb!.tags), v => positionsText(v, per)),
     ] : []),
   ]
-  const hidden = !changes(a.amount, b.amount) || (charged && !changes(ca, cb)) || matched.some(x => x.a !== null && x.b !== null && !changes(x.a, x.b)) ||
-    (!percent && parts.some(x => !changes(x.a, x.b)))
+  const hidden = !noAmounts && (!changes(a.amount, b.amount) || (charged && !changes(ca, cb)) || matched.some(x => x.a !== null && x.b !== null && !changes(x.a, x.b)) ||
+    (!percent && parts.some(x => !changes(x.a, x.b))))
   return (
     <section className="panel metrics" aria-label="Measurements">
       <h2>Measurements: A compared with B</h2>

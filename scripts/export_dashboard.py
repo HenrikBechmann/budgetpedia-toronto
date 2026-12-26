@@ -111,8 +111,9 @@ def approved(r):
     return r["status"].startswith("approved")
 
 
-# The dashboard's measures, as its address names them (measure= in web/dashboard/src/url.ts)
-MEASURES = {"expenses", "revenues", "transfers", "net", "from", "to"}
+# The dashboard's measures, as its address names them (measure= in web/dashboard/src/url.ts), and "staffing" for a note
+# on the staffing figures alone, which never shows with amounts
+MEASURES = {"expenses", "revenues", "transfers", "net", "from", "to", "staffing"}
 
 
 def trend_notes():

@@ -76,15 +76,15 @@ export function RowsDialog({ d, s, name, fileName, note, onClose }: { d: YearDat
       <p><button onClick={() => download(fileName, rowsCsv(d, s))}>Download all {s.idx.length.toLocaleString('en-CA')} rows (CSV)</button></p>
       <div className="rowscroll">
         <table className="rows">
-          <thead><tr><th>Source</th>{ROW_COLS.map(([, h]) => <th key={h}>{h}</th>)}<th className="n">Amount</th></tr></thead>
+          <thead><tr>{ROW_COLS.map(([, h]) => <th key={h}>{h}</th>)}<th className="n">Amount</th><th>Source</th></tr></thead>
           <tbody>
             {shown.map(i => {
               const r = s.idx[i]
               return (
                 <tr key={r} className={label(d, 'row_kind', r) === 'journal' ? 'journal' : ''}>
-                  <td className="src">{source(d, r)}</td>
                   {ROW_COLS.map(([c]) => <td key={c}>{published(d, c, r)}</td>)}
                   <td className="n">{d.amount[r].toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                  <td className="src">{source(d, r)}</td>
                 </tr>
               )
             })}

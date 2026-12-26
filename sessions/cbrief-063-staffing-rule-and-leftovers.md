@@ -1,6 +1,6 @@
 ---
 title: The staffing rule for the City groupings, split bars, small leftovers, and the end of beta
-status: built 2026-12-26, waiting for review
+status: done, reviewed 2026-12-26: passes
 written: 2026-12-26
 written_at: 04aa3ef
 depends_on: cbrief-061 (its review's five findings), cbrief-062 (deployed together)
@@ -65,8 +65,28 @@ Built in the planner session, 2026-12-26 (Claude Opus 5.6), with cbrief-062, as 
 
 **Limits of the browser tests:** WebKit is Safari's engine, not Safari itself, and nothing was tried on a real iPhone. Playwright can't imitate a phone in Firefox, so the phone layout was seen in Chromium and WebKit only. At 390 pixels Firefox shows the computer layout, which is 950 pixels wide at least.
 
-**Wording that Henrik hasn't approved one by one:** "A group has staffing measures only in the years when it holds all the direct service costs of each of its programs, because the City counts staff by program."; the bars' legend, "Average pay" and "Average support"; and "Expenses (A), revenues (B)".
+**Wording that Henrik hasn't approved one by one** (Henrik approved all of it afterwards, 2026-12-26: "the wording is fine, deploy when the review passes"): "A group has staffing measures only in the years when it holds all the direct service costs of each of its programs, because the City counts staff by program."; the bars' legend, "Average pay" and "Average support"; and "Expenses (A), revenues (B)".
 
 ## Review
 
-_(added by a fresh session)_
+Reviewed 2026-12-26 (Claude Opus 5.6), in a fresh session, on 27d7417 beside 04aa3ef, and item 4 on f71106d, 67d08c9 and 04aa3ef. The figures were recomputed with code of the review's own. Nothing outside the two Review sections was changed.
+
+**It passes, with small findings. It's safe to deploy** with cbrief-062, whose review has two notes to correct first.
+
+**Checked:**
+
+- **The staffing rule,** from the rows in `output/`, the City service groupings and `output/staffing.csv`. Only two program-years become whole: P52 in 2024 (all 8 of its rows of direct service costs are in its group; the 2 others come to $0 net) and P56 in 2026 (all 12; the other row is −$2.5 million). None is lost. So the Report is right that the brief's four were wrong.
+- **Old code against new:** 9,974 selections and trends. In One panel only the four that the Report names differ, and in trends only what comes from the same two programs. Public & Community Safety in 2024 now has 11,434.8 positions, and Streets, Parking & Transportation in 2026 has 17,166.8. Community & People in 2024 goes from 13,195 to 21,293, and Services & Payments in 2026 now has 21,623.1. Pay and support add up to the total everywhere, and none is negative.
+- **Item 4:** the five source columns are last in the download, with no column lost, and Source is last in the dialog. The property tax page's row and its explanation both name the special levies.
+- **The code:** the address and Back, the bars, the first row in Compare, and the version without "beta". No fault found.
+- **The existing checks:** all pass, with the type check.
+
+**Not checked:** nothing was opened in a browser, so the Report's browser results, its 823 links and its 13,664 lists and trends weren't repeated. The links were sampled (see cbrief-062).
+
+### Findings
+
+1. **Low: two items weren't done.** The second half of 3.2, and 3.5. The reasons given are sound, but they change an approved brief, so Henrik should confirm them.
+2. **Low: the changelog's example could name all the groups.** It gives two of the four. Community & People in 2024 already had figures, and they changed by 8,098 positions, which "now have figures" doesn't cover. Suggested: "The figures for Community & People in 2024 also changed." (`CHANGELOG.md`, 2026-12-26, "More groups in the City service groupings")
+3. **Low: the Report doesn't say what the skill should learn** (README, rule 4).
+
+Henrik still has to approve the wording that the Report lists.

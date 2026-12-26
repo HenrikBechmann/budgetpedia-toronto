@@ -2,7 +2,7 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill. Older versions, with the settled items in full, are in this file's git history.
 
-Last updated: 2026-12-25
+Last updated: 2026-12-26
 
 ## Carryforward from Thursday, December 24, 2026
 
@@ -16,51 +16,32 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - **`CHANGELOG.md`,** which the planner writes when something is pushed or deployed (the rule is in `CLAUDE.md`). It's up to date with 1.3.0.
 - **The front page and About** have new wording about Alex Freeman's page. The planner compared the page's main figures with ours, and they match.
 
-**cbrief-058 is being finished** (2026-12-25, since about 15:00, after the Mac's restart), in an Opus agent of the planner session. Its commits, from 015fea4 on, aren't pushed until its browser checks are finished. The live version is 1.3.2: **don't deploy what is in `web/public/dashboard/`** without a new build from a clean commit.
+**Version 1.5.1 is live** (deployed 2026-12-26 at about 04:30, built from ce8b831; all 20 live files match the build, and everything is pushed). [cbrief-061](cbrief-061-staffing-2022-and-small-wording.md) has the 2022 staffing fix and the 11 changes from Henrik's live review. Its review passed. Henrik approved the deploy beforehand ("go ahead and deploy in my absence"). The next deploy needs a new approval. The front page says "December 26, 2026": a second update on that day needs "(2)".
 
-**Henrik's approval** (2026-12-25, about 15:05: "yes, all approved, deploy 1.4.0 when the review passes"):
-- all of cbrief-058's wording, as listed in its Report at commit 2483b33 under "For Henrik to judge". Any wording changed or added after that goes to Henrik before the deploy.
-- the note on a service that moved stays off groups (question 1 in the Report).
-- the front page's sentence for cbrief-060.
-- after the first half of the review (about 15:20: "yes, approve the two sentences and the three reasons"): the notes on moves say "The City doesn't count staff by service, so the two programs' counts can't be compared across the change", and Trend's staffing notes say "those units' counts can't be compared across the move". The files don't show where the staff went. Also the reasons for P02, P19 and P12 in `program-functions.budgetpedia.csv`.
-- then ("yes, approve the About sentence and the eight reasons"): About says "When a service moves from one program to another, the two programs' counts can't be compared across the change; the notes say where", and the reasons for P04, P10, P27, P29, P31, P34, P39 and P49 say "All its services with money".
-- then ("yes, approve "staffing figures" in the three sentences"): those three sentences say "staffing figures" in place of "counts", because a move changes the averages too.
+**For Henrik, from 1.5.1:**
+- The sentences that say to click or tap a name in Trend went live without a separate approval (cbrief-061, item 10).
+- Should the bars in the "Average total per position" chart be split into pay and support?
+- On a phone, does the page's own sideways slide get in the way of swiping the trend tables?
+- Streets, Parking & Transportation has no staffing in 2026 because of one FIFA item of −$2.5M. The approved rule does that. Leave it?
 
-**Version 1.4.0 is live** (deployed 2026-12-25 at about 16:55, built from f924235; all 19 live files match the build). The review of cbrief-058 passed. Henrik approved the download's column names "Share of positions" and "Estimated count" just before ("yes, approve both column names, deploy 1.4.0"). Four small things from the review wait for a later update:
-- Corporate accounts under By org units, with Staffing: the parking tag explanation shows twice, and the Break down buttons have no list to change.
-- An old link whose breakdown can be followed only partway: the notice says that there's no breakdown, though part of it shows (1.3.2 did this too).
-- "Services aren't shown in these groupings. Break it down By program to see them." doesn't say that the City service groupings show them. Any change needs Henrik's approval.
-- Streets, Parking & Transportation has no staffing in 2026 because of one FIFA item of −$2.5M. The approved rule does that; ask Henrik whether to leave it.
-
-**The review of cbrief-058** ran in two halves, in one fresh Opus agent. The first, on 54f4efa and without a browser, found no wrong figure. The second, in a browser, started at about 16:15 on 89df575, the coder's last commit. It also covers c671fd3, a late fix that keeps By functions available at a program.
-
-The front page says "December 25, 2026 (2)." when 1.4.0 is deployed today. Henrik is away from about 17:00 to 21:00 or 22:00.
+**Small things for a later update** (cbrief-061's Report and Review):
+- In Trend, with Staffing and the City service groupings, some names open to "Staffing isn't available here."
+- A link can keep a drill step that the new measure doesn't have, or a selection that isn't in the new year. Opened again, it shows the nearest view, with a notice.
+- In Compare, with expenses as A and revenues as B, the first row of the measurements is called "Expenses" only.
+- The Housing Secretariat's 2022 citation gives the same explanation twice.
+- In Compare with Staffing on, *Show* isn't greyed out.
 
 **Next, in this order**
 
-**Henrik's standing OK for these three updates** (2026-12-25: "agreed"): the planner runs cbrief-058 and cbrief-060, and the reviews of all three updates, as Opus agents from its own session. It deploys 1.3.2, 1.4.0 and 1.5.0 as each one passes its review with no wrong figure, nothing broken and no wording that Henrik hasn't approved. Otherwise it goes to Henrik first. The OK doesn't cover later updates, such as activity trends.
+Activity trends follow Henrik's live review (Henrik, 2026-12-25: "agreed"). They will be cbrief-062.
 
-**Henrik's live review** starts after 1.5.0 is deployed. Activity trends follow it (Henrik, 2026-12-25: "agreed").
+1. **Activity trends** (cbrief-062, to be written), from [pbrief-019](pbrief-019-activity-codes.md): trend notes take activity codes, the table of all eight years gets `activity_code`, and a trend follows a service or activity to its new program. The notes' wording goes to Henrik.
 
-1. **Version 1.3.2 is live** (deployed 2026-12-25 at about 10:15, built from f2996e5; all 19 live files match the build). It holds [cbrief-057](cbrief-057-phone-popup-and-links.md) and [cbrief-059](cbrief-059-trend-tables.md), reviewed together, with their words approved. Henrik still has to try the trend tables on a phone, and say whether the page should stop sliding sideways when a table is swiped past its end.
+2. **Then the rest of the budget backlog:** matching activities (below), small multiples, and the small follow-ups below. One idea: copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
 
-   **Running now: [cbrief-058](cbrief-058-breadcrumb-and-staffing-list.md),** version 1.4.0, from Henrik's suggestions of 2026-12-25: the year beside its figure, a breadcrumb that works at every level, whole programs in the Budgetpedia groupings, and a staffing list. All of it is approved (Henrik, 2026-12-25). In the Budgetpedia groupings, each program will be whole in one group, for dollars and staff, and services will show only in the City service groupings of By functions (Henrik: "yes, keep each program whole"). Seven programs change, so published figures by group change, and `CHANGELOG.md` has to say so. In the City groupings, a group's staffing counts only its whole programs. The wording of the new note on the groupings is approved too.
+3. **A detailed review of Measure** (Henrik, 2026-12-26: "I want to review Measure in detail at some point (not now)"): the Measure choice in the dashboard's Settings.
 
-2. **Version 1.5.0 is live** (deployed 2026-12-25 at about 21:02, built from 74ca345), with the property tax page. Henrik approved all its wording, the lines in `CLAUDE.md` and no ferry note on that page (2026-12-25: "yes to all, deploy"). **Henrik's live review can start.** The standing OK for the three updates is used up: the next deploy needs a new one.
-
-   For a later small update, with words for Henrik: the Parking Authority's $2.2 million shortfall in 2021, and the dashboard's own COVID-19 note, which says that the support is "all in the City's corporate accounts" ([cbrief-060](cbrief-060-support-table.md), question 5).
-
-   **The design behind it: a one-page support table for the whole City** (Henrik, 2026-12-24: "make it the next piece after cbrief-057"). The design, [pbrief-018](pbrief-018-support-table.md), is final, and Henrik has approved it with the rules for the corporate accounts' 12 parts (2026-12-25). [cbrief-060](cbrief-060-support-table.md) builds it, as version 1.5.0, after cbrief-058's review and deploy. It comes from a 2024 table that Henrik made earlier. One row for each group, and three columns: operating deficit or surplus, internal transfers, and what's left for "Taxes and general revenue". Groups that need support come first, then the ones that provide it, and the last figure is the property tax.
-   - **Scope** (Henrik: "agreed, first two levels first, 'what if' separately"): first the table for one year, then two years side by side, to show which groups drove a change in property tax.
-   - **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
-   - **The property tax includes the special levies** (Henrik: "it's more complete and honest"). They explain the gap from Henrik's earlier table, which had $5,303.8M. The City's levy of $5,658.7M less $354.8M of special levies is $5,303.9M. Today's line, $5,678.5M, also has $19.8M net of supplementary taxes, a smaller levy and tax write-offs. A note on the table should give the levies' amount, because the budget book's total leaves them out.
-   - **In the brief:** eight questions for Henrik, each with a recommendation; the tracing of the $92.3M by which the earlier table's need is higher (1.5%); and the table's figures for all eight years, which add up.
-
-3. **Staff counts in the year that a service moves** (Henrik, 2026-12-25: "yes, write that brief, to run after 1.5.0"). [pbrief-020](pbrief-020-staff-counts-after-moves.md) starts from the Housing Secretariat and Shelter in 2022: Council's count is from before the move and the detailed budget from after it, so Shelter's average pay for 2022, live now, is probably too low. The City restated both counts in the 2023 budget notes. **Done and approved** (Henrik, 2026-12-25: "yes, all approved, write the brief for 1.5.1"): for 2022, one average for the two programs together ($118,259 of pay for each of 1,140 positions), with Council's own counts. The other ten moves fit. [cbrief-061](cbrief-061-staffing-2022-and-small-wording.md) builds it as version 1.5.1, with the wording left over from 1.5.0 and three of the four small things from cbrief-058's review. It has room for small findings from the live review. Three pieces of its wording, and the deploy, still need Henrik's approval.
-
-4. **Then the rest of the budget backlog:** matching activities (below), small multiples, and the small follow-ups below. One idea: copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
-
-5. **A detailed review of Measure** (Henrik, 2026-12-26: "I want to review Measure in detail at some point (not now)"): the Measure choice in the dashboard's Settings.
+4. **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
 
 **For 2027:** decide whether to split the TTC's staff between its two programs by the budget book's Wheel-Trans total, instead of by pay (cbrief-050, question 2). It will also be the first real use of the `prepare-staff-positions` skill, which has been tested on 2020 only.
 

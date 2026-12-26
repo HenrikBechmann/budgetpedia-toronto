@@ -1,6 +1,6 @@
 ---
 title: One staffing average for the Housing Secretariat and Shelter in 2022, and small wording fixes
-status: done, waiting for review
+status: done, reviewed and deployed 2026-12-26 (version 1.5.1, built from ce8b831)
 written: 2026-12-25
 written_at: 80ca6cf
 depends_on: pbrief-020 (done and approved), cbrief-060 (deployed as 1.5.0)

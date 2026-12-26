@@ -1,6 +1,6 @@
 ---
 title: The trend of a program with one service goes straight to its activities
-status: running
+status: done
 written: 2026-12-26
 written_at: 4f52463
 depends_on: none
@@ -64,3 +64,29 @@ Built in the planner session, 2026-12-26 (Claude Opus 5.6), as version 1.6.2.
 | Links | Every activity with money in the year shown opens its row |
 | Notes on services that moved | The same as before for both programs |
 | The three `.mjs` checks and the type check | All pass |
+| Browser | Chromium, 6 pages at two sizes, on the build that was deployed: no errors. A click on an activity opens it. Not looked at in Firefox or WebKit |
+
+**Two corrections, from the review:**
+
+- *Notes on services that moved:* they are the same as before *By program*, and in the 2026 structure. In *Organization* as published, Environment & Climate's note on the 2020 move is replaced by `environment-energy-2020`, which says the same and more. Citations and downloads carry only the notes on moves, so there they no longer mention that move.
+- *Links:* with internal transfers as the measure, Shelter's "Emergency Shelter & Related Support" opens the right rows, but the list has no row for it. Other trends already did this.
+
+**Deployed** 2026-12-26 at 18:32, version 1.6.2, built from da30280. Henrik: "deploy 1.6.2 when the review passes". All 20 live files match the build.
+
+## Review
+
+Fresh session (Claude Opus 5.6 subagent), 2026-12-26, of fc6a2e2. **It passes: safe to deploy.**
+
+- **Which programs meet the rule,** worked out from the all-years table: the same two, in the same years. Shelter in 2023 doesn't, because it still has a second service, with rows of $0.
+- **Lines and totals against its own figures:** 108 selections. All the totals match to the cent, and so does every activity line in the 105 that break down by activity. The other 3 (Shelter's internal transfers, *Organization* as published) go down to commitment items, as before.
+- **Old code against new:** 11,652 trends, and more with filters. No total differs, and no other program's lines change.
+
+| | Finding | What was done |
+|---|---|---|
+| 1 | Low: the notes on moves aren't quite the same in *Organization* as published | Corrected above |
+| 2 | Low: one link opens rows that the list doesn't show | Corrected above |
+| 3 | Low, wording, not new: "A dash means the activity isn't in that year's budget" isn't true where another program had the activity that year, such as Urban Forestry's in 2025 | In the agenda, for Henrik |
+| 4 | Low: three of the five lines charted for Environment & Climate have one point, 2026 | Follows the rule of five; no change |
+| 5 | Very low: the added note codes also apply to six groups in the City service groupings | One approved note, `fair-pass-2025`, may now also show for Data, Research & Maps under City Government. It's about the service there, so it belongs. Not checked on screen; no change |
+| 6 | Very low, not new: a note can be about years that have only dashes | No change |
+| 7 | Trivial: a long comment line in `model.ts` | Wrap it with the next change |

@@ -16,14 +16,17 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - **`CHANGELOG.md`,** which the planner writes when something is pushed or deployed (the rule is in `CLAUDE.md`). It's up to date with 1.3.0.
 - **The front page and About** have new wording about Alex Freeman's page. The planner compared the page's main figures with ours, and they match.
 
-**Version 1.6.1 is live** (deployed 2026-12-26 at about 17:53, built from 4c8c9f4; all 20 live files match the build, and everything is pushed). It was the third deploy of the day, and the front page says "December 26, 2026 (3)". The next deploy needs a new approval. The day's versions:
+**Version 1.6.2 is live** (deployed 2026-12-26 at about 18:32, built from da30280; all 20 live files match the build, and everything is pushed). It was the fourth deploy of the day, and the front page says "December 26, 2026 (4)". The live pages weren't opened in a browser after it. The next deploy needs a new approval. The day's versions:
 - 1.5.1: [cbrief-061](cbrief-061-staffing-2022-and-small-wording.md).
 - 1.6.0: [cbrief-062](cbrief-062-activity-trends.md) (trends follow activities and services) and [cbrief-063](cbrief-063-staffing-rule-and-leftovers.md) (the staffing rule, split bars, small fixes). The dashboard is no longer marked "beta" (Henrik, 2026-12-26). Both reviews passed.
 - 1.6.1: six trend notes reworded after cbrief-062's review, with Henrik's approval ("approved, deploy the new wording for the six notes"). No separate session has reviewed the new wording.
+- 1.6.2: [cbrief-064](cbrief-064-one-service-trends.md). In Trend, a program with only one service in the year shown goes straight to its activities (Henrik: "yes, go straight to the activities"). The review passed.
 
 **For Henrik:** on a phone, does the page's own sideways slide get in the way of swiping the trend tables?
 
-**A gap in Trend, not new:** where a program has only one service in the year shown, such as Toronto Shelter and Support Services in 2026, the dashboard treats the two as one row. So its trend has a line for each service, and the service's name isn't a link. There is no chart of all its activities, though each activity opens from the outliner. Ask Henrik whether the trend should go straight to the activities.
+**Wording to propose to Henrik, not new:** under a trend's table, "A dash means the activity isn't in that year's budget" isn't true where another program had the activity that year, such as Urban Forestry's in 2025 (cbrief-064's review, finding 3).
+
+**Small, from the same review:** in *Organization* as published, Environment & Climate's citation and download no longer mention the 2020 move, because they carry only the notes on moves (finding 1).
 
 **A possible small follow-up:** in the City-groupings staffing trend, a group with no figures of its own isn't a link, though groups inside it can have figures. They can be reached from Break down.
 

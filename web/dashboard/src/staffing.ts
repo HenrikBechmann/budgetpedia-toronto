@@ -3,9 +3,10 @@
 //
 // They are given only for whole programs, groups of programs and the whole City: never for a service, an activity, a
 // category or a commitment item. The City groupings of By functions hold services, so a group there can hold only part of a
-// program. One panel and Compare then show its whole programs, if they have at least half of the positions, and name each
-// program left out (staffOfRows); a trend shows such a group only in the years when every program is whole (cbrief-058,
-// part 4). A group adds first, then divides. Programs without a measure are left out of both the positions and the
+// program. A program counts as whole in a group that holds all of its direct service costs, because those are the only
+// costs that the measures use (Henrik, 2026-12-26; cbrief-063, part 1). One panel and Compare then show the group's whole
+// programs, if they have at least half of the positions, and name each program left out (staffOfRows); a trend shows such a
+// group only in the years when every program is whole (cbrief-058, part 4). A group adds first, then divides. Programs without a measure are left out of both the positions and the
 // dollars, and are listed. The positions in parking tag operations (Non-Program Expenditures, P30:
 // 407 in 2019, 397 in 2020 and 394 from 2021) have no measure: they show on a line of their own (Henrik, 2026-12-22, choice A).
 //
@@ -41,8 +42,8 @@ export const STAFF_BY_INPUTS = "The City counts staff by program, not by kind of
 /** Why a City grouping can't list the programs of its lowest groups. */
 export const STAFF_NO_LIST = 'These groupings have only services below this, and the City counts staff by program. Break it down By program to see the programs.'
 
-/** Why most groups of the City groupings have only dashes in a trend (approved by Henrik, 2026-12-23; cbrief-047, item 1). */
-export const STAFF_BY_FUNCTIONS = 'A group has staffing measures only in the years when it holds every service of each of its programs, because the City counts staff by program.'
+/** Why most groups of the City groupings have only dashes in a trend (cbrief-047, item 1; the rule of cbrief-063, part 1). */
+export const STAFF_BY_FUNCTIONS = 'A group has staffing measures only in the years when it holds all the direct service costs of each of its programs, because the City counts staff by program.'
 
 /** Added to it, because the same group can have figures in One panel (cbrief-058, part 4). */
 export const STAFF_TREND_GAPS = 'One panel and Compare also give figures where the whole programs have at least half of the positions, and name each program left out.'
@@ -118,7 +119,8 @@ function countsOf(d: YearData): Map<string, number> {
 /**
  * The program codes a selection holds, if it holds only whole programs, or null. Each level of the path and each
  * drill step must be a program or a level above it, and each program's rows must all be in the selection.
- * Under By inputs that leaves only the root.
+ * Under By inputs that leaves only the root. This and wholePrograms are the rule for amounts (allmoney.ts): there, a
+ * program's every dollar counts. The staffing measures have a rule of their own (splitPrograms).
  */
 export function staffCodes(d: YearData, lens: Lens, path: string[], drill: Step[] = []): string[] | null {
   const ok = programLevels(), levels = LEVELS[lens]
@@ -146,17 +148,44 @@ export function wholePrograms(d: YearData, rows: Iterable<number>): string[] | n
   return [...here.keys()]
 }
 
-/** The programs of some rows of a year, by the rows with an amount: those held whole, and those held only in part. */
-function splitPrograms(d: YearData, rows: Iterable<number>): { whole: string[]; part: string[] } {
-  const here = new Map<string, number>(), all = countsOf(d)
+/** The statement line whose rows the staffing measures use: the same as DIRECT in scripts/export_staffing.py. */
+const DIRECT = 'Direct service costs'
+
+/** Each program code's number of rows with an amount in some rows of a year, and how many of them are direct service costs. */
+function staffCounts(d: YearData, rows: Iterable<number>): Map<string, { all: number; direct: number }> {
+  const m = new Map<string, { all: number; direct: number }>()
   for (const r of rows) {
     if (d.amount[r] === 0) continue
     const k = label(d, 'program_code', r)
-    here.set(k, (here.get(k) ?? 0) + 1)
+    let n = m.get(k)
+    if (!n) { n = { all: 0, direct: 0 }; m.set(k, n) }
+    n.all++
+    if (label(d, 'line', r) === DIRECT) n.direct++
   }
+  return m
+}
+const yearCounts = new WeakMap<YearData, Map<string, { all: number; direct: number }>>()
+
+/**
+ * The programs of some rows of a year, for staffing: those held whole, and those held only in part. A program is whole
+ * where the rows hold all of its direct service costs, which are all that the measures use, even if some of its other
+ * costs or revenues are in another group (cbrief-063, part 1). One with no direct service costs needs every row.
+ */
+function splitPrograms(d: YearData, rows: Iterable<number>): { whole: string[]; part: string[] } {
+  let all = yearCounts.get(d)
+  if (!all) { all = staffCounts(d, Array.from({ length: d.n }, (_, r) => r)); yearCounts.set(d, all) }
   const whole: string[] = [], part: string[] = []
-  for (const [k, n] of here) (all.get(k) === n ? whole : part).push(k)
+  for (const [k, n] of staffCounts(d, rows)) {
+    const t = all.get(k)!, held = t.direct ? n.direct === t.direct : n.all === t.all
+    ;(held ? whole : part).push(k)
+  }
   return { whole, part }
+}
+
+/** The programs of some rows of a year, if staffing can be given for them all, or null. Rows of $0 only give null; no rows give none. */
+function staffWhole(d: YearData, rows: number[]): string[] | null {
+  const { whole, part } = splitPrograms(d, rows)
+  return part.length || (rows.length && !whole.length) ? null : whole
 }
 
 /** A selection's staffing, or why it has none. */
@@ -168,9 +197,8 @@ export type StaffSelection = { f: StaffFigures; why: '' } | { f: null; why: stri
  * positions, with each program left out counted at its full number. Programs with no measure don't count towards the half.
  */
 export function staffOfRows(c: Common, d: YearData, rows: Iterable<number>): StaffSelection {
-  const list = [...rows], codes = wholePrograms(d, list)
-  if (codes) return { f: staffFor(c, d.year, codes), why: '' }
-  const { whole, part } = splitPrograms(d, list)
+  const list = [...rows], { whole, part } = splitPrograms(d, list)
+  if (!part.length && (whole.length || !list.length)) return { f: staffFor(c, d.year, whole), why: '' }
   if (!part.length) return { f: null, why: STAFF_WHERE }     // rows of $0 only
   if (!whole.length) return { f: null, why: STAFF_NONE_WHOLE }
   const f = staffFor(c, d.year, whole)
@@ -203,7 +231,7 @@ export interface StaffList {
   level: Col | null           // the column of the rows, or null where there is no list
   levelName: string
   rows: StaffRow[]
-  /** The City groupings: programs in two or more of the groups listed, which can't be put in either. */
+  /** The City groupings: programs in two or more of the groups listed, and whole in none, which can't be put in any. */
   shared: StaffFigures | null
   sharedWords: string         // each of those programs, with its positions
   /** Whole programs of the groups that have no figures of their own, so that the rows still add up to the total. */
@@ -230,19 +258,20 @@ export function staffList(c: Common, d: YearData, lens: Lens, path: string[], dr
     if (g) g.push(r)
     else groups.set(v, [r])
   }
-  const inPart = new Set(part), seen = new Map<string, number>()
+  const inPart = new Set(part), seen = new Map<string, number>(), placed = new Set<string>()
   const rows: StaffRow[] = [], others: string[] = []
   for (const [value, idx] of groups) {
     const own = splitPrograms(d, idx), codes = [...own.whole, ...own.part]
     // Rows of $0 only hold nothing. A row with nothing but programs that the selection leaves out is named with them
     if (!codes.length || codes.every(k => inPart.has(k))) continue
     codes.forEach(k => seen.set(k, (seen.get(k) ?? 0) + 1))
+    own.whole.forEach(k => placed.add(k))
     const s = staffOfRows(c, d, idx)
     if (!s.f) others.push(...own.whole)
     rows.push({ value, name: display(level, value), f: s.f, why: s.f ? (s.f.n === null ? s.f.none || s.f.notes[0] || '' : '') : s.why })
   }
   rows.sort((a, b) => (b.f?.n ?? -1) - (a.f?.n ?? -1) || a.name.localeCompare(b.name))
-  const shared = whole.filter(k => (seen.get(k) ?? 0) > 1)
+  const shared = whole.filter(k => (seen.get(k) ?? 0) > 1 && !placed.has(k))
   const each = shared.map(k => ({ name: programName(c, k), e: staffEntry(c, d.year, k) }))
     .filter(x => x.e?.in_totals && x.e.n !== null).sort((a, b) => b.e!.n! - a.e!.n!)
   return {
@@ -256,7 +285,7 @@ export function staffList(c: Common, d: YearData, lens: Lens, path: string[], dr
 
 /** A year's staffing for some rows in a trend: their programs' figures where the rows hold whole programs, or else none, with STAFF_WHERE. */
 function staffForRows(c: Common, d: YearData, rows: number[]): StaffFigures {
-  const codes = wholePrograms(d, rows)
+  const codes = staffWhole(d, rows)
   if (codes) return staffFor(c, d.year, codes)
   return { ...staffFor(c, d.year, []), none: STAFF_WHERE }
 }
@@ -445,7 +474,7 @@ export function staffApplies(c: Common, ds: (YearData | undefined)[], year: numb
   const got = ds.filter(d => d !== undefined)
   if (got.length < ds.length) return true
   const { sel } = trendSelection(c, got, year, lens, path, 'all')
-  return got.some((d, i) => sel[i].idx.length > 0 && wholePrograms(d, sel[i].idx) !== null)
+  return got.some((d, i) => sel[i].idx.length > 0 && staffWhole(d, sel[i].idx) !== null)
 }
 
 /** open: what a click on its name selects, in the year shown (openPaths). */
@@ -506,6 +535,8 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
   const keyed = [...groups].map(([k, sets]) => ({
     k, sets, line: { name: level && isProgram(level) ? programName(c, k) : k, figs: ds.map((d, i) => staffForRows(c, d, groupRows.get(k)![i])), open: open.get(k) } as StaffLine,
   }))
+  // In the City groupings, a group with no figure in any year has nothing to open (cbrief-063, part 3)
+  if (key === 'service_code') keyed.forEach(({ line }) => { if (line.figs.every(f => f.n === null && f.tags === null)) line.open = undefined })
   // Two programs of the same name would share a line's name: add the code
   const seen = new Map<string, number>()
   keyed.forEach(p => seen.set(p.line.name, (seen.get(p.line.name) ?? 0) + 1))

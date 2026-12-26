@@ -163,15 +163,16 @@ const skips = (d: YearData, lens: Lens, s: Selected, i: number) => LEVELS[lens][
 
 /**
  * The column that holds a level's code, where the level is coded (mappings/codes.*.csv, written into the year files
- * by scripts/export_dashboard.py), or null. A code follows a unit or category across renames.
+ * by scripts/export_dashboard.py), or null. A code follows a unit, an activity or a category across renames. Only
+ * services with two or more named activities in some year have activity codes: other rows have an empty one.
  */
 export function codeCol(col: Col | null): Col | null {
   if (!col) return null
   if (col === 'program' || col.startsWith('program@')) return 'program_code'
-  if (col === 'service' || col.startsWith('service@') || col === 'category' || col === 'sub_category') return col.replace(/@.*$/, '') + '_code'
+  if (col === 'service' || col.startsWith('service@') || col === 'activity' || col === 'category' || col === 'sub_category') return col.replace(/@.*$/, '') + '_code'
   return null
 }
-/** The key of a code column in common.json's codes: "program", "service", "category" or "sub_category". */
+/** The key of a code column in common.json's codes: "program", "service", "activity", "category" or "sub_category". */
 const codeKind = (cc: Col) => cc.replace(/_code$/, '')
 
 /** The rows of a selection: the left lens's path, the measure, and any drill steps. */
@@ -648,14 +649,8 @@ export function trendSeries(c: Common, path: string[]): { series: Series[]; reas
   return { series: list.map(n => ({ name: n, values: pick(y => value(y, n)) })) }
 }
 
-/**
- * Why a trend is a table and not a chart: its rows are matched across years by name only, and names change.
- * These are the levels that have no codes; the About text says which will be matched.
- */
-export const UNMATCHED: Record<string, string> = {
-  activity: "Activities aren't matched across years yet, so this trend is a table, not a chart. It shows what each year's budget has under the same name.",
-  commitment_item: "Commitment items aren't matched across years, so this trend is a table, not a chart. It shows what each year's budget has under the same name.",
-}
+/** Why a trend by commitment item is a table and not a chart: they have no codes, so they are matched by name only. */
+export const UNMATCHED = "Commitment items aren't matched across years, so this trend is a table, not a chart. It shows what each year's budget has under the same name."
 
 // Trends with many rows: which ones are charted
 
@@ -735,6 +730,8 @@ export function tickRow(rows: Series[], ticked: string[] | null, name: string): 
 /** A code's name for people, from common.json, or undefined. */
 export const codeName = (c: Common, cc: Col, code: string) => c.codes?.[codeKind(cc)]?.[code]?.name
 export const hiddenCode = (c: Common, cc: Col, code: string) => !!c.codes?.[codeKind(cc)]?.[code]?.hidden
+/** Whether a code is never a line of a trend: a $0 placeholder, or the code of rows that give no activity (AC000). */
+const noLine = (c: Common, cc: Col, code: string) => !code || hiddenCode(c, cc, code) || !!c.codes?.[codeKind(cc)]?.[code]?.none
 
 /** "2019 to 2021 and 2023": years, with runs of consecutive years joined. */
 export function yearsWords(years: number[]): string {
@@ -755,34 +752,46 @@ export interface CodeLines {
   named: string[]        // the path, with each coded level under its code's name
   sel: { d: YearData; idx: number[] }[]   // the selection's rows in each year
   programs: number       // how many programs it has, in any year
+  followed: boolean      // a selection at a service or below, followed whatever program or group holds it
+  holders: Holder[]      // for a selection at a service or below: the programs that hold it, where there are two or more
   codes: string[]        // the codes of the selection and of its lines: a trend note on any of them is shown
   reason?: string        // why the trend is a table, not a chart
 }
 
+/** A program that holds a trend's service, and the years it does. */
+export interface Holder { name: string; years: number[] }
+
+/** Amounts smaller than this don't make a program one of a service's programs: $0 placeholders, and $1.67 in 2020. */
+const HOLDS_FROM = 2
+
 /**
  * A trend's selection, year by year: a coded level is followed by the codes that the year shown has under the path,
- * other levels by name. Used by codeTrend and by the staffing trend (staffTrend), so that the two always select alike.
+ * other levels by name. From a service down, the programs and groups above it don't limit the selection: a service that
+ * moved is followed to the program that has it, and two programs with it in one year are added up (cbrief-062; Henrik,
+ * 2026-12-25). Used by codeTrend and by the staffing trend (staffTrend), so that the two always select alike.
  */
 export function trendSelection(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], m: RowMeasure):
-  { sel: Selected[]; named: string[]; codes: Set<string> } {
-  const levels = LEVELS[lens]
+  { sel: Selected[]; named: string[]; codes: Set<string>; followed: boolean; holders: Holder[] } {
+  const levels = LEVELS[lens], lookups = LENS_INFO[lens]?.lookups ?? 0
   const ref = ds.find(d => d.year === year) ?? ds[ds.length - 1]
-  const conds: { col: Col; values: Set<string> }[] = []
+  let conds: { col: Col; values: Set<string>; above?: boolean }[] = [], followed = false
   const named = [...path], codes = new Set<string>()
   path.forEach((v, i) => {
     if (v === ANY) return
-    const cc = codeCol(levels[i])
+    const cc = codeCol(levels[i]), above = i < lookups || isProgram(levels[i])
     if (cc) {
       const s = select(ref, lens, path.slice(0, i + 1), 'all')
       const set = new Set(s.idx.map(r => label(ref, cc, r)))
-      if (set.size) {
-        conds.push({ col: cc, values: set })
+      // An activity of a service that has no activity codes is followed by name
+      if (set.size && !set.has('')) {
+        if (cc === 'service_code') { conds = conds.filter(k => !k.above); followed = true }
+        conds.push({ col: cc, values: set, above })
         set.forEach(x => codes.add(x))
         if (set.size === 1) named[i] = codeName(c, cc, [...set][0]) ?? v
         return
       }
     }
-    conds.push({ col: levels[i], values: new Set([v]) })
+    conds.push({ col: levels[i], values: new Set([v]), above })
   })
   const sel: Selected[] = ds.map(d => {
     const cs = conds.map(k => ({ col: d.cols[k.col], ks: new Set(d.labels[k.col]?.flatMap((l, x) => (k.values.has(l) ? [x] : [])) ?? []) }))
@@ -796,13 +805,34 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
     }
     return { idx, val }
   })
-  return { sel, named, codes }
+  return { sel, named, codes, followed, holders: followed ? holdersOf(c, ds, sel) : [] }
+}
+
+/** The programs that hold a selection's rows, in the order they first do, where there are two or more; else none. */
+function holdersOf(c: Common, ds: YearData[], sel: Selected[]): Holder[] {
+  const by = new Map<string, number[]>()
+  ds.forEach((d, i) => {
+    const sums = new Map<string, number>()
+    sel[i].idx.forEach((r, j) => { const k = label(d, 'program_code', r); sums.set(k, (sums.get(k) ?? 0) + Math.abs(sel[i].val[j])) })
+    sums.forEach((v, k) => { if (v >= HOLDS_FROM) by.set(k, [...(by.get(k) ?? []), d.year]) })
+  })
+  if (by.size < 2) return []
+  return [...by].map(([k, years]) => ({ name: codeName(c, 'program_code', k) ?? k, years })).sort((a, b) => a.years[0] - b.years[0] || b.years.length - a.years.length)
+}
+
+/** Which programs a trend's service was in, for its subtitle and its citation. Empty where it was always in one. */
+export function holderWords(holders: Holder[]): string {
+  if (!holders.length) return ''
+  const all = holders.flatMap(h => h.years), shared = [...new Set(all.filter((y, i) => all.indexOf(y) !== i))].sort()
+  const list = listWords(holders.map(h => `${h.name} (${yearsWords(h.years)})`))
+  return shared.length ? ` This service was in more than one program: ${list}. The figures for ${yearsWords(shared)} add them together.`
+    : ` This trend follows the service from one program to another: ${list}.`
 }
 
 /**
  * What a click on a line's name selects (cbrief-061): for each line at a trend's level, by its code or label, its path in the
  * year shown. path is the trend's own, sel its rows that year, and m the outliner's measure. A line that covers two of the
- * City's labels that year opens the one with the most money. Not here: a line with no rows that year, because selecting it
+ * City's labels that year, or two programs, opens the one in the program selected, or else the one with the most money. Not here: a line with no rows that year, because selecting it
  * would mean changing the year, which only the reader does; and a line that the outliner has no row for, or that holds the
  * whole selection, because a click would change nothing.
  */
@@ -812,17 +842,20 @@ export function openPaths(d: YearData | undefined, lens: Lens, path: string[], s
   const cols = LEVELS[lens].slice(0, LEVELS[lens].indexOf(level) + 1), key = codeCol(level) ?? level
   const found = new Map<string, Map<string, { path: string[]; amount: number }>>()
   sel.idx.forEach((r, j) => {
-    const k = label(d, key, r), name = label(d, level, r)
+    const k = label(d, key, r)
+    // The row's own labels, because its program may not be the one selected. An activity level that the path or the trend
+    // passes over, for having fewer than two named ones, stays passed over
+    const to = cols.map((col, i) => (path[i] === ANY || (i >= path.length && col === 'activity' && col !== level) ? ANY : label(d, col, r))), name = to.join('\n')
     let g = found.get(k)
     if (!g) { g = new Map(); found.set(k, g) }
     let e = g.get(name)
-    // Activities above the level are passed over: the trend found fewer than two named ones
-    if (!e) { e = { path: cols.map((col, i) => path[i] ?? (col === 'activity' && col !== level ? ANY : label(d, col, r))), amount: 0 }; g.set(name, e) }
+    if (!e) { e = { path: to, amount: 0 }; g.set(name, e) }
     e.amount += sel.val[j]
   })
   const kids = children(d, lens, path, m), here = [String(path), String(rowPath(d, lens, path, m))]
   found.forEach((g, k) => {
-    const to = [...g.values()].reduce((a, b) => (Math.abs(b.amount) > Math.abs(a.amount) ? b : a)).path
+    const all = [...g.values()], own = all.filter(e => path.every((v, i) => v === e.path[i]))
+    const to = (own.length ? own : all).reduce((a, b) => (Math.abs(b.amount) > Math.abs(a.amount) ? b : a)).path
     const row = kids.some(n => n.path.length > path.length && n.path.length <= to.length && n.path.every((v, i) => v === to[i]))
     if (row || !here.includes(String(rowPath(d, lens, to, m)))) out.set(k, to)
   })
@@ -831,15 +864,16 @@ export function openPaths(d: YearData | undefined, lens: Lens, path: string[], s
 
 /**
  * A trend below the statement's lines, or under a lens that doesn't start with them: the selection and the level
- * under it, year by year. A coded level (programs, services, categories, sub-categories) is followed by its codes, so a
- * renamed unit or category stays one line: the selection is the codes that the year shown has under the path. Other
+ * under it, year by year. A coded level (programs, services, activities, categories, sub-categories) is followed by its
+ * codes, so a renamed unit or category stays one line: the selection is the codes that the year shown has under the path. Other
  * levels are followed by name. A level that every year passes over (a copied lookup, activities with fewer than two
- * named ones, one line only) is skipped. $0 placeholder codes never show as lines.
+ * named ones, one line only) is skipped. $0 placeholder codes, and rows that give no activity, never show as lines: the
+ * money of those rows is in the total only.
  */
 export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure): CodeLines {
   const levels = LEVELS[lens], depth = levels.length, lookups = LENS_INFO[lens]?.lookups ?? 0
   while (path.length && path[path.length - 1] === ANY) path = path.slice(0, -1)
-  const { sel, named, codes } = trendSelection(c, ds, year, lens, path, effectiveMeasure(lens, path, measure))
+  const { sel, named, codes, followed, holders } = trendSelection(c, ds, year, lens, path, effectiveMeasure(lens, path, measure))
   // A looked-up level has no codes of its own: its rows' key codes are checked, so the $0 placeholders that a
   // grouping doesn't place ("Not placed", cbrief-043) don't show as a line either
   const key = lookups ? LENS_INFO[lens].key : null
@@ -849,7 +883,7 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
     const sums = new Map<string, { values: (number | null)[]; names: Set<string>[] }>()
     ds.forEach((d, i) => sel[i].idx.forEach((r, j) => {
       const k = label(d, cc ?? col, r)
-      if (cc && hiddenCode(c, cc, k)) return
+      if (cc && noLine(c, cc, k)) return
       if (looked && key && hiddenCode(c, key, label(d, key, r))) return
       let g = sums.get(k)
       if (!g) { g = { values: ds.map(() => null), names: ds.map(() => new Set<string>()) }; sums.set(k, g) }
@@ -889,8 +923,8 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
   if (cc) groups.forEach((_g, k) => codes.add(k))
   const total: Series = { name: named[named.length - 1] ?? '', values: sel.map(s => (s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)) }
   const charted = !!level && (!!cc || levels.indexOf(level) < lookups)
-  const reason = level && !charted ? UNMATCHED[level] ?? UNMATCHED.commitment_item : undefined
-  return { level, charted, total, parts, named, codes: [...codes], reason, ...selected(ds, sel) }
+  const reason = level && !charted ? UNMATCHED : undefined
+  return { level, charted, total, parts, named, followed, holders, codes: [...codes], reason, ...selected(ds, sel) }
 }
 
 /** A trend's selection for the notes on it: its rows in each year, and how many programs they have. */
@@ -907,7 +941,7 @@ function selected(ds: YearData[], sel: Selected[]): Pick<CodeLines, 'sel' | 'pro
  */
 export function inputsTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure): CodeLines {
   while (path.length && path[path.length - 1] === ANY) path = path.slice(0, -1)
-  const { sel, named, codes } = trendSelection(c, ds, year, lens, path, effectiveMeasure(lens, path, measure))
+  const { sel, named, codes, followed, holders } = trendSelection(c, ds, year, lens, path, effectiveMeasure(lens, path, measure))
   const gather = (col: Col) => {
     const sums = new Map<string, (number | null)[]>()
     ds.forEach((d, i) => sel[i].idx.forEach((r, j) => {
@@ -928,7 +962,7 @@ export function inputsTrend(c: Common, ds: YearData[], year: number, lens: Lens,
     level: lines.length ? level : null, charted: lines.length > 0,
     total: { name: named[named.length - 1] ?? '', values: sel.map(s => (s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)) },
     parts: lines.map(([k, values]) => ({ name: display(level, k), values })),
-    named, codes: [...codes], ...selected(ds, sel),
+    named, followed, holders, codes: [...codes], ...selected(ds, sel),
   }
 }
 

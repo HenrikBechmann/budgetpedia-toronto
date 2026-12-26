@@ -10,7 +10,9 @@
 //   1  Budgetpedia groupings: every group with staff has figures in every year, equal to its programs' in the mapping file
 //      and output/staffing.csv, added up and then divided; the average total is pay and support together; the groups add up to the City's total
 //   2  City groupings: which groups have figures, by the rule (whole programs only, at least half of the positions), worked
-//      out here from the all-years table; the programs left out; and that a group of whole programs only is unchanged
+//      out here from the all-years table; the programs left out. A program is whole in a group with all of its direct
+//      service costs (cbrief-063). It also lists the programs that this makes whole and the rule for amounts, every row,
+//      doesn't, and checks that a group whose programs are all whole by both rules has the figures of its programs
 //   3  the list: for every selection with staffing, by every lens offered, and inside each of its rows, the rows add up to
 //      the total, and each program's row matches output/staffing.csv
 //   4  the moves: names, years and amounts against mappings/program-scope-changes.csv and the all-years table
@@ -141,32 +143,34 @@ function selections(d, lens) {
 
 // The all-years table: rows and expenses by year, program and service
 const unzip = spawnSync('unzip', ['-p', at('output/2019-2026.normalized-budget.zip'), '2019-2026.normalized-budget.csv'], { encoding: 'utf8', maxBuffer: 1 << 30 })
-const parts = Object.fromEntries(years.map(y => [y, new Map()]))   // "program service" → { rows, expenses }
+const parts = Object.fromEntries(years.map(y => [y, new Map()]))   // "program service" → { rows, direct, expenses }
 for (const r of csv(unzip.stdout)) {
-  const k = `${r.program_code} ${r.service_code}`, g = parts[r.year].get(k) ?? { rows: 0, expenses: 0 }
-  if (Number(r.amount) !== 0) g.rows++
+  const k = `${r.program_code} ${r.service_code}`, g = parts[r.year].get(k) ?? { rows: 0, direct: 0, expenses: 0 }
+  if (Number(r.amount) !== 0) { g.rows++; if (r.statement_line === 'Direct service costs') g.direct++ }
   if (r.adj_type === 'expense') g.expenses += Number(r.amount)
   parts[r.year].set(k, g)
 }
 
 // 2. City groupings
 {
-  const bad = [], lines = [], gains = [], map = file('mappings', 'service-functions.city.csv')
+  const bad = [], lines = [], gains = [], map = file('mappings', 'service-functions.city.csv'), direct = new Set()
   for (const [levelName, keyOf] of [['sections', r => r.city_section], ['categories', r => `${r.city_section} › ${r.city_category}`]]) {
     const n = { whole: 0, half: 0, under: 0, none: 0 }
     for (const y of years) {
       const d = data[y], place = new Map(map.filter(r => inYears(r.years, y)).map(r => [r.service_code, keyOf(r)]))
       const all = new Map(), groups = new Map()
-      for (const [k, { rows }] of parts[y]) {
+      for (const [k, { rows, direct: costs }] of parts[y]) {
         if (!rows) continue
         const [p, s] = k.split(' '), g = place.get(s)
-        all.set(p, (all.get(p) ?? 0) + rows)
+        const add = (m, key) => { const t = m.get(key) ?? { rows: 0, direct: 0 }; m.set(key, { rows: t.rows + rows, direct: t.direct + costs }) }
+        add(all, p)
         if (!g) { bad.push(`${y} ${k}: no place in the City groupings`); continue }
         const m = groups.get(g) ?? groups.set(g, new Map()).get(g)
-        m.set(p, (m.get(p) ?? 0) + rows)
+        add(m, p)
       }
       for (const [g, m] of groups) {
-        const whole = [...m].filter(([p, k]) => all.get(p) === k).map(([p]) => p), part = [...m.keys()].filter(p => !whole.includes(p))
+        const every = [...m].filter(([p, k]) => all.get(p).rows === k.rows).map(([p]) => p)
+        const whole = [...m].filter(([p, k]) => (all.get(p).direct ? all.get(p).direct === k.direct : all.get(p).rows === k.rows)).map(([p]) => p), part = [...m.keys()].filter(p => !whole.includes(p))
         const e = expected(y, whole), left = expected(y, part), path = g.split(' › ')
         const s = staffing.staffOf(c, d, 'functions.city', path), before = staffing.staffCodes(d, 'functions.city', path)
         const should = part.length === 0 || (e.n !== null && e.n >= (left.n ?? 0))
@@ -183,8 +187,10 @@ for (const r of csv(unzip.stdout)) {
           for (const p of named.keys()) bad.push(`${at}: names ${p}, which it holds whole`)
           for (const x of s.f.parts) if (!staffing.partWords(s.f).includes(`${x.name} (${staffing.positions(x.n)} positions`)) bad.push(`${at}: the words don't name ${x.name}`)
         }
-        if ((before !== null) !== (part.length === 0)) bad.push(`${at}: 1.3's rule disagrees about whole programs`)
-        if (before && !same(s.f, expected(y, before))) bad.push(`${at}: had figures in 1.3, and they changed`)
+        for (const p of every) if (!whole.includes(p)) bad.push(`${at}: ${p} has every row here, and isn't whole`)
+        for (const p of whole) if (!every.includes(p)) direct.add(`${y} ${p}`)
+        if ((before !== null) !== (every.length === m.size)) bad.push(`${at}: the rule for amounts disagrees about whole programs`)
+        if (before && !same(s.f, expected(y, before))) bad.push(`${at}: every program has every row here, and the figures aren't theirs`)
         if (e.n === null && left.n === null) n.none++
         else if (!part.length) n.whole++
         else if (s.f) { n.half++; gains.push(`${at}: ${s.f.n.toFixed(1)}. ${staffing.partWords(s.f)}`) }
@@ -193,6 +199,7 @@ for (const r of csv(unzip.stdout)) {
     }
     lines.push(`${n.whole + n.half + n.under} ${levelName}: ${n.whole} with every program whole, ${n.half} with at least half (new figures), ${n.under} under half; ${n.none} more with no staff`)
   }
+  lines.push(`whole by their direct service costs, with other rows elsewhere: ${[...direct].join(', ') || 'none'}`)
   if (LIST) lines.push(...gains)
   report(2, 'staffing in the City groupings', bad, lines)
 }
@@ -219,9 +226,9 @@ for (const r of csv(unzip.stdout)) {
           rows++
           if ((r.f?.n ?? null) === null && !r.why && !r.f?.tags) bad.push(`${at}: ${r.name} has a dash and no reason`)
           if (model.isProgram(l.level) && r.f) {
-            const own = staffing.staffCodes(d, lens, p, [...drill, { col: l.level, value: r.value }])
+            const own = [...new Set(model.select(d, lens, p, 'all', [...drill, { col: l.level, value: r.value }]).idx.map(i => label(d, 'program_code', i)))]
             programs++
-            if (own?.length !== 1 || !same(r.f, expected(y, own))) bad.push(`${at}: ${r.name} (${own}) ${words(r.f)}`)
+            if (own.length !== 1 || !same(r.f, expected(y, own))) bad.push(`${at}: ${r.name} (${own}) ${words(r.f)}`)
           }
           if (r.f && deep > 0) look([...drill, { col: l.level, value: r.value }], by, deep - 1)
         }

@@ -9,7 +9,8 @@ the price index and population in data/summaries/, and docs/2019-2026-all-years-
 
 - 2019-2026.normalized-budget.csv: every row of the eight yearly files, in their order, with their columns
   unchanged except produced_on. It adds a code and one steady name for each program, service, category and
-  sub-category, and the statement line that the row belongs to.
+  sub-category, the statement line that the row belongs to, and a code for its activity (activity_code, last but one,
+  so that the columns before it stay where they were), which is empty for services with no activity codes (cbrief-062).
 - 2019-2026.prices-and-population.csv: the two 2026 figures aren't published, so they are estimates, marked as such.
 - 2019-2026.notes-on-years.csv: the approved notes on years that can't be compared. Its measures column names the
   only dashboard measures that a note is for; empty means all of them (cbrief-055).
@@ -29,7 +30,8 @@ Checks, on the files read back from the finished zip. Any failure stops the scri
  3. each year adds up to zero within a dollar;
  4. the published rows are the City's rows in working/, by row number, label and amount to the cent. The only ones
     missing are the 2021 filler rows, which hold $0;
- 5. every row has all four codes and names, each code has one name, and the name is right for the code;
+ 5. every row has all four codes and names, each code has one name, and the name is right for the code.
+    Every row of a service in codes.activities.csv has the right activity code, and no other row has one;
  6. adding up statement_line gives every line of each statement.csv, in dollars to the cent and in rows, with no
     line left over on either side, and the operating surplus and balance;
  7. no two rows have the same year, source_row, entry_id and entry_line;
@@ -65,12 +67,12 @@ TABLE, PRICES, NOTES, MOVES, GUIDE_COPY = (f"{SPAN}.normalized-budget.csv", f"{S
 BLOB = "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/"
 
 LEVELS = ["program", "service", "category", "sub_category"]
-ADDED = [f"{lv}_{x}" for lv in LEVELS for x in ("code", "name")] + ["statement_line"]
-COLUMNS = (["year"] + ADDED[:-1]
+ADDED = [f"{lv}_{x}" for lv in LEVELS for x in ("code", "name")] + ["statement_line", "activity_code"]
+COLUMNS = (["year"] + ADDED[:-2]
            + ["program", "service", "activity", "expense_revenue", "category", "sub_category", "commitment_item", "amount"]
            + ["row_kind", "entry_id", "entry_line", "adj_type", "statement_line", "adj_category", "group", "is_offset",
               "flag", "rule_id", "group_rule_id"]
-           + ["source_file", "source_sheet", "source_row", "produced_on"])
+           + ["source_file", "source_sheet", "source_row", "activity_code", "produced_on"])
 CENT = D("0.01")
 
 
@@ -84,6 +86,7 @@ def rows_of(path):
 def table_rows():
     code_of, _ = dashboard.program_codes()
     tables, info = dashboard.level_codes()
+    with_activities = set(dashboard.activity_services())
     out = []
     for y in YEARS:
         programs = {name: c for (year, name), c in code_of.items() if year == y}
@@ -94,10 +97,11 @@ def table_rows():
             codes = {"program": programs.get(r["program"])}
             for lv in LEVELS[1:]:
                 codes[lv] = tables[y][lv].get(check_codes.key_of(lv, r, programs))
-            missing = [lv for lv, c in codes.items() if c is None]
+            activity = tables[y]["activity"].get((codes["service"], r["activity"])) if codes["service"] in with_activities else ""
+            missing = [lv for lv, c in [*codes.items(), ("activity", activity)] if c is None]
             if missing:
                 raise SystemExit(f"{y} row {r['source_row'] or r['entry_id']}: no code for its {missing}")
-            new = dict(r, statement_line=dashboard.line_of(r))
+            new = dict(r, statement_line=dashboard.line_of(r), activity_code=activity)
             for lv, c in codes.items():
                 new[f"{lv}_code"], new[f"{lv}_name"] = c, info[lv][c]["name"]
             out.append(new)
@@ -259,6 +263,7 @@ def guide_figures(rows, prices, notes, moves, size):
         f"{money(city['Expenses'])} of expenses", f"{money(city['Revenues'])} of revenues",
         f"${money(add(r for r in pub26 if r['expense_revenue'] == 'Expenses' and r['program_code'] == 'P21'))}",
         f"{sum(k for k in labels.values() if k > 1):,} of the City's {n(pub26)} rows",
+        f"have codes in {len({r['service_code'] for r in rows if r['activity_code']})} of them",
         f"{len(services)} services share {len(set(services.values()))} names",
         f"{millions(fire19)} in 2019", f"{price['2026'].normalize()} ÷ {price['2019'].normalize()}",
         f"{millions(fire19 * price['2026'] / price['2019'])} in 2026 dollars",
@@ -420,14 +425,21 @@ def check(data):
         if bad:
             problems.append(f"5: {lv} codes with no name, or not one right name: {bad[:5]}")
         print(f"{lv}: {len(names)} codes, {len(set().union(*names.values()))} names")
+    # The services with activity codes, read from the file itself
+    coded = {a["service_code"] for a in rows_of("mappings/codes.activities.csv")}
     for r in rows:
         y = int(r["year"])
         ok = (r["program_code"] == code_of.get((y, r["program"]))
               and r["service_code"] == tables[y]["service"].get((r["program_code"], r["service"]))
-              and all(r[f"{lv}_code"] == tables[y][lv].get((r["expense_revenue"], r[lv])) for lv in ("category", "sub_category")))
+              and all(r[f"{lv}_code"] == tables[y][lv].get((r["expense_revenue"], r[lv])) for lv in ("category", "sub_category"))
+              and r["activity_code"] == (tables[y]["activity"].get((r["service_code"], r["activity"])) if r["service_code"] in coded else ""))
         if not ok:
             problems.append(f"5: {y} row {r['source_row'] or r['entry_id']}: a code isn't the one for its label")
             break
+    activities = {r["activity_code"] for r in rows} - {""}
+    if not all(c in info["activity"] for c in activities):
+        problems.append("5: an activity code isn't in codes.activities.csv")
+    print(f"activity: {len(activities)} codes, on {sum(r['activity_code'] != '' for r in rows):,} rows of {len(coded)} services")
 
     keys = Counter((r["year"], r["source_row"], r["entry_id"], r["entry_line"]) for r in rows)
     if len(keys) != len(rows):

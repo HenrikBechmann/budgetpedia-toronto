@@ -4,7 +4,7 @@ This table has every row of the City of Toronto's approved operating budgets for
 
 ## Start here
 
-1. **Download** [2019-2026.normalized-budget.zip](../output/2019-2026.normalized-budget.zip) and unzip it. The table is `2019-2026.normalized-budget.csv`, about 62 MB. It is a CSV file, which spreadsheet programs and most data tools can open. If yours asks for a character set, choose UTF-8, and choose the comma as the separator. If you then see `â€“` in a name where a dash should be, the character set is wrong. With Python's `csv` module, open the file as `utf-8-sig`, or the first column's name will start with a hidden character.
+1. **Download** [2019-2026.normalized-budget.zip](../output/2019-2026.normalized-budget.zip) and unzip it. The table is `2019-2026.normalized-budget.csv`, about 63 MB. It is a CSV file, which spreadsheet programs and most data tools can open. If yours asks for a character set, choose UTF-8, and choose the comma as the separator. If you then see `â€“` in a name where a dash should be, the character set is wrong. With Python's `csv` module, open the file as `utf-8-sig`, or the first column's name will start with a hidden character.
 2. **Filter `year`** to the year or years that you want. Every amount is in that year's own dollars.
 3. **Choose whose figures you want.** For the City's own, keep only the rows where `row_kind` is `published`. For ours, keep every row, and use `statement_line` and `adj_type`.
 4. **Add up `amount`.** Expenses are positive and revenues are negative.
@@ -94,8 +94,9 @@ Each answer is for 2026, so you can check your method against it.
 **Use the codes, not the names.** The City renames and reorganizes its programs, services and categories. We give each one a code that stays the same through its renames, and one steady name, based on the latest one. Some names are tidied, such as Computers for the City's `Computes`. For example, `P21` is Fire Services in some years and Toronto Fire Services in others, and its `program_name` is always Toronto Fire Services.
 
 - **Two different services can have the same name.** The table's 199 services share 187 names, so a service's name alone isn't enough. Use `service_code`.
-- **Activities and commitment items have no codes.** Their names may change from year to year, so a name that disappears isn't always a cost that ended. One activity, `Financial and employment benefits administration`, ends in a hidden non-breaking space in 847 rows from 2019 to 2023, as in the City's files. From 2024 on it doesn't, so clean the ends of names before you match them.
-- **The same code doesn't prove the same scope.** A program can keep its name and take on new work, or give some up. The 28 notes in `2019-2026.notes-on-years.csv` say where we know that a change affects a comparison. They mention few of the services that moved between programs, which are in a list of their own.
+- **Activities have codes too, but only in some services.** Of the services in the table, activities have codes in 75 of them: those with two or more named activities in at least one year. For those, use `activity_code`, which stays the same through a rename. In the other services it is empty. `AC000` marks rows where the City gives no activity, so don't follow it from year to year.
+- **Commitment items have no codes.** Their names may change from year to year, so a name that disappears isn't always a cost that ended. One activity, `Financial and employment benefits administration`, ends in a hidden non-breaking space in 847 rows from 2019 to 2023, as in the City's files. From 2024 on it doesn't, so clean the ends of names before you match them.
+- **The same code doesn't prove the same scope.** A program can keep its name and take on new work, or give some up. The 43 notes in `2019-2026.notes-on-years.csv` say where we know that a change affects a comparison. They mention few of the services that moved between programs, which are in a list of their own.
 
 **Services move between programs.** When one does, the totals of both programs jump. Housing Secretariat's expenses went from $42.4 million in 2021 to $644.2 million in 2022, mostly because it took over Social Housing System Management, with $556.4 million of expenses in 2022, from Toronto Shelter and Support Services.
 
@@ -106,7 +107,7 @@ Each answer is for 2026, so you can check your method against it.
 
 **How to read the notes.** A `break` is a change between two years: figures on either side of it aren't comparable. A `period` is a stretch of years that differs from the rest. `statement_lines` and `codes` say what a note applies to, separated by `|`. `measures` is empty for a note that applies whatever is measured. `from` means that the note is only for the dashboard's measure "Where all the money comes from", which works out the taxes and general revenue that each program needs. `staffing` means that the note is only about the dashboard's staffing figures, which aren't in this table. The notes are the ones that the [dashboard](https://budgetpedia.ca/dashboard/) shows, so "here" in them means our statement. We may not have found every change.
 
-**The codes and names are ours.** The tables behind them give the reason for each match: [programs](../mappings/codes.programs.csv), [services](../mappings/codes.services.csv), [categories](../mappings/codes.categories.csv) and [sub-categories](../mappings/codes.sub-categories.csv).
+**The codes and names are ours.** The tables behind them give the reason for each match: [programs](../mappings/codes.programs.csv), [services](../mappings/codes.services.csv), [activities](../mappings/codes.activities.csv), [categories](../mappings/codes.categories.csv) and [sub-categories](../mappings/codes.sub-categories.csv).
 
 ## Prices and population
 
@@ -145,6 +146,7 @@ The table has each year's own dollars only. To adjust them, use `2019-2026.price
 | `rule_id` | The rule that set `adj_type`. Look it up in that year's file, such as [2026.classification.csv](../mappings/2026.classification.csv). Blank on added rows |
 | `group_rule_id` | The rule that set the statement line of a revenue or expense, in that year's file, such as [2026.groups.csv](../mappings/2026.groups.csv). Blank on transfers |
 | `source_file`, `source_sheet`, `source_row` | Where the row is in the City's own file. On an added row, the row number is the City's row that we split. It's blank where the City's file has no such row |
+| `activity_code` | Our code for the activity, in services that have activity codes. Empty in the others. The names are in [codes.activities.csv](../mappings/codes.activities.csv) |
 | `produced_on` | The date this version of the table was produced. Give it when you cite the table. It changes only when the contents change |
 
 **The lines of our statement:**

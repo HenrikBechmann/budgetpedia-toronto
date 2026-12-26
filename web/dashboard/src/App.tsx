@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Away } from './Away'
 import type { Col, Common, YearData } from './data'
 import { filtered, loadCommon, loadYear } from './data'
@@ -22,7 +22,7 @@ import { Trend } from './Trend'
 import { Seg } from './Seg'
 import { StaffGap, StaffPanel } from './Staff'
 import { STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_BY_INPUTS, STAFF_CHARTED, STAFF_DEEPEST, STAFF_NAMES, STAFF_WHERE, staffApplies, staffList, staffNoteFor, staffOf, staffPathOk } from './staffing'
-import { movesOf, moveNotes, unitsShown } from './moves'
+import { movesCited, movesOf, moveNotes, unitsShown } from './moves'
 import type { StaffChoice, StaffMeasure } from './staffing'
 import { Splitter } from './Splitter'
 import { CiteDialog, RowsDialog } from './Dialogs'
@@ -100,6 +100,22 @@ function checkLink(c: Common, st: State, data: Record<number, YearData>): { next
 /** The left lens in use: in trends, a lens that places programs by code can be restated in its last year's structure. */
 const lensIn = (st: State): Lens => (st.mode === 'trend' && st.restate && LENS_INFO[st.lens]?.restated) || st.lens
 
+/**
+ * Keeps the address to what the page shows (cbrief-063, part 3): a step of the breakdown that the measure or the year
+ * chosen doesn't have isn't shown, so a link, a citation or a download doesn't ask for it either. The state keeps it, so
+ * that going back to the measure shows it again. q: the query of what is shown, or null where it is the state's own.
+ */
+function Address({ q, onFixed }: { q: string | null; onFixed: () => void }) {
+  useLayoutEffect(() => {
+    if (q === null) return
+    const to = new URL(location.pathname + q, location.origin)
+    if (to.search === location.search) return
+    history.replaceState(null, '', to)
+    onFixed()
+  })
+  return null
+}
+
 export default function App() {
   const [c, setC] = useState<Common | null>(null)
   const [state, setState] = useState<State | null>(null)
@@ -115,6 +131,8 @@ export default function App() {
   const [notice, setNotice] = useState('')
   // Counts the clicks on the right that change the selection: the Select panel then shows it (cbrief-058)
   const [follow, setFollow] = useState(0)
+  // Drawn again after the address is corrected, because citations give it (Address)
+  const [, redraw] = useState(0)
   // The header and the settings bar stay in view while the page scrolls: their height places what sticks below them
   const [stickH, setStickH] = useState(0)
   const stick = useCallback((el: HTMLDivElement | null) => {
@@ -382,7 +400,8 @@ export default function App() {
   const movesFor = (x: (typeof figs)[number], alone = false) => {
     const rows = single || flowPanels ? select(x.d, L, x.side.path, 'all', x.side.drill).idx : x.bd.rows.idx
     const level = alone ? null : single ? slist?.level ?? null : flowPanels ? x.listLevel : x.bd.level
-    return moveNotes(c, moved(x.units(rows, level)), single ? 'staffing' : 'amounts').map(n => n.text)
+    const moves = moved(x.units(rows, level)), view = single ? 'staffing' : 'amounts'
+    return alone ? movesCited(c, moves, view) : moveNotes(c, moves, view).map(n => n.text)
   }
   const citation = (w: Which): Citation | null => {
     const x = figs.find(f => f.w === w)
@@ -401,6 +420,9 @@ export default function App() {
       revision: true,
     }
   }
+  // The address of what is shown, where a side has steps of the breakdown that aren't
+  const trimmed = s.mode !== 'trend' && ready && figs.some(x => x.side.drill.length < sideOf(x.w).drill.length)
+    ? toQuery({ ...s, ...Object.fromEntries(figs.map(x => [x.w, x.side])) }) : null
   document.title = `${selectionName(s.a)} · Dashboard · Budgetpedia Toronto`
 
   const year = s.a.year
@@ -464,6 +486,8 @@ export default function App() {
     />
   )
 
+  // Under By inputs, A and B can each have a type selected, which sets its measure: the measurements then name both
+  const bothNames = (a: Measure, b: Measure) => (a === b ? MEASURE_NAMES[a] : `${MEASURE_NAMES[a]} (A), ${MEASURE_NAMES[b].charAt(0).toLowerCase()}${MEASURE_NAMES[b].slice(1)} (B)`)
   let metrics = null
   if (s.mode === 'compare' && figs.length === 2) {
     const [A, B] = figs
@@ -535,10 +559,10 @@ export default function App() {
         shareName={fname ? `Share of all ${fname.charAt(0).toLowerCase()}${fname.slice(1)}` : undefined}
         level={!fl && A.bd.level && A.bd.level === B.bd.level ? A.bd.level : null}
         levelName={!fl && A.bd.level && A.bd.level === B.bd.level ? LEVEL_NAMES[A.bd.level] ?? null : null}
-        measureName={fl ? FLOW_NAMES[fl] : MEASURE_NAMES[A.m]}
+        measureName={fl ? FLOW_NAMES[fl] : bothNames(A.m, B.m)}
         staff={{ c, scale, a: A.staff, b: B.staff, first: staffOn }}
         fileName={fileBase(A.side, [], `${A.side.year}-and-${B.side.year}`)}
-        csvHead={`Measurements, A: ${A.side.year}, ${selectionName(A.side)}; B: ${B.side.year}, ${selectionName(B.side)}. ${noAmounts ? 'Staffing.' : fl ? `${FLOW_NAMES[fl]}, ${scaleWords(c, scale)}. ${WORKED_OUT}` : `${MEASURE_NAMES[A.m]}, ${scaleWords(c, scale)}.`} ` +
+        csvHead={`Measurements, A: ${A.side.year}, ${selectionName(A.side)}; B: ${B.side.year}, ${selectionName(B.side)}. ${noAmounts ? 'Staffing.' : fl ? `${FLOW_NAMES[fl]}, ${scaleWords(c, scale)}. ${WORKED_OUT}` : `${bothNames(A.m, B.m)}, ${scaleWords(c, scale)}.`} ` +
           `Source: Budgetpedia Toronto, from City of Toronto budgets.${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`}
       />
     )
@@ -696,6 +720,7 @@ export default function App() {
 
   return (
     <div className="app" style={{ '--stick-h': `${stickH}px` } as React.CSSProperties}>
+      <Address q={trimmed} onFixed={() => redraw(n => n + 1)} />
       <div className="printonly printhead">
         <p className="ptop"><strong>Budgetpedia Toronto</strong> · Dashboard · {today()}</p>
         <p>{printed}</p>

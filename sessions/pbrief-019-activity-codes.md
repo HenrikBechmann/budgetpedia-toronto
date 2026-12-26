@@ -1,6 +1,6 @@
 ---
 title: Propose codes for the City's activities, 2019 to 2026, so that trends can follow them
-status: done 2026-12-25 (approved by Henrik the same day; the trend notes' wording is still open)
+status: done 2026-12-25 (approved by Henrik the same day; the trend notes' wording 2026-12-26)
 written: 2026-12-25
 depends_on: pbrief-013 (service codes, approved 2026-12-22)
 ---
@@ -98,6 +98,7 @@ depends_on: pbrief-013 (service codes, approved 2026-12-22)
 - **All 293 rows** of `mappings/codes.activities.csv`, as proposed. Henrik was shown the counts and five of the judgement calls: Habitat, Grants, Festivals & Events, Social Policy, and Parks in 2020.
 - **The recommended answers to all seven questions,** with the Report's additions: AC000 for "Not assigned", with a gap in the line; links in words where a service has no activity codes; and, where two programs share a year, the page adds them and names both.
 - **Not approved yet: the wording of the trend notes.** It goes to Henrik with the coding brief. The planner proposes to leave out the first nine, because cbrief-058 already covers those moves, and to add one for Social Policy & Analysis, renamed Social Policy in 2024.
+- **The wording of the trend notes, approved by Henrik 2026-12-26,** in the planner session: "I agree with all your recommendations. proceed with everything, then deploy". 15 notes are in `mappings/trend-notes.csv`, and cbrief-062 builds them. What changed from the drafts below: the first nine are left out, as proposed above; `social-policy-2024` is added; the note on roads lost a clause that the files don't bear out; and the note `city-planning-2026` now names AC215 too.
 - **The planner's checks,** 2026-12-25: a separate script found exactly one code for every row of the 75 services in `output/`, in all eight years, and no code that isn't used. All four levels of `check_codes.py` pass.
 
 ## Report

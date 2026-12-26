@@ -2,7 +2,8 @@
 // support per position for a whole program, a group of programs or the whole City, in place of the amounts table, with the
 // estimate mark, the source and a citation. The year and the trail are the amounts panel's. Below the three figures is a
 // list of the programs or groups in the selection, with the same measures; a row opens it (cbrief-058, part 5). With
-// Show: Chart, the list is bars of one measure (cbrief-061, part 6).
+// Show: Chart, the list is bars of one measure (cbrief-061, part 6), and those of the average total have two parts, pay
+// and support (cbrief-063, part 2).
 
 import { useState } from 'react'
 import type { View } from 'vega'
@@ -121,7 +122,12 @@ export function StaffPanel({ c, f, head, selection, trail, scale, groupings, lis
   const drawn = !!bars && !!level && f.n !== null
   const barOf = (key: string, label: string, x: StaffFigures | null) => {
     const v = x?.n != null ? valueOf(x) : null
-    return x && v !== null ? [{ key, label, value: v, text: `${staffText(bars!, v, scale)}${x.estimated.length ? '*' : ''}` }] : []
+    if (!x || v === null) return []
+    const q = perPosition(c, x, scale), pay = q.ppp ?? 0
+    return [{
+      key, label, value: v, text: `${staffText(bars!, v, scale)}${x.estimated.length ? '*' : ''}`,
+      ...(bars === 'total' && { first: pay, firstText: dollars(pay), secondText: dollars(q.spp ?? 0) }),
+    }]
   }
   const drawnBars = drawn ? [
     ...list.rows.flatMap(r => barOf(r.value, r.name, r.f)).sort((a, b) => b.value - a.value),
@@ -177,6 +183,7 @@ export function StaffPanel({ c, f, head, selection, trail, scale, groupings, lis
               bars={drawnBars}
               domain={[Math.min(0, ...drawnBars.map(b => b.value)), Math.max(0, ...drawnBars.map(b => b.value))]}
               unit={bars === 'positions' ? staffName(bars, scale) : 'Average dollars per position'}
+              split={bars === 'total' ? [{ name: 'Average pay', color: PAY }, { name: 'Average support', color: SUPPORT }] : undefined}
               onPick={v => { if (list.rows.some(r => r.value === v)) onDrill({ col: level, value: v }) }}
               onView={setView}
             />

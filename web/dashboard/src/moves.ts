@@ -14,8 +14,24 @@ export type MoveView = 'amounts' | 'staffing' | 'both'
 /** "$83.0 million", with one decimal, as the notes give every amount. */
 const million = (v: number) => `$${(v / 1e6).toLocaleString('en-CA', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} million`
 
+/**
+ * What a move means for the staffing figures. The files don't show where the staff went, so this doesn't say that they
+ * moved too (Henrik, 2026-12-25). Where the counts are from before the move and the dollars from after it, the two
+ * programs are measured together.
+ */
+function staffWords(c: Common, m: Move): string {
+  const pair = measuredTogether(c, m.year), together = pair.includes(m.from) && pair.includes(m.to)
+  return together
+    ? `The City doesn't count staff by service. Council's ${m.year} staff counts are from before this move, and the detailed budget's pay is from after most of it, so the ${m.year} averages are for the two programs together. The two programs' staffing figures can't be compared across the change.`
+    : "The City doesn't count staff by service, so the two programs' staffing figures can't be compared across the change."
+}
+
 /** "Urban Forestry moved from … to … in 2026. Its expenses were $83.0 million in 2025 and $81.5 million in 2026." */
-export function moveText(c: Common, m: Move, view: MoveView): string {
+export const moveText = (c: Common, m: Move, view: MoveView): string =>
+  [moveWords(m, view), ...(view === 'amounts' ? [] : [staffWords(c, m)])].join(' ')
+
+/** The move itself, without what it means for staffing. */
+function moveWords(m: Move, view: MoveView): string {
   const part = m.stayed > 0
   const name = part ? `${m.after > m.stayed ? 'Most' : 'Part'} of ${m.old_service}` : m.old_service
   // The Office of Emergency Management is both the program and the service, so its name is there already
@@ -26,12 +42,6 @@ export function moveText(c: Common, m: Move, view: MoveView): string {
       ? `The service's expenses were ${million(m.before)} in ${m.year - 1}. In ${m.year} they are ${million(m.after)} in ${m.to_name} and ${million(m.stayed)} in ${m.stay_name ?? m.from_name}.`
       : `Its expenses were ${million(m.before)} in ${m.year - 1} and ${million(m.after)} in ${m.year}.`)
   }
-  // The files don't show where the staff went, so this doesn't say that they moved too (Henrik, 2026-12-25)
-  // Where the counts are from before the move and the dollars from after it, the two programs are measured together
-  const pair = measuredTogether(c, m.year), together = pair.includes(m.from) && pair.includes(m.to)
-  if (view !== 'amounts') words.push(together
-    ? `The City doesn't count staff by service. Council's ${m.year} staff counts are from before this move, and the detailed budget's pay is from after most of it, so the ${m.year} averages are for the two programs together. The two programs' staffing figures can't be compared across the change.`
-    : "The City doesn't count staff by service, so the two programs' staffing figures can't be compared across the change.")
   return words.join(' ')
 }
 
@@ -72,6 +82,21 @@ export const moveNotes = (c: Common, moves: Move[], view: MoveView, shown: Trend
   moves.filter(m => !told(m, shown)).map(m => ({
     id: `${MOVE_ID}${m.service}-${m.year}`, kind: 'break', years: [m.year - 1, m.year], lines: [], below: [], codes: [m.service], text: moveText(c, m, view), source: '',
   }))
+
+/**
+ * The moves in a citation, without the ones that another note shown already describes. Two services that moved between the
+ * same two programs in the same year share one explanation about staffing, after both (cbrief-063, part 3).
+ */
+export function movesCited(c: Common, moves: Move[], view: MoveView, shown: TrendNote[] = []): string[] {
+  const left = moves.filter(m => !told(m, shown))
+  if (view === 'amounts') return left.map(m => moveText(c, m, view))
+  const same = new Map<string, Move[]>()
+  for (const m of left) {
+    const k = `${m.from} ${m.to} ${m.year}`
+    same.set(k, [...(same.get(k) ?? []), m])
+  }
+  return [...same.values()].map(ms => [...ms.map(m => moveWords(m, view)), staffWords(c, ms[0])].join(' '))
+}
 
 /** More notes than this are folded under one line, so that they don't bury the others. */
 export const MOVES_OPEN = 3

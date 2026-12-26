@@ -23,7 +23,11 @@ const config = {
 // Save as SVG and PNG only: no full-screen view (cbrief-042, item 11)
 const actions = { export: true, source: false, compiled: false, editor: false, fullscreen: false }
 
-export interface Bar { key: string; label: string; value: number; text: string }
+export interface Bar {
+  key: string; label: string; value: number; text: string
+  /** Where the bars have two parts (split): the first part's amount, from zero, and each part's amount in words. */
+  first?: number; firstText?: string; secondText?: string
+}
 
 interface BarsProps {
   title: string
@@ -32,15 +36,22 @@ interface BarsProps {
   /** The range of the values, shared by the panels; room for the amounts is added here. */
   domain: [number, number]
   unit: string
+  /** Two parts that add up to each bar, end to end from zero, each with its name and colour (cbrief-063, part 2). */
+  split?: { name: string; color: string }[]
   onPick?: (key: string) => void
   onView?: (view: View | null) => void
 }
 
+/** The colour of a part of a split bar, which also gives the chart its legend. */
+const partColour = (split: { name: string; color: string }[], i: number) =>
+  ({ datum: split[i].name, type: 'nominal', scale: { domain: split.map(p => p.name), range: split.map(p => p.color) } })
+
 /** Horizontal bars in the order given, each with its amount. */
-export function Bars({ title, subtitle, bars, domain, unit, onPick, onView }: BarsProps) {
+export function Bars({ title, subtitle, bars, domain, unit, split, onPick, onView }: BarsProps) {
+  const cursor = onPick ? 'pointer' : 'default', bar = { type: 'bar', height: { band: 0.72 }, cursor }
   const spec: VisualizationSpec = {
     $schema: 'https://vega.github.io/schema/vega-lite/v6.json',
-    usermeta: { extent: domain },
+    usermeta: { extent: domain, ...(split && { split }) },
     title: { text: title, subtitle },
     width: 'container',
     height: { step: 24 },
@@ -48,10 +59,13 @@ export function Bars({ title, subtitle, bars, domain, unit, onPick, onView }: Ba
     encoding: {
       y: { field: 'label', type: 'nominal', sort: { field: 'order' }, title: null, axis: { labelLimit: 260, labelFontSize: 12, labelColor: INK, ticks: false, domain: false } },
       x: { field: 'value', type: 'quantitative', scale: { domain, nice: false }, title: unit, axis: { grid: true, tickCount: 5, format: ',~f' } },
-      tooltip: [{ field: 'label', title: 'Item' }, { field: 'text', title: 'Amount' }],
+      tooltip: [{ field: 'label', title: 'Item' }, { field: 'text', title: split ? 'Total' : 'Amount' }, ...(split ? [{ field: 'firstText', title: split[0].name }, { field: 'secondText', title: split[1].name }] : [])],
     },
     layer: [
-      { mark: { type: 'bar', color: SERIES[0], cornerRadiusEnd: 4, height: { band: 0.72 }, cursor: onPick ? 'pointer' : 'default' } },
+      ...(split ? [
+        { mark: bar, encoding: { x: { field: 'first', stack: null }, color: partColour(split, 0) } },
+        { mark: { ...bar, cornerRadiusEnd: 4 }, encoding: { x: { field: 'value', stack: null }, x2: { field: 'first' }, color: partColour(split, 1) } },
+      ] : [{ mark: { ...bar, color: SERIES[0], cornerRadiusEnd: 4 } }]),
       {
         mark: { type: 'text', align: { expr: "datum.value < 0 ? 'right' : 'left'" }, dx: { expr: 'datum.value < 0 ? -4 : 4' }, color: INK, fontSize: 12 },
         encoding: { text: { field: 'text' } },
@@ -476,6 +490,8 @@ function stackedBars(out: any, width: number): any {
   // A pixel for each unit, from the top
   const y = { type: 'quantitative', scale: { domain: [0, height], reverse: true, nice: false, zero: false }, axis: null }
   const end = (side: string) => ({ expr: `datum.value ${side} 0 ? 4 : 0` })
+  const ys = { y: { ...y, field: 'top' }, y2: { field: 'bottom' } }
+  const split = out.usermeta.split as { name: string; color: string }[] | undefined
   // Text in ink over the same text edged in white
   const text = (mark: object, encoding: object) => [
     { mark: { type: 'text', align: 'left', fontSize: 12, cursor, ...mark, color: '#fff', stroke: '#fff', strokeWidth: 3, strokeJoin: 'round' }, encoding },
@@ -487,10 +503,13 @@ function stackedBars(out: any, width: number): any {
     data: { values },
     encoding: { tooltip: out.encoding.tooltip },
     layer: [
-      {
+      ...(split ? [
+        { mark: { type: 'rect', cursor }, encoding: { x: { ...x, field: 'first' }, x2: { datum: 0 }, ...ys, color: partColour(split, 0) } },
+        { mark: { type: 'rect', cursor, cornerRadiusTopRight: 4, cornerRadiusBottomRight: 4 }, encoding: { x: { ...x, field: 'value' }, x2: { field: 'first' }, ...ys, color: partColour(split, 1) } },
+      ] : [{
         mark: { type: 'rect', color: SERIES[0], cursor, cornerRadiusTopRight: end('>'), cornerRadiusBottomRight: end('>'), cornerRadiusTopLeft: end('<'), cornerRadiusBottomLeft: end('<') },
-        encoding: { x: { ...x, field: 'value' }, x2: { datum: 0 }, y: { ...y, field: 'top' }, y2: { field: 'bottom' } },
-      },
+        encoding: { x: { ...x, field: 'value' }, x2: { datum: 0 }, ...ys },
+      }]),
       ...text({ baseline: 'middle', dx: 4 }, { x: { ...x, field: 'end' }, y: { ...y, field: 'mid' }, text: { field: 'text' } }),
       ...text({ baseline: 'top', lineHeight: NAME_LH }, { x: { value: 0 }, y: { ...y, field: 'name' }, text: { field: 'lines' } }),
     ],

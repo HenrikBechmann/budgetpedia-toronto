@@ -11,7 +11,7 @@ import type { Flow } from './allmoney'
 import { flowNotes, flowTrend, noteFor, PART_FROM, PARTS } from './allmoney'
 import { BarsSeg, Columns, FlowGap, flowLine, Legend, WORKED_OUT } from './Money'
 import {
-  FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, NET_NOTE, NO_SERVICES, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, filterOverlapNote, inputsTrend, isTypeLens, listWords,
+  FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, MEASURE_NAMES, NET_NOTE, NO_SERVICES, OTHER_NAME, cents, chartedRows, codeCol, codeTrend, effectiveMeasure, factor, filterOverlapNote, holderWords, inputsTrend, isTypeLens, listWords,
   money, noteHolds, pathName, pct, retrieved, rowTrendSeries, scaleWords, select, tickRow, trendSeries, unitFor, yearsWords,
 } from './model'
 import { Lines, OTHER, SaveChart, SERIES } from './Chart'
@@ -19,7 +19,7 @@ import { CiteLine, download } from './Dialogs'
 import { unitWords } from './Panel'
 import { PHONE } from './phone'
 import type { MoveView } from './moves'
-import { MOVE_ID, moveNotes, MOVES_OPEN, movesOf, movesSummary, unitsShown } from './moves'
+import { MOVE_ID, moveNotes, MOVES_OPEN, movesCited, movesOf, movesSummary, unitsShown } from './moves'
 import { VERSION_WORDS } from './version'
 import { Seg } from './Seg'
 import { StaffGap } from './Staff'
@@ -764,8 +764,8 @@ function staffYearNotes(c: Common, lens: Lens, path: string[], t: StaffTrend, wh
  */
 function trendMoves(c: Common, rows: { d: YearData; idx: number[] }[], lens: Lens, path: string[], level: Col | null, view: MoveView, shown: TrendNote[]) {
   const inside = (m: Move) => c.years.includes(m.year - 1) && c.years.includes(m.year)
-  const notes = (lv: Col | null) => moveNotes(c, movesOf(c, unitsShown(rows, lens, path, [], lv), inside), view, shown)
-  return { all: notes(level), own: notes(null).map(n => n.text) }
+  const moves = (lv: Col | null) => movesOf(c, unitsShown(rows, lens, path, [], lv), inside)
+  return { all: moveNotes(c, moves(level), view, shown), own: movesCited(c, moves(null), view, shown) }
 }
 
 /** Notes in the order of their years, earliest first, whatever their kind or file row (cbrief-041, item 7). */
@@ -774,8 +774,8 @@ const byYear = (ns: TrendNote[]) => [...ns].sort((a, b) => a.years[0] - b.years[
 /**
  * Trends below the statement's lines, and under the lenses that don't start with them: the selection's lines year by
  * year. A coded level is charted, a line for each code, and so are the levels a lens places by program code: up to six
- * lines, or the five largest, or the rows ticked, and Other. Activities and commitment items aren't matched across
- * years, so they are a table. Under the Organization lens as published, each year is under its own placement;
+ * lines, or the five largest, or the rows ticked, and Other. Commitment items aren't matched across years,
+ * so they are a table. From a service down, the trend follows the service to whichever program has it, and says so. Under the Organization lens as published, each year is under its own placement;
  * restated, under the last year's placement of each code.
  */
 function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, ticked, onTick, foot, byInputs, onByInputs, onOpen }: {
@@ -810,12 +810,13 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
   const placed = !!info?.lookups && !(inputs && !path.length)
   const how = !placed ? ''
     : grouped ? ` Each ${byProgram ? 'program' : 'service'} is in the same place in every year, so there is no choice of structure here.`
+    : t.followed ? " The service is followed through every year, wherever that year's structure places it."
     : R ? ` In the ${R.year} structure: each year's figures under the ${R.year} placement of their program's code.` : ` As published: each year's figures under that year's own placement.`
   const follow = inputs
     ? level === 'line' ? ` The lines are our statement's, not the City's categories.${rows.length === 1 ? ` All of it is in one line: ${rows[0].name}.` : ''}` : level === 'type' ? ' Net cost is expenses less revenues, so revenues are negative here.' : ''
     : coded ? ` Each ${levelName} is one line for all years, under its latest name.` : level && !t.charted ? " As each year's detailed budget labels it." : ''
   const net = effectiveMeasure(lens, path, measure) === 'net' ? ` ${NET_NOTE}` : ''
-  const sub = `Approved budgets, ${words}.${net}${how}${follow}`
+  const sub = `Approved budgets, ${words}.${net}${how}${follow}${holderWords(t.holders)}`
   // 038-5: dashes explained where there are any
   const dash = !rows.some(r => r.values.includes(null)) ? ''
     : inputs ? 'A dash means that the selection had nothing there in that year\'s budget.'
@@ -825,7 +826,7 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
   const charted = chart && t.charted
   const many = charted ? chartedRows(rows, ticked) : null
   const yearly = codeNotes(c, lens, path, t.codes, inputs ? rows.map(r => r.name) : [],
-    n => noteHolds(n, ds.map(d => ({ d, s: select(d, lens, path, effectiveMeasure(lens, path, measure)) }))))
+    n => noteHolds(n, t.sel.map(({ d, idx }) => ({ d, s: { idx, val: [] } }))))
   const moved = trendMoves(c, t.sel, lens, path, level, 'amounts', yearly)
   const notes = byYear([...yearly, ...moved.all])
   const head = level === 'type' ? '' : level ? cap(levelName) : ''
@@ -845,7 +846,7 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
       )}
       <AmountsTable c={c} head={head} rows={level ? rows : []} many={many} ticked={ticked} onTick={onTick} cell={cell} total={sum} onOpen={onOpen} />
       <YearNotes c={c} notes={notes} />
-      {placed ? (
+      {placed && (grouped || !t.followed) ? (
         <ul className="notes">
           {byProgram ? (
             <li>

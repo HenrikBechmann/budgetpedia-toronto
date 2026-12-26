@@ -44,6 +44,11 @@ in front. Checks, and stops on failure: every label in that table is in the
 years it names; no other label starts with a stray prefix; and no display label
 is the same as another label of the same column and year, which would merge them.
 
+Each row of a service that is in mappings/codes.activities.csv also has an activity
+code (cbrief-062), found from its service's code and its activity's name. A row of any
+other service has an empty one. AC000, the code for rows that give no activity, is
+marked "none", because it can hold money but isn't an activity to follow.
+
 Checks, and stops on failure: each year's rows add up to every line of its
 statement, to the cent, and the row count equals the file's. Every row has a
 program code (from mappings/codes.programs.csv, by year and published name), and
@@ -84,9 +89,11 @@ read = lambda p: csv.DictReader(open(repo / p, encoding="utf-8-sig"))
 # The columns kept for each row. Those with labels are stored once per year in "labels".
 LABELLED = ["source_file", "source_sheet", "program_code", "program", "service", "activity", "category", "sub_category",
             "commitment_item", "type", "line", "adj_category", "flag", "row_kind", "entry_id",
-            "service_code", "category_code", "sub_category_code"]
-# The coded levels below the program, and their files, from ai-scripts/check_codes.py, which matches the names
-CODED = {"service": "service_code", "category": "category_code", "sub_category": "sub_category_code"}
+            "service_code", "category_code", "sub_category_code", "activity_code"]
+# The coded levels below the program, and their files, from ai-scripts/check_codes.py, which matches the names.
+# Activities come after services, because their key holds the service's code. Only the services in codes.activities.csv
+# have activity codes: a row of any other has an empty one (cbrief-062)
+CODED = {"service": "service_code", "activity": "activity_code", "category": "category_code", "sub_category": "sub_category_code"}
 COLUMNS = LABELLED + ["source_row", "is_offset", "amount"]
 
 
@@ -123,7 +130,8 @@ def trend_notes():
     A period shows when either year is within it. Which one a note is, is data: the kind column.
     So is a note that shows under some measures only: the measures column."""
     out, waiting, seen = [], [], set()
-    known = {r["code"] for f in ("codes.programs.csv", "codes.services.csv", "codes.categories.csv", "codes.sub-categories.csv")
+    known = {r["code"] for f in ("codes.programs.csv", "codes.services.csv", "codes.categories.csv", "codes.sub-categories.csv",
+                                    "codes.activities.csv")
              for r in mread(f)}
     for i, r in enumerate(mread("trend-notes.csv"), start=2):
         where = f"trend-notes.csv line {i} ({r['note_id']})"
@@ -181,10 +189,13 @@ def level_codes():
     ai-scripts/check_codes.py (approved rows only), and every code's name and whether it is hidden:
     {level: {code: {"name": ..., "hidden": ...}}}, programs included.
 
-    A code's name is its display name in the latest year it has. A code is hidden when every row of it is a
-    placeholder with $0 only, or not a unit at all (the 2021 filler rows): those never show as lines."""
+    A code's name is its display name in the latest year it has, corrected as its label is, from
+    mappings/display-labels.csv. A code is hidden when every row of it is a
+    placeholder with $0 only, or not a unit at all (the 2021 filler rows): those never show as lines. The code for rows
+    that give no activity (AC000) is marked "none" instead: it's no line either, but it can hold money."""
     import check_codes
     check_codes.M = MAPPINGS
+    shown, _ = display_labels()
     tables = {y: {lv: check_codes.codes_for(lv, y, True)[0] for lv in CODED} for y in YEARS}
     info = {}
     for lv, f in [("program", "codes.programs.csv")] + [(lv, check_codes.LEVELS[lv][0]) for lv in CODED]:
@@ -196,8 +207,13 @@ def level_codes():
             if r["code"] not in latest or last > latest[r["code"]][0]:
                 latest[r["code"]] = (last, r["display_name"])
             hidden[r["code"]] &= r["change"].startswith(("placeholder", "not a"))
-        info[lv] = {c: {"name": n, **({"hidden": True} if hidden[c] else {})} for c, (_, n) in sorted(latest.items())}
+        info[lv] = {c: {"name": shown[lv].get(n, n), **({"none": True} if c == check_codes.NO_ACTIVITY_CODE else {"hidden": True} if hidden[c] else {})} for c, (_, n) in sorted(latest.items())}
     return tables, info
+
+
+def activity_services():
+    """The services whose activities have codes: those in codes.activities.csv, approved rows only."""
+    return sorted({r["service_code"] for r in mread("codes.activities.csv") if approved(r)})
 
 
 def groupings_as_of(files):
@@ -536,13 +552,17 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list, codes
     placed = defaultdict(D)   # (lens, place, type, line): the place is the looked-up levels from the top, as far as each goes, then the code
     counts = defaultdict(int)
     by_code = defaultdict(D)  # (level, code)
+    with_activities = set(activity_services())
     for r in rows:
         code = code_of.get((y, r["program"].strip()))
         if code is None:
             raise SystemExit(f"{y}: row {r['source_row']} {r['program']!r} has no program code")
         v = dict(r, type=r["adj_type"], line=line_of(r), program_code=code)
         for lv, col in CODED.items():
-            k = (code, r["service"]) if lv == "service" else (r["expense_revenue"], r[lv])
+            k = (code, r["service"]) if lv == "service" else (v["service_code"], r[lv]) if lv == "activity" else (r["expense_revenue"], r[lv])
+            if lv == "activity" and k[0] not in with_activities:
+                v[col] = ""
+                continue
             if k not in codes[lv]:
                 raise SystemExit(f"{y}: row {r['source_row']} {k} has no {lv} code (ai-scripts/check_codes.py --level {lv})")
             v[col] = codes[lv][k]
@@ -665,7 +685,7 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list, codes
     for lv in CODED:
         if sum(a for (l2, _), a in by_code.items() if l2 == lv) != total:
             raise SystemExit(f"{y}: the {lv} codes don't add up to the year's total")
-    money_hidden = [(lv, c, a) for (lv, c), a in by_code.items() if code_info[lv][c].get("hidden") and a != 0]
+    money_hidden = [(lv, c, a) for (lv, c), a in by_code.items() if c and code_info[lv][c].get("hidden") and a != 0]
     if money_hidden:
         raise SystemExit(f"{y}: hidden codes hold money: {money_hidden}")
 
@@ -675,7 +695,7 @@ def export_year(y, table, years, code_of, name_of, lens_list, filter_list, codes
     (OUT / f"year-{y}.json").write_text(json.dumps(data, separators=(",", ":"), ensure_ascii=False))
     byf = {(f, x): (counts[f, x], sum((v for (g2, x2, t, _), v in under.items() if g2 == f and x2 == x and t == "expense"), D(0)))
            for f, x in counts}
-    return len(out), sums, st, changed, byf, set(labels["program_code"]), {lv: len(labels[c]) for lv, c in CODED.items()}
+    return len(out), sums, st, changed, byf, set(labels["program_code"]), {lv: len([x for x in labels[c] if x]) for lv, c in CODED.items()}
 
 
 def staffing(with_rows):
@@ -762,7 +782,7 @@ def main():
                           "amount": float(s["amount"]), "rows": int(s["rows"])} for s in st]
         print(f"{y}: {n} rows, revenues {-sums['revenue', '']/1000000:,.1f}M, expenses {sums['expense', '']/1000000:,.1f}M,"
               f" transfers {sums['transfer', '']/1000000:,.1f}M; matches the statement; {changed} labels shown differently")
-        print(f"  every row has a code at each coded level, and they add up to the total: "
+        print(f"  every row has a code at each coded level (activities: every row of the services with activity codes), and they add up to the total: "
               + ", ".join(f"{k} codes {v}" for k, v in used.items()))
         lens_names = ", ".join(L["label"] + (f" ({L['grouping_label']})" if "grouping" in L else "")
                                + (" (also in the last year's structure)" if "restated" in L else "") for L in lens_list if "lookup" in L)

@@ -62,7 +62,7 @@ export interface StatementLine { section: string; item: string; group: string; a
  */
 export interface TrendNote {
   id: string; kind: 'break' | 'period'; years: number[]; lines: string[]; below: string[]
-  codes: string[]     // the program, service, category and sub-category codes it is shown on (cbrief-040)
+  codes: string[]     // the program, service, activity, category and sub-category codes it is shown on (cbrief-040)
   measures?: string[] // the only measures it shows under, as the address names them ("from"), or "staffing" for the staffing figures alone; none: every measure (cbrief-055, cbrief-061)
   text: string; source: string
 }
@@ -78,8 +78,11 @@ export interface Move {
   before: number; after: number; stayed: number
 }
 
-/** A code's name for people (the display name of its latest year), and whether it is only a placeholder that never shows. */
-export interface CodeInfo { name: string; hidden?: boolean }
+/**
+ * A code's name for people (the display name of its latest year), and whether it is only a placeholder that never shows.
+ * none: the code of rows for which the City gives no activity. They can hold money, but they are no line of a trend.
+ */
+export interface CodeInfo { name: string; hidden?: boolean; none?: boolean }
 
 /**
  * A program's staffing in a year, from output/staffing.csv (cbrief-042). n: operating positions, or null;
@@ -109,7 +112,7 @@ export interface Common {
   links: Record<string, { explanation: string; sheet: string; ods: string }>
   statements: Record<string, StatementLine[]>
   display: Partial<Record<Col, Record<string, string>>>  // published label -> label shown
-  codes: Record<string, Record<string, CodeInfo>>         // "program", "service", "category", "sub_category" -> code -> its name
+  codes: Record<string, Record<string, CodeInfo>>         // "program", "service", "activity", "category", "sub_category" -> code -> its name
   corporate_accounts: Record<string, string[]>            // year -> the program codes where the City collects its taxes
   /** year -> program code -> how its taxes and general revenue compares with the net budget in the City's budget book
    *  (mappings/program-book-net.csv). A program without an entry makes no claim. */

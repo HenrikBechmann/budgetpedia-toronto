@@ -39,13 +39,11 @@ Activity trends follow Henrik's live review (Henrik, 2026-12-25: "agreed"). They
 
 2. **Then the rest of the budget backlog:** matching activities (below), small multiples, and the small follow-ups below. One idea: copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
 
-3. **A detailed review of Measure** (Henrik, 2026-12-26: "I want to review Measure in detail at some point (not now)"): the Measure choice in the dashboard's Settings.
-
-4. **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
+3. **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
 
 **For 2027:** decide whether to split the TTC's staff between its two programs by the budget book's Wheel-Trans total, instead of by pay (cbrief-050, question 2). It will also be the first real use of the `prepare-staff-positions` skill, which has been tested on 2020 only.
 
-**Settled, and worth knowing:** net cost stays in the Measure menu, because it's the only balance for services, activities and functions (Henrik, 2026-12-24). "Expenses" and "Revenues" keep their names, and "where the money goes" and "comes from" are for the combinations. Problem reports go to GitHub issues or Henrik's Bluesky profile.
+**Settled, and worth knowing:** Measure needs no further review (Henrik, 2026-12-26). Net cost stays in the Measure menu, because it's the only balance for services, activities and functions (Henrik, 2026-12-24). "Expenses" and "Revenues" keep their names, and "where the money goes" and "comes from" are for the combinations. Problem reports go to GitHub issues or Henrik's Bluesky profile.
 
 **Not checked by anyone:** the dashboard in Safari, in Firefox and on an iPhone. Henrik's trials were on an Android phone.
 

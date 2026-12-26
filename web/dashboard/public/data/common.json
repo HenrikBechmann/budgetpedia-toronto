@@ -439,7 +439,8 @@
     "P18",
     "S026",
     "S027",
-    "S034"
+    "S034",
+    "AC215"
    ],
    "text": "The 2025 budget book says that parts of City Planning, Transportation Services, and Engineering and Construction Services would move to the new Development Review division in 2025. The detailed budget shows the move in 2026 instead. City Planning's expenses fall from $67.4 million to $45.0 million, and Development Review's rise from $9.7 million to $57.0 million. The staff moved too. The 2026 budget book gives 2025 figures in the new structure, before recoveries: on that footing City Planning rises from $46.1 million to $48.5 million, and Development Review from $54.6 million to $58.3 million. The files don't say how much came from each division.",
    "source": "2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf p.163; 2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf p.264; output/2025 and 2026.normalized-budget.csv; output/staffing.csv"
@@ -535,6 +536,260 @@
    "measures": [
     "staffing"
    ]
+  },
+  {
+   "id": "equity-2020",
+   "kind": "break",
+   "years": [
+    2019,
+    2020
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC017",
+    "S170"
+   ],
+   "text": "Equity, Diversity and Human Rights was a service of its own in 2019. It was moved into this service in 2020.",
+   "source": "mappings/codes.services.csv, S170"
+  },
+  {
+   "id": "corporate-information-2020",
+   "kind": "break",
+   "years": [
+    2019,
+    2020
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC011",
+    "AC015"
+   ],
+   "text": "Corporate Information Production Services was moved from Open Government to Make Government Work, in the same office, in 2020.",
+   "source": "working/2019 and 2020.operating-budget.csv"
+  },
+  {
+   "id": "parks-activities-2020",
+   "kind": "break",
+   "years": [
+    2019,
+    2020
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC137",
+    "AC138",
+    "AC139",
+    "AC140",
+    "AC142",
+    "AC143",
+    "AC144",
+    "AC146",
+    "AC147"
+   ],
+   "text": "In 2020 the City replaced five of the activities in Parks with four new ones. The detailed budget doesn't show what went where, so the old lines end and the new ones start.",
+   "source": "working/2019 and 2020.operating-budget.csv"
+  },
+  {
+   "id": "311-activities-2021",
+   "kind": "period",
+   "years": [
+    2021
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "S002"
+   ],
+   "text": "In 2021 the detailed budget doesn't divide this service into activities, so they have a gap that year.",
+   "source": "working/2021.operating-budget.csv"
+  },
+  {
+   "id": "road-activities-2020",
+   "kind": "period",
+   "years": [
+    2020
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC218",
+    "AC219",
+    "AC221",
+    "AC222",
+    "AC223"
+   ],
+   "text": "In 2020 the detailed budget spreads the money for contracts and road salt over more of this service's activities than in 2019 and 2021. Compare the service as a whole instead.",
+   "source": "working/2019 to 2021.operating-budget.csv"
+  },
+  {
+   "id": "shelter-sites-2021",
+   "kind": "break",
+   "years": [
+    2020,
+    2021
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC154"
+   ],
+   "text": "The budget for this activity doubled in 2021, from $284.0 million to $571.6 million. We think that it is mostly the cost of temporary shelter sites in the pandemic: the City's budget note puts them at $281.3 million.",
+   "source": "working/2020 and 2021.operating-budget.csv; 2021.Shelter, Support and Housing Administration.971f-2021-Public-Book-SSHA-V1.pdf p. 12"
+  },
+  {
+   "id": "311-services-2022",
+   "kind": "break",
+   "years": [
+    2021,
+    2022
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC001",
+    "AC002",
+    "AC003",
+    "AC228",
+    "AC229",
+    "S165",
+    "S166"
+   ],
+   "text": "Until 2021, 311's business processing, information and performance reporting were services of their own. In 2022 they were moved into 311 Service Delivery.",
+   "source": "mappings/codes.services.csv, S165 and S166"
+  },
+  {
+   "id": "financial-strategies-2021",
+   "kind": "period",
+   "years": [
+    2021,
+    2022,
+    2023
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "S185"
+   ],
+   "text": "From 2021 to 2023 the detailed budget gives no activity for this service, so its activities end in 2020.",
+   "source": "working/2021 to 2023.operating-budget.csv"
+  },
+  {
+   "id": "housing-stability-2023",
+   "kind": "break",
+   "years": [
+    2022,
+    2023
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC005",
+    "AC006",
+    "AC154",
+    "AC155"
+   ],
+   "text": "In 2023 most of Housing Stability Policy & Strategic Investments, and a smaller part of Emergency Shelter & Related Support, seem to have moved to two new activities in the Housing Secretariat. This is our reading of the amounts.",
+   "source": "working/2022 and 2023.operating-budget.csv"
+  },
+  {
+   "id": "housing-stability-2024",
+   "kind": "break",
+   "years": [
+    2023,
+    2024
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC005",
+    "AC006"
+   ],
+   "text": "We think that these two activities were renamed in 2024: Eviction Prevention Services to Habitat, and Housing Stability Policy to Grants. The second also grew, from $49.0 million to $91.3 million.",
+   "source": "working/2023 and 2024.operating-budget.csv"
+  },
+  {
+   "id": "festivals-2021",
+   "kind": "break",
+   "years": [
+    2020,
+    2021
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC035"
+   ],
+   "text": "This activity was called City-Produced Festivals & Events until 2020. In 2021 its budget doubled, and grants and transfers are new, so it may cover more.",
+   "source": "working/2020 and 2021.operating-budget.csv"
+  },
+  {
+   "id": "community-safety-2024",
+   "kind": "break",
+   "years": [
+    2023,
+    2024
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC158",
+    "S114"
+   ],
+   "text": "In 2024 almost all of Community Safety was moved to a service of its own, Community Safety and Wellbeing.",
+   "source": "mappings/codes.services.csv, S114"
+  },
+  {
+   "id": "financial-reporting-2024",
+   "kind": "break",
+   "years": [
+    2023,
+    2024
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC163",
+    "AC164",
+    "AC166"
+   ],
+   "text": "We think that three activities were merged into this one in 2024. Add the three together before comparing.",
+   "source": "working/2023 and 2024.operating-budget.csv"
+  },
+  {
+   "id": "fair-pass-2025",
+   "kind": "break",
+   "years": [
+    2024,
+    2025
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC167",
+    "AC169",
+    "S118",
+    "S119"
+   ],
+   "text": "In 2025 Social Policy falls by $14.6 million and HSI-Application to Service rises by $18.6 million. We think that this is mostly the Fair Pass transit discount moving between them.",
+   "source": "working/2024 and 2025.operating-budget.csv; 2025.96a6-2025-City-of-Toronto-Budget-Summary.pdf p. 132, which puts Fair Pass under Human Services Integration in 2025"
+  },
+  {
+   "id": "social-policy-2024",
+   "kind": "break",
+   "years": [
+    2023,
+    2024
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "AC169"
+   ],
+   "text": "We think that Social Policy & Analysis was renamed Social Policy in 2024. Its budget also grew, from $11.4 million to $20.4 million.",
+   "source": "working/2023 and 2024.operating-budget.csv"
   }
  ],
  "revision": {
@@ -2803,6 +3058,807 @@
    },
    "S200": {
     "name": "Zoo Fundraising & Strategic Partnerships"
+   }
+  },
+  "activity": {
+   "AC000": {
+    "name": "Not assigned",
+    "none": true
+   },
+   "AC001": {
+    "name": "TO-CX Business Processng"
+   },
+   "AC002": {
+    "name": "TO-CX Information/Content Management"
+   },
+   "AC003": {
+    "name": "TO-CX Performance Reporting"
+   },
+   "AC004": {
+    "name": "TO-CX Service Delivery"
+   },
+   "AC005": {
+    "name": "AF-Housing Stability Services- Habitat"
+   },
+   "AC006": {
+    "name": "AF-Housing Stability Services- Grants"
+   },
+   "AC007": {
+    "name": "AF-Manage Centralized Social Housing Waiting List"
+   },
+   "AC008": {
+    "name": "AF-Manage New Affordable Housing/Other Non Subsidized Progs"
+   },
+   "AC009": {
+    "name": "AF-Manage Rent Subsidies & Housing Allowances"
+   },
+   "AC010": {
+    "name": "AF-Manage Social Housing Provider Subsidies"
+   },
+   "AC011": {
+    "name": "Corporate Information Production Services"
+   },
+   "AC012": {
+    "name": "Deliver Provincially Delegated Services"
+   },
+   "AC013": {
+    "name": "Government & Official Services"
+   },
+   "AC014": {
+    "name": "Government Decision Making Processes"
+   },
+   "AC015": {
+    "name": "Corporate Information Production Services"
+   },
+   "AC016": {
+    "name": "Lifecycle Management of City Information"
+   },
+   "AC017": {
+    "name": "Equity, Diversity & Human Rights"
+   },
+   "AC018": {
+    "name": "HR Employee & Labour Relations"
+   },
+   "AC019": {
+    "name": "HR Employment Services"
+   },
+   "AC020": {
+    "name": "HR Organization & Employee Effectiveness"
+   },
+   "AC021": {
+    "name": "HR Safe & Healthy Workplaces"
+   },
+   "AC022": {
+    "name": "Corporate Security"
+   },
+   "AC023": {
+    "name": "Custodial Care"
+   },
+   "AC024": {
+    "name": "Environment & Energy Office"
+   },
+   "AC025": {
+    "name": "Facilities Maintenance"
+   },
+   "AC026": {
+    "name": "Development & Portfolio Planning"
+   },
+   "AC027": {
+    "name": "Lease Management"
+   },
+   "AC028": {
+    "name": "Property Acquisition"
+   },
+   "AC029": {
+    "name": "Property Appraisal"
+   },
+   "AC030": {
+    "name": "Property Disposal"
+   },
+   "AC031": {
+    "name": "Hearings"
+   },
+   "AC032": {
+    "name": "Interventions"
+   },
+   "AC033": {
+    "name": "Arts Activities Classes, Exhibits & Events"
+   },
+   "AC034": {
+    "name": "Arts Venues & Public Art"
+   },
+   "AC035": {
+    "name": "Festivals & Events"
+   },
+   "AC036": {
+    "name": "Culture Grants"
+   },
+   "AC037": {
+    "name": "BIA Support & Governance"
+   },
+   "AC038": {
+    "name": "Business & Industry Advice"
+   },
+   "AC039": {
+    "name": "Business Incentives"
+   },
+   "AC040": {
+    "name": "Business Training & Events"
+   },
+   "AC041": {
+    "name": "International Alliances"
+   },
+   "AC042": {
+    "name": "Entertainment Ind. Training, Engagement & Other Initiatives"
+   },
+   "AC043": {
+    "name": "Entertainment Industry Consultancy"
+   },
+   "AC044": {
+    "name": "Film Permitting"
+   },
+   "AC045": {
+    "name": "Visitor Information Services"
+   },
+   "AC046": {
+    "name": "Collections & Heritage Properties Conservation"
+   },
+   "AC047": {
+    "name": "Historical Museums, Collections & Heritage Properties"
+   },
+   "AC048": {
+    "name": "Museums Classes, Exhibits & Events"
+   },
+   "AC049": {
+    "name": "Bridge Condition Assessment"
+   },
+   "AC050": {
+    "name": "Land Information"
+   },
+   "AC051": {
+    "name": "3rd Party Application Review & Acceptance"
+   },
+   "AC052": {
+    "name": "Development Application Review & Acceptance"
+   },
+   "AC053": {
+    "name": "Construction"
+   },
+   "AC054": {
+    "name": "Design"
+   },
+   "AC055": {
+    "name": "Energy Management & Programs"
+   },
+   "AC056": {
+    "name": "Environment & Energy Outreach"
+   },
+   "AC057": {
+    "name": "Renewable Energy"
+   },
+   "AC058": {
+    "name": "Research & Policy Development"
+   },
+   "AC059": {
+    "name": "Tree Care & Maintenance"
+   },
+   "AC060": {
+    "name": "Tree Planting and Natural Area Management"
+   },
+   "AC061": {
+    "name": "Tree Protection"
+   },
+   "AC062": {
+    "name": "Urban Forestry Planning & Development"
+   },
+   "AC063": {
+    "name": "Development Review"
+   },
+   "AC064": {
+    "name": "Fire Code Enforcement"
+   },
+   "AC065": {
+    "name": "Investigation"
+   },
+   "AC066": {
+    "name": "Campaign Based Fire Education"
+   },
+   "AC067": {
+    "name": "School Based Fire Education"
+   },
+   "AC068": {
+    "name": "Fleet Acquisition"
+   },
+   "AC069": {
+    "name": "Fleet Disposal"
+   },
+   "AC070": {
+    "name": "Fleet Maintenance"
+   },
+   "AC071": {
+    "name": "Vehicle Safety"
+   },
+   "AC072": {
+    "name": "Energy Management - Acquisition"
+   },
+   "AC073": {
+    "name": "Energy Management - Distribution"
+   },
+   "AC074": {
+    "name": "Adult Day Program"
+   },
+   "AC075": {
+    "name": "Homemakers & Nurses Services"
+   },
+   "AC076": {
+    "name": "Seniors Services"
+   },
+   "AC077": {
+    "name": "Supportive Housing Services"
+   },
+   "AC078": {
+    "name": "Pet Licence Issuance"
+   },
+   "AC079": {
+    "name": "Response & Enforcement"
+   },
+   "AC080": {
+    "name": "Shelter & Care"
+   },
+   "AC081": {
+    "name": "Licensing"
+   },
+   "AC082": {
+    "name": "Private Properties"
+   },
+   "AC083": {
+    "name": "Public Spaces"
+   },
+   "AC084": {
+    "name": "Bylaw Exemptions"
+   },
+   "AC085": {
+    "name": "Licence & Permit Issuance"
+   },
+   "AC086": {
+    "name": "CM - Debt Management"
+   },
+   "AC087": {
+    "name": "CM - Investment Management"
+   },
+   "AC088": {
+    "name": "CM - Risk Management"
+   },
+   "AC089": {
+    "name": "FPD-Budgeting"
+   },
+   "AC090": {
+    "name": "FPD-Financial Advice"
+   },
+   "AC091": {
+    "name": "FPD-Financial Planning & Policy"
+   },
+   "AC092": {
+    "name": "IRM - Claims Management"
+   },
+   "AC093": {
+    "name": "IRM - Insurance/Risk Management"
+   },
+   "AC094": {
+    "name": "ASD-Financial & System Control"
+   },
+   "AC095": {
+    "name": "ASD-Financial Statement Preparation"
+   },
+   "AC096": {
+    "name": "ASD-Management Reporting"
+   },
+   "AC097": {
+    "name": "ASD-Provincial & Federal Reports Submission"
+   },
+   "AC098": {
+    "name": "ASD-Accounts Payable Processing"
+   },
+   "AC099": {
+    "name": "ASD-Accounts Receivable Processing"
+   },
+   "AC100": {
+    "name": "ASD-Corporate Banking"
+   },
+   "AC101": {
+    "name": "ASD-PCard Processing"
+   },
+   "AC102": {
+    "name": "ASD-SAP Financial Systems Training"
+   },
+   "AC103": {
+    "name": "ASD-SAP User Support"
+   },
+   "AC104": {
+    "name": "ASD-Tax Advisory & Policy"
+   },
+   "AC105": {
+    "name": "PPEB-3rd Party Payments & Compliance"
+   },
+   "AC106": {
+    "name": "PPEB-Benefit & Pension Management Reporting"
+   },
+   "AC107": {
+    "name": "PPEB-Employee Benefits & Pension Administration"
+   },
+   "AC108": {
+    "name": "PPEB-City Sponsored Pension Administration"
+   },
+   "AC109": {
+    "name": "PPEB-Pension Deduction & 3rd  Party Compliance"
+   },
+   "AC110": {
+    "name": "PPEB-Pension Reporting"
+   },
+   "AC111": {
+    "name": "PPEB-3rd  Party Payroll Payments & Compliance"
+   },
+   "AC112": {
+    "name": "PPEB-Payroll Administration"
+   },
+   "AC113": {
+    "name": "PPEB-Payroll Management Reporting"
+   },
+   "AC114": {
+    "name": "RS-Appeals Processing"
+   },
+   "AC115": {
+    "name": "RS-Apportionments of Property Tax"
+   },
+   "AC116": {
+    "name": "RS-Property Assessment Reviews"
+   },
+   "AC117": {
+    "name": "RS-Property Tax & Payment in Lieu of Tax Billing"
+   },
+   "AC118": {
+    "name": "RS-Rebate & Deferral Programs"
+   },
+   "AC119": {
+    "name": "Administrative Penalty System"
+   },
+   "AC120": {
+    "name": "RS-Arrears Collections"
+   },
+   "AC121": {
+    "name": "RS-Nonproperty Tax Collection"
+   },
+   "AC122": {
+    "name": "RS-Payment Processing & Collection"
+   },
+   "AC123": {
+    "name": "RS-Refund Processing"
+   },
+   "AC124": {
+    "name": "RS-Revenue Accounting"
+   },
+   "AC125": {
+    "name": "RS-Vacant Home Tax Collection"
+   },
+   "AC126": {
+    "name": "RS-Revenue Services Contact Centre"
+   },
+   "AC127": {
+    "name": "RS-Revenue Services Counter Operations"
+   },
+   "AC128": {
+    "name": "RS-Tax / Utility Account Administration"
+   },
+   "AC129": {
+    "name": "RS-Meter Reading Operations"
+   },
+   "AC130": {
+    "name": "RS-Solid Waste Billings"
+   },
+   "AC131": {
+    "name": "RS-Water Billings"
+   },
+   "AC132": {
+    "name": "Community Development"
+   },
+   "AC133": {
+    "name": "Instructional Recreation Programs"
+   },
+   "AC134": {
+    "name": "Leisure Recreation Programs"
+   },
+   "AC135": {
+    "name": "Permitted Activities & Recreation Facilities"
+   },
+   "AC136": {
+    "name": "Recreation & Facilities Planning & Development"
+   },
+   "AC137": {
+    "name": "Beach Access"
+   },
+   "AC138": {
+    "name": "Horticulture"
+   },
+   "AC139": {
+    "name": "Infrastructure Maintenance"
+   },
+   "AC140": {
+    "name": "Parkland Maintenance"
+   },
+   "AC141": {
+    "name": "Parks Planning & Development"
+   },
+   "AC142": {
+    "name": "Plant Production, Greenhouses, Comm Gardens & Conservatories"
+   },
+   "AC143": {
+    "name": "PR-Parks Access"
+   },
+   "AC144": {
+    "name": "Ravines & Watercourses"
+   },
+   "AC145": {
+    "name": "Ferry"
+   },
+   "AC146": {
+    "name": "Winter Operations"
+   },
+   "AC147": {
+    "name": "Zoo & Farm Attractions"
+   },
+   "AC148": {
+    "name": "Budget Planning & coordination"
+   },
+   "AC149": {
+    "name": "Financial Transaction & Payment Processing"
+   },
+   "AC150": {
+    "name": "Complement Management & Reporting"
+   },
+   "AC151": {
+    "name": "General Administration"
+   },
+   "AC152": {
+    "name": "Public Consultation"
+   },
+   "AC153": {
+    "name": "Time & Attendance Data Entry & Reporting"
+   },
+   "AC154": {
+    "name": "Emergency Shelter & Related Support"
+   },
+   "AC155": {
+    "name": "Housing Stability Policy & Strategic Investments"
+   },
+   "AC156": {
+    "name": "Community Development"
+   },
+   "AC157": {
+    "name": "Community Funding Delivery"
+   },
+   "AC158": {
+    "name": "Community Safety"
+   },
+   "AC159": {
+    "name": "Tower & Neighbourhood Revitalization"
+   },
+   "AC160": {
+    "name": "Youth Development"
+   },
+   "AC161": {
+    "name": "Investment Funding"
+   },
+   "AC162": {
+    "name": "Partnership Funding"
+   },
+   "AC163": {
+    "name": "Financial Management & Reporting"
+   },
+   "AC164": {
+    "name": "Financial Planning & Coordination"
+   },
+   "AC165": {
+    "name": "Program Support"
+   },
+   "AC166": {
+    "name": "Revenue & Cash Management"
+   },
+   "AC167": {
+    "name": "HSI-Application to Service"
+   },
+   "AC168": {
+    "name": "HSI-Service Information & Novigation"
+   },
+   "AC169": {
+    "name": "Social Policy"
+   },
+   "AC170": {
+    "name": "Social Research & Evaluation"
+   },
+   "AC171": {
+    "name": "Litter Pick-up"
+   },
+   "AC172": {
+    "name": "Parks Bin"
+   },
+   "AC173": {
+    "name": "Special Events"
+   },
+   "AC174": {
+    "name": "Street Litter Bins"
+   },
+   "AC175": {
+    "name": "Energy Generation"
+   },
+   "AC176": {
+    "name": "Green Lane Landfill Site"
+   },
+   "AC177": {
+    "name": "Perpetual Care"
+   },
+   "AC178": {
+    "name": "Durable Goods (C&T)"
+   },
+   "AC179": {
+    "name": "Garbage (C&T)"
+   },
+   "AC180": {
+    "name": "Green Bin (C&T)"
+   },
+   "AC181": {
+    "name": "Leaf & Yard Waste (C&T)"
+   },
+   "AC182": {
+    "name": "Municipal Hazardous & Special Waste (C&T)"
+   },
+   "AC183": {
+    "name": "Recyclables (C&T)"
+   },
+   "AC184": {
+    "name": "By-law Enforcement"
+   },
+   "AC185": {
+    "name": "Environment Days"
+   },
+   "AC186": {
+    "name": "Promotion & Education"
+   },
+   "AC187": {
+    "name": "Durable Goods (P&T)"
+   },
+   "AC188": {
+    "name": "Garbage (P&T)"
+   },
+   "AC189": {
+    "name": "Green Bin (P&T)"
+   },
+   "AC190": {
+    "name": "Leaf & Yard Waste (P&T)"
+   },
+   "AC191": {
+    "name": "Municipal Hazardous & Special Waste (P&T)"
+   },
+   "AC192": {
+    "name": "Resales of Recyclables (P&T)"
+   },
+   "AC193": {
+    "name": "Building Inspections"
+   },
+   "AC194": {
+    "name": "Building Investigations"
+   },
+   "AC195": {
+    "name": "Sign Tax Billing & Collection"
+   },
+   "AC196": {
+    "name": "Building Information"
+   },
+   "AC197": {
+    "name": "Building Permits"
+   },
+   "AC198": {
+    "name": "Preliminary Review"
+   },
+   "AC199": {
+    "name": "Develop and implement integrated employment strategies"
+   },
+   "AC200": {
+    "name": "Plan and manage employment and career services"
+   },
+   "AC201": {
+    "name": "Eligibility determination and case management"
+   },
+   "AC202": {
+    "name": "Provide Individualized Employment Service Planning"
+   },
+   "AC203": {
+    "name": "Citizen First Response Education"
+   },
+   "AC204": {
+    "name": "Community Healthcare Outreach & Referral"
+   },
+   "AC205": {
+    "name": "City Emergency & Major Event Mass Casualty Care"
+   },
+   "AC206": {
+    "name": "Critical Care Transport"
+   },
+   "AC207": {
+    "name": "Pre-Hospital Emergency Care"
+   },
+   "AC208": {
+    "name": "Stormwater Collection"
+   },
+   "AC209": {
+    "name": "Stormwater Treatment"
+   },
+   "AC210": {
+    "name": "Wastewater Collection"
+   },
+   "AC211": {
+    "name": "Wastewater Treatment"
+   },
+   "AC212": {
+    "name": "Water Distribution"
+   },
+   "AC213": {
+    "name": "Water Treatment"
+   },
+   "AC214": {
+    "name": "Construction Permits"
+   },
+   "AC215": {
+    "name": "Development Review Applications"
+   },
+   "AC216": {
+    "name": "Parking Permits"
+   },
+   "AC217": {
+    "name": "Street Events"
+   },
+   "AC218": {
+    "name": "Infrastructure Planning, Programming & Budgeting"
+   },
+   "AC219": {
+    "name": "Patrols & Investigations"
+   },
+   "AC220": {
+    "name": "Pedestrian & Cycling Infrastructure & Programs"
+   },
+   "AC221": {
+    "name": "Public Realm Improvements & Programs"
+   },
+   "AC222": {
+    "name": "Road & Sidewalk Repairs & Cleaning"
+   },
+   "AC223": {
+    "name": "Winter Operations"
+   },
+   "AC224": {
+    "name": "Traffic Signal Installation & Maintenance"
+   },
+   "AC225": {
+    "name": "Traffic Signs & Pavement Markings"
+   },
+   "AC226": {
+    "name": "Transportation Information & Monitoring Systems"
+   },
+   "AC227": {
+    "name": "Transportation Studies & Investigations"
+   },
+   "AC228": {
+    "name": "311 Business Processing"
+   },
+   "AC229": {
+    "name": "311 Information/ Content Management"
+   },
+   "AC230": {
+    "name": "Corporate Partnership Initiatives"
+   },
+   "AC231": {
+    "name": "Partnership Development"
+   },
+   "AC232": {
+    "name": "Revenue Generation and Management"
+   },
+   "AC233": {
+    "name": "Authoritative Data Custodianship"
+   },
+   "AC234": {
+    "name": "Technology Services Common Components"
+   },
+   "AC235": {
+    "name": "Solution Implementation"
+   },
+   "AC236": {
+    "name": "Solution Sustainment"
+   },
+   "AC237": {
+    "name": "Computing Infrastructure"
+   },
+   "AC238": {
+    "name": "Network & Telecommunications"
+   },
+   "AC239": {
+    "name": "Client Support, Advice & Consultation"
+   },
+   "AC240": {
+    "name": "Enterprise Planning & Architecture"
+   },
+   "AC241": {
+    "name": "Technology Services Project Management"
+   },
+   "AC242": {
+    "name": "Animal Mobile Response",
+    "hidden": true
+   },
+   "AC243": {
+    "name": "Animal Sheltering & Adoption",
+    "hidden": true
+   },
+   "AC244": {
+    "name": "Cat & Dog Licensing",
+    "hidden": true
+   },
+   "AC245": {
+    "name": "Veterinary Care",
+    "hidden": true
+   },
+   "AC246": {
+    "name": "Business & Trade Licensing",
+    "hidden": true
+   },
+   "AC247": {
+    "name": "Business Permitting",
+    "hidden": true
+   },
+   "AC248": {
+    "name": "Licensing Tribunal",
+    "hidden": true
+   },
+   "AC249": {
+    "name": "Vehicle for Hire",
+    "hidden": true
+   },
+   "AC250": {
+    "name": "License & Permit Enforcement",
+    "hidden": true
+   },
+   "AC251": {
+    "name": "Parks By-Law Enforcement",
+    "hidden": true
+   },
+   "AC252": {
+    "name": "Waste By-Law Enforcement",
+    "hidden": true
+   },
+   "AC253": {
+    "name": "Exemptions & Permits",
+    "hidden": true
+   },
+   "AC254": {
+    "name": "Property Maintenance",
+    "hidden": true
+   },
+   "AC255": {
+    "name": "Property Standards, Inspection & Enforcement",
+    "hidden": true
+   },
+   "AC256": {
+    "name": "Zoning Investigation & Enforcement",
+    "hidden": true
+   },
+   "AC257": {
+    "name": "CPF-Advisory & Negotiation"
+   },
+   "AC258": {
+    "name": "CPF-Financial & Business Analysis"
+   },
+   "AC259": {
+    "name": "CPF-Financial Policy Development"
+   },
+   "AC260": {
+    "name": "TR-Corporate Financial Strategies & Policy"
    }
   },
   "category": {

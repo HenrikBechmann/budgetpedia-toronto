@@ -19,10 +19,20 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 
 - `output/staffing.csv`: the two 2022 rows above. The `count_method` column has a new value, `measured together`, for two programs that share one average. `mappings/staff-positions.estimates.csv` has the reasons.
 - `mappings/trend-notes.csv` has a new note, for 28 in all: the staffing of these two programs between 2022 and 2023. Its `measures` column can now say `staffing`, for a note that is only about staffing figures. The note on COVID-19 support now says that some programs also had smaller amounts in their own budgets. The notes in `output/2019-2026.normalized-budget.zip` have both changes. No figure in the zip changed.
+- `output/2019-2026.normalized-budget.zip`: the table has a new column, `activity_code`, just before `produced_on`. It gives the activity's code in the 75 services that have activity codes, and is empty in the others. The guide in `docs/2019-2026-all-years-table.md` explains it. No figure in the table changed.
+- `mappings/trend-notes.csv` has 15 more notes, for 43 in all, on activities that can't be compared across some years. The note on City Planning in 2026 now covers one of its activities too. The notes in the zip have both changes.
 - `mappings/support-notes.csv` has a new note, on the Parking Authority in 2021, and a new kind, `alone`, for a note that shows only when its year is shown by itself.
 
 **Dashboard and front page**
 
+- Dashboard 1.6.0: **a trend by activity now follows each activity through a change of name**, in the 75 services whose activities have codes. The table gives the earlier names. Before, a renamed activity was two lines.
+- **A trend of a service now follows it when it moves to another program,** and the page says which program had it in which years. Before, the trend stopped at the move. 13 services were in more than one program, so their trends show more money in some years than before. Under *Organization*, a trend of a service, or of something inside it, also continues when the area above it was renamed or reorganized.
+- **More groups in the City service groupings have staffing figures.** A program now counts as whole in a group that holds all of its direct service costs, because the staffing measures use only those costs. Two programs are added to their groups' figures: Toronto Police Service in 2024 and TTC Conventional in 2026. No other staffing figure changed. For example, Public & Community Safety in 2024 and Streets, Parking & Transportation in 2026 now have figures.
+- In One panel, the bars of the *average total per position* are split into pay and support.
+- In the rows behind a figure, and in their download, the source comes last. In the download, that's five columns: `source_file`, `source_sheet`, `source_row`, `row_kind` and `entry_id`. A script that reads that download by column position needs a change.
+- The last row of the property tax page is now named "Property tax and special levies pay the rest", because its amount includes both.
+- In Compare, the first row of the measurements names both sides when A is expenses and B is revenues.
+- The dashboard is no longer marked "beta".
 - Dashboard 1.5.1: **in Trend, click a name to look inside it**, in the chart or in the table. A click on a line still highlights it. On a phone, tap a name in the table.
 - **Only you change the settings and the lenses.** The dashboard used to switch some of them when a selection had nothing to show. Now your choice stays on, and the page says why there is nothing to show. Choices that can't apply are greyed out.
 - Staffing has a new figure, the *average total per position*: average pay and average support added together. One panel, Compare and Trend all have it, and links can ask for it with `staff=total`.

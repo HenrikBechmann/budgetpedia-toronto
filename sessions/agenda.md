@@ -16,20 +16,12 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - **`CHANGELOG.md`,** which the planner writes when something is pushed or deployed (the rule is in `CLAUDE.md`). It's up to date with 1.3.0.
 - **The front page and About** have new wording about Alex Freeman's page. The planner compared the page's main figures with ours, and they match.
 
-**Version 1.6.0 is live** (deployed 2026-12-26 at about 17:41, built from 2f9811d; all 20 live files match the build, and everything is pushed). It was the second deploy of the day, and the front page says "December 26, 2026 (2)". It has [cbrief-062](cbrief-062-activity-trends.md) (trends follow activities and services) and [cbrief-063](cbrief-063-staffing-rule-and-leftovers.md) (the staffing rule, split bars, small fixes). The dashboard is no longer marked "beta" (Henrik, 2026-12-26). Both reviews passed. The next deploy needs a new approval. Version 1.5.1 ([cbrief-061](cbrief-061-staffing-2022-and-small-wording.md)) went out earlier the same day.
+**Version 1.6.1 is live** (deployed 2026-12-26 at about 17:53, built from 4c8c9f4; all 20 live files match the build, and everything is pushed). It was the third deploy of the day, and the front page says "December 26, 2026 (3)". The next deploy needs a new approval. The day's versions:
+- 1.5.1: [cbrief-061](cbrief-061-staffing-2022-and-small-wording.md).
+- 1.6.0: [cbrief-062](cbrief-062-activity-trends.md) (trends follow activities and services) and [cbrief-063](cbrief-063-staffing-rule-and-leftovers.md) (the staffing rule, split bars, small fixes). The dashboard is no longer marked "beta" (Henrik, 2026-12-26). Both reviews passed.
+- 1.6.1: six trend notes reworded after cbrief-062's review, with Henrik's approval ("approved, deploy the new wording for the six notes"). No separate session has reviewed the new wording.
 
-**For Henrik: new wording for six trend notes** (cbrief-062's review, findings 1 to 4). The shelter note is wrong: the $281.3 million is all of Shelter's pandemic costs, not only the sites. The others say "this service" or "this activity" on pages where that is something else. After approval: change `mappings/trend-notes.csv`, rerun the dashboard and all-years exports, add a changelog line, and deploy.
-
-| Note | Proposed |
-|---|---|
-| `shelter-sites-2021` | The budget for Emergency Shelter & Related Support doubled in 2021, from $284.0 million to $571.6 million as published. We think that it is mostly the cost of the pandemic, such as temporary shelter sites: the City's budget note puts Shelter's pandemic costs for 2021 at $281.3 million. |
-| `equity-2020` | Equity, Diversity & Human Rights was a service of its own in 2019. In 2020 it was moved into the service now called People & Equity. |
-| `financial-reporting-2024` | We think that Financial Planning & Coordination and Revenue & Cash Management were merged into Financial Management & Reporting in 2024. Add the three together before comparing. |
-| `311-activities-2021` | In 2021 the detailed budget doesn't divide 311 Service Delivery into activities, so its activities have a gap that year. |
-| `financial-strategies-2021` | From 2021 to 2023 the detailed budget gives no activity for Corporate Financial Strategies & Policy, so its activities end in 2020. |
-| `festivals-2021` | Festivals & Events was called City-Produced Festivals & Events until 2020. In 2021 its budget doubled, and grants and transfers are new, so it may cover more. |
-
-**Also for Henrik:** on a phone, does the page's own sideways slide get in the way of swiping the trend tables?
+**For Henrik:** on a phone, does the page's own sideways slide get in the way of swiping the trend tables?
 
 **A possible small follow-up:** in the City-groupings staffing trend, a group with no figures of its own isn't a link, though groups inside it can have figures. They can be reached from Break down.
 

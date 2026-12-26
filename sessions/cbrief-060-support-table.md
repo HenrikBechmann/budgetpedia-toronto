@@ -516,3 +516,52 @@ Only two notes: the social housing text, and the federal shelter note's text, so
 **Skipped, because these changes can't affect them:** every figure against `output/`, the mock-up, addresses and Back, the keyboard and table headings, Firefox, a missing data file, and the front page. The page's code and figures are the same as in the first review.
 
 **Not checked:** a real phone, Safari, a real screen reader, and the GitHub links in About, which need a push. The coder's own check script wasn't run.
+
+### Final review
+
+Reviewed 2026-12-25 (Claude Opus 5.6, the session that wrote the two reviews above): only the changes from be20b6a to 942da93, and the build in `web/public/dashboard/`, which was made from 942da93. Nothing was fixed, committed or deployed.
+
+**It passes, apart from Henrik's approval of the words. The wording list is ready for him.** No wrong figure, false statement or fault was found.
+
+| Test | Result |
+|---|---|
+| No wrong figure | **Met** |
+| Nothing broken | **Met** |
+| No wording that Henrik hasn't approved | **Waits only for Henrik.** The Report's list is complete, word for word what the files have, with the right old words beside the new |
+
+#### The second review's points
+
+| Point | Now |
+|---|---|
+| 1. Water, waste and parking | **Settled.** The untrue proposal is gone. With "Together, " the note is true in all 8 years, 2021 included |
+| 2. The download's second line | **Settled.** It ends "except in 2021" |
+| 3. Urban Forestry | **Settled.** True in all 7 pairs, in all three kinds of dollars |
+| 4. Court fines | **Settled.** True in all 12 pairs |
+| 5. At the deploy | Still to do, see below |
+
+#### Checks
+
+| Check | Result |
+|---|---|
+| The build | It names 942da93. Against the build reviewed last, only the changed words, the condition for the new last note and three print spacings differ. Of its data files, only `support.json` changed |
+| `support.json` | Only notes changed: four texts (COVID-19, internal charges, court fines, Urban Forestry), and the COVID-19 note's source. Every figure, group, kind, year and date is the same. A clean copy of the script and mappings gives the same file, but for the mapping files' dates, which come from git |
+| Notes in 108 views (8 years and 28 pairs, 3 kinds of dollars) | Each shows where it should, once, and none is contradicted by the table beside it. The table itself is unchanged in all 108 |
+| COVID-19, "Most of it" | **True.** The three rows are Toronto Public Health's money for reopening schools: $6.0 million (2021 row 14413), $6.0 million (2022 row 19422) and $5.95 million (2023 row 16719). Its budget notes and the shelter division's $39.1 million (2021, PDF p. 23) are as the Report says. The corporate accounts have $1,519.0, $1,399.1 and $932.8 million. Without it they would have needed money in all three years |
+| The new last note | **True.** It shows in all 72 views in 2026 dollars or per 100,000 population, always last, and never in dollars of each year. It fits the dashboard's words for both choices, in the page's heading, the citation and the download |
+| The Report's counts | Right: the corporate accounts provide less in 12 of 18 pairs (COVID-19) and 7 of 12 (court fines). The group with Parks and Recreation falls in 5 of 7. The groups need more in 67 of 84 views, and the line above the table is true in each |
+| Closed prints | All 216 are one page (36 views, 3 kinds of dollars, computer and phone). The fullest, such as 2024 alone in 2026 dollars, are still easy to read. They have only about a line to spare, so 120 were printed again with the live address, with a date ending "(2)", and on A4 paper: all one page |
+| Prints with all rows open | 3 views: 3 or 4 pages, as before |
+| Other views' prints | 12 views, computer and phone: the same as in the last build |
+| Download | 108 files: the notes are the page's, and the second line is right in each |
+| "Copy link", "Cite" and About | New words in place. On a computer, both links opened the same view on all 12 views. On a phone, "Cite" did on all 12, and "Copy link" on the 4 of the new page. The dashboard's other views don't have "Copy link" on phones, as in 1.4.0 |
+| The wording list, by script | All seven old notes are in the approved mock-up, and both old sentences are in 1.4.0. Every new text, reason, source and status cell is the same as in the files. Nothing in the diff is missing from the list |
+
+**The Mac's sleep and the second review.** The Mac's power log has it asleep from 18:00:51 to 18:30:53. The second review's checks ran from about 18:49 to 19:08, while it was awake. Each script ended normally, with its full count. One comparison wasn't sound, as that review said: "Copy link" on the trend chart, compared while it was loading. It was run again here with a longer wait, and it opens the same view.
+
+**Can wait:** both items in question 5.
+
+**Still to do at the deploy:** the status cells, once Henrik approves; the front page's date; then a new build. Compare its `support.json` with this one: only the dates at its top should differ.
+
+**Skipped, because these changes can't affect them:** every figure against `output/`, the table against the mock-up, addresses and Back, the keyboard and table headings, Firefox, the header and the layout at other sizes, altered copies of the mappings, a missing data file, and the front page.
+
+**Not checked:** a real phone, Safari, a real screen reader, and the GitHub links in About, which need a push. The coder's own check script wasn't run.

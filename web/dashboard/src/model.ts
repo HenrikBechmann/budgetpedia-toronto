@@ -867,7 +867,7 @@ export function openPaths(d: YearData | undefined, lens: Lens, path: string[], s
  * under it, year by year. A coded level (programs, services, activities, categories, sub-categories) is followed by its
  * codes, so a renamed unit or category stays one line: the selection is the codes that the year shown has under the path. Other
  * levels are followed by name. A level that every year passes over (a copied lookup, activities with fewer than two
- * named ones, one line only) is skipped. $0 placeholder codes, and rows that give no activity, never show as lines: the
+ * named ones, one line only) is skipped, and so is the service level where the year shown has one service with activities. $0 placeholder codes, and rows that give no activity, never show as lines: the
  * money of those rows is in the total only.
  */
 export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure): CodeLines {
@@ -892,11 +892,26 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
     }))
     return sums
   }
+  // Whether the selection has one service in the year shown, with two or more named activities. The outliner shows the
+  // two as one row, so the lines are the activities, whatever services other years had (cbrief-064; Henrik, 2026-12-26).
+  // By all its rows, so that the lines are the same for every measure
+  const oneService = () => {
+    const d = ds.find(x => x.year === year)
+    if (!d) return false
+    const all = select(d, lens, path, 'all')
+    return distinct(d, all, 'service_code') === 1 && namedActivities(d, all)
+  }
   let level: Col | null = null, groups = new Map<string, { values: (number | null)[]; names: Set<string>[] }>()
   for (let at = path.length; at < depth; at++) {
     const col = levels[at]
     if (col === 'activity' && !ds.some((d, i) => namedActivities(d, sel[i]))) continue
     if (at < depth - 1 && ds.every((d, i) => copiesNext(d, sel[i], lens, at))) continue
+    if (codeCol(col) === 'service_code' && levels[at + 1] === 'activity' && oneService()) {
+      // The notes on the service passed over belong here too
+      const d = ds.find(x => x.year === year)!
+      codes.add(label(d, 'service_code', select(d, lens, path, 'all').idx[0]))
+      continue
+    }
     const g = gather(col, codeCol(col), at < lookups)
     if (g.size <= 1 && at < depth - 1) continue    // one line, the same as the total: the level below says more
     level = col; groups = g

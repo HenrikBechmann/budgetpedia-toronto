@@ -16,50 +16,42 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - **`CHANGELOG.md`,** which the planner writes when something is pushed or deployed (the rule is in `CLAUDE.md`). It's up to date with 1.3.0.
 - **The front page and About** have new wording about Alex Freeman's page. The planner compared the page's main figures with ours, and they match.
 
-**Version 1.5.1 is live** (deployed 2026-12-26 at about 04:30, built from ce8b831; all 20 live files match the build, and everything is pushed). [cbrief-061](cbrief-061-staffing-2022-and-small-wording.md) has the 2022 staffing fix and the 11 changes from Henrik's live review. Its review passed. Henrik approved the deploy beforehand ("go ahead and deploy in my absence"). The next deploy needs a new approval. The front page says "December 26, 2026": a second update on that day needs "(2)".
+**Version 1.6.0 is live** (deployed 2026-12-26 at about 17:41, built from 2f9811d; all 20 live files match the build, and everything is pushed). It was the second deploy of the day, and the front page says "December 26, 2026 (2)". It has [cbrief-062](cbrief-062-activity-trends.md) (trends follow activities and services) and [cbrief-063](cbrief-063-staffing-rule-and-leftovers.md) (the staffing rule, split bars, small fixes). The dashboard is no longer marked "beta" (Henrik, 2026-12-26). Both reviews passed. The next deploy needs a new approval. Version 1.5.1 ([cbrief-061](cbrief-061-staffing-2022-and-small-wording.md)) went out earlier the same day.
 
-**For Henrik, from 1.5.1:**
-- The sentences that say to click or tap a name in Trend went live without a separate approval (cbrief-061, item 10).
-- Should the bars in the "Average total per position" chart be split into pay and support?
-- On a phone, does the page's own sideways slide get in the way of swiping the trend tables?
-- Streets, Parking & Transportation has no staffing in 2026 because of one FIFA item of −$2.5M. The approved rule does that. Leave it?
+**For Henrik: new wording for six trend notes** (cbrief-062's review, findings 1 to 4). The shelter note is wrong: the $281.3 million is all of Shelter's pandemic costs, not only the sites. The others say "this service" or "this activity" on pages where that is something else. After approval: change `mappings/trend-notes.csv`, rerun the dashboard and all-years exports, add a changelog line, and deploy.
 
-**Small things for a later update** (cbrief-061's Report and Review):
-- In Trend, with Staffing and the City service groupings, some names open to "Staffing isn't available here."
-- A link can keep a drill step that the new measure doesn't have, or a selection that isn't in the new year. Opened again, it shows the nearest view, with a notice.
-- In Compare, with expenses as A and revenues as B, the first row of the measurements is called "Expenses" only.
-- The Housing Secretariat's 2022 citation gives the same explanation twice.
-- In Compare with Staffing on, *Show* isn't greyed out.
+| Note | Proposed |
+|---|---|
+| `shelter-sites-2021` | The budget for Emergency Shelter & Related Support doubled in 2021, from $284.0 million to $571.6 million as published. We think that it is mostly the cost of the pandemic, such as temporary shelter sites: the City's budget note puts Shelter's pandemic costs for 2021 at $281.3 million. |
+| `equity-2020` | Equity, Diversity & Human Rights was a service of its own in 2019. In 2020 it was moved into the service now called People & Equity. |
+| `financial-reporting-2024` | We think that Financial Planning & Coordination and Revenue & Cash Management were merged into Financial Management & Reporting in 2024. Add the three together before comparing. |
+| `311-activities-2021` | In 2021 the detailed budget doesn't divide 311 Service Delivery into activities, so its activities have a gap that year. |
+| `financial-strategies-2021` | From 2021 to 2023 the detailed budget gives no activity for Corporate Financial Strategies & Policy, so its activities end in 2020. |
+| `festivals-2021` | Festivals & Events was called City-Produced Festivals & Events until 2020. In 2021 its budget doubled, and grants and transfers are new, so it may cover more. |
+
+**Also for Henrik:** on a phone, does the page's own sideways slide get in the way of swiping the trend tables?
+
+**A possible small follow-up:** in the City-groupings staffing trend, a group with no figures of its own isn't a link, though groups inside it can have figures. They can be reached from Break down.
 
 **Next, in this order**
 
-Activity trends follow Henrik's live review (Henrik, 2026-12-25: "agreed"). They will be cbrief-062.
+1. **The rest of the budget backlog:** small multiples, and the small follow-ups below. One idea: copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
 
-1. **Activity trends** (cbrief-062, to be written), from [pbrief-019](pbrief-019-activity-codes.md): trend notes take activity codes, the table of all eight years gets `activity_code`, and a trend follows a service or activity to its new program. The notes' wording goes to Henrik.
-
-2. **Then the rest of the budget backlog:** matching activities (below), small multiples, and the small follow-ups below. One idea: copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
-
-3. **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
+2. **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
 
 **For 2027:** decide whether to split the TTC's staff between its two programs by the budget book's Wheel-Trans total, instead of by pay (cbrief-050, question 2). It will also be the first real use of the `prepare-staff-positions` skill, which has been tested on 2020 only.
 
 **Settled, and worth knowing:** Measure needs no further review (Henrik, 2026-12-26). Net cost stays in the Measure menu, because it's the only balance for services, activities and functions (Henrik, 2026-12-24). "Expenses" and "Revenues" keep their names, and "where the money goes" and "comes from" are for the combinations. Problem reports go to GitHub issues or Henrik's Bluesky profile.
 
-**Not checked by anyone:** the dashboard in Safari, in Firefox and on an iPhone. Henrik's trials were on an Android phone.
+**Not checked by anyone:** the dashboard in Safari itself, and on an iPhone. Version 1.6.0 passed in the engines of Chrome, Safari and Firefox (cbrief-063), the phone layout in the first two only. Henrik's trials were on an Android phone.
 
 **Drive:** all 325 source files are there (checked at the close of December 24).
 
-**Usage:** 19% of the week and 32% of Fable on December 24 at 16:42 (Henrik's reading), Workboxes included. Both reset on Sunday, December 27, at 12:00 AM. Ask about a cap for the new week. Budgetpedia stays on Opus, which leaves Fable to Workboxes (Henrik, 2026-12-22), unless Henrik starts a session on another model.
+**Usage:** 19% of the week and 32% of Fable on December 24 at 16:42 (Henrik's reading), Workboxes included. Both reset on Sunday, December 27, at 12:00 AM. No cap for the week of December 27 (Henrik, 2026-12-26). Budgetpedia stays on Opus, which leaves Fable to Workboxes (Henrik, 2026-12-22), unless Henrik starts a session on another model.
 
 **Workboxes** has priority on this machine. Ask its planner before any build, browser or full-CPU script, and check `ps` just before starting. When it sends a hold, Budgetpedia runs no browser, build, dev server or full-CPU script until "clear" or a granted gap. Pass each hold to every running coder.
 
 ## Still open from earlier days
-
-**Matching activities across years** (agreed, Henrik, 2026-12-22, for after the deploy). Programs, services, categories and sub-categories are matched by code. Commitment items won't be.
-- **The codes are approved** (Henrik, 2026-12-25): 293 rows in `mappings/codes.activities.csv`, and the recommended answers to the seven questions in [pbrief-019](pbrief-019-activity-codes.md).
-- **Next:** a coding brief for trends that follow activities, to run after Henrik's live review. It should let `trend-notes.csv` take activity codes, add `activity_code` to the all-years table, and follow a service or activity to its new program. With it, Henrik approves the wording of the trend notes: 14 of the Report's 23 (the first nine are covered by cbrief-058), one for Social Policy & Analysis, renamed in 2024, and AC215 added to `city-planning-2026`. New codes start at AC261.
-- Only activities in services with two or more named ones need it, because the outliner skips the others. That's 290 names in 75 services, 185 of them in all eight years, so one brief is enough. It has two lists: names that are the same or differ only in spelling, for approval in bulk, and the judgement calls, for Henrik to read.
-- A name with no partner in other years gets its own code, and its line starts or stops. Nothing is guessed.
 
 **Rules that hold since the dashboard's deploy:**
 - Our own labels (statement lines, lens groups, display labels) are fixed, because links use them. A rename needs a line in `web/dashboard/src/link-renames.json`.

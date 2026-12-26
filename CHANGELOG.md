@@ -43,6 +43,7 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 
 **Corrections**
 
+- Six of the 15 new notes were reworded in dashboard 1.6.1, in `mappings/trend-notes.csv` and in the zip. The note on Emergency Shelter & Related Support in 2021 said that the City's budget note puts temporary shelter sites at $281.3 million. That amount is for all of Shelter's pandemic costs. The other five now name the service or activity that they are about.
 - Dashboard: with a type such as Expenses selected under *By inputs*, *Measure* could name a different measure from the one shown. It now says "Set by your selection".
 - Dashboard: a small "null" no longer appears beside a line's name in a trend chart, and the explanation of the parking tag positions no longer shows twice.
 

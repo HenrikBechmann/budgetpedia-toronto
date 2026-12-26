@@ -1,6 +1,6 @@
 ---
 title: One staffing average for the Housing Secretariat and Shelter in 2022, and small wording fixes
-status: ready
+status: running
 written: 2026-12-25
 written_at: 80ca6cf
 depends_on: pbrief-020 (done and approved), cbrief-060 (deployed as 1.5.0)
@@ -16,7 +16,7 @@ depends_on: pbrief-020 (done and approved), cbrief-060 (deployed as 1.5.0)
 
 **Approval** (Henrik, 2026-12-25: "yes, all approved, write the brief for 1.5.1"): everything in parts 1 to 3, as proposed in pbrief-020's Report. That is question A option 3, both rows, the four pieces of wording, question B and question C.
 
-**Not approved yet:** the words in part 4, and the new sentence in part 5, item 3. Build them only after the planner records Henrik's approval here. If it isn't here when you reach them, do the rest and say so in the Report. The deploy also needs a new approval from Henrik.
+**Also approved** (Henrik, 2026-12-26: "yes, wording approved, start building 1.5.1 locally"): the words in part 4, and the new sentence in part 5, item 3. The planner's session builds this brief itself, beside Henrik's live review on the local copy (`http://localhost:5181/dashboard/`), so that small findings can go straight in. A fresh session reviews it. The deploy still needs a new approval from Henrik.
 
 **Inputs:** pbrief-020's Report ("Proposed rows", "Proposed wording", question C, and "Before and after, for 2022"); `scripts/export_staffing.py`, `scripts/export_dashboard.py`, `scripts/export_support.py`, `scripts/export_all_years.py`; in `mappings/`, `staff-positions.estimates.csv`, `trend-notes.csv`, `support-notes.csv` and `program-scope-changes.csv`; in `web/dashboard/src/`, `staffing.ts`, `Staff.tsx`, `moves.ts`, `Trend.tsx`, `App.tsx`, `model.ts` and `about.md`; `.claude/skills/prepare-staff-positions/SKILL.md`.
 
@@ -44,7 +44,7 @@ Search `docs/`, `notes/known-data-problems.md`, the front page and About for any
 
 Add the rule under pbrief-020's question C to step 5 of `prepare-staff-positions`, word for word. In step 6's table, add a row for the method: "The count and the dollars cover different services, and only two programs together fit", `measured together`, "Council's counts, with one average for both". That row only applies the approved rule; list it in the Report.
 
-### 4. Two notes left from 1.5.0 (words wait for Henrik)
+### 4. Two notes left from 1.5.0 (words approved, Henrik, 2026-12-26)
 
 1. **Property tax page, 2021 alone,** a new row in `support-notes.csv`: "In 2021 the Parking Authority budgeted a shortfall of $2.2 million. We show it as covered from what it earned in earlier years, under “Drawn from reserves”."
 2. **The dashboard's COVID-19 note** (`trend-notes.csv`, `covid-support-2021-2023-from`). Its second sentence, "It is all in the City's corporate accounts, not divided among the programs.", could be read to mean that no program had any COVID-19 money. Toronto Public Health has about $6.0 million of it in each of the three years, and the shelter division had some in 2021. Replace that sentence with: "That money is in the City's corporate accounts, not divided among the programs. Some programs also had smaller amounts of COVID-19 money in their own budgets, such as Toronto Public Health." The rest of the note doesn't change. Check the sentence against `output/` for all three years.
@@ -53,14 +53,17 @@ Add the rule under pbrief-020's question C to step 5 of `prepare-staff-positions
 
 1. **Corporate accounts under By org units, with Staffing:** the parking tag explanation shows twice, and the Break down buttons have no list to change. Show the explanation once, and leave out buttons that do nothing.
 2. **An old link whose breakdown can be followed only partway:** the notice says that there's no breakdown, though part of it shows. Say what did happen, with words already in use on the page if they fit. List any new words in the Report.
-3. **"Services aren't shown in these groupings. Break it down By program to see them."** (`NO_SERVICES`) doesn't say that the City service groupings show them. Proposed, waiting for Henrik: "Services aren't shown in these groupings. To see them, break it down By program, or choose the City service groupings."
+3. **"Services aren't shown in these groupings. Break it down By program to see them."** (`NO_SERVICES`) doesn't say that the City service groupings show them. Approved (Henrik, 2026-12-26): "Services aren't shown in these groupings. To see them, break it down By program, or choose the City service groupings."
 4. **A "²" in a limit in `support-notes.csv`** stops the build with Python's own error. Give a clear message.
 
 **Leave alone:** Streets, Parking & Transportation has no staffing in 2026 under the approved rule. Henrik hasn't asked to change it.
 
 ### 6. From Henrik's live review
 
-The planner adds small findings here, each with Henrik's words. None yet.
+The planner adds small findings here, each with Henrik's words.
+
+1. "can you put 'Break down' and the lens buttons on separate lines to mirror the 'Select' side?" (2026-12-26). The label is now above its buttons, level with Select, in One panel, Compare and Trend.
+2. "Can you make the lens selected buttons a different colour from the Settings buttons?" (2026-12-26). The chosen lens in Select and in Break down is now dark green (`#1f6f5c`; white text on it has a contrast of 6 to 1). The settings stay blue. Yellow and blue already mark panels A and B in Compare, so neither was used.
 
 ### 7. Rebuild
 

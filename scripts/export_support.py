@@ -17,7 +17,8 @@ Reads output/{year}.normalized-budget.csv for 2019 to 2026, and these mapping fi
   the program whose group it goes in, and the note that the page then shows.
 - support-notes.csv: the page's notes on years that can't be compared. A break
   is between two years in a row, and a period shows when either year is in it,
-  as in trend-notes.csv. earlier_up_to and later_from limit a note to pairs of
+  as in trend-notes.csv. A note of the kind alone shows only when its year is
+  shown by itself, not beside another. earlier_up_to and later_from limit a note to pairs of
   years whose earlier year is at most one, and whose later year is at least the
   other.
 - program-organization.csv (each year's groups, and the corporate accounts),
@@ -163,19 +164,21 @@ def dated_notes():
         if not r["note_id"] or r["note_id"] in seen:
             stop(f"{where}: the note_id is missing or used twice")
         seen.add(r["note_id"])
-        if r["kind"] not in ("break", "period") or years[0] not in YEARS or years[-1] not in YEARS:
+        if r["kind"] not in ("break", "period", "alone") or years[0] not in YEARS or years[-1] not in YEARS:
             stop(f"{where}: kind is {r['kind']!r} and years are {r['years']!r}")
         if r["kind"] == "break" and len(years) != 2:
             stop(f"{where}: a break names the two years on either side of it, not {r['years']!r}")
+        if r["kind"] == "alone" and len(years) != 1:
+            stop(f"{where}: a note of the kind alone names one year, not {r['years']!r}")
         if not r["text"].strip() or not r["source"].strip() or not r["status"].startswith(STATUSES):
             stop(f"{where}: the text, the source or the status is missing")
         limits = {k: r[k] for k in ("earlier_up_to", "later_from") if r[k]}
-        if limits and r["kind"] == "period":
+        if limits and r["kind"] != "break":
             stop(f"{where}: only a break can have {' or '.join(limits)}")
         # Outside these years a limit would hide the note for good, or show it for two years on the same side of the break
         may_be = {"earlier_up_to": (YEARS[0], years[0]), "later_from": (years[-1], YEARS[-1])}
         for k, v in limits.items():
-            if not v.isdigit() or not may_be[k][0] <= int(v) <= may_be[k][1]:
+            if not (v.isascii() and v.isdigit()) or not may_be[k][0] <= int(v) <= may_be[k][1]:
                 stop(f"{where}: {k} is {v!r}, not a year from {may_be[k][0]} to {may_be[k][1]}")
             limits[k] = int(v)
         out.append({"id": r["note_id"], "kind": r["kind"], "years": [years[0], years[-1]], **limits, "text": r["text"], "source": r["source"]})

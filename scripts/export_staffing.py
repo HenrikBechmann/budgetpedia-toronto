@@ -20,7 +20,8 @@ Contra-Cap-S&B / (Contra-Cap-S&B + Contra-Cap-Othr), or 100% where the program h
 Support: the rest of direct service costs, apart from the capital recoveries. Outsourcing, grants, debt interest,
 offsets and internal charges are left out, being other groups of the statement.
 
-A count is the City's (a staff table row with an operating count), an estimate (the estimates file gives the count
+A count is the City's (a staff table row with an operating count, or an estimates file row "measured together", which
+gives two programs one average), an estimate (the estimates file gives the count
 used), or none (the estimates file gives no count, with its reason, or the program has no staff row). Measures are
 given only for counts above zero with pay above zero. Nothing is written unless every check passes.
 """
@@ -56,6 +57,17 @@ TAGS_NOTE = ("Parking tag operations. Non-Program Expenditures' pay also holds c
 TTC = {"P56", "P57"}
 TTC_NOTE = ("The TTC's operating count is split between its two programs by their shares of pay, so average pay per position "
             "is given for both together: it is the TTC's as a whole.")
+
+
+# Two programs measured together: their counts and the detailed budget's dollars are on different structures, because
+# services moved between them, and only the two together fit (pbrief-020, approved by Henrik 2026-12-25). The counts are
+# the City's own. Average pay and support are the pair's. The estimates file says which two programs, and in which year.
+TOGETHER = "measured together"
+TOGETHER_NOTE = {2022: (
+    "Council's 2022 staff counts, 50 operating positions for the Housing Secretariat and 1,090 for Shelter, Support and "
+    "Housing Administration, are from before services moved between them. The detailed budget's pay is from after most of "
+    "the move. So average pay and support per position are given for the two programs together. A year later the City "
+    "restated the 2022 counts as 230 and 946.1, including positions paid from the capital budget.")}
 
 
 def read(path):
@@ -155,6 +167,10 @@ def counts(year, problems):
                 out[code] = (num(e["city_operating"]), "city", TAGS_METHOD, e["basis"], where + [src])
             elif used is None:
                 out[code] = (None, "none", e["method"], e["basis"], where + [src])
+            elif e["method"] == TOGETHER:
+                if used != num(e["city_operating"]) or not r or used != num(r["operating_positions"]):
+                    problems.append(f"{year} {code}: {TOGETHER}, but the count used isn't the City's operating count")
+                out[code] = (used, "city", TOGETHER, e["basis"], where + [src])
             else:
                 out[code] = (used, "estimate", e["method"], e["basis"], where + [src])
         elif code in notes:
@@ -223,9 +239,11 @@ def main():
             support=f"{support:.2f}",
             pay_per_position=f"{pay / n:.2f}" if ratio else "", support_per_position=f"{support / n:.2f}" if ratio else "",
             measure="yes" if ratio else "no", in_group_totals="yes" if ratio else "no",
-            measure_note=TTC_NOTE if ratio and method == "TTC split by pay" else TAGS_NOTE if code == TAGS else "",
+            measure_note=TTC_NOTE if ratio and method == "TTC split by pay" else TAGS_NOTE if code == TAGS
+            else TOGETHER_NOTE.get(year, "") if ratio and method == TOGETHER else "",
             sources="; ".join(where + [f"output/{year}.normalized-budget.csv ({DIRECT})"])))
     pair_pay(out, problems)
+    pair_together(out, problems)
     if problems:
         sys.exit("\n".join(problems[:40]) + f"\n{len(problems)} problems. Nothing was written.")
     write(out)
@@ -244,6 +262,23 @@ def pair_pay(out, problems):
         each = sum(float(r["pay"]) for r in pair) / sum(float(r["operating_positions"]) for r in pair)
         for r in pair:
             r["pay_per_position"] = f"{each:.2f}"
+
+
+def pair_together(out, problems):
+    """Two programs measured together both get the pair's average pay and average support."""
+    for y in YEARS:
+        pair = [r for r in out if r["year"] == y and r["count_method"] == TOGETHER]
+        if not pair:
+            continue
+        if len(pair) != 2 or any(r["measure"] != "yes" for r in pair) or y not in TOGETHER_NOTE:
+            problems.append(f"{y}: {TOGETHER} needs two programs with a count and pay, and a note in TOGETHER_NOTE; "
+                            f"it has {', '.join(r['code'] for r in pair)}")
+            continue
+        n = sum(float(r["operating_positions"]) for r in pair)
+        for total, each in (("pay", "pay_per_position"), ("support", "support_per_position")):
+            average = sum(float(r[total]) for r in pair) / n
+            for r in pair:
+                r[each] = f"{average:.2f}"
 
 
 def show(v):

@@ -173,6 +173,7 @@ const factor = { budgeted: () => 1, real: y => c.price_index[2026] / c.price_ind
     const years = s.compare === null ? [s.year] : [s.compare, s.year]
     const want = file.filter(n => {
       const [a, b = a] = n.years.split('-').map(Number)   // a period can be one year
+      if (n.kind === 'alone') return years.length === 1 && years[0] === a
       if (n.kind === 'period') return years.some(y => y >= a && y <= b)
       return years.length === 2 && years[0] <= (Number(n.earlier_up_to) || b - 1) && years[1] >= (Number(n.later_from) || b)
     })

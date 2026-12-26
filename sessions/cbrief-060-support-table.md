@@ -81,7 +81,7 @@ depends_on: pbrief-018 (done, approved 2026-12-25), cbrief-058
 
 ### Where this stands (2026-12-25)
 
-**All four parts are done. The first review asked for changes, and they're made** (see the next part). A second, short review is next. Version 1.5.0 is committed (a067e32, 17abd75, bb966a3, 875f20b, 9c285c8, ba7b2cf, and after the review 9014ee3, 5778eb5 and 4763e63). Not pushed and not deployed. Henrik still has to approve the wording below.
+**All four parts are done, and the changes that two reviews asked for are made** (see the next two parts). Version 1.5.0 is committed (a067e32, 17abd75, bb966a3, 875f20b, 9c285c8 and ba7b2cf; after the first review 9014ee3, 5778eb5 and 4763e63; after the second a198bcd and ed6a138). Not pushed and not deployed. Henrik still has to approve the wording below. After that, what remains is the statuses, the front page's date and the final build, unless he also takes up question 5.
 
 - **Model:** Claude Opus 5.6, one agent, no subagents. No usage readings were available.
 - **New files:** `mappings/support-parts.csv`, `support-successors.csv` and `support-notes.csv`; `scripts/export_support.py`, which `export_dashboard.py` runs; `web/dashboard/public/data/support.json` (79 KB); `support.ts`, `SupportView.tsx` and `Header.tsx` in `web/dashboard/src/`; and `ai-scripts/check_support.mjs`.
@@ -102,33 +102,83 @@ I checked each finding against the files and agree with all of them. For finding
 | 7. Row buttons on phones | **Changed.** Upright, a row can be tapped on 40 pixels or more, and the table is the same length as before. Sideways it's 36 or 37 pixels, and the closed table is 69 to 83 pixels longer (11 to 17%). 40 there would have added up to 24% |
 | 8. Missing stops | **Added:** a successor without a note, reason or source; a limit on a period note; and a limit that isn't a year on its own side of the break, from 2019 to 2026 |
 | 9. "Waiting for Henrik" | **Changed.** It now counts every row with something still proposed: 22, 1 and 6 |
-| 10 and 11. Shared and approved words | **Proposals only,** in question 5. Nothing changed |
+| 10 and 11. Shared and approved words | Proposals only at first. **Changed** after the second review, as the next part says |
 | 12. Many rows open | Left as it is |
 | 13. Sideways scroll at 950 to 953 pixels | **Changed.** "About" now ends 9 pixels or more inside the edge at every width from 951, and 10 at 950 on the dashboard's views. The property tax page's header takes two lines at 950 and below, as before |
 
-**One slip:** two of my headless browsers ran at the same time for about a minute and a half. The print check took longer than its limit and went on in the background while the next check started. Both passed, and each uses its own browser and files.
+**One slip:** two of my headless browsers ran at the same time for a short time. The print check took longer than its limit and went on in the background while the next check started. Both passed, and each uses its own browser and files.
+
+### After the second review (2026-12-25)
+
+The second review found four sentences to settle. The planner chose the words. They're in the files as proposals, with my proposals for internal charges and the shared words. The complete texts, old and new, are in the wording list below.
+
+| Text | Result |
+|---|---|
+| Water, waste and parking | **Changed:** "Together, " is new. True in all 8 years. Together the three earn $1,014.8 to $1,268.5 million beyond their costs, all of it is put aside, and most of it is for capital. In 2021 the Parking Authority has a shortfall of $2.2 million, but the three together put aside $1,023.9 million. The corporate accounts receive the dividend in every year, from $7.1 million (2022) to $59.4 million (2026), and $12.0 million in 2021 |
+| The download's second line, one year | **Changed:** "except in 2021" is new. The Authority's own budget has the dividend in the other 7 years |
+| Urban Forestry | **Changed.** True in the 7 pairs that show it, in all three kinds of dollars |
+| Court fines | **Changed.** True in the 12 pairs |
+| Internal charges | **Changed.** True in the 7 pairs. That group recovered $129.3 million in 2019 and $55.8 million in 2020, and the groups with the divisions that it charged were charged less |
+| "Copy link", "Cite" and About | **Changed.** The first two are also on the dashboard's other views |
+
+**My earlier proposal for parking was wrong.** It said "The 2021 budget had none". I had looked only at the Authority's own rows, and not at the corporate accounts, which receive a $12.0 million dividend that year (row 4981).
+
+**The other sentences, checked for the same two faults:** a direction that the table can contradict, and a statement that isn't true in every year shown. I compared every direction with the table in the 108 views (8 years and 28 pairs, 3 kinds of dollars), and the other statements with `output/` for each year. Three have something to settle, in question 5. The rest hold. Two of them needed a closer look:
+- *Social housing:* "too low" and "too high" hold in all 9 pairs that show it, in all three kinds of dollars. They compare the change with what it would have been without the move, so the direction of the change doesn't matter.
+- *The line above two years* ("When the groups need more, the corporate accounts provide more, property tax rises, or both"): the groups need more in 67 of the 84 views of pairs, and the sentence is true in each. In the other 17 they need less, and the sentence says nothing about that.
 
 ### Questions, each with a recommendation
 
-1. **Two approved notes were wrong, and are corrected in the files as proposals.** *Recommended:* approve both.
-   - *Social housing:* the approved text gave $777.2 million, which is the net budget of the whole shelter division in 2021 ($777,271,918). The social housing service was $369.8 million ($369,840,448). "Rises too little" didn't fit a pair such as 2021 and 2026, where that group falls by 341.0. The new text: "In 2022 most of the City’s social housing moved from the shelter division to the Housing Secretariat ($369.8 million of net budget in 2021), and the two are now in different groups. So the change is too low here for the group with the shelter division, and too high for Development and Growth Services."
-   - *Federal shelter support:* the approved text was true only when the earlier year is 2024, and it was missing when 2024 is the later year or alone. The new text: "In 2024 federal money for sheltering refugee claimants ($250.3 million, by our reading) was in the corporate accounts, not in the shelter division’s budget. So in 2024 that division needs more, and the corporate accounts provide more, than if the money had been in the division’s budget."
-   - The old texts are also in pbrief-018 and its mock-up.
+1. **Words that Henrik approved earlier, and that are changed in the files as proposals:** six notes, and two of the dashboard's own sentences. The first part of the wording list has the old words beside the new. *Recommended:* approve all eight. The reasons:
+   - *Social housing:* the approved text gave $777.2 million, which is the net budget of the whole shelter division in 2021 ($777,271,918). The social housing service was $369.8 million ($369,840,448). "Rises too little" didn't fit a pair such as 2021 and 2026, where that group falls by 341.0.
+   - *Federal shelter support:* the approved text was true only when the earlier year is 2024, and it was missing when 2024 is the later year or alone.
+   - *Internal charges:* some of the groups that "need less" need more in the table, because other things changed too.
+   - *Court fines:* the corporate accounts "provide more", but in the table they provide less in 7 of the 12 pairs that show the note.
+   - *Urban Forestry:* the group with Parks and Recreation "rises by that much less", but in budgeted dollars it falls in 5 of the 7 pairs.
+   - *Water, waste and parking:* in 2021 the Parking Authority had a shortfall, so the sentence is true only of the three together.
+   - *"Copy link" and "Cite":* they said that the link opens the dashboard, and the new page is beside the dashboard.
+   - The old texts of the notes are also in pbrief-018 and its mock-up.
 2. **The new wording, below.** *Recommended:* approve it as one list.
 3. **Amounts in the notes' text.** The brief says that the mapping files hold no amounts, but four notes quote one. *Recommended:* keep them, as `trend-notes.csv` does. No script reads them as figures.
 4. **The move of most of the ferry budget in 2026,** from Parks and Recreation to Fleet Services, about $6.3 million, has no note here. The design doesn't list it, not even among the ones too small for a note. *Recommended:* no note on this page. The dashboard already has one.
-5. **Words that a reader could misread, or that don't quite fit.** The files still have the present words. *Recommended:* approve these three changes, and make them before the deploy.
-   - *Internal charges.* Now: "… recovered less from the others, so it needs more, and the groups it used to charge need less." Proposed: "In 2020 the City stopped charging between most of its tax-supported divisions. The group with the City’s internal services, such as real estate and technology, recovered less from the others. So it needs more than it would have, and the groups it used to charge need less than they would have."
-   - *Water, waste and parking.* Now: "… put aside everything they earn beyond their costs, most of it for capital. The Parking Authority also pays the City a dividend, which the corporate accounts receive." Proposed: "Together, Toronto Water, Solid Waste Management Services and the Toronto Parking Authority put aside everything they earn beyond their costs, most of it for capital. That includes a dividend from the Parking Authority, which the corporate accounts receive. The 2021 budget had none." The last sentence is there because the note also shows in 2021, when the Authority budgeted a deficit and no dividend. The review didn't mention that.
-   - *Shared words (finding 10),* which would then fit every view. The tip on "Copy link to this view": "Copies this page's address, which opens this same view" (now "… which opens the dashboard on this same view"). In the "Cite" window: "The link opens this same view." (now "The link opens the dashboard on this same view."). In About: "The *Property tax* page shows how the budget adds up to the property tax, for one year or two." (now "tab").
+5. **Three more things that the check of the other sentences found.** Nothing is changed for them. *Recommended:* make the first two before the deploy. The third can wait.
+   - *The COVID-19 note* (approved words) says that the corporate accounts "provide more". The table shows them providing less in 12 of the 18 pairs that show the note, such as 194.9 less from 2021 to 2022. Its last sentence now: "All of it is in the corporate accounts, so they provide more, and programs whose costs rose or revenue fell in the pandemic need more." Suggested: "All of it is in the corporate accounts, so in those years they provide more than they would have without it, and programs whose costs rose or revenue fell in the pandemic need more than they would have."
+   - *Amounts in the notes are always in dollars of each year,* also when the table is in 2026 dollars or per 100,000 population, and nothing says so. For 2019 in 2026 dollars, the note gives the special levies as $84.6 million, and the opened table as 103.4. Suggested, as one more note with those two choices only: "Amounts in these notes aren’t adjusted for inflation or population."
+   - *The Parking Authority in 2021, one year, with the row opened:* its shortfall of 2.2 is covered under "Drawn from reserves". By our reading that money is what the Authority earned in earlier years, not a draw from a reserve. Only the mapping file says so. Suggested, as one more note for 2021 alone: "In 2021 the Parking Authority budgeted a shortfall of $2.2 million. We show it as covered from what it earned in earlier years, under “Drawn from reserves”."
 
 ### New words, for approval
 
-Everything in the table, its headings, the choices at the top and the notes under it is in the approved mock-up, word for word, except two notes. This is the complete list of what isn't, as the files have it now. The proposals in question 5 aren't in the files.
+Everything in the table, its headings, the choices at the top and the notes under it is in the approved mock-up, word for word, except the six notes in the first part. This is the complete list of what isn't, as the files have it now. The suggestions in question 5 aren't in the files.
 
-**Two notes under the table,** corrected after the review
-- Social housing: "In 2022 most of the City’s social housing moved from the shelter division to the Housing Secretariat ($369.8 million of net budget in 2021), and the two are now in different groups. So the change is too low here for the group with the shelter division, and too high for Development and Growth Services."
-- Federal shelter support: "In 2024 federal money for sheltering refugee claimants ($250.3 million, by our reading) was in the corporate accounts, not in the shelter division’s budget. So in 2024 that division needs more, and the corporate accounts provide more, than if the money had been in the division’s budget."
+**Changes to words that Henrik approved earlier.** Everything after this part is new, and replaces nothing that was approved.
+
+*Six notes under the table* (approved in pbrief-018)
+- Social housing:
+  - Old: "In 2022 most of the City’s social housing moved from the shelter division to the Housing Secretariat ($777.2 million of net budget in 2021), and the two are now in different groups. So the group with the shelter division rises too little here, and Development and Growth Services too much."
+  - New: "In 2022 most of the City’s social housing moved from the shelter division to the Housing Secretariat ($369.8 million of net budget in 2021), and the two are now in different groups. So the change is too low here for the group with the shelter division, and too high for Development and Growth Services."
+- Federal shelter support (it also shows in other years now: 2024 alone, and any pair with 2024):
+  - Old: "Federal money for sheltering refugee claimants ($250.3 million in 2024, by our reading) was in the corporate accounts in 2024, and is in the shelter division’s budget from 2025. So that division needs less, and the corporate accounts provide less."
+  - New: "In 2024 federal money for sheltering refugee claimants ($250.3 million, by our reading) was in the corporate accounts, not in the shelter division’s budget. So in 2024 that division needs more, and the corporate accounts provide more, than if the money had been in the division’s budget."
+- Internal charges:
+  - Old: "In 2020 the City stopped charging between most of its tax-supported divisions. The group with the City’s internal services, such as real estate and technology, recovered less from the others, so it needs more, and the groups it used to charge need less."
+  - New: "In 2020 the City stopped charging between most of its tax-supported divisions. The group with the City’s internal services, such as real estate and technology, recovered less from the others. So it needs more than it would have, and the groups it used to charge need less than they would have."
+- Court fines:
+  - Old: "We think that most of the drop in Court Services’ fines in 2025 ($69.3 million) is fines that moved to the corporate accounts. So Court Services needs more, and the corporate accounts provide more."
+  - New: "We think that most of the drop in Court Services’ fines in 2025 ($69.3 million) is fines that moved to the corporate accounts. So Court Services needs more, and the corporate accounts provide more, than if the fines hadn’t moved."
+- Urban Forestry:
+  - Old: "In 2026 Urban Forestry ($46.9 million of net budget in 2025) moved from Parks and Recreation to Environment, Climate and Forestry, which is in another group. So Corporate Services rises by that much more, and the group with Parks and Recreation by that much less."
+  - New: "In 2026 Urban Forestry ($46.9 million of net budget in 2025) moved from Parks and Recreation to Environment, Climate and Forestry, which is in another group. So the change is higher here for Corporate Services, and lower for the group with Parks and Recreation, than if it hadn’t moved."
+- Water, waste and parking (one year):
+  - Old: "Toronto Water, Solid Waste Management Services and the Toronto Parking Authority put aside everything they earn beyond their costs, most of it for capital. The Parking Authority also pays the City a dividend, which the corporate accounts receive."
+  - New: "Together, Toronto Water, Solid Waste Management Services and the Toronto Parking Authority put aside everything they earn beyond their costs, most of it for capital. The Parking Authority also pays the City a dividend, which the corporate accounts receive."
+
+*Two of the dashboard's own sentences* (live in 1.4.0, on every view)
+- The tip on "Copy link to this view":
+  - Old: "Copies this page's address, which opens the dashboard on this same view"
+  - New: "Copies this page's address, which opens this same view"
+- In the "Cite" window:
+  - Old: "The link opens the dashboard on this same view."
+  - New: "The link opens this same view."
 
 **Header**
 - The tab, and the link on phones: "Property tax"
@@ -142,12 +192,12 @@ Everything in the table, its headings, the choices at the top and the notes unde
 - The citation with two years: "… pro forma normalized statements of the City of Toronto's 2025 and 2026 approved operating budgets, revision 3 (2025) and revision 4 (2026). …", or "revision 3." where both have the same one
 - The title of the "Cite" window: "Cite this table"
 - At the foot, shortened from the dashboard's: "The figures are pro forma normalized statements: our rearrangement of the City of Toronto's approved operating budgets into ordinary income statements, partly estimated. Statement base: City of Toronto budgets. Groupings as of December 25, 2026."
-- The rest is the dashboard's own, unchanged: the links for each year, "It's a draft, made with an AI assistant…", the version line, "Copy link to this view", "Save as PDF", "About", "Loading…" and "Try reloading the page."
+- The rest is the dashboard's own, unchanged but for the two sentences above: the links for each year, "It's a draft, made with an AI assistant…", the version line, "Copy link to this view", "Save as PDF", "About", "Loading…" and "Try reloading the page."
 
 **The download**
 - File names: `property-tax-2026-table.csv` and `property-tax-2025-and-2026-table.csv`
 - First line: "# How the budget adds up to the property tax. 2026 approved budget, in dollars of each year. Source: Budgetpedia Toronto, from City of Toronto budgets. From output/2026.normalized-budget.csv (2026-12-21). Groupings as of December 25, 2026. Budgetpedia dashboard version 1.5.0 (beta). [address]". With two years: "2025 and 2026 approved budgets", and "From output/2025.normalized-budget.csv and output/2026.normalized-budget.csv (2026-12-21)".
-- Second line, one year: "# In every row, the costs beyond its own revenue, plus what is set aside, less what is drawn, are what it needs from taxes and general revenue. Costs below zero are revenue beyond its costs, and a need below zero is money that it provides. For the corporate accounts, what is set aside includes debt repayment, and what is drawn includes the parking dividend. For water, waste and parking, what is set aside includes that dividend."
+- Second line, one year: "# In every row, the costs beyond its own revenue, plus what is set aside, less what is drawn, are what it needs from taxes and general revenue. Costs below zero are revenue beyond its costs, and a need below zero is money that it provides. For the corporate accounts, what is set aside includes debt repayment, and what is drawn includes the parking dividend. For water, waste and parking, what is set aside includes that dividend, except in 2021."
 - Second line, two years: "# A figure below zero is money that a row provides, or, in costs beyond its own revenue, a surplus. The change is the later year less the earlier one."
 - Columns, one year: "Section", "Row", "Part of", "Costs beyond its own revenue", "Set aside for reserves and capital", "Drawn from reserves", "Needs from taxes and general revenue"
 - Columns, two years: "Section", "Row", "Part of", the two years, "Change"
@@ -159,7 +209,7 @@ Everything in the table, its headings, the choices at the top and the notes unde
 
 > **The property tax page**
 >
-> The *Property tax* tab shows how the budget adds up to the property tax, for one year or two.
+> The *Property tax* page shows how the budget adds up to the property tax, for one year or two.
 >
 > - **What it shows.** What each group of programs needs from taxes and general revenue, how much of that the City's corporate accounts provide, and the property tax that pays the rest. Open a row to see its programs, or what comes into and goes out of the corporate accounts.
 > - **What a group needs** is its costs beyond its own revenue, plus what it sets aside for reserves and capital, less what it draws from reserves. For each program, it's the same amount as *Taxes and general revenue* in *Where all the money comes from*. If a program takes in more than it uses, the page says how much it provides.
@@ -202,14 +252,14 @@ Everything in the table, its headings, the choices at the top and the notes unde
   - "pbrief-018, section 1; docs/2021-budget-restated.md; output/2021": other programs, drawn (Parking Authority earlier earnings) (1 row)
 - *`support-parts.csv`, the "status" cells:* "proposed (cbrief-060)" (7 rows) and "approved (Henrik, 2026-12-25: the rule, in pbrief-018); the reason is proposed (cbrief-060)" (15 rows)
 - *`support-successors.csv`, one row, proposed.* Its reason: "P13 is only in the 2019 budget. In 2020 it was split into P12 and P19 (Environment and Energy). When 2019 is compared with a later year, P13 goes in the group that holds P12 in that year. P19 is in the same group in every year from 2020 to 2026, so either one gives the same result." Its source: "mappings/codes.programs.csv; mappings/program-organization.csv; pbrief-018, item 6". Its status: "proposed (cbrief-060); the note is the approved wording of pbrief-018 (Henrik, 2026-12-25)"
-- *`support-notes.csv`, six rows.* Four texts are the approved wording, and two are the corrected ones above. The kinds, years and sources are proposed:
+- *`support-notes.csv`, six rows.* One text, covid-support, is the approved wording, and five are the corrected ones above. The kinds, years and sources are proposed:
   - covid-support: period, 2021-2023. Source: "docs/2021-budget-restated.md; output/2021 to 2023"
   - internal-charges: break, 2019-2020. Source: "docs/2019-budget-restated.md; 2020 budget book, PDF p. 136; the note internal-charges-2020 in mappings/trend-notes.csv"
   - social-housing: break, 2021-2022, earlier year up to 2021 and later year from 2024. Source: "mappings/program-scope-changes.csv (2022, P42 to P02); output/2021 and 2022; mappings/program-organization.csv"
   - shelter-federal: period, 2024. Source: "docs/2024-budget-restated.md (row 5218); output/2024; the note shelter-federal-support-2025 in mappings/trend-notes.csv"
   - court-fines: break, 2024-2025. Source: "output/2024 and 2025; 2025 budget book, PDF pp. 106 and 111; the note court-fines-2025 in mappings/trend-notes.csv"
   - urban-forestry: break, 2025-2026. Source: "mappings/program-scope-changes.csv (2026, P39 to P19); output/2025"
-  - Their "status" cells: "proposed (cbrief-060); the text is the approved wording of pbrief-018 (Henrik, 2026-12-25)" for covid-support, internal-charges, court-fines and urban-forestry, and "proposed (cbrief-060, after its review): the text corrects the wording approved in pbrief-018, and Henrik hasn’t approved the correction yet" for social-housing and shelter-federal
+  - Their "status" cells: "proposed (cbrief-060); the text is the approved wording of pbrief-018 (Henrik, 2026-12-25)" for covid-support, and "proposed (cbrief-060, after its review): the text corrects the wording approved in pbrief-018, and Henrik hasn’t approved the correction yet" for the other five
 
 ### Choices of mine
 
@@ -224,7 +274,7 @@ Everything in the table, its headings, the choices at the top and the notes unde
 
 ### Checks
 
-Run again after the review's changes: all of these but the 619 views, which the changes don't reach. The header and phone changes were compared with 1.4.0 in the 42, 42 and 16 views instead.
+Run again after the first review's changes: all of these but the 619 views, which the changes don't reach. The header and phone changes were compared with 1.4.0 in the 42, 42 and 16 views instead. What was run again after the second review is in the second table.
 
 | Check | Result |
 |---|---|
@@ -249,6 +299,22 @@ Run again after the review's changes: all of these but the 619 views, which the 
 | The same, opened fresh: address, layout, copied link, citation and printed text | 42 views, no difference. One print height differed once, and then matched in 8 tries out of 8 |
 | The same, on a phone; and the layout at 1000, 1024, 1100 and 1101 pixels | 42 and 16 views, no difference below the header |
 | Type check, build, console | Pass. No messages on the new page, and as many chart warnings on the dashboard as in 1.4.0 (24 and 24) |
+
+**Run again after the second review,** on the build from ed6a138. Only words changed: in `support.json`, the text of three notes and no figure.
+
+| Check | Result |
+|---|---|
+| `check_support.mjs` | 6 of 6: 108 tables, 16,185 sums, 33,120 figures, 468 program-years, the notes in 108 views, and 216 downloads with 38,406 figures |
+| Every figure against `output/`, and against the mock-up | 151,417 rows and 1,516 figures: 0 differ |
+| The changed notes and the download's second line, in the browser: 108 views and 108 downloads | Each where it should be, once: water, waste and parking in 24 views, internal charges in 21, court fines in 36, Urban Forestry in 21 |
+| "Copy link" and "Cite", on a computer and on a phone | 21 views each: every tip, copied link and Cite window is right. On the phone, "Copy link" was inside Settings in 18 of them |
+| About's new line, and the console | Right, and no messages |
+| Print, rows closed: 36 years and pairs × 3 kinds of dollars, from a computer and a phone | 216 prints, one page each. Six with all rows open: 3 or 4 pages |
+| Against 1.4.0 | 42 views opened fresh and 42 on a phone: the same but for the header, the version, the dates and Cite's changed sentence. 24 chart warnings in each. The front page differs only by its new line |
+
+Not run again, because these words can't affect them: the 13 sizes, the row buttons, the header's widths, the altered copies, addresses and Back, the keyboard and the 619 views.
+
+**The computer slept for much of 18:00 to 20:02.** I went back over the checks from that stretch. Each one reported here ran to its end with its full count, or was run again in full after 20:02: "Copy link" and "Cite" on phones, the prints, and the comparison with 1.4.0.
 
 **Found and fixed on the way:** the third tab pushed "About" 12 pixels off the edge on tablets, and the first fix made the header two lines high there. The citation for two years with the same revision said "revisions 3 and 3".
 
@@ -290,6 +356,9 @@ In the commands:
 - **Read a note about particular years beside every year or pair that will show it.** The federal shelter note was true for 2024 and 2025, and untrue for the other pairs with a later year of 2025 or 2026.
 - **Name every label that a rule for "everything else" matches today,** so that a new label stops the build and isn't sorted silently.
 - **A new item in a shared header or menu changes every page.** Check the others at each width, too.
+
+- **Check a note's direction words against the table beside it,** in every pair that shows it. "Needs more" and "rises" are read as what the table shows, even when they mean "more than without this change". Say what it's compared with.
+- **Look at both sides of a transfer** before saying that a year has none.
 
 ### Not checked
 

@@ -333,6 +333,8 @@ export function supportNotes(f: SupportFile, s: SupportState): string[] {
   if (s.dollars === 'real') notes.push('The 2026 price index isn’t published yet, so we assume 2% inflation over 2025.')
   if (s.dollars === 'per100k' && yearsOf(s).includes(2026)) notes.push('The 2026 population isn’t published yet, so we use the 2025 figure.')
   notes.push('Figures are rounded, so they may not add up exactly.')
+  // The amounts written in the notes stay in dollars of each year, whatever the table shows
+  if (s.dollars !== 'budgeted' && notes.some(n => n.includes('$'))) notes.push('Amounts in these notes aren’t adjusted for inflation or population.')
   return notes
 }
 

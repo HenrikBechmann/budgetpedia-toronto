@@ -180,8 +180,10 @@ const factor = { budgeted: () => 1, real: y => c.price_index[2026] / c.price_ind
     const got = file.filter(n => notes.includes(n.text))
     const moved = successors.filter(n => notes.includes(n.note)), wantMoved = successors.filter(n => years.length === 2 && f.programs[n.program_code].figures[years[0]] && !f.programs[n.program_code].figures[years[1]])
     if (got.map(n => n.note_id).join() !== want.map(n => n.note_id).join() || moved.length !== wantMoved.length) bad.push(`${name(s)}: ${got.map(n => n.note_id)}, not ${want.map(n => n.note_id)}`)
-    const fixed = notes.length - got.length - moved.length, wantFixed = 6 + (s.dollars === 'real' || (s.dollars === 'per100k' && s.year === 2026) ? 1 : 0)
+    const fixed = notes.length - got.length - moved.length, wantFixed = 6 + (s.dollars === 'real' || (s.dollars === 'per100k' && s.year === 2026) ? 1 : 0) + (s.dollars === 'budgeted' ? 0 : 1)
     if (fixed !== wantFixed || new Set(notes).size !== notes.length) bad.push(`${name(s)}: ${fixed} other notes, not ${wantFixed}`)
+    // Amounts in the notes are never adjusted: the last note says so when the table's are
+    if (notes.findIndex(n => n.startsWith('Amounts in these notes')) !== (s.dollars === 'budgeted' ? -1 : notes.length - 1)) bad.push(`${name(s)}: the note about amounts isn't where it should be`)
     if (s.dollars === 'budgeted') shown[years.join('-')] = [...got.map(n => n.note_id), ...moved.map(n => `successor of ${n.program_code}`)].join(', ') || 'none'
   }
   report(4, 'the notes on particular years', bad, [`${views.length} views`, ...(process.argv.includes('--notes') ? Object.entries(shown).map(([k, v]) => `${k}: ${v}`) : [])])

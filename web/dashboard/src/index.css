@@ -617,16 +617,16 @@ html.taxpage .app { min-width: 0; }
   .taxpage .printhead { margin-bottom: .5rem; padding-bottom: .25rem; }
   .taxpage .hbtns { display: none; }
   .taxfig { font-size: 11.5px; }
-  .taxfig :is(th, td) { padding: .17rem .4rem; }
+  .taxfig :is(th, td) { padding: .13rem .4rem; }
   .taxfig .in :is(th, td), .taxfig .lab .name { font-size: 10.5px; padding-top: .06rem; padding-bottom: .06rem; }
-  .taxfig .head th { font-size: 10.5px; padding-top: .6rem; }
+  .taxfig .head th { font-size: 10.5px; padding-top: .5rem; }
   .taxfig .head .name { font-size: 12.5px; }
   .taxfig tr.tax :is(th, td) { font-size: 13.5px; padding: .3rem .4rem; }
   .taxfig .bar { height: 9px; }
   .taxfig .tog::before { display: none; }
   .taxfig .tog { padding: 0; text-indent: 0; }
   .taxfig :is(.head, .lab) { break-after: avoid; }
-  .taxmain .panel .notes, .taxmain footer.notes { font-size: 10px; line-height: 1.35; margin-top: .5rem; max-width: none; }
+  .taxmain .panel .notes, .taxmain footer.notes { font-size: 10px; line-height: 1.3; margin-top: .5rem; max-width: none; }
   .taxmain .panel .notes li { margin: .08rem 0; }
   .taxmain footer.notes { padding-top: .3rem; }
   .taxmain footer.notes p { margin: .2rem 0; }

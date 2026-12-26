@@ -354,3 +354,70 @@ Reviewed 2026-12-25 (Claude Opus 5.6), in a fresh session, on 13e7726 and the bu
 | Print of 5 other views, the front page, About | Only the version, the new sentence and the new section differ |
 
 **Not checked:** a real phone or tablet, Safari, a real screen reader, links to other sites, and the three GitHub links in About, which work only after a push. The other views were sampled, not covered. The coder's own check script wasn't run or reviewed.
+
+### Second review
+
+Reviewed 2026-12-25 (Claude Opus 5.6, the session that wrote the review above): only the changes from 7c86852 to be20b6a, and the build in `web/public/dashboard/`, which was made from be20b6a. Nothing was fixed, committed or deployed.
+
+**The changes are sound, but four sentences should be settled before Henrik approves the wording.** One is on the page's download now and untrue for 2021. One is a proposal in question 5 and untrue. Two are approved notes that could mislead, and that the first review missed.
+
+| Test | Result |
+|---|---|
+| No wrong figure | **Met.** The amounts in the notes are right too |
+| Nothing broken | **Met** |
+| No wording that Henrik hasn't approved | **Not met yet.** The Report's list is complete, and word for word what the files and the page have. It's ready for Henrik once points 1 to 4 are decided |
+
+#### Settle before the deploy
+
+1. **Question 5's words for water, waste and parking are wrong about 2021. Don't approve them as they are.** "The 2021 budget had none" isn't so: the corporate accounts receive a $12.0 million dividend from the Parking Authority in 2021 (`output/2021.normalized-budget.csv`, row 4981), and the page shows it for 2021 under "What comes in". Council called it a "special dividend" (2021.EX21.2, PDF p. 26). What 2021 lacks is a row in the Authority's own budget that pays it (`docs/2021-budget-restated.md`, change 4). The words now on the page are true in 2021.
+   - *Suggested:* "Together, Toronto Water, Solid Waste Management Services and the Toronto Parking Authority put aside everything they earn beyond their costs, most of it for capital. In every year but 2021, that includes a dividend from the Parking Authority, which the corporate accounts receive. We think that the 2021 dividend came from what the Authority earned in earlier years."
+2. **The download's second line is untrue for 2021.** It ends "For water, waste and parking, what is set aside includes that dividend." In 2021 the Authority sets aside 0.00 in the same file, and the corporate accounts still receive 12.0 million. The first review missed this.
+   - *To see it:* `?view=property-tax&year=2021`, open all rows, "Download the table". It affects that year only, one year at a time. The words are in `web/dashboard/src/support.ts`, line 351.
+   - *Suggested:* "For water, waste and parking, what is set aside includes that dividend, except in 2021."
+3. **The Urban Forestry note** (approved words) says that the group with Parks and Recreation "rises by that much less". In budgeted dollars that group falls in 5 of the 7 pairs that show the note, such as by 341.0 from 2021 to 2026. It's the fault that the old social housing note had. "That much" is also only near: Urban Forestry was $40.0 to $46.9 million in the earlier years.
+   - *Suggested* last sentence: "So the change is higher here for Corporate Services, and lower for the group with Parks and Recreation, than if it hadn't moved."
+4. **The court fines note** (approved words) says that "the corporate accounts provide more". In budgeted dollars they provide less in 7 of the 12 pairs that show it, such as 15.0 less from 2024 to 2025.
+   - *Suggested* last sentence: "So Court Services needs more, and the corporate accounts provide more, than if the fines hadn't moved."
+5. **Still to do at the deploy:** the front page's date (finding 6), then a new build. Compare its `support.json` and the notes with this one's.
+
+Points 1, 3 and 4 change a note's text, and point 2 changes one line of code. None changes a figure.
+
+#### The first review's findings
+
+| Finding | Now |
+|---|---|
+| 1. Social housing note | **Settled.** $369.8 million is right, and "too low" and "too high" hold in all 9 pairs |
+| 2. Federal shelter note | **Settled.** It shows for 2024 alone and the 7 pairs with 2024, and it's true in each. The Report's $26.5 million for 2025 is right (row 7071) |
+| 3. COVID-19 reason | **Settled** |
+| 4. New wording | Waits for Henrik, after points 1 to 4 |
+| 5. Source and status cells | **Settled.** Every one is listed |
+| 6. Front page date | Open, for the deploy |
+| 7. Row buttons on phones | **Settled.** 40 pixels or more upright and in windows up to 640 wide, 36 or more on wider phones held sideways. Taps just above and below the words open the right row at 320, 390 and 844 pixels. The table is as long as before upright, and 69 to 83 pixels longer sideways |
+| 8. Missing stops | **Settled.** All four stop the build now |
+| 9. "Waiting for Henrik" | **Settled:** 22, 1 and 6 |
+| 10. Shared words | The proposals in question 5 are true on every view tried |
+| 11. Approved words | The proposal for internal charges is true in all 7 pairs. For parking, see point 1 |
+| 12. Many rows open | Left as it is |
+| 13. Sideways scroll | **Settled.** None from 950 to 1,200 pixels, on 5 dashboard views and 2 of the new page. Below 950, the dashboard's views scroll as in 1.4.0 |
+
+#### What changed in `support.json`
+
+Only two notes: the social housing text, and the federal shelter note's text, source, kind (break to period) and years. Every figure, group, part and date is the same.
+
+#### Checks
+
+| Check | Result |
+|---|---|
+| The build | It names be20b6a. Its script is the reviewed one but for that name, its styles differ by the added rules only, and its data files are the ones in the repository |
+| Notes in 108 views (8 years and 28 pairs, 3 kinds of dollars), sentence by sentence against `output/` | Each shows where its row says, once. No wrong amount. Points 3 and 4 are the only sentences that don't fit the table beside them |
+| The table in the same 108 views, all rows open | Same text and height as in the reviewed build |
+| Print: 6 views, closed and open, from a computer and a phone | 1 page closed, 4 open, as before. Only the two notes' words differ |
+| Download: 4 files | The notes are the page's. Point 2 is the only fault |
+| "Copy link" and "Cite" on 6 views | Both give the same address. It opened the same view on 5; the trend chart was still loading when it was compared |
+| Other views against 1.4.0 | 12 at 960 pixels and 8 on a tablet: the same. 8 each on a phone upright and sideways: same text and layout. Some screenshots differed faintly, but so do two loads of one build |
+| `export_support.py` with altered copies of the mappings and data | A clean copy gives the same figures and notes. 41 faults stop it with nothing written. Two allowed limits run, and so does one rate-supported program moved, by design. One odd case, "²" as a limit, stops with Python's own message instead of a clear one, which can wait |
+| The Report's list, by script | Every reason, source and status cell, and both corrected notes, are word for word the same |
+
+**Skipped, because these changes can't affect them:** every figure against `output/`, the mock-up, addresses and Back, the keyboard and table headings, Firefox, a missing data file, and the front page. The page's code and figures are the same as in the first review.
+
+**Not checked:** a real phone, Safari, a real screen reader, and the GitHub links in About, which need a push. The coder's own check script wasn't run.

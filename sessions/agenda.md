@@ -4,25 +4,21 @@ What the daily planner session works from: open questions, what comes next, and 
 
 Last updated: 2026-12-26
 
-## Carryforward from Thursday, December 24, 2026
+## Carryforward from Saturday, December 26, 2026
 
-For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 23, with the day's notes in full, is in this file's git history (a7de847).
+For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 24 is in this file's git history (7e6510d).
 
-**Where things stand.** Everything finished is pushed, and nothing of ours is running. The dashboard and the front page were last deployed on December 24 at about 18:22, from e9e5fe0 (version 1.3.0). The front page says "December 24, 2026 (3)": change it on every deploy. cbrief-053 to cbrief-056 and pbrief-017 are done, and the four briefs are reviewed. Their sessions may be archived. Nothing is waiting on Henrik.
+**Where things stand.** Everything finished is pushed, nothing of ours is running, and nothing is waiting on Henrik. Dashboard 1.6.2 is live, deployed on December 26 at about 18:32 from da30280. All 20 live files match the build, but the live pages weren't opened in a browser after it. The front page says "December 26, 2026 (4)": change it on every deploy. The next deploy needs a new approval. The sessions for cbrief-057 to cbrief-064 and pbrief-018 to pbrief-020 are finished and may be archived.
 
-**Done on December 24**
-- **The dashboard, 1.2.0 to 1.3.0:** a layout for phones ([cbrief-053](cbrief-053-phone-view.md), [cbrief-054](cbrief-054-phone-faults.md)), then two measures, "Where all the money comes from" and "Where all the money goes" ([cbrief-055](cbrief-055-all-the-money-measures.md)). Henrik tried each version on a phone: good. After the last deploy, the planner compared all 19 live files with the build: the same. It didn't open the live pages in a browser.
-- **All eight years in one table** ([cbrief-056](cbrief-056-all-years-one-table.md)), linked from the front page. A push with a new zip needs `git -c http.postBuffer=20000000 push`.
-- **`CHANGELOG.md`,** which the planner writes when something is pushed or deployed (the rule is in `CLAUDE.md`). It's up to date with 1.3.0.
-- **The front page and About** have new wording about Alex Freeman's page. The planner compared the page's main figures with ours, and they match.
-
-**Version 1.6.2 is live** (deployed 2026-12-26 at about 18:32, built from da30280; all 20 live files match the build, and everything is pushed). It was the fourth deploy of the day, and the front page says "December 26, 2026 (4)". The live pages weren't opened in a browser after it. The next deploy needs a new approval. The day's versions:
-- 1.5.1: [cbrief-061](cbrief-061-staffing-2022-and-small-wording.md).
-- 1.6.0: [cbrief-062](cbrief-062-activity-trends.md) (trends follow activities and services) and [cbrief-063](cbrief-063-staffing-rule-and-leftovers.md) (the staffing rule, split bars, small fixes). The dashboard is no longer marked "beta" (Henrik, 2026-12-26). Both reviews passed.
-- 1.6.1: six trend notes reworded after cbrief-062's review, with Henrik's approval ("approved, deploy the new wording for the six notes"). No separate session has reviewed the new wording.
-- 1.6.2: [cbrief-064](cbrief-064-one-service-trends.md). In Trend, a program with only one service in the year shown goes straight to its activities (Henrik: "yes, go straight to the activities"). The review passed.
-
-**Settled:** on a phone, the page's own sideways slide doesn't get in the way of swiping the trend tables (Henrik, 2026-12-26: "no obstruction that I can see"). Nothing is waiting on Henrik.
+**Done on December 25 and 26**
+- 1.3.1 and 1.3.2: [cbrief-057](cbrief-057-phone-popup-and-links.md) and [cbrief-059](cbrief-059-trend-tables.md), with a table of all years under every trend chart.
+- 1.4.0: [cbrief-058](cbrief-058-breadcrumb-and-staffing-list.md). Each program is whole in one of the Budgetpedia groups.
+- 1.5.0: [cbrief-060](cbrief-060-support-table.md), the property tax page.
+- 1.5.1: [cbrief-061](cbrief-061-staffing-2022-and-small-wording.md), staffing in 2022 and small wording.
+- 1.6.0: [cbrief-062](cbrief-062-activity-trends.md) (trends follow activities and services) and [cbrief-063](cbrief-063-staffing-rule-and-leftovers.md) (the staffing rule, split bars, small fixes). The dashboard is no longer marked "beta" (Henrik, 2026-12-26).
+- 1.6.1: six trend notes reworded, with Henrik's approval. No separate session has reviewed the new wording.
+- 1.6.2: [cbrief-064](cbrief-064-one-service-trends.md). In Trend, a program with only one service in the year shown goes straight to its activities.
+- A push with a new all-years zip needs `git -c http.postBuffer=20000000 push`.
 
 **In the code, waiting for the next dashboard update:** the sentence about dashes under a trend's table (Henrik, 2026-12-26: "yes, the new dash sentence is approved"): "A dash means the activity isn't in this selection's budget that year. Another program may have had it." The second half shows only for services and activities, and not in the City service groupings, where a service keeps its place. Programs and categories get the first half alone. The types check; it hasn't been looked at in a browser. At the next update: look at it on Shelter's trend, raise the version, and add the changelog line. The update itself needs Henrik's approval.
 
@@ -38,11 +34,11 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **For 2027:** decide whether to split the TTC's staff between its two programs by the budget book's Wheel-Trans total, instead of by pay (cbrief-050, question 2). It will also be the first real use of the `prepare-staff-positions` skill, which has been tested on 2020 only.
 
-**Settled, and worth knowing:** Measure needs no further review (Henrik, 2026-12-26). Net cost stays in the Measure menu, because it's the only balance for services, activities and functions (Henrik, 2026-12-24). "Expenses" and "Revenues" keep their names, and "where the money goes" and "comes from" are for the combinations. Problem reports go to GitHub issues or Henrik's Bluesky profile.
+**Settled, and worth knowing:** On a phone, the page's own sideways slide doesn't get in the way of swiping the trend tables (Henrik, 2026-12-26). Measure needs no further review (Henrik, 2026-12-26). Net cost stays in the Measure menu, because it's the only balance for services, activities and functions (Henrik, 2026-12-24). "Expenses" and "Revenues" keep their names, and "where the money goes" and "comes from" are for the combinations. Problem reports go to GitHub issues or Henrik's Bluesky profile.
 
 **Not checked by anyone:** the dashboard in Safari itself, and on an iPhone. Version 1.6.0 passed in the engines of Chrome, Safari and Firefox (cbrief-063), the phone layout in the first two only. Henrik's trials were on an Android phone.
 
-**Drive:** all 325 source files are there (checked at the close of December 24).
+**Drive:** all 325 source files are there (checked at the close of December 26).
 
 **Usage:** 19% of the week and 32% of Fable on December 24 at 16:42 (Henrik's reading), Workboxes included. Both reset on Sunday, December 27, at 12:00 AM. No cap for the week of December 27 (Henrik, 2026-12-26). Budgetpedia stays on Opus, which leaves Fable to Workboxes (Henrik, 2026-12-22), unless Henrik starts a session on another model.
 

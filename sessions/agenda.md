@@ -22,7 +22,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - 1.6.1: six trend notes reworded after cbrief-062's review, with Henrik's approval ("approved, deploy the new wording for the six notes"). No separate session has reviewed the new wording.
 - 1.6.2: [cbrief-064](cbrief-064-one-service-trends.md). In Trend, a program with only one service in the year shown goes straight to its activities (Henrik: "yes, go straight to the activities"). The review passed.
 
-**For Henrik:** on a phone, does the page's own sideways slide get in the way of swiping the trend tables?
+**Settled:** on a phone, the page's own sideways slide doesn't get in the way of swiping the trend tables (Henrik, 2026-12-26: "no obstruction that I can see"). Nothing is waiting on Henrik.
 
 **In the code, waiting for the next dashboard update:** the sentence about dashes under a trend's table (Henrik, 2026-12-26: "yes, the new dash sentence is approved"): "A dash means the activity isn't in this selection's budget that year. Another program may have had it." The second half shows only for services and activities, and not in the City service groupings, where a service keeps its place. Programs and categories get the first half alone. The types check; it hasn't been looked at in a browser. At the next update: look at it on Shelter's trend, raise the version, and add the changelog line. The update itself needs Henrik's approval.
 

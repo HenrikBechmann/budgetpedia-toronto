@@ -188,7 +188,7 @@ All approved by Henrik, except where it says otherwise:
 |---|---|
 | `check_staffing.mjs`, `check_support.mjs`, `check_all_money.mjs` | every check passes, run again after the last change |
 | `export_all_years.py --check` | passes: 151,417 rows, 28 notes, 12 moves |
-| Names in Trend | A sample of selections in every lens, for all eight years, with each measure used in at least one. What opens has the line's own amount or positions. No name leads nowhere |
+| Names in Trend | A sample of selections in every lens, for all eight years, with each measure used in at least one. What opens has the line's own amount or positions. No name leaves the selection unchanged. (Corrected after the review: with staffing under the City service groupings, a few names open to a page that says staffing isn't available. See finding 1.) |
 | Browser, at 1280, 950 and 390 pixels | the notes, bars, settings, charts, clicks, Back, citations, downloads and the property tax page's print. No page errors, and nothing wider than the page |
 | Phone buttons, at 390, 360 and 320 pixels | "Break down" fits, in all three views |
 
@@ -201,4 +201,41 @@ All approved by Henrik, except where it says otherwise:
 
 ## Review
 
-_(a fresh session writes this)_
+Reviewed 2026-12-26 (Claude Opus 5.6), in a fresh session, on ce8b831 and the release candidate built from it, beside 1.5.0 (74ca345). The figures were recomputed with scripts of the review's own. Nothing was fixed, committed or deployed.
+
+**It passes. It's safe to publish tonight.** No wrong figure, no broken view and no page error was found. All the findings below can wait.
+
+### Findings
+
+1. **In Trend, some names lead to an empty page. Can wait.** With Staffing on and the City's service groupings, every cell of the table is a dash, but the names are still buttons. The two that were clicked ("Community & People" and "Services & Payments") open to "Staffing isn't available here." One panel does have staffing figures for these groups. To see it, open `?v=1&mode=trend&left=functions&grouping=city&figures=staffing&year=2022` and click "Community & People". So "No name leads nowhere", in the Report, isn't quite right. Either leave names with no figure in any year as plain text, or show the group's figures. (`web/dashboard/src/Trend.tsx`, about 255–275)
+2. **One line of the changelog is a little too broad. Can wait, or change the words before the deploy.** It says that all the money shows "for the whole City under every lens". In Trend, with *By inputs* on the left and nothing selected, it doesn't: *Measure* is greyed out as "Set by your selection", and the page shows revenues, expenses and the operating surplus. The brief does say this (part 6, item 5). Adding "except *By inputs* in Trend" would make the line exact. (`CHANGELOG.md`, 2026-12-26, "Dashboard and front page"; `web/dashboard/src/App.tsx:573`)
+3. **A link can keep a step that the new measure doesn't have. Can wait; 1.5.0 does the same.** Open `?v=1&left=inputs&right=inputs&year=2020&drill=line:Internal charges` and change *Measure* to Revenues. The address keeps the step. Opened again, it shows the right view, with a notice about the step. (`web/dashboard/src/App.tsx`, near 573)
+4. **A link can keep a selection that isn't in the chosen year. Can wait; 1.5.0 does the same.** After a change of year, the page explains that the selection isn't there and shows $0. The same address, opened again, shows the level above, with a notice. The figures are right both times.
+5. **In Compare, expenses against revenues are labelled with A's measure only. Can wait; 1.5.0 does the same.** With `?v=1&mode=compare&left=inputs&select=expense&year2=2025&select2=revenue`, the first row of the measurements is called "Expenses", though B's figure is revenues. The column heads and both panels say which is which.
+6. **For Henrik to know, not a reason to wait.** The sentences that tell readers to click a name (item 10) were described to them, but not approved word for word. They're accurate.
+
+The Report already says that the Housing Secretariat's 2022 citation repeats an explanation, and that *Show* isn't greyed out in Compare with Staffing on. Both were confirmed, and both can wait. The Housing Secretariat's and Shelter's 2022 staffing views now print on two pages instead of one, because they have more notes, and the Housing Secretariat now has figures.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| The candidate is what was committed | Passes. It says 1.5.1 and ce8b831, with nothing uncommitted. Its 11 data files are the same as the ones in git, and a separate build differs only in shortened variable names |
+| 2022 staffing, recomputed from the yearly file and the staff table | Passes. The two programs: 1,140 positions, $118,259 and $21,481. The City: 55,186.2 positions, $111,812, $19,070 and $130,881. The affected groups under By org units and the Budgetpedia functions also match. For the City's own function groups, only the positions were recomputed |
+| Everything else is unchanged | Passes. `output/staffing.csv` has the same 468 rows, and only the two 2022 rows differ, apart from the date. All eight yearly data files and the lenses are identical to 1.5.0's |
+| The zip of all years | Passes its own check (151,417 rows). Only the notes and the guide changed |
+| Notes and their sources | Pass. The counts, 50 and 1,090, then 230 and 946.1, are on the PDF pages cited. The COVID-19 and Parking Authority amounts match the yearly files |
+| Changelog, front page date and About | Pass, except for the words in finding 2. "Last updated December 26, 2026" is right |
+| Only the reader changes settings and lenses | Passes. 768 random clicks at 1280 and 390 wide, with Back and about 280 links opened again. No setting or lens changed by itself |
+| Links give the same view | Passes, except for findings 3 and 4 |
+| All the money, under every lens | Passes. 12 selections, both measures, in One panel and Trend, and seven pairs in Compare. The whole City is $18,621.8M under each lens |
+| Names in Trend | 137 names clicked in 19 views. Each opened to the line's own amount and changed no setting. Finding 1 is the exception. A click on a line still highlights it |
+| Staffing averages, bars and charts | Pass, for all four measures. The programs left out of the chart are listed, with reasons |
+| Phone, 390 wide | Passes. "Select", "Break down" and "Settings" work, a tap on a name in the table opens it, and no page is wider than the screen |
+| Citations, downloads and printing | Pass (6 citations, 5 downloads, 7 printed views) |
+| Property tax page | Passes. The 2021 note shows for 2021 alone. It prints on one page |
+| The code, read in full | No bug found beyond the findings above |
+| The project's own checks for staffing, the property tax page and all the money | All pass |
+| Page errors | None. The browser's console has two chart warnings that 1.5.0 has too |
+
+**Not checked:** Safari, a real phone, a screen reader, widths between 390 and 1280, and the live site, which has to be looked at after the deploy.

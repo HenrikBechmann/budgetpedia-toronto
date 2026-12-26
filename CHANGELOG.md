@@ -27,7 +27,7 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 - **Only you change the settings and the lenses.** The dashboard used to switch some of them when a selection had nothing to show. Now your choice stays on, and the page says why there is nothing to show. Choices that can't apply are greyed out.
 - Staffing has a new figure, the *average total per position*: average pay and average support added together. One panel, Compare and Trend all have it, and links can ask for it with `staff=total`.
 - In One panel, the staffing averages have bars, and *Chart* now works with staffing: it draws the list of programs or groups, one measure at a time.
-- *Where all the money comes from* and *Where all the money goes* now show for the whole City under every lens. In Compare, they stay on when *Figures* is set to Staffing.
+- *Where all the money comes from* and *Where all the money goes* now show for the whole City under every lens, except *By inputs* in Trend. In Compare, they stay on when *Figures* is set to Staffing.
 - The lens buttons are on a line of their own, and the chosen lens is orange, so that it doesn't look like a setting. The settings have a title. On a phone, the button "Results" is now "Break down".
 - The property tax page has a note on the Parking Authority's shortfall in 2021.
 

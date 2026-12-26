@@ -550,7 +550,7 @@
     "AC017",
     "S170"
    ],
-   "text": "Equity, Diversity and Human Rights was a service of its own in 2019. It was moved into this service in 2020.",
+   "text": "Equity, Diversity & Human Rights was a service of its own in 2019. In 2020 it was moved into the service now called People & Equity.",
    "source": "mappings/codes.services.csv, S170"
   },
   {
@@ -603,7 +603,7 @@
    "codes": [
     "S002"
    ],
-   "text": "In 2021 the detailed budget doesn't divide this service into activities, so they have a gap that year.",
+   "text": "In 2021 the detailed budget doesn't divide 311 Service Delivery into activities, so its activities have a gap that year.",
    "source": "working/2021.operating-budget.csv"
   },
   {
@@ -636,7 +636,7 @@
    "codes": [
     "AC154"
    ],
-   "text": "The budget for this activity doubled in 2021, from $284.0 million to $571.6 million. We think that it is mostly the cost of temporary shelter sites in the pandemic: the City's budget note puts them at $281.3 million.",
+   "text": "The budget for Emergency Shelter & Related Support doubled in 2021, from $284.0 million to $571.6 million as published. We think that it is mostly the cost of the pandemic, such as temporary shelter sites: the City's budget note puts Shelter's pandemic costs for 2021 at $281.3 million.",
    "source": "working/2020 and 2021.operating-budget.csv; 2021.Shelter, Support and Housing Administration.971f-2021-Public-Book-SSHA-V1.pdf p. 12"
   },
   {
@@ -673,7 +673,7 @@
    "codes": [
     "S185"
    ],
-   "text": "From 2021 to 2023 the detailed budget gives no activity for this service, so its activities end in 2020.",
+   "text": "From 2021 to 2023 the detailed budget gives no activity for Corporate Financial Strategies & Policy, so its activities end in 2020.",
    "source": "working/2021 to 2023.operating-budget.csv"
   },
   {
@@ -722,7 +722,7 @@
    "codes": [
     "AC035"
    ],
-   "text": "This activity was called City-Produced Festivals & Events until 2020. In 2021 its budget doubled, and grants and transfers are new, so it may cover more.",
+   "text": "Festivals & Events was called City-Produced Festivals & Events until 2020. In 2021 its budget doubled, and grants and transfers are new, so it may cover more.",
    "source": "working/2020 and 2021.operating-budget.csv"
   },
   {
@@ -755,7 +755,7 @@
     "AC164",
     "AC166"
    ],
-   "text": "We think that three activities were merged into this one in 2024. Add the three together before comparing.",
+   "text": "We think that Financial Planning & Coordination and Revenue & Cash Management were merged into Financial Management & Reporting in 2024. Add the three together before comparing.",
    "source": "working/2023 and 2024.operating-budget.csv"
   },
   {

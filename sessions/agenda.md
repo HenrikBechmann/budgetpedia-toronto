@@ -23,6 +23,8 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **For Henrik:** on a phone, does the page's own sideways slide get in the way of swiping the trend tables?
 
+**A gap in Trend, not new:** where a program has only one service in the year shown, such as Toronto Shelter and Support Services in 2026, the dashboard treats the two as one row. So its trend has a line for each service, and the service's name isn't a link. There is no chart of all its activities, though each activity opens from the outliner. Ask Henrik whether the trend should go straight to the activities.
+
 **A possible small follow-up:** in the City-groupings staffing trend, a group with no figures of its own isn't a link, though groups inside it can have figures. They can be reached from Break down.
 
 **Next, in this order**

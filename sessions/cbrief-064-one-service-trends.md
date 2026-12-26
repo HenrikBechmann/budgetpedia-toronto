@@ -85,8 +85,8 @@ Fresh session (Claude Opus 5.6 subagent), 2026-12-26, of fc6a2e2. **It passes: s
 |---|---|---|
 | 1 | Low: the notes on moves aren't quite the same in *Organization* as published | Corrected above |
 | 2 | Low: one link opens rows that the list doesn't show | Corrected above |
-| 3 | Low, wording, not new: "A dash means the activity isn't in that year's budget" isn't true where another program had the activity that year, such as Urban Forestry's in 2025 | In the agenda, for Henrik |
+| 3 | Low, wording, not new: "A dash means the activity isn't in that year's budget" isn't true where another program had the activity that year, such as Urban Forestry's in 2025 | New wording approved (Henrik, 2026-12-26), in the code for the next update |
 | 4 | Low: three of the five lines charted for Environment & Climate have one point, 2026 | Follows the rule of five; no change |
 | 5 | Very low: the added note codes also apply to six groups in the City service groupings | One approved note, `fair-pass-2025`, may now also show for Data, Research & Maps under City Government. It's about the service there, so it belongs. Not checked on screen; no change |
 | 6 | Very low, not new: a note can be about years that have only dashes | No change |
-| 7 | Trivial: a long comment line in `model.ts` | Wrap it with the next change |
+| 7 | Trivial: a long comment line in `model.ts` | Wrapped, for the next update |

@@ -867,8 +867,9 @@ export function openPaths(d: YearData | undefined, lens: Lens, path: string[], s
  * under it, year by year. A coded level (programs, services, activities, categories, sub-categories) is followed by its
  * codes, so a renamed unit or category stays one line: the selection is the codes that the year shown has under the path. Other
  * levels are followed by name. A level that every year passes over (a copied lookup, activities with fewer than two
- * named ones, one line only) is skipped, and so is the service level where the year shown has one service with activities. $0 placeholder codes, and rows that give no activity, never show as lines: the
- * money of those rows is in the total only.
+ * named ones, one line only) is skipped, and so is the service level where the year shown has one service with
+ * activities. $0 placeholder codes, and rows that give no activity, never show as lines: the money of those rows is in
+ * the total only.
  */
 export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure): CodeLines {
   const levels = LEVELS[lens], depth = levels.length, lookups = LENS_INFO[lens]?.lookups ?? 0

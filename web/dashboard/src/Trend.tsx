@@ -817,11 +817,14 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
     : coded ? ` Each ${levelName} is one line for all years, under its latest name.` : level && !t.charted ? " As each year's detailed budget labels it." : ''
   const net = effectiveMeasure(lens, path, measure) === 'net' ? ` ${NET_NOTE}` : ''
   const sub = `Approved budgets, ${words}.${net}${how}${follow}${holderWords(t.holders)}`
+  // Services and activities can move between programs. A grouping of services keeps each one in its place, so there a
+  // missing one isn't elsewhere (cbrief-064's review, finding 3)
+  const elsewhere = path.length > 0 && !(grouped && !byProgram) && ['service_code', 'activity_code'].includes(codeCol(level) ?? '')
   // 038-5: dashes explained where there are any
   const dash = !rows.some(r => r.values.includes(null)) ? ''
     : inputs ? 'A dash means that the selection had nothing there in that year\'s budget.'
     : R && !coded ? `A dash means that no program placed there in the ${R.year} structure had a budget that year.`
-    : t.charted ? `A dash means the ${levelName} isn't in that year's budget.`
+    : t.charted ? `A dash means the ${levelName} isn't in this selection's budget that year.${elsewhere ? ' Another program may have had it.' : ''}`
     : `A dash means the label isn't in that year's budget: the amount may be under another name, and the list of ${plural(levelName)} changes too.`
   const charted = chart && t.charted
   const many = charted ? chartedRows(rows, ticked) : null

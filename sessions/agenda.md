@@ -24,7 +24,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **For Henrik:** on a phone, does the page's own sideways slide get in the way of swiping the trend tables?
 
-**Wording to propose to Henrik, not new:** under a trend's table, "A dash means the activity isn't in that year's budget" isn't true where another program had the activity that year, such as Urban Forestry's in 2025 (cbrief-064's review, finding 3).
+**In the code, waiting for the next dashboard update:** the sentence about dashes under a trend's table (Henrik, 2026-12-26: "yes, the new dash sentence is approved"): "A dash means the activity isn't in this selection's budget that year. Another program may have had it." The second half shows only for services and activities, and not in the City service groupings, where a service keeps its place. Programs and categories get the first half alone. The types check; it hasn't been looked at in a browser. At the next update: look at it on Shelter's trend, raise the version, and add the changelog line. The update itself needs Henrik's approval.
 
 **Small, from the same review:** in *Organization* as published, Environment & Climate's citation and download no longer mention the 2020 move, because they carry only the notes on moves (finding 1).
 

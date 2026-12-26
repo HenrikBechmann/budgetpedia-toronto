@@ -1,0 +1,100 @@
+---
+title: One staffing average for the Housing Secretariat and Shelter in 2022, and small wording fixes
+status: ready
+written: 2026-12-25
+written_at: 80ca6cf
+depends_on: pbrief-020 (done and approved), cbrief-060 (deployed as 1.5.0)
+---
+
+# cbrief-061: Staffing in 2022, and small wording fixes (version 1.5.1)
+
+## Brief
+
+**Goal:** the 2022 staffing figures for the Housing Secretariat (P02) and Shelter, Support and Housing Administration (P42) are right, alone and in every group that holds them, and the notes say why the two share an average.
+
+**Why:** Council's 2022 staff counts are from before services moved between the two programs, and the detailed budget's pay is from after most of the move. So the dashboard shows Shelter's average pay as $107,322, which is wrong, and nothing for the Housing Secretariat. The groups count all of Shelter's staff and leave out $17.8 million of the pay. [pbrief-020](pbrief-020-staff-counts-after-moves.md) has the evidence.
+
+**Approval** (Henrik, 2026-12-25: "yes, all approved, write the brief for 1.5.1"): everything in parts 1 to 3, as proposed in pbrief-020's Report. That is question A option 3, both rows, the four pieces of wording, question B and question C.
+
+**Not approved yet:** the words in part 4, and the new sentence in part 5, item 3. Build them only after the planner records Henrik's approval here. If it isn't here when you reach them, do the rest and say so in the Report. The deploy also needs a new approval from Henrik.
+
+**Inputs:** pbrief-020's Report ("Proposed rows", "Proposed wording", question C, and "Before and after, for 2022"); `scripts/export_staffing.py`, `scripts/export_dashboard.py`, `scripts/export_support.py`, `scripts/export_all_years.py`; in `mappings/`, `staff-positions.estimates.csv`, `trend-notes.csv`, `support-notes.csv` and `program-scope-changes.csv`; in `web/dashboard/src/`, `staffing.ts`, `Staff.tsx`, `moves.ts`, `Trend.tsx`, `App.tsx`, `model.ts` and `about.md`; `.claude/skills/prepare-staff-positions/SKILL.md`.
+
+### 1. The figures (approved)
+
+- **`mappings/staff-positions.estimates.csv`:** replace the 2022 row for P02 and add the one for P42, both word for word from pbrief-020. The status becomes `approved (Henrik, 2026-12-25; proposed by pbrief-020)`.
+- **`scripts/export_staffing.py`:** `measured together` is a new method.
+  - The counts are the City's, so `count_source` is `city`. No asterisk, and not in the "estimated" totals. Today every filled row in the estimates file becomes `estimate`.
+  - Both rows get the pair's average for pay **and** for support. `pair_pay` does this for the TTC's pay only.
+  - Take the programs in the pair from the data, not from codes written in the script. Stop with a clear message unless a year has exactly two such rows.
+  - `measure_note` is wording 1.
+- **A selection with only one of the two.** Its own pay divided by its own positions would be wrong: $17.8 million over 50 positions for Housing. Wherever the dashboard divides, for one program, a group, a filter, a list or a trend, one of the two alone must show the pair's average or no average, never its own quotient. In 2022 both are in the same area and the same Budgetpedia group, but check the City service groupings and the filters. See how the TTC's pair is handled. Say in the Report what each case does.
+- **New groups may qualify.** The Housing Secretariat now has a count in 2022, which can change which City service groupings show staffing under the 50% rule. List every group whose 2022 figures appear, disappear or change.
+
+### 2. The wording (approved, word for word from pbrief-020's "Proposed wording")
+
+1. The note beside the 2022 figure, for either program.
+2. The last sentence of the two 2022 moves, in the staffing and combined views (`moveText`). The other ten moves keep theirs. Choose it from the `measured together` counts in the data rather than from a year or code in the code, if that's simple.
+3. The new note on years, 2022 to 2023, for the staffing of these two programs only, as a row in `trend-notes.csv`: a break, with the codes P02 and P42. It must not show with dollar amounts. The `measures` column has no value for staffing yet, so add `staffing` to the ones that `export_dashboard.py` accepts, and make sure that every place that filters notes by measure respects it. It has to show in Compare and in Trend.
+4. About: take out the sentence on the Housing Secretariat in 2022, and add the new one to "Where the counts come from".
+
+Search `docs/`, `notes/known-data-problems.md`, the front page and About for anything else that quotes a 2022 staffing figure or says that the Housing Secretariat has no measure. Correct our own notes (`known-data-problems.md`, the line on counts that don't fit the pay). List anything that outside readers see in the Report, with proposed words.
+
+### 3. The skill (approved)
+
+Add the rule under pbrief-020's question C to step 5 of `prepare-staff-positions`, word for word. In step 6's table, add a row for the method: "The count and the dollars cover different services, and only two programs together fit", `measured together`, "Council's counts, with one average for both". That row only applies the approved rule; list it in the Report.
+
+### 4. Two notes left from 1.5.0 (words wait for Henrik)
+
+1. **Property tax page, 2021 alone,** a new row in `support-notes.csv`: "In 2021 the Parking Authority budgeted a shortfall of $2.2 million. We show it as covered from what it earned in earlier years, under “Drawn from reserves”."
+2. **The dashboard's COVID-19 note** (`trend-notes.csv`, `covid-support-2021-2023-from`). Its second sentence, "It is all in the City's corporate accounts, not divided among the programs.", could be read to mean that no program had any COVID-19 money. Toronto Public Health has about $6.0 million of it in each of the three years, and the shelter division had some in 2021. Replace that sentence with: "That money is in the City's corporate accounts, not divided among the programs. Some programs also had smaller amounts of COVID-19 money in their own budgets, such as Toronto Public Health." The rest of the note doesn't change. Check the sentence against `output/` for all three years.
+
+### 5. Small leftovers from the reviews
+
+1. **Corporate accounts under By org units, with Staffing:** the parking tag explanation shows twice, and the Break down buttons have no list to change. Show the explanation once, and leave out buttons that do nothing.
+2. **An old link whose breakdown can be followed only partway:** the notice says that there's no breakdown, though part of it shows. Say what did happen, with words already in use on the page if they fit. List any new words in the Report.
+3. **"Services aren't shown in these groupings. Break it down By program to see them."** (`NO_SERVICES`) doesn't say that the City service groupings show them. Proposed, waiting for Henrik: "Services aren't shown in these groupings. To see them, break it down By program, or choose the City service groupings."
+4. **A "²" in a limit in `support-notes.csv`** stops the build with Python's own error. Give a clear message.
+
+**Leave alone:** Streets, Parking & Transportation has no staffing in 2026 under the approved rule. Henrik hasn't asked to change it.
+
+### 6. From Henrik's live review
+
+The planner adds small findings here, each with Henrik's words. None yet.
+
+### 7. Rebuild
+
+- Version 1.5.1 in `package.json` and `package-lock.json`. Don't change the front page's date or `CHANGELOG.md`: the planner does both.
+- Run `export_staffing.py`, `check_organization.py`, `export_support.py` and `export_dashboard.py`. Commit the mappings before the last two, because the data records each mapping file's commit.
+- The table of all eight years carries `trend-notes.csv`. Its guide says "The 27 notes", so that becomes 28. Then run `export_all_years.py`.
+- Commit named files only. Don't push or deploy.
+
+### Checks
+
+- **`output/staffing.csv`:** compare it with the version before. Only the 2022 rows for P02 and P42 change, apart from `produced_on`. The columns are the same.
+- **The 2022 totals** match pbrief-020's table, option 3, worked out from `output/staffing.csv` and again from what the dashboard shows:
+
+| 2022 | Positions | Pay per position | Support per position |
+|---|---:|---:|---:|
+| Housing Secretariat | 50 | $118,259 | $21,481 |
+| Shelter, Support and Housing Administration | 1,090 | $118,259 | $21,481 |
+| Community and Social Services | 14,250.2 | $93,003 | $11,581 |
+| City operations | 27,754.4 | $104,473 | $18,121 |
+| Human services (Budgetpedia groupings) | 3,965.7 | $101,456 | $14,126 |
+| Whole City | 55,186.2 | $111,812 | $19,070 |
+
+- **Other years** don't change, 2021 and 2023 included. No dollar amount changes anywhere.
+- **The all-years zip:** only the notes, the guide and dates change. `--check` passes.
+- **The property tax page:** `ai-scripts/check_support.mjs` passes, and no figure changes. The new 2021 note shows for 2021 alone, in no other year or pair, and the page still prints on one sheet.
+- **In a browser,** on a computer's width and a phone's: both programs in 2022, the two together in Compare, 2021 against 2022, 2022 against 2023, and Trend for each of the staffing measures and "All three". Check that the new notes show there, and don't show with dollar amounts. Check the staffing list, the copied citation and the download. Check each item in part 5.
+- Ask the planner before any build, browser or full-CPU script. One browser at a time, and never ports 8080 or 9223.
+
+**Report:** the model used; before and after for every 2022 group that changed; what a selection with one of the two shows; every new or changed word that a reader would see, as a list for Henrik; and what you didn't check.
+
+## Report
+
+_(the coding session writes this)_
+
+## Review
+
+_(a fresh session writes this)_

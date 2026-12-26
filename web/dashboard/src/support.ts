@@ -154,7 +154,7 @@ const NO_CELL: Cell = { label: '', text: '', value: null }
 export const NEEDS = 'Needs', PROVIDES = 'Provides', OWN_WAY = 'Pays its own way'
 const COSTS = 'Costs beyond its own revenue', REVENUE = 'Revenue beyond its costs', NEEDS_FULL = 'Needs from taxes and general revenue'
 const SET_ASIDE = 'Set aside for reserves and capital', DRAWN = 'Drawn from reserves'
-const TAX = 'Property tax pays the rest', ALL_GROUPS = 'All of these groups', ACCOUNTS = 'Corporate accounts', WATER = 'Water, waste and parking'
+const TAX = 'Property tax and special levies pay the rest', ALL_GROUPS = 'All of these groups', ACCOUNTS = 'Corporate accounts', WATER = 'Water, waste and parking'
 const COMES_IN = 'What comes in', GOES_OUT = 'What goes out', CAUSES = 'Where the change comes from', PROGRAMS = 'Its programs'
 
 const head = (name: string, mids: string[], last: string): Row => ({
@@ -291,7 +291,7 @@ export function supportRows(f: SupportFile, c: Common, s: SupportState): Row[] {
 // ---- The words around the table
 
 export const TITLE = 'How the budget adds up to the property tax'
-export const HOW_ONE = 'What a group’s costs come to beyond its own revenue, plus what it sets aside, less what it draws from reserves, is what it needs from taxes and general revenue. The corporate accounts provide part of that, and property tax pays the rest.'
+export const HOW_ONE = 'What a group’s costs come to beyond its own revenue, plus what it sets aside, less what it draws from reserves, is what it needs from taxes and general revenue. The corporate accounts provide part of that, and property tax and special levies pay the rest.'
 export const HOW_TWO = 'What each group needs from taxes and general revenue, in two years. When the groups need more, the corporate accounts provide more, property tax rises, or both.'
 
 export const yearsOf = (s: SupportState) => (s.compare === null ? [s.year] : [s.compare, s.year])

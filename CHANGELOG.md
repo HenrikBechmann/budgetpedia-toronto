@@ -9,6 +9,33 @@ What has changed in Budgetpedia Toronto's figures, data files, [front page](http
 
 The list starts on December 19, 2026, when the first spreadsheet was published. Each yearly spreadsheet has a revision number, and the earlier revisions stay available. The pages in `docs/` link to them, and explain the changes in more detail.
 
+## 2026-12-26
+
+**Figures**
+
+- **Some 2022 staffing figures changed.** Council's 2022 staff counts for the Housing Secretariat and for Shelter, Support and Housing Administration are from before services moved between them, and the budget's pay is from after most of the move. So the two programs now share one average: $118,259 in pay and $21,481 in support per position. Before, Shelter showed $107,322 and $21,872, and the Housing Secretariat had no figures. The groups that hold them changed too. For the whole City in 2022, positions go from 55,136.2 to 55,186.2, average pay from $111,590 to $111,812, and average support from $19,075 to $19,070. No other year changed, and no dollar amount in the budgets changed.
+
+**Data files**
+
+- `output/staffing.csv`: the two 2022 rows above. The `count_method` column has a new value, `measured together`, for two programs that share one average. `mappings/staff-positions.estimates.csv` has the reasons.
+- `mappings/trend-notes.csv` has a new note, for 28 in all: the staffing of these two programs between 2022 and 2023. Its `measures` column can now say `staffing`, for a note that is only about staffing figures. The note on COVID-19 support now says that some programs also had smaller amounts in their own budgets. The notes in `output/2019-2026.normalized-budget.zip` have both changes. No figure in the zip changed.
+- `mappings/support-notes.csv` has a new note, on the Parking Authority in 2021, and a new kind, `alone`, for a note that shows only when its year is shown by itself.
+
+**Dashboard and front page**
+
+- Dashboard 1.5.1: **in Trend, click a name to look inside it**, in the chart or in the table. A click on a line still highlights it. On a phone, tap a name in the table.
+- **Only you change the settings and the lenses.** The dashboard used to switch some of them when a selection had nothing to show. Now your choice stays on, and the page says why there is nothing to show. Choices that can't apply are greyed out.
+- Staffing has a new figure, the *average total per position*: average pay and average support added together. One panel, Compare and Trend all have it, and links can ask for it with `staff=total`.
+- In One panel, the staffing averages have bars, and *Chart* now works with staffing: it draws the list of programs or groups, one measure at a time.
+- *Where all the money comes from* and *Where all the money goes* now show for the whole City under every lens. In Compare, they stay on when *Figures* is set to Staffing.
+- The lens buttons are on a line of their own, and the chosen lens is orange, so that it doesn't look like a setting. The settings have a title. On a phone, the button "Results" is now "Break down".
+- The property tax page has a note on the Parking Authority's shortfall in 2021.
+
+**Corrections**
+
+- Dashboard: with a type such as Expenses selected under *By inputs*, *Measure* could name a different measure from the one shown. It now says "Set by your selection".
+- Dashboard: a small "null" no longer appears beside a line's name in a trend chart, and the explanation of the parking tag positions no longer shows twice.
+
 ## 2026-12-25
 
 **Data files**

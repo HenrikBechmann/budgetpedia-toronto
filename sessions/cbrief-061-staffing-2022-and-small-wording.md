@@ -1,6 +1,6 @@
 ---
 title: One staffing average for the Housing Secretariat and Shelter in 2022, and small wording fixes
-status: running
+status: done, waiting for review
 written: 2026-12-25
 written_at: 80ca6cf
 depends_on: pbrief-020 (done and approved), cbrief-060 (deployed as 1.5.0)
@@ -95,6 +95,18 @@ The planner adds small findings here, each with Henrik's words.
 
 9. "can we have the same choices in this chart? Staffing, Average pay, average support, average total?", about Trend, then "Yeah, I didn't see it there. Would the logic flow better if those choices were under the lens choices row?" (2026-12-26). Trend already had the choices, on the line above the lens buttons. They are now on a line of their own under the lens buttons, in One panel and Trend: first how to break it down, then which measure to draw. The *Bars* choice (Dollars, or Percent of each bar) moved the same way in all three views, so that both are in one place. No new words.
 
+10. "I'm thinking that rather than highlighting a line (which can be done by clicking on the line) clicking on the line name could cause drilldown. Clicking on the table group could cause drilldown as well, true?" (2026-12-26), about Trend. A click on a line's name in the chart, or on a row's name in the table, now looks inside it: the selection moves there, the list on the left follows, and the browser's Back button goes back. A click on the line itself still highlights it.
+   - Only the name in the table is a button, not the whole row, because the row has tick boxes and figures to copy.
+   - On a phone, a tap on a name in the chart still highlights its line, because the lines there can't be tapped. The names in the table look inside.
+   - These don't open: Other, The rest, Total and the operating surplus; the lines of *By inputs* under another lens; "All three"; the parts of all the money; a line that isn't in the year shown, because opening it would mean changing the year, which only the reader does (item 4); and a line that the list on the left has no row for in that year, because a click would change nothing. That last case is a line that holds the whole selection that year, such as Toronto Transit Commission - Conventional Service in 2024, or one that comes to exactly $0.
+   - A line that covers two of the City's labels in a year opens the one with the most money.
+   - The screenshot also showed a tooltip saying "null" beside a name. That was a bug, now fixed.
+   - New words: "Click a name, in the chart or the table, to look inside it."; without a chart, "Click a name to look inside it."; on a phone, "Tap a name in the table to look inside it."; and in About, under *Choose a view*, "Click a name in the chart or the table to look inside it." The planner told Henrik these words, and that they would go live, after Henrik said to deploy. Henrik hasn't approved them separately.
+
+11. "I'm wondering if 'Result' on mobile should be 'Break down' for consistent terminiology.", then "yes, change it to "Break down" in 1.5.1" (2026-12-26). On a phone, the second button at the top said "Results". It now says "Break down", like the heading of the area it leads to.
+
+"I think this is starting to look really good!", "Let's deploy this (after you're done what you're doing)" and "go ahead and deploy in my absence" (Henrik, 2026-12-26): the approval to deploy 1.5.1, once the checks and the review pass. If the review finds something that needs Henrik's decision, the deploy waits.
+
 Henrik approved the two sentences written during the build (2026-12-26): the notice for an old link followed partway, and the guide's sentence on `staffing`.
 
 ### 7. Rebuild
@@ -128,7 +140,64 @@ Henrik approved the two sentences written during the build (2026-12-26): the not
 
 ## Report
 
-_(the coding session writes this)_
+Built by the planner's session, on Claude Opus 5.6, 2026-12-26. Version 1.5.1. Every part is done.
+
+### The figures
+
+`output/staffing.csv` has the same 468 rows and columns. Only the 2022 rows for P02 and P42 changed, apart from `produced_on`. 2022 before and after, over 320 selections in every lens. These are all the ones that changed:
+
+| 2022 selection | Positions | Average pay | Average support |
+|---|---|---|---|
+| Whole City | 55,136.2 → 55,186.2 | $111,590 → $111,812 | $19,075 → $19,070 |
+| City operations | 27,704.4 → 27,754.4 | $104,018 → $104,473 | $18,130 → $18,121 |
+| Community and Social Services | 14,200.2 → 14,250.2 | $92,074 → $93,003 | $11,576 → $11,581 |
+| Housing Secretariat | none → 50 | none → $118,259 | none → $21,481 |
+| Shelter, Support and Housing Administration | 1,090 | $107,322 → $118,259 | $21,872 → $21,481 |
+| Support services (Budgetpedia groupings) | 22,433.8 → 22,483.8 | $125,603 → $126,116 | $7,600 → $7,612 |
+| Human services (Budgetpedia groupings) | 3,915.7 → 3,965.7 | $98,197 → $101,456 | $14,141 → $14,126 |
+| Community & People (City groupings) | 22,203.6 → 22,253.6 | $126,110 → $126,628 | $7,623 → $7,635 |
+| Housing & Shelter (City groupings) | 1,090 → 1,140 | $107,322 → $118,259 | $21,872 → $21,481 |
+| Community and Emergency Services (2026's structure) | 11,009.6 | $110,763 → $111,846 | $9,894 → $9,856 |
+| Development and Growth Services (2026's structure) | 982.9 → 1,032.9 | $113,746 → $113,965 | $3,804 → $4,660 |
+
+No group's staffing disappears, and only the Housing Secretariat's own appears.
+
+**Only one of the two selected.** Each program alone shows the pair's averages, with the note. In a group that has only one of them, that program counts at the pair's averages, never at its own quotient. That happens only under By org units with 2026's structure (the last two rows above). The filters put both programs on the same side, so none splits them.
+
+### What else changed
+
+- `trend-notes.csv` has 28 notes. Its `measures` column can say `staffing`. These notes show in One panel, Compare and Trend with staffing figures. Compare also shows them with Amounts, because its measurements include staffing.
+- `support-notes.csv` has a new kind, `alone`: a note for one year shown by itself.
+- `count_method` in `output/staffing.csv` has a new value, `measured together`.
+- `prepare-staff-positions`, step 6: the table row for that method, which applies the approved rule.
+- `ai-scripts/check_staffing.mjs` checks the average total. Its fourth check called `moveText` with the old arguments and still passed; it now fails if a note has a gap in it.
+
+### Words that a reader sees
+
+All approved by Henrik, except where it says otherwise:
+
+- **Parts 2 and 4:** the note beside the 2022 figures, the last sentence of the two 2022 moves, the note on 2022 to 2023, two changes in About, the note on the Parking Authority in 2021, and the COVID-19 note.
+- **Part 5:** the reason that services aren't shown, the notice for an old link followed partway, and the sentence on `staffing` in the guide.
+- **Part 6:** the words listed under items 3 to 7, and "Break down" on the phone (item 11).
+- **Not approved separately:** the four sentences in item 10. Henrik was told about them, and said to deploy.
+- `docs/` and the front page quote no 2022 staffing figure, so nothing there changed.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| `check_staffing.mjs`, `check_support.mjs`, `check_all_money.mjs` | every check passes, run again after the last change |
+| `export_all_years.py --check` | passes: 151,417 rows, 28 notes, 12 moves |
+| Names in Trend | A sample of selections in every lens, for all eight years, with each measure used in at least one. What opens has the line's own amount or positions. No name leads nowhere |
+| Browser, at 1280, 950 and 390 pixels | the notes, bars, settings, charts, clicks, Back, citations, downloads and the property tax page's print. No page errors, and nothing wider than the page |
+| Phone buttons, at 390, 360 and 320 pixels | "Break down" fits, in all three views |
+
+### Small things left
+
+- The citation for the Housing Secretariat in 2022 gives the same explanation twice.
+- In Compare with Staffing on, *Show* isn't greyed out. It applies to the amounts panels.
+
+**Not checked:** Safari, a real phone, a real screen reader, and the orange of the chosen lens beside panel A's yellow in Compare.
 
 ## Review
 

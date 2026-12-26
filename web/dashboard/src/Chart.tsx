@@ -62,8 +62,11 @@ export function Bars({ title, subtitle, bars, domain, unit, onPick, onView }: Ba
   return <Vega spec={spec} tableBelow={false} onPick={onPick} onView={onView} />
 }
 
-/** A line over the years. rest: the rows not charted, added up ("Other"), whose name never gets an end year. */
-export interface Line { name: string; values: { year: number; value: number | null; text: string }[]; color?: string; rest?: boolean }
+/**
+ * A line over the years. rest: the rows not charted, added up ("Other"), whose name never gets an end year.
+ * onOpen: a click on the line's name looks inside it (cbrief-061).
+ */
+export interface Line { name: string; values: { year: number; value: number | null; text: string }[]; color?: string; rest?: boolean; onOpen?: () => void }
 
 /** The colour of a line that adds up the rows not charted: a neutral grey, never a series colour. */
 export const OTHER = '#8a96a1'
@@ -82,10 +85,11 @@ const HEIGHT = 320, LABEL_LH = 14, LABEL_LINES = 3
  * Lines over the years, each in its own colour: the line's own, or the next of SERIES in order.
  * With two or more lines, each is named at its end, in ink, with a dot of its colour; there is no legend.
  * Hovering anywhere shows a rule at the nearest year, with every line's amount for that year in the tooltip.
- * Clicking a line, or its name, makes the line heavier and fades the others a little; clicking it again
+ * Clicking a line makes it heavier and fades the others a little; clicking it again
  * clears it, and so does a click in an empty part of the plot. More than one line can be picked.
+ * Clicking a line's name looks inside it (onOpen); a name that opens nothing, such as Other, picks its line.
  * The tooltip shows each line's colour beside its name.
- * On a phone's screen there is no tooltip, and only a tap on a name does anything (forPhone); the table below has the amounts.
+ * On a phone's screen there is no tooltip, and only a tap on a name does anything: it picks the line (forPhone). The table below has the amounts, and its names open.
  * base: the lines are an index that starts at this value (100). The scale then needn't take in zero, the gridline at the
  * base is darker, and a year with no figure leaves a gap in the line; otherwise the line is joined across it.
  */
@@ -282,7 +286,8 @@ function endLabels(out: any, width: number, phone = false) {
   }
   if (phone) out.usermeta = { ...out.usermeta, slots: labels.map((l): Slot => ({ series: l.series, c: l.c, h: l.h })) }
   const data = labels.map(l => ({
-    series: l.series, year: out.usermeta.lastYear, text: l.text, tip: l.tip,
+    // No tooltip for a name shown whole: Vega-Lite would show null as the word "null"
+    series: l.series, year: out.usermeta.lastYear, text: l.text, tip: l.tip ?? '',
     // The first line is drawn at this value, so that the block of lines is centred where the name belongs
     at: toValue(l.c - (l.text.length - 1) * LABEL_LH / 2),
   }))
@@ -599,8 +604,12 @@ function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true
           if (key === undefined) return
           name = lines.current.find((_l, i) => lineKey(i) === key)?.name
         }
-        // A name at a line's end, or its dot, picks that line
-        else if (it?.mark?.marktype === 'text' && typeof it.datum?.series === 'string') name = lines.current.find((_l, i) => lineKey(i) === it.datum.series)?.name
+        // A name at a line's end, or its dot, looks inside that line, or picks it where there is nothing to open
+        else if (it?.mark?.marktype === 'text' && typeof it.datum?.series === 'string') {
+          const line = lines.current.find((_l, i) => lineKey(i) === it.datum.series)
+          if (line?.onOpen) { line.onOpen(); return }
+          name = line?.name
+        }
         else name = nearestLine(view, e as MouseEvent, lines.current, gaps)
         if (name === null) return
         const cur = chosen.current

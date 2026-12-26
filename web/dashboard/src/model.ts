@@ -615,6 +615,7 @@ export interface Series {
   values: (number | null)[]
   aliases?: string[]                          // other names that find it, such as a ticked name in a link from before codes
   published?: { years: number[]; name: string }[]  // the years whose budget names it otherwise
+  open?: string[]                             // what a click on its name selects, in the year shown (openPaths)
 }
 
 export function trendSeries(c: Common, path: string[]): { series: Series[]; reason?: string } {
@@ -799,6 +800,36 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
 }
 
 /**
+ * What a click on a line's name selects (cbrief-061): for each line at a trend's level, by its code or label, its path in the
+ * year shown. path is the trend's own, sel its rows that year, and m the outliner's measure. A line that covers two of the
+ * City's labels that year opens the one with the most money. Not here: a line with no rows that year, because selecting it
+ * would mean changing the year, which only the reader does; and a line that the outliner has no row for, or that holds the
+ * whole selection, because a click would change nothing.
+ */
+export function openPaths(d: YearData | undefined, lens: Lens, path: string[], sel: Selected | undefined, level: Col | null, m: Measure): Map<string, string[]> {
+  const out = new Map<string, string[]>()
+  if (!d || !sel || !level) return out
+  const cols = LEVELS[lens].slice(0, LEVELS[lens].indexOf(level) + 1), key = codeCol(level) ?? level
+  const found = new Map<string, Map<string, { path: string[]; amount: number }>>()
+  sel.idx.forEach((r, j) => {
+    const k = label(d, key, r), name = label(d, level, r)
+    let g = found.get(k)
+    if (!g) { g = new Map(); found.set(k, g) }
+    let e = g.get(name)
+    // Activities above the level are passed over: the trend found fewer than two named ones
+    if (!e) { e = { path: cols.map((col, i) => path[i] ?? (col === 'activity' && col !== level ? ANY : label(d, col, r))), amount: 0 }; g.set(name, e) }
+    e.amount += sel.val[j]
+  })
+  const kids = children(d, lens, path, m), here = [String(path), String(rowPath(d, lens, path, m))]
+  found.forEach((g, k) => {
+    const to = [...g.values()].reduce((a, b) => (Math.abs(b.amount) > Math.abs(a.amount) ? b : a)).path
+    const row = kids.some(n => n.path.length > path.length && n.path.length <= to.length && n.path.every((v, i) => v === to[i]))
+    if (row || !here.includes(String(rowPath(d, lens, to, m)))) out.set(k, to)
+  })
+  return out
+}
+
+/**
  * A trend below the statement's lines, or under a lens that doesn't start with them: the selection and the level
  * under it, year by year. A coded level (programs, services, categories, sub-categories) is followed by its codes, so a
  * renamed unit or category stays one line: the selection is the codes that the year shown has under the path. Other
@@ -842,6 +873,8 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
   const base = [...groups].map(([k, g]) => ({ k, g, name: cc ? codeName(c, cc, k) ?? k : k }))
   const seen = new Map<string, number>()
   base.forEach(b => seen.set(b.name, (seen.get(b.name) ?? 0) + 1))
+  const at = ds.findIndex(d => d.year === year)
+  const open = openPaths(ds[at], lens, path, sel[at], level, measure)
   const parts: Series[] = base.map(({ k, g, name }) => {
     const shown = (seen.get(name) ?? 0) > 1 ? `${name} (${k})` : name
     const byName = new Map<string, number[]>()
@@ -851,7 +884,7 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
       if (n !== name) byName.set(n, [...(byName.get(n) ?? []), ds[i].year])
     })
     const aliases = [...new Set(g.names.flatMap(ns => [...ns]))].filter(n => n !== shown)
-    return { name: shown, values: g.values, aliases, published: [...byName].map(([n, years]) => ({ name: n, years })) }
+    return { name: shown, values: g.values, aliases, published: [...byName].map(([n, years]) => ({ name: n, years })), open: open.get(k) }
   }).sort((a, b) => Math.abs(last(b.values)) - Math.abs(last(a.values)))
   if (cc) groups.forEach((_g, k) => codes.add(k))
   const total: Series = { name: named[named.length - 1] ?? '', values: sel.map(s => (s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)) }

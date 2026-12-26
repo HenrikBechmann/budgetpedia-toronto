@@ -60,6 +60,8 @@ The front page says "December 25, 2026 (2)." when 1.4.0 is deployed today. Henri
 
 4. **Then the rest of the budget backlog:** matching activities (below), small multiples, and the small follow-ups below. One idea: copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
 
+5. **A detailed review of Measure** (Henrik, 2026-12-26: "I want to review Measure in detail at some point (not now)"): the Measure choice in the dashboard's Settings.
+
 **For 2027:** decide whether to split the TTC's staff between its two programs by the budget book's Wheel-Trans total, instead of by pay (cbrief-050, question 2). It will also be the first real use of the `prepare-staff-positions` skill, which has been tested on 2020 only.
 
 **Settled, and worth knowing:** net cost stays in the Measure menu, because it's the only balance for services, activities and functions (Henrik, 2026-12-24). "Expenses" and "Revenues" keep their names, and "where the money goes" and "comes from" are for the combinations. Problem reports go to GitHub issues or Henrik's Bluesky profile.

@@ -87,7 +87,7 @@ export function PhoneView({ api, compare, active, mode, settings, list, results 
           <div className="phbar" role="toolbar" aria-label="Move around">
             <button className={seen.select ? 'on' : ''} aria-current={seen.select || undefined} onClick={() => go('select')}>Select</button>
             <button className={seen.results ? 'on' : ''} aria-current={seen.results || undefined}
-              onClick={() => { if (!seen.results || seen.select) go(compare ? active : 'a') }}>Results</button>
+              onClick={() => { if (!seen.results || seen.select) go(compare ? active : 'a') }}>Break down</button>
             <span className="grip" aria-hidden="true" />
             <button aria-haspopup="dialog" onClick={() => setOpen(true)}>Settings</button>
           </div>

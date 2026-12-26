@@ -52,6 +52,7 @@ interface Props {
   flowGap: string                      // it is chosen, and the selection can't have it: why
   percent: boolean                     // its columns as percents of each year's total
   onPercent: (v: boolean) => void
+  onOpen: (path: string[]) => void     // a line's name was clicked: select it on the left (cbrief-061)
 }
 
 /** What a trend's footer needs: the table as shown, in dollars (not rounded to the unit), and how to name it. */
@@ -102,13 +103,18 @@ function chartedWords(f: Foot): string {
 const publishedWords = (s: Series) => (s.published ?? []).map(p => `${p.name} (${yearsWords(p.years)})`).join('; ')
 
 /** A line's name, with the names each year's budget publishes it under where they differ. */
-function LineName({ s }: { s: Series }) {
+function LineName({ s, onOpen }: { s: Series; onOpen?: () => void }) {
   const w = publishedWords(s)
-  return <>{onPhone(s.name)}{w && <span className="published">Published as {w}</span>}</>
+  return <><RowName name={s.name} onOpen={onOpen} />{w && <span className="published">Published as {w}</span>}</>
 }
 
 /** The names' column is narrow on a phone, so long words can be divided there. */
 const onPhone = (name: string) => (PHONE ? breakableName(name) : name)
+
+/** A row's name: a button where the row can be looked inside (cbrief-061). */
+function RowName({ name, onOpen }: { name: string; onOpen?: () => void }) {
+  return onOpen ? <button type="button" className="rowbtn" onClick={onOpen}>{onPhone(name)}</button> : <>{onPhone(name)}</>
+}
 
 interface YearRow {
   key: string
@@ -127,8 +133,10 @@ interface YearRow {
  * there is one, so the exact figures are always on the page. On a phone it scrolls sideways in a frame of its own,
  * with the names staying in view (index.css).
  */
-function YearTable({ c, head, rows, foot = [], ticks = false, last }: {
+function YearTable({ c, head, rows, foot = [], ticks = false, last, opens }: {
   c: Common; head: string; rows: YearRow[]; foot?: YearRow[]; ticks?: boolean; last?: string
+  /** Some of its names open: in the table alone, or in the chart above it too. */
+  opens?: 'table' | 'both'
 }) {
   const dot = (color: string) => <span className="swatch" style={{ background: color }} aria-hidden="true" />
   // Where some rows have a line, the names of the others line up with theirs
@@ -144,7 +152,10 @@ function YearTable({ c, head, rows, foot = [], ticks = false, last }: {
       </tr>
     )
   }
+  const hint = PHONE ? 'Tap a name in the table to look inside it.' : `Click a name${opens === 'both' ? ', in the chart or the table,' : ''} to look inside it.`
   return (
+    <>
+    {opens && <p className="sub manynote noprint">{hint}</p>}
     <div className="hscroll">
       <table className={'fig years' + (ticks ? ' ticks' : '')}>
         <thead>
@@ -159,6 +170,7 @@ function YearTable({ c, head, rows, foot = [], ticks = false, last }: {
         {foot.length > 0 && <tfoot>{foot.map(r => row(r, false))}</tfoot>}
       </table>
     </div>
+    </>
   )
 }
 
@@ -243,10 +255,10 @@ const span = (c: Common) => `${c.years[0]} to ${c.years[c.years.length - 1]}`
  * City, or all three measures as an index. The settings bar holds the choice (cbrief-045).
  */
 export function Trend(p: Props) {
-  const { c, year, lens, path, filter, staff, staffGap, onStaff, byInputs, onByInputs } = p
+  const { c, year, lens, path, measure, filter, staff, staffGap, onStaff, byInputs, onByInputs } = p
   const ds = useYears(c, filter, staff !== null)
   if (!staff) return p.flow ? <FlowTrend {...p} flow={p.flow} /> : <AmountsTrend {...p} />
-  const t = ds && ds !== 'failed' && !staffGap ? staffTrend(c, ds, year, lens, path) : null
+  const t = ds && ds !== 'failed' && !staffGap ? staffTrend(c, ds, year, lens, path, measure) : null
   return (
     <>
       <BreakDown parts={staff !== 'all' && t?.levelName ? `By ${t.levelName}` : 'As a whole'} byInputs={byInputs} onByInputs={onByInputs}
@@ -266,7 +278,7 @@ export function Trend(p: Props) {
  * selection's programs or groups of programs, ranked by positions, by the rule of five; a group adds up first, then
  * divides. A count we estimated is marked * and explained.
  */
-function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, fileName, onCite, m, t }: Props & { m: StaffMeasure; t: StaffTrend }) {
+function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, fileName, onCite, onOpen, m, t }: Props & { m: StaffMeasure; t: StaffTrend }) {
   const [view, setView] = useState<View | null>(null)
   const many = t.parts.length > 1
   const name = pathName(lens, path, rootName)
@@ -282,7 +294,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
     return v === null ? '–' : <>{fmt(v)}{est(f) && <abbr className="est" title={estimateOf(f)}>*</abbr>}</>
   }
   const line = (l: StaffLine, color: string, rest = false) => ({
-    name: l.name, color, rest,
+    name: l.name, color, rest, onOpen: opener(l.open, onOpen),
     values: vals(l).map((v, i) => ({ year: c.years[i], value: v, text: v === null ? '–' : `${fmt(v)}${est(l.figs[i]) ? ' (count partly estimated)' : ''}` })),
   })
   // A part with no measure in any year, such as the corporate accounts, has no line; the table still lists it
@@ -296,7 +308,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
 
   const drawn = chart && anyValue
   const dotOf = (l: StaffLine) => (drawn ? lines.find(x => x.name === l.name)?.color : null)
-  const row = (l: StaffLine, label = l.name): YearRow => ({ key: label, name: label, dot: dotOf(l), cells: c.years.map((_y, i) => cell(l, i)) })
+  const row = (l: StaffLine, label = l.name): YearRow => ({ key: label, name: <RowName name={label} onOpen={opener(l.open, onOpen)} />, dot: dotOf(l), cells: c.years.map((_y, i) => cell(l, i)) })
   const { extra } = staffNotes(c, lens, t, tags, scale)
   const moved = trendMoves(c, t.sel, lens, path, t.level, 'staffing', staffYearNotes(c, lens, path, t))
   const head = many ? cap(t.levelName) : ''
@@ -316,7 +328,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
           {t.rest && `Too many items to read in one chart. It shows the five with the most positions in any year, and ${t.rest.name.toLowerCase()} added up first, then divided. `}{dash}
         </p>
       )}
-      <YearTable c={c} head={head} rows={many ? t.parts.map(l => row(l)) : []} foot={[
+      <YearTable c={c} head={head} opens={many && t.parts.some(l => l.open) ? drawn ? 'both' : 'table' : undefined} rows={many ? t.parts.map(l => row(l)) : []} foot={[
         ...(rest ? [{ ...row(rest.line, rest.name), other: true }] : []),
         row(t.total, many ? 'Total' : name),
         ...(tags ? [{
@@ -494,7 +506,7 @@ function estimateOf(f: StaffFigures): string {
   return f.estimated.map(e => `${e.name}, ${positions(e.n)} positions: ${e.note || METHOD_WORDS[e.method] || e.method}`).join(' ')
 }
 
-function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, chart, ticked, onTick, groupings, fileName, onCite, byInputs, onByInputs }: Props) {
+function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, chart, ticked, onTick, groupings, fileName, onCite, byInputs, onByInputs, onOpen }: Props) {
   // The statement's lines: for the City as a whole and for each type, under the type lens. Everything else follows codes.
   const statement = isTypeLens(lens) && path.length < 2
   const ds = useYears(c, filter, !statement || !!filter)
@@ -504,13 +516,16 @@ function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, c
   if (!statement) {
     if (!ds) return <p className="loading">Loading {span(c)}…</p>
     return <CodeTrend c={c} ds={ds} year={year} lens={lens} path={path} measure={measure} rootName={rootName} scale={scale} chart={chart}
-      ticked={ticked} onTick={onTick} foot={foot} byInputs={byInputs} onByInputs={onByInputs} />
+      ticked={ticked} onTick={onTick} foot={foot} byInputs={byInputs} onByInputs={onByInputs} onOpen={onOpen} />
   }
   // The selection is already by inputs: the choice shows, greyed out
   const split = <BreakDown parts="By statement line" byInputs={byInputs} onByInputs={onByInputs} off={BY_INPUTS_ALREADY} />
   if (filter && !ds) return <>{split}<p className="loading">Loading {span(c)}…</p></>
   const series = filter && ds ? rowTrendSeries(ds, path) : trendSeries(c, path).series
-  const scaled = series.map(s => ({ name: s.name, values: s.values.map((v, i) => (v === null ? null : v * factor(c, c.years[i], scale))) }))
+  // The operating surplus is worked out from the other two, so there is nothing to look inside
+  const at = c.years.indexOf(year)
+  const openTo = (s: Series) => (s.values[at] === null || s.name === 'Operating surplus' ? undefined : path.length ? [path[0], s.name] : [s.name === 'Revenues' ? 'revenue' : 'expense'])
+  const scaled: Series[] = series.map(s => ({ name: s.name, open: openTo(s), values: s.values.map((v, i) => (v === null ? null : v * factor(c, c.years[i], scale))) }))
   const max = Math.max(0, ...scaled.flatMap(s => s.values.map(v => Math.abs(v ?? 0))))
   const unit = unitFor(max)
   const words = scaleWords(c, scale)
@@ -537,9 +552,9 @@ function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, c
       </div>}
       {many && (
         <ManyLines c={c} title={title} subtitle={[sub + (dash && !many.many ? ` ${dash}` : ''), 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
-          many={many} ticked={ticked} unit={unit} cell={cell} dash={dash} onView={setView} />
+          many={many} ticked={ticked} unit={unit} cell={cell} dash={dash} onView={setView} onOpen={onOpen} />
       )}
-      <AmountsTable c={c} head={many?.many ? 'Statement line' : ''} rows={scaled} many={many} ticked={ticked} onTick={onTick} cell={cell} />
+      <AmountsTable c={c} head={many?.many ? 'Statement line' : ''} rows={scaled} many={many} ticked={ticked} onTick={onTick} cell={cell} onOpen={onOpen} />
       <YearNotes c={c} notes={notes} />
       <TrendFoot {...foot} title={title} sub={sub} dash={dash} head="Statement line" rows={scaled} view={chart ? view : undefined}
         charted={many?.many ? chartedNames(many) : null} other={many?.other?.name} />
@@ -658,12 +673,13 @@ const chartedNames = (m: ReturnType<typeof chartedRows>) => m.slots.filter((s): 
  * A chart of a trend's rows. Up to six rows: a line each, named at its end. Seven or more: the rows ticked in the
  * table below the chart (at first, the five largest) and Other for the rest added up.
  */
-function ManyLines({ c, title, subtitle, many, ticked, unit, cell, dash, onView }: {
+function ManyLines({ c, title, subtitle, many, ticked, unit, cell, dash, onView, onOpen }: {
   c: Common; title: string; subtitle: string[]; many: ReturnType<typeof chartedRows>; ticked: string[] | null
   unit: ReturnType<typeof unitFor>; cell: (v: number | null) => string; dash: string; onView: (v: View | null) => void
+  onOpen: (path: string[]) => void
 }) {
   const line = (s: Series, color: string) => ({
-    name: s.name, color, values: s.values.map((v, i) => ({ year: c.years[i], value: v === null ? null : v / unit.div, text: cell(v) })),
+    name: s.name, color, onOpen: opener(s.open, onOpen), values: s.values.map((v, i) => ({ year: c.years[i], value: v === null ? null : v / unit.div, text: cell(v) })),
   })
   const lines = [
     ...many.slots.flatMap((s, i) => (s ? [line(s, SERIES[i])] : [])),
@@ -691,20 +707,21 @@ function ManyLines({ c, title, subtitle, many, ticked, unit, cell, dash, onView 
  * box that charts it, and the rows not charted are added up at the foot. A row keeps its colour while others are ticked or
  * unticked; Other is grey.
  */
-function AmountsTable({ c, head, rows, many, ticked, onTick, cell, total }: {
+function AmountsTable({ c, head, rows, many, ticked, onTick, cell, total, onOpen }: {
   c: Common; head: string; rows: Series[]; many: ReturnType<typeof chartedRows> | null; ticked: string[] | null
   onTick: (t: string[]) => void; cell: (v: number | null) => string; total?: Series
+  onOpen: (path: string[]) => void
 }) {
   const ticks = !!many?.many, other = many?.other
   const colourOf = (name: string) => { const i = many ? many.slots.findIndex(s => s?.name === name) : -1; return i >= 0 ? SERIES[i] : null }
   const full = !!many && many.slots.filter(Boolean).length >= MAX_LINES
   const cells = (s: Series) => s.values.map(v => cell(v))
   return (
-    <YearTable c={c} head={head} ticks={ticks}
+    <YearTable c={c} head={head} ticks={ticks} opens={rows.some(r => r.open) ? many ? 'both' : 'table' : undefined}
       rows={rows.map(r => {
         const dot = colourOf(r.name), off = !dot && full
         return {
-          key: r.name, name: <LineName s={r} />, cells: cells(r), dot,
+          key: r.name, name: <LineName s={r} onOpen={opener(r.open, onOpen)} />, cells: cells(r), dot,
           tick: ticks && (
             <input type="checkbox" checked={!!dot} disabled={off} aria-label={`Chart ${r.name}`}
               title={off ? `Up to ${MAX_LINES} rows can be charted. Untick one first.` : undefined}
@@ -761,9 +778,10 @@ const byYear = (ns: TrendNote[]) => [...ns].sort((a, b) => a.years[0] - b.years[
  * years, so they are a table. Under the Organization lens as published, each year is under its own placement;
  * restated, under the last year's placement of each code.
  */
-function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, ticked, onTick, foot, byInputs, onByInputs }: {
+function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, ticked, onTick, foot, byInputs, onByInputs, onOpen }: {
   c: Common; ds: YearData[]; year: number; lens: Lens; path: string[]; measure: Measure; rootName: string; scale: Scale; chart: boolean
   ticked: string[] | null; onTick: (t: string[]) => void; foot: FootBase; byInputs: boolean; onByInputs: (v: boolean) => void
+  onOpen: (path: string[]) => void
 }) {
   const [view, setView] = useState<View | null>(null)
   const info = LENS_INFO[lens], R = info?.restatedOf ? info.def.restated : undefined
@@ -823,9 +841,9 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
       {chart && t.reason && <p className="reason">{t.reason}</p>}
       {many && (
         <ManyLines c={c} title={title} subtitle={[sub + (dash && !many.many ? ` ${dash}` : ''), 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
-          many={many} ticked={ticked} unit={unit} cell={cell} dash={dash} onView={setView} />
+          many={many} ticked={ticked} unit={unit} cell={cell} dash={dash} onView={setView} onOpen={onOpen} />
       )}
-      <AmountsTable c={c} head={head} rows={level ? rows : []} many={many} ticked={ticked} onTick={onTick} cell={cell} total={sum} />
+      <AmountsTable c={c} head={head} rows={level ? rows : []} many={many} ticked={ticked} onTick={onTick} cell={cell} total={sum} onOpen={onOpen} />
       <YearNotes c={c} notes={notes} />
       {placed ? (
         <ul className="notes">
@@ -870,6 +888,9 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
     </>
   )
 }
+
+/** A click on a line's name, where there is something to open. */
+const opener = (path: string[] | undefined, onOpen: (path: string[]) => void) => (path ? () => onOpen(path) : undefined)
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const plural = (s: string) => (/y$/.test(s) ? s.slice(0, -1) + 'ies' : /s$/.test(s) ? s : s + 's')

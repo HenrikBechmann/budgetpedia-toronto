@@ -14,8 +14,8 @@
 
 import type { Col, Common, StaffEntry, TrendNote, YearData } from './data'
 import { label } from './data'
-import type { Lens, Scale, Step } from './model'
-import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, breakdown, codeName, copiesNext, display, factor, hiddenCode, isProgram, isTypeLens, listWords, select, trendSelection, yearsWords } from './model'
+import type { Lens, Measure, Scale, Step } from './model'
+import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, breakdown, codeName, copiesNext, display, factor, hiddenCode, isProgram, isTypeLens, listWords, openPaths, select, trendSelection, yearsWords } from './model'
 
 /** Non-Program Expenditures: its staff are parking tag operations, counted but with no figures per position. */
 export const TAGS = 'P30'
@@ -448,7 +448,8 @@ export function staffApplies(c: Common, ds: (YearData | undefined)[], year: numb
   return got.some((d, i) => sel[i].idx.length > 0 && wholePrograms(d, sel[i].idx) !== null)
 }
 
-export interface StaffLine { name: string; figs: StaffFigures[] }
+/** open: what a click on its name selects, in the year shown (openPaths). */
+export interface StaffLine { name: string; figs: StaffFigures[]; open?: string[] }
 export interface StaffTrend {
   ok: boolean
   level: Col | null       // the level of the lines, or null for one line
@@ -466,7 +467,7 @@ export interface StaffTrend {
  * as the amounts' trend selects them (trendSelection). Only for selections of whole programs: the path's levels at
  * or above the program. The rule of five applies, ranked by positions in any year.
  */
-export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[]): StaffTrend {
+export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure): StaffTrend {
   const levels = LEVELS[lens], ok = programLevels()
   const empty: StaffTrend = { ok: false, level: null, levelName: '', total: { name: '', figs: [] }, parts: [], charted: [], rest: null, codes: [], sel: [] }
   if (!staffPathOk(lens, path)) return empty
@@ -500,8 +501,10 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
     if (g.size > 1) { level = col; groups = g; groupRows = gr }
     break
   }
+  const at = ds.findIndex(d => d.year === year)
+  const open = openPaths(ds[at], lens, path, sel[at], level, measure)
   const keyed = [...groups].map(([k, sets]) => ({
-    k, sets, line: { name: level && isProgram(level) ? programName(c, k) : k, figs: ds.map((d, i) => staffForRows(c, d, groupRows.get(k)![i])) } as StaffLine,
+    k, sets, line: { name: level && isProgram(level) ? programName(c, k) : k, figs: ds.map((d, i) => staffForRows(c, d, groupRows.get(k)![i])), open: open.get(k) } as StaffLine,
   }))
   // Two programs of the same name would share a line's name: add the code
   const seen = new Map<string, number>()

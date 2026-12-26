@@ -91,6 +91,9 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 .rhead:has(> .seg[aria-label="Break down"]) { align-items: flex-end; row-gap: .4rem; }
 .rhead > .seg[aria-label="Break down"] { flex-direction: column; align-items: flex-start; gap: .3rem; }
 .rhead > .seg[aria-label="Break down"] ~ .soft { padding-bottom: .3rem; }
+/* What to draw comes after how to break it down, on a line of its own (Henrik, 2026-12-26) */
+.rhead > .under { flex: 0 0 100%; }
+.rhead > .under:empty { display: none; }
 .pair { display: grid; align-items: start; }
 .panel { border: 1px solid var(--line); border-radius: 8px; padding: .9rem 1rem; background: #fff; min-width: 0; margin-bottom: 1rem; }
 .pair .panel { cursor: default; }
@@ -313,7 +316,13 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
 /* Staffing measures (cbrief-042): the Staff block below One panel, the mark on an estimated count */
 .staffwhy { margin: 0 0 .75rem; }
 .staff h2 { font-size: 1.05rem; margin: 0 0 .5rem; }
-.staff .fig.three { width: auto; min-width: 20rem; }
+.staff .fig.three { width: 100%; max-width: 46rem; }
+.staff .fig.three :is(th, .n) { white-space: nowrap; }
+/* Bars beside the averages, on one scale; the total's is pay and support end to end (cbrief-061, part 6) */
+.staff .avgbar { width: 100%; padding-left: .8rem; vertical-align: middle; }
+.staff .avgbar > div { display: flex; gap: 2px; height: 14px; }
+.staff .avgbar span { flex: 0 1 auto; min-width: 1px; box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; forced-color-adjust: none; }
+.staff .avgbar span:last-child { border-radius: 0 3px 3px 0; }
 .staff .fig.three + p, .staff .slist { margin-top: .5rem; }
 .staff .notes { margin-top: .6rem; padding-left: 1.1rem; }
 .est { color: var(--band); font-weight: 700; text-decoration: none; cursor: help; margin-left: .1rem; }
@@ -479,7 +488,7 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   html.phone .cmp .pair .panel { margin: 0 .6rem; overflow: visible; }
   html.phone .cmp .pair .pbody { overflow: visible; padding: .5rem; }
 
-  html.phone .staff .fig.three { min-width: 0; }
+  html.phone .staff .fig.three th { white-space: normal; }
   /* The two measures of all the money (cbrief-055) */
   html.phone .mcols { height: 240px; }
   html.phone .mline .rowbtn { min-height: 32px; }

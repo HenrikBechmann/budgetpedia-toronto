@@ -47,13 +47,19 @@ export const STAFF_BY_FUNCTIONS = 'A group has staffing measures only in the yea
 /** Added to it, because the same group can have figures in One panel (cbrief-058, part 4). */
 export const STAFF_TREND_GAPS = 'One panel and Compare also give figures where the whole programs have at least half of the positions, and name each program left out.'
 
-export type StaffMeasure = 'positions' | 'pay' | 'support'
+export type StaffMeasure = 'positions' | 'pay' | 'support' | 'total'
 export const STAFF_NAMES: Record<StaffMeasure, string> = {
   positions: 'Operating positions', pay: 'Average pay per position', support: 'Average support per position',
+  total: 'Average total per position',
 }
-/** What a staffing trend charts: one measure, or all three as an index (cbrief-045, item 6). */
+/** What the average total is, after STAFF_TERMS wherever it shows. */
+export const STAFF_TOTAL_TERMS = 'The average total is average pay and average support added together, so it leaves out the same costs that they do.'
+/** What a staffing trend charts: one measure, or positions, pay and support as an index (cbrief-045, item 6). */
 export type StaffChoice = StaffMeasure | 'all'
+/** The three on one chart. The average total isn't one of them, because it's pay and support again. */
 export const STAFF_MEASURES: StaffMeasure[] = ['positions', 'pay', 'support']
+/** Every measure that a chart can show by itself (cbrief-061, part 6). */
+export const STAFF_CHARTED: StaffMeasure[] = [...STAFF_MEASURES, 'total']
 
 /** A measure's name as the settings give it: positions can be per 100,000 population, the averages can't. */
 export const staffName = (m: StaffMeasure, scale: Scale) =>
@@ -354,7 +360,11 @@ export const STAFF_TERMS = "These are averages: the total for pay or support, di
 /** The figures per position in the dollars chosen: 2026 dollars convert them. They are averages, so per 100,000 never applies. */
 export const perPosition = (c: Common, f: StaffFigures, scale: Scale) => {
   const k = factor(c, f.year, { real: scale.real, per100k: false })
-  return { ppp: f.ppp === null ? null : f.ppp * k, spp: f.spp === null ? null : f.spp * k }
+  return {
+    ppp: f.ppp === null ? null : f.ppp * k, spp: f.spp === null ? null : f.spp * k,
+    // From the unrounded averages, so it can differ by a dollar from the two as shown
+    total: f.ppp === null || f.spp === null ? null : (f.ppp + f.spp) * k,
+  }
 }
 
 /** Positions as the settings give them: as counted, or per 100,000 of the City's population that year. */
@@ -518,7 +528,7 @@ export function staffValues(c: Common, l: StaffLine, m: StaffMeasure, scale: Sca
   return l.figs.map(f => {
     if (m === 'positions') return f.n === null ? null : scaledPositions(c, f.year, f.n, scale)
     const p = perPosition(c, f, scale)
-    return m === 'pay' ? p.ppp : p.spp
+    return m === 'pay' ? p.ppp : m === 'support' ? p.spp : p.total
   })
 }
 

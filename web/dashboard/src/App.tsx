@@ -21,9 +21,9 @@ import { Metrics } from './Metrics'
 import { Trend } from './Trend'
 import { Seg } from './Seg'
 import { StaffGap, StaffPanel } from './Staff'
-import { STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_BY_INPUTS, STAFF_DEEPEST, STAFF_WHERE, staffApplies, staffList, staffNoteFor, staffOf, staffPathOk } from './staffing'
+import { STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_BY_INPUTS, STAFF_CHARTED, STAFF_DEEPEST, STAFF_NAMES, STAFF_WHERE, staffApplies, staffList, staffNoteFor, staffOf, staffPathOk } from './staffing'
 import { movesOf, moveNotes, unitsShown } from './moves'
-import type { StaffChoice } from './staffing'
+import type { StaffChoice, StaffMeasure } from './staffing'
 import { Splitter } from './Splitter'
 import { CiteDialog, RowsDialog } from './Dialogs'
 import { About } from './About'
@@ -241,6 +241,8 @@ export default function App() {
     staff: (staff: boolean) => go({ ...s, staff, ticked: null }),
     /** Trends: the staffing measure charted, or all three */
     staffLine: (staffLine: StaffChoice) => go({ ...s, staffLine, ticked: null }),
+    /** One panel's chart: the staffing measure drawn (cbrief-061) */
+    staffBars: (staffBars: StaffMeasure) => go({ ...s, staffBars }),
     /** Trends: the selection's parts, or the statement's lines */
     byInputs: (byInputs: boolean) => go({ ...s, byInputs, ticked: null }),
     year: (w: Which, year: number) => setSide(w, { ...sideOf(w), year }, {}, () => yearChanged(w)),
@@ -326,7 +328,7 @@ export default function App() {
   const gap = s.staff && !canStaff && s.mode !== 'compare'
   const offMeasure = single || trending || gap ? "Staffing has its own measures, so this has no effect on them" : ''
   const offDollars = trending && s.staffLine === 'positions' ? "Operating positions aren't in dollars" : ''
-  const offPer = trending && (s.staffLine === 'pay' || s.staffLine === 'support') ? STAFF_AVERAGES : ''
+  const offPer = trending && s.staffLine !== 'positions' && s.staffLine !== 'all' ? STAFF_AVERAGES : ''
   const ready = figures.every(Boolean) && s.mode !== 'trend'
   const figs = figures.filter(Boolean) as NonNullable<(typeof figures)[number]>[]
 
@@ -335,12 +337,13 @@ export default function App() {
   const flowOn = !!flow && !gap && !(staffOn && s.mode !== 'compare')
   const flowPanels = flowOn && s.mode !== 'trend'
   const flowGap = (flowOn && s.mode === 'trend' && leftData && flowSelection(leftData, L, s.a.path).why) || ''
-  const offShow = s.staff && s.mode === 'single' ? 'Staffing shows as a table in One panel. Trend has charts of it' : flowOn ? 'This measure shows its bars and its tables together' : ''
   // The list under the staffing figures (cbrief-058, part 5): by the lens chosen. By inputs has none, and the list's place says so
   const right = s.rlens
   const listBy = (by: Lens) => staffList(c, figs[0].d, L, figs[0].side.path, figs[0].side.drill, by)
   const slist = single && figs[0]?.staff ? listBy(right) : null
   const deepest = slist?.why === STAFF_DEEPEST
+  const listed = !!slist?.level && figs[0].staff!.n !== null
+  const offShow = s.staff && s.mode === 'single' ? (ready && !listed ? 'There is no list of staffing figures here to chart' : '') : flowOn ? 'This measure shows its bars and its tables together' : ''
   const offBreak = flowPanels ? 'This measure has parts of its own, so there is nothing else to break it down by'
     : (gap || (single && figs[0]?.staff?.n === null)) && s.mode === 'single' ? 'There are no staffing figures here to break down' : ''
 
@@ -633,9 +636,12 @@ export default function App() {
               options={LENSES.map(l => [l.id, l.label])}
               disabled={offLenses} reasons={offReasons} off={offBreak || (deepest ? STAFF_DEEPEST : undefined)} />
             <Grouping lens={right} onChange={actions.rlens} off={offBreak || (deepest ? STAFF_DEEPEST : undefined)} />
-            {flowPanels && figs.some(x => x.all) && <BarsSeg percent={s.percent} onChange={actions.percent} />}
             {offBreak && <span className="soft small">{offBreak}.</span>}
             {!offBreak && offLenses.map(id => <span key={id} className="soft small">{LENS_INFO[id].label}: {offReasons[id]}</span>)}
+            <div className="under">
+              {flowPanels && figs.some(x => x.all) && <BarsSeg percent={s.percent} onChange={actions.percent} />}
+              {single && listed && s.chart && <Seg label="Staffing" value={s.staffBars} onChange={actions.staffBars} options={STAFF_CHARTED.map((m): [StaffMeasure, string] => [m, STAFF_NAMES[m]])} />}
+            </div>
           </div>
           {!ready && <p className="loading">Loading…</p>}
           {ready && s.mode === 'single' && !s.staff && panelFor(figs[0])}
@@ -644,7 +650,7 @@ export default function App() {
             <StaffPanel c={c} f={figs[0].staff} scale={scale} groupings={groupings}
               head={headOf(figs[0])} selection={selectionName(figs[0].side)} trail={figs[0].side.drill}
               list={slist} moves={movesFor(figs[0])} citeMoves={movesFor(figs[0], true)}
-              fileName={`${fileBase(figs[0].side, figs[0].side.drill.map(st => st.value))}-staffing`}
+              fileName={`${fileBase(figs[0].side, figs[0].side.drill.map(st => st.value))}-staffing`} bars={s.chart ? s.staffBars : null}
               onDrill={st => actions.drill('a', st)}
               onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite the staffing measures' })} />
           )}

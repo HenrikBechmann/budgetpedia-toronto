@@ -4,7 +4,7 @@
 import type { Col } from './data'
 import type { Choice, Lens, Mode, Step } from './model'
 import { baseOf, CHOICES, isFlow, LENS_INFO, LENSES, LEVELS, otherLens } from './model'
-import type { StaffChoice } from './staffing'
+import type { StaffChoice, StaffMeasure } from './staffing'
 import RENAMES from './link-renames.json'
 
 /**
@@ -38,6 +38,7 @@ export interface State {
   ticked: string[] | null   // trends with many rows: the rows charted, by colour (a freed colour is ''); null for the five largest
   staff: boolean        // the staffing figures in place of the amounts, where the selection has them (cbrief-045)
   staffLine: StaffChoice   // trends: the staffing measure charted, or all three
+  staffBars: StaffMeasure  // One panel's chart: the staffing measure drawn (cbrief-061)
   byInputs: boolean     // trends: one line for each of our statement's lines, not for each of the selection's parts
   active: 'a' | 'b'     // which panel the outliner selects for, when comparing
   a: Side
@@ -52,7 +53,7 @@ export const LENS_FILTERS: { id: string; values: string[] }[] = []
 export function defaultState(): State {
   return {
     lens: 'structure', rlens: otherLens('structure'), filter: '', restate: false, mode: 'single', measure: 'expenses', percent: false,
-    real: false, per100k: false, chart: false, ticked: null, staff: false, staffLine: 'positions', byInputs: false, active: 'a',
+    real: false, per100k: false, chart: false, ticked: null, staff: false, staffLine: 'positions', staffBars: 'positions', byInputs: false, active: 'a',
     a: { year: BASE_YEAR, path: [], drill: [] },
     b: { year: BASE_YEAR - 1, path: [], drill: [] },
   }
@@ -100,6 +101,7 @@ export function toQuery(s: State): string {
   if (s.a.drill.length) q.set('drill', encDrill(s.a.drill))
   if (s.mode === 'trend' && s.ticked) q.set('lines', encPath(s.ticked))
   if (s.mode === 'trend' && s.staff && s.staffLine !== d.staffLine) q.set('staff', s.staffLine)
+  if (s.mode === 'single' && s.staff && s.chart && s.staffBars !== d.staffBars) q.set('staff', s.staffBars)
   if (s.mode === 'trend' && s.byInputs) q.set('by', 'inputs')
   if (s.mode === 'compare') {
     if (s.active === 'b') q.set('selecting', 'b')
@@ -141,7 +143,8 @@ export function linkProblems(search: string): string[] {
   if (unknown(left, q.get('grouping')) || (!trend && q.has('right') && unknown(pick(q.get('right'), ids, otherLens(left)), q.get('right_grouping')))) {
     out.push("This link asks for a grouping that the dashboard doesn't have, so it shows the usual one.")
   }
-  if (trend && q.get('figures') === 'staffing' && q.has('staff') && !(STAFF_CHOICES as readonly string[]).includes(q.get('staff')!)) {
+  const single = !trend && q.get('mode') !== 'compare' && q.get('show') === 'chart'
+  if ((trend || single) && q.get('figures') === 'staffing' && q.has('staff') && !((trend ? STAFF_CHOICES : STAFF_BARS) as readonly string[]).includes(q.get('staff')!)) {
     out.push("This link asks for a staffing measure that the dashboard doesn't have, so it shows operating positions.")
   }
   if (q.has('measure') && !(CHOICES as string[]).includes(q.get('measure')!)) {
@@ -156,7 +159,8 @@ export function linkProblems(search: string): string[] {
   return out
 }
 
-const STAFF_CHOICES = ['positions', 'pay', 'support', 'all'] as const
+const STAFF_BARS = ['positions', 'pay', 'support', 'total'] as const
+const STAFF_CHOICES = [...STAFF_BARS, 'all'] as const
 
 export function fromQuery(search: string, years: number[]): State {
   const q = new URLSearchParams(search)
@@ -186,6 +190,7 @@ export function fromQuery(search: string, years: number[]): State {
     ticked: mode === 'trend' && q.has('lines') ? decPath(q.get('lines')) : null,
     staff: q.get('figures') === 'staffing',
     staffLine: mode === 'trend' ? pick(q.get('staff'), STAFF_CHOICES, d.staffLine) : d.staffLine,
+    staffBars: mode === 'single' ? pick(q.get('staff'), STAFF_BARS, d.staffBars) : d.staffBars,
     byInputs: mode === 'trend' && q.get('by') === 'inputs',
     active: q.get('selecting') === 'b' ? 'b' : 'a',
     a: { year: year(q.get('year'), d.a.year), path: decPath(q.get('select')), drill: decDrill(q.get('drill')) },

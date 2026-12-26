@@ -82,6 +82,19 @@ The planner adds small findings here, each with Henrik's words.
 
    Approved with the whole City change: "To see other amounts, choose another measure in Settings.", and the new end of the About bullet *Why they stop at whole programs*.
 
+6. "Add an 'Average total per position' line." (2026-12-26). It is average pay and average support added together, from the unrounded averages. Henrik asked for it with a screenshot of One panel. The planner also added it to the list below the figures (column "Average total"), that list's download, the citation, and Compare's measurements with their download. Approved: "yes, approve the new words, build the chart and Trend button" (2026-12-26). The words:
+   - after the sentences on pay and support, wherever the total shows: "The average total is average pay and average support added together, so it leaves out the same costs that they do.";
+   - in About, under *The dollar figures are averages*: "The *average total per position* is average pay and average support added together. It isn't everything a program costs, because it leaves out the same costs that they do. It can differ by a dollar from the two as shown, because of rounding." It was first approved as "One panel and Compare also give the …", before Trend had it. The change is approved too: "yes, approve the new words and the changed sentence" (2026-12-26).
+7. "why is Chart disabled for that?" (2026-12-26), about Staffing in One panel. It had no chart. Approved in the same message as item 6:
+   - **One panel:** *Chart* draws the list by program or group as bars, largest first, with the figures staying above it. A choice named "Staffing", beside Break down, gives the measure: positions, or average pay, support or total per position. A click on a bar looks inside it. A program with no staffing measure has no bar and is named under the chart. Where there is no list, *Show* is greyed out.
+   - **Trend:** a button for the average total. "All three" is still positions, pay and support.
+   - **Links:** `staff=` can be `total`, and it now also counts in One panel with `show=chart`.
+   - New words, approved in that same message: "Not in the chart, because they have no staffing measure: …"; "There is no list of staffing figures here to chart" (why *Show* is greyed out); "* Count partly estimated." under the chart's title; and in About, "To see the list as bars, one measure at a time, choose *Chart* under *Show*." and "All three views also have the *average total per position*."
+
+8. "I think there should be horizontal bars beside the average staffing costs as well, and a stacked bar beside the total" (2026-12-26). In One panel's figures, average pay and average support each have a bar, and the total has the two end to end, all on one scale. The colours are the ones that pay and support have in Trend's "All three". The bars show with *Table* as well as with *Chart*, because a single program has no list to chart. No new words.
+
+9. "can we have the same choices in this chart? Staffing, Average pay, average support, average total?", about Trend, then "Yeah, I didn't see it there. Would the logic flow better if those choices were under the lens choices row?" (2026-12-26). Trend already had the choices, on the line above the lens buttons. They are now on a line of their own under the lens buttons, in One panel and Trend: first how to break it down, then which measure to draw. The *Bars* choice (Dollars, or Percent of each bar) moved the same way in all three views, so that both are in one place. No new words.
+
 Henrik approved the two sentences written during the build (2026-12-26): the notice for an old link followed partway, and the guide's sentence on `staffing`.
 
 ### 7. Rebuild

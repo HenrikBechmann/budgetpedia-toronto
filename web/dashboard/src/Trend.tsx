@@ -25,7 +25,7 @@ import { Seg } from './Seg'
 import { StaffGap } from './Staff'
 import type { StaffChoice, StaffFigures, StaffLine, StaffMeasure, StaffTrend } from './staffing'
 import {
-  METHOD_WORDS, partPrograms, positions, positionsText, reasonsByYears, scaledPositions, STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_MEASURES, STAFF_NAMES, STAFF_TERMS, STAFF_TREND_GAPS, staffIndex, staffNoteFor, staffName, staffText, staffTrend, staffValues,
+  METHOD_WORDS, partPrograms, positions, positionsText, reasonsByYears, scaledPositions, STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_CHARTED, STAFF_NAMES, STAFF_TERMS, STAFF_TOTAL_TERMS, STAFF_TREND_GAPS, staffIndex, staffNoteFor, staffName, staffText, staffTrend, staffValues,
 } from './staffing'
 
 interface Props {
@@ -251,7 +251,7 @@ export function Trend(p: Props) {
     <>
       <BreakDown parts={staff !== 'all' && t?.levelName ? `By ${t.levelName}` : 'As a whole'} byInputs={byInputs} onByInputs={onByInputs}
         off="Staffing isn't given by inputs">
-        <Seg label="Staffing" value={staff} onChange={onStaff} options={[...STAFF_MEASURES.map((m): [StaffChoice, string] => [m, STAFF_NAMES[m]]), ['all', 'All three']]} />
+        <Seg label="Staffing" value={staff} onChange={onStaff} options={[...STAFF_CHARTED.map((m): [StaffChoice, string] => [m, STAFF_NAMES[m]]), ['all', 'All three']]} />
       </BreakDown>
       {staffGap ? <StaffGap why={staffGap} />
         : ds === 'failed' ? <p className="loading">Could not load the years.</p>
@@ -262,7 +262,7 @@ export function Trend(p: Props) {
 }
 
 /**
- * Staffing measures over the years: operating positions, average pay or average support per position, for the
+ * Staffing measures over the years: operating positions, or average pay, support or total per position, for the
  * selection's programs or groups of programs, ranked by positions, by the rule of five; a group adds up first, then
  * divides. A count we estimated is marked * and explained.
  */
@@ -274,7 +274,7 @@ function StaffTrendView({ c, lens, path, rootName, scale, chart, groupings, file
   const title = `${name}: ${what.toLowerCase()}${many ? `, by ${t.levelName}` : ''}, ${span(c)}`
   const money = m !== 'positions'
   const fmt = (v: number) => staffText(m, v, scale)
-  const sub = `Approved budgets: the positions they pay for, not actual staffing.${money ? ` Averages, ${scale.real ? `in ${c.base_year} dollars` : 'in dollars of each year'}. ${STAFF_TERMS}` : ` A group adds up its programs' positions.${scale.per100k ? " Each year's count is divided by the City's population that year, times 100,000." : ''}`}`
+  const sub = `Approved budgets: the positions they pay for, not actual staffing.${money ? ` Averages, ${scale.real ? `in ${c.base_year} dollars` : 'in dollars of each year'}. ${STAFF_TERMS}${m === 'total' ? ` ${STAFF_TOTAL_TERMS}` : ''}` : ` A group adds up its programs' positions.${scale.per100k ? " Each year's count is divided by the City's population that year, times 100,000." : ''}`}`
   const est = (f: StaffFigures) => f.n !== null && f.estimated.length > 0
   const vals = (l: StaffLine) => staffValues(c, l, m, scale)
   const cell = (l: StaffLine, i: number) => {
@@ -620,10 +620,10 @@ function BreakDown({ parts, byInputs, onByInputs, off, children }: {
 }) {
   return (
     <div className="rhead">
-      {children}
       <Seg label="Break down" value={byInputs ? 'inputs' : 'parts'} onChange={v => onByInputs(v === 'inputs')}
         options={[['parts', parts], ['inputs', 'By inputs']]} disabled={off ? ['inputs'] : []} reasons={{ inputs: off }} />
       {off && <span className="soft small">By inputs: {off.charAt(0).toLowerCase() + off.slice(1)}.</span>}
+      {children && <div className="under">{children}</div>}
     </div>
   )
 }

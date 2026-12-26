@@ -9,7 +9,7 @@ import type { TrendNote } from './data'
 import type { Unit } from './Panel'
 import { cap } from './Panel'
 import type { StaffFigures } from './staffing'
-import { dollars, estimateWords, leftWords, partWords, perPosition, positions, positionsText, scaledPositions, STAFF_AVERAGES, staffDollars, staffFileLink, STAFF_NAMES, STAFF_TERMS, staffName } from './staffing'
+import { dollars, estimateWords, leftWords, partWords, perPosition, positions, positionsText, scaledPositions, STAFF_AVERAGES, staffDollars, staffFileLink, STAFF_NAMES, STAFF_TERMS, STAFF_TOTAL_TERMS, staffName } from './staffing'
 import { download } from './Dialogs'
 
 export interface SideFigures {
@@ -116,6 +116,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
     { name: staffName('positions', per), a: rate(sa!, sa!.n), b: rate(sb!, sb!.n), fmt: rateText, digits: rateDigits, star: [sa!.estimated.length > 0, sb!.estimated.length > 0] },
     { name: STAFF_NAMES.pay, a: pa!.ppp, b: pb!.ppp, fmt: dollars, digits: 0, star: [sa!.estimated.length > 0, sb!.estimated.length > 0] },
     { name: STAFF_NAMES.support, a: pa!.spp, b: pb!.spp, fmt: dollars, digits: 0, star: [sa!.estimated.length > 0, sb!.estimated.length > 0] },
+    { name: STAFF_NAMES.total, a: pa!.total, b: pb!.total, fmt: dollars, digits: 0, star: [sa!.estimated.length > 0, sb!.estimated.length > 0] },
   ] : []
   const sChange = (x: number | null, y: number | null) => (x === null || y === null || y <= 0 ? null : (x - y) / y)
   const staffNotes = both ? [
@@ -151,7 +152,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
       staffing.push([q('Positions in parking tag operations per 100,000 population (no measure)'), num(rate(sa!, sa!.tags), 2), num(rate(sb!, sb!.tags), 2), '', ''].join(','))
     }
     lines.push(...(noAmounts ? staffing : staff.first ? [...staffing, ...amounts] : [...amounts, ...staffing]))
-    if (sRows.length) lines.push(q(`# Staffing: ${staffDollars(staff.c, sa!.year, staff.scale).replace(/ of \d{4}$/, ' of each year')}, from ${staff.c.staffing.file} (${staff.c.staffing.produced_on}). ${STAFF_TERMS}`))
+    if (sRows.length) lines.push(q(`# Staffing: ${staffDollars(staff.c, sa!.year, staff.scale).replace(/ of \d{4}$/, ' of each year')}, from ${staff.c.staffing.file} (${staff.c.staffing.produced_on}). ${STAFF_TERMS} ${STAFF_TOTAL_TERMS}`))
     for (const n of [...staffNotes, ...extra, ...yearNotes.filter(x => x.moved).map(x => x.text)]) lines.push(q(`# ${n}`))
     return lines.join('\n') + '\n'
   }
@@ -195,7 +196,7 @@ export function Metrics({ a, b, unit, level, levelName, measureName, hint, share
       </table></div>
       {both && (
         <p className="small soft">
-          Staffing: approved positions, not actual staffing; averages {staffDollars(staff.c, sa!.year, staff.scale).replace(/ of \d{4}$/, ' of each year')}. {STAFF_AVERAGES} {STAFF_TERMS}{' '}
+          Staffing: approved positions, not actual staffing; averages {staffDollars(staff.c, sa!.year, staff.scale).replace(/ of \d{4}$/, ' of each year')}. {STAFF_AVERAGES} {STAFF_TERMS} {STAFF_TOTAL_TERMS}{' '}
           Source: <Away href={staffFileLink(staff.c)}>{staff.c.staffing.file}, on GitHub</Away>.
         </p>
       )}

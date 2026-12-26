@@ -8,7 +8,7 @@
 //
 // Needs Node 24 or later (it runs the TypeScript files as they are). Exits 1 if a check fails.
 //   1  Budgetpedia groupings: every group with staff has figures in every year, equal to its programs' in the mapping file
-//      and output/staffing.csv, added up and then divided; the groups add up to the City's total
+//      and output/staffing.csv, added up and then divided; the average total is pay and support together; the groups add up to the City's total
 //   2  City groupings: which groups have figures, by the rule (whole programs only, at least half of the positions), worked
 //      out here from the all-years table; the programs left out; and that a group of whole programs only is unchanged
 //   3  the list: for every selection with staffing, by every lens offered, and inside each of its rows, the rows add up to
@@ -126,6 +126,9 @@ function selections(d, lens) {
       const s = staffing.staffOf(c, d, 'functions', name.split(' › ')), e = expected(y, codes)
       if (!s.f || !same(s.f, e)) bad.push(`${y} ${name}: ${words(s.f)}${s.why && ` (${s.why})`}; expected ${words(e)}`)
       if (e.n === null) continue
+      // The average total: average pay and average support added together
+      const { total } = staffing.perPosition(c, s.f, { real: false, per100k: false })
+      if (!near(total, e.ppp + e.spp, 0.04)) bad.push(`${y} ${name}: average total ${total}, expected ${e.ppp + e.spp}`)
       shown++
       sum += s.f?.n ?? 0
     }
@@ -247,7 +250,9 @@ for (const r of csv(unzip.stdout)) {
     if (!table.some(r => Number(r.year) === m.year && r.from_code === m.from && r.to_code === m.to)) bad.push(`${m.service} ${m.year}: not in the all-years file`)
     for (const [y, code, name] of [[m.year - 1, m.from, m.from_name], [m.year, m.to, m.to_name]])
       if (!names[y].get(code)?.includes(name)) bad.push(`${m.service} ${m.year}: ${code} is called ${name}; in ${y} it was ${names[y].get(code)}`)
-    lines.push(moves.moveText(m, 'both'))
+    const text = moves.moveText(c, m, 'both')
+    if (/undefined|NaN/.test(text)) bad.push(`${m.service} ${m.year}: the note has a gap in it: ${text}`)
+    lines.push(text)
   }
   report(4, 'services that moved between programs', bad, lines)
 }

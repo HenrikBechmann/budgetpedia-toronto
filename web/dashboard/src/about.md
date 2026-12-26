@@ -55,7 +55,7 @@ The City of Toronto's approved operating budgets for each year from 2019 to 2026
 
 ## The property tax page
 
-The *Property tax* tab shows how the budget adds up to the property tax, for one year or two.
+The *Property tax* page shows how the budget adds up to the property tax, for one year or two.
 
 - **What it shows.** What each group of programs needs from taxes and general revenue, how much of that the City's corporate accounts provide, and the property tax that pays the rest. Open a row to see its programs, or what comes into and goes out of the corporate accounts.
 - **What a group needs** is its costs beyond its own revenue, plus what it sets aside for reserves and capital, less what it draws from reserves. For each program, it's the same amount as *Taxes and general revenue* in *Where all the money comes from*. If a program takes in more than it uses, the page says how much it provides.

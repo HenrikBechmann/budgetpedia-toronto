@@ -76,7 +76,7 @@ export function ViewButtons({ onAbout }: { onAbout: () => void }) {
           ref={el => { if (el && document.activeElement !== el) { el.focus(); el.select() } }}
           onBlur={() => setCopied('')} />
       )}
-      <button onClick={copy} title="Copies this page's address, which opens the dashboard on this same view">
+      <button onClick={copy} title="Copies this page's address, which opens this same view">
         <span aria-live="polite">{copied === 'yes' ? 'Copied' : copied === 'failed' ? "Couldn't copy" : 'Copy link to this view'}</span>
       </button>
       <button onClick={() => window.print()} title="Opens the print dialog: choose Save as PDF there">Save as PDF</button>

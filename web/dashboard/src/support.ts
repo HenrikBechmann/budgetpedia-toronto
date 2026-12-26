@@ -319,7 +319,7 @@ export function supportNotes(f: SupportFile, s: SupportState): string[] {
   ]
   if (compare === null) {
     notes.push('Corporate accounts hold the City’s money and costs that belong to no program, such as the land transfer tax, investment income and debt. The split of debt payments between interest and repayment is our estimate.')
-    notes.push('Toronto Water, Solid Waste Management Services and the Toronto Parking Authority put aside everything they earn beyond their costs, most of it for capital. The Parking Authority also pays the City a dividend, which the corporate accounts receive.')
+    notes.push('Together, Toronto Water, Solid Waste Management Services and the Toronto Parking Authority put aside everything they earn beyond their costs, most of it for capital. The Parking Authority also pays the City a dividend, which the corporate accounts receive.')
   } else {
     notes.push(`Both years use the City’s groups of ${year}, so that a group holds the same programs in each. The City’s own ${compare} documents may group them differently.`)
     notes.push('The change in property tax includes tax from new buildings, so it isn’t the tax rate increase.')
@@ -348,7 +348,7 @@ export function supportCsv(f: SupportFile, c: Common, s: SupportState, source: s
   return [
     q(`# ${TITLE}. ${yearWords(s)} approved budget${one ? '' : 's'}, ${scaleWords(c, scaleOf(s.dollars))}. Source: Budgetpedia Toronto, from City of Toronto budgets. From ${files}${produced.length > 1 ? '' : ` (${produced[0]})`}. ${source}`),
     q(`# ${one
-      ? 'In every row, the costs beyond its own revenue, plus what is set aside, less what is drawn, are what it needs from taxes and general revenue. Costs below zero are revenue beyond its costs, and a need below zero is money that it provides. For the corporate accounts, what is set aside includes debt repayment, and what is drawn includes the parking dividend. For water, waste and parking, what is set aside includes that dividend.'
+      ? 'In every row, the costs beyond its own revenue, plus what is set aside, less what is drawn, are what it needs from taxes and general revenue. Costs below zero are revenue beyond its costs, and a need below zero is money that it provides. For the corporate accounts, what is set aside includes debt repayment, and what is drawn includes the parking dividend. For water, waste and parking, what is set aside includes that dividend, except in 2021.'
       : 'A figure below zero is money that a row provides, or, in costs beyond its own revenue, a surplus. The change is the later year less the earlier one.'}`),
     (one ? ['Section', 'Row', 'Part of', COSTS, SET_ASIDE, DRAWN, NEEDS_FULL] : ['Section', 'Row', 'Part of', ...yearsOf(s).map(String), 'Change']).map(q).join(','),
     ...supportRows(f, c, s).filter(r => r.kind === 'row').map(r => [q(r.section), q(r.name), q(r.within), ...r.mids.map(num), num(r.last)].join(',')),

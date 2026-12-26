@@ -39,15 +39,16 @@ function csvCell(v: string | number): string {
 }
 
 export function rowsCsv(d: YearData, s: Selected): string {
-  const head = ['year', 'source_file', 'source_sheet', 'source_row', 'row_kind', 'entry_id', 'program_code', 'program', 'service', 'activity',
-    'category', 'sub_category', 'commitment_item', 'type', 'line', 'adj_category', 'is_offset', 'flag', 'amount']
+  const head = ['year', 'program_code', 'program', 'service', 'activity',
+    'category', 'sub_category', 'commitment_item', 'type', 'line', 'adj_category', 'is_offset', 'flag', 'amount',
+    'source_file', 'source_sheet', 'source_row', 'row_kind', 'entry_id']
   const lines = [head.join(',')]
   for (const r of s.idx) {
     lines.push([
-      d.year, label(d, 'source_file', r), label(d, 'source_sheet', r), d.sourceRow[r] || '', label(d, 'row_kind', r), label(d, 'entry_id', r),
-      label(d, 'program_code', r), published(d, 'program', r), published(d, 'service', r), published(d, 'activity', r), published(d, 'category', r), published(d, 'sub_category', r),
+      d.year, label(d, 'program_code', r), published(d, 'program', r), published(d, 'service', r), published(d, 'activity', r), published(d, 'category', r), published(d, 'sub_category', r),
       published(d, 'commitment_item', r), label(d, 'type', r), label(d, 'line', r), label(d, 'adj_category', r), d.isOffset[r],
       label(d, 'flag', r), cents(d.amount[r]),
+      label(d, 'source_file', r), label(d, 'source_sheet', r), d.sourceRow[r] || '', label(d, 'row_kind', r), label(d, 'entry_id', r),
     ].map(csvCell).join(','))
   }
   return lines.join('\n') + '\n'

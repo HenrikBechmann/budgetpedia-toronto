@@ -9,6 +9,17 @@ What has changed in Budgetpedia Toronto's figures, data files, [front page](http
 
 The list starts on December 19, 2026, when the first spreadsheet was published. Each yearly spreadsheet has a revision number, and the earlier revisions stay available. The pages in `docs/` link to them, and explain the changes in more detail.
 
+## 2026-12-27
+
+**Dashboard and front page**
+
+- Dashboard 1.7.0: **in Trend, *Break down* now has the same four choices as the other views:** *By program*, *By inputs*, *By org units* and *By functions*. So one selection, such as a program, can be followed over the years by any of them. A choice with nothing to show is greyed out, and the page says why. Older links still work. No figure changed.
+- **Trend now draws a chart of the total, as one line, where the parts can't be charted.** Commitment items aren't matched across years, and some selections have nothing to split. Before, there was only a table.
+- **Line charts now show every year from 2019 to 2026, and leave a gap where a year has no figure.** Before, most of them left out years in which none of their lines had a figure, and joined a line across its missing years.
+- In a trend by service or activity, the page now says that a dash means the service or activity isn't in the selection's budget that year, and, where it could have moved, that another program may have had it. Before, it said that it wasn't in that year's budget at all.
+- The names of downloaded trend files now say which *Break down* choice was used, when it isn't the one that the selection was made with.
+- The second row of settings is on a pale grey band.
+
 ## 2026-12-26
 
 **Figures**

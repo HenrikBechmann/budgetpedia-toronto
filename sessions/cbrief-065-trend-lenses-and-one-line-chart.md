@@ -76,4 +76,53 @@ Ask the Workboxes planner before any build, browser or full-CPU script.
 
 ## Report
 
+**Ready for review (2026-12-27).** The code is written and the checks below have run. It isn't reviewed or deployed.
+
+### Checks
+
+| Check | Result |
+|---|---|
+| Type check, lint, test build (to a scratch folder) | Passed. Lint gives only the warnings that were there before |
+| `ai-scripts/check_trend.mjs`, the quick run, against the code from before this brief | Passed, all five parts, after two corrections to the check itself |
+| Browser, wide: Parks and Recreation, Shelter, Outsourcing and the City by several lenses, staffing, all the money, old and mistyped links, the notes, the citation, the download and the printed line | As meant, with no console errors |
+| Browser, phone width | The four choices and Years fit |
+| Saved charts, as PNG and SVG | Saved for a one-line chart and for one by org units. The one-line PNG looks right |
+| A commitment item chart | One line, with its reason, and the items in the table under it |
+| A staffing link with City groupings | Stays on By functions, also after a reload. The other lenses are greyed |
+| The band behind the second row of settings, at 950, 1024, 1280, 1920 and 2400 wide, and on a phone | One row each, as wide as the bar, with no sideways overflow |
+| `ai-scripts/compare_versions/`, 249 pages, version 1.6.2 against this one | In the differences looked at (the first of each kind), the Break down row changed as meant, some charts are new because they now show one line, the sentence about dashes and blank cells is the clearer one from commit a65b7ec (below), and a few old pages were caught still loading. The rest of the differences haven't been read one by one |
+| `check_all_money.mjs`, `check_staffing.mjs`, `check_support.mjs` | Passed |
+
+**One more change goes live with this version.** Commit a65b7ec (2026-12-26, 18:35) was made just after the last deploy. On the page and in the downloads, it says that a dash, or a blank cell, means something "isn't in this selection's budget that year", and not "isn't in that year's budget". The comparison shows it because the live version doesn't have it yet.
+
+**What the corrections to the check were.** It first failed where the lines are short of the total. Each gap that it found is exactly the rows with no activity in the City's file: 311 in 2021, and corporate financial strategies in 2021 and 2022, both of which About already mentions, and 4 cents in Environment and Climate in 2026. It also failed where One panel lists two names in 2020 that share one code (S185), which Trend draws as one line. The live version does the same in both cases. The check now tests that each gap equals those rows to the cent, and each pair of names adds up to its line.
+
+**The quick run doesn't cover everything.** It takes each unit in one of the years that have it, and about one in 40 of the rows below activities. `--years` takes every year, and hasn't been run.
+
+### Added: a band behind the second row of settings
+
+Henrik asked for this on 2026-12-27, for version 1.7.0. Dollars, Per 100,000 population, Programs and Show are now always a row of their own on a computer, on a pale grey band. Before, they wrapped, so a wide window put some of them in the first row. On a phone the same four have the band in the settings panel. No wording changes. Henrik saw the screenshots and approved the shade, `#edeff1`, on 2026-12-27.
+
+### New wording
+
+Henrik approved all of it on 2026-12-27, including the shared sentence for lenses greyed out for the same reason.
+
+In Trend, on the page:
+
+1. Above a chart that shows only the total: "Commitment items aren't matched across years, so the chart shows only their total. The table shows what each year's budget has under each name."
+2. Where nothing splits, the reason in One panel's words, such as "Everything here is in one program, so this lens has nothing to split."
+3. When the lens on the left and the one on the right both place programs, each is named: "By functions (Budgetpedia groupings): each program is in the same place in every year. By org units, as published: each year's figures under that year's own placement." In the 2026 structure, the second ends "in the 2026 structure: each year's figures under the 2026 placement of their program's code."
+4. For lines by another lens's groups: "A dash means that the selection had nothing there in that year's budget." This sentence is already used for By inputs.
+5. Staffing, on the lenses greyed out: "In Trend, staffing is broken down only by the lens that the selection was made with." By inputs keeps One panel's reason.
+6. Staffing, where there are no figures: "There are no staffing figures here to break down." This is One panel's sentence.
+7. An old or mistyped link: "This link asks for a breakdown that the dashboard doesn't have, so it shows the usual one."
+8. Printed: "Broken down by inputs." replaces "Broken down by statement line.", and the other lenses are named the same way.
+
+In One panel and Compare: lenses greyed out for the same reason now share one sentence, such as "By inputs and By functions: …".
+
+In About:
+
+9. "In Trend, *Break down* starts with the lens you selected by, and shows your selection's own parts, such as a program's services. Any other lens splits the same selection its own way: *By inputs*, for example, gives our statement's lines, such as Outsourcing."
+10. On commitment items: "The chart of their trend shows only the total, and the table shows the items."
+
 ## Review

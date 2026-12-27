@@ -5,7 +5,7 @@ import { filtered, loadCommon, loadYear } from './data'
 import type { Choice, Citation, Lens, Measure, Mode, Step } from './model'
 import {
   retrieved, today, breakdown, children, cityTotal, display, effectiveMeasure, factor, filterName, filterOverlapNote, filterSlug, filterValue, fullPath, groupingsAsOf, internalCharges, keepDrill,
-  baseOf, codeCol, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE,
+  baseOf, codeCol, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE, PARTS_OF_ITS_OWN,
   noteHolds, pathName, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, rowPath, scaleWords, select, sharesShown, trailLevels, unitFor, wholeProgramPath,
 } from './model'
 import { allMoneyFor, corporateAccounts, flowNotes, flowSelection, listRows, noteFor, PART_FROM, PARTS, programSums } from './allmoney'
@@ -18,10 +18,11 @@ import { Panel } from './Panel'
 import type { KidRow, MoneyList } from './Money'
 import { ALL_ROWS, BarsSeg, FlowGap, MoneyPanel, WORKED_OUT } from './Money'
 import { Metrics } from './Metrics'
+import { BreakDown, Grouping, YearsSeg } from './BreakDown'
 import { Trend } from './Trend'
 import { Seg } from './Seg'
 import { StaffGap, StaffPanel } from './Staff'
-import { STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_BY_INPUTS, STAFF_CHARTED, STAFF_DEEPEST, STAFF_NAMES, STAFF_WHERE, staffApplies, staffList, staffNoteFor, staffOf, staffPathOk } from './staffing'
+import { STAFF_AVERAGES, STAFF_BY_FUNCTIONS, STAFF_BY_INPUTS, STAFF_CHARTED, STAFF_DEEPEST, STAFF_NAMES, STAFF_NO_PARTS, STAFF_WHERE, staffApplies, staffList, staffNoteFor, staffOf, staffPathOk } from './staffing'
 import { movesCited, movesOf, moveNotes, unitsShown } from './moves'
 import type { StaffChoice, StaffMeasure } from './staffing'
 import { Splitter } from './Splitter'
@@ -126,7 +127,7 @@ export default function App() {
   const [about, setAbout] = useState(false)
   const phone = useRef<PhoneApi>(null)
   // The grouping last chosen for each lens, on each side: coming back to a lens finds it as it was left (cbrief-061)
-  const kept = useRef<{ left: Record<string, Lens>; right: Record<string, Lens> }>({ left: {}, right: {} })
+  const kept = useRef<{ left: Record<string, Lens>; right: Record<string, Lens>; by: Record<string, Lens> }>({ left: {}, right: {}, by: {} })
   // The line saying that a link's selection no longer exists (cbrief-040, item 4)
   const [notice, setNotice] = useState('')
   // Counts the clicks on the right that change the selection: the Select panel then shows it (cbrief-058)
@@ -201,7 +202,11 @@ export default function App() {
   const fname = filterName(c, s.filter)
   // Under the type lens, the type selected sets the measure (in Compare, where A and B both have one), and trends follow
   // the statement's lines. Measure then says that the selection sets it, and keeps the reader's choice (cbrief-061)
-  const trendFixed = s.mode === 'trend' && isTypeLens(L)
+  // A trend's lines are by the lens the selection was made by, or by another (cbrief-065). T: that lens, as each year
+  // published it or restated
+  const byLens = s.by ?? s.lens
+  const T = s.by ? (s.restate && LENS_INFO[s.by]?.restated) || s.by : L
+  const trendFixed = s.mode === 'trend' && isTypeLens(L) && T === L
   const typeSet = isTypeLens(L) && (s.mode === 'compare' ? [s.a, s.b] : [s.a]).every(x => x.path.length > 0)
   const measureSet = trendFixed || typeSet
   // The two measures of all the money (cbrief-055) show for whole programs only. Everywhere else the page says why.
@@ -241,7 +246,7 @@ export default function App() {
     lens: (lens: Lens) => {
       if (lens === s.lens) return
       kept.current.left[baseOf(s.lens)] = s.lens
-      go({ ...s, lens, ticked: null, a: { ...s.a, path: [], drill: [] }, b: { ...s.b, path: [], drill: [] } })
+      go({ ...s, lens, by: s.by === lens ? null : s.by, ticked: null, a: { ...s.a, path: [], drill: [] }, b: { ...s.b, path: [], drill: [] } })
     },
     rlens: (rlens: Lens) => { kept.current.right[baseOf(s.rlens)] = s.rlens; go({ ...s, rlens, a: shownSide('a'), b: fit(s.b) }) },
     filter: (filter: string) => goRefit({ ...s, filter, ticked: null }),
@@ -261,8 +266,8 @@ export default function App() {
     staffLine: (staffLine: StaffChoice) => go({ ...s, staffLine, ticked: null }),
     /** One panel's chart: the staffing measure drawn (cbrief-061) */
     staffBars: (staffBars: StaffMeasure) => go({ ...s, staffBars }),
-    /** Trends: the selection's parts, or the statement's lines */
-    byInputs: (byInputs: boolean) => go({ ...s, byInputs, ticked: null }),
+    /** Trends: the lens that gives the lines */
+    by: (by: Lens) => { kept.current.by[baseOf(byLens)] = byLens; go({ ...s, by: by === s.lens ? null : by, ticked: null }) },
     year: (w: Which, year: number) => setSide(w, { ...sideOf(w), year }, {}, () => yearChanged(w)),
     drill: (w: Which, step: Step) => { const f = shownSide(w); setSide(w, { ...f, drill: [...f.drill, step] }, s.mode === 'compare' ? { active: w } : {}, () => trailChanged(w)) },
     /** The breadcrumb: back to a step of the breakdown */
@@ -362,8 +367,8 @@ export default function App() {
   const deepest = slist?.why === STAFF_DEEPEST
   const listed = !!slist?.level && figs[0].staff!.n !== null
   const offShow = s.staff && s.mode === 'single' ? (ready && !listed ? 'There is no list of staffing figures here to chart' : '') : flowOn ? 'This measure shows its bars and its tables together' : ''
-  const offBreak = flowPanels ? 'This measure has parts of its own, so there is nothing else to break it down by'
-    : (gap || (single && figs[0]?.staff?.n === null)) && s.mode === 'single' ? 'There are no staffing figures here to break down' : ''
+  const offBreak = flowPanels ? PARTS_OF_ITS_OWN
+    : (gap || (single && figs[0]?.staff?.n === null)) && s.mode === 'single' ? STAFF_NO_PARTS : ''
 
   // One unit and one scale for both panels, so that bars can be compared by eye
   const amounts = flowPanels ? figs.map(x => (x.all?.total ?? 0) * x.f) : figs.flatMap(x => [x.bd.total * x.f, ...x.bd.groups.map(g => g.amount * x.f)])
@@ -385,10 +390,11 @@ export default function App() {
 
   const selectionName = (side: Side) => pathName(L, side.path, fname)
   // Lenses that look programs up, and filters, are our groupings: the citation and downloads say which version
-  // A trend has no breakdown, so the lens on the right doesn't count there (038-6)
-  const usesGroupings = !!s.filter || !!LENS_INFO[L]?.lookups || (s.mode !== 'trend' && !!LENS_INFO[right]?.lookups)
+  // A trend of amounts counts the lens that gives its lines (cbrief-065). The other trends have only the selection's
+  const partsBy = s.mode !== 'trend' ? right : s.staff || flowOn ? L : T
+  const usesGroupings = !!s.filter || !!LENS_INFO[L]?.lookups || !!LENS_INFO[partsBy]?.lookups
   const groupings = usesGroupings ? groupingsAsOf(c) : ''
-  const cityGroupings = [L, ...(s.mode !== 'trend' ? [right] : [])].some(l => LENS_INFO[l]?.def.grouping === 'city')
+  const cityGroupings = [L, partsBy].some(l => LENS_INFO[l]?.def.grouping === 'city')
   const fileBase = (side: Side, extra: string[] = [], years = String(side.year)) => {
     const slug = [pathName(L, side.path), ...extra].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
     return `budgetpedia-toronto-${years}${filterSlug(s.filter)}${side.path.length || extra.length ? '-' + slug : ''}`
@@ -580,7 +586,7 @@ export default function App() {
     `Programs: ${fname || 'all'}.`,
     s.mode === 'compare'
       ? `Selected by ${by(L)}: A, ${s.a.year}, ${selectionName(s.a)}; B, ${s.b.year}, ${selectionName(s.b)}.${flowOn ? '' : ` Broken down by ${by(s.rlens)}.`}`
-      : s.mode === 'trend' || gap || (slist && !slist.level) || flowOn ? `Selected by ${by(L)}: ${selectionName(s.a)}.${s.mode === 'trend' && s.byInputs && !staffOn && !gap && !flowOn && !isTypeLens(L) ? ' Broken down by statement line.' : ''}` : `Selected by ${by(L)}: ${selectionName(s.a)}. Broken down by ${by(right)}.`,
+      : s.mode === 'trend' || gap || (slist && !slist.level) || flowOn ? `Selected by ${by(L)}: ${selectionName(s.a)}.${s.mode === 'trend' && partsBy !== L ? ` Broken down by ${by(partsBy)}.` : ''}` : `Selected by ${by(L)}: ${selectionName(s.a)}. Broken down by ${by(right)}.`,
   ].join(' ')
   const tintLeft = s.mode === 'compare' ? ` tinted tint-${active}` : ''
 
@@ -598,24 +604,27 @@ export default function App() {
           {CHOICES.map(m => <option key={m} value={m}>{CHOICE_NAMES[m]}</option>)}
         </select>
       </label>
-      <Seg label="Dollars" value={s.real ? 'real' : 'nominal'} onChange={v => go({ ...s, real: v === 'real' })} off={offDollars || undefined}
-        options={[['nominal', 'Of each year'], ['real', `${c.base_year} dollars`]]} />
-      <label className="ctl check" title={offPer || undefined}>
-        <input type="checkbox" checked={s.per100k} disabled={!!offPer} onChange={e => go({ ...s, per100k: e.target.checked })} />
-        <span>Per 100,000 population</span>
-      </label>
-      <label className="ctl">
-        <span>Programs</span>
-        <select value={s.filter} onChange={e => actions.filter(e.target.value)}>
-          <option value="">All</option>
-          {c.lensFile.filters.map(f => (
-            <optgroup key={f.id} label={f.name}>
-              {f.values.map(v => <option key={v.value} value={`${f.id}:${v.value}`}>{v.label}</option>)}
-            </optgroup>
-          ))}
-        </select>
-      </label>
-      <Seg label="Show" off={offShow || undefined} value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
+      {/* How the figures are shown: a row of its own, on a pale band */}
+      <div className="refine">
+        <Seg label="Dollars" value={s.real ? 'real' : 'nominal'} onChange={v => go({ ...s, real: v === 'real' })} off={offDollars || undefined}
+          options={[['nominal', 'Of each year'], ['real', `${c.base_year} dollars`]]} />
+        <label className="ctl check" title={offPer || undefined}>
+          <input type="checkbox" checked={s.per100k} disabled={!!offPer} onChange={e => go({ ...s, per100k: e.target.checked })} />
+          <span>Per 100,000 population</span>
+        </label>
+        <label className="ctl">
+          <span>Programs</span>
+          <select value={s.filter} onChange={e => actions.filter(e.target.value)}>
+            <option value="">All</option>
+            {c.lensFile.filters.map(f => (
+              <optgroup key={f.id} label={f.name}>
+                {f.values.map(v => <option key={v.value} value={`${f.id}:${v.value}`}>{v.label}</option>)}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+        <Seg label="Show" off={offShow || undefined} value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
+      </div>
     </div>
   )
   const list = (
@@ -624,10 +633,7 @@ export default function App() {
       <div className="lhead">
         <Seg label="Select" value={baseOf(s.lens)} onChange={v => v !== baseOf(s.lens) && actions.lens(kept.current.left[v] ?? v)} options={LENSES.map(l => [l.id, l.label])} />
         <Grouping lens={s.lens} onChange={actions.lens} />
-        {s.mode === 'trend' && LENS_INFO[s.lens]?.restated && (
-          <Seg label="Years" value={s.restate ? 'restated' : 'published'} onChange={v => actions.restate(v === 'restated')}
-            options={[['published', 'As published'], ['restated', `In the ${LENS_INFO[s.lens].def.restated!.year} structure`]]} />
-        )}
+        {s.mode === 'trend' && <YearsSeg lens={s.lens} restate={s.restate} onRestate={actions.restate} />}
         {s.mode === 'compare' && <p className="for">Selecting for panel <strong>{active.toUpperCase()}</strong>. Click a panel to select for it.</p>}
       </div>
       {leftData
@@ -649,24 +655,18 @@ export default function App() {
       {s.mode === 'trend' && (
         <Trend c={c} year={s.a.year} lens={L} path={s.a.path} measure={plain} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
           flow={flowOn ? flow : null} flowGap={flowGap} percent={s.percent} onPercent={actions.percent}
-          ticked={s.ticked} onTick={actions.tick} staff={s.staff ? s.staffLine : null} staffGap={gap ? staffWhy : ''} onStaff={actions.staffLine} byInputs={s.byInputs} onByInputs={actions.byInputs} onOpen={path => actions.pick('a', path)}
+          ticked={s.ticked} onTick={actions.tick} staff={s.staff ? s.staffLine : null} staffGap={gap ? staffWhy : ''} onStaff={actions.staffLine} by={T} onBy={actions.by} keptBy={v => (v === baseOf(s.lens) ? s.lens : kept.current.by[v] ?? v)}
+          restate={s.restate} onRestate={actions.restate} onOpen={path => actions.pick('a', path)}
           groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
           onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
       )}
       {s.mode !== 'trend' && (
         <>
-          <div className="rhead">
-            <Seg label="Break down" value={baseOf(right)} onChange={v => v !== baseOf(right) && actions.rlens(kept.current.right[v] ?? v)}
-              options={LENSES.map(l => [l.id, l.label])}
-              disabled={offLenses} reasons={offReasons} off={offBreak || (deepest ? STAFF_DEEPEST : undefined)} />
-            <Grouping lens={right} onChange={actions.rlens} off={offBreak || (deepest ? STAFF_DEEPEST : undefined)} />
-            {offBreak && <span className="soft small">{offBreak}.</span>}
-            {!offBreak && offLenses.map(id => <span key={id} className="soft small">{LENS_INFO[id].label}: {offReasons[id]}</span>)}
-            <div className="under">
-              {flowPanels && figs.some(x => x.all) && <BarsSeg percent={s.percent} onChange={actions.percent} />}
-              {single && listed && s.chart && <Seg label="Staffing" value={s.staffBars} onChange={actions.staffBars} options={STAFF_CHARTED.map((m): [StaffMeasure, string] => [m, STAFF_NAMES[m]])} />}
-            </div>
-          </div>
+          <BreakDown lens={right} onLens={actions.rlens} kept={v => kept.current.right[v] ?? v} reasons={offReasons}
+            off={offBreak || (deepest ? STAFF_DEEPEST : undefined)} unsaid={!offBreak}>
+            {flowPanels && figs.some(x => x.all) && <BarsSeg percent={s.percent} onChange={actions.percent} />}
+            {single && listed && s.chart && <Seg label="Staffing" value={s.staffBars} onChange={actions.staffBars} options={STAFF_CHARTED.map((m): [StaffMeasure, string] => [m, STAFF_NAMES[m]])} />}
+          </BreakDown>
           {!ready && <p className="loading">Loading…</p>}
           {ready && s.mode === 'single' && !s.staff && panelFor(figs[0])}
           {ready && gap && <StaffGap head={headOf(figs[0])} why={staffWhy} />}
@@ -779,18 +779,4 @@ function TableGlyph() {
 }
 function ChartGlyph() {
   return <svg {...glyph}><path d="M1.5 12.5h11" /><rect x="2.5" y="7" width="2" height="5.5" /><rect x="6" y="3" width="2" height="9.5" /><rect x="9.5" y="5.5" width="2" height="7" /></svg>
-}
-
-/** The choice of grouping, beside a lens that has two or more (mappings/lens-groupings.csv), or nothing. */
-function Grouping({ lens, onChange, off }: { lens: Lens; onChange: (lens: Lens) => void; off?: string }) {
-  const options = groupingsOf(lens)
-  if (!options.length) return null
-  return (
-    <label className="ctl">
-      <span>Grouping</span>
-      <select value={lens} disabled={!!off} title={off} onChange={e => onChange(e.target.value)}>
-        {options.map(g => <option key={g.id} value={g.id}>{g.label}</option>)}
-      </select>
-    </label>
-  )
 }

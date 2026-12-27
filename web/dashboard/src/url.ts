@@ -28,7 +28,7 @@ export interface State {
   lens: Lens            // the left side's lens, with its grouping: "functions.city" (model.ts, Lens)
   rlens: Lens           // the right side's lens, shared by both panels
   filter: string        // "funding:rate-supported", or '' for all rows
-  restate: boolean      // trends: the left lens's lookup in its last year's structure, not as each year published it
+  restate: boolean      // trends: a lens's lookup in its last year's structure, not as each year published it, on either side
   mode: Mode
   measure: Choice       // a measure of rows, or one of the two that count all the money: "from" and "to" (cbrief-055)
   percent: boolean      // those two: each bar as percents of its own total, not in dollars
@@ -39,7 +39,7 @@ export interface State {
   staff: boolean        // the staffing figures in place of the amounts, where the selection has them (cbrief-045)
   staffLine: StaffChoice   // trends: the staffing measure charted, or all three
   staffBars: StaffMeasure  // One panel's chart: the staffing measure drawn (cbrief-061)
-  byInputs: boolean     // trends: one line for each of our statement's lines, not for each of the selection's parts
+  by: Lens | null       // trends: the lens that gives the lines, or null for the one the selection was made by (cbrief-065)
   active: 'a' | 'b'     // which panel the outliner selects for, when comparing
   a: Side
   b: Side
@@ -53,7 +53,7 @@ export const LENS_FILTERS: { id: string; values: string[] }[] = []
 export function defaultState(): State {
   return {
     lens: 'structure', rlens: otherLens('structure'), filter: '', restate: false, mode: 'single', measure: 'expenses', percent: false,
-    real: false, per100k: false, chart: false, ticked: null, staff: false, staffLine: 'positions', staffBars: 'positions', byInputs: false, active: 'a',
+    real: false, per100k: false, chart: false, ticked: null, staff: false, staffLine: 'positions', staffBars: 'positions', by: null, active: 'a',
     a: { year: BASE_YEAR, path: [], drill: [] },
     b: { year: BASE_YEAR - 1, path: [], drill: [] },
   }
@@ -76,6 +76,10 @@ const decDrill = (s: string | null): Step[] => {
   return at < 0 ? all : all.slice(0, at)
 }
 
+/** The restated structure that a state's lenses offer: the left one's, or in a trend, the one that gives its lines. */
+const restatable = (s: Pick<State, 'lens' | 'by' | 'mode'>) =>
+  [s.lens, ...(s.mode === 'trend' && s.by ? [s.by] : [])].map(l => LENS_INFO[l]).find(i => i?.restated)?.def.restated
+
 export function toQuery(s: State): string {
   const q = new URLSearchParams()
   const d = defaultState()
@@ -88,7 +92,8 @@ export function toQuery(s: State): string {
     if (groupingOf(s.rlens)) q.set('right_grouping', groupingOf(s.rlens))
   }
   if (s.filter) q.set('filter', s.filter)
-  if (s.restate && LENS_INFO[s.lens]?.restated) q.set('structure', String(LENS_INFO[s.lens].def.restated!.year))
+  const R = restatable(s)
+  if (s.restate && R) q.set('structure', String(R.year))
   if (s.mode !== d.mode) q.set('mode', s.mode)
   if (s.staff) q.set('figures', 'staffing')
   if (s.measure !== d.measure) q.set('measure', s.measure)
@@ -102,7 +107,11 @@ export function toQuery(s: State): string {
   if (s.mode === 'trend' && s.ticked) q.set('lines', encPath(s.ticked))
   if (s.mode === 'trend' && s.staff && s.staffLine !== d.staffLine) q.set('staff', s.staffLine)
   if (s.mode === 'single' && s.staff && s.chart && s.staffBars !== d.staffBars) q.set('staff', s.staffBars)
-  if (s.mode === 'trend' && s.byInputs) q.set('by', 'inputs')
+  // Not "right", which older trend links carry, and which has never meant anything there
+  if (s.mode === 'trend' && s.by && s.by !== s.lens) {
+    q.set('by', baseOf(s.by))
+    if (groupingOf(s.by)) q.set('by_grouping', groupingOf(s.by))
+  }
   if (s.mode === 'compare') {
     if (s.active === 'b') q.set('selecting', 'b')
     q.set('year2', String(s.b.year))
@@ -139,9 +148,12 @@ export function linkProblems(search: string): string[] {
     const g = LENSES.find(l => l.id === base)?.groupings
     return grouping !== null && !!g && !g.some(x => LENS_INFO[x.id].def.grouping === grouping)
   }
-  // A trend has no breakdown on the right
-  if (unknown(left, q.get('grouping')) || (!trend && q.has('right') && unknown(pick(q.get('right'), ids, otherLens(left)), q.get('right_grouping')))) {
+  // A trend's breakdown is "by", and "right" is passed over
+  if (unknown(left, q.get('grouping')) || (trend && ids.includes(q.get('by') ?? '') && unknown(q.get('by')!, q.get('by_grouping'))) || (!trend && q.has('right') && unknown(pick(q.get('right'), ids, otherLens(left)), q.get('right_grouping')))) {
     out.push("This link asks for a grouping that the dashboard doesn't have, so it shows the usual one.")
+  }
+  if (trend && q.has('by') && !ids.includes(q.get('by')!)) {
+    out.push("This link asks for a breakdown that the dashboard doesn't have, so it shows the usual one.")
   }
   const single = !trend && q.get('mode') !== 'compare' && q.get('show') === 'chart'
   if ((trend || single) && q.get('figures') === 'staffing' && q.has('staff') && !((trend ? STAFF_CHOICES : STAFF_BARS) as readonly string[]).includes(q.get('staff')!)) {
@@ -175,11 +187,13 @@ export function fromQuery(search: string, years: number[]): State {
   const fi = filter.indexOf(':')
   const knownFilter = fi > 0 && LENS_FILTERS.some(f => f.id === filter.slice(0, fi) && f.values.includes(filter.slice(fi + 1)))
   const mode = pick(q.get('mode'), ['single', 'compare', 'trend'] as const, d.mode)
+  const asked = mode === 'trend' && ids.includes(q.get('by') ?? '') ? withGrouping(q.get('by')!, q.get('by_grouping')) : null
+  const by = asked === lens ? null : asked
   const s: State = {
     lens,
     rlens: q.has('right') ? withGrouping(pick(q.get('right'), ids, otherLens(lens)), q.get('right_grouping')) : otherLens(lens),
     filter: knownFilter ? filter : '',
-    restate: !!LENS_INFO[lens]?.restated && q.get('structure') === String(LENS_INFO[lens].def.restated!.year),
+    restate: q.has('structure') && q.get('structure') === String(restatable({ lens, by, mode })?.year),
     mode,
     measure: pick(q.get('measure'), CHOICES, d.measure),
     percent: q.get('bars') === 'percent',
@@ -191,7 +205,7 @@ export function fromQuery(search: string, years: number[]): State {
     staff: q.get('figures') === 'staffing',
     staffLine: mode === 'trend' ? pick(q.get('staff'), STAFF_CHOICES, d.staffLine) : d.staffLine,
     staffBars: mode === 'single' ? pick(q.get('staff'), STAFF_BARS, d.staffBars) : d.staffBars,
-    byInputs: mode === 'trend' && q.get('by') === 'inputs',
+    by,
     active: q.get('selecting') === 'b' ? 'b' : 'a',
     a: { year: year(q.get('year'), d.a.year), path: decPath(q.get('select')), drill: decDrill(q.get('drill')) },
     b: { year: year(q.get('year2'), d.b.year), path: decPath(q.get('select2')), drill: decDrill(q.get('drill2')) },
@@ -202,7 +216,7 @@ export function fromQuery(search: string, years: number[]): State {
   }
   if (s.mode !== 'compare') s.b = { ...s.b, path: s.a.path, drill: [] }
   if (renames.length) {
-    const levels = LEVELS[s.restate ? LENS_INFO[s.lens].restated! : s.lens] ?? []
+    const levels = LEVELS[(s.restate && LENS_INFO[s.lens]?.restated) || s.lens] ?? []
     for (const side of [s.a, s.b]) {
       side.path = side.path.map((v, i) => renamed(levels[i] ?? '', v))
       side.drill = side.drill.map(x => ({ ...x, value: renamed(x.col, x.value) }))

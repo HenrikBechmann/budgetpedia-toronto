@@ -76,6 +76,9 @@ export const movesOf = (c: Common, units: Set<string>, when: (m: Move) => boolea
 const told = (m: Move, notes: TrendNote[]) =>
   notes.some(n => n.kind === 'break' && Math.min(...n.years) === m.year - 1 && Math.max(...n.years) === m.year && n.codes?.includes(m.service))
 
+/** The notes on years shown that take the place of a move's own note: a citation and a download carry them instead (cbrief-065). */
+export const tellers = (moves: Move[], shown: TrendNote[]): TrendNote[] => shown.filter(n => moves.some(m => told(m, [n])))
+
 export const MOVE_ID = 'move-'
 /** The moves as notes on years, without the ones that another note shown already describes. */
 export const moveNotes = (c: Common, moves: Move[], view: MoveView, shown: TrendNote[] = []): TrendNote[] =>

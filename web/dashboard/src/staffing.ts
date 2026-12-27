@@ -39,6 +39,10 @@ export const STAFF_NO_MEASURE = 'The City counts staff by program, and no progra
 export const STAFF_DEEPEST = 'The City counts staff by program, so this is as far as staffing goes.'
 /** Why the list can't be broken down By inputs. */
 export const STAFF_BY_INPUTS = "The City counts staff by program, not by kind of cost, so staffing can't be broken down By inputs"
+/** Why a staffing trend's other lenses are greyed out (cbrief-065). */
+export const STAFF_OWN_LENS = 'In Trend, staffing is broken down only by the lens that the selection was made with.'
+/** Why Break down has no effect where there are no staffing figures. */
+export const STAFF_NO_PARTS = 'There are no staffing figures here to break down'
 /** Why a City grouping can't list the programs of its lowest groups. */
 export const STAFF_NO_LIST = 'These groupings have only services below this, and the City counts staff by program. Break it down By program to see the programs.'
 
@@ -535,8 +539,12 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
   const keyed = [...groups].map(([k, sets]) => ({
     k, sets, line: { name: level && isProgram(level) ? programName(c, k) : k, figs: ds.map((d, i) => staffForRows(c, d, groupRows.get(k)![i])), open: open.get(k) } as StaffLine,
   }))
-  // In the City groupings, a group with no figure in any year has nothing to open (cbrief-063, part 3)
-  if (key === 'service_code') keyed.forEach(({ line }) => { if (line.figs.every(f => f.n === null && f.tags === null)) line.open = undefined })
+  // In the City groupings, a group with no figure in any year, for itself or inside it, has nothing to open (cbrief-063,
+  // part 3; cbrief-065, part 5)
+  const blank = (l: StaffLine) => l.figs.every(f => f.n === null && f.tags === null)
+  if (key === 'service_code') keyed.forEach(({ line }) => {
+    if (line.open && blank(line) && staffTrend(c, ds, year, lens, line.open, measure).parts.every(p => blank(p) && !p.open)) line.open = undefined
+  })
   // Two programs of the same name would share a line's name: add the code
   const seen = new Map<string, number>()
   keyed.forEach(p => seen.set(p.line.name, (seen.get(p.line.name) ?? 0) + 1))

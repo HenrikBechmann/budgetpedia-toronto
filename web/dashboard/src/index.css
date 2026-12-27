@@ -45,6 +45,10 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 /* The bar's title, on a line of its own, as Select and Break down are above their buttons (Henrik, 2026-12-26). On a phone the panel has its own */
 .controls > .ctitle { flex: 0 0 100%; color: var(--ink); font-weight: 600; line-height: 1.2; margin-bottom: -.1rem; }
 .ctl { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+/* The second row says how the figures of the first are shown: a pale band, as wide as the bar (Henrik, 2026-12-27). It is darker
+   than a button that is turned off, and lighter than one that is on and turned off */
+.controls > .refine { flex: 0 0 calc(100% + 2.5rem); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center;
+  margin: .1rem -1.25rem -.6rem; padding: .5rem 1.25rem; background: #edeff1; }
 /* Every control group's prompt is semibold, in ink; a checkbox's label stays plain (cbrief-039) */
 .ctl > span { color: var(--ink); font-weight: 600; }
 .ctl.check > span { font-weight: 400; }
@@ -63,6 +67,8 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 /* A choice that has no effect now still shows which option is on */
 .seg button.on:disabled { color: #6f7c87; background: #e3e9ee; }
 .seg:not(:has(button:enabled)) > span { color: #aab4bd; }
+/* The same grey, a little darker, so that it reads as well on the band as it does on white */
+.controls > .refine :is(.ctl:not(.seg):has(:disabled), .seg:not(:has(button:enabled))) > span { color: #9aa5af; }
 
 .work { flex: 1; display: grid; min-height: 0; }
 .left { border-right: 1px solid var(--line); overflow: auto; max-height: calc(var(--screen-h) - var(--stick-h, 0px)); position: sticky; top: var(--stick-h, 0px); }
@@ -530,6 +536,7 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   html.phone .dhead button { min-width: 40px; }
   .phset .dhead { position: sticky; top: 0; z-index: 1; background: #fff; }
   .phset .controls { flex-direction: column; align-items: stretch; gap: .9rem; padding: .9rem 1rem; }
+  .phset .controls > .refine { flex: none; flex-direction: column; align-items: stretch; gap: .9rem; margin: 0 -1rem -.9rem; padding: .9rem 1rem; }
   .phset .ctl { flex-wrap: wrap; row-gap: .3rem; font-size: .95rem; }
   .phset .ctl:not(.check) > span { flex: 0 0 100%; }
   .phset .hbtns { margin: 0; padding: .9rem 1rem; flex-wrap: wrap; }

@@ -19,6 +19,9 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 - In a trend by service or activity, the page now says that a dash means the service or activity isn't in the selection's budget that year, and, where it could have moved, that another program may have had it. Before, it said that it wasn't in that year's budget at all.
 - The names of downloaded trend files now say which *Break down* choice was used, when it isn't the one that the selection was made with.
 - The second row of settings is on a pale grey band.
+- Dashboard 1.7.1: under the Budgetpedia groupings of *By functions*, which hold whole programs, the page suggests another way to see a program's services only where that way leads to them. Before, it often suggested one that didn't, such as for City Council.
+- In Trend, with the whole City selected by *By inputs* and the measure on where all the money comes from or goes, choosing another *Break down* lens no longer leaves you stuck: *By inputs* stays available as the way back.
+- About now says when a name in a trend can be clicked. No figure changed.
 
 **Data files**
 

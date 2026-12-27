@@ -7,7 +7,7 @@
 //   node ai-scripts/check_trend.mjs --part 1/5    a fifth of the selections: about half a minute each. Run them side by side, or one
 //                                                 after another when the machine is shared. Checks 4 and 5 run in part 1
 //   node ai-scripts/check_trend.mjs --list        also lists each difference found
-//   node ai-scripts/check_trend.mjs --old DIR     check 1 too: DIR holds a copy of web/dashboard/src from before cbrief-065
+//   node ai-scripts/check_trend.mjs --old DIR     check 1 too: DIR holds a copy of web/dashboard/src from before a change
 //
 // Needs Node 24 or later (it runs the TypeScript files as they are). Exits 1 if a check fails.
 //   1  a trend by its own lens, or by inputs, has the same lines, amounts, names and total as the old code gives
@@ -20,7 +20,9 @@
 //   6  the notes: the codes that a trend asks notes for all belong to its selection's own rows, and include the selection's
 //   7  the lenses greyed out split nothing in any year, by any grouping, and never include the one that is on
 //   8  at a program under the Budgetpedia groupings, By program and the City service groupings are suggested where they show
-//      the selection's services, and only there, in Trend and in One panel (cbrief-068)
+//      the selection's services, and only there, in Trend and in One panel (cbrief-068). In Trend, names open only with
+//      the selecting lens, so another lens has to show the services themselves, not the City's sections or categories.
+//      With --old, "(NEW)" marks a sentence that the old code didn't give there
 
 import { register } from 'node:module'
 import { readFileSync } from 'node:fs'
@@ -173,7 +175,7 @@ ds.forEach((d, yi) => {
         ['One panel', model.breakdown(d, lens, p, eff, 'functions', []).reason, l => model.breakdown(d, lens, p, eff, l, []).level]]) {
         const asks = /^Services aren't shown/.test(why ?? ''), alone = PROGRAMS && /^Everything here is in one program,/.test(why ?? '')
         if (!asks && !alone) continue
-        const shows = l => /^(service|city_section|city_category)/.test(at(l) ?? ''), x = [shows('structure'), shows('functions.city')]
+        const shows = l => (view === 'Trend' && l !== lens ? /^service/ : /^(service|city_section|city_category)/).test(at(l) ?? ''), x = [shows('structure'), shows('functions.city')]
         if (/By program/.test(why) !== x[0] || /City service groupings/.test(why) !== x[1]) bad[8].push(`${view}, ${where}: "${why}", by program at ${at('structure')}, City groupings at ${at('functions.city')}`)
         const was = old && (view === 'Trend' ? old.trendBy(c, ds, d.year, lens, p, m, 'functions').none : old.breakdown(d, lens, p, eff, 'functions', []).reason)
         count(says, `${view}: ${why}${old && was !== why ? ' (NEW)' : ''}  [By program: ${at('structure')}; City: ${at('functions.city')}]`, where)

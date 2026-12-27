@@ -74,7 +74,7 @@ Run 2026-12-27, on Claude Opus, in the planner session. All three parts are done
 
 **1. The way back.** The dead end was repeated in a browser first, on 1.7.0: with both money measures and each of the three other lenses, all four lenses were greyed out, and so was the way back. In 1.7.1, *By inputs* stays live in that state, and one click returns. Reload, Back and Forward give the same page in every state (12 cases). Of 48 addresses with a money measure, old against new, only the 6 intended ones differ.
 
-**2. Suggestions.** `breakdown` and `noLines` now share one function, `noServices`. It makes a suggestion only where that lens shows the selection's services.
+**2. Suggestions.** `breakdown` and `noLines` now share one function, `noServices`. It makes a suggestion only where that lens leads to the selection's services. In Trend, names open only with the lens you selected by, so another lens has to show the services themselves (corrected after the review: finding 1).
 
 This is stricter than the brief's test ("splits the selection"), because the sentence says "To see them", and "them" is services. For many programs with one service, such as City Council, both lenses "split" the program, but only into commitment items. So the old sentence was misleading far more often than the review's 7 trends. Only the approved sentences are used.
 
@@ -82,19 +82,33 @@ Every program, year and measure (expenses, revenues, net cost, transfers), where
 
 | What shows the services | One panel | Trend, expenses only |
 |---|---|---|
-| Both | 1,034 | 308 |
-| By program only | 0 | 0 |
-| The City service groupings only | 0 | 6 |
-| Neither: "Everything here is in one program…" | 672 | 146 |
+| Both | 1,034 | 172 |
+| By program only | 0 | 136 |
+| The City service groupings only | 0 | 0 |
+| Neither: "Everything here is in one program…" | 672 | 152 |
 
 - Of the 672, By program goes straight to commitment items in 522, to nothing in 117, and to activities in 33. So the brief's worry about activities is settled: "To see them" is no longer said there.
-- "By program only" never occurs in this data. The sentence is there in case it does.
+- In the 136, the City service groupings stop at their sections or categories, whose names don't open there. "The City service groupings only" doesn't occur in this data. The sentence is there in case it does.
 - The review didn't name its 7 trends. The program trends that the City service groupings don't split at all are CreateTO (revenues), Non-Program Taxation Tax Levy (revenues and net cost) and Development Review (transfers): 26, counting each starting year. All 26 changed, and no suggestion that's still made fails.
 
-**3. About.** The sentence is in, and was checked in 112 states: each selecting lens, each Break down lens, five measures and staffing, and the two money measures. Names open only with the lens you selected by, and the hint above the table shows in exactly the states where a name opens. Two limits, neither new: with the two money measures no name opens under any lens, and neither do names in staffing by inputs. The page shows no hint there.
+**3. About.** The sentence is in, and was checked in 112 states: each selecting lens, each Break down lens, five measures and staffing, and the two money measures. Names open only with the lens you selected by, and the hint above the table shows in exactly the states where a name opens. Some limits, none of them new: no name opens with the two money measures, in staffing by inputs, or where Break down uses the other grouping of By functions. A name with no money in the year shown doesn't open either, nor do a few others (finding 2).
 
 **Checks:** `check_trend.mjs` old against new, with a new check 8 that tests the suggestions; `check_all_money.mjs`, `check_staffing.mjs`, `check_support.mjs`; type check; lint (no new warnings). All pass. Looked at wide and at phone width, with no console errors.
 
 **For the skill:** nothing. This is about the dashboard only.
 
 ## Review
+
+2026-12-27, by a fresh Claude session (Opus). **It passes, with four findings,** none of them high.
+
+- The way back worked in all 12 cases, wide and at phone width, by click, tap and keyboard.
+- Its own old-against-new comparison found no unexpected difference: 98,812 comparisons in One panel, 1,416 trends, and about 120 addresses in a browser.
+- Its own counts matched the Report's, as the Report stood then.
+- It ran 2 of 10 parts of `check_trend.mjs`. The planner ran all of it, before and after the fix.
+
+| Finding | What was done |
+|---|---|
+| 1. Medium to low: in Trend, the City service groupings were suggested where they stop at sections or categories, whose names don't open there. So the services couldn't be reached (142 of 314 expense trends) | Fixed in `noServices`. Check 8 had the same fault, and now tests Trend by the stricter rule. The planner reran every part of the check and looked at five pages, wide and at phone width. The reviewer didn't see the fix |
+| 2. Low: About says that names open "down to the lowest level", and some don't | New wording goes to Henrik |
+| 3. Low: beside the live *By inputs* button, the page still says "there is nothing else to break it down by" | Left. The brief allows no new wording there |
+| 4. Low: the header of `check_trend.mjs` was out of date | Fixed |

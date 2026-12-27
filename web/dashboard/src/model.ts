@@ -242,19 +242,20 @@ export const isProgram = (col: Col) => col === 'program' || col.startsWith('prog
 /** Whether a level is the program's or one above it, such as an agency or a group, in any lens. */
 const atOrAboveProgram = (col: Col) => Object.values(LEVELS).some(ls => { const i = ls.indexOf(col); return i >= 0 && i <= ls.findIndex(isProgram) })
 
-/** What a lens's levels split, down to services: not the activities or labels below them. */
-const showsServices = (lens: Lens, level: Col | null) => {
-  const levels = LEVELS[lens]
-  return level !== null && levels.indexOf(level) <= levels.findIndex(l => /^service/.test(l))
+/** Whether a lens that splits a selection at this level leads to its services: they are the level, or below names that open. */
+const showsServices = (lens: Lens, level: Col | null, opens: boolean) => {
+  if (level === null) return false
+  const levels = LEVELS[lens], at = levels.indexOf(level), service = levels.findIndex(l => /^service/.test(l))
+  return at === service || (opens && at < service)
 }
 
 /**
  * Why nothing splits at a program under the Budgetpedia groupings of By functions, which hold whole programs. It suggests
- * By program and the City service groupings only where they show the selection's services (cbrief-068). levelBy: the level
- * that a lens splits the selection at.
+ * By program and the City service groupings only where they lead to the selection's services (cbrief-068). levelBy: the
+ * level that a lens splits the selection at. opens: whether its names open, which in Trend only the selecting lens's do.
  */
-function noServices(by: Lens, levelBy: (lens: Lens) => Col | null): string {
-  const shows = (id: Lens) => showsServices(id, levelBy(id))
+function noServices(by: Lens, levelBy: (lens: Lens) => Col | null, opens: (lens: Lens) => boolean): string {
+  const shows = (id: Lens) => showsServices(id, levelBy(id), opens(id))
   const program = shows('structure'), city = groupingsOf(by).some(g => LENS_INFO[g.id].def.key_level === 'service' && shows(g.id))
   if (!program && !city) return oneOnly('program')
   return `Services aren't shown in these groupings. To see them, ${[program && 'break it down By program', city && 'choose the City service groupings'].filter(Boolean).join(', or ')}.`
@@ -303,7 +304,7 @@ export function breakdown(d: YearData, leftLens: Lens, path: string[], m: RowMea
   const cols = [...path.map((_, i) => LEVELS[leftLens][i]), ...drill.map(s => s.col)], at = cols[cols.length - 1]
   if (LENS_INFO[rightLens]?.def.grouping && LENS_INFO[rightLens].def.key_level === 'program' && at && atOrAboveProgram(at) &&
     !cols.some(c => /^(service|activity)/.test(c)) && distinct(d, rows, 'program_code') === 1) {
-    return { level: null, groups: [], total, rows, reason: noServices(rightLens, by => breakdown(d, leftLens, path, m, by, drill).level) }
+    return { level: null, groups: [], total, rows, reason: noServices(rightLens, by => breakdown(d, leftLens, path, m, by, drill).level, () => true) }
   }
   const reason = start >= levels.length
     ? LOWEST
@@ -982,7 +983,7 @@ function noLines(lens: Lens, path: string[], by: Lens, { sel, programs }: Pick<C
   const def = LENS_INFO[by]?.def, levels = LEVELS[by], cols = path.map((_, i) => LEVELS[lens][i]), at = cols[cols.length - 1]
   // At a program, or a level above it that holds only one, under groupings that hold whole programs (cbrief-058)
   if (def?.grouping && def.key_level === 'program' && programs === 1 &&
-    (by === lens || (at && atOrAboveProgram(at) && !cols.some(c => /^(service|activity)/.test(c))))) return noServices(by, levelBy)
+    (by === lens || (at && atOrAboveProgram(at) && !cols.some(c => /^(service|activity)/.test(c))))) return noServices(by, levelBy, id => id === lens)
   if (by === lens && path.length >= levels.length) return LOWEST
   const first = levels[by === lens ? path.length : 0]
   return oneOnly(first)

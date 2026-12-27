@@ -9,15 +9,17 @@ interface SegProps<T extends string> {
   reasons?: Partial<Record<T, string>>
   /** Why the whole choice has no effect now: every button is greyed out, with this reason. */
   off?: string
+  /** With off: the one button that still works. */
+  except?: T
 }
 
-export function Seg<T extends string>({ label, value, options, onChange, disabled = [], reasons = {}, off }: SegProps<T>) {
+export function Seg<T extends string>({ label, value, options, onChange, disabled = [], reasons = {}, off, except }: SegProps<T>) {
   return (
     <div className="ctl seg" role="radiogroup" aria-label={label}>
       <span>{label}</span>
       <div>
         {options.map(([v, text]) => {
-          const reason = off ?? (disabled.includes(v) ? reasons[v] ?? '' : undefined)
+          const reason = (v === except ? undefined : off) ?? (disabled.includes(v) ? reasons[v] ?? '' : undefined)
           return (
             <button key={v} role="radio" aria-checked={v === value} className={v === value ? 'on' : ''}
               disabled={reason !== undefined} title={reason || undefined}

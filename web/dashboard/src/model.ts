@@ -242,8 +242,26 @@ export const isProgram = (col: Col) => col === 'program' || col.startsWith('prog
 /** Whether a level is the program's or one above it, such as an agency or a group, in any lens. */
 const atOrAboveProgram = (col: Col) => Object.values(LEVELS).some(ls => { const i = ls.indexOf(col); return i >= 0 && i <= ls.findIndex(isProgram) })
 
-/** At a program under the Budgetpedia groupings of By functions, which hold whole programs. */
-export const NO_SERVICES = "Services aren't shown in these groupings. To see them, break it down By program, or choose the City service groupings."
+/** What a lens's levels split, down to services: not the activities or labels below them. */
+const showsServices = (lens: Lens, level: Col | null) => {
+  const levels = LEVELS[lens]
+  return level !== null && levels.indexOf(level) <= levels.findIndex(l => /^service/.test(l))
+}
+
+/**
+ * Why nothing splits at a program under the Budgetpedia groupings of By functions, which hold whole programs. It suggests
+ * By program and the City service groupings only where they show the selection's services (cbrief-068). levelBy: the level
+ * that a lens splits the selection at.
+ */
+function noServices(by: Lens, levelBy: (lens: Lens) => Col | null): string {
+  const shows = (id: Lens) => showsServices(id, levelBy(id))
+  const program = shows('structure'), city = groupingsOf(by).some(g => LENS_INFO[g.id].def.key_level === 'service' && shows(g.id))
+  if (!program && !city) return oneOnly('program')
+  return `Services aren't shown in these groupings. To see them, ${[program && 'break it down By program', city && 'choose the City service groupings'].filter(Boolean).join(', or ')}.`
+}
+
+/** Everything in a selection has the same value at a level, so a lens has nothing to split. */
+const oneOnly = (level: Col) => `Everything here is in one ${LEVEL_NAMES[level] ?? level}, so this lens has nothing to split.`
 
 const NOTHING_HERE = 'Nothing in this selection for this measure.'
 const LOWEST = 'This is already the lowest level of this lens.'
@@ -285,11 +303,11 @@ export function breakdown(d: YearData, leftLens: Lens, path: string[], m: RowMea
   const cols = [...path.map((_, i) => LEVELS[leftLens][i]), ...drill.map(s => s.col)], at = cols[cols.length - 1]
   if (LENS_INFO[rightLens]?.def.grouping && LENS_INFO[rightLens].def.key_level === 'program' && at && atOrAboveProgram(at) &&
     !cols.some(c => /^(service|activity)/.test(c)) && distinct(d, rows, 'program_code') === 1) {
-    return { level: null, groups: [], total, rows, reason: NO_SERVICES }
+    return { level: null, groups: [], total, rows, reason: noServices(rightLens, by => breakdown(d, leftLens, path, m, by, drill).level) }
   }
   const reason = start >= levels.length
     ? LOWEST
-    : `Everything here is in one ${LEVEL_NAMES[last] ?? last}, so this lens has nothing to split.`
+    : oneOnly(last)
   return { level: null, groups: [], total, rows, reason }
 }
 
@@ -955,19 +973,19 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
   const charted = !!level && (!!cc || levels.indexOf(level) < lookups)
   const reason = level && !charted ? UNMATCHED : undefined
   const rows = selected(ds, sel)
-  return { level, charted, total, parts, named, followed, holders, codes: [...codes], reason, none: level ? undefined : noLines(lens, path, by, rows), ...rows }
+  return { level, charted, total, parts, named, followed, holders, codes: [...codes], reason, none: level ? undefined : noLines(lens, path, by, rows, l => trendBy(c, ds, year, lens, path, measure, l).level), ...rows }
 }
 
 /** Why a lens gives a trend no lines, in One panel's words (breakdown). */
-function noLines(lens: Lens, path: string[], by: Lens, { sel, programs }: Pick<CodeLines, 'sel' | 'programs'>): string {
+function noLines(lens: Lens, path: string[], by: Lens, { sel, programs }: Pick<CodeLines, 'sel' | 'programs'>, levelBy: (lens: Lens) => Col | null): string {
   if (sel.every(s => !s.idx.length)) return NOTHING_HERE
   const def = LENS_INFO[by]?.def, levels = LEVELS[by], cols = path.map((_, i) => LEVELS[lens][i]), at = cols[cols.length - 1]
   // At a program, or a level above it that holds only one, under groupings that hold whole programs (cbrief-058)
   if (def?.grouping && def.key_level === 'program' && programs === 1 &&
-    (by === lens || (at && atOrAboveProgram(at) && !cols.some(c => /^(service|activity)/.test(c))))) return NO_SERVICES
+    (by === lens || (at && atOrAboveProgram(at) && !cols.some(c => /^(service|activity)/.test(c))))) return noServices(by, levelBy)
   if (by === lens && path.length >= levels.length) return LOWEST
   const first = levels[by === lens ? path.length : 0]
-  return `Everything here is in one ${LEVEL_NAMES[first] ?? first}, so this lens has nothing to split.`
+  return oneOnly(first)
 }
 
 /** A trend's lines by any lens: our statement's lines for By inputs, unless the selection was made by it (inputsTrend), or codeTrend. */

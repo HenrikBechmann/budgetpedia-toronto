@@ -579,8 +579,10 @@ function AmountsTrend({ c, year, lens, path, measure, filter, rootName, scale, c
  */
 function FlowTrend({ c, year, lens, path, filter, rootName, scale, groupings, fileName, onCite, flow, flowGap, percent, onPercent, by, onBy, keptBy }: Props & { flow: Flow }) {
   const ds = useYears(c, filter, !flowGap)
+  // Selected by inputs, the whole City's own trend sets the measure aside, and any other lens brings this one back. By inputs
+  // then stays on offer, as the way back: the page can't leave the reader with nothing to choose (cbrief-068)
   const split = (
-    <BreakDown lens={publishedLens(by)} onLens={onBy} kept={keptBy} reasons={{}} off={PARTS_OF_ITS_OWN}>
+    <BreakDown lens={publishedLens(by)} onLens={onBy} kept={keptBy} reasons={{}} off={PARTS_OF_ITS_OWN} except={isTypeLens(lens) ? baseOf(lens) : undefined}>
       <BarsSeg percent={percent} onChange={onPercent} />
     </BreakDown>
   )

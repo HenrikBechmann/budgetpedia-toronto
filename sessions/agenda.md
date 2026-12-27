@@ -30,13 +30,13 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 1. **The rest of the budget backlog is done** (2026-12-27), in three briefs. cbrief-065's findings 3, 4 and 6 are in [cbrief-068](cbrief-068-trend-leftovers.md), queued: [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) (Trend's lenses and its missing chart, from Henrik's look at Parks and Recreation), [cbrief-066](cbrief-066-net-budgets-table.md) (net budgets from the budget books) and [cbrief-067](cbrief-067-small-follow-ups.md) (small follow-ups). The dash sentence and the two small dashboard items above are in cbrief-065. Small multiples are dropped (Henrik, 2026-12-27): the trend charts the five largest rows, and readers can tick others.
 
-2. **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
+2. **"What if" is dropped** (Henrik, 2026-12-27: no modelling for users).
 
 **For 2027:** decide whether to split the TTC's staff between its two programs by the budget book's Wheel-Trans total, instead of by pay (cbrief-050, question 2). It will also be the first real use of the `prepare-staff-positions` skill, which has been tested on 2020 only.
 
 **Settled, and worth knowing:** On a phone, the page's own sideways slide doesn't get in the way of swiping the trend tables (Henrik, 2026-12-26). Measure needs no further review (Henrik, 2026-12-26). Net cost stays in the Measure menu, because it's the only balance for services, activities and functions (Henrik, 2026-12-24). "Expenses" and "Revenues" keep their names, and "where the money goes" and "comes from" are for the combinations. Problem reports go to GitHub issues or Henrik's Bluesky profile.
 
-**Not checked by anyone:** the dashboard in Safari itself, and on an iPhone. Version 1.6.0 passed in the engines of Chrome, Safari and Firefox (cbrief-063), the phone layout in the first two only. Henrik's trials were on an Android phone.
+**Not checked by anyone,** and left until later (Henrik, 2026-12-27): the dashboard in Safari itself, and on an iPhone. Version 1.6.0 passed in the engines of Chrome, Safari and Firefox (cbrief-063), the phone layout in the first two only. Henrik's trials were on an Android phone.
 
 **Drive:** all 325 source files are there (checked at the close of December 26).
 

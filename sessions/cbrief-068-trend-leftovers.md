@@ -1,6 +1,6 @@
 ---
 title: Three small fixes to Break down in Trend
-status: queued
+status: running
 written: 2026-12-27
 written_at: 9fb843e
 depends_on: none
@@ -12,7 +12,7 @@ depends_on: none
 
 **Goal:** the three findings that cbrief-065's review left for later (3, 4 and 6) are fixed: a way back from a dead end, a suggestion that always works, and a true sentence in About. No figure changes.
 
-**Approval:** Henrik asked for this brief on 2026-12-27. The wording in parts 2 and 3 isn't approved yet. Deploying needs a separate approval.
+**Approval:** Henrik asked for this brief on 2026-12-27. Henrik approved the wording in parts 2 and 3 the same day, and running it. Deploying needs a separate approval.
 
 **Inputs:** `web/dashboard/src/` (`App.tsx`, `Trend.tsx`, `BreakDown.tsx`, `model.ts`, `about.md`), and the dashboard's data, which doesn't change.
 
@@ -69,5 +69,32 @@ Ask the Workboxes planner before any build, browser or full-CPU script.
 **Done when:** the checks pass, a fresh session has reviewed it, and Henrik has approved the wording and the deploy.
 
 ## Report
+
+Run 2026-12-27, on Claude Opus, in the planner session. All three parts are done, as version 1.7.1. No figure changed.
+
+**1. The way back.** The dead end was repeated in a browser first, on 1.7.0: with both money measures and each of the three other lenses, all four lenses were greyed out, and so was the way back. In 1.7.1, *By inputs* stays live in that state, and one click returns. Reload, Back and Forward give the same page in every state (12 cases). Of 48 addresses with a money measure, old against new, only the 6 intended ones differ.
+
+**2. Suggestions.** `breakdown` and `noLines` now share one function, `noServices`. It makes a suggestion only where that lens shows the selection's services.
+
+This is stricter than the brief's test ("splits the selection"), because the sentence says "To see them", and "them" is services. For many programs with one service, such as City Council, both lenses "split" the program, but only into commitment items. So the old sentence was misleading far more often than the review's 7 trends. Only the approved sentences are used.
+
+Every program, year and measure (expenses, revenues, net cost, transfers), where the old sentence showed:
+
+| What shows the services | One panel | Trend, expenses only |
+|---|---|---|
+| Both | 1,034 | 308 |
+| By program only | 0 | 0 |
+| The City service groupings only | 0 | 6 |
+| Neither: "Everything here is in one program…" | 672 | 146 |
+
+- Of the 672, By program goes straight to commitment items in 522, to nothing in 117, and to activities in 33. So the brief's worry about activities is settled: "To see them" is no longer said there.
+- "By program only" never occurs in this data. The sentence is there in case it does.
+- The review didn't name its 7 trends. The program trends that the City service groupings don't split at all are CreateTO (revenues), Non-Program Taxation Tax Levy (revenues and net cost) and Development Review (transfers): 26, counting each starting year. All 26 changed, and no suggestion that's still made fails.
+
+**3. About.** The sentence is in, and was checked in 112 states: each selecting lens, each Break down lens, five measures and staffing, and the two money measures. Names open only with the lens you selected by, and the hint above the table shows in exactly the states where a name opens. Two limits, neither new: with the two money measures no name opens under any lens, and neither do names in staffing by inputs. The page shows no hint there.
+
+**Checks:** `check_trend.mjs` old against new, with a new check 8 that tests the suggestions; `check_all_money.mjs`, `check_staffing.mjs`, `check_support.mjs`; type check; lint (no new warnings). All pass. Looked at wide and at phone width, with no console errors.
+
+**For the skill:** nothing. This is about the dashboard only.
 
 ## Review

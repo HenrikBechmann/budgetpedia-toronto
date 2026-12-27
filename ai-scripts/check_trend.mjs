@@ -19,6 +19,8 @@
 //   5  Parks and Recreation under the Budgetpedia groupings: one line, with the known totals, and services by program
 //   6  the notes: the codes that a trend asks notes for all belong to its selection's own rows, and include the selection's
 //   7  the lenses greyed out split nothing in any year, by any grouping, and never include the one that is on
+//   8  at a program under the Budgetpedia groupings, By program and the City service groupings are suggested where they show
+//      the selection's services, and only there, in Trend and in One panel (cbrief-068)
 
 import { register } from 'node:module'
 import { readFileSync } from 'node:fs'
@@ -100,7 +102,7 @@ function amounts(d, m) {
   return kept.get(k)
 }
 
-const bad = { 1: [], 2: [], 3: [], 6: [], 7: [] }, levels = new Map(), totals = new Map(), none = new Map(), offs = new Map(), merged = new Map(), gaps = new Map()
+const bad = { 1: [], 2: [], 3: [], 6: [], 7: [], 8: [] }, says = new Map(), levels = new Map(), totals = new Map(), none = new Map(), offs = new Map(), merged = new Map(), gaps = new Map()
 let trends = 0, picks = 0, same = 0
 const KINDS = { program_code: 'program_code', service_code: 'service_code', activity_code: 'activity_code' }
 ds.forEach((d, yi) => {
@@ -165,6 +167,17 @@ ds.forEach((d, yi) => {
           if (out.length || lost.length) bad[6].push(`${name}: ${out.join(', ')} not in the selection; ${lost.join(', ')} missing`)
         }
       }
+      // 8
+      const PROGRAMS = ['structure', 'organization', 'functions'].includes(lens) && deep === 1
+      for (const [view, why, at] of [['Trend', got.get('functions').level ? '' : got.get('functions').none, l => got.get(l).level],
+        ['One panel', model.breakdown(d, lens, p, eff, 'functions', []).reason, l => model.breakdown(d, lens, p, eff, l, []).level]]) {
+        const asks = /^Services aren't shown/.test(why ?? ''), alone = PROGRAMS && /^Everything here is in one program,/.test(why ?? '')
+        if (!asks && !alone) continue
+        const shows = l => /^(service|city_section|city_category)/.test(at(l) ?? ''), x = [shows('structure'), shows('functions.city')]
+        if (/By program/.test(why) !== x[0] || /City service groupings/.test(why) !== x[1]) bad[8].push(`${view}, ${where}: "${why}", by program at ${at('structure')}, City groupings at ${at('functions.city')}`)
+        const was = old && (view === 'Trend' ? old.trendBy(c, ds, d.year, lens, p, m, 'functions').none : old.breakdown(d, lens, p, eff, 'functions', []).reason)
+        count(says, `${view}: ${why}${old && was !== why ? ' (NEW)' : ''}  [By program: ${at('structure')}; City: ${at('functions.city')}]`, where)
+      }
       // 7, for the usual view and for each other lens on
       if (deep < 2 && !typed && m !== MEASURES[h % 4]) continue
       const off = model.trendOff(c, ds, d.year, lens, p, m, lens, false)
@@ -177,7 +190,7 @@ ds.forEach((d, yi) => {
   }
 })
 console.log(`${picks} selections, ${trends} trends`)
-if (old) report(1, 'the same as before cbrief-065, by the own lens and by inputs', bad[1])
+if (old) report(1, 'the same as the old code gives, by the own lens and by inputs', bad[1])
 report(2, 'Trend and One panel agree', bad[2], [`${same} split at the same level, with the same amounts`, 'Two names with one code, one line in Trend:', ...counted(merged), 'Totals that differ:', ...counted(totals), 'Levels that differ:', ...counted(levels)])
 report(3, 'the lines add up to the total, and no lines means a reason', bad[3], ['Money in the total only:', ...counted(gaps), 'No lines:', ...counted(none)])
 
@@ -220,5 +233,6 @@ if (PART === 1) {
 }
 report(6, 'the notes asked for', bad[6])
 report(7, 'the lenses greyed out', bad[7], counted(offs))
+report(8, 'the groupings suggested', bad[8], counted(says))
 console.log(failed ? `\n${failed} check${failed > 1 ? 's' : ''} failed` : '\nAll the checks passed')
 process.exit(failed ? 1 : 0)

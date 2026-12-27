@@ -105,12 +105,13 @@ const HEIGHT = 320, LABEL_LH = 14, LABEL_LINES = 3
  * The tooltip shows each line's colour beside its name.
  * On a phone's screen there is no tooltip, and only a tap on a name does anything: it picks the line (forPhone). The table below has the amounts, and its names open.
  * base: the lines are an index that starts at this value (100). The scale then needn't take in zero, the gridline at the
- * base is darker, and a year with no figure leaves a gap in the line; otherwise the line is joined across it.
+ * base is darker.
+ * Every year is on the axis, and a year with no figure leaves a gap in the line (cbrief-065's review, finding A).
  */
 interface LinesProps { title: string; subtitle: string[]; lines: Line[]; unit: string; base?: number; onView?: (view: View | null) => void }
 export function Lines(props: LinesProps) {
   const { spec, swatches } = linesSpec(props)
-  return <Vega spec={spec} swatches={swatches} picker={props.lines.length > 1 ? props.lines : undefined} gaps={props.base !== undefined} onView={props.onView} />
+  return <Vega spec={spec} swatches={swatches} picker={props.lines.length > 1 ? props.lines : undefined} onView={props.onView} />
 }
 
 /** The spec of a Lines chart, and each line's name and colour by its key. */
@@ -119,7 +120,7 @@ export function linesSpec({ title, subtitle, lines, unit, base }: LinesProps): {
   const colours = lines.map((l, i) => l.color ?? SERIES[i % SERIES.length])
   // A line with one year only is a single dot: drawn larger and above the other lines, so that it can be seen (cbrief-048, item 10)
   const alone = lines.map(l => l.values.filter(v => v.value !== null).length === 1)
-  const values = lines.flatMap((l, i) => l.values.filter(v => v.value !== null || base !== undefined).map(v => ({ ...v, series: keys[i], ...(alone[i] && { alone: true }) })))
+  const values = lines.flatMap((l, i) => l.values.map(v => ({ ...v, series: keys[i], ...(alone[i] && { alone: true }) })))
   const many = keys.length > 1
   // The picked lines are a list of keys, set by the click handler in Vega below.
   const shown = (f: string) => `length(pick) == 0 || indexof(pick, ${f}) >= 0`
@@ -335,9 +336,9 @@ function ellipsis(text: string, font: string, width: number): string {
 
 /**
  * The line nearest a click in the plot, if one is within a few pixels; undefined if none is;
- * null if the click was outside the plot. gaps: a line isn't joined across a year with no figure. The hover layer lies over the lines, so this is worked out from the scales.
+ * null if the click was outside the plot. A line isn't joined across a year with no figure. The hover layer lies over the lines, so this is worked out from the scales.
  */
-function nearestLine(view: View, e: MouseEvent, lines: Line[], gaps: boolean): string | undefined | null {
+function nearestLine(view: View, e: MouseEvent, lines: Line[]): string | undefined | null {
   const svg = view.container()?.querySelector('svg')
   if (!svg) return null
   const box = svg.getBoundingClientRect()
@@ -349,7 +350,7 @@ function nearestLine(view: View, e: MouseEvent, lines: Line[], gaps: boolean): s
   const half = xs.bandwidth ? xs.bandwidth() / 2 : 0
   let best: string | undefined, bestD = 10
   for (const l of lines) {
-    const vs = gaps ? l.values : l.values.filter(v => v.value !== null)
+    const vs = l.values
     const pts = vs.map(v => (v.value === null ? null : [xs(v.year) + half, ys(v.value)] as [number, number]))
     pts.forEach((a, i) => {
       if (!a) return
@@ -524,7 +525,7 @@ export function textWidth(text: string, font: string): number {
 }
 
 interface VegaProps {
-  spec: VisualizationSpec; onPick?: (key: string) => void; swatches?: Swatches; picker?: Line[]; gaps?: boolean; tableBelow?: boolean; onView?: (view: View | null) => void
+  spec: VisualizationSpec; onPick?: (key: string) => void; swatches?: Swatches; picker?: Line[]; tableBelow?: boolean; onView?: (view: View | null) => void
   /** Told the lines picked, by name; and, for the printed copy, the lines picked in the chart on the screen. */
   onPicked?: (names: string[]) => void
   picked?: string[]
@@ -549,7 +550,7 @@ function Vega(p: VegaProps) {
   )
 }
 
-function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true, onView, onPicked, picked, phone = false }: VegaProps) {
+function Drawn({ spec, onPick, swatches, picker, tableBelow = true, onView, onPicked, picked, phone = false }: VegaProps) {
   const ref = useRef<HTMLDivElement>(null)
   const viewTo = useRef(onView)
   useEffect(() => { viewTo.current = onView })
@@ -629,7 +630,7 @@ function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true
           if (line?.onOpen) { line.onOpen(); return }
           name = line?.name
         }
-        else name = nearestLine(view, e as MouseEvent, lines.current, gaps)
+        else name = nearestLine(view, e as MouseEvent, lines.current)
         if (name === null) return
         const cur = chosen.current
         chosen.current = name === undefined ? [] : cur.includes(name) ? cur.filter(n => n !== name) : [...cur, name]
@@ -638,7 +639,7 @@ function Drawn({ spec, onPick, swatches, picker, gaps = false, tableBelow = true
       })
     }).catch(fail)
     return () => { done = true; viewTo.current?.(null); finalize?.() }
-  }, [fitted, colours, width, gaps, picked, phone])
+  }, [fitted, colours, width, picked, phone])
   const bad = failed !== '' && failed === fitted
   return (
     <>

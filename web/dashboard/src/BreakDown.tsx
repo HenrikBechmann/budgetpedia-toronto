@@ -14,12 +14,14 @@ interface BreakDownProps {
   /** Why the whole choice has no effect now. unsaid: the page says it elsewhere. */
   off?: string
   unsaid?: boolean
+  /** Why the grouping can't be changed here, while the buttons say their own reasons. */
+  groupingOff?: string
   /** The choice of structure, beside the grouping, where the lens has one. */
   years?: React.ReactNode
   children?: React.ReactNode
 }
 
-export function BreakDown({ lens, onLens, kept, reasons, off, unsaid, years, children }: BreakDownProps) {
+export function BreakDown({ lens, onLens, kept, reasons, off, unsaid, groupingOff, years, children }: BreakDownProps) {
   const offLenses = LENSES.filter(l => reasons[l.id] !== undefined && l.base !== baseOf(lens)).map(l => l.id)
   // Lenses with the same reason share one sentence
   const said = new Map<string, string[]>()
@@ -28,7 +30,7 @@ export function BreakDown({ lens, onLens, kept, reasons, off, unsaid, years, chi
     <div className="rhead">
       <Seg label="Break down" value={baseOf(lens)} onChange={v => v !== baseOf(lens) && onLens(kept(v))}
         options={LENSES.map(l => [l.id, l.label])} disabled={offLenses} reasons={reasons} off={off} />
-      <Grouping lens={lens} onChange={onLens} off={off} />
+      <Grouping lens={lens} onChange={onLens} off={off ?? groupingOff} />
       {years}
       {off ? !unsaid && <span className="soft small">{off}.</span>
         : [...said].map(([why, names]) => <span key={why} className="soft small">{listWords(names)}: {why}</span>)}

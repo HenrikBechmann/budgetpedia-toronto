@@ -49,7 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) | Trend gets the four standard lenses under Break down, and always draws a chart (version 1.7.0) | done 2026-12-27 (commit a7087f5; checks pass); the design, the wording and the grey band are approved (Henrik, 2026-12-27); not reviewed or deployed yet |
+| [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) | Trend gets the four standard lenses under Break down, and always draws a chart (version 1.7.0) | done and reviewed 2026-12-27 (commit a7087f5, then the review's fixes; passes); the design, the wording and the grey band are approved (Henrik, 2026-12-27); not deployed yet. Findings 3, 4 and 6 are for later |
 | [cbrief-066](cbrief-066-net-budgets-table.md) | The budget books' net budgets by program, 2019 to 2026, saved as one table | queued |
 | [cbrief-067](cbrief-067-small-follow-ups.md) | Small follow-ups to the pages, the page checker and the skill | queued; its wording is approved (Henrik, 2026-12-27) |
 | [cbrief-057](cbrief-057-phone-popup-and-links.md) | On a phone, no popup over a trend chart: the amounts go in a box below it; and links to other sites open in a new tab; and four small fixes from cbrief-055's review | done 2026-12-25 (commit b78e899, version 1.3.1; checks pass), deployed 2026-12-25 with cbrief-059, as 1.3.2. cbrief-059 replaces its box, and one review will cover both (Henrik approved both fixes, and the four from the review, 2026-12-24) |

@@ -126,3 +126,30 @@ In About:
 10. On commitment items: "The chart of their trend shows only the total, and the table shows the items."
 
 ## Review
+
+**Verdict (2026-12-27): passes.** A fresh session on Opus reviewed commit a7087f5, then looked at the first fixes in a browser. No figure is wrong, and nothing is of high severity.
+
+**Checked**
+
+- Figures, worked out separately from the all-years table and the mapping files: 2,544 trends from 438 random selections, over all eight years, four measures, the 2026 structure and both funding filters. Every total matches in every year. Another 84 weren't compared, because the reviewer's script couldn't match their paths.
+- Old code against new, on random samples: One panel, Compare, By inputs trends, staffing trends and the money-flow measures are the same. 14 of 73 trends by the selection's own lens differ. In the 9 examined, only the new sentence on commitment items does. The other 5 weren't broken down.
+- 316 of 320 old links give the same address and messages. The other 4 only drop a `by=inputs` that changes nothing.
+- In a browser: 15 old and new views, reload, Back, keyboard, phone width, print view, a saved chart, a download and the citation. No console errors.
+- Not checked: page breaks in the PDF, a screen reader, taps on a phone, browsers other than Chromium, and parts 2 to 5 of `check_trend.mjs` by the reviewer. The run before the review passed all five.
+
+**Findings**
+
+| # | Severity | What | Result |
+|---|---|---|---|
+| 1 | Medium | The Grouping menu in staffing trends could be changed, with no effect on the page | Fixed: it's greyed out |
+| A | Medium | Line charts left out years with no figures, and by the code joined a line across a gap. The live version does this too | Fixed: every year is on the axis, and a year with no figure leaves a gap in the line, as in the staffing index |
+| 2 | Low to medium | A one-line chart's title and subtitle described the table's rows | Fixed: they describe only the total, and the sentence on dashes is below the chart |
+| 5, B | Low | The names of downloaded files didn't say which lens a trend is broken down by | Fixed, except for the money-flow measures, which have no such lens |
+| C | Low | An unclear sentence below the one-line chart, from the first fix of 2 | Removed |
+| 3 | Low | From By inputs with "Where all the money comes from", another Break down choice leaves all four greyed out until Measure is changed | For later |
+| 4 | Low | Where nothing splits a program, By functions suggests the City service groupings, which don't split it either (7 of 357 program trends tried) | For later |
+| 6 | Low | About says a click on a name looks inside it. That isn't so for lines by another lens | For later. It needs new wording |
+
+The planner session made the fixes. The reviewer saw 1, 2 and 5 in a browser, but not A, B or C, which came after.
+
+The planner session then looked at A, B and C in a browser. Development Review's transfers show all eight years. Environment & Energy Office, in Facilities Management, has gaps at 2020, 2021 and 2024, both alone and among its service's other activities, and the tooltip gives a dash for 2024. A several-line chart and a staffing chart look right. No console errors. A saved picture wasn't made again after A.

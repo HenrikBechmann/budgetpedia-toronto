@@ -657,7 +657,7 @@ export default function App() {
           flow={flowOn ? flow : null} flowGap={flowGap} percent={s.percent} onPercent={actions.percent}
           ticked={s.ticked} onTick={actions.tick} staff={s.staff ? s.staffLine : null} staffGap={gap ? staffWhy : ''} onStaff={actions.staffLine} by={T} onBy={actions.by} keptBy={v => (v === baseOf(s.lens) ? s.lens : kept.current.by[v] ?? v)}
           restate={s.restate} onRestate={actions.restate} onOpen={path => actions.pick('a', path)}
-          groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}-trend`}
+          groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}${s.by && !s.staff && !flowOn ? `-by-${T.replace(/[^a-z0-9]+/gi, '-')}` : ''}-trend`}
           onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
       )}
       {s.mode !== 'trend' && (

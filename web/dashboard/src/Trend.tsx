@@ -266,7 +266,7 @@ export function Trend(p: Props) {
   return (
     <>
       {/* A staffing trend has only the selection's own lens */}
-      <BreakDown lens={publishedLens(lens)} onLens={p.onBy} kept={p.keptBy} off={staffGap ? STAFF_NO_PARTS : undefined}
+      <BreakDown lens={publishedLens(lens)} onLens={p.onBy} kept={p.keptBy} off={staffGap ? STAFF_NO_PARTS : undefined} groupingOff={STAFF_OWN_LENS}
         reasons={Object.fromEntries(LENSES.map(l => [l.id, isTypeLens(l.id) ? `${STAFF_BY_INPUTS}.` : STAFF_OWN_LENS]))}>
         <Seg label="Staffing" value={staff} onChange={onStaff} options={[...STAFF_CHARTED.map((m): [StaffChoice, string] => [m, STAFF_NAMES[m]]), ['all', 'All three']]} />
       </BreakDown>
@@ -822,6 +822,8 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
   // Where nothing splits, or the lines can't be followed, the chart draws the total as one line (cbrief-065)
   const alone = !t.charted && sum.values.some(v => v !== null)
   const charted = chart && (t.charted || alone)
+  // That chart's own words leave out the table's parts; the page says them below it (cbrief-065's review, finding 2)
+  const lone = charted && alone
   const many = !charted ? null : alone ? chartedRows([sum], null) : chartedRows(rows, ticked)
   const yearly = codeNotes(c, lens, path, t.codes, inputs ? rows.map(r => r.name) : [],
     n => noteHolds(n, t.sel.map(({ d, idx }) => ({ d, s: { idx, val: [] } }))))
@@ -834,9 +836,11 @@ function CodeTrend({ c, ds, year, lens, path, measure, rootName, scale, chart, t
       {t.none && <p className="reason">{t.none}</p>}
       {chart && t.reason && <p className="reason">{t.reason}</p>}
       {many && (
-        <ManyLines c={c} title={title} subtitle={[sub + (dash && !many.many ? ` ${dash}` : ''), 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
+        <ManyLines c={c} title={lone ? `${name}${what}, ${span(c)}` : title}
+          subtitle={[lone ? `Approved budgets, ${words}.${net}${how}${holderWords(t.holders)}` : sub + (dash && !many.many ? ` ${dash}` : ''), 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
           many={many} ticked={ticked} unit={unit} cell={cell} dash={dash} onView={setView} onOpen={onOpen} />
       )}
+      {lone && dash && <p className="sub manynote">{dash}</p>}
       <AmountsTable c={c} head={head} rows={level ? rows : []} many={many} ticked={ticked} onTick={onTick} cell={cell} total={sum} onOpen={onOpen} />
       <YearNotes c={c} notes={notes} />
       {placing.filter(l => LENS_INFO[l].def.grouping || l !== lens || !t.followed).map(l => <PlacingNotes key={l} lens={l} />)}

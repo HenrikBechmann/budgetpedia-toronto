@@ -1,6 +1,6 @@
 ---
 title: Three small fixes to Break down in Trend
-status: running
+status: done
 written: 2026-12-27
 written_at: 9fb843e
 depends_on: none
@@ -112,3 +112,5 @@ Every program, year and measure (expenses, revenues, net cost, transfers), where
 | 2. Low: About says that names open "down to the lowest level", and some don't | Fixed, with new wording approved by Henrik (2026-12-27): "With the lens you selected by, you can click most names in the chart or the table to look inside them. With another lens, the names don't open." |
 | 3. Low: beside the live *By inputs* button, the page still says "there is nothing else to break it down by" | Left. The brief allows no new wording there |
 | 4. Low: the header of `check_trend.mjs` was out of date | Fixed |
+
+**Deployed** 2026-12-27 as 1.7.1, from 4104c69, with Henrik's approval. All 20 live files match the build.

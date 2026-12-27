@@ -8,9 +8,9 @@ Last updated: 2026-12-27
 
 For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 24 is in this file's git history (7e6510d).
 
-**Where things stand.** Everything finished is pushed, nothing of ours is running, and nothing is waiting on Henrik. Dashboard 1.6.2 is live, deployed on December 26 at about 18:32 from da30280. All 20 live files match the build, but the live pages weren't opened in a browser after it. The front page says "December 26, 2026 (4)": change it on every deploy. The next deploy needs a new approval. The sessions for cbrief-057 to cbrief-064 and pbrief-018 to pbrief-020 are finished and may be archived.
+**Where things stand.** Everything finished is pushed, nothing of ours is running, and nothing is waiting on Henrik. Dashboard 1.7.1 is live, deployed on December 27 from 4104c69. The front page says "December 27, 2026 (2)": change it on every deploy. The next deploy needs a new approval. The sessions for cbrief-057 to cbrief-064 and pbrief-018 to pbrief-020 are finished and may be archived.
 
-**Done on December 25 and 26**
+**Done on December 25 to 27**
 - 1.3.1 and 1.3.2: [cbrief-057](cbrief-057-phone-popup-and-links.md) and [cbrief-059](cbrief-059-trend-tables.md), with a table of all years under every trend chart.
 - 1.4.0: [cbrief-058](cbrief-058-breadcrumb-and-staffing-list.md). Each program is whole in one of the Budgetpedia groups.
 - 1.5.0: [cbrief-060](cbrief-060-support-table.md), the property tax page.
@@ -18,17 +18,13 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - 1.6.0: [cbrief-062](cbrief-062-activity-trends.md) (trends follow activities and services) and [cbrief-063](cbrief-063-staffing-rule-and-leftovers.md) (the staffing rule, split bars, small fixes). The dashboard is no longer marked "beta" (Henrik, 2026-12-26).
 - 1.6.1: six trend notes reworded, with Henrik's approval. No separate session has reviewed the new wording.
 - 1.6.2: [cbrief-064](cbrief-064-one-service-trends.md). In Trend, a program with only one service in the year shown goes straight to its activities.
+- 1.7.0 (December 27): [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md), the four lenses under Break down in Trend, and a chart every time.
+- 1.7.1 (December 27): [cbrief-068](cbrief-068-trend-leftovers.md), three small fixes to Break down in Trend. Live, built from 4104c69; all 20 live files match the build.
 - A push with a new all-years zip needs `git -c http.postBuffer=20000000 push`.
-
-**In the code, waiting for the next dashboard update:** the sentence about dashes under a trend's table (Henrik, 2026-12-26: "yes, the new dash sentence is approved"): "A dash means the activity isn't in this selection's budget that year. Another program may have had it." The second half shows only for services and activities, and not in the City service groupings, where a service keeps its place. Programs and categories get the first half alone. The types check; it hasn't been looked at in a browser. At the next update: look at it on Shelter's trend, raise the version, and add the changelog line. The update itself needs Henrik's approval.
-
-**Small, from the same review:** in *Organization* as published, Environment & Climate's citation and download no longer mention the 2020 move, because they carry only the notes on moves (finding 1).
-
-**A possible small follow-up:** in the City-groupings staffing trend, a group with no figures of its own isn't a link, though groups inside it can have figures. They can be reached from Break down.
 
 **Next, in this order**
 
-1. **The rest of the budget backlog is done** (2026-12-27), in three briefs. cbrief-065's findings 3, 4 and 6 are in [cbrief-068](cbrief-068-trend-leftovers.md), queued: [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) (Trend's lenses and its missing chart, from Henrik's look at Parks and Recreation), [cbrief-066](cbrief-066-net-budgets-table.md) (net budgets from the budget books) and [cbrief-067](cbrief-067-small-follow-ups.md) (small follow-ups). The dash sentence and the two small dashboard items above are in cbrief-065. Small multiples are dropped (Henrik, 2026-12-27): the trend charts the five largest rows, and readers can tick others.
+1. **The rest of the budget backlog is done** (2026-12-27), in three briefs. cbrief-065's findings 3, 4 and 6 are in [cbrief-068](cbrief-068-trend-leftovers.md), done and deployed: [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) (Trend's lenses and its missing chart, from Henrik's look at Parks and Recreation), [cbrief-066](cbrief-066-net-budgets-table.md) (net budgets from the budget books) and [cbrief-067](cbrief-067-small-follow-ups.md) (small follow-ups). The dash sentence and the two small dashboard items above are in cbrief-065. Small multiples are dropped (Henrik, 2026-12-27): the trend charts the five largest rows, and readers can tick others.
 
 2. **"What if" is dropped** (Henrik, 2026-12-27: no modelling for users).
 

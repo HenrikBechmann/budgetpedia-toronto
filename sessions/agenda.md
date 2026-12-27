@@ -4,29 +4,27 @@ What the daily planner session works from: open questions, what comes next, and 
 
 Last updated: 2026-12-27
 
-## Carryforward from Saturday, December 26, 2026
+## Carryforward from Sunday, December 27, 2026
 
-For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 24 is in this file's git history (7e6510d).
+For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 26 is in this file's git history (77e2ca4).
 
-**Where things stand.** Everything finished is pushed, nothing of ours is running, and nothing is waiting on Henrik. Dashboard 1.7.1 is live, deployed on December 27 from 4104c69. The front page says "December 27, 2026 (2)": change it on every deploy. The next deploy needs a new approval. The sessions for cbrief-057 to cbrief-064 and pbrief-018 to pbrief-020 are finished and may be archived.
+**Where things stand.** Everything finished is pushed, nothing of ours is running, no brief is waiting, and nothing is waiting on Henrik. Dashboard 1.7.1 is live, deployed on December 27 from 4104c69. All 20 live files match the build, but the live pages weren't opened in a browser after it. The front page says "December 27, 2026 (2)": change it on every deploy. The next deploy needs a new approval. The sessions for cbrief-057 to cbrief-064 and pbrief-018 to pbrief-020 are finished and may be archived.
 
-**Done on December 25 to 27**
-- 1.3.1 and 1.3.2: [cbrief-057](cbrief-057-phone-popup-and-links.md) and [cbrief-059](cbrief-059-trend-tables.md), with a table of all years under every trend chart.
-- 1.4.0: [cbrief-058](cbrief-058-breadcrumb-and-staffing-list.md). Each program is whole in one of the Budgetpedia groups.
-- 1.5.0: [cbrief-060](cbrief-060-support-table.md), the property tax page.
-- 1.5.1: [cbrief-061](cbrief-061-staffing-2022-and-small-wording.md), staffing in 2022 and small wording.
-- 1.6.0: [cbrief-062](cbrief-062-activity-trends.md) (trends follow activities and services) and [cbrief-063](cbrief-063-staffing-rule-and-leftovers.md) (the staffing rule, split bars, small fixes). The dashboard is no longer marked "beta" (Henrik, 2026-12-26).
-- 1.6.1: six trend notes reworded, with Henrik's approval. No separate session has reviewed the new wording.
-- 1.6.2: [cbrief-064](cbrief-064-one-service-trends.md). In Trend, a program with only one service in the year shown goes straight to its activities.
-- 1.7.0 (December 27): [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md), the four lenses under Break down in Trend, and a chart every time.
-- 1.7.1 (December 27): [cbrief-068](cbrief-068-trend-leftovers.md), three small fixes to Break down in Trend. Live, built from 4104c69; all 20 live files match the build.
-- A push with a new all-years zip needs `git -c http.postBuffer=20000000 push`.
+**Workboxes had a hold on when the day closed,** from 13:36 EST. Ask its planner whether it's over before any build, type check, server, browser or test.
 
-**Next, in this order**
+**Done on December 27**
+- 1.7.0: [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md), the same four lenses under Break down in Trend as elsewhere, a chart every time, and the grey band behind the second row of settings.
+- 1.7.1: [cbrief-068](cbrief-068-trend-leftovers.md), three small fixes to Break down in Trend. The fix for the review's first finding was checked by the planner, not by a second reviewer.
+- [cbrief-066](cbrief-066-net-budgets-table.md): the budget books' net budgets by program, 2019 to 2026, in one table.
+- [cbrief-067](cbrief-067-small-follow-ups.md): the Planning Act wording on the eight pages and in the reasons for rules C19 and R20, and small fixes to the page checker and the skill.
 
-1. **The rest of the budget backlog is done** (2026-12-27), in three briefs. cbrief-065's findings 3, 4 and 6 are in [cbrief-068](cbrief-068-trend-leftovers.md), done and deployed: [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) (Trend's lenses and its missing chart, from Henrik's look at Parks and Recreation), [cbrief-066](cbrief-066-net-budgets-table.md) (net budgets from the budget books) and [cbrief-067](cbrief-067-small-follow-ups.md) (small follow-ups). The dash sentence and the two small dashboard items above are in cbrief-065. Small multiples are dropped (Henrik, 2026-12-27): the trend charts the five largest rows, and readers can tick others.
+**Decided on December 27** (Henrik)
+- "What if" is dropped: no modelling for users.
+- Small multiples are dropped: the trend charts the five largest rows, and readers can tick others.
 
-2. **"What if" is dropped** (Henrik, 2026-12-27: no modelling for users).
+**Next.** The budget backlog is done, so ask Henrik what comes next. What's left has its own time: the next spreadsheet revisions and the chart in January (both under "Still open from earlier days"), and 2027.
+
+**Worth knowing:** a push with a new all-years zip needs `git -c http.postBuffer=20000000 push`. No separate session has reviewed the wording of the six trend notes changed in 1.6.1.
 
 **For 2027:** decide whether to split the TTC's staff between its two programs by the budget book's Wheel-Trans total, instead of by pay (cbrief-050, question 2). It will also be the first real use of the `prepare-staff-positions` skill, which has been tested on 2020 only.
 
@@ -34,7 +32,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Not checked by anyone,** and left until later (Henrik, 2026-12-27): the dashboard in Safari itself, and on an iPhone. Version 1.6.0 passed in the engines of Chrome, Safari and Firefox (cbrief-063), the phone layout in the first two only. Henrik's trials were on an Android phone.
 
-**Drive:** all 325 source files are there (checked at the close of December 26).
+**Drive:** all 325 source files are there (checked at the close of December 27).
 
 **Usage:** 19% of the week and 32% of Fable on December 24 at 16:42 (Henrik's reading), Workboxes included. Both reset on Sunday, December 27, at 12:00 AM. No cap for the week of December 27 (Henrik, 2026-12-26). Budgetpedia stays on Opus, which leaves Fable to Workboxes (Henrik, 2026-12-22), unless Henrik starts a session on another model.
 
@@ -46,7 +44,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - Our own labels (statement lines, lens groups, display labels) are fixed, because links use them. A rename needs a line in `web/dashboard/src/link-renames.json`.
 - [Alex Freeman's page](https://freems88.github.io/budgetpedia-toronto-analysis/) reads our files from GitHub every day, so keep them stable (the rule in `CLAUDE.md`). Our credit to him says that his list of points helped us review ours. It doesn't call him a reviewer, because he hasn't checked the restatement. If he does, that can change.
 
-**For each year's next spreadsheet revision:** add the notice that our own work is under CC BY 4.0 (agreed, Henrik, 2026-12-22). The published revisions have only the City's licence notice.
+**For each year's next spreadsheet revision:** add the notice that our own work is under CC BY 4.0 (agreed, Henrik, 2026-12-22). The published revisions have only the City's licence notice. The Planning Act wording, and the corrected amount in 2019's note, are already in `scripts/product_notes.py` (cbrief-067).
 
 **Not checked:** the links in a PDF saved from Safari.
 

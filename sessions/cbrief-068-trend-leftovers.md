@@ -109,6 +109,6 @@ Every program, year and measure (expenses, revenues, net cost, transfers), where
 | Finding | What was done |
 |---|---|
 | 1. Medium to low: in Trend, the City service groupings were suggested where they stop at sections or categories, whose names don't open there. So the services couldn't be reached (142 of 314 expense trends) | Fixed in `noServices`. Check 8 had the same fault, and now tests Trend by the stricter rule. The planner reran every part of the check and looked at five pages, wide and at phone width. The reviewer didn't see the fix |
-| 2. Low: About says that names open "down to the lowest level", and some don't | New wording goes to Henrik |
+| 2. Low: About says that names open "down to the lowest level", and some don't | Fixed, with new wording approved by Henrik (2026-12-27): "With the lens you selected by, you can click most names in the chart or the table to look inside them. With another lens, the names don't open." |
 | 3. Low: beside the live *By inputs* button, the page still says "there is nothing else to break it down by" | Left. The brief allows no new wording there |
 | 4. Low: the header of `check_trend.mjs` was out of date | Fixed |

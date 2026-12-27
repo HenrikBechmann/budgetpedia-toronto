@@ -1,6 +1,6 @@
 ---
 title: Small follow-ups to the pages, the page checker and the skill
-status: queued (part 3 waits for Henrik's approval of the wording)
+status: queued
 written: 2026-12-27
 written_at: 8008145
 depends_on: none
@@ -12,7 +12,7 @@ depends_on: none
 
 **Goal:** close what is left from the joint review of December 20 ([cbrief-033](cbrief-033-update-pages.md), follow-ups 3 and 5). The two dashboard items from the agenda are in cbrief-065.
 
-**Approval:** Henrik, 2026-12-27, for the brief. The wording in part 3 is proposed, and waits for approval.
+**Approval:** Henrik, 2026-12-27, for the brief. The wording in part 3 is approved too (Henrik, 2026-12-27: "wording approved").
 
 ### 1. `ai-scripts/check_page.py`: never request secure.toronto.ca
 

@@ -1,6 +1,6 @@
 ---
 title: Trend gets the four standard lenses under Break down, and always draws a chart
-status: queued (one question open, in part 4)
+status: running
 written: 2026-12-27
 written_at: 8008145
 depends_on: none
@@ -18,7 +18,7 @@ depends_on: none
 - **Two choices only.** Trend's `BreakDown` (`web/dashboard/src/Trend.tsx`) offers the selection's own parts, or By inputs. That was the scope of cbrief-045, item 8. One panel and Compare offer By program, By inputs, By org units and By functions.
 - **So a sentence is wrong in Trend.** `NO_SERVICES` says "To see them, break it down By program", but Trend has no such button.
 
-**Approval:** Henrik, 2026-12-27 ("yes"), for the four lenses in Trend and the *Years* choice. The first question in part 4 is still open. The dash sentence in part 5 is approved (2026-12-26). Deploying needs a separate approval.
+**Approval:** Henrik, 2026-12-27 ("yes"), for the four lenses in Trend and the *Years* choice. Part 4's question was settled the same day. The dash sentence in part 5 is approved (2026-12-26). Deploying needs a separate approval.
 
 **Inputs:** `web/dashboard/src/` (`Trend.tsx`, `model.ts`, `App.tsx`, `url.ts`, `staffing.ts`), and the dashboard's data, which doesn't change.
 
@@ -46,7 +46,7 @@ When By org units is chosen on the right, show the same *Years* choice as when i
 ### 4. The address
 
 - **An old link must open the same view as now.** Trend links already carry `right=`, which Trend ignores, so don't start reading it there: old links would change. Use `by=` instead. `by=inputs` exists already. No `by=` means the selection's own lens.
-- **Open, ask the planner for Henrik's answer before building this point:** does Trend keep its own Break down choice, or does One panel's carry over? Henrik approved a description in which it carries over. The planner then found that One panel opens By program broken down By inputs, so a first click on Trend would show statement lines, where it shows programs today. The planner recommends that Trend keep its own choice, starting with the selection's own lens.
+- **Trend keeps its own Break down choice,** apart from One panel's, and starts with the lens that the selection was made with (Henrik, 2026-12-27: "the lens I selected by"). One panel opens By program broken down By inputs, so carrying it over would show statement lines on a first click on Trend.
 - An unknown value of `by=` opens the usual view and says so, as for other settings.
 
 ### 5. Smaller items in the same files

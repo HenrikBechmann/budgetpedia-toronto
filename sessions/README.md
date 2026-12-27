@@ -49,9 +49,9 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) | Trend gets the four standard lenses under Break down, and always draws a chart (version 1.7.0) | queued; approved by Henrik 2026-12-27, with one question open (part 4) |
+| [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) | Trend gets the four standard lenses under Break down, and always draws a chart (version 1.7.0) | running (planner session, 2026-12-27); the design is approved by Henrik 2026-12-27 |
 | [cbrief-066](cbrief-066-net-budgets-table.md) | The budget books' net budgets by program, 2019 to 2026, saved as one table | queued |
-| [cbrief-067](cbrief-067-small-follow-ups.md) | Small follow-ups to the pages, the page checker and the skill | queued; its wording (part 3) waits for Henrik's approval |
+| [cbrief-067](cbrief-067-small-follow-ups.md) | Small follow-ups to the pages, the page checker and the skill | queued; its wording is approved (Henrik, 2026-12-27) |
 | [cbrief-057](cbrief-057-phone-popup-and-links.md) | On a phone, no popup over a trend chart: the amounts go in a box below it; and links to other sites open in a new tab; and four small fixes from cbrief-055's review | done 2026-12-25 (commit b78e899, version 1.3.1; checks pass), deployed 2026-12-25 with cbrief-059, as 1.3.2. cbrief-059 replaces its box, and one review will cover both (Henrik approved both fixes, and the four from the review, 2026-12-24) |
 | [cbrief-059](cbrief-059-trend-tables.md) | A table of all the years under every trend chart, in place of the box for one year on phones | done 2026-12-25 (commit 6e1b014, version 1.3.2; checks pass), deployed 2026-12-25 (built from f2996e5). One review covers it and cbrief-057: reviewed 2026-12-25, passes; the words are approved (Henrik, 2026-12-25) |
 | [cbrief-058](cbrief-058-breadcrumb-and-staffing-list.md) | The year beside its figure, a breadcrumb that works at every level and keeps the Select panel in step, and staffing that opens into groups and programs | done 2026-12-25 (commit 89df575, version 1.4.0; checks pass); all of it is approved (Henrik, 2026-12-25), with parts 10 and 11 added; reviewed 2026-12-25, passes; deployed 2026-12-25 (built from f924235) |

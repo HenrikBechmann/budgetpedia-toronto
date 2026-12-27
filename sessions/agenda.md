@@ -2,7 +2,7 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill. Older versions, with the settled items in full, are in this file's git history.
 
-Last updated: 2026-12-26
+Last updated: 2026-12-27
 
 ## Carryforward from Saturday, December 26, 2026
 
@@ -28,7 +28,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Next, in this order**
 
-1. **The rest of the budget backlog:** small multiples, and the small follow-ups below. One idea: copy each year's table of net expenditures into `data/summaries/`, as 2026's is, and have the export compare with it.
+1. **The rest of the budget backlog,** in three briefs (written 2026-12-27): [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) (Trend's lenses and its missing chart, from Henrik's look at Parks and Recreation), [cbrief-066](cbrief-066-net-budgets-table.md) (net budgets from the budget books) and [cbrief-067](cbrief-067-small-follow-ups.md) (small follow-ups). The dash sentence and the two small dashboard items above are in cbrief-065. Small multiples are dropped (Henrik, 2026-12-27): the trend charts the five largest rows, and readers can tick others.
 
 2. **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
 
@@ -54,11 +54,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Not checked:** the links in a PDF saved from Safari.
 
-**Small follow-ups from the joint review of December 20,** for the next brief that touches these files:
-- `ai-scripts/check_page.py` has two gaps, which no page used then. It follows a redirect without testing the new address, so it could request secure.toronto.ca. It also doesn't recognize that host name with a dot at the end. Both are still in the code (December 24).
-- Four small wording points on the pages ([cbrief-033](cbrief-033-update-pages.md), follow-up 5).
-- For the skill: after a total moves, list every figure on the page that is about the size of a total, and account for each one. Searching only for the old totals misses the what-ifs.
-- The corrections to the pages after that review (four what-ifs and one sentence) haven't been reviewed. The pages say so.
+**Small follow-ups from the joint review of December 20:** in [cbrief-067](cbrief-067-small-follow-ups.md). One stays here: the corrections to the pages after that review (four what-ifs and one sentence) haven't been reviewed. The pages say so.
 
 **Tool still missing:** `scripts/export_summaries.py` can't read the 2021 budget book's table headings yet (cbrief-024).
 
@@ -262,7 +258,6 @@ To explore once the yearly normalized statements are done (Henrik, 2026-12-20): 
 - **Where a label appears** (Henrik, 2026-12-21). A search box that lists every place a label is used: in each tree, under each parent, in each year. Henrik's earlier prototype found it handy for commitment items. In 2026, 438 of 657 commitment items are in more than one program, and 14 are split between statement lines by our rules. In the City's own categories they nest almost strictly (one exception, in 2019). The trees now go down to the commitment items, so for one year, selecting an item and breaking down by Program already shows where it is.
 - **Sub-totals of picked lines** (Henrik, 2026-12-21, for later). In the trend chart, more than one line can be picked by clicking it or its name in the legend. The picked lines could also show their sum, as one more line or in the tooltip, so a reader can follow, say, provincial and federal support together.
 - **Moving services back between units in trends** (out of scope in cbrief-036). Each move in `mappings/program-scope-changes.csv` is a judgement.
-- **Small multiples** for an area with more than 8 lines, which the trend now shows as a table (cbrief-036).
 - **A view by function (outputs).** Mobility, utilities, health and so on, as a second way to see the same totals. Internal services is a group of its own, under Administration services as in the 2021 model: "small, but functionally unique" (Henrik, 2026-12-21). Some of its units are small, but together they are large: roughly $0.85 to $1.1 billion of approved gross expenses in 2026, about 5 to 6% of the total, depending on whether City Manager Services counts. Much of that is charged on to other programs, so it is partly counted twice in the City's gross total. The function lens should show that. It isn't the same as the Organization lens's Corporate Services area, which also runs public services such as 311 and Environment and Climate. May the row assignments in Henrik's 2021 spreadsheet be the starting point? They are later than the original Budgetpedia site and Henrik's own, but would need approval for 2026.
 - **Other years against their budget books.** 2023 to 2026 are reconciled; 2019 to 2022 aren't. The 2026 summary tables are in `data/summaries/`; the other years' aren't extracted yet. `scripts/export_summaries.py` stops on 2025, because some printed totals don't match the lines that it reads, mostly the corporate accounts' expenditures. Find out whether the book or the script is at fault. Henrik may be able to find the City's original spreadsheets for them.
 - **Reconcile to the City's own converted budget.** Henrik pointed out that a note in the financial statements turns the approved budgets into a budget comparable with the actuals (2026-12-18, for another day). It is note 21 in the 2025 report (PDF p. 73; also pp. 10 to 12). It starts from the operating (17,034), capital (6,149) and non-levy (2,240) budgets and the consolidated entities (4,075), in $ millions, then adjusts expenses down by 11,319 to 18,179. Henrik's reading is that much of the capital budget ends up in operating. The note doesn't show how much: its capital adjustment (3,163) combines capitalized spending and amortization. Two figures already help:

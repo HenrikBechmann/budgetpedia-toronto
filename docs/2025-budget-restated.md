@@ -10,6 +10,14 @@ Every change is listed here with its evidence, and so are the weak points, so th
 - **The dollars are nominal.** They are 2025 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
 
+## Changes since revision 3
+
+These changes were made on 2026-12-27, in all eight years from 2019 to 2026. They are changes of wording only. No figure on this page changed.
+
+- **Planning Act money is now described as paid by property owners.** The page said "property owners, mostly developers". Where the City's budget books describe this money, the ones for 2019 to 2025 say "property owners", and the 2026 book says "Property Developers". "Mostly" was our word, not the City's.
+- **Under [Why bother?](#why-bother), "income or spending" is now "revenue or expenses",** because the figures are budgets, not spending.
+- **The spreadsheet hasn't changed:** revision 3 still has the old words about Planning Act money. The next revision will have the new ones.
+
 ## Changes since revision 2
 
 This change was made on 2026-12-21, in all eight years from 2019 to 2026. No figure changed.
@@ -81,7 +89,7 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 1. **It doesn't balance.** Its revenues are $1,142.2 million more than its expenses, although the City's budget is balanced.
 2. **It counts some money twice.** A charge from one division to another is a cost in the first and a revenue in the second.
 3. **It treats savings as expenses and withdrawals as income.** Putting money into a reserve is listed as an expense, and taking it out is listed as revenue.
-4. **It treats some money given back as income or spending.** A supplier discount is listed as revenue, not as a lower cost. A waste fee rebate is listed as an expense, not as a lower fee.
+4. **It treats some money given back as revenue or expenses.** A supplier discount is listed as revenue, not as a lower cost. A waste fee rebate is listed as an expense, not as a lower fee.
 
 ## Where the money comes from
 
@@ -328,7 +336,7 @@ Without it, revenues and the surplus would each be $47.9 million lower.
 
 ### 6. Planning Act money counted as revenue
 
-Property owners, mostly developers, also pay the City for community improvements, under agreements made through Ontario's Planning Act. The detailed budget lists a net $484,763.82 of this money as drawn from reserves, in 19 rows labelled `Cont Frm Plan Act Rf`. We count it as revenue, like development charges. It is restricted money, which the City can't spend freely.
+Property owners also pay the City for community improvements, under agreements made through Ontario's Planning Act. The detailed budget lists a net $484,763.82 of this money as drawn from reserves, in 19 rows labelled `Cont Frm Plan Act Rf`. We count it as revenue, like development charges. It is restricted money, which the City can't spend freely.
 
 **Two things don't fit:**
 
@@ -571,6 +579,8 @@ No row in the detailed budget names any of these funds, so we left the money in 
 ## Who has checked it
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2025. The method is the one used for the [2026 statement](2026-budget-restated.md).
+
+**A separate Claude session reviewed the changes since revision 3,** on 2026-12-27. Another session had made them the same day, with Henrik Bechmann's approval of the wording. The review read the changed lines only, not the rest of the page. It found that the list of changes named the wrong section for one of them, and smaller points of wording. Those are fixed.
 
 **A separate Claude session reviewed the change since revision 2,** on 2026-12-21. Another session had made it the same day, following Henrik Bechmann's decision. It changes a name and some notes, but no figure. The review compared revision 3 of the spreadsheet with revision 2, and every number was the same. It also found the amount of the special levies in the City's budget book. It found one problem on this page, older than the change: the note on the property tax line left out a smaller levy of $6.3 million, so its parts didn't add up to the line. The line itself was right. We corrected the note after the review, on the same day, so no session has reviewed that correction.
 

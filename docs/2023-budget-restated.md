@@ -10,6 +10,14 @@ Every change is listed here with its evidence, and so are the weak points, so th
 - **The dollars are nominal.** They are 2023 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
 
+## Changes since revision 3
+
+These changes were made on 2026-12-27, in all eight years from 2019 to 2026. They are changes of wording only. No figure on this page changed.
+
+- **Planning Act money is now described as paid by property owners.** The page said "property owners, mostly developers". Where the City's budget books describe this money, the ones for 2019 to 2025 say "property owners", and the 2026 book says "Property Developers". "Mostly" was our word, not the City's.
+- **Under [Why bother?](#why-bother), "income or spending" is now "revenue or expenses",** because the figures are budgets, not spending.
+- **The spreadsheet hasn't changed:** revision 3 still has the old words about Planning Act money. The next revision will have the new ones.
+
 ## Changes since revision 2
 
 This change was made on 2026-12-21, in all eight years from 2019 to 2026. No figure changed.
@@ -83,7 +91,7 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 1. **It doesn't balance.** Its revenues are $1,036.8 million more than its expenses, although the City's budget is balanced.
 2. **It counts some money twice.** A charge from one division to another is a cost in the first and a revenue in the second.
 3. **It treats savings as expenses and withdrawals as income.** Putting money into a reserve is listed as an expense, and taking it out is listed as revenue.
-4. **It treats some money given back as income or spending.** A supplier discount is listed as revenue, not as a lower cost. A waste fee rebate is listed as an expense, not as a lower fee.
+4. **It treats some money given back as revenue or expenses.** A supplier discount is listed as revenue, not as a lower cost. A waste fee rebate is listed as an expense, not as a lower fee.
 
 ## Where the money comes from
 
@@ -389,7 +397,7 @@ Without it, revenues and the surplus would each be $80.3 million lower.
 
 ### 6. Planning Act money counted as revenue
 
-Property owners, mostly developers, also pay the City for community improvements, under agreements made through Ontario's Planning Act. The detailed budget lists $2,191,653.90 of this money as drawn from reserves, in 14 rows labelled `Contribution From Planning Act Rf`. We count it as revenue, like development charges. It is restricted money, which the City can't spend freely.
+Property owners also pay the City for community improvements, under agreements made through Ontario's Planning Act. The detailed budget lists $2,191,653.90 of this money as drawn from reserves, in 14 rows labelled `Contribution From Planning Act Rf`. We count it as revenue, like development charges. It is restricted money, which the City can't spend freely.
 
 **Most of it may have the wrong label.** One row is $1,784,757.00, in Economic Development and Culture (row 2990). The City's reserve forecast shows that program drawing $1.780 million from the Land Acquisition fund instead (PDF p. 22). From the Planning Act funds, it shows the program drawing only $5,000 (p. 6). We follow the detailed budget's label. If the forecast is right, $1.8 million goes back to the transfers, and revenues and the surplus fall by that much.
 
@@ -585,7 +593,7 @@ The City's files leave some questions open. This table lists what we assumed, an
 | Costs charged to capital projects (155 rows) | 229.8 | They lower direct service costs | The City lists them that way in 2026 | As revenue, both totals rise by 229.8 and the surplus stays the same. As a transfer, the surplus falls to 1,893.5. |
 | Provincial gas tax (part of row 5780) | 91.6 | Provincial money | The City's list of reserve draws names the fund, and adds up to the row | As a transfer, revenues and the surplus fall by 91.6 |
 | Development charges (6 rows) | 80.3 | Outside revenue | Developers pay them | As a transfer, revenues and the surplus fall by 80.3 |
-| Planning Act money (14 rows) | 2.2 | Outside revenue | Property owners, mostly developers, pay it | As a transfer, revenues and the surplus fall by 2.2, or by 1.8 if only row 2990 is mislabelled |
+| Planning Act money (14 rows) | 2.2 | Outside revenue | Property owners pay it | As a transfer, revenues and the surplus fall by 2.2, or by 1.8 if only row 2990 is mislabelled |
 | Parking Authority's surplus after its dividend | 9.0 | It goes to capital projects | The 2024 budget book says so for that year | Another internal use wouldn't change the surplus |
 | Three amounts among corporate expenses (rows 5756, 5759 and 5760) | 38.2 | They lower expenses | The City lists them inside its corporate expenses | If they are ordinary revenue, revenues and expenses both rise by 38.2 |
 | Corporate accounts, "Sundry Revenue" (row 5796) | 41.4 | Outside revenue | The City lists it as revenue | If it came from a City reserve, the surplus falls by 41.4. If another City program paid it, revenues and expenses fall equally. |
@@ -679,6 +687,8 @@ We left all of this in the transfers. If some of it is from outside, revenues an
 ## Who has checked it
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2023. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md) and [2024](2024-budget-restated.md) statements.
+
+**A separate Claude session reviewed the changes since revision 3,** on 2026-12-27. Another session had made them the same day, with Henrik Bechmann's approval of the wording. The review read the changed lines only, not the rest of the page. It found that the list of changes named the wrong section for one of them, and smaller points of wording. Those are fixed.
 
 **A separate Claude session reviewed the change since revision 2,** on 2026-12-21. Another session had made it the same day, following Henrik Bechmann's decision. It changes a name and some notes, but no figure. The review compared revision 3 of the spreadsheet with revision 2, and every number was the same. It also found the amount of the special levies in the City's budget book.
 

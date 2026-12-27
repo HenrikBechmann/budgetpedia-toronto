@@ -38,7 +38,10 @@ from pathlib import Path
 import pypdfium2
 
 ROOT = Path(__file__).resolve().parent.parent
-LEFT_ALONE = "secure.toronto.ca"  # never requested, even with --web
+LEFT_ALONE = "secure.toronto.ca"  # never requested, even with --web or through a redirect
+MOST_REDIRECTS = 10
+TOO_MANY = "too many redirects"
+ODD = "not requested, because the address isn't plain enough to be sure which host it leads to"
 CACHE = Path(tempfile.gettempdir()) / "budgetpedia-pdf-text"
 
 # The budget book's file name. 2019 to 2021 have "Budget-Public-Book", and the programs' notes have only "Public-Book".
@@ -255,20 +258,37 @@ class Page:
         with ThreadPoolExecutor(8) as pool:
             replies = list(pool.map(self.request, [a for _, a in addresses])) if web else [None] * len(addresses)
         for (i, address), reply in zip(addresses, replies):
-            result = {None: "not checked", 200: "passed", 206: "passed", 403: "not checked"}.get(reply, "failed")
-            self.add(i, "web address", address, result, "not requested" if reply is None else f"reply {reply}" if reply else "no reply")
+            result = {None: "not checked", 200: "passed", 206: "passed", 403: "not checked", LEFT_ALONE: "not checked"}.get(reply, "failed")
+            why = {None: "not requested", 0: "no reply", TOO_MANY: TOO_MANY, ODD: ODD, LEFT_ALONE: f"redirects to {LEFT_ALONE}, which is left alone"}
+            self.add(i, "web address", address, result, why.get(reply, f"reply {reply}"))
 
     @staticmethod
     def left_alone(address):
         """True for any address on secure.toronto.ca, by host name only, whatever the path or query."""
-        return (urllib.parse.urlsplit(address).hostname or "").lower() == LEFT_ALONE
+        # A name can end with a dot and still be the same host.
+        return (urllib.parse.urlsplit(address).hostname or "").lower().rstrip(".") == LEFT_ALONE
 
-    @staticmethod
-    def request(address):
-        """The reply's number. Asks for the first byte only. Uses curl, because Python here has no certificates."""
-        reply = subprocess.run(["curl", "-sL", "-r", "0-0", "-o", "/dev/null", "-A", "Mozilla/5.0", "--max-time", "30",
-                                "-w", "%{http_code}", address], capture_output=True, text=True)
-        return int(reply.stdout or 0)
+    @classmethod
+    def request(cls, address):
+        """The reply's number, or LEFT_ALONE if a redirect leads there. Asks for the first byte only.
+
+        Uses curl, because Python here has no certificates. Curl isn't told to follow redirects: each new address is
+        tested first, so that a redirect can't lead to the host that is left alone. Curl and Python can read an oddly
+        spelled address differently, so only plain host names are requested. -q leaves out curl's own settings file,
+        which could turn redirects on, and -g stops curl from expanding brackets and braces.
+        """
+        for _ in range(MOST_REDIRECTS + 1):
+            if cls.left_alone(address):
+                return LEFT_ALONE
+            parts = urllib.parse.urlsplit(address)
+            if parts.scheme not in ("http", "https") or not re.fullmatch(r"[a-z0-9.-]+", parts.hostname or ""):
+                return ODD
+            reply = subprocess.run(["curl", "-q", "-g", "-s", "-r", "0-0", "-o", "/dev/null", "-A", "Mozilla/5.0", "--max-time", "30",
+                                    "-w", "%{http_code} %{redirect_url}", address], capture_output=True, text=True)
+            number, _, address = reply.stdout.strip().partition(" ")
+            if not address:
+                return int(number or 0)
+        return TOO_MANY
 
     # Documents
 

@@ -11,6 +11,14 @@ Every change is listed here with its evidence, and so are the weak points, so th
 - **The dollars are nominal.** They are 2022 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
 
+## Changes since revision 3
+
+These changes were made on 2026-12-27, in all eight years from 2019 to 2026. They are changes of wording only. No figure on this page changed.
+
+- **Planning Act money is now described as paid by property owners.** The page said "property owners, mostly developers". Where the City's budget books describe this money, the ones for 2019 to 2025 say "property owners", and the 2026 book says "Property Developers". "Mostly" was our word, not the City's.
+- **Under [Why bother?](#why-bother), "income or spending" is now "revenue or expenses",** because the figures are budgets, not spending.
+- **The spreadsheet hasn't changed:** revision 3 still has the old words about Planning Act money. The next revision will have the new ones.
+
 ## Changes since revision 2
 
 This change was made on 2026-12-21, in all eight years from 2019 to 2026. No figure changed.
@@ -85,7 +93,7 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 1. **It doesn't balance.** Revenues are $1,003.4 million more than expenses, and the file doesn't show where that money goes.
 2. **It counts some money twice.** Divisions charge each other $312.5 million. The file counts that as an expense of one division and as revenue of another.
 3. **It treats savings as expenses and withdrawals as income.** The $679.1 million put into reserves is listed with expenses. The $612.6 million taken out of reserve funds is listed with revenues.
-4. **It treats some money given back as income or spending.** The $75.4 million of waste fees that the City rebates is listed as an expense. The $207.2 million of staff costs charged to capital projects is listed as revenue.
+4. **It treats some money given back as revenue or expenses.** The $75.4 million of waste fees that the City rebates is listed as an expense. The $207.2 million of staff costs charged to capital projects is listed as revenue.
 
 ## Where the money comes from
 
@@ -378,7 +386,7 @@ We follow the detailed budget, which is the approved one. The forecast came with
 
 ### 6. Planning Act money counted as revenue
 
-Thirteen rows are labelled `Contribution From Planning Act Rf`, $1.6 million together. Property owners, mostly developers, pay this money under development agreements (budget book, PDF p. 75). The 2026 budget book calls it "Contributions from Property Developers" (2026 budget book, PDF p. 80). We count it as revenue, for the same reason as development charges (C19). The largest row is $1,280,555.50 in Non-Program Expenditures (row 18695). The City's list has $1,258,556 from the Section 37 fund and $22,000 from the Section 45 fund, which add up to it within a dollar (Appendix 3, PDF p. 1). The same program pays out almost exactly that amount in row 5177, labelled `Section 37/45 Payments To 3rd Parties`. If you count the thirteen rows as transfers, the surplus is $2,006.0 million.
+Thirteen rows are labelled `Contribution From Planning Act Rf`, $1.6 million together. Property owners pay this money under development agreements (budget book, PDF p. 75). The 2026 budget book calls it "Contributions from Property Developers" (2026 budget book, PDF p. 80). We count it as revenue, for the same reason as development charges (C19). The largest row is $1,280,555.50 in Non-Program Expenditures (row 18695). The City's list has $1,258,556 from the Section 37 fund and $22,000 from the Section 45 fund, which add up to it within a dollar (Appendix 3, PDF p. 1). The same program pays out almost exactly that amount in row 5177, labelled `Section 37/45 Payments To 3rd Parties`. If you count the thirteen rows as transfers, the surplus is $2,006.0 million.
 
 ### 7. Recoveries, rebates and other offsets
 
@@ -649,6 +657,8 @@ Figures may not add exactly because of rounding. We left all of this in the tran
 ## Who has checked it
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2022. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md) and [2023](2023-budget-restated.md) statements.
+
+**A separate Claude session reviewed the changes since revision 3,** on 2026-12-27. Another session had made them the same day, with Henrik Bechmann's approval of the wording. The review read the changed lines only, not the rest of the page. It found that the list of changes named the wrong section for one of them, and smaller points of wording. Those are fixed.
 
 **A separate Claude session reviewed the change since revision 2,** on 2026-12-21. Another session had made it the same day, following Henrik Bechmann's decision. It changes a name and some notes, but no figure. The review compared revision 3 of the spreadsheet with revision 2, and every number was the same. It also found the amount of the special levies in the City's budget book.
 

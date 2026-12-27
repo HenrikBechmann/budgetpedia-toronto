@@ -11,6 +11,14 @@ Every change is listed here with its evidence, and so are the weak points, so th
 - **The dollars are nominal.** They are 2019 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Our data file has every row of the City's detailed budget, unchanged, beside our version. On this page, "detailed budget" means the spreadsheet that the City publishes with its approved operating budget.
 
+## Changes since revision 3
+
+These changes were made on 2026-12-27, in all eight years from 2019 to 2026. They are changes of wording only. No figure on this page changed.
+
+- **Planning Act money is now described as paid by property owners.** The page said "property owners, mostly developers". Where the City's budget books describe this money, the ones for 2019 to 2025 say "property owners", and the 2026 book says "Property Developers". "Mostly" was our word, not the City's.
+- **Under [Why bother?](#why-bother), "income or spending" is now "revenue or expenses",** because the figures are budgets, not spending.
+- **The spreadsheet hasn't changed:** revision 3 still has the old words about Planning Act money. The next revision will have the new ones. It also gives revenues without the refugee money as $12,093.6 million, where this page has $12,093.5 million. This page is right: the spreadsheet started from the rounded $45.4 million, not from $45.404 million. The next revision will correct it.
+
 ## Changes since revision 2
 
 This change was made on 2026-12-21, in all eight years from 2019 to 2026. No figure changed.
@@ -93,7 +101,7 @@ The detailed budget is a cash plan that mixes money from outside with money movi
 
 1. **It treats savings as expenses and withdrawals as income.** The $1,374.3 million put into reserves is listed with expenses. The $541.7 million taken out of reserves and reserve funds is listed with revenues. The two sides of the budget are equal only because money moved to savings, capital and debt is counted as an expense.
 2. **It counts some money twice.** Divisions charge each other about $316 million. The file counts that as an expense of one division and as revenue of another.
-3. **It treats some money given back as income or spending.** The $109.7 million of waste fees that the City rebates is listed as an expense. The $207.0 million of costs charged to capital projects is listed as revenue.
+3. **It treats some money given back as revenue or expenses.** The $109.7 million of waste fees that the City rebates is listed as an expense. The $207.0 million of costs charged to capital projects is listed as revenue.
 
 ## Where the money comes from
 
@@ -338,7 +346,7 @@ The two largest match the reserve forecast, which names the funds: subsidized ho
 
 **The case against:** the charges may have been collected in earlier years, so this isn't what developers paid in 2019.
 
-**Planning Act money.** Nine rows, $0.46 million, are draws from funds that hold money paid under the Planning Act by property owners, mostly developers (C19). The budget book describes it as "Contributions from property owners as set out in a development agreement under Section 37 of the Provincial Planning Act" (PDF p. 54). The 2026 budget book calls the same kind of money "Contributions from Property Developers" (2026 budget book, PDF p. 80). We count it as revenue, for the same reason as development charges. The largest row, $180,000 (row 15914), matches three grants to community groups in Council's decision (agenda item 2019.EX2.5, PDF p. 25), and an expense of the same amount (row 15909). As a transfer, the money would lower the surplus by $0.46 million.
+**Planning Act money.** Nine rows, $0.46 million, are draws from funds that hold money paid under the Planning Act by property owners (C19). The budget book describes it as "Contributions from property owners as set out in a development agreement under Section 37 of the Provincial Planning Act" (PDF p. 54). The 2026 budget book calls the same kind of money "Contributions from Property Developers" (2026 budget book, PDF p. 80). We count it as revenue, for the same reason as development charges. The largest row, $180,000 (row 15914), matches three grants to community groups in Council's decision (agenda item 2019.EX2.5, PDF p. 25), and an expense of the same amount (row 15909). As a transfer, the money would lower the surplus by $0.46 million.
 
 ### 6. Recoveries, rebates and other offsets
 
@@ -567,6 +575,8 @@ A comparison needs its own checking, which hasn't been done.
 ## Who has checked it
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2019. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md), [2023](2023-budget-restated.md), [2022](2022-budget-restated.md), [2021](2021-budget-restated.md) and [2020](2020-budget-restated.md) statements.
+
+**A separate Claude session reviewed the changes since revision 3,** on 2026-12-27. Another session had made them the same day, with Henrik Bechmann's approval of the wording. The review read the changed lines only, not the rest of the page. It found that the list of changes named the wrong section for one of them, and smaller points of wording. Those are fixed.
 
 **A separate Claude session reviewed the change since revision 2,** on 2026-12-21. Another session had made it the same day, following Henrik Bechmann's decision. It changes a name and some notes, but no figure. The review compared revision 3 of the spreadsheet with revision 2, and every number was the same. It also found the amount of the special levies in the City's budget book.
 

@@ -327,6 +327,8 @@ Check every sentence about the totals against the signs of their parts. For exam
 
 After writing the page, check every figure and quote on it by script against `output/`, the workbook and the cited PDF pages. Checking only the figures collected beforehand misses mistakes made while writing. Check the City's labels word for word against the file too. Have the script list every number that it didn't test, and check those by eye. When a figure changes, search the page for every figure that depends on it, including the "what if" ones.
 
+**After a total moves, list every figure on the page that is about the size of a total, and account for each one.** Searching only for the old totals misses the what-ifs, because they are the old total plus or minus something.
+
 Start with `.venv/bin/python ai-scripts/check_page.py {year}`, when the page is written and again after every change to it. It lists what failed and what it couldn't check. About two thirds of the figures are on the second list. Check those by other means, and don't count them as checked. Page references that nothing was tested against are there too: open each cited page. A pass doesn't cover units, and often not minus signs, or a label or program far from its row number, so read those yourself. A figure that failed may be a sum of several amounts on the cited page.
 
 When the check fails, find out whether the page or the check is wrong before changing either. In 2022 the check was wrong more often than the page.

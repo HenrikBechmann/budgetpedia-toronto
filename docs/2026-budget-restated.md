@@ -10,6 +10,15 @@ This page explains every change, gives the evidence for it, and lists the weak p
 - **The dollars are nominal.** They are 2026 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Every row of the City's detailed budget is in our data file, unchanged, beside our version. "Detailed budget" on this page means the spreadsheet that the City publishes with its approved operating budget.
 
+## Changes since revision 4
+
+These changes were made on 2026-12-27. The changes of wording are the same in all eight years from 2019 to 2026, and the corrected link is only on this page. No figure on this page changed.
+
+- **Planning Act money is now described as paid by property owners.** The page said "property owners, mostly developers". Where the City's budget books describe this money, the ones for 2019 to 2025 say "property owners", and the 2026 book says "Property Developers". "Mostly" was our word, not the City's.
+- **Under [Why bother?](#why-bother), "income or spending" is now "revenue or expenses",** because the figures are budgets, not spending.
+- **The link to the note on Exhibition Place's grant,** under [who has checked it](#who-has-checked-it), now goes to that note. It went to the weak points.
+- **The spreadsheet hasn't changed:** revision 4 still has the old words about Planning Act money. The next revision will have the new ones.
+
 ## Changes since revision 3
 
 This change was made on 2026-12-21, in all eight years from 2019 to 2026. No figure changed.
@@ -78,7 +87,7 @@ The City's detailed budget is a cash plan. It lists money moving between the Cit
 1. **It doesn't balance.** Revenues exceed expenses by $1,179.0 million, although the City's budget is balanced.
 2. **It counts some money twice.** When one division charges another, the same dollars appear as a cost in one, then again as revenue in the other.
 3. **It treats savings as expenses and withdrawals as income.** Money put into reserves is listed as an expense. Money taken out is listed as revenue.
-4. **It treats some money given back as income or spending.** A supplier discount is listed as revenue, not as a lower cost. A waste fee rebate is listed as an expense, not as a lower fee.
+4. **It treats some money given back as revenue or expenses.** A supplier discount is listed as revenue, not as a lower cost. A waste fee rebate is listed as an expense, not as a lower fee.
 
 ## Where the money comes from
 
@@ -310,7 +319,7 @@ Without it, revenues and the surplus would each be $53.7 million lower.
 
 ### 6. Planning Act money counted as revenue
 
-Property owners, mostly developers, also pay the City for community improvements, under agreements made through Ontario's Planning Act. The detailed budget lists $1.3 million of this money as drawn from reserves. We count it as revenue, like development charges.
+Property owners also pay the City for community improvements, under agreements made through Ontario's Planning Act. The detailed budget lists $1.3 million of this money as drawn from reserves. We count it as revenue, like development charges.
 
 **It is restricted money.** The City can't spend it freely. We count it in the year the City plans to use it.
 
@@ -511,6 +520,8 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the changes.
 
+**A separate Claude session reviewed the changes since revision 4,** on 2026-12-27. Another session had made them the same day, with Henrik Bechmann's approval of the wording. The review read the changed lines only, not the rest of the page. It found that the list of changes named the wrong section for one of them, and smaller points of wording. Those are fixed.
+
 **A separate Claude session reviewed the change since revision 3,** on 2026-12-21. Another session had made it the same day, following Henrik Bechmann's decision. It changes a name and some notes, but no figure. The review compared revision 4 of the spreadsheet with revision 3, and every number was the same. It also found the amount of the special levies in the City's budget book.
 
 **A separate Claude session reviewed revision 3, which has the changes since revision 2,** on 2026-12-20, together with the changes to the other seven years. Another session had made them the same day, following Henrik Bechmann's decisions. The review worked out every total again from the City's detailed budget, and all of them matched, on this page's statement and in revision 3 of the spreadsheet. It found one problem on this page: a sentence near the top, on all eight pages, said that every change lowers revenues and expenses, though the changes in wording don't. We corrected it after the review, on the same day, so no session has reviewed that correction.
@@ -532,7 +543,7 @@ The reviews described below came before these changes.
 
 **Another session then checked that rewording, and revision 2 of the 2026 spreadsheet.** It worked out the totals again from the City's detailed budget, and every row and total matched to the cent. No figure differs from revision 1.
 
-**A later session checked two additions only:** the note on [a grant at Exhibition Place](#weak-points) that may be counted twice, and the links to the spreadsheets at the top of this page. The amounts, rows and links were right. But it found that the City's budget notes count the grant as sundry revenue, not as City funding.
+**A later session checked two additions only:** the note on [a grant at Exhibition Place](#exhibition-places-rent-subsidy) that may be counted twice, and the links to the spreadsheets at the top of this page. The amounts, rows and links were right. But it found that the City's budget notes count the grant as sundry revenue, not as City funding.
 
 **We then corrected that note, and another session checked the correction.** It found it right.
 

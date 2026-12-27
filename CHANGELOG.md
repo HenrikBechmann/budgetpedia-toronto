@@ -20,6 +20,11 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 - The names of downloaded trend files now say which *Break down* choice was used, when it isn't the one that the selection was made with.
 - The second row of settings is on a pale grey band.
 
+**Corrections**
+
+- **The 2019 spreadsheet (revision 3) has one amount in a note that is slightly too high.** On *Open items*, revenues without the federal money for refugees should be $12,093.5 million, not $12,093.6 million, because the note started from a rounded amount. The page for 2019 has the right figure. The next revision will correct the note. No total changes.
+- **The pages for all eight years now say that Planning Act money is paid by "property owners",** without "mostly developers", which was our wording and not the City's. Each page lists its changes. No figure changed. The spreadsheets will follow with their next revisions.
+
 ## 2026-12-26
 
 **Figures**

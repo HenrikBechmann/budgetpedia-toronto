@@ -1,6 +1,6 @@
 ---
 title: Small follow-ups to the pages, the page checker and the skill
-status: queued
+status: done
 written: 2026-12-27
 written_at: 8008145
 depends_on: none
@@ -49,4 +49,39 @@ Published spreadsheets don't change. Wording in `product_notes.py` goes out with
 
 ## Report
 
+Run in the planner session on 2026-12-27.
+
+**1. `check_page.py`:** it follows redirects itself, up to 10, and tests each address before requesting it. A link that leads to secure.toronto.ca is listed as not checked, with the reason. Only plain http and https addresses are requested. A final dot on the host name is removed before comparing. Tested with a server on this computer only: a plain page, one and nine redirects, a loop, a redirect to secure.toronto.ca directly, through a second address, and with capitals and a final dot. The test stops if curl is given any address off this computer, and it never was.
+
+**2. The skill:** the rule is in the part about checking a page after a figure changes.
+
+**3. The wording:**
+
+- "Mostly developers" is gone from the text of all eight pages (10 places) and from rules C19 and R20 in `product_notes.py`. The eight books were searched again: 2019 to 2025 say "property owners" for Section 37 money, and 2026 says "Property Developers".
+- "Income or spending" is now "revenue or expenses" on all eight pages.
+- 2019: the published spreadsheet does have $12,093.6M. It isn't typed: `product_notes.py` works it out from the rounded $45.4M. It now starts from $45.404M (agenda item 2019.EX2.5, PDF p. 5), which gives $12,093.5M, as on the page. The surplus of $1,646.5M is the same either way.
+- 2026: the link still went to the weak points. It now goes to the note.
+- Each page has a new list, "Changes since revision 4" for 2026 and "Changes since revision 3" for the others. The next revision of each spreadsheet has its line too.
+- The lists of earlier changes keep the old words, because they say what those versions said.
+
+**Checks:** `check_page.py` for all eight years, before and after: no failure in any, and no figure changed. The new items it couldn't check are all in the new lists of changes: the quoted words, and four figures for 2019. Those were checked by hand. A search finds the old phrases only in lists of changes. The notes for each year's next spreadsheet load without a stop, but no spreadsheet was built.
+
 ## Review
+
+A fresh session (Claude Opus) read every changed line on 2026-12-27. It confirmed the changed wording, the 2019 correction, the books' words with their pages, the 2026 link and the lists for the next revisions. It had nine findings within the brief. All were fixed the same day by the session that made the changes, and checked by it, not by the reviewer.
+
+1. **The new lists named the wrong section.** "Income or spending" is under "Why bother?", not in the weak points. The brief's table has the same mistake.
+2. **Oddly spelled addresses could still reach secure.toronto.ca:** one or three slashes, an encoded letter or dot, or braces. No link on the pages is spelled that way. Now only plain host names on http or https are requested, and anything else is listed as failed, with the reason.
+3. **Curl's own settings file could turn redirects back on.** `-q` now leaves it out.
+4. **Redirects to addresses with brackets failed,** which was new. `-g` fixes it. A chain of more than 10 redirects now fails too, as the brief asked.
+5. **The Statement sheet's note about the last review** would have been wrong in the next revision. It now names the review of 2026-12-21, and says that notes are reworded (2019: and one amount in a note corrected).
+6. **The 2026 list** said that every change was in all eight years, but the corrected link is only there.
+7. **"The budget books say 'property owners'"** was too broad, because the 2019 book also has "contributions from developers" on another page (PDF p. 318). It now says where the books describe this money.
+8. **"Who has checked it"** now mentions this review on every page.
+9. **2019's note for the next revision** now says "Revision 3" instead of "The last revision".
+
+After the fixes, the local tests cover each of these spellings and the settings file, and pass. `check_page.py` was run again for all eight years: no failure.
+
+**Left for Henrik:** the approved reasons for rule C19, in the public files `mappings/{year}.classification.csv`, still say "Developers pay this money". Changing them needs Henrik's approval.
+
+**Not checked:** a spreadsheet built from the new notes, and a live request to any City address.

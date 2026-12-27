@@ -8,13 +8,12 @@ Last updated: 2026-12-27
 
 For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 26 is in this file's git history (77e2ca4).
 
-**Where things stand.** Everything finished is pushed, nothing of ours is running, no brief is waiting, and nothing is waiting on Henrik. Dashboard 1.7.1 is live, deployed on December 27 from 4104c69. All 20 live files match the build, but the live pages weren't opened in a browser after it. The front page says "December 27, 2026 (2)": change it on every deploy. The next deploy needs a new approval. The sessions for cbrief-057 to cbrief-064 and pbrief-018 to pbrief-020 are finished and may be archived.
-
-**Workboxes had a hold on when the day closed,** from 13:36 EST. Ask its planner whether it's over before any build, type check, server, browser or test.
+**Where things stand.** Everything finished is pushed, nothing of ours is running, no brief is waiting, and nothing is waiting on Henrik. Dashboard 1.7.2 is live, deployed on December 27 from 1a605bc. All 20 live files match the build, but the live pages weren't opened in a browser after it. The front page says "December 27, 2026 (3)": change it on every deploy. The next deploy needs a new approval. The sessions for cbrief-057 to cbrief-064 and pbrief-018 to pbrief-020 are finished and may be archived.
 
 **Done on December 27**
 - 1.7.0: [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md), the same four lenses under Break down in Trend as elsewhere, a chart every time, and the grey band behind the second row of settings.
 - 1.7.1: [cbrief-068](cbrief-068-trend-leftovers.md), three small fixes to Break down in Trend. The fix for the review's first finding was checked by the planner, not by a second reviewer.
+- 1.7.2: *Programs* is last in the second row of settings, after a bar (Henrik's idea, without a brief). It wasn't reviewed separately, because it only moves a control. In a window narrower than about 970, it drops to its own line with the bar in front.
 - [cbrief-066](cbrief-066-net-budgets-table.md): the budget books' net budgets by program, 2019 to 2026, in one table.
 - [cbrief-067](cbrief-067-small-follow-ups.md): the Planning Act wording on the eight pages and in the reasons for rules C19 and R20, and small fixes to the page checker and the skill.
 

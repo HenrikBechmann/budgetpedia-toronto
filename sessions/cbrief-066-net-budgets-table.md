@@ -104,7 +104,7 @@ Run 2026-12-27, in the planner session.
 | 1. A misreading of either 2019 total that doesn't add up would have passed, because the script knew only the sum of the parts | Fixed. The script now holds the printed figure too |
 | 2. In 2019 to 2025, a lost row without a figure would have passed | Fixed. The script now holds the number of rows, and of rows without a figure, for each year. A changed label shows only in `--check` or in git |
 | 3. The Report left out the old reader's label faults | Added |
-| 4. The `data/summaries/` row in `CLAUDE.md` still says "2026 so far" and names only `export_summaries.py` | Left for Henrik to decide |
+| 4. The `data/summaries/` row in `CLAUDE.md` still says "2026 so far" and names only `export_summaries.py` | Fixed, with Henrik's approval (2026-12-27): the row now names the three 2026 files |
 | 5. Nothing told outside readers what an empty figure means | Added to `CHANGELOG.md` |
 
 After the fixes, both altered 2019 totals and a dropped blank row stop the script. The CSV didn't change.

@@ -84,6 +84,6 @@ After the fixes, the local tests cover each of these spellings and the settings 
 
 **Added after the review:** the reason for rule C19 in all eight `mappings/{year}.classification.csv` said "Developers pay this money to the City". It now says "Property owners pay this money to the City" (approved by Henrik, 2026-12-27). `normalize_year.py` was run for all eight years, and nothing in `output/` changed.
 
-**Left for Henrik:** two related phrases in `mappings/`. The C19 reasons for 2023 and 2024 also say that part of the total "may not be developers' money", and the reason for rule R20 in all eight `{year}.groups.csv` says "Developers' money under the Planning Act".
+Two related phrases were changed the same way (approved by Henrik, 2026-12-27). In the C19 reasons for 2023 and 2024, "may not be developers' money" is now "may not be Planning Act money". In the reason for rule R20, in all eight `{year}.groups.csv`, "Developers' money" is now "Property owners' money". All eight years were run again, and nothing in `output/` changed.
 
 **Not checked:** a spreadsheet built from the new notes, and a live request to any City address.

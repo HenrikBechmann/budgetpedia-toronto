@@ -23,7 +23,7 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 **Corrections**
 
 - **The 2019 spreadsheet (revision 3) has one amount in a note that is slightly too high.** On *Open items*, revenues without the federal money for refugees should be $12,093.5 million, not $12,093.6 million, because the note started from a rounded amount. The page for 2019 has the right figure. The next revision will correct the note. No total changes.
-- **The pages for all eight years now say that Planning Act money is paid by "property owners",** without "mostly developers", which was our wording and not the City's. Each page lists its changes. No figure changed. The spreadsheets will follow with their next revisions. The reason for rule C19 in `mappings/{year}.classification.csv` has the same change.
+- **The pages for all eight years now say that Planning Act money is paid by "property owners",** without "mostly developers", which was our wording and not the City's. Each page lists its changes. No figure changed. The spreadsheets will follow with their next revisions. The reasons for rule C19 in `mappings/{year}.classification.csv` and rule R20 in `mappings/{year}.groups.csv` have the same change.
 
 ## 2026-12-26
 

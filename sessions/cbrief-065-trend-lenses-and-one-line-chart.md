@@ -30,13 +30,14 @@ depends_on: none
 
 ### 2. The four lenses
 
-- The same buttons, order and labels as One panel, with the Grouping menu beside them.
+- **The rule** (Henrik, 2026-12-27): the Break down choices are always the same, with some disabled as required. So the same four buttons show in One panel, Compare and Trend, for every selection, measure and kind of figure, in the same order and with the same labels, and the Grouping menu beside them. One that can't apply is greyed out, with its reason. "As a whole", "By service", "By part" and the like are no longer buttons: the title already names the level.
 - **The lens that the selection was made with** goes on to the levels below the selection, as now. With By functions at Parks and Recreation, that is the total's line, with the `NO_SERVICES` sentence.
 - **Another lens** starts at its top, and shows its first level that splits the selection, as One panel does (`breakdown`). Lines follow codes across the years, as now.
 - **By inputs** keeps its present rules: one line for each statement line, or for each type under Net cost (`inputsTrend`).
 - **When the selection was made by inputs,** the other three lenses now work too. An example is Outsourcing, by program, 2019 to 2026.
 - **A lens that can't split the selection in any year** is greyed out, with its reason, as in One panel. Judge it over all the years, not only the year shown.
-- **Unchanged:** staffing trends and the two measures of all the money keep their present choices and reasons.
+- **Staffing trends** show the four buttons too. The selection's own lens is on, and the others are greyed out with their reasons ("Staffing isn't given by inputs" exists). What the trend shows doesn't change.
+- **The two measures of all the money** show the four buttons, all greyed out, with the reason that One panel gives.
 
 ### 3. By org units on the right, and Years
 

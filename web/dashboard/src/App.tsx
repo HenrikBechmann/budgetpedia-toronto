@@ -612,7 +612,9 @@ export default function App() {
           <input type="checkbox" checked={s.per100k} disabled={!!offPer} onChange={e => go({ ...s, per100k: e.target.checked })} />
           <span>Per 100,000 population</span>
         </label>
-        <label className="ctl">
+        <Seg label="Show" off={offShow || undefined} value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
+        {/* Not how the figures are shown but which programs they count: last, after a bar (Henrik, 2026-12-27) */}
+        <label className="ctl apart">
           <span>Programs</span>
           <select value={s.filter} onChange={e => actions.filter(e.target.value)}>
             <option value="">All</option>
@@ -623,7 +625,6 @@ export default function App() {
             ))}
           </select>
         </label>
-        <Seg label="Show" off={offShow || undefined} value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
       </div>
     </div>
   )

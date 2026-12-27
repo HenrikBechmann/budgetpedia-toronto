@@ -49,6 +49,8 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
    than a button that is turned off, and lighter than one that is on and turned off */
 .controls > .refine { flex: 0 0 calc(100% + 2.5rem); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center;
   margin: .1rem -1.25rem -.6rem; padding: .5rem 1.25rem; background: #edeff1; }
+/* Programs is of another kind than the settings before it: a bar sets it apart (Henrik, 2026-12-27) */
+.controls > .refine > .apart { border-left: 1px solid #aab4bd; padding-left: 1.5rem; }
 /* Every control group's prompt is semibold, in ink; a checkbox's label stays plain (cbrief-039) */
 .ctl > span { color: var(--ink); font-weight: 600; }
 .ctl.check > span { font-weight: 400; }
@@ -538,6 +540,7 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   .phset .controls { flex-direction: column; align-items: stretch; gap: .9rem; padding: .9rem 1rem; }
   .phset .controls > .refine { flex: none; flex-direction: column; align-items: stretch; gap: .9rem; margin: 0 -1rem -.9rem; padding: .9rem 1rem; }
   .phset .ctl { flex-wrap: wrap; row-gap: .3rem; font-size: .95rem; }
+  .phset .controls > .refine > .apart { border-left: 0; padding-left: 0; border-top: 1px solid #aab4bd; padding-top: .9rem; }
   .phset .ctl:not(.check) > span { flex: 0 0 100%; }
   .phset .hbtns { margin: 0; padding: .9rem 1rem; flex-wrap: wrap; }
   .phset .hbtns button { color: var(--ink); border-color: var(--line); background: #fff; font-size: .95rem; }

@@ -22,6 +22,7 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 - Dashboard 1.7.1: under the Budgetpedia groupings of *By functions*, which hold whole programs, the page suggests another way to see a program's services only where that way leads to them. Before, it often suggested one that didn't, such as for City Council.
 - In Trend, with the whole City selected by *By inputs* and the measure on where all the money comes from or goes, choosing another *Break down* lens no longer leaves you stuck: *By inputs* stays available as the way back.
 - About now says when a name in a trend can be clicked. No figure changed.
+- Dashboard 1.7.2: the *Programs* setting is now last in the second row, after a bar, because it chooses which programs count, and the settings before it say how the figures are shown.
 
 **Data files**
 

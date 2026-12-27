@@ -12,8 +12,8 @@
 //   2  the two bars are equal for every program, group and the whole City, within a dollar, and no part is negative
 //   3  the remainders add up to zero in each year, and each equals notes/2026-12-24-taxes-and-general-revenue-by-program.csv
 //   4  each remainder against the net budget beside the program's name in the year's own budget book, and
-//      mappings/program-book-net.csv against what that shows. It needs the budget books' PDFs, which aren't in git,
-//      and the Python environment (it runs ai-scripts/book_net_budgets.py)
+//      mappings/program-book-net.csv against what that shows. The books' figures come from
+//      data/summaries/2019-2026.net-budgets.csv, so it needs no PDFs
 //   5  the parts equal the mock-up's figures (notes/2026-12-24-where-the-money-comes-from-mockup.html)
 //   6  the comparison table starts from the Revenues or Expenses measure's figure and adds up to the bar's total,
 //      for every selection that the outliner offers at or above the program, and the list under each group has
@@ -23,7 +23,6 @@
 
 import { register } from 'node:module'
 import { readFileSync } from 'node:fs'
-import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
 
@@ -205,80 +204,77 @@ function selections(y, filter = '') {
   const bad = [], lines = []
   const LIMIT = 50000
   const file = 'mappings/program-book-net.csv'
-  const run = spawnSync(at('.venv/bin/python'), [at('ai-scripts/book_net_budgets.py'), '--json'], { encoding: 'utf8', maxBuffer: 1 << 26 })
-  if (run.status !== 0) {
-    report(4, 'the budget books', [`not run: ${(run.stderr || run.error?.message || 'the helper failed').trim().split('\n').pop()}`], [])
-  } else {
-    const books = JSON.parse(run.stdout)
-    const norm = s => s.toLowerCase().replaceAll('&', 'and').replace(/[^a-z0-9]/g, '')   // some labels lose a space in the PDF's text
-    const SUBSIDY = 'torontocommunityhousingcorporationsubs'                               // the 2019 book's label is cut off there
-    const span = t => t.split(';').flatMap(part => { const [a, b] = part.trim().split('-').map(Number); return Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i) })
-    const rowFor = new Map()
-    for (const r of csv(at(file))) {
-      if (!r.status.startsWith('approved')) bad.push(`${file}: ${r.program_code} ${r.years} is ${r.status}`)
-      for (const y of span(r.years)) {
-        if (rowFor.has(`${r.program_code} ${y}`)) bad.push(`${file}: ${r.program_code} has two rows for ${y}`)
-        rowFor.set(`${r.program_code} ${y}`, r)
-      }
+  const table = 'data/summaries/2019-2026.net-budgets.csv'   // written, and checked against the PDFs, by scripts/export_net_budgets.py
+  const books = Object.fromEntries(years.map(y => [y, { rows: [] }]))
+  for (const r of csv(at(table))) books[r.year].rows.push({ label: r.label, net: r.net_budget === '' ? null : Number(r.net_budget), pdf_page: r.pdf_page })
+  const norm = s => s.toLowerCase().replaceAll('&', 'and').replace(/[^a-z0-9]/g, '')   // some labels lose a space in the PDF's text
+  const SUBSIDY = 'torontocommunityhousingcorporationsubs'                               // the 2019 book's label is cut off there
+  const span = t => t.split(';').flatMap(part => { const [a, b] = part.trim().split('-').map(Number); return Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i) })
+  const rowFor = new Map()
+  for (const r of csv(at(file))) {
+    if (!r.status.startsWith('approved')) bad.push(`${file}: ${r.program_code} ${r.years} is ${r.status}`)
+    for (const y of span(r.years)) {
+      if (rowFor.has(`${r.program_code} ${y}`)) bad.push(`${file}: ${r.program_code} has two rows for ${y}`)
+      rowFor.set(`${r.program_code} ${y}`, r)
     }
-    const count = { own: 0, other: 0, subsidy: 0, together: 0, differs: 0, none: 0 }
-    const differ = [], none = [], renamed = []
-    let worst = 0, n = 0
-    for (const y of years) {
-      const book = books[y].rows
-      const line = name => book.filter(b => norm(b.label) === norm(name) && b.net !== null).at(-1)
-      const subsidy = book.filter(b => norm(b.label).startsWith(SUBSIDY) && b.net !== null).at(-1)
-      const published = new Map([...nameOf[y]].map(([name, code]) => [code, name]))
-      const remainder = code => am.allMoney([sums[y].get(code)], 'program').remainder
-      const found = code => {
-        const row = rowFor.get(`${code} ${y}`), b = line(row?.book_label || published.get(code))
-        if (!b) return { is: 'none' }
-        const d = remainder(code) - b.net * 1000
-        return { is: Math.abs(d) <= LIMIT ? 'matches' : subsidy && Math.abs(d - subsidy.net * 1000) <= LIMIT ? 'subsidy' : 'differs', d, b }
-      }
-      for (const code of sums[y].keys()) {
-        n++
-        const row = rowFor.get(`${code} ${y}`), f = found(code), name = published.get(code), who = `${y} ${code} ${name}`
-        const said = row?.result ?? ''
-        if (f.is === 'none') {
-          count.none++
-          none.push(`${who}: ${book.some(b => norm(b.label) === norm(name)) ? 'listed without a figure' : 'not listed by that name'}; remainder $${M(remainder(code))}M`)
-          if (said) bad.push(`${who}: ${file} says "${said}", but the book has no figure beside ${row.book_label || 'that name'}`)
-          continue
-        }
-        const where = `net budget $${M(f.b.net * 1000)}M (PDF p. ${f.b.pdf_page}), remainder $${M(remainder(code))}M, difference $${M(f.d)}M`
-        if (f.is === 'matches') {
-          worst = Math.max(worst, Math.abs(f.d))
-          if (row?.book_label) { count.other++; renamed.push(`${who}: beside "${row.book_label}" in the book`) } else count.own++
-        } else if (f.is === 'subsidy') { count.subsidy++; differ.push(`${who}: ${where}, which is the book's line for the Toronto Community Housing subsidy`) }
-        else if (said === 'subsidy together') {
-          // Neither matches alone: the two together must, once the subsidy is added
-          const other = row.together_with, g = sums[y].has(other) ? found(other) : { is: 'none' }
-          const back = rowFor.get(`${other} ${y}`)
-          const pair = g.is === 'none' || !subsidy ? NaN : f.d + g.d - subsidy.net * 1000
-          if (back?.result !== 'subsidy together' || back.together_with !== code) bad.push(`${who}: together with ${other}, but ${other} doesn't say the reverse`)
-          if (!(Math.abs(pair) <= LIMIT)) bad.push(`${who}: with ${other} and the subsidy, the difference is $${pair.toFixed(0)}`)
-          count.together++
-          differ.push(`${who}: ${where}; with ${other}, the two differences come to the subsidy ($${M(subsidy.net * 1000)}M) within $${Math.abs(pair).toFixed(0)}`)
-          continue
-        } else { count.differs++; differ.push(`${who}: ${where}`) }
-        if (said !== (f.is === 'differs' ? '' : f.is)) bad.push(`${who}: the book shows "${f.is}", and ${file} says "${said || 'nothing'}"`)
-      }
-      for (const [key, r] of rowFor) if (key.endsWith(` ${y}`) && !sums[y].has(r.program_code)) bad.push(`${file}: ${key} has no rows in the dashboard's data`)
-      // The export copies the file into common.json
-      const want = Object.fromEntries([...rowFor].filter(([k]) => k.endsWith(` ${y}`)).map(([k, r]) => [k.split(' ')[0], r.result]).sort())
-      if (JSON.stringify(want) !== JSON.stringify(c.book_net?.[y] ?? {})) bad.push(`${y}: common.json's book_net isn't ${file}'s rows for the year. Run scripts/export_dashboard.py`)
-    }
-    lines.push(`${n} program-years, each against the table of net expenditures in its own year's budget book (pages as in mappings/organization-sources.csv)`)
-    lines.push(`${count.own} are within $${LIMIT.toLocaleString('en-CA')} beside the program's own name, and ${count.other} beside another name that ${file} gives; the largest difference is $${worst.toFixed(0)}`)
-    for (const l of renamed) lines.push('  ' + l)
-    lines.push(`${count.subsidy + count.together + count.differs} differ by more than $${LIMIT.toLocaleString('en-CA')}: ${count.subsidy} by the housing subsidy, ${count.together} only match two together, ${count.differs} others`)
-    for (const l of differ) lines.push('  ' + l)
-    lines.push(`${count.none} can't be compared`)
-    for (const l of none) lines.push('  ' + l)
-    lines.push(`${file}: ${rowFor.size} program-years, each as the book shows; every program-year that matches has a row`)
-    report(4, 'the budget books', bad, lines)
   }
+  const count = { own: 0, other: 0, subsidy: 0, together: 0, differs: 0, none: 0 }
+  const differ = [], none = [], renamed = []
+  let worst = 0, n = 0
+  for (const y of years) {
+    const book = books[y].rows
+    const line = name => book.filter(b => norm(b.label) === norm(name) && b.net !== null).at(-1)
+    const subsidy = book.filter(b => norm(b.label).startsWith(SUBSIDY) && b.net !== null).at(-1)
+    const published = new Map([...nameOf[y]].map(([name, code]) => [code, name]))
+    const remainder = code => am.allMoney([sums[y].get(code)], 'program').remainder
+    const found = code => {
+      const row = rowFor.get(`${code} ${y}`), b = line(row?.book_label || published.get(code))
+      if (!b) return { is: 'none' }
+      const d = remainder(code) - b.net * 1000
+      return { is: Math.abs(d) <= LIMIT ? 'matches' : subsidy && Math.abs(d - subsidy.net * 1000) <= LIMIT ? 'subsidy' : 'differs', d, b }
+    }
+    for (const code of sums[y].keys()) {
+      n++
+      const row = rowFor.get(`${code} ${y}`), f = found(code), name = published.get(code), who = `${y} ${code} ${name}`
+      const said = row?.result ?? ''
+      if (f.is === 'none') {
+        count.none++
+        none.push(`${who}: ${book.some(b => norm(b.label) === norm(name)) ? 'listed without a figure' : 'not listed by that name'}; remainder $${M(remainder(code))}M`)
+        if (said) bad.push(`${who}: ${file} says "${said}", but the book has no figure beside ${row.book_label || 'that name'}`)
+        continue
+      }
+      const where = `net budget $${M(f.b.net * 1000)}M (PDF p. ${f.b.pdf_page}), remainder $${M(remainder(code))}M, difference $${M(f.d)}M`
+      if (f.is === 'matches') {
+        worst = Math.max(worst, Math.abs(f.d))
+        if (row?.book_label) { count.other++; renamed.push(`${who}: beside "${row.book_label}" in the book`) } else count.own++
+      } else if (f.is === 'subsidy') { count.subsidy++; differ.push(`${who}: ${where}, which is the book's line for the Toronto Community Housing subsidy`) }
+      else if (said === 'subsidy together') {
+        // Neither matches alone: the two together must, once the subsidy is added
+        const other = row.together_with, g = sums[y].has(other) ? found(other) : { is: 'none' }
+        const back = rowFor.get(`${other} ${y}`)
+        const pair = g.is === 'none' || !subsidy ? NaN : f.d + g.d - subsidy.net * 1000
+        if (back?.result !== 'subsidy together' || back.together_with !== code) bad.push(`${who}: together with ${other}, but ${other} doesn't say the reverse`)
+        if (!(Math.abs(pair) <= LIMIT)) bad.push(`${who}: with ${other} and the subsidy, the difference is $${pair.toFixed(0)}`)
+        count.together++
+        differ.push(`${who}: ${where}; with ${other}, the two differences come to the subsidy ($${M(subsidy.net * 1000)}M) within $${Math.abs(pair).toFixed(0)}`)
+        continue
+      } else { count.differs++; differ.push(`${who}: ${where}`) }
+      if (said !== (f.is === 'differs' ? '' : f.is)) bad.push(`${who}: the book shows "${f.is}", and ${file} says "${said || 'nothing'}"`)
+    }
+    for (const [key, r] of rowFor) if (key.endsWith(` ${y}`) && !sums[y].has(r.program_code)) bad.push(`${file}: ${key} has no rows in the dashboard's data`)
+    // The export copies the file into common.json
+    const want = Object.fromEntries([...rowFor].filter(([k]) => k.endsWith(` ${y}`)).map(([k, r]) => [k.split(' ')[0], r.result]).sort())
+    if (JSON.stringify(want) !== JSON.stringify(c.book_net?.[y] ?? {})) bad.push(`${y}: common.json's book_net isn't ${file}'s rows for the year. Run scripts/export_dashboard.py`)
+  }
+  lines.push(`${n} program-years, each against the table of net expenditures in its own year's budget book (pages as in mappings/organization-sources.csv)`)
+  lines.push(`${count.own} are within $${LIMIT.toLocaleString('en-CA')} beside the program's own name, and ${count.other} beside another name that ${file} gives; the largest difference is $${worst.toFixed(0)}`)
+  for (const l of renamed) lines.push('  ' + l)
+  lines.push(`${count.subsidy + count.together + count.differs} differ by more than $${LIMIT.toLocaleString('en-CA')}: ${count.subsidy} by the housing subsidy, ${count.together} only match two together, ${count.differs} others`)
+  for (const l of differ) lines.push('  ' + l)
+  lines.push(`${count.none} can't be compared`)
+  for (const l of none) lines.push('  ' + l)
+  lines.push(`${file}: ${rowFor.size} program-years, each as the book shows; every program-year that matches has a row`)
+  report(4, 'the budget books', bad, lines)
 }
 
 // 5. The parts equal the mock-up's figures

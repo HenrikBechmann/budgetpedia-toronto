@@ -28,7 +28,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 **Next, in this order**
 
-1. **The rest of the budget backlog,** in three briefs (written 2026-12-27): [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) (Trend's lenses and its missing chart, from Henrik's look at Parks and Recreation), [cbrief-066](cbrief-066-net-budgets-table.md) (net budgets from the budget books) and [cbrief-067](cbrief-067-small-follow-ups.md) (small follow-ups). The dash sentence and the two small dashboard items above are in cbrief-065. Small multiples are dropped (Henrik, 2026-12-27): the trend charts the five largest rows, and readers can tick others.
+1. **The rest of the budget backlog is done** (2026-12-27), in three briefs. cbrief-065's findings 3, 4 and 6 are left for a short brief: [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) (Trend's lenses and its missing chart, from Henrik's look at Parks and Recreation), [cbrief-066](cbrief-066-net-budgets-table.md) (net budgets from the budget books) and [cbrief-067](cbrief-067-small-follow-ups.md) (small follow-ups). The dash sentence and the two small dashboard items above are in cbrief-065. Small multiples are dropped (Henrik, 2026-12-27): the trend charts the five largest rows, and readers can tick others.
 
 2. **"What if" is a separate design, later:** change a group's figure and see the property tax that it implies. It has to show its assumptions, because not every dollar can be cut alone: some costs are set by law or contract, and cutting a cost-shared program can lose the provincial money too.
 

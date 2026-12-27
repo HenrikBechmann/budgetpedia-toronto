@@ -20,6 +20,10 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 - The names of downloaded trend files now say which *Break down* choice was used, when it isn't the one that the selection was made with.
 - The second row of settings is on a pale grey band.
 
+**Data files**
+
+- New: `data/summaries/2019-2026.net-budgets.csv`. It has every line, subtotal and total of the table of net expenditures in the City's budget books for 2019 to 2026, with each year's own budget in thousands of dollars, the label as published, and the page of the PDF. It lets you compare our figures for a program with the City's printed ones without opening eight PDFs. The figures are as printed, with brackets turned into minus signs. An empty figure means that the book prints none, which isn't the same as 0. Two of the 2019 book's totals don't add up, and the `note` column says so.
+
 **Corrections**
 
 - **The 2019 spreadsheet (revision 3) has one amount in a note that is slightly too high.** On *Open items*, revenues without the federal money for refugees should be $12,093.5 million, not $12,093.6 million, because the note started from a rounded amount. The page for 2019 has the right figure. The next revision will correct the note. No total changes.

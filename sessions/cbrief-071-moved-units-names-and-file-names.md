@@ -306,11 +306,35 @@ The list of sentences above has the new words. Before them, it was the same as t
 
 ## Third review
 
-2026-12-28, by the same separate Claude session (Opus), of 22ad16d against 2db3d70. **By reading only so far:** the full checks were using the machine, so I ran none of the code. What I still want to run is at the end.
+2026-12-28, by the same separate Claude session (Opus), of 22ad16d against 2db3d70, by reading only. Then of de74959, which has the fixes: I read all of its code, and ran part of what I had planned. The rest wasn't run, because the full checks needed the machine again.
 
-**Verdict: from reading, nothing has to stop the deploy.** I found nothing wrong in the code, and no link that should stop working. The changed checks do leave gaps, so a pass doesn't prove the new line names. My short run below would.
+**Verdict: no, nothing has to stop the deploy, if the full checks now running on de74959 pass.** I found nothing wrong in the code, and no link that stops working.
 
-**Findings, the most serious first**
+**What I ran on de74959.** My own script compared 1,522 trends (22,565 lines) with 2db3d70. They cover expenses and revenues, for the whole City and selections one or two levels down, by the lens's own lines and by the City's services:
+
+| Lens | Years selected in |
+|---|---|
+| City's services | 2019, 2023, 2026 |
+| Org units, as published | 2024 |
+| Org units, in the 2026 structure | 2022 |
+| Expense and revenue groups | 2026 |
+| Functions | 2025 |
+| Inputs | 2021, 2026 |
+
+- **No faults.** The amounts, the order of the lines, "Published as" and the years left out are the same as in 2db3d70.
+- **Names.** No name has a code in it, and no two lines of a trend share a name. Only the 13 lines of the three shared services changed their names. Each has the program that its own rows have in their latest year. I took this from the rows, not from `mappings/`, so it's separate from check 17.
+- **Links.** Each line's name in 2db3d70, those with a code included, still finds the same line.
+
+**Check 17 is sound,** from reading it. I didn't run it. It works out each service from the amounts of its rows, and takes the names from `mappings/` without the dashboard's code. It closes the three gaps in finding 1. Its limits, none of which has to be fixed before the deploy:
+
+- It compares the names of services only. For programs and activities, it checks only that no two lines share a name, and the names under them.
+- It doesn't try filters, steps, net or transfers, or a selection below a program, such as a service.
+- Two services with the same amounts in every year could pass with each other's names.
+- It accepts any name that a service has had, not only the latest.
+
+The addition to check 12 is right too: it builds the reason from the files. So is the one-line change in `model.ts`: it gives back the plain name to lines that have no code, and touches no others. I read both, and didn't test them.
+
+**Findings on 22ad16d, the most serious first.** What was done about each is in "After the third review".
 
 1. **The checks would not notice a wrong name on these lines. Low to medium for the checks. I see no such fault in the code.**
    - **A code could come back.** "Check 9 fails when a line has a code in its name" is true only for another lens's breakdown, or inside a step. The test sits inside that condition, and looks only at lines that open. By functions with its own lines, the case in my second review, isn't tested. Check 1 accepts it too, because a name that is the same as in 1.8.1 passes.
@@ -328,7 +352,12 @@ The list of sentences above has the new words. Before them, it was the same as t
 - **Check 1.** It still compares amounts, totals, levels and the order of the lines exactly. It excuses the loss of names that end in brackets, as ours. No name in the City's code tables ends that way, so nothing of the City's is excused.
 - **The report's claims** are right, except that check 9 covers less than it says (finding 1). I haven't seen the log of the failure in check 9.
 
-**Still to run, each short:** every line in all lenses, for its name against its own rows; that no two lines in a trend share a name; that every line name in 1.8.1 and in 2db3d70 still finds the same line; that amounts are the same as in 2db3d70; the same with a filter on; and the staffing reason for the six units.
+**Planned but not run:**
+
+- The line names in 1.8.1. Check 1 looks these up in the full run.
+- The staffing reason for the six units. Check 12 now does this.
+- The same comparison with a filter on. No check of the line names covers it.
+- The other years in each lens. Checks 1 and 17 cover them.
 
 **Not checked:** the page in a browser or on a phone, including how the longer names fit in the chart, and the type check and lint.
 

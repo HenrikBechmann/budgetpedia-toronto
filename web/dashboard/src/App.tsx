@@ -663,6 +663,8 @@ export default function App() {
         : <p className="loading">Loading {sideOf(active).year}…</p>}
     </aside>
   )
+  // On a phone, Trend is wider than the screen: a step inside, or back out, shows the new chart from its left edge (cbrief-070)
+  const stepped = () => { if (PHONE) phone.current?.slide('a') }
   const results = (
     <main className="right">
       {notice && <p className="linknote" role="status">{notice}</p>}
@@ -677,8 +679,8 @@ export default function App() {
         <Trend c={c} year={s.a.year} lens={L} path={s.a.path} drill={trendSide.drill} measure={plain} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
           flow={flowOn ? flow : null} flowGap={flowGap} percent={s.percent} onPercent={actions.percent}
           ticked={s.ticked} onTick={actions.tick} staff={s.staff ? s.staffLine : null} staffGap={gap ? staffWhy : ''} onStaff={actions.staffLine} by={T} onBy={actions.by} keptBy={v => (v === baseOf(s.lens) ? s.lens : kept.current.by[v] ?? v)}
-          restate={s.restate} onRestate={actions.restate} onOpen={open => (Array.isArray(open) ? actions.pick('a', open) : actions.drill('a', open))}
-          trail={{ side: 'a', levels: trailLevels(L, s.a.path, fname), onLevel: path => actions.pick('a', path), steps: trendSide.drill, onStep: n => actions.trail('a', n) }}
+          restate={s.restate} onRestate={actions.restate} onOpen={open => { if (Array.isArray(open)) actions.pick('a', open); else actions.drill('a', open); stepped() }}
+          trail={{ side: 'a', levels: trailLevels(L, s.a.path, fname), onLevel: path => { actions.pick('a', path); stepped() }, steps: trendSide.drill, onStep: n => { actions.trail('a', n); stepped() } }}
           groupings={groupings} fileName={`${fileBase(s.a, trendSide.drill.map(st => st.value), `${c.years[0]}-${c.years[c.years.length - 1]}`)}${s.by && !s.staff && !flowOn ? `-by-${T.replace(/[^a-z0-9]+/gi, '-')}` : ''}-trend`}
           onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
       )}

@@ -179,22 +179,24 @@ function open(t, d, yi, lens, p, m, by, drill, name) {
   }
   const some = can.filter((s, i) => [0, 1, 2].some(k => (h + k * 7) % can.length === i) || renamed(s))
   for (const s of some) {
-    const step = !Array.isArray(s.open), at = step ? p : s.open, next = step ? [...drill, s.open] : []
-    const was = model.effectiveMeasure(lens, p, m), now = model.effectiveMeasure(lens, at, m)
-    const { sel, followed } = model.trendSelection(c, ds, d.year, lens, at, now, next)
-    // Selecting Revenues on the left changes the measure from net, where revenues are negative, to revenues
-    const sign = was === 'net' && now === 'revenues' ? -1 : 1
+    const step = !Array.isArray(s.open), next = step ? [...drill, s.open] : []
+    // A click selects the outliner's row (rowPath, as in App.tsx), which can stop above the line's own level. A link can have either
+    const ways = step ? [p] : [s.open, model.rowPath(d, lens, s.open, m)]
+    if (!step && String(ways[0]) === String(ways[1])) ways.pop()
     opened++
-    sel.forEach((x, i) => {
-      const v = x.idx.length ? sign * x.val.reduce((a, b) => a + b, 0) : null
-      if (near2(v, s.values[i])) return
-      // Selecting a service on the left follows it to every program, as before: a step only narrows
-      if (!step && followed) count(odd, 'a service selected on the left, followed to every program that has it', `${name} > ${s.name}`)
-      // An older fault, not from opening names: the agency above a unit is followed by its published name, not by a code
-      else if (!step && v === null && model.LEVELS[lens][at.length - 2] === 'org_agency' && model.isProgram(model.LEVELS[lens][at.length - 1]))
-        count(odd, 'a unit selected on the left By org units, which loses the years when its name was spelled differently (a known fault, to fix)', `${name} > ${s.name}, ${years[i]}`)
-      else bad[9].push(`${name} > ${s.name}, ${years[i]}: ${s.values[i]} as a line, ${v} inside`)
-    })
+    for (const at of ways) {
+      const was = model.effectiveMeasure(lens, p, m), now = model.effectiveMeasure(lens, at, m)
+      const { sel, followed } = model.trendSelection(c, ds, d.year, lens, at, now, next)
+      // Selecting Revenues on the left changes the measure from net, where revenues are negative, to revenues
+      const sign = was === 'net' && now === 'revenues' ? -1 : 1
+      sel.forEach((x, i) => {
+        const v = x.idx.length ? sign * x.val.reduce((a, b) => a + b, 0) : null
+        if (near2(v, s.values[i])) return
+        // Selecting a service on the left follows it to every program, as before: a step only narrows
+        if (!step && followed) count(odd, 'a service selected on the left, followed to every program that has it', `${name} > ${s.name}`)
+        else bad[9].push(`${name} > ${s.name}${at === s.open || step ? '' : ', as clicked'}, ${years[i]}: ${s.values[i]} as a line, ${v} inside`)
+      })
+    }
   }
   const s = can[h % can.length]
   if (Array.isArray(s.open) || drill.length > 1) return

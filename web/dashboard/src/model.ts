@@ -806,9 +806,9 @@ const HOLDS_FROM = 2
 
 /**
  * A trend's selection, year by year: a coded level is followed by the codes that the year shown has under the path,
- * other levels by name. From a service down, the programs and groups above it don't limit the selection: a service that
- * moved is followed to the program that has it, and two programs with it in one year are added up (cbrief-062; Henrik,
- * 2026-12-25). Used by codeTrend and by the staffing trend (staffTrend), so that the two always select alike.
+ * other levels by name, unless they only repeat the program's name. From a service down, the programs and groups above it
+ * don't limit the selection: a service that moved is followed to the program that has it, and two programs with it in one
+ * year are added up (cbrief-062; Henrik, 2026-12-25). Used by codeTrend and by the staffing trend (staffTrend), so that the two always select alike.
  *
  * drill: steps inside the selection (cbrief-069), followed the same way: by the codes that a step's label has in the year
  * shown, or by name. They only narrow the selection: a step at a service doesn't drop the conditions above it, so a line that
@@ -819,12 +819,22 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
   const levels = LEVELS[lens], lookups = LENS_INFO[lens]?.lookups ?? 0
   const ref = ds.find(d => d.year === year) ?? ds[ds.length - 1]
   let conds: { col: Col; values: Set<string>; above?: boolean }[] = [], followed = false
-  const named = [...path], codes = new Set<string>()
-  path.forEach((v, i) => {
-    if (v === ANY) return
+  // Where the levels above a program only repeat its name (copiesNext), as the agency of a unit in no agency does, the
+  // selection is the program, followed by its code: a name would lose the years that spell it differently. The outliner
+  // shows such levels as one row, so a path that stops at one of them goes on to the program (cbrief-070)
+  const unit = levels.findIndex(isProgram)
+  const copies = (p: string[]) => { const s = select(ref, lens, p, 'all'); return s.idx.length > 0 && copiesNext(ref, s, lens, p.length - 1) }
+  let full = [...path]
+  while (full.length && full.length <= unit && copies(full)) full.push(full[full.length - 1])
+  if (full.length <= unit) full = path
+  let copied = unit
+  while (full.length > unit && copied > 0 && full[copied - 1] === full[unit] && copies(full.slice(0, copied))) copied--
+  const named = [...full], codes = new Set<string>()
+  full.forEach((v, i) => {
+    if (v === ANY || (i >= copied && i < unit)) return
     const cc = codeCol(levels[i]), above = i < lookups || isProgram(levels[i])
     if (cc) {
-      const s = select(ref, lens, path.slice(0, i + 1), 'all')
+      const s = select(ref, lens, full.slice(0, i + 1), 'all')
       const set = new Set(s.idx.map(r => label(ref, cc, r)))
       // An activity of a service that has no activity codes is followed by name
       if (set.size && !set.has('')) {
@@ -837,6 +847,8 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
     }
     conds.push({ col: levels[i], values: new Set([v]), above })
   })
+  if (full.length > unit) for (let i = copied; i < unit; i++) named[i] = named[unit]
+  named.length = path.length
   const steps = drill.map(({ col, value }, i) => {
     const cc = codeCol(col)
     const set = new Set(cc ? select(ref, lens, path, 'all', drill.slice(0, i + 1)).idx.map(r => label(ref, cc, r)) : [])

@@ -10,7 +10,8 @@
 //   node ai-scripts/check_trend.mjs --old DIR     check 1 too: DIR holds a copy of web/dashboard/src from before a change
 //
 // Needs Node 24 or later (it runs the TypeScript files as they are). Exits 1 if a check fails.
-//   1  a trend by its own lens, or by inputs, has the same lines, amounts, names and total as the old code gives
+//   1  a trend by its own lens, or by inputs, has the same lines, amounts, names and total as the old code gives. What a click
+//      on a name opens is compared apart, and its differences are counted
 //   2  Trend and One panel, for the same selection, lens, year and measure: the same total; where both split at the same
 //      level, the same amounts to the cent, with names that share a code added together; where they don't, the levels, counted
 //   3  the lines add up to the total in every year, or are short of it by exactly the rows that are never lines (no activity
@@ -20,9 +21,14 @@
 //   6  the notes: the codes that a trend asks notes for all belong to its selection's own rows, and include the selection's
 //   7  the lenses greyed out split nothing in any year, by any grouping, and never include the one that is on
 //   8  at a program under the Budgetpedia groupings, By program and the City service groupings are suggested where they show
-//      the selection's services, and only there, in Trend and in One panel (cbrief-068). In Trend, names open only with
-//      the selecting lens, so another lens has to show the services themselves, not the City's sections or categories.
+//      the selection's services, or names that open into them, and only there, in Trend and in One panel (cbrief-068, 069).
 //      With --old, "(NEW)" marks a sentence that the old code didn't give there
+//   9  names that open (cbrief-069): the trend inside a line has the line's total in every year, one and two steps in. Up to
+//      three lines of each trend are opened, and every line whose code has had more than one name. One of them is then
+//      broken down by its lens and another, and compared with One panel after the same steps, as in checks 2 and 3
+//   10 Toronto Police Service, By program, then its Outsourcing: 2019 and 2026 against output/, read here without that code,
+//      in total and by the City's categories
+//   11 staffing and the two money measures: a program reached as a step inside a group has the same figures as the program itself
 
 import { register } from 'node:module'
 import { readFileSync } from 'node:fs'
@@ -41,6 +47,7 @@ const at = (...p) => path.join(root, ...p)
 const args = process.argv.slice(2), EVERY = args.includes('--years'), LIST = args.includes('--list')
 const [PART, PARTS] = args.includes('--part') ? args[args.indexOf('--part') + 1].split('/').map(Number) : [1, 1]
 const OLD = args.includes('--old') ? path.resolve(args[args.indexOf('--old') + 1]) : null
+const near2 = (a, b) => (a ?? 0) - (b ?? 0) < 0.006 && (b ?? 0) - (a ?? 0) < 0.006
 const src = f => import(at('web/dashboard/src', f))
 const { decode, label } = await src('data.ts')
 const model = await src('model.ts')
@@ -104,8 +111,92 @@ function amounts(d, m) {
   return kept.get(k)
 }
 
-const bad = { 1: [], 2: [], 3: [], 6: [], 7: [], 8: [] }, says = new Map(), levels = new Map(), totals = new Map(), none = new Map(), offs = new Map(), merged = new Map(), gaps = new Map()
-let trends = 0, picks = 0, same = 0
+const bad = { 1: [], 2: [], 3: [], 6: [], 7: [], 8: [], 9: [] }, says = new Map(), levels = new Map(), totals = new Map(), none = new Map(), offs = new Map(), merged = new Map(), gaps = new Map()
+let trends = 0, picks = 0, same = 0, opened = 0, inside = 0, sameInside = 0
+const opens = new Map(), odd = new Map(), levelsIn = new Map(), totalsIn = new Map(), mergedIn = new Map(), gapsIn = new Map(), noneIn = new Map()
+
+/** Check 2: a trend against One panel, for the same year. Returns 1 where both split at the same level, with the same amounts. */
+function panel(t, d, yi, lens, p, eff, by, drill, name, to) {
+  const b = model.breakdown(d, lens, p, eff, by, drill), total = t.total.values[yi] ?? 0
+  if (!near(total, b.total)) {
+    // A step in Trend follows its label's codes, and One panel the label: another name of the year can share the code
+    const wide = drill.some((s, i) => {
+      const cc = model.codeCol(s.col)
+      if (!cc) return false
+      const has = new Set(model.select(d, lens, p, 'all', drill.slice(0, i + 1)).idx.map(r => label(d, cc, r)))
+      return new Set(model.select(d, lens, p, 'all', drill.slice(0, i)).idx.filter(r => has.has(label(d, cc, r))).map(r => label(d, s.col, r))).size > 1
+    })
+    if (t.followed) count(to.totals, 'a service followed to every program that has it in the year', name)
+    else if (wide) count(to.totals, 'a step whose code has two names in the year', name)
+    else to.bad.push(`${name}: total ${total} in Trend, ${b.total} in One panel`)
+  } else if (b.rows.idx.length) {
+    if (t.level === b.level) {
+      const x = t.parts.map(s => s.values[yi]).filter(v => v !== null && Math.abs(v) > 0.006).sort((a, z) => a - z)
+      const y = b.groups.map(g => g.amount).filter(v => Math.abs(v) > 0.006).sort((a, z) => a - z)
+      // One panel lists a year's names, and Trend the codes: two names can share a code
+      const cc = model.codeCol(t.level), z = new Map(), shared = new Map()
+      if (cc) b.rows.idx.forEach((r, j) => { const k = label(d, cc, r); z.set(k, (z.get(k) ?? 0) + b.rows.val[j]); shared.set(k, (shared.get(k) ?? new Set()).add(label(d, t.level, r))) })
+      const w = [...z.values()].filter(v => Math.abs(v) > 0.006).sort((a, q) => a - q)
+      if (x.length === y.length && x.every((v, i) => near(v, y[i]))) return 1
+      if (x.length === w.length && x.every((v, i) => near(v, w[i])) && [...shared.values()].some(s => s.size > 1)) count(to.merged, [...shared].filter(([, s]) => s.size > 1).map(([k, s]) => `${k}: ${[...s].join(' + ')}`).join('; '), name)
+      else to.bad.push(`${name}: ${x.length} lines in Trend and ${y.length} in One panel, at ${t.level}`)
+    } else {
+      const here = t.level ? t.parts.filter(s => s.values[yi] !== null).length : 0
+      count(to.levels, `${by === lens ? 'own lens' : 'another lens'}: Trend at ${t.level ?? 'nothing'}, One panel at ${b.level ?? 'nothing'}; ${here} line${here === 1 ? '' : 's'} in this year`, name)
+    }
+  }
+  return 0
+}
+
+/** Check 3: a trend's lines against its total, in every year. */
+function sums(t, eff, name, to) {
+  years.forEach((y, i) => {
+    const gap = (t.total.values[i] ?? 0) - t.parts.reduce((a, s) => a + (s.values[i] ?? 0), 0)
+    if (!t.level || Math.abs(gap) <= 0.006) return
+    // The rows with no activity, and the City's $0 placeholders, are in the total only
+    const cc = model.codeCol(t.level), s = t.sel.find(q => q.d.year === y), out = new Map()
+    const row = s && amounts(s.d, eff)
+    if (cc && s) s.idx.forEach(r => {
+      const k = label(s.d, cc, r), e = c.codes[cc.replace('_code', '')]?.[k]
+      if (!k || e?.none || e?.hidden) out.set(k || '(no code)', (out.get(k || '(no code)') ?? 0) + (row.get(r) ?? NaN))
+    })
+    if (near([...out.values()].reduce((a, b) => a + b, 0), gap)) count(to.gaps, `${y}: $${gap.toFixed(2)} in rows that are never lines (${[...out.keys()].join(', ')})`, name)
+    else to.bad.push(`${name}, ${y}: $${gap.toFixed(2)}`)
+  })
+  if (!t.level) { if (t.none) count(to.none, t.none, name); else to.bad.push(`${name}: no lines and no reason`) }
+}
+
+/** Check 9: opens lines of a trend, and goes on inside one of them. */
+const INSIDE = { bad: bad[9], levels: levelsIn, totals: totalsIn, merged: mergedIn, gaps: gapsIn, none: noneIn }
+function open(t, d, yi, lens, p, m, by, drill, name) {
+  const can = t.parts.filter(s => s.open), h = hash(name)
+  if (!can.length) return
+  const renamed = s => new Set((s.published ?? []).map(x => x.name)).size > 1
+  const some = can.filter((s, i) => renamed(s) || [0, 1, 2].some(k => (h + k * 7) % can.length === i))
+  for (const s of some) {
+    const step = !Array.isArray(s.open), at = step ? p : s.open, next = step ? [...drill, s.open] : []
+    const { sel, followed } = model.trendSelection(c, ds, d.year, lens, at, model.effectiveMeasure(lens, at, m), next)
+    opened++
+    sel.forEach((x, i) => {
+      const v = x.idx.length ? x.val.reduce((a, b) => a + b, 0) : null
+      if (near2(v, s.values[i])) return
+      // Selecting a service on the left follows it to every program, as before: a step only narrows
+      if (!step && followed) count(odd, 'a service selected on the left, followed to every program that has it', `${name} > ${s.name}`)
+      else bad[9].push(`${name} > ${s.name}, ${years[i]}: ${s.values[i]} as a line, ${v} inside`)
+    })
+  }
+  const s = can[h % can.length]
+  if (Array.isArray(s.open) || drill.length > 1) return
+  const next = [...drill, s.open], eff = model.effectiveMeasure(lens, p, m), other = lenses.filter(l => l !== by)
+  for (const l of [by, other[h % other.length]]) {
+    const say = `${name} > ${s.name} by ${l}`, u = model.trendBy(c, ds, d.year, lens, p, m, l, next)
+    inside++
+    u.total.values.forEach((v, i) => { if (!near2(v, s.values[i])) bad[9].push(`${say}, ${years[i]}: total ${v}, not ${s.values[i]}`) })
+    sameInside += panel(u, d, yi, lens, p, eff, l, next, say, INSIDE)
+    sums(u, eff, say, INSIDE)
+    if (l === by || !drill.length) open(u, d, yi, lens, p, m, l, next, say)
+  }
+}
 const KINDS = { program_code: 'program_code', service_code: 'service_code', activity_code: 'activity_code' }
 ds.forEach((d, yi) => {
   for (const lens of lenses) for (const p of selections(d, lens)) {
@@ -121,45 +212,19 @@ ds.forEach((d, yi) => {
         // 1
         if (old && (by === lens || (model.isTypeLens(by) && !model.isTypeLens(lens)))) {
           const o = by === lens ? old.codeTrend(c, ds, d.year, lens, p, m) : old.inputsTrend(c, ds, d.year, lens, p, m)
-          const say = x => JSON.stringify([x.level, x.charted, x.total, x.parts, x.named, x.followed, x.holders, x.codes, x.programs])
+          const plain = x => x.parts.map(q => { const { open, ...rest } = q; return rest })
+          const say = x => JSON.stringify([x.level, x.charted, x.total, plain(x), x.named, x.followed, x.holders, x.codes, x.programs])
           if (say(o) !== say(t)) bad[1].push(name)
-        }
-        // 2: One panel, for the same year
-        const b = model.breakdown(d, lens, p, eff, by, []), total = t.total.values[yi] ?? 0
-        if (!near(total, b.total)) {
-          if (t.followed) count(totals, 'a service followed to every program that has it in the year', name)
-          else bad[2].push(`${name}: total ${total} in Trend, ${b.total} in One panel`)
-        } else if (b.rows.idx.length) {
-          if (t.level === b.level) {
-            const x = t.parts.map(s => s.values[yi]).filter(v => v !== null && Math.abs(v) > 0.006).sort((a, z) => a - z)
-            const y = b.groups.map(g => g.amount).filter(v => Math.abs(v) > 0.006).sort((a, z) => a - z)
-            // One panel lists a year's names, and Trend the codes: two names can share a code
-            const cc = model.codeCol(t.level), z = new Map(), shared = new Map()
-            if (cc) b.rows.idx.forEach((r, j) => { const k = label(d, cc, r); z.set(k, (z.get(k) ?? 0) + b.rows.val[j]); shared.set(k, (shared.get(k) ?? new Set()).add(label(d, t.level, r))) })
-            const w = [...z.values()].filter(v => Math.abs(v) > 0.006).sort((a, q) => a - q)
-            if (x.length === y.length && x.every((v, i) => near(v, y[i]))) same++
-            else if (x.length === w.length && x.every((v, i) => near(v, w[i])) && [...shared.values()].some(s => s.size > 1)) count(merged, [...shared].filter(([, s]) => s.size > 1).map(([k, s]) => `${k}: ${[...s].join(' + ')}`).join('; '), name)
-            else bad[2].push(`${name}: ${x.length} lines in Trend and ${y.length} in One panel, at ${t.level}`)
-          } else {
-            const here = t.level ? t.parts.filter(s => s.values[yi] !== null).length : 0
-            count(levels, `${by === lens ? 'own lens' : 'another lens'}: Trend at ${t.level ?? 'nothing'}, One panel at ${b.level ?? 'nothing'}; ${here} line${here === 1 ? '' : 's'} in this year`, name)
+          const was = o.parts.filter(q => q.open).length, now = t.parts.filter(q => q.open).length
+          if (JSON.stringify(o.parts.map(q => q.open)) !== JSON.stringify(t.parts.map(q => q.open))) {
+            if (by === lens) bad[1].push(`${name}: the names that open differ, with its own lens (${was} before, ${now} now)`)
+            else count(opens, `by inputs: ${was ? 'some' : 'no'} names opened before, and ${now ? 'some do' : 'none do'} now`, name)
           }
         }
-        // 3
-        years.forEach((y, i) => {
-          const gap = (t.total.values[i] ?? 0) - t.parts.reduce((a, s) => a + (s.values[i] ?? 0), 0)
-          if (!t.level || Math.abs(gap) <= 0.006) return
-          // The rows with no activity, and the City's $0 placeholders, are in the total only
-          const cc = model.codeCol(t.level), s = t.sel.find(q => q.d.year === y), out = new Map()
-          const row = s && amounts(s.d, eff)
-          if (cc && s) s.idx.forEach(r => {
-            const k = label(s.d, cc, r), e = c.codes[cc.replace('_code', '')]?.[k]
-            if (!k || e?.none || e?.hidden) out.set(k || '(no code)', (out.get(k || '(no code)') ?? 0) + (row.get(r) ?? NaN))
-          })
-          if (near([...out.values()].reduce((a, b) => a + b, 0), gap)) count(gaps, `${y}: $${gap.toFixed(2)} in rows that are never lines (${[...out.keys()].join(', ')})`, name)
-          else bad[3].push(`${name}, ${y}: $${gap.toFixed(2)}`)
-        })
-        if (!t.level) { if (t.none) count(none, t.none, name); else bad[3].push(`${name}: no lines and no reason`) }
+        same += panel(t, d, yi, lens, p, eff, by, [], name, { bad: bad[2], levels, totals, merged })
+        sums(t, eff, name, { bad: bad[3], gaps, none })
+        // 9: the City as a whole, programs and the groups above them, and one in ten of the rest
+        if (deep < 2 || hash(name) % 10 === 0) open(t, d, yi, lens, p, m, by, [], name)
         // 6: by lens lines, the codes are in the selection's rows
         if (by !== lens) {
           const has = new Set()
@@ -175,7 +240,7 @@ ds.forEach((d, yi) => {
         ['One panel', model.breakdown(d, lens, p, eff, 'functions', []).reason, l => model.breakdown(d, lens, p, eff, l, []).level]]) {
         const asks = /^Services aren't shown/.test(why ?? ''), alone = PROGRAMS && /^Everything here is in one program,/.test(why ?? '')
         if (!asks && !alone) continue
-        const shows = l => (view === 'Trend' && l !== lens ? /^service/ : /^(service|city_section|city_category)/).test(at(l) ?? ''), x = [shows('structure'), shows('functions.city')]
+        const shows = l => /^(service|city_section|city_category)/.test(at(l) ?? ''), x = [shows('structure'), shows('functions.city')]
         if (/By program/.test(why) !== x[0] || /City service groupings/.test(why) !== x[1]) bad[8].push(`${view}, ${where}: "${why}", by program at ${at('structure')}, City groupings at ${at('functions.city')}`)
         const was = old && (view === 'Trend' ? old.trendBy(c, ds, d.year, lens, p, m, 'functions').none : old.breakdown(d, lens, p, eff, 'functions', []).reason)
         count(says, `${view}: ${why}${old && was !== why ? ' (NEW)' : ''}  [By program: ${at('structure')}; City: ${at('functions.city')}]`, where)
@@ -192,24 +257,24 @@ ds.forEach((d, yi) => {
   }
 })
 console.log(`${picks} selections, ${trends} trends`)
-if (old) report(1, 'the same as the old code gives, by the own lens and by inputs', bad[1])
+if (old) report(1, 'the same as the old code gives, by the own lens and by inputs', bad[1], ['Names that open:', ...counted(opens)])
 report(2, 'Trend and One panel agree', bad[2], [`${same} split at the same level, with the same amounts`, 'Two names with one code, one line in Trend:', ...counted(merged), 'Totals that differ:', ...counted(totals), 'Levels that differ:', ...counted(levels)])
 report(3, 'the lines add up to the total, and no lines means a reason', bad[3], ['Money in the total only:', ...counted(gaps), 'No lines:', ...counted(none)])
 
-// 4: from the files, without the dashboard's code
+// 4 and 10: from the files, without the dashboard's code
+const read = text => {
+  const rows = []; let row = [], f = '', q = false
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i]
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++ } else q = false } else f += ch } else if (ch === '"') q = true
+    else if (ch === ',') { row.push(f); f = '' } else if (ch === '\n') { row.push(f.replace(/\r$/, '')); rows.push(row); row = []; f = '' } else f += ch
+  }
+  if (f || row.length) { row.push(f); rows.push(row) }
+  const head = rows.shift().map(h => h.replace(/^\uFEFF/, ''))
+  return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])))
+}
 if (PART === 1) {
   const bad = [], lines = []
-  const read = text => {
-    const rows = []; let row = [], f = '', q = false
-    for (let i = 0; i < text.length; i++) {
-      const ch = text[i]
-      if (q) { if (ch === '"') { if (text[i + 1] === '"') { f += '"'; i++ } else q = false } else f += ch } else if (ch === '"') q = true
-      else if (ch === ',') { row.push(f); f = '' } else if (ch === '\n') { row.push(f.replace(/\r$/, '')); rows.push(row); row = []; f = '' } else f += ch
-    }
-    if (f || row.length) { row.push(f); rows.push(row) }
-    const head = rows.shift().map(h => h.replace(/^\uFEFF/, ''))
-    return rows.map(r => Object.fromEntries(head.map((h, i) => [h, r[i]])))
-  }
   const LINE = args.includes('--line') ? args[args.indexOf('--line') + 1] : 'Outsourcing'
   const t = model.trendBy(c, ds, 2026, 'inputs', ['expense', LINE], 'expenses', 'structure')
   if (t.level !== 'program') bad.push(`the lines are at ${t.level}, not at the program`)
@@ -236,5 +301,47 @@ if (PART === 1) {
 report(6, 'the notes asked for', bad[6])
 report(7, 'the lenses greyed out', bad[7], counted(offs))
 report(8, 'the groupings suggested', bad[8], counted(says))
+report(9, 'names that open', bad[9], [`${opened} lines opened, ${inside} of them broken down again; ${sameInside} split as One panel does, with the same amounts`,
+  'Lines whose total differs once opened:', ...counted(odd), 'Two names with one code, one line in Trend:', ...counted(mergedIn), 'Totals that differ from One panel:', ...counted(totalsIn),
+  'Levels that differ from One panel:', ...counted(levelsIn), 'Money in the total only:', ...counted(gapsIn), 'No lines:', ...counted(noneIn)])
+if (PART === 1) {
+  const bad = [], lines = [], P = 'Toronto Police Service', drill = [{ col: 'line', value: 'Outsourcing' }]
+  const list = model.trendBy(c, ds, 2026, 'structure', [P], 'expenses', 'inputs'), s = list.parts.find(x => x.name === 'Outsourcing')
+  if (JSON.stringify(s?.open) !== JSON.stringify(drill[0])) bad.push(`Outsourcing opens ${JSON.stringify(s?.open)}`)
+  const t = model.trendBy(c, ds, 2026, 'structure', [P], 'expenses', 'inputs', drill)
+  for (const y of [2019, 2026]) {
+    const by = new Map()
+    for (const r of read(readFileSync(at('output', `${y}.normalized-budget.csv`), 'utf8')))
+      if (r.program.trim() === P && r.group === 'Outsourcing' && r.adj_type === 'expense') by.set(r.category, (by.get(r.category) ?? 0) + Number(r.amount))
+    const i = years.indexOf(y), sum = [...by.values()].reduce((a, b) => a + b, 0)
+    const x = [...by.values()].filter(v => Math.abs(v) > 0.006).sort((a, b) => a - b), z = t.parts.map(q => q.values[i]).filter(v => v !== null && Math.abs(v) > 0.006).sort((a, b) => a - b)
+    lines.push(`${y}: $${sum.toFixed(2)} in output/, $${t.total.values[i]?.toFixed(2)} in Trend; ${[...by].map(([k, v]) => `${k} $${v.toFixed(2)}`).join(', ')}`)
+    if (!by.size || !near(sum, t.total.values[i])) bad.push(`${y}: the totals differ`)
+    if (x.length !== z.length || x.some((v, j) => !near(v, z[j]))) bad.push(`${y}: by category, ${x.length} in output/ and ${z.length} in Trend (at ${t.level}), or their amounts differ`)
+  }
+  report(10, `${P}'s outsourcing against output/`, bad, lines)
+}
+if (PART === 1) {
+  const { staffTrend } = await src('staffing.ts'), { flowTrend } = await src('allmoney.ts')
+  const bad = [], apart = new Map(), d = ds[ds.length - 1]
+  let n = 0
+  for (const lens of ['functions', 'organization', 'functions.city']) for (const g of model.children(d, lens, [], 'all')) {
+    const programs = new Set(model.select(d, lens, g.path, 'all').idx.map(r => label(d, 'program', r)))
+    for (const v of programs) {
+      const step = [{ col: 'program', value: v }], name = `${lens} ${g.label} > ${v}`
+      const rows = (l, p, s) => model.trendSelection(c, ds, d.year, l, p, 'all', s).sel.map(x => x.idx.length)
+      const x = rows(lens, g.path, step), y = rows('structure', [v], [])
+      n++
+      const a = staffTrend(c, ds, d.year, lens, g.path, 'expenses', step).total.figs, b = staffTrend(c, ds, d.year, 'structure', [v], 'expenses').total.figs
+      const e = flowTrend(c, ds, d.year, lens, g.path, false, step).all, f = flowTrend(c, ds, d.year, 'structure', [v], false).all
+      years.forEach((yr, i) => {
+        if (x[i] !== y[i]) { count(apart, `${lens}: the group holds ${x[i] ? 'part' : 'none'} of the program that year (not compared)`, `${name}, ${yr}`); return }
+        if (JSON.stringify(a[i]) !== JSON.stringify(b[i])) bad.push(`${name}, ${yr}: staffing`)
+        if (JSON.stringify(e[i]) !== JSON.stringify(f[i])) bad.push(`${name}, ${yr}: the money measures`)
+      })
+    }
+  }
+  report(11, 'staffing and the money measures inside a step', bad, [`${n} programs, each year`, ...counted(apart)])
+}
 console.log(failed ? `\n${failed} check${failed > 1 ? 's' : ''} failed` : '\nAll the checks passed')
 process.exit(failed ? 1 : 0)

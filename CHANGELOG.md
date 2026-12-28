@@ -9,6 +9,17 @@ What has changed in Budgetpedia Toronto's figures, data files, [front page](http
 
 The list starts on December 19, 2026, when the first spreadsheet was published. Each yearly spreadsheet has a revision number, and the earlier revisions stay available. The pages in `docs/` link to them, and explain the changes in more detail.
 
+## 2026-12-28
+
+**Dashboard and front page**
+
+- Dashboard 1.8.0: **in Trend, you can click most names to look inside them, whichever lens the breakdown uses.** For example, select Toronto Police Service, break it down *By inputs*, and click *Outsourcing* to follow its parts from 2019 to 2026. Before, names opened only when the breakdown used the same lens as the selection. The totals inside are the same as the line's. Older links still work. No figure changed.
+- Every trend now has the row of links that says where you are, and takes you back up.
+- On a phone, tap a name in a trend chart, and a *Look inside* button appears below the chart.
+- *Select* is now *Select, by lens*, and *Break down* is *Further breakdown, by lens*.
+- Chart titles are shorter. They name the selection only, and the line below says what it's part of.
+- In the second row of settings, the grey band is behind the three settings that say how figures are shown. *Programs*, which chooses which programs count, is on white.
+
 ## 2026-12-27
 
 **Dashboard and front page**

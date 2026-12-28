@@ -1,6 +1,6 @@
 ---
 title: Names open under any lens in Trend
-status: done (review next)
+status: done
 written: 2026-12-28
 written_at: ecb08ec
 depends_on: none
@@ -77,3 +77,37 @@ Run by the planner session on 2026-12-28 (Opus). Code: a2a1c78. Check: f40d63d a
 **Not checked:** Safari and Firefox, and a real phone.
 
 **For the skill:** nothing. This is about the dashboard only.
+
+## Review
+
+2026-12-28, by a separate Claude session (Opus). It covers both parts that aren't deployed: d7f59a2 (the five interface changes), and a2a1c78, f40d63d and cf1a02a (this brief and its check). I read the Report only after my own checks.
+
+**Verdict: passes.** I found no wrong figure, total, title, citation, link or note that this change brings in. Nothing below needs to stop the deploy. Finding 1 is the one a reader could be misled by, and it's already in the live version.
+
+**What I checked, and how**
+
+- **Figures.** I worked out 5,319 random trends from `output/` and `mappings/` with my own code: every lens (the 2026 structure too), all eight years, four measures, and none to three steps. All 66,814 lines and every total match to the cent. The Police's outsourcing is $51,583,024.26 in 2019 and $97,684,375.26 in 2026, as the Report says.
+- **Clicks.** About 264 random clicks and 71 reloads in a browser. Each opened total is the line's in all eight years, except where the left selection is followed by design, and in finding 1. Reloading gives the same page. No console errors.
+- **Old against new.** 25 addresses in the live 1.7.2 and in this build, in all three views, with staffing and an old `drill=` link. Only the wording and layout changes that were asked for differ. No figure does.
+- **The five interface changes.** All five are there and work, on a phone too (390 pixels). The settings band holds from 600 to 1,280 pixels.
+- **Words that follow the steps.** Title, small print, breadcrumb, notes, citation, print line, saved chart, file names and downloaded table. Also links with a step that is missing or unknown, a filter with a step, staffing, and both money measures. I read `about.md`. Its new sentence is right.
+- **The project's checks.** `check_trend.mjs --part 1/5 --old` (against ecb08ec), `check_staffing.mjs`, `check_all_money.mjs`, `check_support.mjs` and the type check pass. Lint gives 31 warnings, as the Report says.
+- **The check itself.** I put six faults into a copy of the code, and ran the check on it, to see which ones it notices (finding 2).
+
+**Findings, the most serious first**
+
+1. **Dashes that say a unit had no budget, when it did. Older, and in the live version. Doesn't stop the deploy.** In Trend, by org units, choose 2024, then City operations › Infrastructure Services, and click "Policy, Planning, Finance and Administration". Its years 2025 and 2026 turn into dashes, in the total too. The small print says that a dash means the service "isn't in this selection's budget that year". That isn't true: the line just clicked has expenses of $8.4 million and $9.5 million there. This is the fault in cbrief-070, which says "No figure that is shown is wrong: years are missing". The figures are right, but the sentence beside them is wrong. I'd run cbrief-070 soon. My own count of its reach is 40 names, one of them in two areas, which gives its 41. (`model.ts`, `trendSelection`, line 817; `Trend.tsx`, about line 844.)
+2. **`check_trend.mjs` can pass while some things are wrong inside a step. Medium, for the check only. Doesn't stop the deploy.** It noticed two of my six faults: a step that follows the label and not the code, and a label with two codes that opens. The second was noticed in part 2/3 but not in the smaller part 1/12. It passed with these four:
+   - Services and programs never open as steps. Check 9 opens only what is marked as opening, so nothing says which names should open.
+   - The breakdown inside a step skips a level. Checks 2 and 9 only count different levels, as the check's header says. Nobody is told when the count changes.
+   - Every step has a wrong name, and the notes that belong to it are lost.
+   - The lenses greyed out ignore the steps. Check 7 looks only at the left selection.
+
+   It also doesn't try the 2026 structure, filters, titles, citations or addresses. My other checks covered all of these for this version, but a later change could break them unnoticed. To close the gap, list some names that must open, with the level and the name each must give.
+3. **"by City's category" is clumsy. Low, and older. Doesn't stop the deploy.** Break the City down By inputs in Trend, and open Expenses, then Grants and transfers. The title says "by City's category", and the small print "Each City's category is one line for all years". With one category, it says "Everything here is in one City's category". More readers will meet it now, because statement lines open anywhere. "City category" would do. (The name is in `mappings/lens-levels.csv`, line 15. It's used at `Trend.tsx` lines 799 and 844, and `model.ts` line 265.)
+4. **On a phone, the new title can start out of sight. Low, new. Doesn't stop the deploy.** At 390 pixels, open the Police's trend by inputs as a chart, scroll the chart right to "Outsourcing", tap it, then "Look inside Outsourcing". The new chart stays scrolled to the right, so its title reads "y, 2019 to 2026" until you scroll back. The breadcrumb above it is right. The chart should go back to its left edge when its selection changes. (`Chart.tsx`, about line 550.)
+5. **File names are cut at 60 characters. Low, and older. Doesn't stop the deploy.** For Outsourcing in the Office of the Chief Financial Officer and Treasurer, the table's name ends in "-outsourc-by-inputs-trend-table.csv". With the program as a step, the line isn't in the name at all. So two different tables can get one file name. The file itself gives the full path. (`App.tsx`, `fileBase`, about line 416.)
+
+**The Report's claims.** Those I tested are true: the design's points, the totals, the Police's figures, the fault for cbrief-070, the lint count, the sentence in About, and the credit line left as it was in One panel. I ran one part of five of `check_trend.mjs`, so I didn't confirm its full counts (987 selections, 4,681 lines opened, 307 sentences).
+
+**Not checked:** Safari and Firefox, a real phone, a real printer, the other four parts of `check_trend.mjs`, and `--years`.

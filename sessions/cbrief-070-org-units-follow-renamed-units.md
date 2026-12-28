@@ -1,6 +1,6 @@
 ---
 title: By org units, a unit's trend keeps the years before and after its name changed
-status: waiting (on Henrik's OK to run it)
+status: running
 written: 2026-12-28
 written_at: f40d63d
 depends_on: cbrief-069

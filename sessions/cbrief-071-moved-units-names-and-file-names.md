@@ -195,4 +195,40 @@ Expenses, one line for each unit and area, 96 in all. The page adds, for the uni
 
 ## Review
 
-_(added by a fresh session)_
+2026-12-28, by a separate Claude session (Opus), of cdc2fe2, e8a63b6 and 542dd79, against 1.8.1 (30f5cf6). I worked out which units moved, when and to where, and their published names, from `mappings/` and `output/` with my own code, before I relied on the Report.
+
+**Verdict: no finding stops the deploy, once Henrik approves the words.** Nothing that a reader sees is worse than in 1.8.1, and no amount changed. Two things should be fixed first if there is time. Finding 1 is the brief's own example, reached another way. Finding 2 gives our own words as the City's names, and it's now in titles and citations.
+
+**What I checked, and how**
+
+- **The sentences for units and areas.** 5,616 trends By org units: every group, area, agency and program, in every year, for expenses, revenues, net cost and transfers. For expenses and net cost, every year, place and name is what I expected. For revenues and transfers, 36 differ (finding 3). The amounts match `output/`.
+- **The words.** I collected the sentences of 13,654 selections in all six lenses (1,895 different ones), read them, and looked up every "Published as" name in the City's files in `working/` (finding 2).
+- **Staffing and the two measures of all the money.** 360 selections, By org units and By program. The titles and sentences are the same as for amounts. Every year that is elsewhere has its reason and no count, and no other year has one.
+- **Switching structure.** Every path to a group, area, agency, program or service, in all eight years and both directions. Every agency, program and service arrives at the same rows.
+- **File names.** About 830,000, for 2019, 2022 and 2026, with one step from every lens. No two selections with different words share a name.
+- **Against 1.8.1.** 492 trends over all lenses and measures: the levels, lines, amounts and line names are the same.
+- **In a browser** (headless Chromium, desktop). Ten views of 1.8.2, and one beside 1.8.1. I also used the area names, the structure switch and back, the browser's Back, the citation, the downloaded table and the saved drawing (SVG). They carry the sentences. No console errors.
+- **Emulated phones,** 412 and 360 pixels wide, one view each.
+- **"City category".** Only the name and the dates changed in `lenses.json`.
+
+**Findings, the most serious first**
+
+1. **A moved unit selected By program still gets the old, wrong explanation. Low to medium. Older, but it's the brief's own example, and the Report doesn't mention it.** Choose By program, 2019, Parks, Forestry & Recreation, then Trend, By org units. Click "Community and Social Services". 2026 is a dash, though the unit has $476.5 million that year under Community and Emergency Services. No sentence says so, and nothing points to the 2026 structure. The small print still says "Another program may have had it". Staffing still says "No staff are budgeted here". Those are the two statements that the brief set out to replace. I saw it in the browser, the same in 1.8.1 and 1.8.2. My code finds it for all 27 units that moved. By program is the lens that the page opens with, so readers will meet it. The cause: `trendSelection` works out `moved` only when the unit itself was selected in a lens that places it by year, not when an area is a step inside the unit.
+2. **"Published as" sometimes gives our words, not the City's. Low to medium: it's a wrong quotation, though no figure is affected. New in titles, citations, saved charts and downloads. The lines one level up already said it in 1.8.1.**
+   - By functions, under the City service groupings, we add the program's name to a service name that several programs share. The sentence gives it as published: "Published as Corporate Accounts (Non-Program Expenditures) (2019 to 2026)." The City's name is "Corporate Accounts", so this service was never renamed. Nine service names are affected, such as "FIFA World Cup", "Facilities Management" and "Homeless and Housing First Solutions". One is "Published as Not assigned (Seniors Services and Long-Term Care) (2023)", where the City gave no service at all.
+   - By inputs, Internal transfers › Parking Authority dividend › Dividend To City (added) says "Published as (added) Dividend To City (2022 to 2026)." That row is ours.
+   - To fix it, compare and quote the City's label, and leave out added rows.
+3. **In Revenues and Internal transfers, the years can be too few. Low. New in the title.** The sentence looks only at years with rows of the measure shown, but it reads as a statement about the unit. In 36 of the 5,616 trends it's short. Revenues of the Toronto and Region Conservation Authority: "Published as Toronto & Region Conservation Authority (2019)". It had that name until 2024. Internal transfers of 311 Toronto, from Internal Corporate Services: "leaves out 2023, when Customer Experience is under … Corporate Services". It's there from 2023 to 2026, and all four years are dashes. The Report's list covers expenses only, and doesn't say that other measures differ. To fix it, take names and places from all of the unit's rows.
+4. **Two different downloads have the same file name. Low, and older.** Parks and Recreation in 2026, "As published" (one year of figures) and "In the 2026 structure" (eight years), both download as `budgetpedia-toronto-2019-2026-city-operations-community-and-emergency-services-parks-and-recreation-trend-table.csv`. The new line sends readers from the first to the second. The name doesn't give the measure either. The heading inside the file does tell them apart. The brief asked only that different selections differ, and they do.
+5. **On a phone, the new sentences run off the side. Low. The layout is older.** At 412 and 360 pixels, the small print is part of the chart, and the chart is wider than the screen. A reader has to scroll sideways to read "This trend leaves out …". The line that points to "Years" does wrap. The page itself isn't too wide, but the Report's "the text wraps, and nothing runs off the side" isn't right for the title.
+6. **A renamed area reads as a move. Low, and for Henrik to judge.** Internal Corporate Services became Corporate Services in 2023, which `mappings/codes.org-areas.csv` calls a pure rename. So six units, such as Fleet and Technology Services, "leave out" years because they are "under" the other name. That's true as written, but a reader may think that they moved.
+7. **Small wording points. Low.** Two names used in one year are joined by " / " without a word about why: "FIFA / FIFA World Cup (2025)". Past years are in the present tense: "leaves out 2019 to 2022, when Toronto Fire Services is under …". "Was under" would read better for years gone by.
+
+**The Report's claims**
+
+- **True, by my own tests:** no amount changed, all 96 sentences in the list, the same sentences in staffing and the money measures, the switch that keeps the unit, the file names, the date in "Groupings as of", and the breadcrumb's older name after a switch.
+- **True, from the logs only:** 2,317 selections, 18,482 trends, 10,014 lines opened, the staffing and money checks, and the 16 faults noticed.
+- **Not quite right:** the phone (finding 5).
+- **Less than the whole:** the list shown to Henrik has only units and areas, for expenses. Renamed services, activities and categories get the sentence too: 341 titles in all, over the six lenses, by my count. The Report says so only in general, and that's where finding 2 is.
+
+**Not checked:** Safari and Firefox, a real phone, a printer, the PNG picture, the type check, lint, and `check_support.mjs`. I ran only checks 12 to 14 of `check_trend.mjs`, in a small part (1/60), and they passed. I didn't repeat the six full parts, check 15, `check_staffing.mjs`, `check_all_money.mjs` or the faults put in on purpose. Nobody has run checks 1 to 14 in full on e8a63b6. My own comparison with 1.8.1 on that code covers 492 trends.

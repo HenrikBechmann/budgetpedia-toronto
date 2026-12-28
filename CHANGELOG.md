@@ -19,6 +19,11 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 - *Select* is now *Select, by lens*, and *Break down* is *Further breakdown, by lens*.
 - Chart titles are shorter. They name the selection only, and the line below says what it's part of.
 - In the second row of settings, the grey band is behind the three settings that say how figures are shown. *Programs*, which chooses which programs count, is on white.
+- Dashboard 1.8.1: on a phone, opening a name in a trend, or using the row of links, now brings you back to the top and left edge of the new trend. Before, its title could be out of sight.
+
+**Corrections**
+
+- **In Trend, *By org units*, about 40 units were missing the years in which the City spelled their name differently** (fixed in 1.8.1). For example, *Policy, Planning, Finance & Administration*, selected in 2024, had dashes for 2025 and 2026, when the City's file calls it *Policy, Planning, Finance and Admin*. The small print beside them was wrong about why. Those years are now filled in, and match the unit's line one level up. No amount that was shown before has changed. The title now gives the unit's latest name, as *By program* does, even for years when it had another. A unit that moved to another area still shows dashes for the years that it was in the other one.
 
 ## 2026-12-27
 

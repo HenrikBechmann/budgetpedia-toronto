@@ -1,6 +1,6 @@
 ---
 title: By org units, a unit's trend keeps the years before and after its name changed
-status: running
+status: done
 written: 2026-12-28
 written_at: f40d63d
 depends_on: cbrief-069
@@ -63,3 +63,31 @@ Run by the planner session on 2026-12-28 (Opus). Code and check: 454af1f. No fig
 **Not checked:** Safari and Firefox, and a real phone. `check_support.mjs` wasn't run, because the property tax page doesn't use this code.
 
 **For the skill:** nothing. For the checks: open names the way the page does, through `rowPath`.
+
+## Review
+
+2026-12-28, by a separate Claude session (Opus), of 454af1f, 8610e2a and 39f2adb. I worked out the expected amounts from the data with my own code before I relied on the Report.
+
+**Verdict: passes. No finding stops the deploy.** By org units, a unit's trend now has the same amounts as its line one level up, in every year. No amount that 1.8.0 shows has changed or gone. The phone fix works too.
+
+**What I checked, and how**
+
+- **Amounts against the data.** I added up every unit's expenses, revenues, net cost and transfers from `output/` and `mappings/`, with my own script. I compared 4,080 trends By org units as published: 1,020 paths (group, area, agency and unit), in every year that has them. None differ in the new code. In 1.8.0, 850 differ, for 40 names.
+- **As a click selects them.** 2,022 lines, opened through `rowPath`: each has the line's amounts, the same empty years and the same name.
+- **The other lenses and settings.** New code against 1.8.0, for expenses in all six lenses (the 2026 structure too), with no filter, rate-supported only and tax-supported only. Amounts differ only By org units as published, where 468 missing ones are filled in and none is changed.
+- **Staffing and the money measures.** 7,128 unit-years each of positions, "from" and "to", against By program: none differ in the new code, and 468 do in 1.8.0.
+- **In a browser** (headless Chromium, 1.8.1 beside a copy of 1.8.0). I opened four units from their lines: Policy, Planning, Finance & Administration (2024), Parks, Forestry & Recreation (2019), the Office of the Controller (2023), and Environment & Energy (2020). Each total is the line's. Reloading, and direct links in both forms (stopping at the agency, or going on to the program), give the same page. For all four I compared the amounts and staffing pages with 1.8.0. For the first, also By inputs, revenues, both money measures and a filter. Only the filled years, and the names and order that follow from them, differ.
+- **Around the figures.** For three of the four units: the downloaded table, the citation, a name opened inside the unit, and the browser's Back. For the first, the saved chart's file name and a step By inputs. The same unit reached from By inputs on the left also has its line's total. One panel and Compare give the same text as in 1.8.0, for one unit. No console errors.
+- **Phone screens** (390 and 412 pixels, emulated). I scrolled right and down, then used a name in the table, the breadcrumb and "Look inside", in amounts and staffing. All 18 times, the results came back to the left edge and the top. In 1.8.0 they don't.
+- **The project's checks.** `check_trend.mjs --part 1/12`, with `--old` set to 1.8.0: every check passes but check 1, as the Report says. The type check passes, and lint gives 31 warnings.
+
+**Findings, the most serious first**
+
+1. **A title can give a unit a name it didn't have there. Low, and it now reaches more pages. Doesn't stop the deploy.** By org units, choose 2020, then City operations › Internal Corporate Services, and click "Environment, Climate and Forestry". The title and the citation say "Environment, Climate and Forestry … In City operations › Internal Corporate Services". The unit was called Environment & Energy, then Environment & Climate, in that area, and left it after 2022. The line one level up says "Published as Environment & Energy (2020 to 2021); Environment & Climate (2022)", but the opened page doesn't. Only its breadcrumb has the name of the year shown, and the heading of the downloaded table has the latest name alone. The amounts are right. By the City's published labels, 9 of the 90 pairs of unit and area have a latest name that was never used in that area. By program already works this way, so it's consistent. Repeating the line's "Published as" words under the title, and in the citation and the table, would settle it for both lenses. (`model.ts`, `trendSelection`, where `named` is set; the titles in `Trend.tsx`.)
+2. **Staffing keeps the other name. Low, and older. Doesn't stop the deploy.** For the same selection, amounts are titled "Policy, Planning, Finance and Administration", and staffing "Policy, Planning, Finance & Administration". Before this change the two agreed By org units. A reader who switches between them may think that they are two units. (`Trend.tsx`, `StaffTrendView`.)
+3. **A unit that changed area still ends in dashes. Older, and outside this brief. Doesn't stop the deploy.** Parks and Recreation, opened from Community and Social Services, has no 2026. The small print says "Another program may have had it", and staffing says "No staff are budgeted here". In fact the same program is in Community and Emergency Services that year. The 2026 structure shows it in full ($476.5 million in 2026). A sentence pointing there would help.
+4. **`check_trend.mjs` doesn't try the 2026 structure. Low, for the check only.** Titles and codes change there too, without any change in amounts: 181 names and 469 sets of codes, of 4,924 selections. The Report now says so. cbrief-069's review noted the same gap.
+
+**The Report's claims.** Those I tested are true: the usual click stops at the agency, the title takes the latest name, no shown amount changed, the counts of 987 selections and 9,510 trends (from the logs), check 1 as the only one that fails, the type check, lint, and the phone. In 2021 the Office of the Controller does have all of its area's revenue. Its name doesn't open from the area's trend there, in 1.8.0 either, and a direct link to it gives the right figures. In the four units I compared, no note was added or lost, so I haven't seen an example of "the notes on that code show".
+
+**Not checked:** Safari and Firefox, a real phone, a printer, and the other parts of `check_trend.mjs`. I read the logs of `check_staffing.mjs` and `check_all_money.mjs`, but didn't run them again. I didn't confirm the split of check 1's 814 differences, or the counts of 592 and 33,104 amounts. The full comparison of the other lenses with 1.8.0 covers expenses only.

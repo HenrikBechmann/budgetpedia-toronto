@@ -8,7 +8,7 @@ Last updated: 2026-12-28
 
 For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 27 is in this file's git history (35a0438).
 
-**Where things stand.** Everything finished is pushed, and nothing of ours is running. Dashboard 1.8.0, 1.8.1 and 1.8.2 all went live on December 28, the last from 480fa31 (Henrik approved each beforehand). All 20 live files match the build, and the live pages were opened in Chromium, on a desktop and an emulated phone. The front page says "December 28, 2026 (3)": change it on every deploy. The next deploy needs a new approval. No brief is waiting.
+**Where things stand.** Everything finished is pushed, and nothing of ours is running. Dashboard 1.8.0, 1.8.1 and 1.8.2 all went live on December 28, the last from 480fa31 (Henrik approved each beforehand). All 20 live files match the build, and the live pages were opened in Chromium, on a desktop and an emulated phone. The front page says "December 28, 2026 (3)": change it on every deploy. The next deploy needs a new approval. [pbrief-021](pbrief-021-audit-of-the-work-so-far.md), an audit of the work so far, waits for Henrik to read it.
 
 **Done on December 28**
 - 1.8.0: [cbrief-069](cbrief-069-open-names-under-any-lens-in-trend.md), names open under any lens in Trend, a breadcrumb and shorter titles, "Select, by lens" and "Further breakdown, by lens", and *Programs* on white (Henrik's interface changes, first numbered 1.7.3).
@@ -28,7 +28,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - "What if" is dropped: no modelling for users.
 - Small multiples are dropped: the trend charts the five largest rows, and readers can tick others.
 
-**Next.** The budget backlog is done, so ask Henrik what comes next. What's left has its own time: the next spreadsheet revisions and the chart in January (both under "Still open from earlier days"), and 2027.
+**Next.** The audit in pbrief-021, once Henrik has read it (no rush; Henrik, 2026-12-28). It finds and doesn't fix, and no new dashboard features start meanwhile. What else is left has its own time: the next spreadsheet revisions and the chart in January (both under "Still open from earlier days"), and 2027.
 
 **Worth knowing:** a push with a new all-years zip needs `git -c http.postBuffer=20000000 push`. No separate session has reviewed the wording of the six trend notes changed in 1.6.1.
 

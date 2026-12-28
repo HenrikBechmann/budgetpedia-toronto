@@ -49,6 +49,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
+| [cbrief-071](cbrief-071-moved-units-names-and-file-names.md) | A trend says when its unit moved and which names it was published under, and long file names stay different (version 1.8.2) | running (Henrik asked for it, 2026-12-28); the deploy needs a separate yes |
 | [cbrief-070](cbrief-070-org-units-follow-renamed-units.md) | By org units, a unit's trend keeps the years before and after its name changed (version 1.8.1) | done and reviewed 2026-12-28 (passes; four low findings, none stops the deploy); deployed 2026-12-28 from 4b88deb as 1.8.1 (Henrik approved it beforehand, 2026-12-28) |
 | [cbrief-069](cbrief-069-open-names-under-any-lens-in-trend.md) | Names open under any lens in Trend (version 1.8.0) | done and reviewed 2026-12-28 (passes; five findings, none stops the deploy); deployed 2026-12-28 as 1.8.0 (Henrik approved it beforehand, 2026-12-28) |
 | [cbrief-068](cbrief-068-trend-leftovers.md) | Three small fixes to Break down in Trend (version 1.7.1) | done and reviewed 2026-12-27 (passes; its one real finding is fixed); the wording is approved (Henrik, 2026-12-27); deployed 2026-12-27 from 4104c69 |

@@ -1,6 +1,6 @@
 {
  "groupings_as_of": {
-  "date": "2026-12-25",
+  "date": "2026-12-28",
   "complete": true,
   "files": {
    "codes.programs.csv": "2026-12-21",
@@ -8,7 +8,7 @@
    "filters.csv": "2026-12-22",
    "lens-grouping-levels.csv": "2026-12-25",
    "lens-groupings.csv": "2026-12-25",
-   "lens-levels.csv": "2026-12-22",
+   "lens-levels.csv": "2026-12-28",
    "lens-notes.csv": "2026-12-25",
    "lenses.csv": "2026-12-22",
    "program-filters.csv": "2026-12-21",
@@ -64,7 +64,7 @@
     },
     {
      "column": "category",
-     "name": "City's category",
+     "name": "City category",
      "lookup": false
     },
     {

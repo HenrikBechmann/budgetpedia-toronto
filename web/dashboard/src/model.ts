@@ -791,12 +791,20 @@ export interface CodeLines {
   steps: string[]        // the names of the steps after it, likewise (cbrief-069)
   sel: { d: YearData; idx: number[] }[]   // the selection's rows in each year
   programs: number       // how many programs it has, in any year
+  published: Published[] // the names that the innermost item selected was published under, where they differ (cbrief-071)
+  moved: Moved | null    // the years in which the unit selected is in another area, so that the trend leaves them out (cbrief-071)
   followed: boolean      // a selection at a service or below, followed whatever program or group holds it
   holders: Holder[]      // for a selection at a service or below: the programs that hold it, where there are two or more
   codes: string[]        // the codes of the selection and of its lines: a trend note on any of them is shown
   reason?: string        // why only the total is charted
   none?: string          // why there are no lines: nothing splits (cbrief-065)
 }
+
+/** A name that a line or a selection was published under, other than its latest, and the years. */
+export interface Published { name: string; years: number[] }
+
+/** A unit that isn't always in the area selected: its name, and where it is in the years that the trend leaves out. */
+export interface Moved { name: string; years: number[]; places: { place: string; years: number[] }[] }
 
 /** A program that holds a trend's service, and the years it does. */
 export interface Holder { name: string; years: number[] }
@@ -815,10 +823,13 @@ const HOLDS_FROM = 2
  * opens has the same figures inside as it had as a line.
  */
 export function trendSelection(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], m: RowMeasure, drill: Step[] = []):
-  { sel: Selected[]; named: string[]; steps: string[]; codes: Set<string>; followed: boolean; holders: Holder[] } {
+  { sel: Selected[]; named: string[]; steps: string[]; codes: Set<string>; followed: boolean; holders: Holder[]; published: Published[]; moved: Moved | null } {
   const levels = LEVELS[lens], lookups = LENS_INFO[lens]?.lookups ?? 0
   const ref = ds.find(d => d.year === year) ?? ds[ds.length - 1]
-  let conds: { col: Col; values: Set<string>; above?: boolean }[] = [], followed = false
+  // placed: a condition on a level where a lens places programs year by year, so that a unit can leave it
+  let conds: Cond[] = [], followed = false
+  // The innermost item with one code, for the names it was published under, and the innermost unit, for the years it's elsewhere
+  let inner: { col: Col; name: string } | null = null, holds: { lens: Lens; name: string; cond: Cond } | null = null
   // Where the levels above a program only repeat its name (copiesNext), as the agency of a unit in no agency does, the
   // selection is the program, followed by its code: a name would lose the years that spell it differently. The outliner
   // shows such levels as one row, so a path that stops at one of them goes on to the program (cbrief-070)
@@ -832,7 +843,8 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
   const named = [...full], codes = new Set<string>()
   full.forEach((v, i) => {
     if (v === ANY || (i >= copied && i < unit)) return
-    const cc = codeCol(levels[i]), above = i < lookups || isProgram(levels[i])
+    const cc = codeCol(levels[i]), above = i < lookups || isProgram(levels[i]), placed = i < lookups && placesByYear(lens)
+    inner = null
     if (cc) {
       const s = select(ref, lens, full.slice(0, i + 1), 'all')
       const set = new Set(s.idx.map(r => label(ref, cc, r)))
@@ -841,23 +853,40 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
         if (cc === 'service_code') { conds = conds.filter(k => !k.above); followed = true }
         conds.push({ col: cc, values: set, above })
         set.forEach(x => codes.add(x))
-        if (set.size === 1) named[i] = codeName(c, cc, [...set][0]) ?? v
+        if (set.size === 1) {
+          named[i] = codeName(c, cc, [...set][0]) ?? v
+          inner = { col: levels[i], name: named[i] }
+        }
+        if (isProgram(levels[i]) && placesByYear(lens)) holds = { lens, name: named[i], cond: conds[conds.length - 1] }
         return
       }
     }
-    conds.push({ col: levels[i], values: new Set([v]), above })
+    conds.push({ col: levels[i], values: new Set([v]), above, placed })
+    if (placed && i === lookups - 1) holds = { lens, name: v, cond: conds[conds.length - 1] }
   })
   if (full.length > unit) for (let i = copied; i < unit; i++) named[i] = named[unit]
   named.length = path.length
   const steps = drill.map(({ col, value }, i) => {
-    const cc = codeCol(col)
+    const cc = codeCol(col), by = placedBy(drill[i])
     const set = new Set(cc ? select(ref, lens, path, 'all', drill.slice(0, i + 1)).idx.map(r => label(ref, cc, r)) : [])
-    if (!cc || !set.size || set.has('')) { conds.push({ col, values: new Set([value]) }); return display(col, value) }
+    inner = null
+    if (!cc || !set.size || set.has('')) {
+      const placed = !!by && placesByYear(by)
+      conds.push({ col, values: new Set([value]), placed })
+      if (placed && LEVELS[by].indexOf(col) === LENS_INFO[by].lookups - 1) holds = { lens: by, name: display(col, value), cond: conds[conds.length - 1] }
+      return display(col, value)
+    }
     conds.push({ col: cc, values: set })
     set.forEach(x => codes.add(x))
-    return set.size === 1 ? codeName(c, cc, [...set][0]) ?? display(col, value) : display(col, value)
+    const name = set.size === 1 ? codeName(c, cc, [...set][0]) ?? display(col, value) : display(col, value)
+    if (set.size === 1) inner = { col, name }
+    if (isProgram(col)) {
+      const from = [lens, ...drill.slice(0, i).flatMap(s => placedBy(s) ?? [])].find(placesByYear)
+      if (from) holds = { lens: from, name, cond: conds[conds.length - 1] }
+    }
+    return name
   })
-  const sel: Selected[] = ds.map(d => {
+  const rowsOf = (conds: Cond[]): Selected[] => ds.map(d => {
     const cs = conds.map(k => ({ col: d.cols[k.col], ks: new Set(d.labels[k.col]?.flatMap((l, x) => (k.values.has(l) ? [x] : [])) ?? []) }))
     const idx: number[] = [], val: number[] = []
     if (cs.some(k => !k.col || !k.ks.size)) return { idx, val }
@@ -869,8 +898,94 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
     }
     return { idx, val }
   })
-  return { sel, named, steps, codes, followed, holders: followed ? holdersOf(c, ds, sel) : [] }
+  const sel = rowsOf(conds)
+  return { sel, named, steps, codes, followed, holders: followed ? holdersOf(c, ds, sel) : [],
+    published: inner ? publishedNames(ds, inner, sel) : [], moved: holds ? movedYears(ds, holds, sel, conds, rowsOf) : null }
 }
+
+interface Cond { col: Col; values: Set<string>; above?: boolean; placed?: boolean }
+
+/** Whether a lens places programs year by year, so that one can be in another group in another year: By org units, as published. */
+const placesByYear = (lens: Lens) => !!LENS_INFO[lens]?.restated
+
+/** The column with the names a level's items were published under: a restated lens names a program as its last year does. */
+const publishedCol = (col: Col): Col => (codeCol(col) === 'program_code' ? 'program' : col)
+
+/** The names given to an item each year, where they aren't its latest. */
+function namesByYear(ds: YearData[], names: Set<string>[], latest: string): Published[] {
+  const by = new Map<string, number[]>()
+  names.forEach((ns, i) => {
+    if (!ns.size) return
+    const n = [...ns].sort().join(' / ')
+    if (n !== latest) by.set(n, [...(by.get(n) ?? []), ds[i].year])
+  })
+  return [...by].map(([name, years]) => ({ name, years }))
+}
+
+/** The names that the innermost item selected was published under: the words of its line, one level up (cbrief-071). */
+function publishedNames(ds: YearData[], { col, name }: { col: Col; name: string }, sel: Selected[]): Published[] {
+  const from = publishedCol(col)
+  return namesByYear(ds, ds.map((d, i) => new Set(sel[i].idx.map(r => display(from, label(d, from, r))))), name)
+}
+
+/**
+ * The years that a trend leaves out because its unit was in another area (cbrief-071): the selection has no rows, and without
+ * the conditions on where the unit is, it has money. holds.cond is the condition on the unit itself, which always stays.
+ */
+function movedYears(ds: YearData[], holds: { lens: Lens; name: string; cond: Cond }, sel: Selected[], conds: Cond[], rowsOf: (conds: Cond[]) => Selected[]): Moved | null {
+  if (!conds.includes(holds.cond) || !conds.some(k => k.placed && k !== holds.cond) || sel.every(s => s.idx.length)) return null
+  const { lookups } = LENS_INFO[holds.lens], levels = LEVELS[holds.lens]
+  const all = rowsOf(conds.filter(k => !k.placed || k === holds.cond)), places = new Map<string, number[]>(), years: number[] = []
+  ds.forEach((d, i) => {
+    if (sel[i].idx.length || all[i].val.reduce((a, v) => a + Math.abs(v), 0) < HOLDS_FROM) return
+    const at = new Set(all[i].idx.map(r => {
+      const names = levels.slice(0, lookups).map(col => label(d, col, r))
+      // A level that repeats the next one's name, as the agency of a unit in no agency does, isn't part of where it is
+      return names.filter((n, j) => n !== label(d, levels[j + 1], r)).filter(n => n !== holds.name).join(' › ')
+    }))
+    const place = listWords([...at])
+    places.set(place, [...(places.get(place) ?? []), d.year]); years.push(d.year)
+  })
+  return years.length ? { name: holds.name, years, places: [...places].map(([place, ys]) => ({ place, years: ys })) } : null
+}
+
+/** "Development Review (2019 to 2021)": the names that differ from the latest, each with its years. */
+export const publishedWords = (published: Published[] = []) => published.map(p => `${p.name} (${yearsWords(p.years)})`).join('; ')
+
+/**
+ * What a trend says of its own selection, under its title, in its citation and in its files (cbrief-071): the names it was
+ * published under, and the years left out because the unit was in another area.
+ */
+export function selectionWords({ published, moved }: { published: Published[]; moved: Moved | null }): string {
+  return (published.length ? ` Published as ${publishedWords(published)}.` : '') +
+    (moved ? ` This trend leaves out ${yearsWords(moved.years)}, when ${moved.name} is under ${placesWords(moved)}.` : '')
+}
+
+/** "A › B (2024 to 2025) and A › C (2026)": where a unit is in the years left out, with the years where there are two places or more. */
+const placesWords = ({ places }: Moved) => listWords(places.map(p => p.place + (places.length > 1 ? ` (${yearsWords(p.years)})` : '')))
+
+/** On the page only: how to see the years left out. Empty where the selection's own lens doesn't have the choice. */
+export const movedPointer = (lens: Lens, moved: Moved | null): string =>
+  moved && LENS_INFO[lens]?.restated ? `To see all its years in one trend, choose “In the ${LENS_INFO[lens].def.restated!.year} structure” under Years.` : ''
+
+/** The longest that a selection's part of a file name can be. */
+const SLUG_MAX = 100
+/**
+ * A selection's names as part of a file name. A long one is cut in the middle, because its last names say the most, and has
+ * a short code from the full names, so that two selections never share a file name by being cut. The names opened inside it
+ * come after two dashes: a service and a statement line can differ by their capitals alone (cbrief-071).
+ */
+export function fileSlug(name: string, steps: string[] = []): string {
+  const plain = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
+  const full = plain(name) + (steps.length ? `--${plain(steps.join(' '))}` : '')
+  if (full.length <= SLUG_MAX) return full
+  let h = 7
+  for (const ch of full) h = (h * 31 + ch.charCodeAt(0)) % 1679616   // 36 to the 4th
+  return `${full.slice(0, 40).replace(/-[^-]*$/, '')}-${h.toString(36).padStart(4, '0')}-${full.slice(-54).replace(/^[^-]*-/, '')}`
+}
+
+/** Why a unit has no staffing measure in a year when it was in another area. */
+export const movedReason = (moved: Moved) => `In ${yearsWords(moved.years)}, ${moved.name} is under ${placesWords(moved)}.`
 
 /** The programs that hold a selection's rows, in the order they first do, where there are two or more; else none. */
 function holdersOf(c: Common, ds: YearData[], sel: Selected[]): Holder[] {
@@ -988,13 +1103,13 @@ export function stepsIn(drill: Step[], restated: boolean): Step[] {
 export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure, by: Lens = lens, drill: Step[] = []): CodeLines {
   const levels = LEVELS[by], depth = levels.length, lookups = LENS_INFO[by]?.lookups ?? 0, own = by === lens
   while (path.length && path[path.length - 1] === ANY) path = path.slice(0, -1)
-  const m = effectiveMeasure(lens, path, measure), { sel, named, steps, codes, followed, holders } = trendSelection(c, ds, year, lens, path, m, drill)
+  const m = effectiveMeasure(lens, path, measure), { sel, named, steps, codes, followed, holders, published, moved } = trendSelection(c, ds, year, lens, path, m, drill)
   // A looked-up level has no codes of its own: its rows' key codes are checked, so the $0 placeholders that a
   // grouping doesn't place ("Not placed", cbrief-043) don't show as a line either
   const key = lookups ? LENS_INFO[by].key : null
   // The lines: grouped by code where the level has one, else by name, with the names each year's budget uses
   const gather = (col: Col, cc: Col | null, looked: boolean) => {
-    const nameCol = cc === 'program_code' ? 'program' : col
+    const nameCol = publishedCol(col)
     const sums = new Map<string, { values: (number | null)[]; names: Set<string>[] }>()
     ds.forEach((d, i) => sel[i].idx.forEach((r, j) => {
       const k = label(d, cc ?? col, r)
@@ -1048,20 +1163,14 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
     : charted ? openSteps(ds[at], lens, path, drill, level, m) : new Map()
   const parts: Series[] = base.map(({ k, g, name }) => {
     const shown = (seen.get(name) ?? 0) > 1 ? `${name} (${k})` : name
-    const byName = new Map<string, number[]>()
-    g.names.forEach((ns, i) => {
-      if (!ns.size) return
-      const n = [...ns].sort().join(' / ')
-      if (n !== name) byName.set(n, [...(byName.get(n) ?? []), ds[i].year])
-    })
     const aliases = [...new Set(g.names.flatMap(ns => [...ns]))].filter(n => n !== shown)
-    return { name: shown, values: g.values, aliases, published: [...byName].map(([n, years]) => ({ name: n, years })), open: open.get(k) }
+    return { name: shown, values: g.values, aliases, published: namesByYear(ds, g.names, name), open: open.get(k) }
   }).sort((a, b) => Math.abs(last(b.values)) - Math.abs(last(a.values)))
   if (cc) groups.forEach((_g, k) => codes.add(k))
   const total: Series = { name: [...named, ...steps].pop() ?? '', values: sel.map(s => (s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)) }
   const reason = level && !charted ? UNMATCHED : undefined
   const rows = selected(ds, sel)
-  return { level, charted, total, parts, named, steps, followed, holders, codes: [...codes], reason, none: level ? undefined : noLines(lens, path, drill, by, rows, l => trendBy(c, ds, year, lens, path, measure, l, drill).level), ...rows }
+  return { level, charted, total, parts, named, steps, published, moved, followed, holders, codes: [...codes], reason, none: level ? undefined : noLines(lens, path, drill, by, rows, l => trendBy(c, ds, year, lens, path, measure, l, drill).level), ...rows }
 }
 
 /** Why a lens gives a trend no lines, in One panel's words (breakdown). */
@@ -1115,7 +1224,7 @@ function selected(ds: YearData[], sel: Selected[]): Pick<CodeLines, 'sel' | 'pro
  */
 export function inputsTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure, drill: Step[] = []): CodeLines {
   while (path.length && path[path.length - 1] === ANY) path = path.slice(0, -1)
-  const m = effectiveMeasure(lens, path, measure), { sel, named, steps, codes, followed, holders } = trendSelection(c, ds, year, lens, path, m, drill)
+  const m = effectiveMeasure(lens, path, measure), { sel, named, steps, codes, followed, holders, published, moved } = trendSelection(c, ds, year, lens, path, m, drill)
   const gather = (col: Col) => {
     const sums = new Map<string, (number | null)[]>()
     ds.forEach((d, i) => sel[i].idx.forEach((r, j) => {
@@ -1138,7 +1247,7 @@ export function inputsTrend(c: Common, ds: YearData[], year: number, lens: Lens,
     level: lines.length ? level : null, charted: lines.length > 0,
     total: { name: [...named, ...steps].pop() ?? '', values: sel.map(s => (s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null)) },
     parts: lines.map(([k, values]) => ({ name: display(level, k), values, open: open.get(k) })),
-    named, steps, followed, holders, codes: [...codes], none: lines.length ? undefined : NOTHING_HERE, ...selected(ds, sel),
+    named, steps, published, moved, followed, holders, codes: [...codes], none: lines.length ? undefined : NOTHING_HERE, ...selected(ds, sel),
   }
 }
 

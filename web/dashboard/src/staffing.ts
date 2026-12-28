@@ -15,8 +15,8 @@
 
 import type { Col, Common, StaffEntry, TrendNote, YearData } from './data'
 import { label } from './data'
-import type { Lens, Measure, Open, Scale, Step } from './model'
-import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, breakdown, codeName, copiesNext, display, factor, hiddenCode, isProgram, isTypeLens, listWords, openPaths, openSteps, placedBy, select, startOf, trendSelection, yearsWords } from './model'
+import type { Lens, Measure, Moved, Open, Published, Scale, Step } from './model'
+import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, breakdown, codeName, copiesNext, display, factor, hiddenCode, isProgram, isTypeLens, listWords, movedReason, openPaths, openSteps, placedBy, select, startOf, trendSelection, yearsWords } from './model'
 
 /** Non-Program Expenditures: its staff are parking tag operations, counted but with no figures per position. */
 export const TAGS = 'P30'
@@ -494,7 +494,10 @@ export interface StaffTrend {
   rest: StaffLine | null  // the others, added up first, then divided
   codes: string[]         // every code in the selection, in any year
   sel: { d: YearData; idx: number[] }[]   // the selection's rows in each year
-  steps: string[]         // the names of the steps inside the selection (trendSelection)
+  named: string[]         // the path, each program under its latest name, as the amounts' titles have it (trendSelection)
+  steps: string[]         // the names of the steps inside the selection, likewise
+  published: Published[]  // the names the selection was published under (cbrief-071)
+  moved: Moved | null     // the years when its unit is in another area
   lenses: Lens[]          // the lenses that place it: its own, and those that a step is a group of
 }
 
@@ -506,13 +509,16 @@ export interface StaffTrend {
  */
 export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure, drill: Step[] = []): StaffTrend {
   const levels = LEVELS[lens], ok = programLevels()
-  const empty: StaffTrend = { ok: false, level: null, levelName: '', total: { name: '', figs: [] }, parts: [], charted: [], rest: null, codes: [], sel: [], steps: [], lenses: [lens] }
+  const empty: StaffTrend = { ok: false, level: null, levelName: '', total: { name: '', figs: [] }, parts: [], charted: [], rest: null, codes: [], sel: [], named: path, steps: [], published: [], moved: null, lenses: [lens] }
   if (!staffPathOk(lens, path, drill)) return empty
-  const { sel, named, steps } = trendSelection(c, ds, year, lens, path, 'all', drill)
+  const { sel, named, steps, published, moved } = trendSelection(c, ds, year, lens, path, 'all', drill)
   const all = new Set<string>()
   ds.forEach((d, i) => sel[i].idx.forEach(r => all.add(label(d, 'program_code', r))))
   // Each year's figures only where its rows are whole programs (a group of the City groupings can hold part of one)
-  const total: StaffLine = { name: [...named, ...steps].pop() ?? '', figs: ds.map((d, i) => staffForRows(c, d, sel[i].idx)) }
+  const total: StaffLine = { name: [...named, ...steps].pop() ?? '', figs: ds.map((d, i) => {
+    const f = staffForRows(c, d, sel[i].idx)
+    return moved?.years.includes(d.year) ? { ...f, none: movedReason(moved) } : f
+  }) }
   // The level of the lines: the next one at or above the program that splits the selection
   let level: Col | null = null
   let groups = new Map<string, Set<string>[]>(), groupRows = new Map<string, number[][]>()
@@ -564,7 +570,7 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
     rest = { name: 'The rest', figs: ds.map((d, i) => staffForRows(c, d, others.flatMap(p => groupRows.get(p.k)![i]))) }
   }
   return { ok: true, level, levelName: level ? LEVEL_NAMES[level] ?? level : '', total, parts, charted, rest, codes: [...all], sel: ds.map((d, i) => ({ d, idx: sel[i].idx })),
-    steps, lenses: [...new Set([lens, ...drill.flatMap(s => placedBy(s) ?? [])])],
+    named, steps, published, moved, lenses: [...new Set([lens, ...drill.flatMap(s => placedBy(s) ?? [])])],
   }
 }
 

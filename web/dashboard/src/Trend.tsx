@@ -7,13 +7,13 @@ import { breakableName } from './breakable'
 import type { Col, Common, Move, TrendNote, YearData } from './data'
 import { filtered, loadYear } from './data'
 import type { View } from 'vega'
-import type { Citation, Lens, Measure, Open, Scale, Series, Step } from './model'
+import type { Citation, Lens, Measure, Moved, Open, Scale, Series, Step } from './model'
 import type { Flow } from './allmoney'
 import { flowNotes, flowTrend, noteFor, PART_FROM, PARTS } from './allmoney'
 import { BarsSeg, Columns, FlowGap, flowLine, Legend, WORKED_OUT } from './Money'
 import {
   FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, LENSES, MEASURE_NAMES, NET_NOTE, OTHER_NAME, PARTS_OF_ITS_OWN, atOrAboveProgram, baseOf, cents, chartedRows, codeCol, effectiveMeasure, factor, filterOverlapNote, holderWords, isTypeLens, listWords,
-  money, noteHolds, pathName, pathNames, pct, placedBy, publishedLens, retrieved, rowTrendSeries, scaleWords, select, shortName, tickRow, trendBy, trendOff, trendSeries, unitFor, yearsWords,
+  money, movedPointer, noteHolds, pathName, pathNames, pct, placedBy, publishedLens, publishedWords, retrieved, rowTrendSeries, scaleWords, select, selectionWords, shortName, tickRow, trendBy, trendOff, trendSeries, unitFor, yearsWords,
 } from './model'
 import { Lines, OTHER, SaveChart, SERIES } from './Chart'
 import { CiteLine, download } from './Dialogs'
@@ -107,13 +107,16 @@ function chartedWords(f: Foot): string {
   return f.charted.length ? ` Charted: ${listWords(f.charted)}, and ${other}, the rest added up.` : ` Charted: ${other}, all the rows added up.`
 }
 
-/** "Development Review (2019 to 2021)": the names a line has in the years whose budget names it otherwise. */
-const publishedWords = (s: Series) => (s.published ?? []).map(p => `${p.name} (${yearsWords(p.years)})`).join('; ')
-
 /** A line's name, with the names each year's budget publishes it under where they differ. */
 function LineName({ s, onOpen }: { s: Series; onOpen?: () => void }) {
-  const w = publishedWords(s)
+  const w = publishedWords(s.published)
   return <><RowName name={s.name} onOpen={onOpen} />{w && <span className="published">Published as {w}</span>}</>
+}
+
+/** Below the title or the chart, on the page only: how to see the years that the trend leaves out, where its unit moved (cbrief-071). */
+function MovedPointer({ lens, moved }: { lens: Lens; moved: Moved | null }) {
+  const words = movedPointer(lens, moved)
+  return words ? <p className="sub manynote noprint">{words}</p> : null
 }
 
 /** The names' column is narrow on a phone, so long words can be divided there. */
@@ -211,7 +214,7 @@ function TrendFoot(f: Foot) {
     const mark = (s: Series, row: boolean, rest: boolean) => (f.charted ? [rest || row && f.charted.includes(s.name) ? 'yes' : ''] : [])
     // Where any line is published under other names, a last column gives them
     const pub = f.rows.some(r => r.published?.length)
-    const names = (s: Series) => (pub ? [q(publishedWords(s))] : [])
+    const names = (s: Series) => (pub ? [q(publishedWords(s.published))] : [])
     // Shown as shares of each year's total: the rows are shares in the file too, and the total stays in dollars
     const val = (v: number, i: number, row: boolean) => (f.shares && row ? (f.total?.values[i] ? (v / f.total.values[i]!).toFixed(6) : '') : cents(v))
     const line = (s: Series, row = true, rest = false) => [q(s.name), ...s.values.map((v, i) => (v === null ? '' : val(v, i, row))), ...mark(s, row, rest), ...names(s)].join(',')
@@ -302,14 +305,14 @@ export function Trend(p: Props) {
 function StaffTrendView({ c, trail, lens, path, drill, rootName, scale, chart, groupings, fileName, onCite, onOpen, m, t }: Props & { m: StaffMeasure; t: StaffTrend }) {
   const [view, setView] = useState<View | null>(null)
   const many = t.parts.length > 1
-  const name = fullName(lens, path, rootName, t.steps)
+  const name = fullName(lens, t.named, rootName, t.steps)
   const what = staffName(m, scale)
-  const { short, within } = headName(lens, path, rootName, t.steps)
+  const { short, within } = headName(lens, t.named, rootName, t.steps)
   const titled = (n: string) => `${n}: ${what.toLowerCase()}${many ? `, by ${t.levelName}` : ''}, ${span(c)}`
   const title = titled(name), heading = titled(short)
   const money = m !== 'positions'
   const fmt = (v: number) => staffText(m, v, scale)
-  const sub = `Approved budgets: the positions they pay for, not actual staffing.${money ? ` Averages, ${scale.real ? `in ${c.base_year} dollars` : 'in dollars of each year'}. ${STAFF_TERMS}${m === 'total' ? ` ${STAFF_TOTAL_TERMS}` : ''}` : ` A group adds up its programs' positions.${scale.per100k ? " Each year's count is divided by the City's population that year, times 100,000." : ''}`}`
+  const sub = `Approved budgets: the positions they pay for, not actual staffing.${money ? ` Averages, ${scale.real ? `in ${c.base_year} dollars` : 'in dollars of each year'}. ${STAFF_TERMS}${m === 'total' ? ` ${STAFF_TOTAL_TERMS}` : ''}` : ` A group adds up its programs' positions.${scale.per100k ? " Each year's count is divided by the City's population that year, times 100,000." : ''}`}${selectionWords(t)}`
   const est = (f: StaffFigures) => f.n !== null && f.estimated.length > 0
   const vals = (l: StaffLine) => staffValues(c, l, m, scale)
   const cell = (l: StaffLine, i: number) => {
@@ -347,6 +350,7 @@ function StaffTrendView({ c, trail, lens, path, drill, rootName, scale, chart, g
         <Lines title={heading} subtitle={[...within, sub, `Source: Budgetpedia Toronto, ${c.staffing.file}.`]} lines={lines}
           unit={money ? 'Average dollars per position' : what} onView={setView} />
       )}
+      <MovedPointer lens={lens} moved={t.moved} />
       {drawn && (t.rest || dash) && (
         <p className="sub manynote">
           {t.rest && `Too many items to read in one chart. It shows the five with the most positions in any year, and ${t.rest.name.toLowerCase()} added up first, then divided. `}{dash}
@@ -461,15 +465,15 @@ function StaffNotes({ c, t, lens, path, drill, scale, whole, children }: { c: Co
 function StaffIndexView({ c, trail, lens, path, drill, rootName, scale, chart, groupings, fileName, onCite, t }: Props & { t: StaffTrend }) {
   const [view, setView] = useState<View | null>(null)
   const x = staffIndex(c, t.total, scale)
-  const name = fullName(lens, path, rootName, t.steps)
+  const name = fullName(lens, t.named, rootName, t.steps)
   const drawn = chart && x.base !== null
   const at = x.base === null ? '' : `${x.base} = 100`
-  const { short, within } = headName(lens, path, rootName, t.steps)
+  const { short, within } = headName(lens, t.named, rootName, t.steps)
   const titled = (n: string) => `${n}: positions, pay and support${at ? `, ${at}` : ''}, ${span(c)}`
   const title = titled(name), heading = titled(short)
   const settings = `Average pay and average support per position are ${scale.real ? `in ${c.base_year} dollars` : 'in dollars of each year'}; operating positions are ${scale.per100k ? 'per 100,000 population' : 'as counted'}.`
   const what = x.base === null ? '' : ` The index: each measure divided by its own figure in ${x.base}, times 100.`
-  const sub = `Approved budgets: the positions they pay for, not actual staffing. ${settings}`
+  const sub = `Approved budgets: the positions they pay for, not actual staffing. ${settings}${selectionWords(t)}`
   const figs = t.total.figs
   const est = (f: StaffFigures) => f.n !== null && f.estimated.length > 0
   const dash = figs.some(f => f.n === null) ? 'A dash means no measure that year: the reasons are in the notes.' : ''
@@ -498,6 +502,7 @@ function StaffIndexView({ c, trail, lens, path, drill, rootName, scale, chart, g
       <Trail {...trail} />
       {!drawn && <div className="ptitle"><h2>{heading}</h2><p className="sub">{sub} {STAFF_TERMS}{dash && ` ${dash}`}</p></div>}
       {x.reason && <p className="reason">{x.reason}</p>}
+      <MovedPointer lens={lens} moved={t.moved} />
       {drawn && (
         <>
           <Lines title={heading} subtitle={[...within, `${sub}${what}`, `Source: Budgetpedia Toronto, ${c.staffing.file}.`]} lines={lines} unit={at} base={100} onView={setView} />
@@ -636,7 +641,7 @@ function FlowTrend({ c, trail, year, lens, path, drill, filter, rootName, scale,
   const title = titled(name), heading = titled(short)
   // With a filter on and nothing selected: a note below the table, and a comment line at the end of the download
   const overlap = filter && !path.length && !drill.length ? filterOverlapNote(c, filter) : ''
-  const sub = `Approved budgets, ${scaleWords(c, scale)}. ${flowLine(flow, city)}${percent ? " Each part is a share of its year's total, and the totals are in dollars." : ''}${how} ${WORKED_OUT}`
+  const sub = `Approved budgets, ${scaleWords(c, scale)}. ${flowLine(flow, city)}${percent ? " Each part is a share of its year's total, and the totals are in dollars." : ''}${how}${selectionWords(t)} ${WORKED_OUT}`
   const dash = sum.values.includes(null) ? "A dash means that the selection has nothing in that year's budget." : ''
   const own = flowNotes(c, flow, t.sel)
   const moved = trendMoves(c, t.sel.map(x => ({ d: x.d, idx: x.s.idx })), lens, path, drill, null, 'amounts', own)
@@ -651,6 +656,7 @@ function FlowTrend({ c, trail, year, lens, path, drill, filter, rootName, scale,
           <h2>{heading}</h2>
           <p className="sub">{sub}{dash && ` ${dash}`}</p>
         </div>
+        <MovedPointer lens={lens} moved={t.moved} />
         <Legend parts={parts} />
         <Columns years={c.years} parts={parts} values={vals.map(v => v && shown.map(i => v[i]))} factors={factors} unit={unit} percent={percent}
           name={`${FLOW_NAMES[flow]}, ${name}`} />
@@ -843,16 +849,18 @@ function CodeTrend({ c, trail, ds, year, lens, path, drill, measure, rootName, s
     ? level === 'line' ? ` The lines are our statement's, not the City's categories.${rows.length === 1 ? ` All of it is in one line: ${rows[0].name}.` : ''}` : level === 'type' ? ' Net cost is expenses less revenues, so revenues are negative here.' : ''
     : coded ? ` Each ${levelName} is one line for all years, under its latest name.` : level && !t.charted ? " As each year's detailed budget labels it." : ''
   const net = effectiveMeasure(lens, path, measure) === 'net' ? ` ${NET_NOTE}` : ''
-  const sub = `Approved budgets, ${words}.${net}${how}${follow}${holderWords(t.holders)}`
+  const sub = `Approved budgets, ${words}.${net}${how}${follow}${selectionWords(t)}${holderWords(t.holders)}`
   // Services and activities can move between programs. A grouping of services keeps each one in its place, so there a
   // missing one isn't elsewhere (cbrief-064's review, finding 3)
   const services = LENS_INFO[lens]?.def.key_level === 'service'
   const elsewhere = ((path.length > 0 && !services && (own || !isTypeLens(lens))) || drill.some(s => atOrAboveProgram(s.col))) && ['service_code', 'activity_code'].includes(codeCol(level) ?? '')
+  // A dash in a year that the trend leaves out isn't another program's: the unit is in another area (cbrief-071)
+  const others = elsewhere && rows.some(r => r.values.some((v, i) => v === null && !t.moved?.years.includes(c.years[i])))
   // 038-5: dashes explained where there are any
   const dash = !rows.some(r => r.values.includes(null)) ? ''
     : inputs || (!own && level !== null && !coded && t.charted) ? 'A dash means that the selection had nothing there in that year\'s budget.'
     : R && !coded ? `A dash means that no program placed there in the ${R.year} structure had a budget that year.`
-    : t.charted ? `A dash means the ${levelName} isn't in this selection's budget that year.${elsewhere ? ' Another program may have had it.' : ''}`
+    : t.charted ? `A dash means the ${levelName} isn't in this selection's budget that year.${others ? ' Another program may have had it.' : ''}`
     : `A dash means the label isn't in that year's budget: the amount may be under another name, and the list of ${plural(levelName)} changes too.`
   // Where nothing splits, or the lines can't be followed, the chart draws the total as one line (cbrief-065)
   const alone = !t.charted && sum.values.some(v => v !== null)
@@ -873,10 +881,11 @@ function CodeTrend({ c, trail, ds, year, lens, path, drill, measure, rootName, s
       {chart && t.reason && <p className="reason">{t.reason}</p>}
       {many && (
         <ManyLines c={c} title={lone ? `${short}${what}, ${span(c)}` : heading}
-          subtitle={[...within, lone ? `Approved budgets, ${words}.${net}${how}${holderWords(t.holders)}` : sub + (dash && !many.many ? ` ${dash}` : ''), 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
+          subtitle={[...within, lone ? `Approved budgets, ${words}.${net}${how}${selectionWords(t)}${holderWords(t.holders)}` : sub + (dash && !many.many ? ` ${dash}` : ''), 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
           many={many} ticked={ticked} unit={unit} cell={cell} dash={dash} onView={setView} onOpen={onOpen} />
       )}
       {lone && dash && <p className="sub manynote">{dash}</p>}
+      <MovedPointer lens={lens} moved={t.moved} />
       <AmountsTable c={c} head={head} rows={level ? rows : []} many={many} ticked={ticked} onTick={onTick} cell={cell} total={sum} onOpen={onOpen} />
       <YearNotes c={c} notes={notes} />
       {placing.filter(l => LENS_INFO[l].def.grouping || l !== lens || !t.followed).map(l => <PlacingNotes key={l} lens={l} />)}

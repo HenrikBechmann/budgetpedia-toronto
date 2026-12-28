@@ -4,7 +4,7 @@ import type { Col, Common, YearData } from './data'
 import { filtered, loadCommon, loadYear } from './data'
 import type { Choice, Citation, Lens, Measure, Mode, Step } from './model'
 import {
-  retrieved, today, breakdown, children, cityTotal, display, effectiveMeasure, factor, filterName, filterOverlapNote, filterSlug, filterValue, fullPath, groupingsAsOf, internalCharges, keepDrill,
+  retrieved, today, breakdown, children, cityTotal, display, effectiveMeasure, fileSlug, factor, filterName, filterOverlapNote, filterSlug, filterValue, fullPath, groupingsAsOf, internalCharges, keepDrill,
   baseOf, codeCol, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE, PARTS_OF_ITS_OWN,
   noteHolds, pathName, pathNames, placedBy, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, rowPath, scaleWords, select, sharesShown, stepsIn, trailLevels, unitFor, wholeProgramPath,
 } from './model'
@@ -414,8 +414,7 @@ export default function App() {
   const groupings = usesGroupings ? groupingsAsOf(c) : ''
   const cityGroupings = placers.some(l => LENS_INFO[l]?.def.grouping === 'city')
   const fileBase = (side: Side, extra: string[] = [], years = String(side.year)) => {
-    const slug = [pathName(L, side.path), ...extra].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
-    return `budgetpedia-toronto-${years}${filterSlug(s.filter)}${side.path.length || extra.length ? '-' + slug : ''}`
+    return `budgetpedia-toronto-${years}${filterSlug(s.filter)}${side.path.length || extra.length ? '-' + fileSlug(side.path.length ? pathName(L, side.path) : '', extra) : ''}`
   }
   // Services that moved between programs: in One panel, in the year of the move; in Compare, between the two years
   const years = figs.map(x => x.side.year), from = Math.min(...years), to = Math.max(...years)

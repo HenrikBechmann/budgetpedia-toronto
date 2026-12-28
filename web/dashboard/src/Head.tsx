@@ -29,7 +29,7 @@ export interface TrailProps {
   /** The selection, as the levels of the breadcrumb: the whole City or the filter's programs first (trailLevels). */
   levels: Level[]
   onLevel: (path: string[]) => void
-  /** The breakdown's steps after it. A trend has none. */
+  /** The breakdown's steps after it. */
   steps: Step[]
   onStep: (n: number) => void
 }

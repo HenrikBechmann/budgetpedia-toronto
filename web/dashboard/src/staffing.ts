@@ -15,8 +15,8 @@
 
 import type { Col, Common, StaffEntry, TrendNote, YearData } from './data'
 import { label } from './data'
-import type { Lens, Measure, Scale, Step } from './model'
-import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, breakdown, codeName, copiesNext, display, factor, hiddenCode, isProgram, isTypeLens, listWords, openPaths, select, trendSelection, yearsWords } from './model'
+import type { Lens, Measure, Open, Scale, Step } from './model'
+import { LENS_INFO, LEVEL_NAMES, LEVELS, TOP_LINES, MAX_LINES, breakdown, codeName, copiesNext, display, factor, hiddenCode, isProgram, isTypeLens, listWords, openPaths, openSteps, placedBy, select, startOf, trendSelection, yearsWords } from './model'
 
 /** Non-Program Expenditures: its staff are parking tag operations, counted but with no figures per position. */
 export const TAGS = 'P30'
@@ -99,7 +99,8 @@ function programLevels(): Set<Col> {
 }
 
 /** Whether a trend's selection can have a staffing measure: each level of its path at or above the program. */
-export const staffPathOk = (lens: Lens, path: string[]) => path.every((_v, i) => programLevels().has(LEVELS[lens][i]))
+export const staffPathOk = (lens: Lens, path: string[], drill: Step[] = []) =>
+  path.every((_v, i) => programLevels().has(LEVELS[lens][i])) && drill.every(s => programLevels().has(s.col))
 
 /**
  * Each program code's number of rows with an amount in a year (after the filter). Rows of $0 are left out: they hold no
@@ -472,17 +473,17 @@ export function reasonsByYears(reasons: { year: number; reason: string }[]): { y
  * Whether a trend's selection has staffing: a whole program, a group or the City in at least one year. A year not loaded
  * yet counts as having it, so that the choice isn't taken away while the years load.
  */
-export function staffApplies(c: Common, ds: (YearData | undefined)[], year: number, lens: Lens, path: string[]): boolean {
-  if (!staffPathOk(lens, path)) return false
-  if (!path.length) return true
+export function staffApplies(c: Common, ds: (YearData | undefined)[], year: number, lens: Lens, path: string[], drill: Step[] = []): boolean {
+  if (!staffPathOk(lens, path, drill)) return false
+  if (!path.length && !drill.length) return true
   const got = ds.filter(d => d !== undefined)
   if (got.length < ds.length) return true
-  const { sel } = trendSelection(c, got, year, lens, path, 'all')
+  const { sel } = trendSelection(c, got, year, lens, path, 'all', drill)
   return got.some((d, i) => sel[i].idx.length > 0 && staffWhole(d, sel[i].idx) !== null)
 }
 
-/** open: what a click on its name selects, in the year shown (openPaths). */
-export interface StaffLine { name: string; figs: StaffFigures[]; open?: string[] }
+/** open: what a click on its name opens, in the year shown (openPaths, openSteps). */
+export interface StaffLine { name: string; figs: StaffFigures[]; open?: Open }
 export interface StaffTrend {
   ok: boolean
   level: Col | null       // the level of the lines, or null for one line
@@ -493,27 +494,30 @@ export interface StaffTrend {
   rest: StaffLine | null  // the others, added up first, then divided
   codes: string[]         // every code in the selection, in any year
   sel: { d: YearData; idx: number[] }[]   // the selection's rows in each year
+  steps: string[]         // the names of the steps inside the selection (trendSelection)
+  lenses: Lens[]          // the lenses that place it: its own, and those that a step is a group of
 }
 
 /**
  * A staffing trend: the selection's programs or groups of programs, each followed by code through the years,
  * as the amounts' trend selects them (trendSelection). Only for selections of whole programs: the path's levels at
- * or above the program. The rule of five applies, ranked by positions in any year.
+ * or above the program. The rule of five applies, ranked by positions in any year. drill: the steps inside the selection;
+ * the lines start below them (cbrief-069).
  */
-export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure): StaffTrend {
+export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure, drill: Step[] = []): StaffTrend {
   const levels = LEVELS[lens], ok = programLevels()
-  const empty: StaffTrend = { ok: false, level: null, levelName: '', total: { name: '', figs: [] }, parts: [], charted: [], rest: null, codes: [], sel: [] }
-  if (!staffPathOk(lens, path)) return empty
-  const { sel, named } = trendSelection(c, ds, year, lens, path, 'all')
+  const empty: StaffTrend = { ok: false, level: null, levelName: '', total: { name: '', figs: [] }, parts: [], charted: [], rest: null, codes: [], sel: [], steps: [], lenses: [lens] }
+  if (!staffPathOk(lens, path, drill)) return empty
+  const { sel, named, steps } = trendSelection(c, ds, year, lens, path, 'all', drill)
   const all = new Set<string>()
   ds.forEach((d, i) => sel[i].idx.forEach(r => all.add(label(d, 'program_code', r))))
   // Each year's figures only where its rows are whole programs (a group of the City groupings can hold part of one)
-  const total: StaffLine = { name: named[named.length - 1] ?? '', figs: ds.map((d, i) => staffForRows(c, d, sel[i].idx)) }
+  const total: StaffLine = { name: [...named, ...steps].pop() ?? '', figs: ds.map((d, i) => staffForRows(c, d, sel[i].idx)) }
   // The level of the lines: the next one at or above the program that splits the selection
   let level: Col | null = null
   let groups = new Map<string, Set<string>[]>(), groupRows = new Map<string, number[][]>()
   const lookups = LENS_INFO[lens]?.lookups ?? 0, key = lookups ? LENS_INFO[lens].key : null
-  for (let at = path.length; at < levels.length && ok.has(levels[at]); at++) {
+  for (let at = startOf(lens, lens, path, drill); at < levels.length && ok.has(levels[at]); at++) {
     const col = levels[at], program = isProgram(col)
     if (!program && at < lookups && ds.every((d, i) => copiesNext(d, sel[i], lens, at))) continue
     const g = new Map<string, Set<string>[]>(), gr = new Map<string, number[][]>()
@@ -535,7 +539,8 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
     break
   }
   const at = ds.findIndex(d => d.year === year)
-  const open = openPaths(ds[at], lens, path, sel[at], level, measure)
+  const open: Map<string, Open> = drill.length ? openSteps(ds[at], lens, path, drill, level, 'all') : openPaths(ds[at], lens, path, sel[at], level, measure)
+  const inside = (o: Open) => (Array.isArray(o) ? staffTrend(c, ds, year, lens, o, measure) : staffTrend(c, ds, year, lens, path, measure, [...drill, o]))
   const keyed = [...groups].map(([k, sets]) => ({
     k, sets, line: { name: level && isProgram(level) ? programName(c, k) : k, figs: ds.map((d, i) => staffForRows(c, d, groupRows.get(k)![i])), open: open.get(k) } as StaffLine,
   }))
@@ -543,7 +548,7 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
   // part 3; cbrief-065, part 5)
   const blank = (l: StaffLine) => l.figs.every(f => f.n === null && f.tags === null)
   if (key === 'service_code') keyed.forEach(({ line }) => {
-    if (line.open && blank(line) && staffTrend(c, ds, year, lens, line.open, measure).parts.every(p => blank(p) && !p.open)) line.open = undefined
+    if (line.open && blank(line) && inside(line.open).parts.every(p => blank(p) && !p.open)) line.open = undefined
   })
   // Two programs of the same name would share a line's name: add the code
   const seen = new Map<string, number>()
@@ -558,12 +563,14 @@ export function staffTrend(c: Common, ds: YearData[], year: number, lens: Lens, 
     const others = keyed.slice(TOP_LINES)
     rest = { name: 'The rest', figs: ds.map((d, i) => staffForRows(c, d, others.flatMap(p => groupRows.get(p.k)![i]))) }
   }
-  return { ok: true, level, levelName: level ? LEVEL_NAMES[level] ?? level : '', total, parts, charted, rest, codes: [...all], sel: ds.map((d, i) => ({ d, idx: sel[i].idx })) }
+  return { ok: true, level, levelName: level ? LEVEL_NAMES[level] ?? level : '', total, parts, charted, rest, codes: [...all], sel: ds.map((d, i) => ({ d, idx: sel[i].idx })),
+    steps, lenses: [...new Set([lens, ...drill.flatMap(s => placedBy(s) ?? [])])],
+  }
 }
 
 /** Whether a trend has a year with no figures because a group of services holds only part of a program: the City groupings only. */
-export const partPrograms = (lens: Lens, t: StaffTrend) =>
-  LENS_INFO[lens]?.key === 'service_code' && [t.total, ...t.parts].some(l => l.figs.some(f => f.none === STAFF_WHERE))
+export const partPrograms = (t: StaffTrend) =>
+  t.lenses.some(l => LENS_INFO[l]?.key === 'service_code') && [t.total, ...t.parts].some(l => l.figs.some(f => f.none === STAFF_WHERE))
 
 /** A staffing line's values for a measure, as the settings give them. */
 export function staffValues(c: Common, l: StaffLine, m: StaffMeasure, scale: Scale): (number | null)[] {

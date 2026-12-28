@@ -6,7 +6,7 @@ import type { Choice, Citation, Lens, Measure, Mode, Step } from './model'
 import {
   retrieved, today, breakdown, children, cityTotal, display, effectiveMeasure, factor, filterName, filterOverlapNote, filterSlug, filterValue, fullPath, groupingsAsOf, internalCharges, keepDrill,
   baseOf, codeCol, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE, PARTS_OF_ITS_OWN,
-  noteHolds, pathName, pathNames, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, rowPath, scaleWords, select, sharesShown, trailLevels, unitFor, wholeProgramPath,
+  noteHolds, pathName, pathNames, placedBy, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, rowPath, scaleWords, select, sharesShown, stepsIn, trailLevels, unitFor, wholeProgramPath,
 } from './model'
 import { allMoneyFor, corporateAccounts, flowNotes, flowSelection, listRows, noteFor, PART_FROM, PARTS, programSums } from './allmoney'
 import type { Side, State } from './url'
@@ -83,7 +83,9 @@ function checkLink(c: Common, st: State, data: Record<number, YearData>): { next
         : !fname ? 'the whole City' : leftOut ? 'all of those programs' : `all of the ${group}`
       said.push(`This link asked for “${r.missing}”, which ${why}, so this shows ${shown}.`)
     }
-    const drill = keepDrill(d, L, r.path, effectiveMeasure(L, r.path, plainMeasure(st.measure)), side.drill)
+    // The staffing list and trend open every program, whatever the measure of amounts
+    const m = st.staff && st.mode !== 'compare' ? 'all' : effectiveMeasure(L, r.path, plainMeasure(st.measure))
+    const drill = keepDrill(d, L, r.path, m, side.drill)
     if (drill.length < side.drill.length && r.missing === null && drill.length) {
       // Followed partway: the breakdown shows down to the last step that is there
       const gone = side.drill[drill.length], last = drill[drill.length - 1], at = display(last.col, last.value)
@@ -175,7 +177,7 @@ export default function App() {
     return () => window.removeEventListener('popstate', back)
   }, [c])
   // A trend needs every year, to say whether its selection has staffing; the whole City always has
-  const needed = state && c ? (state.mode === 'trend' && state.a.path.length ? c.years : sidesOf(state)) : []
+  const needed = state && c ? (state.mode === 'trend' && (state.a.path.length || state.a.drill.length) ? c.years : sidesOf(state)) : []
   useEffect(() => {
     for (const y of needed) {
       if (!data[y]) loadYear(y).then(d => setData(p => ({ ...p, [y]: d }))).catch(e => setError(e.message))
@@ -206,12 +208,6 @@ export default function App() {
   // published it or restated
   const byLens = s.by ?? s.lens
   const T = s.by ? (s.restate && LENS_INFO[s.by]?.restated) || s.by : L
-  const trendFixed = s.mode === 'trend' && isTypeLens(L) && T === L
-  const typeSet = isTypeLens(L) && (s.mode === 'compare' ? [s.a, s.b] : [s.a]).every(x => x.path.length > 0)
-  const measureSet = trendFixed || typeSet
-  // The two measures of all the money (cbrief-055) show for whole programs only. Everywhere else the page says why.
-  // The outliner's amounts are of the measure of rows beside each one: Revenues for "comes from", Expenses for "goes"
-  const flow = isFlow(s.measure) && !measureSet ? s.measure : null
   const plain = plainMeasure(s.measure)
   const measureOf = (side: Side): Measure => effectiveMeasure(L, side.path, plain)
   const sideOf = (w: Which) => (w === 'a' ? s.a : s.b)
@@ -220,6 +216,13 @@ export default function App() {
     const d = rowsOf(side.year)
     return d ? { ...side, drill: keepDrill(d, L, side.path, measureOf(side), side.drill) } : side
   }
+  // Inside a step with nothing selected, the lines aren't the whole statement's, so the measure is the reader's (cbrief-069)
+  const trendFixed = s.mode === 'trend' && isTypeLens(L) && T === L && (s.a.path.length > 0 || !fit(s.a).drill.length)
+  const typeSet = isTypeLens(L) && (s.mode === 'compare' ? [s.a, s.b] : [s.a]).every(x => x.path.length > 0)
+  const measureSet = trendFixed || typeSet
+  // The two measures of all the money (cbrief-055) show for whole programs only. Everywhere else the page says why.
+  // The outliner's amounts are of the measure of rows beside each one: Revenues for "comes from", Expenses for "goes"
+  const flow = isFlow(s.measure) && !measureSet ? s.measure : null
   /** A side with the drill steps shown: the staffing list's can hold programs that the measure of amounts has nothing in. */
   const shownSide = (w: Which): Side => figures.find(x => x?.w === w)?.side ?? fit(sideOf(w))
   /** After the lens, the filter or the structure changes: a side keeps its selection if it still has rows, and starts over if not. */
@@ -233,6 +236,8 @@ export default function App() {
   const goRefit = (next: State) => go({ ...next, a: refit(next, next.a), b: refit(next, next.b) })
   const setSide = (w: Which, side: Side, extra: Partial<State> = {}, changed?: () => void) => go({ ...s, ...extra, [w]: side }, changed)
   const active: Which = s.mode === 'compare' ? s.active : 'a'
+  /** What a step in or out changes besides: the panel selected for, or a trend's charted rows. */
+  const stepExtra = (w: Which): Partial<State> => (s.mode === 'compare' ? { active: w } : s.mode === 'trend' ? { ticked: null } : {})
 
   // Only the reader changes a setting or a lens. Where a choice has nothing to show, it stays on, and the page says why:
   // nothing else is shown in its place. Choices that aren't on can be greyed out (Henrik, 2026-12-26)
@@ -240,7 +245,7 @@ export default function App() {
     select: (path: string[]) => {
       const side = sideOf(active)
       const d = rowsOf(side.year)
-      const drill = d ? keepDrill(d, L, path, single ? 'all' : effectiveMeasure(L, path, plain), side.drill) : side.drill
+      const drill = d ? keepDrill(d, L, path, single || trending ? 'all' : effectiveMeasure(L, path, plain), side.drill) : side.drill
       setSide(active, { ...side, path, drill }, { ticked: null })
     },
     lens: (lens: Lens) => {
@@ -250,13 +255,17 @@ export default function App() {
     },
     rlens: (rlens: Lens) => { kept.current.right[baseOf(s.rlens)] = s.rlens; go({ ...s, rlens, a: shownSide('a'), b: fit(s.b) }) },
     filter: (filter: string) => goRefit({ ...s, filter, ticked: null }),
-    restate: (restate: boolean) => goRefit({ ...s, restate, ticked: null }),
+    restate: (restate: boolean) => goRefit({ ...s, restate, ticked: null, a: { ...s.a, drill: stepsIn(s.a.drill, restate) } }),
     mode: (mode: Mode) => {
       if (mode === 'compare' && s.mode !== 'compare') {
         const prev = c.years.includes(s.a.year - 1) ? s.a.year - 1 : s.a.year + 1
-        goRefit({ ...s, mode, ticked: null, active: 'a', b: { year: prev, path: s.a.path, drill: s.a.drill } })
-      } else if (lensIn({ ...s, mode }) !== L) goRefit({ ...s, mode, ticked: null })
-      else go({ ...s, mode, ticked: null })
+        goRefit({ ...s, mode, ticked: null, active: 'a', b: { year: prev, path: s.a.path, drill: stepsIn(s.a.drill, false) }, a: { ...s.a, drill: stepsIn(s.a.drill, false) } })
+        return
+      }
+      // Only a trend has a lens's groups in its last year's structure
+      const next = { ...s, mode, ticked: null, a: { ...s.a, drill: stepsIn(s.a.drill, mode === 'trend' && s.restate) } }
+      if (lensIn(next) !== L) goRefit(next)
+      else go(next)
     },
     /** Trends with many rows: the rows charted (cbrief-039) */
     tick: (ticked: string[]) => go({ ...s, ticked }),
@@ -267,11 +276,11 @@ export default function App() {
     /** One panel's chart: the staffing measure drawn (cbrief-061) */
     staffBars: (staffBars: StaffMeasure) => go({ ...s, staffBars }),
     /** Trends: the lens that gives the lines */
-    by: (by: Lens) => { kept.current.by[baseOf(byLens)] = byLens; go({ ...s, by: by === s.lens ? null : by, ticked: null }) },
+    by: (by: Lens) => { kept.current.by[baseOf(byLens)] = byLens; go({ ...s, by: by === s.lens ? null : by, ticked: null, a: shownSide('a') }) },
     year: (w: Which, year: number) => setSide(w, { ...sideOf(w), year }, {}, () => yearChanged(w)),
-    drill: (w: Which, step: Step) => { const f = shownSide(w); setSide(w, { ...f, drill: [...f.drill, step] }, s.mode === 'compare' ? { active: w } : {}, () => trailChanged(w)) },
+    drill: (w: Which, step: Step) => { const f = shownSide(w); setSide(w, { ...f, drill: [...f.drill, step] }, stepExtra(w), () => trailChanged(w)) },
     /** The breadcrumb: back to a step of the breakdown */
-    trail: (w: Which, n: number) => { const f = shownSide(w); setSide(w, { ...f, drill: f.drill.slice(0, n) }, s.mode === 'compare' ? { active: w } : {}, () => trailChanged(w)) },
+    trail: (w: Which, n: number) => { const f = shownSide(w); setSide(w, { ...f, drill: f.drill.slice(0, n) }, stepExtra(w), () => trailChanged(w)) },
     /**
      * A level of the breadcrumb, or a row of a panel's list of programs or groups: select it for that panel, as the
      * outliner would, in the outliner's own form (a level that it passes over is the row above), and show it there.
@@ -287,6 +296,9 @@ export default function App() {
   }
 
   const leftData = rowsOf(sideOf(active).year)
+  // A trend's steps for staffing: every program, whatever the measure of amounts, as in One panel's staffing list
+  const trendSteps = s.mode === 'trend' && leftData ? keepDrill(leftData, L, s.a.path, 'all', s.a.drill) : s.a.drill
+  const trendStaff = s.mode === 'trend' && staffApplies(c, c.years.map(y => rowsOf(y)), s.a.year, L, s.a.path, trendSteps)
   const shown: Which[] = s.mode === 'compare' ? ['a', 'b'] : ['a']
   const figures = shown.map(w => {
     let side = fit(sideOf(w))
@@ -300,6 +312,7 @@ export default function App() {
       const st = staffOf(c, d, L, every.path, every.drill)
       if (st.f) { side = every; staffing = st }
     }
+    if (s.staff && trendStaff) side = { ...side, drill: trendSteps }
     const m = measureOf(side)
     const bd = breakdown(d, L, side.path, m, s.rlens, side.drill)
     // Each other lens is offered only if it has something to split here, in any of its groupings: at a program, only the
@@ -338,11 +351,11 @@ export default function App() {
   // Figures: Staffing shows only where the selection is whole programs (both of them, when comparing). Elsewhere it is
   // greyed out, or if it is on, it stays on, and One panel and Trend say why there is no figure (cbrief-061)
   const canStaff = s.mode === 'trend'
-    ? staffApplies(c, c.years.map(y => rowsOf(y)), s.a.year, L, s.a.path)
+    ? trendStaff
     : figures.every(x => !x || x.staff !== null)
   const staffOn = s.staff && canStaff
   const whys = figures.flatMap(x => (x && !x.staff ? [{ w: x.w, why: x.staffWhy }] : []))
-  const staffWhy = s.mode === 'trend' ? (LENS_INFO[L]?.def.grouping === 'city' && staffPathOk(L, s.a.path) ? STAFF_BY_FUNCTIONS : STAFF_WHERE)
+  const staffWhy = s.mode === 'trend' ? ([L, ...trendSteps.map(placedBy)].some(l => l && LENS_INFO[l]?.def.grouping === 'city') && staffPathOk(L, s.a.path, trendSteps) ? STAFF_BY_FUNCTIONS : STAFF_WHERE)
     : s.mode === 'single' ? whys[0]?.why ?? STAFF_WHERE
     : whys.every(x => x.why === STAFF_WHERE) ? `${STAFF_WHERE} Both A and B have to be one of these.`
     : `${whys.map(x => `${x.w.toUpperCase()}: ${x.why}`).join(' ')} Both A and B need to have staffing.`
@@ -355,11 +368,14 @@ export default function App() {
   const ready = figures.every(Boolean) && s.mode !== 'trend'
   const figs = figures.filter(Boolean) as NonNullable<(typeof figures)[number]>[]
 
+  /** The trend's selection, with the steps that it shows. */
+  const trendSide = figs[0]?.side ?? s.a, trendSaid = s.mode === 'trend' ? trendSide.drill.map(st => display(st.col, st.value)) : []
+
   // The two measures of all the money: each panel, or the trend, shows its bars, or why it can't have them (cbrief-061).
   // In One panel and Trend, staffing comes first. In Compare it's in the measurements, below the panels
   const flowOn = !!flow && !gap && !(staffOn && s.mode !== 'compare')
   const flowPanels = flowOn && s.mode !== 'trend'
-  const flowGap = (flowOn && s.mode === 'trend' && leftData && flowSelection(leftData, L, s.a.path).why) || ''
+  const flowGap = (flowOn && s.mode === 'trend' && leftData && flowSelection(leftData, L, s.a.path, trendSide.drill).why) || ''
   // The list under the staffing figures (cbrief-058, part 5): by the lens chosen. By inputs has none, and the list's place says so
   const right = s.rlens
   const listBy = (by: Lens) => staffList(c, figs[0].d, L, figs[0].side.path, figs[0].side.drill, by)
@@ -392,9 +408,11 @@ export default function App() {
   // Lenses that look programs up, and filters, are our groupings: the citation and downloads say which version
   // A trend of amounts counts the lens that gives its lines (cbrief-065). The other trends have only the selection's
   const partsBy = s.mode !== 'trend' ? right : s.staff || flowOn ? L : T
-  const usesGroupings = !!s.filter || !!LENS_INFO[L]?.lookups || !!LENS_INFO[partsBy]?.lookups
+  // So do a trend's steps, where one is a lens's group (cbrief-069)
+  const placers = [L, partsBy, ...(s.mode === 'trend' ? trendSide.drill.flatMap(st => placedBy(st) ?? []) : [])]
+  const usesGroupings = !!s.filter || placers.some(l => !!LENS_INFO[l]?.lookups)
   const groupings = usesGroupings ? groupingsAsOf(c) : ''
-  const cityGroupings = [L, partsBy].some(l => LENS_INFO[l]?.def.grouping === 'city')
+  const cityGroupings = placers.some(l => LENS_INFO[l]?.def.grouping === 'city')
   const fileBase = (side: Side, extra: string[] = [], years = String(side.year)) => {
     const slug = [pathName(L, side.path), ...extra].join(' ').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60)
     return `budgetpedia-toronto-${years}${filterSlug(s.filter)}${side.path.length || extra.length ? '-' + slug : ''}`
@@ -427,9 +445,9 @@ export default function App() {
     }
   }
   // The address of what is shown, where a side has steps of the breakdown that aren't
-  const trimmed = s.mode !== 'trend' && ready && figs.some(x => x.side.drill.length < sideOf(x.w).drill.length)
+  const trimmed = (ready || s.mode === 'trend') && figs.some(x => x.side.drill.length < sideOf(x.w).drill.length)
     ? toQuery({ ...s, ...Object.fromEntries(figs.map(x => [x.w, x.side])) }) : null
-  document.title = `${selectionName(s.a)} · Dashboard · Budgetpedia Toronto`
+  document.title = `${[selectionName(s.a), ...trendSaid].join(' › ')} · Dashboard · Budgetpedia Toronto`
 
   const year = s.a.year
   // Compare, in dollars: A and B on one scale, in the bars and in the lists
@@ -586,7 +604,7 @@ export default function App() {
     `Programs: ${fname || 'all'}.`,
     s.mode === 'compare'
       ? `Selected by ${by(L)}: A, ${s.a.year}, ${selectionName(s.a)}; B, ${s.b.year}, ${selectionName(s.b)}.${flowOn ? '' : ` Broken down by ${by(s.rlens)}.`}`
-      : s.mode === 'trend' || gap || (slist && !slist.level) || flowOn ? `Selected by ${by(L)}: ${selectionName(s.a)}.${s.mode === 'trend' && partsBy !== L ? ` Broken down by ${by(partsBy)}.` : ''}` : `Selected by ${by(L)}: ${selectionName(s.a)}. Broken down by ${by(right)}.`,
+      : s.mode === 'trend' || gap || (slist && !slist.level) || flowOn ? `Selected by ${by(L)}: ${[selectionName(s.a), ...trendSaid].join(' › ')}.${s.mode === 'trend' && partsBy !== L ? ` Broken down by ${by(partsBy)}.` : ''}` : `Selected by ${by(L)}: ${selectionName(s.a)}. Broken down by ${by(right)}.`,
   ].join(' ')
   const tintLeft = s.mode === 'compare' ? ` tinted tint-${active}` : ''
 
@@ -656,12 +674,12 @@ export default function App() {
       )}
       {!canStaff && !gap && <p className="staffwhy soft small">Staffing isn't available here. {staffWhy}</p>}
       {s.mode === 'trend' && (
-        <Trend c={c} year={s.a.year} lens={L} path={s.a.path} measure={plain} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
+        <Trend c={c} year={s.a.year} lens={L} path={s.a.path} drill={trendSide.drill} measure={plain} filter={s.filter} rootName={fname} scale={scale} chart={s.chart}
           flow={flowOn ? flow : null} flowGap={flowGap} percent={s.percent} onPercent={actions.percent}
           ticked={s.ticked} onTick={actions.tick} staff={s.staff ? s.staffLine : null} staffGap={gap ? staffWhy : ''} onStaff={actions.staffLine} by={T} onBy={actions.by} keptBy={v => (v === baseOf(s.lens) ? s.lens : kept.current.by[v] ?? v)}
-          restate={s.restate} onRestate={actions.restate} onOpen={path => actions.pick('a', path)}
-          trail={{ side: 'a', levels: trailLevels(L, s.a.path, fname), onLevel: path => actions.pick('a', path), steps: [], onStep: () => {} }}
-          groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}${s.by && !s.staff && !flowOn ? `-by-${T.replace(/[^a-z0-9]+/gi, '-')}` : ''}-trend`}
+          restate={s.restate} onRestate={actions.restate} onOpen={open => (Array.isArray(open) ? actions.pick('a', open) : actions.drill('a', open))}
+          trail={{ side: 'a', levels: trailLevels(L, s.a.path, fname), onLevel: path => actions.pick('a', path), steps: trendSide.drill, onStep: n => actions.trail('a', n) }}
+          groupings={groupings} fileName={`${fileBase(s.a, trendSide.drill.map(st => st.value), `${c.years[0]}-${c.years[c.years.length - 1]}`)}${s.by && !s.staff && !flowOn ? `-by-${T.replace(/[^a-z0-9]+/gi, '-')}` : ''}-trend`}
           onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
       )}
       {s.mode !== 'trend' && (

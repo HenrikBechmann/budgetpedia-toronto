@@ -337,19 +337,19 @@ export function listRows<K extends Kid>(c: Common, d: YearData, kids: K[]): { ro
 }
 
 /** A selection's two bars year by year, for a trend: null in a year where it has no rows. */
-export interface FlowYears { named: string[]; all: (AllMoney | null)[]; sel: { d: YearData; s: Selected }[] }
+export interface FlowYears { named: string[]; steps: string[]; all: (AllMoney | null)[]; sel: { d: YearData; s: Selected }[] }
 
 /**
  * A trend of the two measures: the selection is followed as every trend follows it (trendSelection), and each year's
  * rows are whole programs, or the year shows nothing. A group is netted in each year by itself.
  */
-export function flowTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], wholeCity: boolean): FlowYears {
-  const { sel, named } = trendSelection(c, ds, year, lens, path, 'all')
+export function flowTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], wholeCity: boolean, drill: Step[] = []): FlowYears {
+  const { sel, named, steps } = trendSelection(c, ds, year, lens, path, 'all', drill)
   const all = ds.map((d, i) => {
     const codes = wholePrograms(d, sel[i].idx)
     return codes && codes.length ? allMoneyFor(c, d, codes, wholeCity) : null
   })
-  return { named, all, sel: ds.map((d, i) => ({ d, s: sel[i] })) }
+  return { named, steps, all, sel: ds.map((d, i) => ({ d, s: sel[i] })) }
 }
 
 /** Whether a note on years is for a measure: one that lists measures shows only under them (mappings/trend-notes.csv). */

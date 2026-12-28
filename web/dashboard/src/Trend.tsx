@@ -7,13 +7,13 @@ import { breakableName } from './breakable'
 import type { Col, Common, Move, TrendNote, YearData } from './data'
 import { filtered, loadYear } from './data'
 import type { View } from 'vega'
-import type { Citation, Lens, Measure, Scale, Series } from './model'
+import type { Citation, Lens, Measure, Open, Scale, Series, Step } from './model'
 import type { Flow } from './allmoney'
 import { flowNotes, flowTrend, noteFor, PART_FROM, PARTS } from './allmoney'
 import { BarsSeg, Columns, FlowGap, flowLine, Legend, WORKED_OUT } from './Money'
 import {
-  FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, LENSES, MEASURE_NAMES, NET_NOTE, OTHER_NAME, PARTS_OF_ITS_OWN, baseOf, cents, chartedRows, codeCol, effectiveMeasure, factor, filterOverlapNote, holderWords, isTypeLens, listWords,
-  money, noteHolds, pathName, pathNames, pct, publishedLens, retrieved, rowTrendSeries, scaleWords, select, shortName, tickRow, trendBy, trendOff, trendSeries, unitFor, yearsWords,
+  FLOW_NAMES, LENS_INFO, LEVEL_NAMES, MAX_LINES, LENSES, MEASURE_NAMES, NET_NOTE, OTHER_NAME, PARTS_OF_ITS_OWN, atOrAboveProgram, baseOf, cents, chartedRows, codeCol, effectiveMeasure, factor, filterOverlapNote, holderWords, isTypeLens, listWords,
+  money, noteHolds, pathName, pathNames, pct, placedBy, publishedLens, retrieved, rowTrendSeries, scaleWords, select, shortName, tickRow, trendBy, trendOff, trendSeries, unitFor, yearsWords,
 } from './model'
 import { Lines, OTHER, SaveChart, SERIES } from './Chart'
 import { CiteLine, download } from './Dialogs'
@@ -36,6 +36,7 @@ interface Props {
   year: number       // the year shown: a coded selection is the codes this year has under it
   lens: Lens
   path: string[]
+  drill: Step[]      // the steps inside the selection that the year shown has (cbrief-069)
   measure: Measure
   filter: string
   rootName: string   // the filter's name, or ''
@@ -58,7 +59,7 @@ interface Props {
   flowGap: string                      // it is chosen, and the selection can't have it: why
   percent: boolean                     // its columns as percents of each year's total
   onPercent: (v: boolean) => void
-  onOpen: (path: string[]) => void     // a line's name was clicked: select it on the left (cbrief-061)
+  onOpen: (open: Open) => void         // a line's name was clicked: select it on the left (cbrief-061), or step inside it (cbrief-069)
   trail: TrailProps                    // the breadcrumb: the way back up (Henrik, 2026-12-28)
 }
 
@@ -257,21 +258,27 @@ function useYears(c: Common, filter: string, needed: boolean): YearData[] | null
 
 const span = (c: Common) => `${c.years[0]} to ${c.years[c.years.length - 1]}`
 
-/** A trend's heading (shortName). Under the inputs lens, a name below Expenses or Revenues says which it is: "Grants: revenues". */
-function headName(lens: Lens, path: string[], rootName: string): { short: string; within: string[] } {
-  const names = pathNames(lens, path, rootName), { short, within } = shortName(names)
-  return { short: isTypeLens(lens) && path.length > 1 ? `${short}: ${names[rootName ? 1 : 0].toLowerCase()}` : short, within }
+/**
+ * A trend's heading (shortName). Under the inputs lens, a name below Expenses or Revenues says which it is: "Grants: revenues".
+ * steps: the names of the steps inside the selection.
+ */
+function headName(lens: Lens, path: string[], rootName: string, steps: string[]): { short: string; within: string[] } {
+  const names = pathNames(lens, path, rootName), { short, within } = shortName([...names, ...steps])
+  return { short: isTypeLens(lens) && path.length > 0 && path.length + steps.length > 1 ? `${short}: ${names[rootName ? 1 : 0].toLowerCase()}` : short, within }
 }
+
+/** A trend's selection in full, with the steps inside it. */
+const fullName = (lens: Lens, path: string[], rootName: string, steps: string[]) => [pathName(lens, path, rootName), ...steps].join(' › ')
 
 /**
  * A trend: amounts, or with Figures: Staffing, a staffing measure of a whole program, a group of programs or the whole
  * City, or all three measures as an index. The settings bar holds the choice (cbrief-045).
  */
 export function Trend(p: Props) {
-  const { c, year, lens, path, measure, filter, staff, staffGap, onStaff } = p
+  const { c, year, lens, path, drill, measure, filter, staff, staffGap, onStaff } = p
   const ds = useYears(c, filter, staff !== null)
   if (!staff) return p.flow ? <FlowTrend {...p} flow={p.flow} /> : <AmountsTrend {...p} />
-  const t = ds && ds !== 'failed' && !staffGap ? staffTrend(c, ds, year, lens, path, measure) : null
+  const t = ds && ds !== 'failed' && !staffGap ? staffTrend(c, ds, year, lens, path, measure, drill) : null
   return (
     <>
       {/* A staffing trend has only the selection's own lens */}
@@ -292,12 +299,12 @@ export function Trend(p: Props) {
  * selection's programs or groups of programs, ranked by positions, by the rule of five; a group adds up first, then
  * divides. A count we estimated is marked * and explained.
  */
-function StaffTrendView({ c, trail, lens, path, rootName, scale, chart, groupings, fileName, onCite, onOpen, m, t }: Props & { m: StaffMeasure; t: StaffTrend }) {
+function StaffTrendView({ c, trail, lens, path, drill, rootName, scale, chart, groupings, fileName, onCite, onOpen, m, t }: Props & { m: StaffMeasure; t: StaffTrend }) {
   const [view, setView] = useState<View | null>(null)
   const many = t.parts.length > 1
-  const name = pathName(lens, path, rootName)
+  const name = fullName(lens, path, rootName, t.steps)
   const what = staffName(m, scale)
-  const { short, within } = headName(lens, path, rootName)
+  const { short, within } = headName(lens, path, rootName, t.steps)
   const titled = (n: string) => `${n}: ${what.toLowerCase()}${many ? `, by ${t.levelName}` : ''}, ${span(c)}`
   const title = titled(name), heading = titled(short)
   const money = m !== 'positions'
@@ -325,8 +332,8 @@ function StaffTrendView({ c, trail, lens, path, rootName, scale, chart, grouping
   const drawn = chart && anyValue
   const dotOf = (l: StaffLine) => (drawn ? lines.find(x => x.name === l.name)?.color : null)
   const row = (l: StaffLine, label = l.name): YearRow => ({ key: label, name: <RowName name={label} onOpen={opener(l.open, onOpen)} />, dot: dotOf(l), cells: c.years.map((_y, i) => cell(l, i)) })
-  const { extra } = staffNotes(c, lens, t, tags, scale)
-  const moved = trendMoves(c, t.sel, lens, path, t.level, 'staffing', staffYearNotes(c, lens, path, t))
+  const { extra } = staffNotes(c, t, tags, scale)
+  const moved = trendMoves(c, t.sel, lens, path, drill, t.level, 'staffing', staffYearNotes(c, lens, path, drill, t))
   const head = many ? cap(t.levelName) : ''
   const series = (l: StaffLine): Series => ({ name: l.name, values: vals(l) })
   const charted = many && t.rest ? t.charted.map(l => l.name) : null
@@ -353,7 +360,7 @@ function StaffTrendView({ c, trail, lens, path, rootName, scale, chart, grouping
           cells: t.total.figs.map(f => (f.tags === null ? '–' : positionsText(scaledPositions(c, f.year, f.tags, scale), scale))),
         }] : []),
       ]} />
-      <StaffNotes c={c} t={t} lens={lens} path={path} scale={scale}>
+      <StaffNotes c={c} t={t} lens={lens} path={path} drill={drill} scale={scale}>
         {tags && <li>Parking tag operations (Non-Program Expenditures) have positions but no figures per position, so they are left out of the totals and shown on a line of their own.</li>}
       </StaffNotes>
       <TrendFoot c={c} groupings={groupings} fileName={`${fileName}-staffing-${m}`} onCite={onCite} staffing extra={[...extra, ...moved.extra]} moved={moved.own}
@@ -365,7 +372,7 @@ function StaffTrendView({ c, trail, lens, path, rootName, scale, chart, grouping
 }
 
 /** The notes on a staffing trend: estimated counts, programs left out, how a figure is given, and why nothing shows, each with its years. */
-function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: Scale, whole = false) {
+function staffNotes(c: Common, t: StaffTrend, tags: boolean, scale: Scale, whole = false) {
   const gather = (pick: (f: StaffFigures) => string[]) => {
     const by = new Map<string, number[]>()
     t.total.figs.forEach(f => pick(f).forEach(k => by.set(k, [...(by.get(k) ?? []), f.year])))
@@ -394,7 +401,7 @@ function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: 
   }
   const byMethod = [...methods].map(([m, by]) => `${cap(METHOD_WORDS[m] ?? m)}: ${[...by].map(([n, ys]) => `${n} (${yearsWords(ys)})`).join(', ')}`)
   // whole: the view shows only the selection as a whole, so only its own dashes need the note (cbrief-048, item 6)
-  const part = partPrograms(lens, whole ? { ...t, parts: [] } : t)
+  const part = partPrograms(whole ? { ...t, parts: [] } : t)
   // The same notes as comment lines, for the downloaded table
   const extra = [
     ...(part ? [`${STAFF_BY_FUNCTIONS} ${STAFF_TREND_GAPS}`] : []),
@@ -407,10 +414,10 @@ function staffNotes(c: Common, lens: Lens, t: StaffTrend, tags: boolean, scale: 
 }
 
 /** Those notes as shown below a staffing trend, then the notes on years that can't be compared. children: the view's own. */
-function StaffNotes({ c, t, lens, path, scale, whole, children }: { c: Common; t: StaffTrend; lens: Lens; path: string[]; scale: Scale; whole?: boolean; children?: React.ReactNode }) {
-  const { estimated, byMethod, left, how, none, part } = staffNotes(c, lens, t, false, scale, whole)
-  const own = staffYearNotes(c, lens, path, t, whole)
-  const moved = trendMoves(c, t.sel, lens, path, whole ? null : t.level, 'staffing', own).all
+function StaffNotes({ c, t, lens, path, drill, scale, whole, children }: { c: Common; t: StaffTrend; lens: Lens; path: string[]; drill: Step[]; scale: Scale; whole?: boolean; children?: React.ReactNode }) {
+  const { estimated, byMethod, left, how, none, part } = staffNotes(c, t, false, scale, whole)
+  const own = staffYearNotes(c, lens, path, drill, t, whole)
+  const moved = trendMoves(c, t.sel, lens, path, drill, whole ? null : t.level, 'staffing', own).all
   const notes = byYear([...own, ...moved])
   // Lenses with an “In the 2026 structure” choice
   const R = LENS_INFO[lens]?.def.restated
@@ -451,13 +458,13 @@ function StaffNotes({ c, t, lens, path, scale, whole, children }: { c: Common; t
  * All three staffing measures of one selection on one axis, each starting at 100 in the first year that has all three
  * (cbrief-045, item 6). The table keeps the real figures.
  */
-function StaffIndexView({ c, trail, lens, path, rootName, scale, chart, groupings, fileName, onCite, t }: Props & { t: StaffTrend }) {
+function StaffIndexView({ c, trail, lens, path, drill, rootName, scale, chart, groupings, fileName, onCite, t }: Props & { t: StaffTrend }) {
   const [view, setView] = useState<View | null>(null)
   const x = staffIndex(c, t.total, scale)
-  const name = pathName(lens, path, rootName)
+  const name = fullName(lens, path, rootName, t.steps)
   const drawn = chart && x.base !== null
   const at = x.base === null ? '' : `${x.base} = 100`
-  const { short, within } = headName(lens, path, rootName)
+  const { short, within } = headName(lens, path, rootName, t.steps)
   const titled = (n: string) => `${n}: positions, pay and support${at ? `, ${at}` : ''}, ${span(c)}`
   const title = titled(name), heading = titled(short)
   const settings = `Average pay and average support per position are ${scale.real ? `in ${c.base_year} dollars` : 'in dollars of each year'}; operating positions are ${scale.per100k ? 'per 100,000 population' : 'as counted'}.`
@@ -482,9 +489,9 @@ function StaffIndexView({ c, trail, lens, path, rootName, scale, chart, grouping
   }
   const lastYear = c.years[c.years.length - 1]
   const signed = (v: number) => (v > 0 && pct(v) !== pct(0) ? '+' : '') + pct(v)
-  const words = staffNotes(c, lens, t, false, scale, true)
+  const words = staffNotes(c, t, false, scale, true)
   const tags = figs.some(f => f.tags !== null)
-  const moved = trendMoves(c, t.sel, lens, path, null, 'staffing', staffYearNotes(c, lens, path, t, true))
+  const moved = trendMoves(c, t.sel, lens, path, drill, null, 'staffing', staffYearNotes(c, lens, path, drill, t, true))
   const series = (l: (typeof x.lines)[number]): Series => ({ name: staffName(l.m, scale), values: l.real })
   return (
     <section className="panel">
@@ -507,7 +514,7 @@ function StaffIndexView({ c, trail, lens, path, rootName, scale, chart, grouping
           ],
         }
       })} />
-      <StaffNotes c={c} t={t} lens={lens} path={path} scale={scale} whole>
+      <StaffNotes c={c} t={t} lens={lens} path={path} drill={drill} scale={scale} whole>
         {drawn && <li>{STAFF_TERMS}</li>}
         {tags && <li>Parking tag operations (Non-Program Expenditures) have positions but no figures per position, so they are left out.</li>}
         {scale.per100k && <li>{STAFF_AVERAGES}</li>}
@@ -526,13 +533,13 @@ function estimateOf(f: StaffFigures): string {
   return f.estimated.map(e => `${e.name}, ${positions(e.n)} positions: ${e.note || METHOD_WORDS[e.method] || e.method}`).join(' ')
 }
 
-function AmountsTrend({ c, trail, year, lens, path, measure, filter, rootName, scale, chart, ticked, onTick, groupings, fileName, onCite, by, onBy, keptBy, restate, onRestate, onOpen }: Props) {
+function AmountsTrend({ c, trail, year, lens, path, drill, measure, filter, rootName, scale, chart, ticked, onTick, groupings, fileName, onCite, by, onBy, keptBy, restate, onRestate, onOpen }: Props) {
   // The statement's lines: for the City as a whole and for each type, under the type lens. Everything else follows codes.
-  const statement = isTypeLens(lens) && by === lens && path.length < 2
+  const statement = isTypeLens(lens) && by === lens && path.length < 2 && !drill.length
   const ds = useYears(c, filter, !statement || !!filter)
   const [view, setView] = useState<View | null>(null)
   const foot = { c, groupings, fileName, onCite }
-  const off = useMemo(() => (ds && ds !== 'failed' ? trendOff(c, ds, year, lens, path, measure, by, restate) : {}), [c, ds, year, lens, path, measure, by, restate])
+  const off = useMemo(() => (ds && ds !== 'failed' ? trendOff(c, ds, year, lens, path, measure, by, restate, drill) : {}), [c, ds, year, lens, path, measure, by, restate, drill])
   // The Years choice is on the left for the selection's own lens
   const split = (
     <BreakDown lens={publishedLens(by)} onLens={onBy} kept={keptBy} reasons={off}
@@ -541,7 +548,7 @@ function AmountsTrend({ c, trail, year, lens, path, measure, filter, rootName, s
   if (ds === 'failed') return <p className="loading">Could not load the years.</p>
   if (!statement) {
     if (!ds) return <>{split}<p className="loading">Loading {span(c)}…</p></>
-    return <>{split}<CodeTrend c={c} trail={trail} ds={ds} year={year} lens={lens} path={path} measure={measure} rootName={rootName} scale={scale} chart={chart}
+    return <>{split}<CodeTrend c={c} trail={trail} ds={ds} year={year} lens={lens} path={path} drill={drill} measure={measure} rootName={rootName} scale={scale} chart={chart}
       ticked={ticked} onTick={onTick} foot={foot} by={by} onOpen={onOpen} /></>
   }
   if (filter && !ds) return <>{split}<p className="loading">Loading {span(c)}…</p></>
@@ -555,7 +562,7 @@ function AmountsTrend({ c, trail, year, lens, path, measure, filter, rootName, s
   const words = scaleWords(c, scale)
   const root = rootName || 'City of Toronto'
   const name = pathName(lens, path, rootName)
-  const { short, within } = headName(lens, path, rootName)
+  const { short, within } = headName(lens, path, rootName, [])
   const titled = (n: string) => `${name === root ? `${root}: revenues, expenses and operating surplus` : n}, ${span(c)}`
   const title = titled(name), heading = titled(short)
   // A note shows with the lines it names. A note on codes only shows below the statement's lines.
@@ -595,7 +602,7 @@ function AmountsTrend({ c, trail, year, lens, path, measure, filter, rootName, s
  * each year with its total above it, and the table of its parts by year. The bars are drawn by the page, not by the
  * charting library, so there is no chart to save; some fills are pale, so the table always shows with them.
  */
-function FlowTrend({ c, trail, year, lens, path, filter, rootName, scale, groupings, fileName, onCite, flow, flowGap, percent, onPercent, by, onBy, keptBy }: Props & { flow: Flow }) {
+function FlowTrend({ c, trail, year, lens, path, drill, filter, rootName, scale, groupings, fileName, onCite, flow, flowGap, percent, onPercent, by, onBy, keptBy }: Props & { flow: Flow }) {
   const ds = useYears(c, filter, !flowGap)
   // Selected by inputs, the whole City's own trend sets the measure aside, and any other lens brings this one back. By inputs
   // then stays on offer, as the way back: the page can't leave the reader with nothing to choose (cbrief-068)
@@ -607,8 +614,8 @@ function FlowTrend({ c, trail, year, lens, path, filter, rootName, scale, groupi
   if (flowGap) return <>{split}<FlowGap flow={flow} why={flowGap} trail={trail} /></>
   if (ds === 'failed') return <p className="loading">Could not load the years.</p>
   if (!ds) return <>{split}<p className="loading">Loading {span(c)}…</p></>
-  const city = !path.length && !filter
-  const t = flowTrend(c, ds, year, lens, path, city)
+  const city = !path.length && !drill.length && !filter
+  const t = flowTrend(c, ds, year, lens, path, city, drill)
   const factors = c.years.map(y => factor(c, y, scale))
   const all = PARTS[flow]
   const vals = t.all.map(a => (a ? a[flow] : null))
@@ -619,19 +626,20 @@ function FlowTrend({ c, trail, year, lens, path, filter, rootName, scale, groupi
   const unit = unitFor(Math.max(0, ...sum.values.map(v => v ?? 0)))
   const cell = (v: number | null) => (v === null ? '–' : money(v, unit))
   const part = (v: number | null, j: number) => (v === null ? '–' : percent ? pct(sum.values[j] ? v / sum.values[j]! : null) : money(v, unit))
-  const info = LENS_INFO[lens], R = info?.restatedOf ? info.def.restated : undefined
-  const how = !info?.lookups || !path.length ? ''
+  // The lenses that place the selection's programs: its own, and those that a step is a group of
+  const placing = placers(path.length ? [lens] : [], drill), info = LENS_INFO[placing[0]], R = info?.restatedOf ? info.def.restated : undefined
+  const how = !placing.length ? '' : placing.length > 1 ? placing.map(l => placingWords(l, false, true)).join('')
     : R ? ` In the ${R.year} structure: each year's figures under the ${R.year} placement of their program's code.` : ' As published: each year\'s figures under that year\'s own placement.'
-  const name = pathName(lens, t.named, rootName)
-  const { short } = headName(lens, t.named, rootName)
+  const name = fullName(lens, t.named, rootName, t.steps)
+  const { short } = headName(lens, t.named, rootName, t.steps)
   const titled = (n: string) => `${n}: ${FLOW_NAMES[flow].toLowerCase()}, ${span(c)}`
   const title = titled(name), heading = titled(short)
   // With a filter on and nothing selected: a note below the table, and a comment line at the end of the download
-  const overlap = filter && !path.length ? filterOverlapNote(c, filter) : ''
+  const overlap = filter && !path.length && !drill.length ? filterOverlapNote(c, filter) : ''
   const sub = `Approved budgets, ${scaleWords(c, scale)}. ${flowLine(flow, city)}${percent ? " Each part is a share of its year's total, and the totals are in dollars." : ''}${how} ${WORKED_OUT}`
   const dash = sum.values.includes(null) ? "A dash means that the selection has nothing in that year's budget." : ''
   const own = flowNotes(c, flow, t.sel)
-  const moved = trendMoves(c, t.sel.map(x => ({ d: x.d, idx: x.s.idx })), lens, path, null, 'amounts', own)
+  const moved = trendMoves(c, t.sel.map(x => ({ d: x.d, idx: x.s.idx })), lens, path, drill, null, 'amounts', own)
   const notes = byYear([...own, ...moved.all])
   const several = t.all.some(a => a && a.codes.length > 1)
   return (
@@ -692,7 +700,7 @@ const chartedNames = (m: ReturnType<typeof chartedRows>) => m.slots.filter((s): 
 function ManyLines({ c, title, subtitle, many, ticked, unit, cell, dash, onView, onOpen }: {
   c: Common; title: string; subtitle: string[]; many: ReturnType<typeof chartedRows>; ticked: string[] | null
   unit: ReturnType<typeof unitFor>; cell: (v: number | null) => string; dash: string; onView: (v: View | null) => void
-  onOpen: (path: string[]) => void
+  onOpen: (open: Open) => void
 }) {
   const line = (s: Series, color: string) => ({
     name: s.name, color, onOpen: opener(s.open, onOpen), values: s.values.map((v, i) => ({ year: c.years[i], value: v === null ? null : v / unit.div, text: cell(v) })),
@@ -726,7 +734,7 @@ function ManyLines({ c, title, subtitle, many, ticked, unit, cell, dash, onView,
 function AmountsTable({ c, head, rows, many, ticked, onTick, cell, total, onOpen }: {
   c: Common; head: string; rows: Series[]; many: ReturnType<typeof chartedRows> | null; ticked: string[] | null
   onTick: (t: string[]) => void; cell: (v: number | null) => string; total?: Series
-  onOpen: (path: string[]) => void
+  onOpen: (open: Open) => void
 }) {
   const ticks = !!many?.many, other = many?.other
   const colourOf = (name: string): string | null => { const i = many ? many.slots.findIndex(s => s?.name === name) : -1; return i >= 0 ? SERIES[i] : null }
@@ -755,12 +763,12 @@ function AmountsTable({ c, head, rows, many, ticked, onTick, cell, total, onOpen
 type FootBase = Pick<Foot, 'c' | 'groupings' | 'fileName' | 'onCite'>
 
 /**
- * The notes on a trend below the statement's lines: those on the statement line selected (type lens), and those on the
+ * The notes on a trend below the statement's lines: those on the statement line selected (type lens, or a step), and those on the
  * codes of the selection or of its lines. A note on codes that repeats a statement note also shown (its id ends
  * "-codes") is left out. shownLines: the statement lines charted, whose notes show as they do with the whole statement.
  */
-function codeNotes(c: Common, lens: Lens, path: string[], codes: string[], shownLines: string[] = [], holds: (n: TrendNote) => boolean = () => true): TrendNote[] {
-  const line = isTypeLens(lens) ? path[1] : undefined
+function codeNotes(c: Common, lens: Lens, path: string[], drill: Step[], codes: string[], shownLines: string[] = [], holds: (n: TrendNote) => boolean = () => true): TrendNote[] {
+  const line = (isTypeLens(lens) ? path[1] : undefined) ?? drill.find(s => s.col === 'line')?.value
   const has = new Set(codes)
   // A note for one of the two measures of all the money shows only under it (allmoney.ts, flowNotes)
   const shown = c.trend_notes.filter(n => !n.measures?.length).filter(n => (((line !== undefined && (n.lines.includes(line) || n.below.includes(line))) || n.lines.some(l => shownLines.includes(l))) && holds(n)) || (n.codes ?? []).some(k => has.has(k)))
@@ -769,18 +777,18 @@ function codeNotes(c: Common, lens: Lens, path: string[], codes: string[], shown
 }
 
 /** The notes on years for a staffing trend: the ones on its codes, and the ones for staffing alone that a line is about. whole: only the selection's own line shows. */
-function staffYearNotes(c: Common, lens: Lens, path: string[], t: StaffTrend, whole = false): TrendNote[] {
+function staffYearNotes(c: Common, lens: Lens, path: string[], drill: Step[], t: StaffTrend, whole = false): TrendNote[] {
   const lines = [t.total, ...(whole ? [] : t.parts)]
-  return byYear([...codeNotes(c, lens, path, t.codes), ...c.trend_notes.filter(n => staffNoteFor(n, lines.flatMap(l => l.figs)))])
+  return byYear([...codeNotes(c, lens, path, drill, t.codes), ...c.trend_notes.filter(n => staffNoteFor(n, lines.flatMap(l => l.figs)))])
 }
 
 /**
  * The services that moved between programs in the years of a trend: all, for the selection and its lines, and own, the
  * words for the selection itself, which its citation gives too. extra: the words that end the downloaded table. shown: the other notes on years, which may tell the same.
  */
-function trendMoves(c: Common, rows: { d: YearData; idx: number[] }[], lens: Lens, path: string[], level: Col | null, view: MoveView, shown: TrendNote[]) {
+function trendMoves(c: Common, rows: { d: YearData; idx: number[] }[], lens: Lens, path: string[], drill: Step[], level: Col | null, view: MoveView, shown: TrendNote[]) {
   const inside = (m: Move) => c.years.includes(m.year - 1) && c.years.includes(m.year)
-  const moves = (lv: Col | null) => movesOf(c, unitsShown(rows, lens, path, [], lv), inside)
+  const moves = (lv: Col | null) => movesOf(c, unitsShown(rows, lens, path, drill, lv), inside)
   // A note shown in place of a move's own stands for it in the citation and the download too (cbrief-065)
   const own = moves(null), every = moves(level), all = moveNotes(c, every, view, shown)
   return {
@@ -799,16 +807,18 @@ const byYear = (ns: TrendNote[]) => [...ns].sort((a, b) => a.years[0] - b.years[
  * so they are a table. From a service down, the trend follows the service to whichever program has it, and says so. Under the Organization lens as published, each year is under its own placement;
  * restated, under the last year's placement of each code.
  */
-function CodeTrend({ c, trail, ds, year, lens, path, measure, rootName, scale, chart, ticked, onTick, foot, by, onOpen }: {
-  c: Common; trail: TrailProps; ds: YearData[]; year: number; lens: Lens; path: string[]; measure: Measure; rootName: string; scale: Scale; chart: boolean
+function CodeTrend({ c, trail, ds, year, lens, path, drill, measure, rootName, scale, chart, ticked, onTick, foot, by, onOpen }: {
+  c: Common; trail: TrailProps; ds: YearData[]; year: number; lens: Lens; path: string[]; drill: Step[]; measure: Measure; rootName: string; scale: Scale; chart: boolean
   ticked: string[] | null; onTick: (t: string[]) => void; foot: FootBase; by: Lens
-  onOpen: (path: string[]) => void
+  onOpen: (open: Open) => void
 }) {
   const [view, setView] = useState<View | null>(null)
   // The lines are by the selection's own lens, below it, or by another (cbrief-065)
-  const own = by === lens, inputs = isTypeLens(by) && !own
-  const t = trendBy(c, ds, year, lens, path, measure, by)
+  const own = by === lens
+  const t = trendBy(c, ds, year, lens, path, measure, by, drill)
   const level = t.level
+  // Our statement's lines; inside one of them are the City's categories (cbrief-069)
+  const inputs = level === 'type' || level === 'line'
   // The lens that places the lines, and its structure
   const info = LENS_INFO[by], R = info?.restatedOf ? info.def.restated : undefined
   const sc = (s: Series): Series => ({ ...s, values: s.values.map((v, i) => (v === null ? null : v * factor(c, c.years[i], scale))) })
@@ -818,16 +828,16 @@ function CodeTrend({ c, trail, ds, year, lens, path, measure, rootName, scale, c
   const cell = (v: number | null) => (v === null ? '–' : money(v, unit))
   const words = scaleWords(c, scale)
   const levelName = level === 'line' ? 'statement line' : level === 'type' ? 'revenues and expenses' : level ? LEVEL_NAMES[level] ?? level : ''
-  const name = pathName(lens, t.named, rootName)
+  const name = fullName(lens, t.named, rootName, t.steps)
   // Under the type lens the selection already names the measure: Expenses › …
   const what = isTypeLens(lens) && path.length ? '' : `: ${MEASURE_NAMES[measure].replace(/ \(.*\)$/, '').toLowerCase()}`
-  const { short, within } = headName(lens, t.named, rootName)
+  const { short, within } = headName(lens, t.named, rootName, t.steps)
   const titled = (n: string) => `${n}${what}${level ? `, by ${levelName}` : ''}, ${span(c)}`
   const title = titled(name), heading = titled(short)
   const coded = !!codeCol(level)
-  // The lenses that place programs or services: the selection's, and the lines' (cbrief-065). The whole City doesn't
+  // The lenses that place programs or services: the selection's, its steps', and the lines' (cbrief-065). The whole City doesn't
   // depend on where a lens places a program, so there only the lines' lens counts
-  const placing = [...(own || path.length ? [lens] : []), ...(!own && level ? [by] : [])].filter(l => LENS_INFO[l]?.lookups)
+  const placing = placers(own || path.length ? [lens] : [], drill, !own && level ? [by] : [])
   const how = placing.map(l => placingWords(l, l === lens && t.followed, placing.length > 1)).join('')
   const follow = inputs
     ? level === 'line' ? ` The lines are our statement's, not the City's categories.${rows.length === 1 ? ` All of it is in one line: ${rows[0].name}.` : ''}` : level === 'type' ? ' Net cost is expenses less revenues, so revenues are negative here.' : ''
@@ -837,7 +847,7 @@ function CodeTrend({ c, trail, ds, year, lens, path, measure, rootName, scale, c
   // Services and activities can move between programs. A grouping of services keeps each one in its place, so there a
   // missing one isn't elsewhere (cbrief-064's review, finding 3)
   const services = LENS_INFO[lens]?.def.key_level === 'service'
-  const elsewhere = path.length > 0 && !services && (own || !isTypeLens(lens)) && ['service_code', 'activity_code'].includes(codeCol(level) ?? '')
+  const elsewhere = ((path.length > 0 && !services && (own || !isTypeLens(lens))) || drill.some(s => atOrAboveProgram(s.col))) && ['service_code', 'activity_code'].includes(codeCol(level) ?? '')
   // 038-5: dashes explained where there are any
   const dash = !rows.some(r => r.values.includes(null)) ? ''
     : inputs || (!own && level !== null && !coded && t.charted) ? 'A dash means that the selection had nothing there in that year\'s budget.'
@@ -850,9 +860,9 @@ function CodeTrend({ c, trail, ds, year, lens, path, measure, rootName, scale, c
   // That chart's own words leave out the table's parts; the page says them below it (cbrief-065's review, finding 2)
   const lone = charted && alone
   const many = !charted ? null : alone ? chartedRows([sum], null) : chartedRows(rows, ticked)
-  const yearly = codeNotes(c, lens, path, t.codes, inputs ? rows.map(r => r.name) : [],
+  const yearly = codeNotes(c, lens, path, drill, t.codes, inputs ? rows.map(r => r.name) : [],
     n => noteHolds(n, t.sel.map(({ d, idx }) => ({ d, s: { idx, val: [] } }))))
-  const moved = trendMoves(c, t.sel, lens, path, level, 'amounts', yearly)
+  const moved = trendMoves(c, t.sel, lens, path, drill, level, 'amounts', yearly)
   const notes = byYear([...yearly, ...moved.all])
   const head = level === 'type' ? '' : level ? cap(levelName) : ''
   return (
@@ -877,7 +887,11 @@ function CodeTrend({ c, trail, ds, year, lens, path, measure, rootName, scale, c
   )
 }
 
-/** How a lens places the programs or services of a trend, in its subtitle. named: two lenses do, so each is named. */
+/** The lenses that place a trend's programs or services: before and after are the page's own, and between them those that a step is a group of. */
+const placers = (before: Lens[], drill: Step[], after: Lens[] = []): Lens[] =>
+  [...new Set([...before, ...drill.flatMap(s => placedBy(s) ?? []), ...after])].filter(l => LENS_INFO[l]?.lookups)
+
+/** How a lens places the programs or services of a trend, in its subtitle. named: more than one lens does, so each is named. */
 function placingWords(lens: Lens, followed: boolean, named: boolean): string {
   const info = LENS_INFO[lens], def = info.def, R = info.restatedOf ? def.restated : undefined
   // A lens with groupings places each code the same way in every year: as published and restated are the same (cbrief-043,
@@ -934,7 +948,7 @@ function PlacingNotes({ lens }: { lens: Lens }) {
 }
 
 /** A click on a line's name, where there is something to open. */
-const opener = (path: string[] | undefined, onOpen: (path: string[]) => void) => (path ? () => onOpen(path) : undefined)
+const opener = (open: Open | undefined, onOpen: (open: Open) => void) => (open ? () => onOpen(open) : undefined)
 
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 const plural = (s: string) => (/y$/.test(s) ? s.slice(0, -1) + 'ies' : /s$/.test(s) ? s : s + 's')

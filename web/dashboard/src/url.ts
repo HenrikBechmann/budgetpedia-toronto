@@ -3,7 +3,7 @@
 
 import type { Col } from './data'
 import type { Choice, Lens, Mode, Step } from './model'
-import { baseOf, CHOICES, isFlow, LENS_INFO, LENSES, LEVELS, otherLens } from './model'
+import { baseOf, CHOICES, isFlow, LENS_INFO, LENSES, LEVELS, otherLens, placedBy, publishedLens } from './model'
 import type { StaffChoice, StaffMeasure } from './staffing'
 import RENAMES from './link-renames.json'
 
@@ -76,9 +76,12 @@ const decDrill = (s: string | null): Step[] => {
   return at < 0 ? all : all.slice(0, at)
 }
 
-/** The restated structure that a state's lenses offer: the left one's, or in a trend, the one that gives its lines. */
-const restatable = (s: Pick<State, 'lens' | 'by' | 'mode'>) =>
-  [s.lens, ...(s.mode === 'trend' && s.by ? [s.by] : [])].map(l => LENS_INFO[l]).find(i => i?.restated)?.def.restated
+/** The restated structure that a state's lenses offer: the left one's, or in a trend, the one that gives its lines or that a step is a group of. */
+const restatable = (s: Pick<State, 'lens' | 'by' | 'mode'>, drill: Step[]) =>
+  [s.lens, ...(s.mode === 'trend' ? [s.by, ...drill.map(placedBy)].flatMap(l => (l ? [publishedLens(l)] : [])) : [])].map(l => LENS_INFO[l]).find(i => i?.restated)?.def.restated
+
+/** The address's name for the steps of the breakdown. */
+const stepsName = (mode: string | null) => (mode === 'trend' ? 'inside' : 'drill')
 
 export function toQuery(s: State): string {
   const q = new URLSearchParams()
@@ -92,7 +95,7 @@ export function toQuery(s: State): string {
     if (groupingOf(s.rlens)) q.set('right_grouping', groupingOf(s.rlens))
   }
   if (s.filter) q.set('filter', s.filter)
-  const R = restatable(s)
+  const R = restatable(s, s.a.drill)
   if (s.restate && R) q.set('structure', String(R.year))
   if (s.mode !== d.mode) q.set('mode', s.mode)
   if (s.staff) q.set('figures', 'staffing')
@@ -103,7 +106,8 @@ export function toQuery(s: State): string {
   if (s.chart) q.set('show', 'chart')
   if (s.a.year !== d.a.year) q.set('year', String(s.a.year))
   if (s.a.path.length) q.set('select', encPath(s.a.path))
-  if (s.a.drill.length) q.set('drill', encDrill(s.a.drill))
+  // A trend's steps have a name of their own: older trend links carry One panel's, which did nothing there (cbrief-069)
+  if (s.a.drill.length) q.set(stepsName(s.mode), encDrill(s.a.drill))
   if (s.mode === 'trend' && s.ticked) q.set('lines', encPath(s.ticked))
   if (s.mode === 'trend' && s.staff && s.staffLine !== d.staffLine) q.set('staff', s.staffLine)
   if (s.mode === 'single' && s.staff && s.chart && s.staffBars !== d.staffBars) q.set('staff', s.staffBars)
@@ -162,12 +166,10 @@ export function linkProblems(search: string): string[] {
   if (q.has('measure') && !(CHOICES as string[]).includes(q.get('measure')!)) {
     out.push("This link asks for a measure that the dashboard doesn't have, so it shows expenses.")
   }
-  if (!trend) {
-    const cols = allCols(), gone = [q.get('drill'), ...(q.get('mode') === 'compare' ? [q.get('drill2')] : [])].flatMap(d => steps(d).find(x => !cols.has(x.col)) ?? [])
-    if (gone.some(x => x.col === 'service@functions')) {
-      out.push(`This link asks for a breakdown by service in the Budgetpedia groupings, which show whole programs only, so it stops above “${gone.find(x => x.col === 'service@functions')!.value.trim()}”.`)
-    } else if (gone.length) out.push("This link asks for a breakdown that the dashboard doesn't have, so it stops above it.")
-  }
+  const cols = allCols(), gone = [q.get(stepsName(q.get('mode'))), ...(q.get('mode') === 'compare' ? [q.get('drill2')] : [])].flatMap(d => steps(d).find(x => !cols.has(x.col)) ?? [])
+  if (gone.some(x => x.col === 'service@functions')) {
+    out.push(`This link asks for a breakdown by service in the Budgetpedia groupings, which show whole programs only, so it stops above “${gone.find(x => x.col === 'service@functions')!.value.trim()}”.`)
+  } else if (gone.length) out.push("This link asks for a breakdown that the dashboard doesn't have, so it stops above it.")
   return out
 }
 
@@ -188,12 +190,12 @@ export function fromQuery(search: string, years: number[]): State {
   const knownFilter = fi > 0 && LENS_FILTERS.some(f => f.id === filter.slice(0, fi) && f.values.includes(filter.slice(fi + 1)))
   const mode = pick(q.get('mode'), ['single', 'compare', 'trend'] as const, d.mode)
   const asked = mode === 'trend' && ids.includes(q.get('by') ?? '') ? withGrouping(q.get('by')!, q.get('by_grouping')) : null
-  const by = asked === lens ? null : asked
+  const by = asked === lens ? null : asked, drill = decDrill(q.get(stepsName(mode)))
   const s: State = {
     lens,
     rlens: q.has('right') ? withGrouping(pick(q.get('right'), ids, otherLens(lens)), q.get('right_grouping')) : otherLens(lens),
     filter: knownFilter ? filter : '',
-    restate: q.has('structure') && q.get('structure') === String(restatable({ lens, by, mode })?.year),
+    restate: q.has('structure') && q.get('structure') === String(restatable({ lens, by, mode }, drill)?.year),
     mode,
     measure: pick(q.get('measure'), CHOICES, d.measure),
     percent: q.get('bars') === 'percent',
@@ -207,7 +209,7 @@ export function fromQuery(search: string, years: number[]): State {
     staffBars: mode === 'single' ? pick(q.get('staff'), STAFF_BARS, d.staffBars) : d.staffBars,
     by,
     active: q.get('selecting') === 'b' ? 'b' : 'a',
-    a: { year: year(q.get('year'), d.a.year), path: decPath(q.get('select')), drill: decDrill(q.get('drill')) },
+    a: { year: year(q.get('year'), d.a.year), path: decPath(q.get('select')), drill },
     b: { year: year(q.get('year2'), d.b.year), path: decPath(q.get('select2')), drill: decDrill(q.get('drill2')) },
   }
   if (s.mode === 'compare' && !q.has('year2')) {

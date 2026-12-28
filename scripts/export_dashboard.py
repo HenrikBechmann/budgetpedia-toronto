@@ -357,6 +357,16 @@ def lenses(name_of, display):
                     "moves": [{"year": int(m["year"]), "service": m["service"], "from": m["from_program"], "to": m["to_program"]}
                               for m in mread("program-scope-changes.csv") if approved(m)]}
                 files.add("program-scope-changes.csv")
+                # An area with two names, one after the other, under one code: a rename, not a move (cbrief-071)
+                named = defaultdict(dict)
+                for a in mread("codes.org-areas.csv"):
+                    if approved(a):
+                        named[a["code"]].update({y: a["name"] for y in span(a["years"])})
+                column = next(x["column"] for x in looked if x["lookup_column"] == "area")
+                lens["restated"]["renamed"] = [
+                    {"column": column, "names": [{"name": n, "years": sorted(y for y in ys if ys[y] == n)} for n in dict.fromkeys(ys[y] for y in sorted(ys))]}
+                    for ys in named.values() if len(set(ys.values())) > 1]
+                files.add("codes.org-areas.csv")
             elif r["restate"]:
                 raise SystemExit(f"lenses.csv: {r['lens']}: unknown restate {r['restate']!r}")
         groupings = [g for g in mread("lens-groupings.csv") if g["lens"] == r["lens"]]

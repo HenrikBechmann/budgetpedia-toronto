@@ -804,7 +804,10 @@ export interface CodeLines {
 export interface Published { name: string; years: number[] }
 
 /** A unit that isn't always in the area selected: its name, and where it is in the years that the trend leaves out. */
-export interface Moved { name: string; lens: Lens; years: number[]; places: { place: string; years: number[] }[] }
+export interface Moved { name: string; lens: Lens; years: number[]; places: Place[] }
+/** now: it's there in the last year too. renamed: the same area as the one selected, under its other name. */
+interface Place { place: string; years: number[]; now: boolean; renamed: Renamed | null }
+interface Renamed { from: string; to: string; year: number }
 
 /** A program that holds a trend's service, and the years it does. */
 export interface Holder { name: string; years: number[] }
@@ -949,7 +952,8 @@ function publishedNames(ds: YearData[], { col, name }: { col: Col; name: string 
 function movedYears(ds: YearData[], holds: { lens: Lens; name: string; cond: Cond }, sel: Selected[], conds: Cond[], rowsOf: (conds: Cond[]) => Selected[]): Moved | null {
   if (!conds.includes(holds.cond) || !conds.some(k => k.placed && k !== holds.cond) || sel.every(s => s.idx.length)) return null
   const { lookups } = LENS_INFO[holds.lens], levels = LEVELS[holds.lens]
-  const all = rowsOf(conds.filter(k => !k.placed || k === holds.cond)), places = new Map<string, number[]>(), years: number[] = []
+  const all = rowsOf(conds.filter(k => !k.placed || k === holds.cond)), places = new Map<string, Place>(), years: number[] = []
+  const areas = conds.filter(k => k.placed && k !== holds.cond), last = ds[ds.length - 1].year
   ds.forEach((d, i) => {
     if (sel[i].idx.length || all[i].val.reduce((a, v) => a + Math.abs(v), 0) < HOLDS_FROM) return
     const at = new Set(all[i].idx.map(r => {
@@ -958,9 +962,29 @@ function movedYears(ds: YearData[], holds: { lens: Lens; name: string; cond: Con
       return names.filter((n, j) => n !== label(d, levels[j + 1], r)).filter(n => n !== holds.name).join(' › ')
     }))
     const place = listWords([...at])
-    places.set(place, [...(places.get(place) ?? []), d.year]); years.push(d.year)
+    const p = places.get(place) ?? { place, years: [], now: false, renamed: renamedOnly(d, holds.lens, areas, all[i].idx) }
+    p.years.push(d.year); p.now ||= d.year === last
+    places.set(place, p); years.push(d.year)
   })
-  return years.length ? { name: holds.name, lens: holds.lens, years, places: [...places].map(([place, ys]) => ({ place, years: ys })) } : null
+  return years.length ? { name: holds.name, lens: holds.lens, years, places: [...places.values()] } : null
+}
+
+/** The rename that is the only difference between the area selected and where the rows are in a year, if it is. */
+function renamedOnly(d: YearData, lens: Lens, areas: Cond[], rows: number[]): Renamed | null {
+  let found: Renamed | null = null
+  const same = rows.every(r => areas.every(k => {
+    const there = label(d, k.col, r)
+    if (k.values.has(there)) return true
+    for (const { column, names } of LENS_INFO[lens].def.restated!.renamed) {
+      const a = names.findIndex(n => n.name === there), b = names.findIndex(n => k.values.has(n.name))
+      if (column !== k.col || a < 0 || b < 0) continue
+      const from = names[Math.min(a, b)], to = names[Math.max(a, b)]
+      found = { from: from.name, to: to.name, year: to.years[0] }
+      return true
+    }
+    return false
+  }))
+  return same ? found : null
 }
 
 /** "Development Review (2019 to 2021)": the names that differ from the latest, each with its years. */
@@ -972,11 +996,22 @@ export const publishedWords = (published: Published[] = []) => published.map(p =
  */
 export function selectionWords({ published, moved }: { published: Published[]; moved: Moved | null }): string {
   return (published.length ? ` Published as ${publishedWords(published)}.` : '') +
-    (moved ? ` This trend leaves out ${yearsWords(moved.years)}, when ${moved.name} is under ${placesWords(moved)}.` : '')
+    (moved ? leftOut(moved).map(s => ` This trend leaves out ${s.years}, ${s.elsewhere ? 'when' : 'because'} ${s.why}.`).join('') : '')
 }
 
-/** "A › B (2024 to 2025) and A › C (2026)": where a unit is in the years left out, with the years where there are two places or more. */
-const placesWords = ({ places }: Moved) => listWords(places.map(p => p.place + (places.length > 1 ? ` (${yearsWords(p.years)})` : '')))
+/**
+ * The years that a trend leaves out, and why: "when the unit was under A › B (2024 to 2025) and is under A › C (2026)", with
+ * the years where there are two places or more. An area that was only renamed is said to be so, by itself.
+ */
+function leftOut({ name, places }: Moved): { years: string; why: string; elsewhere: boolean }[] {
+  const went = places.filter(p => !p.renamed), years = (ps: Place[]) => yearsWords(ps.flatMap(p => p.years).sort((a, b) => a - b))
+  const under = (verb: string, ps: Place[]) =>
+    (ps.length ? [`${verb} under ${listWords(ps.map(p => p.place + (went.length > 1 ? ` (${yearsWords(p.years)})` : '')))}`] : [])
+  return [
+    ...(went.length ? [{ years: years(went), why: `${name} ${[...under('was', went.filter(p => !p.now)), ...under('is', went.filter(p => p.now))].join(' and ')}`, elsewhere: true }] : []),
+    ...places.flatMap(p => (p.renamed ? [{ years: years([p]), why: `its area, ${p.renamed.from}, was renamed ${p.renamed.to} in the ${p.renamed.year} budget`, elsewhere: false }] : [])),
+  ]
+}
 
 /** On the page only: how to see the years left out. Empty where none of the lenses shown has the choice. */
 export const movedPointer = (shown: Lens[], moved: Moved | null): string =>
@@ -999,7 +1034,8 @@ export function fileSlug(name: string, steps: string[] = []): string {
 }
 
 /** Why a unit has no staffing measure in a year when it was in another area. */
-export const movedReason = (moved: Moved) => `In ${yearsWords(moved.years)}, ${moved.name} is under ${placesWords(moved)}.`
+export const movedReason = (moved: Moved) =>
+  leftOut(moved).map(s => (s.elsewhere ? `In ${s.years}, ${s.why}.` : `This trend leaves out ${s.years}, because ${s.why}.`)).join(' ')
 
 /** The programs that hold a selection's rows, in the order they first do, where there are two or more; else none. */
 function holdersOf(c: Common, ds: YearData[], sel: Selected[]): Holder[] {

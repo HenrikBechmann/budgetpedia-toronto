@@ -447,9 +447,13 @@ if (ONLY ? runs(12) : !MATCH) {
     if (!k) { if (Math.abs(Number(r.amount)) > 0.006) bad.push(`${y}: no code for ${r.program}`); continue }
     put(money, k, y, (money.get(k)?.get(y) ?? 0) + Math.abs(Number(r.amount)))
   }
+  // The names of each area code, for the areas that were only renamed
+  const areaNames = new Map()
+  for (const r of csv('mappings/codes.org-areas.csv')) if (r.status.startsWith('approved')) for (const y of span(r.years)) put(areaNames, r.code, y, r.name)
+  const areaCode = (name, y) => [...areaNames].find(([, m]) => m.get(y) === name)?.[0]
   const words = ps => ps.map(p => `${p.name} ${p.years.join(' ')}`).sort().join('; ')
   const elsewhere = mv => (mv ? mv.places.map(p => `${p.place} ${p.years.join(' ')}`).sort().join('; ') : '')
-  let tried = 0, moves = 0, renamed = 0
+  let tried = 0, moves = 0, renamed = 0, areaRenamed = new Set()
   for (const [k, byYear] of places) for (const [y, place] of byYear) {
     if (Number(k.slice(1)) % PARTS !== PART - 1 || !((money.get(k)?.get(y) ?? 0) >= 2)) continue
     const last = latest.get(k).name, own = [...names.get(k).get(y)], where = p => p.filter(n => !own.includes(n) && n !== last).join(' › ')
@@ -459,6 +463,19 @@ if (ONLY ? runs(12) : !MATCH) {
     const say = m => [...m].map(([n, ys]) => `${n} ${ys.join(' ')}`).sort().join('; ')
     const sameUnit = x => byYear.has(x) && where(byYear.get(x)) === where(place), nameIn = x => [...names.get(k).get(x)].sort().join(' / ')
     const gone = say(group(has.filter(x => !sameUnit(x)), x => where(byYear.get(x))))
+    // The whole sentence about the years left out: "was" or "is", and an area that was only renamed
+    const away = group(has.filter(x => !sameUnit(x)), x => where(byYear.get(x))), only = [], went = [], end = years[years.length - 1]
+    for (const [at, ys] of away) {
+      const there = byYear.get(ys[0]), code = areaCode(place[1], y)
+      code && there[0] === place[0] && areaCode(there[1], ys[0]) === code ? only.push(ys) : went.push([at, ys])
+    }
+    const some = verb => { const l = went.filter(([, ys]) => ys.includes(end) === (verb === 'is')).map(([at, ys]) => at + (went.length > 1 ? ` (${model.yearsWords(ys)})` : '')); return l.length ? [`${verb} under ${l.join(' and ')}`] : [] }
+    const expected = (went.length ? ` This trend leaves out ${model.yearsWords(went.flatMap(([, ys]) => ys).sort())}, when ${last} ${[...some('was'), ...some('is')].join(' and ')}.` : '') +
+      only.map(ys => {
+        const [a, b] = [[y, place[1]], [ys[0], byYear.get(ys[0])[1]]].sort((p, q) => p[0] - q[0]), from = Math.min(...[...areaNames.get(areaCode(...b.slice().reverse()))].filter(([, n]) => n === b[1]).map(([x]) => x))
+        areaRenamed.add(k)
+        return ` This trend leaves out ${model.yearsWords(ys)}, because its area, ${a[1]}, was renamed ${b[1]} in the ${from} budget.`
+      }).join('')
     const called = list => say(group(list.filter(x => nameIn(x) !== last), nameIn)), here = called(has.filter(sameUnit)), always = called(has)
     const d = ds[years.indexOf(y)], name = `${k} ${last}, ${y}`, program = own.find(n => d.labels.program.includes(n)) ?? own[0]
     const area = place.length > 2 ? place : [...place, program], unit = model.LEVELS[ORG].slice(0, 4), now = model.LEVELS[IN].slice(0, 4)
@@ -485,10 +502,11 @@ if (ONLY ? runs(12) : !MATCH) {
         if (words(t.published) !== published) bad.push(`${name}, ${way}, ${view}: published as "${words(t.published)}", not "${published}"`)
         const said = model.selectionWords(t)
         if (/leaves out/.test(said) !== !!moved || /Published as/.test(said) !== !!published) bad.push(`${name}, ${way}, ${view}: says "${said}"`)
+        if (moved && !said.endsWith(expected)) bad.push(`${name}, ${way}, ${view}: says "${said}", not "${expected}"`)
       }
     }
   }
-  report(12, 'the years left out and the names published, against the files', bad, [`${tried} trends; ${moves} programs and years with years elsewhere, ${renamed} with other names`])
+  report(12, 'the years left out and the names published, against the files', bad, [`${tried} trends; ${moves} programs and years with years elsewhere, ${renamed} with other names, ${areaRenamed.size} programs in an area that was renamed`])
 }
 // 13
 if (runs(13)) {

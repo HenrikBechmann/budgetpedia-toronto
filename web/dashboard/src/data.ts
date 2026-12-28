@@ -21,6 +21,7 @@ export interface Restated {
   program: Record<string, string>                  // code -> the program's name in the last year
   gone: { code: string; names: string[]; years: number[] }[]
   moves: { year: number; service: string; from: string; to: string }[]
+  renamed: { column: Col; names: { name: string; years: number[] }[] }[]   // an area's names, earliest first, under one code
 }
 export interface LensDef {
   id: string; label: string; in_sentence: string; levels: LensLevel[]; notes: LensNote[]

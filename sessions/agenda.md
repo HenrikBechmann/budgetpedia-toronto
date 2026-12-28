@@ -8,18 +8,19 @@ Last updated: 2026-12-28
 
 For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 27 is in this file's git history (35a0438).
 
-**Where things stand.** Everything finished is pushed, and nothing of ours is running. Dashboard 1.8.0 went live on December 28, then 1.8.1, from 4b88deb (Henrik approved both beforehand). All 20 live files match the build, and the live pages were opened in Chromium, on a desktop and an emulated phone. The front page says "December 28, 2026 (2)": change it on every deploy. The next deploy needs a new approval. No brief is waiting.
+**Where things stand.** Everything finished is pushed, and nothing of ours is running. Dashboard 1.8.0, 1.8.1 and 1.8.2 all went live on December 28, the last from 480fa31 (Henrik approved each beforehand). All 20 live files match the build, and the live pages were opened in Chromium, on a desktop and an emulated phone. The front page says "December 28, 2026 (3)": change it on every deploy. The next deploy needs a new approval. No brief is waiting.
 
 **Done on December 28**
 - 1.8.0: [cbrief-069](cbrief-069-open-names-under-any-lens-in-trend.md), names open under any lens in Trend, a breadcrumb and shorter titles, "Select, by lens" and "Further breakdown, by lens", and *Programs* on white (Henrik's interface changes, first numbered 1.7.3).
 - 1.8.1: [cbrief-070](cbrief-070-org-units-follow-renamed-units.md), a unit's trend By org units keeps the years when its name was spelled differently, and a phone returns to the start of the new trend.
 
-**Open findings from the two reviews,** none urgent:
-- Approved, not live yet: "City's category" is now "City category" in `mappings/lens-levels.csv` (Henrik, 2026-12-28). It shows after `export_dashboard.py` and the next deploy.
-- A title can give a unit a name that it didn't have in that area, By program too. Repeating the line's "Published as" words under the title would settle it. Staffing titles keep the name of the year selected, so the two can differ.
-- A unit that moved to another area shows dashes for its years there, such as Parks in 2026, opened from Community and Social Services. A sentence pointing to the 2026 structure would help.
-- Names of saved files are cut at 60 characters, so two tables can share a name (`fileBase` in `App.tsx`).
-- `check_trend.mjs` doesn't try the 2026 structure, and can miss a name that should open but doesn't. A list of names that must open is suggested.
+- 1.8.2: [cbrief-071](cbrief-071-moved-units-names-and-file-names.md), a trend says which area its unit was under in other years, that Corporate Services was renamed, and which names the unit was published under. Lines that share a service name show their program instead of a code, long file names stay different, and "City's category" is "City category" (Henrik approved the wording, 2026-12-28).
+
+**Known and left after 1.8.2,** none urgent:
+- On a phone, the small print under a trend's title is as wide as the table, so reading it means scrolling sideways.
+- An area selected by itself doesn't mention that it was renamed. Only the units in it do.
+- The three agency rows have no "Published as" names for older years.
+- Facilities Management's line has its latest program's name for 2019 too, when it was in another program.
 
 **Offered, not answered:** a planning brief for a version of `prepare-budget-year` that others can use (see "A general version of the skill" below).
 

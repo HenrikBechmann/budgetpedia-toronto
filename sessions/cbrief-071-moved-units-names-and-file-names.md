@@ -1,6 +1,6 @@
 ---
 title: A trend says when its unit moved and which names it was published under, and long file names stay different
-status: built, to be reviewed
+status: done
 written: 2026-12-28
 written_at: 30f5cf6
 depends_on: cbrief-070

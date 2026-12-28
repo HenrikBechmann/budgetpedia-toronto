@@ -1,6 +1,6 @@
 ---
 title: An audit of the work so far, with findings only
-status: queued
+status: running
 written: 2026-12-28
 written_at: 87c651f
 depends_on: none
@@ -110,6 +110,77 @@ Each one gives the City's own words, the amount and year, and the possible treat
 
 Approved as written, with both recommendations (Henrik, 2026-12-28). Henrik also asked for a methodical way to dispose of the findings, and said that the audit can be deferred if it threatens the Opus quota for Workboxes. Both were added to the Brief before it ran.
 
+### Added to part B: continuity from year to year (Henrik, 2026-12-28)
+
+Approved while part A was running, so it's here and not in the Brief. It is item 6 of part B, and has the same standing as the others. The Brief checks the notes we wrote. This looks for breaks that we missed.
+
+1. **Find the jumps.** Before opening `trend-notes.csv`, `program-scope-changes.csv`, the code tables' `change` columns or `notes/known-data-problems.md`, list every large change between one year and the next: by statement line, program, service, category and sub-category, and staffing measure. Use the City's published names first, then our codes. A starting point for "large" is 25% and $10 million, 5% for a main line of the statement, and 10% and 20 positions for staffing. Adjust these if the list is too long or short, and say what was used. Include anything that appears or disappears.
+2. **Explain each one,** with evidence: a real budget change, a relabelling or move by the City, or something we did. A pair of opposite changes of about the same size in one year suggests a move. If the files don't explain a jump, say so. Don't guess.
+3. **Compare with our notes.** Which breaks have no note? Which notes describe a break that isn't there, or give the wrong years or lines?
+4. **Follow the names.** For each program, service and activity that was renamed, split, merged or moved, check that the codes connect the right things, and that no money is lost or counted twice between the years. Look too for one code that joins two different things, and for two codes that should be one.
+5. **Check the opening figures.** Where a budget book or budget note restates the previous year's budget, compare it with that year as we have it. A difference can show a move that the City made without saying so.
+
+Report the jumps as a table: what, the two years, the amounts, the explanation, the evidence, and whether a note covers it. A break with no note is a finding. It ranks High if a reader comparing the two years would draw a wrong conclusion about a main line.
+
 ## Report
 
 _(one section for each part, with the model and usage)_
+
+### Part A: the figures
+
+*Run 2026-12-28 on Claude Opus 5.6 (`claude-opus-5-6`), by a separate subagent. All the code is new, and nothing in `scripts/` or `ai-scripts/` was opened or imported, apart from running `ai-scripts/pdf_text.js` to get the text of PDFs. The code and working files are in `/private/tmp/claude-501/s/977680337677/scratchpad/audit-a/`, which a restart of the machine could clear.*
+
+#### Item 1: the statements, recomputed from the City's workbooks
+
+**All eight years match, to the cent.** I read each of the 8 workbooks, applied the year's `classification.csv` and `groups.csv` (first matching rule wins, as the skill says), added its journal entries, and compared the result with `output/`.
+
+| Compared | How many | Differences |
+|---|---:|---:|
+| Statement lines, amount and row count | 196 | 0 |
+| Reconciliation steps: rows, revenue, expense, transfer, total, and the reason and source text against the mappings | 270 | 0 |
+| By-category rows, every column except the date | 152 | 0 |
+| `expected-totals.csv`, line by line | 196 | 0 |
+| `expected-classification.csv` | 229 | 0 |
+| Expected rows and amounts of every rule (230 classification, 279 group) | 509 | 0 |
+
+Each year's total is within 41 cents of zero (2024 is the largest).
+
+**Tests that the comparison can fail.** Removing rule C19 in 2026, adding one cent to one 2022 row, dropping one 2019 row, and swapping two group rules in 2024 were each noticed.
+
+#### Item 2: every City row, once
+
+**Every City row is there once, unchanged.** I compared all 151,417 rows of the eight `normalized-budget.csv` files with the workbooks and my own result, on every column except the date.
+
+- **151,346 City rows,** none missing, repeated or extra, with labels identical character for character.
+- **Four amounts are rounded to the cent** (2019 row 9107, 2020 row 5066, 2021 rows 1537 and 4941), as the guide says.
+- **71 added rows,** all marked `journal`, and none of ours is marked `published`.
+- **3,689 rows of the 2021 workbook and one of 2024 are left out.** Each has no labels, and an amount of zero or nothing.
+- **The entries hold.** Every split takes out exactly the City's amount, with the City's labels, and its lines add up to zero. Every balancing entry (2022 to 2026: Water, Waste and Parking) equals what that program's rows leave over, to the cent.
+- **`working/`** matches the workbooks on every row too, including the filler rows of 2021.
+
+**Tests that the comparison can fail.** For each year, dropping one row and changing one amount by a cent, in memory, were both noticed.
+
+#### Item 3: the files made from the statements
+
+**Every amount matches, to the cent.** I compared each file with the statements that I recomputed for item 1, not with `output/`. Two small findings: A-01 and A-02.
+
+| File | Compared | Differences |
+|---|---|---:|
+| All-years zip, main table | 151,417 rows: amounts, labels, treatment, statement line, and our codes and names, worked out from the code tables | 0 |
+| The zip's smaller tables and guide | 43 notes, 12 services that moved, 8 years of prices and population (against the Statistics Canada files), and the main figures in the guide | 0 |
+| Latest spreadsheet of each year (8 .ods files) | Checksums, and all 151,417 rows of the Rows sheets. All 3,700 formulas, worked out again by my own code and compared with the values saved in the file. The Statement sheets against `statement.csv`. The figures on the Changes sheets against the earlier revisions (540 of 547; 7 labels I couldn't match) | 0 |
+| Dashboard, `year-YYYY.json` | 151,417 rows, every column that shows a label, code or amount | 0 |
+| Dashboard, `support.json` (property tax page) | 1,508 figures, from the rules in `support-parts.csv`. Every row fits exactly one rule, and the page adds up to the property tax within 41 cents in each year | 0 |
+| Dashboard, `common.json` and `lenses.json` | 196 statement lines, 43 notes, 12 moves (before, after and stayed), 468 staffing rows, prices, population, 609 code names, and where each program (469 places by year in the Organization lens, 468 in Budgetpedia's groups) and service (1,254) is put | 0 |
+| `output/staffing.csv` | 468 rows: pay, recoveries and support from my rows, the averages, and each count against the staff tables or the estimates | 0 |
+| Front page | The .csv (8 years, 7 columns), the table under the chart (24 figures), the 48 points drawn in the two charts, and the amounts in the notes ($337.5 million, $1.0 to $1.2 billion, "flat from 2025 to 2026") | 0 |
+
+**A few amounts in the spreadsheets are typed in, not worked out.** All 16 are on the Open items sheets, such as $243.4 million for Toronto Community Housing in 2019. They come from PDFs, and each has its source beside it. Item 4 checks the Community Housing ones. I didn't check the others here.
+
+**Tests that the comparisons can fail.** I changed an amount or dropped a row in memory for the zip, the spreadsheets (each year), the dashboard's year files (each year), the property tax page, the staffing file and the front page. Each was noticed.
+
+**Not checked:** how the pages look or behave, the words on the spreadsheets, whether the staff tables quote the City's documents correctly, and whether the deployed site has these same files.
+
+**A-01 (Medium). Two code tables have a comma that breaks their columns.** In `mappings/codes.categories.csv` (23 rows) and `mappings/codes.sub-categories.csv` (85 rows), the status `approved (Henrik, 2026-12-22; proposed by pbrief-014)` has a comma and isn't in quotes. So every row has one more field than the header. A program that reads the file can cut off the status, shift every column, or refuse it. The guide sends outside readers to these files. No amount is affected, and every other CSV in the project has the right number of fields. *Suggested fix:* put the status in quotes, and check in the build that every row has as many fields as its header.
+
+**A-02 (Low). Staffing: some recoveries are in neither pay nor support, and the dashboard doesn't say so.** Before 2026 the City doesn't say which of its recoveries from capital pay for staff. We take them off pay at each program's 2026 share. The rest, $7.9 to $9.5 million a year from 2019 to 2025, all in six programs, is left out. The dashboard's About calls support "the rest of the program's direct costs", so pay and support should add up to direct service costs, and for those six they don't. It matters most for Engineering and Construction Services: $4.3 million in 2019, against support of $2.4 million. *Suggested fix:* one sentence in About, and in the note beside those programs.

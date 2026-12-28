@@ -234,3 +234,303 @@ Expenses, $ thousands. The 2024 and 2025 books print no grand total, so I added 
 - **No findings** from this item.
 
 **Part A is done.** Findings: A-01 (Medium), A-02 (Low) and A-03 (Low). None moves a line of a statement or a surplus.
+
+### Part B: the judgements
+
+*(Separate session, Claude Opus 5.6, 2026-12-28. The auditor's code and saved answers are kept outside the repository until the findings are decided. Limits on independence: every session has to read `CLAUDE.md`, which already gives some of our conclusions, and the Brief names C04, C20, C21, C23 and J04. The auditor also saw the commit messages, one of which says that Part A's figures match.)*
+
+#### Item 1: a blind sort
+
+- **What was done:** 800 rows, 100 a year: the 60 largest by dollars, and 40 chosen at random (seed 20261228, zero amounts left out). Each was called a revenue, expense, offset or transfer from the City's labels alone. The answers were saved at 17:33 EST, before `mappings/`, `output/`, `docs/`, `notes/` or `scripts/` was opened (SHA-256 begins `2b4ead5a`).
+- **780 of 800 agree:** 472 expenses, 208 revenues, 56 transfers, 13 offsets, and 31 internal charges that I called offsets and we keep as an expense line that comes to zero.
+- **8 are the debt line,** one a year. I would split it between expense and transfer, which is what J04 does.
+- **12 disagree:**
+
+| Row | Amount, $ | Blind answer | Ours | Which is better |
+|---|---|---|---|---|
+| 2019, 15951, Non-Program Revenues, `Cont From Res Fund` | -91,600,000 | Transfer | Revenue (C33, gas tax) | Ours. The label hides the province's money; the budget book shows it (item 3) |
+| 2020, 10217, Shelter, `Trans Fr Capital Fnd` | -78,063,187 | Transfer | Offset to grants (C20, E15) | Open. See item 4 |
+| 2020, 5133, Non-Program Revenues, `Trans Fr Parking` | -54,739,143 | Offset | Transfer (C12) | Ours, because the other side is a transfer (J03) |
+| 2019, 18323, Parking Authority, `Trns-Local Bds & Agc` | 66,538,246 | Offset | Transfer (C30, J03) | Ours. It is the Authority's surplus, not a cost |
+| 2020, 14758, the same row | 70,100,000 | Offset | Transfer (C30, J03) | Ours, as above |
+| 2026, 2343, Economic Development, `Contra-Cap-S&B` | -610,000 | Offset | Expense (D02) | No difference to any total or group: 2019 to 2025's offsets from capital are in the same group (E11) |
+| 2020, 452; 2023, 19280; 2019, 15819: small `Transfers From Capital` rows | -971,000 in all | Transfer | Offset (C20) | A judgement on the whole of C20. See item 4 |
+| 2025, 9749; 2023, 9907: small `Other Recoveries` rows | -193,000 in all | Revenue | Offset (C07) | Either. The file doesn't name the payer, and our flag says so |
+| 2020, 9404, Seniors Services, `Adm Costs Dist, Pro` | 23,000 | Offset (unsure) | Expense | Ours |
+
+- **Can the comparison fail?** 10 answers were changed on purpose, and all 10 were caught.
+- **No findings** from this item. The two real questions, row 10217 and C20 as a whole, are under item 4 and among the 20 judgements.
+
+#### Item 2: the same thing treated the same way
+
+- **What was done:** every rule and journal entry was laid out against the eight years, from `output/{year}.normalized-budget.csv`, with its rows and dollars. For each one missing from some years, I looked in `working/` for the rows it would have taken. I also searched all eight years for rows with the same program, service and item but a different treatment.
+- **C01 to C19, C34, C35, J04, D01 and D02 are in every year.** The others are missing for these reasons:
+
+| Rule | Years it's in | Why it isn't in the others |
+|---|---|---|
+| C20, recoveries from capital | 2019 to 2025 | The City changed. In 2026 it posts them as negative expenses (`Contra-Cap`, $337.5 million), and has no `Transfers From Capital` revenue |
+| C21, exceptional corporate rows | 2024, 2025 | One row in each year, and the two have nothing in common except their label. See B-02 |
+| C22, corporate sundry revenue | 2020 to 2025 | No such row in 2019 or 2026 |
+| C23, COVID-19 support | 2021 to 2023 | No such row in the others |
+| C24, a refunded capital contribution | 2022 | The only year when the row isn't zero |
+| C25, loan recoveries from agencies | 2019 to 2022 | The row is zero from 2023 |
+| C26, Parking's deficit | 2021 | The only year with a deficit |
+| C27, contribution from current | 2020, 2021 | The row of the same name in 2022 ($1.5 million) goes to C28 instead. The reason is given: the budget book puts it on the Debt Charges line |
+| C28 and C29, from and to current | 2020 to 2026 | In 2019 the City labelled these as inter-divisional, so C06 takes them |
+| C30, Parking's surplus as an expense row | 2019, 2020 | No such row after 2020. J03 does the same work from 2022 |
+| C31, refugee money asked for, not confirmed | 2019, 2020 | It's a flag. From 2023, federal shelter money has its own label |
+| C32, waste recoveries | 2019 | No such row in the others |
+| C33 and J05, provincial gas tax | C33 in 2019, J05 from 2020 | The same treatment. In 2019 the row holds nothing else, so it needs no split |
+| J01 and J02, Water's and Waste's surpluses | 2022 to 2026 | Until 2021 the City posted them itself, and C04 takes them |
+| J03, Parking's surplus | All but 2021 | 2021 was a deficit (C26) |
+
+- **Same labels, different treatment:** 20 of the 27,765 combinations of program, service and item. 13 are Public Health print charges of $0.4 million or less, which follow the City's own category. The rest have a stated reason (gas tax, COVID-19, C21, shelter property rental, shelter grants, capital repayments and waste recoveries).
+- **I found no difference that we made without a reason.** The large steps between years come from the City's posting (items 4 and 6).
+- **Findings:** B-01 and B-02, below, both Low. Neither changes a figure.
+
+**B-01 (Low). Some reasons in the mappings say that rows stay in revenue, but a later rule takes them.** Figures are right, and the pages describe the change correctly. Only the reasons are out of date:
+  - C12 in 2019 to 2024 says that the other `Trans Fr Parking` rows stay in revenue ($1.2 to $7.0 million a year, 33 rows in all). They are offsets, under C35.
+  - D01 in 2019 to 2023 says that the $969,110 Exhibition Place row is left as revenue. It is an offset, under C34.
+  - D01 in 2019 to 2022 says the same of `Cont - Local Boards` rows (C35). In 2019 that is 26 rows, $27.7 million. In 2022 it also says it of `Contribution From Current` rows (C28).
+  - *Suggested fix:* correct those sentences, and have `scripts/normalize_year.py` list the row numbers that a reason names when another rule takes them.
+
+**B-02 (Low). C21 is two different things.** In 2024 it is $250.3 million of expected federal shelter money. In 2025 it is an unexplained $34.0 million that lowers revenue. A person following C21 across years in `output/` would read them as one thing. *Suggested fix:* give the 2025 row its own rule number, or say in both reasons that the number is shared.
+
+#### Item 3: reasons and sources
+
+- **What was done:** 23 rules and entries move $50 million or more in some year. With their other years, that is 148 reasons. I also took 40 smaller ones at random. The PDF pages they cite, in 65 documents, were read out by `ai-scripts/pdf_text.js`.
+- **Every figure was looked up by script:** 646 figures in the 148 reasons, on the cited pages and in the City's rows. 593 were found. I looked at the other 53. They are sums or differences of figures that were found, or amounts written another way. In the sample of 40, 52 figures were checked and 51 found. The last is a sum.
+- **Every quote of four words or more** (9) is in the document it cites, on the page it cites.
+- **I read the passage itself** for the main claims of C04, C05, C10, C17, C20, C21, C23, C30, C31, C33, J01, J03, J04 and J05, and for the C14, C18, C19, C34, C35 and J02 reasons in the sample. Each says what we say, about the year we say.
+- **19 of the 40 in the sample cite no PDF.** They rest on the City's label and on the same rule in another year, and the reason says so.
+- **Where the evidence is weaker than the size:**
+  - C02 (contributions to operating reserves, $149 to $210 million a year) and C07 (other recoveries, $62 to $159 million) rest on labels only, in most years. They are under item 4.
+  - J04 for 2026 uses a different method from the other seven years. See B-03 under item 4.
+- **Can the check fail?** I changed the last digit of 446 figures. The number not found rose from 53 to 340. So it catches most small errors, but not all, because a figure rounded to thousands can match by chance.
+- **No findings** from this item.
+
+
+#### Item 4: the largest estimates
+
+- **What was done:** I went back to the cited pages for the five judgements that the Brief names, and for the others that move $25 million or more in some year. For each, I worked out the surplus under the most reasonable alternative from `output/`. All amounts are in millions of dollars.
+- **Most of these don't change the surplus.** They decide whether an amount is counted on both sides or on neither. The ones that can change it are J04, C23, C21 for 2024, C04, C20 if it's a transfer, C02, and the outside money held in reserves.
+
+| Judgement | Amount | Strongest case against it | Surplus the other way | Would a skeptical reader accept it? |
+|---|---|---|---|---|
+| **J04**, debt charges split into interest and principal | Principal 363.3 (2019) to 590.4 (2026) | The detailed budget has one line. Principal comes from a different document | Splitting by the payment schedule instead: 2026 at 45% interest, about 1,220 (−2%) | Yes for 2019 to 2025: the principal is printed in each year's financial report as a budget figure. For 2026, yes as an estimate. See B-03 |
+| **C23**, COVID-19 support as revenue | 1,519.0, 1,399.1 and 932.8 (2021 to 2023) | It was hoped for, not promised. In 2023, 109.9 came, and savings of 83.6 | Without it: 434.5 (−78%), 608.5 (−70%), 1,190.4 (−44%) | Yes, because it has its own line and the pages give both surpluses. It's a budget, and Council approved it. But the surplus of these three years shouldn't be quoted without this |
+| **C21**, 2024 shelter money as federal support | 250.3 | The label is only "Other Recoveries". A budget note says no funding was confirmed "and no revenue is reflected in the 2024 Budget" (Shelter, PDF p. 14) | Left out: 1,388.6 (−15%). As an offset: no change | Yes. The nine-month variance report says the program "has a budgeted recovery of $250 million" (PDF p. 2). The page quotes both sides |
+| **C21**, 2025, as less revenue | 34.0 | Nothing explains it. It could be a cost | As a cost: no change, but both totals are 34.0 higher | Yes, as disclosed |
+| **C04**, special levies as tax, and as money to reserves | 84.6 (2019) to 458.8 (2026) | The City leaves them out of its operating total. A reader might call them capital money | Left out of revenue: 2026, 790.3 (−37%); 2025, 1,392.7 (−23%) | Yes. They are property taxes that people pay, and the financial reports count them as tax |
+| **C20**, costs charged to capital, taken off expenses | 192.4 to 308.6 (2019 to 2025) | The City listed them as revenue. Some may be real capital funding | As a transfer: 2025, 1,508.6 (−17%). As revenue: no change | Yes. The City itself moved to our treatment in 2026 (337.5), so the years compare |
+| **C20**, row 10217, 2020 | 78.1 | See below | As provincial support: no change. As a transfer: 1,743.2 (−4%) | It could go either way. See below |
+| **C02**, contributions to operating reserves as transfers | 149.0 to 209.7 | Insurance, sick leave and vehicle reserves pay ordinary costs | As an expense: 2026, 1,039.5 (−17%); 2025, 1,649.0 (−9%) | The weakest of the large ones, in accounting terms: these payments work like premiums. The pages give the other figure |
+| **C17, C19, C33/J05**, outside money drawn from reserves | About 130 to 172 a year | The City counts these as reserve draws, and some was collected earlier | As transfers: 2026, 1,102.5 (−12%) | Yes, but see "one question of principle", below |
+| **J01 to J03**, Water, Waste and Parking surpluses as money to capital | 1,003 to 1,179 (2022 to 2026) | We add rows that the City doesn't publish | No change: they only show where the surplus goes | Yes. They equal the budget book's net figures (Part A, item 2) |
+| **C03 and C05**, capital from current | 287.0, 281.0 and 156.9 stay in "Contributions to reserves" (2024 to 2026) | The budget book calls it capital | No change. The line "To capital" would be 27%, 25% and 14% higher | Yes, because the pages and the trend note say so. The City's label decides |
+| **C07**, other recoveries as offsets | 62.4 to 158.9 | No payer is named | No change | Yes, as a default |
+| **C10 and C13**, the waste rebate and tax write-offs, taken off revenue | 75.4 to 109.7, and 33.3 to 86.0 | The City lists them as expenses | No change | Yes |
+| **C12**, Parking's dividend as a transfer | 7.1 to 59.4 | None that I would press | No change | Yes |
+| `Income Credits`, a negative grant that nothing explains | 29.4 to 44.0 | It may be revenue | No change | Yes, as disclosed each year |
+
+**Row 10217, Shelter, 2020 ($78,063,187.02, labelled `Trans Fr Capital Fnd`). What the pages show, and what they don't:**
+
+- **PDF p. 27 of the Shelter budget note:** a capital project, "TCHC-SHAIP", of $78,011 thousand in 2020. **P. 15:** provincial financing of the same amount for the program's capital plan. So $78,011 thousand of the capital budget is provincial, and the row is $52 thousand more.
+- **PDF p. 9, which our reason and page don't quote for 2020** (the same words are on p. 199 of the budget book): transfers from capital rise for "implementation costs of a fully funded provincial time-limited program ($38.1 million)", and $3.6 million of operating costs of capital projects. P. 8 gives the whole line: 85,683.3, up from 44,010.0.
+- **What no page shows:** row 10217 by number or amount, or that all $78.1 million is provincial. The words tie the province to the $38.1 million rise.
+- **My view:** the evidence for provincial support is stronger than our page says, because the City itself calls the program fully funded by the province. As provincial support, provincial revenue is 3.4% higher, total revenues are 0.6% higher and grants 4.8% higher, with the same surplus. Our page gives these totals and the case against, so this is a judgement for Henrik, not an error. The p. 9 sentence should be added to the page whatever he decides.
+
+**One question of principle.** We take development charges, Planning Act money and the gas tax out of reserve draws, because people outside the City paid them. Other funds are much the same: the Building Code Act fund holds building permit fees, and the 2025 financial report lists it beside development charges, as money not yet earned (PDF p. 56). Its draws are $10.5 to $31.7 million a year. We leave them as transfers because no row names the fund. The pages for 2019 to 2025 say so, and list the funds. But the City's reserve forecast for 2024 puts $28.8 million of the $31.7 million in one program, Toronto Building (PDF p. 7), and that program's reserve draws are $29.5 million. So for Toronto Building the source can be found after all. At most this is 1.9% of that year's surplus ($31.7 million of $1,638.9 million). It's among the 20 judgements.
+
+**B-03 (Low). The 2026 page doesn't say that its method for interest came out low the year before.** For 2026 we split the debt charges by the budget book's payment schedule (42% interest). For 2025 the same method gave 40%, and the year-end report then gave 43%. The 2025 page explains this and warns not to compare 43% with 42% (lines 284 to 299). The 2026 page gives a cross-check at 44% and the effect of 50%, but not this. At 45%, interest is about $29 million higher and the surplus about 2% lower. *Suggested fix:* one sentence on the 2026 page, and in its next spreadsheet.
+
+**B-04 (Low). The 2026 page doesn't say where the largest reserve draws of any year come from.** Contributions from reserves are $1,676.5 million, up $421.8 million from 2025, and more than the surplus.
+
+- **Shelter:** the largest draw that names a program is row 14878, $327.7 million in Toronto Shelter and Support Services, up from $57.1 million. In the same year, that program's federal and provincial support falls from $597.3 million to $221.5 million. No page, note or trend note mentions this.
+- **What the City's files say:** its stabilization reserves with the largest balances include one for Shelter and Support Services (2026 budget book, PDF p. 78). The nine-month variance report for 2024 expected a contribution to it, "to fund future shelter operations" (PDF p. 5). The last $200 million of a three-year provincial commitment for shelters was recognized in 2025 (2025 financial report, PDF p. 75).
+- **What we can only infer:** that the draw is government money received earlier. If so, it's a fair reserve draw, because the City had already counted the grants as income.
+- **Also missing:** the table of restricted funds that the pages for 2019 to 2025 have. The 2026 book gives only net figures by fund (PDF pp. 291 and 292), such as −$32.1 million for the Building Code Act fund. And on the 2025 page, the $484.1 million left in row 7068 after the gas tax isn't explained, while the 2024 page explains the same kind of row (5210).
+- *Suggested fix:* a paragraph on the 2026 page about the reserve draws, starting with Shelter, and a line on the 2025 page.
+
+#### Item 5: the groupings
+
+- **Statement groups (`{year}.groups.csv`):** I looked at all 1,268 combinations of sub-category, item, offset and type across the eight years. 1,260 are always in the same group. The other 8 have a stated reason: COVID-19 support (2), the vacant home tax, row 10217, the rent paid for shelter hotels (2; $89.7 to $113.1 million a year, 2021 to 2024, in Outsourcing), waste recoveries in 2019, and C21.
+- **One small oddity:** `Finance Exp General`, about $8 to $11 million a year of bank, card and collection fees, is inside "Grants and transfers". The reason for E08 says so. It's too small to matter, but a reader wouldn't look for it there.
+- **By functions:** 61 program codes are each placed whole, in one group. 8 placements are ours, each with a reason. Two depend on what the unit became later (Housing Secretariat, and Environment, Climate and Forestry), and the dashboard's About says so. I would accept all 61.
+- **Program codes:** no published name has two codes in one year, and no program is without a code. No code joins two unrelated units.
+- **Codes that hide a real change in what a unit does:**
+  - **P02, Affordable Housing Office, later Housing Secretariat:** our expenses go from $42.5 million (2021) to $646.9 million (2022), because social housing moved in from Shelter. The list of services that moved has it, and the dashboard shows the move. Not a finding.
+  - **P43, Social Development:** in 2020 it took over $8.3 million and 87 positions from three other programs. Nothing says so. See B-08, below.
+  - **P35 (cyber security, new in 2021) and P60 (Transit Expansion, new in 2020):** new units, and the City's books say so (2021 book, PDF p. 474; 2020 book, PDF p. 375). The City's 2021 book carries P35 back to 2020, and takes the money out of Technology Services (PDF p. 100: $10.3 million). Our code table says only when the names first appear. Also in B-08.
+
+#### Item 6: continuity from year to year
+
+**1. The jumps.** Two lists were saved before any note, list of moves or known problem was opened (17:33 and 18:11 EST; SHA-256 `c66b263c…` and `50d2b7d8…`). A jump is 25% and $10 million, or 5% and $10 million for the lines of the statement, or 10% and 20 positions for staffing.
+
+| Level | Jumps | | Level | Jumps |
+|---|---|---|---|---|
+| City totals, as published | 7 | | Main lines of our statement | 48 |
+| Categories | 28 | | Groups inside those lines | 55 |
+| Sub-categories | 81 | | Program codes | 258 |
+| Programs, by published name | 233 | | Activities, by published name | 593 |
+| Services, by published name | 328 | | Staffing | 46 |
+
+That is 1,677 in all, with a lot of overlap: one change can appear at five levels. A test with 8 planted jumps found all 8.
+
+**What was explained, and what wasn't:** I went through all 103 for the statement and all 46 for staffing. The others I used to trace those, and to look for programs with a break of their own. I didn't write an explanation for each of the 1,528 other jumps. The full lists are with the auditor's working files, outside the repository.
+
+**2 and 3. The most important jumps, and whether a note covers them.** Amounts are in millions of dollars, from our statements unless marked. "File" means that the evidence is the City's rows. Notes are in `mappings/trend-notes.csv`, or the list of services that moved.
+
+| What | Years | From, to | Explanation | Evidence | Note? |
+|---|---|---|---|---|---|
+| City's published totals: revenues exceed expenses | 2021, 2022 | 0 to 1,003.4 | The City stopped posting what Water, Waste and Parking put aside | File; budget books | Yes, and we add it back |
+| To capital; Contributions to reserves | 2021, 2022 | 339.2 to 1,344.0; 1,569.5 to 679.1 | Same cause: the label changes, not the money | File | Yes |
+| The same two lines | 2023, 2024 | 1,365.8 to 1,067.6; 817.7 to 1,147.3 | Capital from current relabelled as money to reserves | File | Yes |
+| Internal charges, gross | 2019, 2020 | 316.1 to 157.0 | The City stopped charging between most tax-supported divisions | File | On that line and its categories only. **B-05** |
+| Offsets and revenue: recoveries from capital | 2025, 2026 | 308.6 of revenue to 337.5 of negative expenses | The City's posting changed | File | Yes |
+| Provincial support | 2019, 2020 | 2,511.7 to 2,314.4 | 78.1 of the 197.3 is ours: row 10217 is set against grants. 55.2 more is in Shelter. The rest is spread | File; item 4 | **No. B-07** |
+| Grants and transfers | 2019, 2020 | 1,805.5 to 1,638.5 | The same 78.1, and 50.0 more in Shelter | File; item 4 | **No. B-07** |
+| Expected COVID-19 support | 2020 to 2024 | 0; 1,519.0; 1,399.1; 932.8; 0 | Real: one corporate row | Budget books | Yes |
+| User fees | 2020, 2021 | 2,497.3 to 1,540.2 | Real: TTC −788.5, Parking −74.9, theatres, Parks, Exhibition Place, Zoo. The pandemic | 2021 book, PDF pp. 25 and 26 | **Not on this line. B-09** |
+| User fees | 2021, 2022 | 1,540.2 to 1,889.5 | Real: a partial recovery | File | As above |
+| Federal support | 2022, 2023 | 287.6 to 915.5 | Real: child care +476.5, housing +129.9 | File; `childcare-agreement-2023` | On the program, not the line. **B-09** |
+| Federal support | 2024, 2025 | 1,160.1 to 1,530.8 | Real: child care +472.4. Moved: shelter +300.0, corporate −223.8 | File | Shelter yes; child care **no. B-09** |
+| Federal support | 2025, 2026 | 1,530.8 to 1,261.8 | Real: shelter −175.8, child care −102.4 | File | **No. B-09** |
+| Provincial support | 2023, 2024 | 2,516.7 to 2,946.0 | Real: shelter +201.3, TTC +175.3 (new) | File | No. Not a break |
+| Provincial support | 2024, 2025 | 2,946.0 to 3,256.6 | Real: social assistance +155.3, child care +95.5 | File | No. Not a break |
+| Outsourcing | 2022, 2023 | 2,355.9 to 2,793.1 | Real: payments to child care operators +440.8 | File | On the program, not the line. **B-09** |
+| Outsourcing | 2024, 2025 | 2,961.7 to 3,631.1 | Real: child care operators +566.8, World Cup +35.6 | File | World Cup yes; child care **no. B-09** |
+| Grants and transfers | 2022 to 2024 | 1,922.6; 2,108.4; 2,333.1 | Real: housing +192.0 and +166.4 | File | On the service, 2025 only. Not a break |
+| All other revenue | 2022, 2023 | 662.0 to 918.0 | Real: investment income +64.7, vacant home tax +55.1, hotel tax +52.5 | 2023 page; 2023 book, PDF p. 99 | No. Not a break |
+| Land transfer tax | 2025, 2026 | 986.1 to 849.9 | Real: the City's forecast. One row | 2026 book, PDF p. 11 | No. Not a break |
+| Offsets | 2025, 2026 | −233.8 to −156.1 | Waste −37.3 and Transportation −27.2 of `Other Recoveries`. The files don't say why | File | No. Not explained |
+| Contributions from reserves | 2023, 2024 | 552.0 to 1,101.9 | A corporate draw of 321.4 (row 5210), and several programs | File; 2024 page | No. The page has it |
+| Contributions from reserves | 2024 to 2026 | 1,101.9; 1,254.8; 1,676.5 | A corporate draw of 484.1 in 2025, with no explanation; shelter +270.6 in 2026 | File | **No. B-04 and B-09** |
+| Surplus | 2023, 2024 | 2,123.2 to 1,638.9 | Real: the COVID-19 line ends (−932.8), partly made up by other revenue | File | Yes, by the COVID-19 note |
+| Surplus | 2025, 2026 | 1,817.2 to 1,249.1 | Real: expenses +574.6, revenues +6.5 | File | World Cup only. The 2026 page explains it |
+| Housing Secretariat; Shelter (expenses) | 2021, 2022 | 42.5 to 646.9 for housing | Moved by the City: social housing | File; 2023 book restates 2022 | Yes, both |
+| Shelter's federal support; corporate accounts | 2024, 2025 | 11.2 to 311.2; 250.3 to 0 | The City moved it | File; variance reports | Yes |
+| Court fines | 2024, 2025 | 97.5 to 28.2 in Court Services | Moved to corporate accounts | File | Yes |
+| Development Review; Planning; Engineering | 2025, 2026 | Several | A new division | 2025 book | Yes |
+| Urban Forestry; ferries | 2025, 2026 | Several | Moved from Parks | File | Yes |
+| Fleet Services (expenses) | 2019, 2020 | −1.6 to 25.5 | Internal charges ended | File; 2020 book, PDF p. 101 | **Not when viewing Fleet. B-05** |
+| Legal Services (expenses) | 2019, 2020 | 26.7 to 54.4 | The same | The same | **B-05** |
+| Net budgets of most programs | Every pair | See below | The City moves money between corporate accounts and programs after a budget is approved | Each next year's book | **No. B-06** |
+| Social Development (positions) | 2019, 2020 | 183 to 259 | The Human Services Integration Office moved in | 2020 book, PDF pp. 212 and 214 | **No. B-08** |
+| TO Live (positions) | 2020 to 2022 | 236; 52; 204 | Real: theatres closed. Pay follows | Council's decisions | No. **B-09** |
+| Exhibition Place (positions) | 2020 to 2022 | 352; 248; 340 | The same | The same | No. **B-09** |
+| Public Health (positions) | 2020 to 2024 | 1,911; 2,409; 2,619; 2,271; 1,874 | Real: pandemic staff. But in 2023 pay rises 4% while positions fall 13% | Council's decisions; 2023 is staff's figure | The COVID-19 note, on another line. Not explained for 2023 |
+| Long-Term Care (positions) | 2021 to 2023 | 2,649; 3,038; 3,439 | Real: more hours of care, 141 temporary pandemic positions | 2022 book, PDF pp. 205 and 211 | No. Not a break |
+
+- **Do the notes describe breaks that are there?** Yes. I recomputed at least one figure in 13 of the 43 notes, and they agree. I read all 43, and found none with a wrong year, or for a break that isn't there. I didn't recompute the figures in the other 30.
+- **Staffing:** 29 of the 46 jumps have no note. In almost all of these, pay moves the same way, so they look real. The exception is Public Health in 2023, above.
+- **Most jumps without a note are real changes, not breaks.** I don't suggest a note for each.
+
+**4. Following the names.**
+
+- Every published row has a service code. No name has two codes in one year.
+- 13 service codes are found in more than one program. 11 are explained by the list of moves. The other two are rows of $0, and the code table notes them.
+- The splits and merges I looked at (libraries, 311, Equity, Tenant Access, Community Safety, Public Health, Technology) are recorded as splits, merges or breaks, and none of them joins two different things.
+- **Activities:** each of the City's 155,035 rows was looked up by service, activity name and year. None has two codes, and the only rows without a code are in services with fewer than two named activities, which is the stated rule. 26 of 262 codes join more than one name. I read all 26: they are respellings or renames. Where the names share few words, the code table marks the match as our reading and gives the amounts that support it. Four old names of housing activities still appear beside the new ones in 2023 to 2025, and the code adds them together, which is right.
+
+**5. Opening figures.** Each budget book from 2020 shows the previous year's budget again, by program, for comparison. I compared those with the previous year's own book.
+
+- **The property tax levy before growth agrees in all seven pairs,** to the thousand (from 4,312,970 in 2019 to 5,638,632 in 2025, in thousands of dollars). So the City's total doesn't change after approval.
+- **The split among programs does, every year.** In millions of dollars, own budget to restated:
+
+| Budget year | City operations | Agencies | Corporate accounts |
+|---|---|---|---|
+| 2019 | +41.2 | +8.2 | −49.4 |
+| 2020 | +19.6 | +2.9 | −22.6 |
+| 2021 | −31.4 | −6.0 | +37.5 |
+| 2022 | +1.0 | +43.4 | −44.4 |
+| 2023 | Not read | Not read | −28.2 |
+| 2024 | −197.4 | +72.4 | +125.0 |
+| 2025 | +102.9 | +71.4 | −174.2 |
+
+  I read the totals for every year, but individual programs only for 2019, 2024 and 2025. The layout of the other tables defeated my script. In 2024 the change includes the $250 million of shelter money.
+
+**Findings from items 5 and 6**
+
+**B-05 (Medium). The note on internal charges doesn't appear where it's needed.** The note `internal-charges-2020` ends "a program's costs in 2019 aren't comparable with later years". But it's attached only to the categories and the line "Internal charges", so as I read the dashboard's code (`codeNotes` in `web/dashboard/src/Trend.tsx`), someone looking at a program doesn't see it. I didn't run the dashboard.
+
+  - *Evidence:* our expenses for Fleet Services go from −$1.6 million (2019) to $25.5 million (2020), Legal Services from $26.7 to $54.4 million, and Court Services from $44.3 to $32.7 million. The City's 2020 book restates its 2019 budgets to allow for this: Fleet $0.2 to $24.5 million, Legal $19.6 to $44.8 million (net, PDF p. 101).
+  - *Size:* about $27 million for Fleet and $28 million for Legal. Technology, the Controller, the Clerk and Facilities are affected too. No effect on the City as a whole.
+  - The property tax page has its own note about this, for its groups. The trends of a program don't.
+  - *Suggested fix:* add the program codes to the note: P08, P13, P14, P22, P24, P26 and P36 at least.
+
+**B-06 (Medium). Nothing tells a reader that the City moves money between its corporate accounts and its programs after a budget is approved.** We compare each year's budget as approved. The City compares with last year's budget as adjusted since, and the two can give opposite answers for a program.
+
+  - *Evidence:* the 2026 budget book, PDF p. 262, against the 2025 book's own figures. Net budgets, 2025 to 2026:
+
+    | Program | From the 2025 budget as approved | From 2025 as the City restates it |
+    |---|---|---|
+    | Transportation Services | +3.0% | −7.6% |
+    | Toronto Shelter and Support Services | −2.8% | +7.0% |
+    | Toronto Police Service | +11.6% | +7.0% |
+    | Toronto Paramedic Services | +34.3% | +24.9% |
+    | Seniors Services and Long-Term Care | +43.3% | +20.4% |
+    | Toronto Public Health | +20.8% | +10.1% |
+    | Toronto Public Library | +11.0% | +7.8% |
+
+  - *What the City's files don't say* is why, program by program. My reading, which is a guess: the corporate accounts hold money for pay settlements, which is handed out later. Their row for regular pay goes from $150.1 million in 2025 to −$13.8 million in 2026.
+  - *Size:* $22.6 to $174.2 million a year between the corporate accounts and everything else. No main line or total for the City is affected.
+  - *Where it's disclosed now:* only on the 2024 page, for 2024.
+  - *Why it matters:* a journalist who says "police up 11.6%" from our figures will be told by the City that it's 7.0%. Both are right.
+  - *Suggested fix:* a note that shows on every program's trend, a line in the dashboard's About and the guide to the all-years table. Later, perhaps, a table of the restated figures.
+
+**B-07 (Medium). The effect of row 10217 isn't disclosed where years are compared, and the City's strongest sentence about it is missing from the 2020 page.** Provincial support falls $197.3 million (7.9%) from 2019 to 2020. $78.1 million of that is our own choice (item 4). Shelter's provincial support looks like this: 192.8 in 2019, then 60.6 and the 78.1 labelled as from capital, then 30.4 and no such row in 2021 (Social Housing System Management, $ millions). The 2020 page gives both versions of its totals, but not the effect on comparing with 2019. The words that call the program "fully funded" by the province are on PDF p. 9 of the budget note, and the page doesn't quote them.
+
+  - *Size:* 3.4% of 2020's provincial support and 4.8% of its grants. The surplus doesn't change. It isn't ranked High, because the treatment is disclosed as a judgement. If Henrik decides that it's provincial support, two main lines move by more than 1%.
+  - *Suggested fix:* Henrik's decision first (it's among the 20). Either way, a trend note for 2019 and 2020 on both lines, and the p. 9 sentence on the page.
+
+**B-08 (Low). Some moves between units in 2020 and 2021 aren't recorded.** The list of services that moved is built from service names, so it misses a move that made a new service.
+
+  - *Human Services Integration, 2020:* $8.269 million and 87 positions moved to Social Development from Children's Services, Shelter, and Employment and Social Services (2020 book, PDF pp. 212 and 214). Social Development's positions rise from 183 to 259, and nothing says why.
+  - *Cyber security, 2021:* the City's 2021 book takes $10.3 million of 2020's budget from Technology Services for it (PDF p. 100).
+  - *Suggested fix:* two trend notes, or two lines in the list of moves.
+
+**B-09 (Low). Large real changes with no note on the line where they show.** No figure is wrong, and nobody would mistake the direction. But a reader who sees them will ask:
+
+  - *User fees, 2020 to 2021:* −$957.1 million, from the pandemic. The COVID-19 note is on another line.
+  - *Child care, 2024 to 2025:* federal support +$472.4 million and Outsourcing +$566.8 million. The note covers only 2022 to 2023, and only when viewing Children's Services.
+  - *Shelter, 2025 to 2026:* federal and provincial support −$375.8 million, and draws from reserves +$270.6 million (with B-04).
+  - *TO Live and Exhibition Place, 2021:* positions fall by 78% and 30%, then come back.
+  - *Suggested fix:* extend the COVID-19 and child care notes, and add one for Shelter in 2026.
+
+#### Compared with the earlier briefs, and with Part A
+
+*(Read after items 1 to 6 were written down. The earlier briefs were searched for each subject above, not read from end to end.)*
+
+- **Part A and Part B agree** where they meet: the workbook totals from 2022 on, the Community Housing subsidy, and the special levies.
+- **B-05:** pbrief-014 wrote the sentence "But a program's costs in 2019 aren't comparable with later years", and attached the note to the internal charges line and the categories only. The record of cbrief-040's review says that the wording was checked, and doesn't mention programs.
+- **B-06:** no brief mentions that the City restates the previous year's budget by program. Reviews compared each year with its own book, where everything agrees.
+- **B-07:** this was known. pbrief-007 called the money "probably the province's", and Henrik approved setting it against grants. The planner's check quoted the "fully funded" sentence on PDF p. 9, but it didn't get into the reason in the mapping or onto the page. pbrief-008 noticed that 2019 has almost no such row, and dropped the rule for 2019. No note about comparing the two years followed.
+- **B-08:** pbrief-013 and pbrief-015 call Human Services Integration a new office in 2020. They don't mention where its $8.3 million and 87 positions came from. pbrief-008 does record that Transit Expansion was a new division.
+- **B-04:** pbrief-017 noticed the $327.7 million that Shelter draws from reserves in 2026, as a reason for showing transfers on the dashboard. It didn't ask where the money came from.
+- **Building Code Act fund (item 4):** pbrief-002 found it for 2025 and recommended leaving it as a transfer, because no row names it. The link to Toronto Building's own rows is new here.
+- **Where the earlier work is better than my first answer:** the gas tax in 2019, the Parking Authority's surplus rows, and `Contra-Cap` in 2026 (item 1).
+
+#### The 20 judgements
+
+They are in [notes/2026-12-28-judgements-for-henrik.md](../notes/2026-12-28-judgements-for-henrik.md). What we did is in [notes/2026-12-28-judgements-our-answers.md](../notes/2026-12-28-judgements-our-answers.md), to be opened afterwards.
+
+The amounts were read from `working/`, except for numbers 8 and 15, whose rows were picked by our rules C02 and C07. The effects were worked out by a script. It found all 38 quotes and figures that were tested on the PDF pages cited, and didn't find a wrong one put in on purpose. Of the 20, the auditor would choose differently for two (numbers 6 and 13), and thinks that another treatment is as good for five (1, 8, 9, 10 and 19).
+
+**Part B is done.** Findings: B-05, B-06 and B-07 (Medium), and B-01 to B-04, B-08 and B-09 (Low). None is High. No figure in `output/` was found to be wrong. The judgements that move the surplus by 1% or more are disclosed on the pages, with two gaps, both for 2026: the interest method (B-03), and Shelter's draw from reserves (B-04).
+
+#### The planner's check of part B
+
+*(December 28, 2026, by the planner session, with its own scripts and reading. The auditor's text above is unchanged.)*
+
+All nine findings are confirmed, with two corrections:
+
+- **B-08, cyber security: the move is real, but the $10.3 million is wrong.** In the table on PDF p. 100 of the 2021 book, the 2020 column has five amounts for six programs. The $10,278 thousand is 311 Toronto's (its own 2020 budget was $10,175 thousand), and the cyber office's place is blank. The right figures are on PDF pp. 475 and 476: a 2020 budget of $11.3 million gross ($10.8 million net) and 39 positions, inside Technology Services' budget and then transferred. The same error is under item 5, for P35.
+- **B-05: the note does show for a program in one breakdown.** I ran the dashboard's own code for Fleet Services, Legal Services and Court Services, by expenses and by net. The note shows when expenses are broken down by the statement's lines, because "Internal charges" is then one of them. It doesn't show by services, areas or functions. The rank stays Medium.
+  - *The suggested fix needs changing.* A note that has both a line and program codes shows on its line only for those programs (`noteHolds` in `web/dashboard/src/model.ts`). Adding codes to this note would hide it on the Internal charges line everywhere else. Use a second note, for the programs only.
+
+**What was repeated:** the amounts in B-01, B-02, B-04, B-05, B-07 and B-09 from `output/`; the seven growth figures in B-06, and the 2019 and 2025 totals, from the budget books; the words that B-01 to B-04 and B-07 describe, or say are missing; and the cited pages for B-07 and B-08.
+
+**What wasn't:** the restated totals in B-06 for 2020 to 2024, and which programs besides those three B-05 affects. Check both before any wording quotes them. B-06 says that the City moves money "after a budget is approved". The books show only that the next year's book restates the budget, so say that instead.
+
+**Smaller:** in B-07, Shelter's provincial support leaves out the activity for the housing waiting list. For the whole service, it is $193.7, $60.8 and $31.2 million.

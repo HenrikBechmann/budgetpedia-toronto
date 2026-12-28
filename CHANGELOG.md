@@ -20,10 +20,17 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 - Chart titles are shorter. They name the selection only, and the line below says what it's part of.
 - In the second row of settings, the grey band is behind the three settings that say how figures are shown. *Programs*, which chooses which programs count, is on white.
 - Dashboard 1.8.1: on a phone, opening a name in a trend, or using the row of links, now brings you back to the top and left edge of the new trend. Before, its title could be out of sight.
+- Dashboard 1.8.2: **a trend now says when its unit was in another area.** For example, *Parks and Recreation* was under *Community and Social Services* until 2025, so *By org units* shows it there with a dash for 2026. The line under the title now gives the years left out and where the unit was. On the page, a line points to *In the 2026 structure*, which shows all the years in one trend. Six units left out years only because their area, *Internal Corporate Services*, was renamed *Corporate Services* in the 2023 budget, and the page says so.
+- When a unit or service was published under another name, its trend now says so, with the years: "Published as Yonge-Dundas Square (2019 to 2024)."
+- Both sentences are also in the citation, the saved chart and the downloaded table.
+- Switching between *As published* and *In the 2026 structure* now keeps the program, agency or service you selected, even where its name or area differs. Before, it could take you back to the whole City.
+- The names of downloaded trend files are longer, so that two selections don't share one. Files from the 2026 structure have `-2026-structure` in their name.
+- *By inputs*, the level *City's category* is now *City category*. The heading in the table of rows is unchanged. No figure changed.
 
 **Corrections**
 
 - **In Trend, *By org units*, about 40 units were missing the years in which the City spelled their name differently** (fixed in 1.8.1). For example, *Policy, Planning, Finance & Administration*, selected in 2024, had dashes for 2025 and 2026, when the City's file calls it *Policy, Planning, Finance and Admin*. The small print beside them was wrong about why. Those years are now filled in, and match the unit's line one level up. No amount that was shown before has changed. The title now gives the unit's latest name, as *By program* does, even for years when it had another. A unit that moved to another area still shows dashes for the years that it was in the other one.
+- **In Trend, the page gave the wrong reason for the dashes of a unit that had moved to another area** (fixed in 1.8.2). It said that another program may have had it, or, in staffing, that no staff were budgeted there. The unit had a budget in those years, under the other area.
 
 ## 2026-12-27
 

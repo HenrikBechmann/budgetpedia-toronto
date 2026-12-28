@@ -168,14 +168,14 @@ Each year's total is within 41 cents of zero (2024 is the largest).
 |---|---|---:|
 | All-years zip, main table | 151,417 rows: amounts, labels, treatment, statement line, and our codes and names, worked out from the code tables | 0 |
 | The zip's smaller tables and guide | 43 notes, 12 services that moved, 8 years of prices and population (against the Statistics Canada files), and the main figures in the guide | 0 |
-| Latest spreadsheet of each year (8 .ods files) | Checksums, and all 151,417 rows of the Rows sheets. All 3,700 formulas, worked out again by my own code and compared with the values saved in the file. The Statement sheets against `statement.csv`. The figures on the Changes sheets against the earlier revisions (540 of 547; 7 labels I couldn't match) | 0 |
+| Latest spreadsheet of each year (8 .ods files) | Checksums, and all 151,417 rows of the Rows sheets. All 3,700 formulas, worked out again by my own code and compared with the values saved in the file. The Statement sheets against `statement.csv`. The 868 figures on the Changes sheets against the revisions that they name | 0 |
 | Dashboard, `year-YYYY.json` | 151,417 rows, every column that shows a label, code or amount | 0 |
 | Dashboard, `support.json` (property tax page) | 1,508 figures, from the rules in `support-parts.csv`. Every row fits exactly one rule, and the page adds up to the property tax within 41 cents in each year | 0 |
 | Dashboard, `common.json` and `lenses.json` | 196 statement lines, 43 notes, 12 moves (before, after and stayed), 468 staffing rows, prices, population, 609 code names, and where each program (469 places by year in the Organization lens, 468 in Budgetpedia's groups) and service (1,254) is put | 0 |
 | `output/staffing.csv` | 468 rows: pay, recoveries and support from my rows, the averages, and each count against the staff tables or the estimates | 0 |
 | Front page | The .csv (8 years, 7 columns), the table under the chart (24 figures), the 48 points drawn in the two charts, and the amounts in the notes ($337.5 million, $1.0 to $1.2 billion, "flat from 2025 to 2026") | 0 |
 
-**A few amounts in the spreadsheets are typed in, not worked out.** All 16 are on the Open items sheets, such as $243.4 million for Toronto Community Housing in 2019. They come from PDFs, and each has its source beside it. Item 4 checks the Community Housing ones. I didn't check the others here.
+**A few amounts in the spreadsheets are typed in, not worked out.** All 16 are on the Open items sheets, such as $243.4 million for Toronto Community Housing in 2019. They come from the City's files, and each has its source beside it. I checked all 16 at their sources, and all are right: the five for Community Housing, the two for refugee money, the two dividends, the Parking Authority's $4.8 million, the four totals of restricted reserve funds (34 funds, from the four reserve forecasts), the $12.2 million of 2020 salaries, and the $52.9 million of property tax in 2026.
 
 **Tests that the comparisons can fail.** I changed an amount or dropped a row in memory for the zip, the spreadsheets (each year), the dashboard's year files (each year), the property tax page, the staffing file and the front page. Each was noticed.
 
@@ -184,3 +184,53 @@ Each year's total is within 41 cents of zero (2024 is the largest).
 **A-01 (Medium). Two code tables have a comma that breaks their columns.** In `mappings/codes.categories.csv` (23 rows) and `mappings/codes.sub-categories.csv` (85 rows), the status `approved (Henrik, 2026-12-22; proposed by pbrief-014)` has a comma and isn't in quotes. So every row has one more field than the header. A program that reads the file can cut off the status, shift every column, or refuse it. The guide sends outside readers to these files. No amount is affected, and every other CSV in the project has the right number of fields. *Suggested fix:* put the status in quotes, and check in the build that every row has as many fields as its header.
 
 **A-02 (Low). Staffing: some recoveries are in neither pay nor support, and the dashboard doesn't say so.** Before 2026 the City doesn't say which of its recoveries from capital pay for staff. We take them off pay at each program's 2026 share. The rest, $7.9 to $9.5 million a year from 2019 to 2025, all in six programs, is left out. The dashboard's About calls support "the rest of the program's direct costs", so pay and support should add up to direct service costs, and for those six they don't. It matters most for Engineering and Construction Services: $4.3 million in 2019, against support of $2.4 million. *Suggested fix:* one sentence in About, and in the note beside those programs.
+
+#### Item 4: the City's own totals, against the budget books
+
+**Every difference is explained, to the $1,000, in every year.** I worked from the PDFs first, and read `notes/known-data-problems.md` afterwards. The tables in the books are Appendix 1.5 (2019) and Appendix 1.1 (2020 to 2026).
+
+Expenses, $ thousands. The 2024 and 2025 books print no grand total, so I added their two parts.
+
+| Year | Detailed budget | Special levies | Toronto Atmospheric Fund | Water and Waste, put aside for capital | Budget book | Book's PDF page | Left |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 2019 | 13,553,560 | 84,586 | | | 13,468,974 | 161 | 0 |
+| 2020 | 13,672,454 | 132,160 | 5,630 | | 13,534,664 | 104 | 0 |
+| 2021 | 14,205,052 | 181,989 | 7,900 | 963,649 | 13,051,514 | 103 | 0 |
+| 2022 | 14,225,060 | 233,588 | 8,975 | | 13,982,497 | 101 | 0 |
+| 2023 | 15,431,144 | 292,482 | 9,400 | | 15,129,262 | 101 | 0 |
+| 2024 | 16,386,517 | 354,795 | in the book | | 16,031,722 | 107 | 0 |
+| 2025 | 18,131,348 | 424,456 | in the book | | 17,706,892 | 105 | 0 |
+| 2026 | 18,143,453 | 458,754 | in the book | | 17,684,699 | 265 | 0 |
+
+- **Revenues** agree in the same way in all eight years. The book's revenue table leaves out the property tax itself. It also leaves out the Atmospheric Fund to 2023 and, in 2021, the Parking Authority's deficit of $2.237 million, which the detailed budget shows as revenue.
+- **From 2022, revenues in the detailed budget are higher than expenses** by $1,003.4 million to $1,179.0 million. All of it is in Water, Solid Waste and the Parking Authority, and equals the book's net figure for them (PDF pp. 99, 99, 105, 103 and 263).
+- **By program:** 1,341 figures (expenses, revenues and net of each program). 1,301 are on the book's page, within $1,000. The other 40 are all explained: 15 for the property tax account, 8 for the Atmospheric Fund, 3 for the rate programs in 2021, and 14 for housing, below.
+- **Housing.** From 2019 to 2023 the detailed budget has the Toronto Community Housing subsidy inside another program, and the book lists it by itself: $243.438 million in 2019, $250.960 million in 2020 and in 2021 (all in Shelter, Support & Housing Administration), and $275.268 million in 2022 and $272.794 million in 2023 (both in Housing Secretariat). In 2022 the two files also split the other housing services differently between those programs, but the two programs and the subsidy together match exactly.
+- **By category:** the book's tables of expenses and revenues by category (PDF pp. 166, 109, 108, 106, 106, 112, 110 and 269), 119 amounts. The differences are all in how amounts are sorted, apart from the 2021 one below. From 2022, these tables also count the rate programs' capital money as an expense, which the detailed budget leaves out. In 2020, $12.2 million is under services in the detailed budget and salaries in the book. From 2024, $91.6 million of provincial gas tax is a reserve fund draw in the detailed budget and a provincial subsidy in the book.
+- **`data/summaries/2019-2026.net-budgets.csv`:** all 817 figures that aren't zero are on the PDF page that the file names. So are the labels, except one from 2025 that the book prints in two pieces.
+
+**The 2021 book doesn't agree with itself.** Its table by category (PDF p. 108) has services $2.5 million higher than the detailed budget, and other expenses $2.0 million lower. So its net is $4,489.683 million, and the net table's is $4,489.183 million (PDF p. 101). The detailed budget matches the second.
+
+**Tests that the comparisons can fail.** Adding $500,000 to one side of each total was noticed in all eight years. With every program figure 1% off, 28 of the 1,341 still matched, by chance. With every net budget $7,000 off, 7 of the 817 did. So a match by chance is possible for about 2 figures in 100.
+
+**Compared with `notes/known-data-problems.md`.** I read it after the results above. It gives the same totals, the same reasons and the same amounts for every year, including the 2021 table that doesn't add up (it says that the City probably missed a late change, and calls that an inference) and the $12.2 million in 2020. I looked up 38 of its figures on the PDF pages that it cites. 30 are there as written, and the other 8 are right but not printed that way: 4 are sums of two amounts on the page, 1 is in millions on the page, and for 3 the amount is on another page and the cited page has only the note about it. Water's share of the gap from 2022 is 94% to 97%, as it says. One thing is missing from it: where the Community Housing subsidy is (the "Housing" point above). I compared only its parts about totals, gas tax and the budget books, not its other sections.
+
+**A-03 (Low). The 2019 page says that we haven't checked where the Community Housing subsidy is, but the files show it.** `docs/2019-budget-restated.md`, under "Weak points" (line 558), and the Open items sheet of the 2019 spreadsheet say that no row names the $243.4 million and that we haven't checked which rows hold it. The 2019 budget book says it in words: the $1,003.7 million budget of Shelter, Support & Housing Administration "includes $243.438 million in operating subsidy for TCHC" (PDF p. 222; also p. 219). The detailed budget's expenses for that program are $1,003.7 million, which is the book's own line plus the subsidy, to the $1,000. The pages for 2020 to 2023 already say this. No figure changes. *Suggested fix:* say it on the 2019 page now, and in the next revision of the spreadsheet, and add a line about 2019 to 2023 to `notes/known-data-problems.md`.
+
+#### Item 5: the yearly pages in `docs/`
+
+**All eight pages agree with my own figures.** I checked everything from the top of each page to the end of "The result", which includes the notes on what changed since each revision.
+
+| What | How many | Differences |
+|---|---:|---:|
+| Table rows and statements that I worked out again from my rows, and looked for word for word on the page. They cover the result table, where the surplus goes, the 2019 to 2021 tables that show reserves and capital both ways, the surplus to the cent (2021 to 2026), the surplus without COVID-19 support and its share (2021 to 2023), the special levies, the payments from City boards with their number of rows, and the Exhibition Place pairs | 132, most with two or more figures | 0 |
+| Figures and dates from other City documents, looked up there: the $19 million, $850.3 million, $109.9 million and $1,578.3 million of COVID-19 support, the 60% (907.5 of 1,519.0), the approval dates of 2019 and 2020, and the quote from the 2020 book (PDF p. 93) | 12 | 0 |
+| The 2019 page's own corrections: $12,093.5 million and not $12,093.6 million, and $98.7 million and not $95.6 million | 4 | 0 |
+| What the budget books call the people who pay Planning Act money ("property owners" in 2019 to 2025, "Property Developers" in 2026) | 8 books | 0 |
+
+- The script also listed every other dollar amount, decimal and percentage in those parts, so that none was passed over. I checked the ones it listed by hand, and they are in the table.
+- **Tests that the comparison can fail:** with the largest direct cost row of each year dropped in memory, 5 to 8 of the statements on each page no longer matched.
+- **Not checked:** everything below "The result" on each page, apart from the Community Housing passages for 2019, 2022 and 2023. I didn't open the links, or compare the notes about earlier revisions with those revisions, beyond the Changes sheets in item 3.
+- **No findings** from this item.
+
+**Part A is done.** Findings: A-01 (Medium), A-02 (Low) and A-03 (Low). None moves a line of a statement or a surplus.

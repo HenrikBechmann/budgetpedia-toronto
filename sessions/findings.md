@@ -8,4 +8,5 @@ One row for each finding of the audit in [pbrief-021](pbrief-021-audit-of-the-wo
 | ID | Rank | Finding, in one line | Size | Cause | Stage | Outcome, and why | Decided | Brief | Checked by |
 |---|---|---|---|---|---|---|---|---|---|
 | A-01 | Medium | In `mappings/codes.categories.csv` and `codes.sub-categories.csv`, the status has a comma and no quotes, so every row has one more field than the header | 108 rows, no amounts | | confirmed | | | | |
-| A-02 | Low | Staffing: some recoveries from capital are in neither pay nor support, and the dashboard's About doesn't say so | $7.9 to $9.5 million a year, 2019 to 2025, in six programs | | logged | | | | |
+| A-02 | Low | Staffing: some recoveries from capital are in neither pay nor support, and the dashboard's About doesn't say so | $7.9 to $9.5 million a year, 2019 to 2025, in six programs | | confirmed | | | | |
+| A-03 | Low | The 2019 page and spreadsheet say that we haven't checked which rows hold the Community Housing subsidy, but the 2019 budget book says it is in Shelter, Support & Housing Administration (PDF p. 222), and the amounts agree. The data problems note doesn't mention it for any year | $243.4 million to place; no figure changes | | confirmed | | | | |

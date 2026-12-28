@@ -45,12 +45,13 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 /* The bar's title, on a line of its own, as Select and Break down are above their buttons (Henrik, 2026-12-26). On a phone the panel has its own */
 .controls > .ctitle { flex: 0 0 100%; color: var(--ink); font-weight: 600; line-height: 1.2; margin-bottom: -.1rem; }
 .ctl { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
-/* The second row says how the figures of the first are shown: a pale band, as wide as the bar (Henrik, 2026-12-27). It is darker
-   than a button that is turned off, and lighter than one that is on and turned off */
-.controls > .refine { flex: 0 0 calc(100% + 2.5rem); display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; align-items: center;
-  margin: .1rem -1.25rem -.6rem; padding: .5rem 1.25rem; background: #edeff1; }
-/* Programs is of another kind than the settings before it: a bar sets it apart (Henrik, 2026-12-27) */
-.controls > .refine > .apart { border-left: 1px solid #aab4bd; padding-left: 1.5rem; }
+/* The second row: how the figures of the first are shown, on a pale band, then Programs, which is of another kind, on white
+   (Henrik, 2026-12-28). It fits the narrowest page. If it doesn't, Programs drops to a white row, and the band fills its own:
+   beside Programs, which grows far more, it's as wide as its settings. The band is darker than a button that is turned off,
+   and lighter than one that is on and turned off */
+.controls > .second { flex: 0 0 calc(100% + 2.5rem); display: flex; flex-wrap: wrap; margin: .1rem -1.25rem -.6rem; }
+.second > .refine { flex: 1 1 auto; display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; align-items: center; padding: .5rem 1rem .5rem 1.25rem; background: #edeff1; }
+.second > .apart { flex: 9999 1 auto; padding: .5rem 1.25rem .5rem 1rem; }
 /* Every control group's prompt is semibold, in ink; a checkbox's label stays plain (cbrief-039) */
 .ctl > span { color: var(--ink); font-weight: 600; }
 .ctl.check > span { font-weight: 400; }
@@ -63,14 +64,14 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 .seg button:first-child { border-left: 0; }
 .seg button.on { background: var(--band); color: #fff; }
 /* The lens chosen, in Select and in Break down, has a colour of its own, apart from the settings (Henrik, 2026-12-26). White on it is 5.8:1 */
-.seg:is([aria-label="Select"], [aria-label="Break down"]) button.on:enabled { background: var(--lens); }
+.seg:is(.seg-select, .seg-breakdown) button.on:enabled { background: var(--lens); }
 .seg .glyph { vertical-align: -2px; margin-right: .35rem; }
 .seg button:disabled { color: #aab4bd; background: #f6f8fa; }
 /* A choice that has no effect now still shows which option is on */
 .seg button.on:disabled { color: #6f7c87; background: #e3e9ee; }
 .seg:not(:has(button:enabled)) > span { color: #aab4bd; }
 /* The same grey, a little darker, so that it reads as well on the band as it does on white */
-.controls > .refine :is(.ctl:not(.seg):has(:disabled), .seg:not(:has(button:enabled))) > span { color: #9aa5af; }
+.second > .refine :is(.ctl:not(.seg):has(:disabled), .seg:not(:has(button:enabled))) > span { color: #9aa5af; }
 
 .work { flex: 1; display: grid; min-height: 0; }
 .left { border-right: 1px solid var(--line); overflow: auto; max-height: calc(var(--screen-h) - var(--stick-h, 0px)); position: sticky; top: var(--stick-h, 0px); }
@@ -96,9 +97,9 @@ header.top .ver { font-size: .78rem; line-height: 1.25; align-self: center; padd
 
 .rhead { display: flex; align-items: center; gap: .75rem; margin-bottom: .75rem; flex-wrap: wrap; }
 /* Break down, above its buttons as Select is on the left (Henrik, 2026-12-26). What stands beside them lines up with the buttons */
-.rhead:has(> .seg[aria-label="Break down"]) { align-items: flex-end; row-gap: .4rem; }
-.rhead > .seg[aria-label="Break down"] { flex-direction: column; align-items: flex-start; gap: .3rem; }
-.rhead > .seg[aria-label="Break down"] ~ .soft { padding-bottom: .3rem; }
+.rhead:has(> .seg.seg-breakdown) { align-items: flex-end; row-gap: .4rem; }
+.rhead > .seg.seg-breakdown { flex-direction: column; align-items: flex-start; gap: .3rem; }
+.rhead > .seg.seg-breakdown ~ .soft { padding-bottom: .3rem; }
 /* What to draw comes after how to break it down, on a line of its own (Henrik, 2026-12-26) */
 .rhead > .under { flex: 0 0 100%; }
 .rhead > .under:empty { display: none; }
@@ -471,7 +472,7 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
     position: sticky; left: .6rem; width: calc(var(--v) - 1.2rem); }
   /* Sideways only: "Break down" carries a top from larger screens, which would pin it under the top bar (cbrief-054) */
   .ph-compare .right > .rhead, .ph-trend .right > .rhead { top: auto; }
-  .ph-trend .right > section > :is(.notes, .manynote, .ptitle, .reason, .pfoot, .mleg, .mchart, .mnote) { position: sticky; left: 1.3rem; width: calc(var(--v) - 2.75rem); }
+  .ph-trend .right > section > :is(.phead, .lookin, .notes, .manynote, .ptitle, .reason, .pfoot, .mleg, .mchart, .mnote) { position: sticky; left: 1.3rem; width: calc(var(--v) - 2.75rem); }
   .ph-trend .right > section > .pfoot { z-index: 1; }   /* its menu opens over the notes below it */
   /* The table's frame is as wide as the rest of the results that show, and scrolls sideways by itself. The names stay at its
      left edge, over the amounts, and take at most 40% of it. Borders are the cells' own, because shared ones don't move with
@@ -491,6 +492,8 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   .ph-trend .years .rowname { width: max-content; max-width: calc(var(--frame) * .4); overflow-wrap: break-word; }
   .ph-trend .years .rowname:not(.dotted) { display: block; }
   .ph-trend .years .dotted > :last-child { min-width: 0; }
+  .lookin { display: flex; flex-wrap: wrap; gap: .4rem; margin: .4rem 0 .6rem; }
+  .lookin button { min-height: 40px; padding: .2rem .8rem; text-align: left; color: var(--link); background: #fff; border: 1px solid var(--line); border-radius: 5px; }
   .ph-trend .onscreen { width: calc(max(660px, var(--v)) - 2.75rem); }
   html.phone .cmp > .pair { margin: 0 0 1rem; grid-template-columns: var(--v) var(--v); }
   html.phone .cmp .pair .panel { margin: 0 .6rem; overflow: visible; }
@@ -538,9 +541,10 @@ html.fixed .rhead { padding: 0; margin-top: 0; }
   html.phone .dhead button { min-width: 40px; }
   .phset .dhead { position: sticky; top: 0; z-index: 1; background: #fff; }
   .phset .controls { flex-direction: column; align-items: stretch; gap: .9rem; padding: .9rem 1rem; }
-  .phset .controls > .refine { flex: none; flex-direction: column; align-items: stretch; gap: .9rem; margin: 0 -1rem -.9rem; padding: .9rem 1rem; }
+  .phset .controls > .second { flex: none; flex-direction: column; margin: 0 -1rem -.9rem; }
+  .phset .second > .refine { flex: none; flex-direction: column; align-items: stretch; gap: .9rem; padding: .9rem 1rem; }
   .phset .ctl { flex-wrap: wrap; row-gap: .3rem; font-size: .95rem; }
-  .phset .controls > .refine > .apart { border-left: 0; padding-left: 0; border-top: 1px solid #aab4bd; padding-top: .9rem; }
+  .phset .second > .apart { flex: none; padding: .9rem 1rem; }
   .phset .ctl:not(.check) > span { flex: 0 0 100%; }
   .phset .hbtns { margin: 0; padding: .9rem 1rem; flex-wrap: wrap; }
   .phset .hbtns button { color: var(--ink); border-color: var(--line); background: #fff; font-size: .95rem; }

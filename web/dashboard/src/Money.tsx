@@ -9,7 +9,7 @@ import { comparison, PART_FROM, PARTS, subLines, TO } from './allmoney'
 import type { Citation, Step } from './model'
 import { cents, display, FLOW_NAMES, money, pct } from './model'
 import { FONT, textWidth } from './Chart'
-import type { HeadProps } from './Head'
+import type { HeadProps, TrailProps } from './Head'
 import { MoveNotes } from './MoveNotes'
 import { Gap, Head } from './Head'
 import { CiteLine, download } from './Dialogs'
@@ -184,7 +184,7 @@ export function BarsSeg({ percent, onChange }: { percent: boolean; onChange: (pe
 }
 
 /** One of the two measures is chosen, and the selection can't have it (cbrief-061). empty: it has nothing in that year, and why says so. */
-export function FlowGap({ flow, why, empty = false, ...panel }: { flow: Flow; why: string; empty?: boolean; head?: HeadProps; tint?: 'a' | 'b'; onActivate?: () => void }) {
+export function FlowGap({ flow, why, empty = false, ...panel }: { flow: Flow; why: string; empty?: boolean; head?: HeadProps; trail?: TrailProps; tint?: 'a' | 'b'; onActivate?: () => void }) {
   return <Gap {...panel} title={FLOW_NAMES[flow]} name={empty ? '' : `“${FLOW_NAMES[flow]}”`} why={why} instead={empty ? undefined : 'To see other amounts, choose another measure in Settings.'} />
 }
 

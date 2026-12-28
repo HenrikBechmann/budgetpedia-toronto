@@ -4,7 +4,7 @@
 import { useState } from 'react'
 import type { View } from 'vega'
 import type { Breakdown, Citation, Step } from './model'
-import { cents, CHARGES_NAME, display, LEVEL_NAMES, money, NO_SHARES, pct, unitFor } from './model'
+import { cents, CHARGES_NAME, display, LEVEL_NAMES, money, NO_SHARES, pct, shortName, unitFor } from './model'
 import { VERSION_WORDS } from './version'
 import { Bars, SaveChart } from './Chart'
 import type { HeadProps } from './Head'
@@ -20,7 +20,7 @@ interface Props {
   year: number
   /** The breadcrumb and the year's menu. */
   head: HeadProps
-  selection: string
+  selection: string[]  // its levels' names
   measureName: string
   scaleText: string
   trail: Step[]
@@ -58,10 +58,13 @@ export function Panel(p: Props) {
   // "Toronto Public Health: expenses, by service". When the selection already names the
   // measure (under the inputs lens), it isn't said twice: "Expenses › Grants, by program".
   const crumbs = p.trail.map(s => display(s.col, s.value))
-  const sel = [p.selection, ...crumbs].join(' › ')
+  const names = [...p.selection, ...crumbs], sel = names.join(' › ')
   const m = p.measureName.replace(/ \(.*\)$/, '')
   const head = sel === m || sel.startsWith(`${m} › `) ? sel : `${sel}: ${m.toLowerCase()}`
   const titleLine = level ? `${head}, by ${levelName}` : head
+  // The chart's title has the last name only, "Grants: expenses, by program": the breadcrumb has the rest (Henrik, 2026-12-28)
+  const { short, within } = shortName(names)
+  const chartTitle = `${short === m ? short : `${short}: ${m.toLowerCase()}`}, by ${levelName}`
   const tableCsv = () => {
     const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
     const head = [q(`# ${titleLine}. ${p.year} approved budget, ${p.scaleText}. Source: Budgetpedia Toronto, from City of Toronto budgets.${p.groupings ? ` ${p.groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`)]
@@ -104,8 +107,8 @@ export function Panel(p: Props) {
       {level && !p.chart && !p.shares && <p className="small soft">{NO_SHARES}</p>}
       {level && p.chart && (
         <Bars
-          title={titleLine}
-          subtitle={[`${p.year} approved budget, ${p.scaleText}.`, 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
+          title={chartTitle}
+          subtitle={[...within, `${p.year} approved budget, ${p.scaleText}.`, 'Source: Budgetpedia Toronto, from City of Toronto budgets.']}
           bars={groups.map(g => ({ key: g.value, label: display(level, g.value), value: g.scaled / unit.div, text: money(g.scaled, unit) }))}
           domain={p.domain}
           unit={unitWords(unit)}

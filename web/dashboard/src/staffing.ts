@@ -251,7 +251,7 @@ export function staffList(c: Common, d: YearData, lens: Lens, path: string[], dr
   const none = (why: string): StaffList => ({ level: null, levelName: '', rows: [], shared: null, sharedWords: '', others: null, why })
   const { whole, part } = splitPrograms(d, select(d, lens, path, 'all', drill).idx)
   if (whole.length + part.length === 1) return none(STAFF_DEEPEST)
-  if (isTypeLens(by)) return none(`${STAFF_BY_INPUTS}. To see a list here, choose another lens under Break down.`)
+  if (isTypeLens(by)) return none(`${STAFF_BY_INPUTS}. To see a list here, choose another lens under Further breakdown.`)
   const bd = breakdown(d, lens, path, 'all', by, drill)
   const level = bd.level
   if (!level || !programLevels().has(level)) return none(LENS_INFO[by]?.def.grouping === 'city' ? STAFF_NO_LIST : bd.reason ?? STAFF_DEEPEST)

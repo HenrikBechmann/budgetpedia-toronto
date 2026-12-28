@@ -6,7 +6,7 @@ import type { Choice, Citation, Lens, Measure, Mode, Step } from './model'
 import {
   retrieved, today, breakdown, children, cityTotal, display, effectiveMeasure, factor, filterName, filterOverlapNote, filterSlug, filterValue, fullPath, groupingsAsOf, internalCharges, keepDrill,
   baseOf, codeCol, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE, PARTS_OF_ITS_OWN,
-  noteHolds, pathName, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, rowPath, scaleWords, select, sharesShown, trailLevels, unitFor, wholeProgramPath,
+  noteHolds, pathName, pathNames, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, rowPath, scaleWords, select, sharesShown, trailLevels, unitFor, wholeProgramPath,
 } from './model'
 import { allMoneyFor, corporateAccounts, flowNotes, flowSelection, listRows, noteFor, PART_FROM, PARTS, programSums } from './allmoney'
 import type { Side, State } from './url'
@@ -477,7 +477,7 @@ export default function App() {
       active={s.mode === 'compare' && s.active === x.w}
       onActivate={s.mode === 'compare' && s.active !== x.w ? () => go({ ...s, active: x.w }) : undefined}
       year={x.side.year} head={headOf(x)}
-      selection={selectionName(x.side)} measureName={MEASURE_NAMES[x.m]} scaleText={scaleWords(c, scale)}
+      selection={pathNames(L, x.side.path, fname)} measureName={MEASURE_NAMES[x.m]} scaleText={scaleWords(c, scale)}
       trail={x.side.drill}
       bd={x.bd} factor={x.f} unit={unit} chart={s.chart} domain={domain} shares={sharesShown(x.m)}
       notes={x.notes} moves={s.mode === 'single' ? movesFor(x) : []} groupings={groupings}
@@ -604,16 +604,18 @@ export default function App() {
           {CHOICES.map(m => <option key={m} value={m}>{CHOICE_NAMES[m]}</option>)}
         </select>
       </label>
-      {/* How the figures are shown: a row of its own, on a pale band */}
-      <div className="refine">
-        <Seg label="Dollars" value={s.real ? 'real' : 'nominal'} onChange={v => go({ ...s, real: v === 'real' })} off={offDollars || undefined}
-          options={[['nominal', 'Of each year'], ['real', `${c.base_year} dollars`]]} />
-        <label className="ctl check" title={offPer || undefined}>
-          <input type="checkbox" checked={s.per100k} disabled={!!offPer} onChange={e => go({ ...s, per100k: e.target.checked })} />
-          <span>Per 100,000 population</span>
-        </label>
-        <Seg label="Show" off={offShow || undefined} value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
-        {/* Not how the figures are shown but which programs they count: last, after a bar (Henrik, 2026-12-27) */}
+      {/* How the figures are shown: on a pale band, in the second row */}
+      <div className="second">
+        <div className="refine">
+          <Seg label="Dollars" value={s.real ? 'real' : 'nominal'} onChange={v => go({ ...s, real: v === 'real' })} off={offDollars || undefined}
+            options={[['nominal', 'Of each year'], ['real', `${c.base_year} dollars`]]} />
+          <label className="ctl check" title={offPer || undefined}>
+            <input type="checkbox" checked={s.per100k} disabled={!!offPer} onChange={e => go({ ...s, per100k: e.target.checked })} />
+            <span>Per 100,000 population</span>
+          </label>
+          <Seg label="Show" off={offShow || undefined} value={s.chart ? 'chart' : 'table'} onChange={v => go({ ...s, chart: v === 'chart' })} options={[['table', <><TableGlyph />Table</>], ['chart', <><ChartGlyph />Chart</>]]} />
+        </div>
+        {/* Not how the figures are shown but which programs they count: last, on white (Henrik, 2026-12-28) */}
         <label className="ctl apart">
           <span>Programs</span>
           <select value={s.filter} onChange={e => actions.filter(e.target.value)}>
@@ -632,7 +634,7 @@ export default function App() {
     <aside className={'left' + tintLeft}>
       {PHONE && <div className="lside" aria-hidden="true"><span className="grip" /></div>}
       <div className="lhead">
-        <Seg label="Select" value={baseOf(s.lens)} onChange={v => v !== baseOf(s.lens) && actions.lens(kept.current.left[v] ?? v)} options={LENSES.map(l => [l.id, l.label])} />
+        <Seg label="Select, by lens" name="select" value={baseOf(s.lens)} onChange={v => v !== baseOf(s.lens) && actions.lens(kept.current.left[v] ?? v)} options={LENSES.map(l => [l.id, l.label])} />
         <Grouping lens={s.lens} onChange={actions.lens} />
         {s.mode === 'trend' && <YearsSeg lens={s.lens} restate={s.restate} onRestate={actions.restate} />}
         {s.mode === 'compare' && <p className="for">Selecting for panel <strong>{active.toUpperCase()}</strong>. Click a panel to select for it.</p>}
@@ -658,6 +660,7 @@ export default function App() {
           flow={flowOn ? flow : null} flowGap={flowGap} percent={s.percent} onPercent={actions.percent}
           ticked={s.ticked} onTick={actions.tick} staff={s.staff ? s.staffLine : null} staffGap={gap ? staffWhy : ''} onStaff={actions.staffLine} by={T} onBy={actions.by} keptBy={v => (v === baseOf(s.lens) ? s.lens : kept.current.by[v] ?? v)}
           restate={s.restate} onRestate={actions.restate} onOpen={path => actions.pick('a', path)}
+          trail={{ side: 'a', levels: trailLevels(L, s.a.path, fname), onLevel: path => actions.pick('a', path), steps: [], onStep: () => {} }}
           groupings={groupings} fileName={`${fileBase(s.a, [], `${c.years[0]}-${c.years[c.years.length - 1]}`)}${s.by && !s.staff && !flowOn ? `-by-${T.replace(/[^a-z0-9]+/gi, '-')}` : ''}-trend`}
           onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
       )}
@@ -673,7 +676,7 @@ export default function App() {
           {ready && gap && <StaffGap head={headOf(figs[0])} why={staffWhy} />}
           {ready && single && figs[0].staff && slist && (
             <StaffPanel c={c} f={figs[0].staff} scale={scale} groupings={groupings}
-              head={headOf(figs[0])} selection={selectionName(figs[0].side)} trail={figs[0].side.drill}
+              head={headOf(figs[0])} selection={pathNames(L, figs[0].side.path, fname)} trail={figs[0].side.drill}
               list={slist} moves={movesFor(figs[0])} citeMoves={movesFor(figs[0], true)}
               fileName={`${fileBase(figs[0].side, figs[0].side.drill.map(st => st.value))}-staffing`} bars={s.chart ? s.staffBars : null}
               onDrill={st => actions.drill('a', st)}

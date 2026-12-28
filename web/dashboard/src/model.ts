@@ -482,8 +482,22 @@ export function trailLevels(lens: Lens, path: string[], filterName = ''): Level[
 
 /** A readable name for a selection path. With a filter on, its name comes first: "Rate-supported programs › Toronto Water". */
 export function pathName(lens: Lens, path: string[], filterName = ''): string {
+  return pathNames(lens, path, filterName).join(' › ')
+}
+
+/** The names in pathName, one by one. */
+export function pathNames(lens: Lens, path: string[], filterName = ''): string[] {
   const names = trailLevels(lens, path, filterName).map(l => l.name)
-  return (path.length && !filterName ? names.slice(1) : names).join(' › ')
+  return path.length && !filterName ? names.slice(1) : names
+}
+
+/**
+ * What a chart's title calls a selection: its own name, because the breadcrumb above has the path to it (Henrik,
+ * 2026-12-28). within: that path, for the chart's small print, so that a saved picture still has it.
+ */
+export function shortName(names: string[]): { short: string; within: string[] } {
+  const above = names.slice(0, -1)
+  return { short: names[names.length - 1], within: above.length ? [`In ${above.join(' › ')}.`] : [] }
 }
 
 // Filters: one at a time, as "filter:value", applied to the rows before anything else (data.ts, filtered)

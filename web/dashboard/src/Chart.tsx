@@ -103,7 +103,8 @@ const HEIGHT = 320, LABEL_LH = 14, LABEL_LINES = 3
  * clears it, and so does a click in an empty part of the plot. More than one line can be picked.
  * Clicking a line's name looks inside it (onOpen); a name that opens nothing, such as Other, picks its line.
  * The tooltip shows each line's colour beside its name.
- * On a phone's screen there is no tooltip, and only a tap on a name does anything: it picks the line (forPhone). The table below has the amounts, and its names open.
+ * On a phone's screen there is no tooltip, and only a tap on a name does anything: it picks the line (forPhone), and a
+ * button below the chart looks inside it (Henrik, 2026-12-28). The table below has the amounts, and its names open.
  * base: the lines are an index that starts at this value (100). The scale then needn't take in zero, the gridline at the
  * base is darker.
  * Every year is on the axis, and a year with no figure leaves a gap in the line (cbrief-065's review, finding A).
@@ -542,9 +543,11 @@ interface VegaProps {
 function Vega(p: VegaProps) {
   const [picked, setPicked] = useState<string[]>([])
   if (!PHONE) return <Drawn {...p} />
+  const inside = (p.picker ?? []).filter(l => l.onOpen && picked.includes(l.name))
   return (
     <>
       <div className="onscreen"><Drawn {...p} onView={undefined} onPicked={setPicked} phone /></div>
+      {inside.length > 0 && <div className="lookin noprint">{inside.map(l => <button key={l.name} type="button" onClick={l.onOpen}>Look inside {l.name}</button>)}</div>}
       <div className="forprint" aria-hidden="true"><Drawn {...p} onPick={undefined} picked={picked} /></div>
     </>
   )
@@ -609,7 +612,8 @@ function Drawn({ spec, onPick, swatches, picker, tableBelow = true, onView, onPi
       viewTo.current?.(view)
       if (lines.current) {
         const names = lines.current.map(l => l.name)
-        chosen.current = chosen.current.filter(n => names.includes(n))
+        const kept = chosen.current.filter(n => names.includes(n))
+        if (kept.length < chosen.current.length) { chosen.current = kept; pickedTo.current?.(kept) }
         if (chosen.current.length) signalPick(view)
       }
       view.addEventListener('click', (e, item) => {

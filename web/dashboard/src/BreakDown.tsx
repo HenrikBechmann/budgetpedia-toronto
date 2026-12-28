@@ -1,4 +1,4 @@
-// Break down: the lens that gives the parts of a selection. One panel, Compare and Trend all show the same buttons, in the
+// Further breakdown, by lens (Break down until 1.7.2): the lens that gives the parts of a selection. One panel, Compare and Trend all show the same buttons, in the
 // same order, and grey out the ones that have nothing to show, with the reason (cbrief-065; Henrik, 2026-12-27).
 
 import type { Lens } from './model'
@@ -30,7 +30,7 @@ export function BreakDown({ lens, onLens, kept, reasons, off, unsaid, except, gr
   offLenses.forEach(id => said.set(reasons[id]!, [...(said.get(reasons[id]!) ?? []), LENS_INFO[id].label]))
   return (
     <div className="rhead">
-      <Seg label="Break down" value={baseOf(lens)} onChange={v => v !== baseOf(lens) && onLens(kept(v))}
+      <Seg label="Further breakdown, by lens" name="breakdown" value={baseOf(lens)} onChange={v => v !== baseOf(lens) && onLens(kept(v))}
         options={LENSES.map(l => [l.id, l.label])} disabled={offLenses} reasons={reasons} off={off} except={except} />
       <Grouping lens={lens} onChange={onLens} off={off ?? groupingOff} />
       {years}

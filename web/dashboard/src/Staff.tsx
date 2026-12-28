@@ -11,11 +11,11 @@ import { Away } from './Away'
 import { Bars, SaveChart, SERIES } from './Chart'
 import type { Common } from './data'
 import type { Citation, Scale, Step } from './model'
-import { display, listWords, pct, retrieved } from './model'
+import { display, listWords, pct, retrieved, shortName } from './model'
 import type { StaffFigures, StaffList, StaffMeasure } from './staffing'
 import { dollars, estimateWords, leftWords, partWords, perPosition, positionsText, scaledPositions, STAFF_AVERAGES, staffDollars, staffFileLink, STAFF_NAMES, STAFF_TERMS, STAFF_TOTAL_TERMS, staffName, staffText, staffValues, tagsLine } from './staffing'
 import { CiteLine, download } from './Dialogs'
-import type { HeadProps } from './Head'
+import type { HeadProps, TrailProps } from './Head'
 import { Gap, Head } from './Head'
 import { MoveNotes } from './MoveNotes'
 import { cap } from './Panel'
@@ -72,7 +72,7 @@ interface Props {
   f: StaffFigures
   /** The breadcrumb and the year's menu. */
   head: HeadProps
-  selection: string
+  selection: string[]  // its levels' names
   trail: Step[]
   scale: Scale
   groupings: string
@@ -88,8 +88,8 @@ interface Props {
 }
 
 /** Staffing is chosen, and the selection has none (cbrief-061). head: in One panel. */
-export function StaffGap({ head, why }: { head?: HeadProps; why: string }) {
-  return <Gap head={head} title="Staffing" name="Staffing" why={why} instead="To see amounts instead, choose “Amounts” in Settings." />
+export function StaffGap({ why, ...top }: { head?: HeadProps; trail?: TrailProps; why: string }) {
+  return <Gap {...top} title="Staffing" name="Staffing" why={why} instead="To see amounts instead, choose “Amounts” in Settings." />
 }
 
 export function StaffPanel({ c, f, head, selection, trail, scale, groupings, list, moves, citeMoves, fileName, bars, onDrill, onCite }: Props) {
@@ -97,7 +97,7 @@ export function StaffPanel({ c, f, head, selection, trail, scale, groupings, lis
   const p = perPosition(c, f, scale)
   const pay = p.ppp ?? 0, support = p.spp ?? 0, most = Math.max(pay, support, p.total ?? 0)
   const crumbs = trail.map(s => display(s.col, s.value))
-  const citation = staffCitation(c, f, [selection, ...crumbs].join(' › '), scale, groupings, citeMoves)
+  const citation = staffCitation(c, f, [...selection, ...crumbs].join(' › '), scale, groupings, citeMoves)
   const count = (n: number) => positionsText(scaledPositions(c, f.year, n, scale), scale)
   const { level } = list
   const rowNotes = level ? [list.sharedWords, ...dashWords(list, f.notes), ...list.rows.flatMap(r => (r.f?.n != null ? r.f.notes : []))] : []
@@ -134,7 +134,8 @@ export function StaffPanel({ c, f, head, selection, trail, scale, groupings, lis
     ...extra.flatMap(x => barOf(`line: ${x.name}`, x.name, x.f)),
   ] : []
   const undrawn = drawn ? list.rows.filter(r => r.f?.n == null).map(r => r.name) : []
-  const barsTitle = drawn ? `${[selection, ...crumbs].join(' › ')}: ${staffName(bars, scale).toLowerCase()}, by ${list.levelName}` : ''
+  const { short, within } = shortName([...selection, ...crumbs])
+  const barsTitle = drawn ? `${short}: ${staffName(bars, scale).toLowerCase()}, by ${list.levelName}` : ''
   const listCsv = () => {
     const q = (v: string) => (/[",\n]/.test(v) ? `"${v.replace(/"/g, '""')}"` : v)
     const row = (name: string, x: StaffFigures | null) => {
@@ -143,7 +144,7 @@ export function StaffPanel({ c, f, head, selection, trail, scale, groupings, lis
       return [q(name), Number(scaledPositions(c, f.year, x.n, scale).toFixed(4)), share(x)?.toFixed(6) ?? '', (v.ppp ?? 0).toFixed(2), (v.spp ?? 0).toFixed(2), (v.total ?? 0).toFixed(2), x.estimated.length ? 'yes' : ''].join(',')
     }
     return [
-      q(`# ${[selection, ...crumbs].join(' › ')}: staffing. ${f.year} approved budget, ${staffDollars(c, f.year, scale)}. From ${c.staffing.file} (${c.staffing.produced_on}), from the City's counts of positions and its detailed budget.${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`),
+      q(`# ${[...selection, ...crumbs].join(' › ')}: staffing. ${f.year} approved budget, ${staffDollars(c, f.year, scale)}. From ${c.staffing.file} (${c.staffing.produced_on}), from the City's counts of positions and its detailed budget.${groupings ? ` ${groupings}.` : ''} ${VERSION_WORDS}. ${location.href}`),
       [cap(list.levelName), staffName('positions', scale), 'Share of positions', STAFF_NAMES.pay, STAFF_NAMES.support, STAFF_NAMES.total, 'Estimated count'].map(q).join(','),
       ...list.rows.map(r => row(r.name, r.f)), ...extra.map(x => row(x.name, x.f)), row('Total', f),
       ...[partWords(f), f.tags !== null ? `${tagsLine(c, f.year, f.tags, scale).replace(/^p/, 'P')}.` : '', ...notes, scale.per100k ? STAFF_AVERAGES : '', STAFF_TERMS, STAFF_TOTAL_TERMS, ...moves].filter(Boolean).map(n => q(`# ${n}`)),
@@ -177,6 +178,7 @@ export function StaffPanel({ c, f, head, selection, trail, scale, groupings, lis
             <Bars
               title={barsTitle}
               subtitle={[
+                ...within,
                 `${f.year} approved budget${bars === 'positions' ? '' : `, ${staffDollars(c, f.year, scale)}`}.${drawnBars.some(b => b.text.endsWith('*')) ? ' * Count partly estimated.' : ''}`,
                 `Source: Budgetpedia Toronto, ${c.staffing.file}.`,
               ]}

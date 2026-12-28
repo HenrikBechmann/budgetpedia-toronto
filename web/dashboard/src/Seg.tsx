@@ -2,6 +2,8 @@
 
 interface SegProps<T extends string> {
   label: string
+  /** For its own style: the class seg-{name}. */
+  name?: string
   value: T
   options: [T, React.ReactNode][]
   onChange: (v: T) => void
@@ -13,9 +15,9 @@ interface SegProps<T extends string> {
   except?: T
 }
 
-export function Seg<T extends string>({ label, value, options, onChange, disabled = [], reasons = {}, off, except }: SegProps<T>) {
+export function Seg<T extends string>({ label, name, value, options, onChange, disabled = [], reasons = {}, off, except }: SegProps<T>) {
   return (
-    <div className="ctl seg" role="radiogroup" aria-label={label}>
+    <div className={'ctl seg' + (name ? ` seg-${name}` : '')} role="radiogroup" aria-label={label}>
       <span>{label}</span>
       <div>
         {options.map(([v, text]) => {

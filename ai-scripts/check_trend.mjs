@@ -145,6 +145,7 @@ function amounts(d, m) {
 
 const bad = { 1: [], 2: [], 3: [], 6: [], 7: [], 8: [], 9: [] }, says = new Map(), levels = new Map(), totals = new Map(), none = new Map(), offs = new Map(), merged = new Map(), gaps = new Map()
 let trends = 0, picks = 0, same = 0, opened = 0, inside = 0, sameInside = 0
+const renamedLines = new Set(), oursGone = new Set()
 const opens = new Map(), odd = new Map(), levelsIn = new Map(), totalsIn = new Map(), mergedIn = new Map(), gapsIn = new Map(), noneIn = new Map()
 
 /** Check 2: a trend against One panel, for the same year. Returns 1 where both split at the same level, with the same amounts. */
@@ -218,6 +219,7 @@ function open(t, d, yi, lens, p, m, by, drill, name) {
     if (can.length !== lines.length) bad[9].push(`${name}: ${can.length} names open at ${t.level}, and ${lines.length} should`)
     for (const s of can) {
       const shown = model.display(s.open.col, s.open.value)
+      if (/ \([A-Z]+\d+\)$/.test(s.name)) bad[9].push(`${name}: ${s.name} has a code in its name`)
       if (s.open.col !== t.level || ![s.name, ...(s.aliases ?? [])].includes(shown)) bad[9].push(`${name}: ${s.name} opens ${s.open.col} ${shown}`)
     }
   }
@@ -237,8 +239,8 @@ function open(t, d, yi, lens, p, m, by, drill, name) {
     for (const at of ways) {
       const was = model.effectiveMeasure(lens, p, m), now = model.effectiveMeasure(lens, at, m)
       const { sel, followed, named, steps, codes } = model.trendSelection(c, ds, d.year, lens, at, now, next)
-      // Inside, the line's own name (two lines with one name have their codes after it), and the notes on its code
-      const title = [...named, ...steps].pop(), plain = s.name.replace(/ \([PSA][^ ()]*\)$/, '')
+      // Inside, the line's own name (two lines with one name have the program's name after it, and are also found by their codes), and the notes on its code
+      const title = [...named, ...steps].pop(), plain = s.aliases?.map(a => a.match(/^(.*) \([A-Z]+\d+\)$/)?.[1]).find(a => a && s.name.startsWith(`${a} (`)) ?? s.name
       if (model.display(t.level, title) !== s.name && title !== plain) bad[9].push(`${name} > ${s.name}: called ${title} inside`)
       if (cc) for (const k of new Set(sel[yi].idx.map(r => label(d, cc, r)))) if (!codes.has(k)) bad[9].push(`${name} > ${s.name}: no notes asked for on ${k}`)
       // Selecting Revenues on the left changes the measure from net, where revenues are negative, to revenues
@@ -293,9 +295,25 @@ if (!ONLY) ds.forEach((d, yi) => {
         // 1
         if (old && (by === lens || (model.isTypeLens(by) && !model.isTypeLens(lens)))) {
           const o = by === lens ? old.codeTrend(c, ds, d.year, lens, p, m) : old.inputsTrend(c, ds, d.year, lens, p, m)
-          const plain = x => x.parts.map(q => { const { open, ...rest } = q; return rest })
+          // The names under a line, and the way that lines with the same name are told apart, were changed in cbrief-071: they
+          // are compared below. Everything else is the same
+          const code = /^(.*) \([A-Z]+\d+\)$/, bare = n => n.match(code)?.[1] ?? n
+          const plain = x => x.parts.map(({ open, aliases, published, name, ...rest }) => rest)
           const say = x => JSON.stringify([x.level, x.charted, x.total, plain(x), x.named, x.followed, x.holders, x.codes, x.programs])
           if (say(o) !== say(t)) bad[1].push(name)
+          o.parts.forEach((q, i) => {
+            const n = t.parts[i]
+            if (!n || (n.name !== q.name && !(code.test(q.name) && n.name.startsWith(`${bare(q.name)} (`)))) { bad[1].push(`${name}: ${q.name} is now ${n?.name}`); return }
+            if (n.name !== q.name) renamedLines.add(`${q.name} is now ${n.name}`)
+            const found = new Set([n.name, ...(n.aliases ?? [])]), lost = [q.name, ...(q.aliases ?? [])].filter(x => !found.has(x))
+            if (lost.length) bad[1].push(`${name}: ${n.name} isn't found by ${lost.join(', ')}`)
+            // A published name is still there, for the same years or more, unless it was ours (check 16 has the City's)
+            for (const x of q.published ?? []) {
+              const y = (n.published ?? []).find(z => z.name === x.name), ours = /^\(added\)|^Not assigned| \(.*\)( \/|$)/.test(x.name)
+              if (!ours && !(y && x.years.every(v => y.years.includes(v)))) bad[1].push(`${name}: ${n.name} lost the published name ${x.name}, ${x.years}`)
+              if (ours) oursGone.add(x.name)
+            }
+          })
           const was = o.parts.filter(q => q.open).length, now = t.parts.filter(q => q.open).length
           if (JSON.stringify(o.parts.map(q => q.open)) !== JSON.stringify(t.parts.map(q => q.open))) {
             if (by === lens) bad[1].push(`${name}: the names that open differ, with its own lens (${was} before, ${now} now)`)
@@ -340,7 +358,7 @@ if (!ONLY) ds.forEach((d, yi) => {
   }
 })
 if (!ONLY) console.log(`${picks} selections, ${trends} trends`)
-if (old && !ONLY) report(1, 'the same as the old code gives, by the own lens and by inputs', bad[1], ['Names that open:', ...counted(opens)])
+if (old && !ONLY) report(1, 'the same as the old code gives, by the own lens and by inputs', bad[1], ['Names that open:', ...counted(opens), 'Lines told apart by a name, not a code:', ...[...renamedLines].sort().map(x => `  ${x}`), `${oursGone.size} names of ours no longer under “Published as”`])
 if (!ONLY) report(2, 'Trend and One panel agree', bad[2], [`${same} split at the same level, with the same amounts`, 'Two names with one code, one line in Trend:', ...counted(merged), 'Totals that differ:', ...counted(totals), 'Levels that differ:', ...counted(levels)])
 if (!ONLY) report(3, 'the lines add up to the total, and no lines means a reason', bad[3], ['Money in the total only:', ...counted(gaps), 'No lines:', ...counted(none)])
 
@@ -474,7 +492,7 @@ if (ONLY ? runs(12) : !MATCH) {
       only.map(ys => {
         const [a, b] = [[y, place[1]], [ys[0], byYear.get(ys[0])[1]]].sort((p, q) => p[0] - q[0]), from = Math.min(...[...areaNames.get(areaCode(...b.slice().reverse()))].filter(([, n]) => n === b[1]).map(([x]) => x))
         areaRenamed.add(k)
-        return ` This trend leaves out ${model.yearsWords(ys)}, because its area, ${a[1]}, was renamed ${b[1]} in the ${from} budget.`
+        return ` This trend leaves out ${model.yearsWords(ys)}, because the area ${a[1]} was renamed ${b[1]} in the ${from} budget.`
       }).join('')
     const called = list => say(group(list.filter(x => nameIn(x) !== last), nameIn)), here = called(has.filter(sameUnit)), always = called(has)
     const d = ds[years.indexOf(y)], name = `${k} ${last}, ${y}`, program = own.find(n => d.labels.program.includes(n)) ?? own[0]

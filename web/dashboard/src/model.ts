@@ -915,6 +915,9 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
 
 interface Cond { col: Col; values: Set<string>; above?: boolean; placed?: boolean }
 
+/** A trend's line before it is named: its amounts, the names it was published under each year, and the outliner's labels for it. */
+interface Line { values: (number | null)[]; names: Set<string>[]; labels: Set<string> }
+
 /** Whether a lens places programs year by year, so that one can be in another group in another year: By org units, as published. */
 const placesByYear = (lens: Lens) => !!LENS_INFO[lens]?.restated
 
@@ -1009,7 +1012,7 @@ function leftOut({ name, places }: Moved): { years: string; why: string; elsewhe
     (ps.length ? [`${verb} under ${listWords(ps.map(p => p.place + (went.length > 1 ? ` (${yearsWords(p.years)})` : '')))}`] : [])
   return [
     ...(went.length ? [{ years: years(went), why: `${name} ${[...under('was', went.filter(p => !p.now)), ...under('is', went.filter(p => p.now))].join(' and ')}`, elsewhere: true }] : []),
-    ...places.flatMap(p => (p.renamed ? [{ years: years([p]), why: `its area, ${p.renamed.from}, was renamed ${p.renamed.to} in the ${p.renamed.year} budget`, elsewhere: false }] : [])),
+    ...places.flatMap(p => (p.renamed ? [{ years: years([p]), why: `the area ${p.renamed.from} was renamed ${p.renamed.to} in the ${p.renamed.year} budget`, elsewhere: false }] : [])),
   ]
 }
 
@@ -1035,7 +1038,7 @@ export function fileSlug(name: string, steps: string[] = []): string {
 
 /** Why a unit has no staffing measure in a year when it was in another area. */
 export const movedReason = (moved: Moved) =>
-  leftOut(moved).map(s => (s.elsewhere ? `In ${s.years}, ${s.why}.` : `This trend leaves out ${s.years}, because ${s.why}.`)).join(' ')
+  leftOut(moved).map(s => (s.elsewhere ? `In ${s.years}, ${s.why}.` : `${s.why[0].toUpperCase()}${s.why.slice(1)}.`)).join(' ')
 
 /** The programs that hold a selection's rows, in the order they first do, where there are two or more; else none. */
 function holdersOf(c: Common, ds: YearData[], sel: Selected[]): Holder[] {
@@ -1178,20 +1181,26 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
   // A looked-up level has no codes of its own: its rows' key codes are checked, so the $0 placeholders that a
   // grouping doesn't place ("Not placed", cbrief-043) don't show as a line either
   const key = lookups ? LENS_INFO[by].key : null
-  // The lines: grouped by code where the level has one, else by name, with the names each year's budget uses
+  // The lines: grouped by code where the level has one, else by name, with the names each year's budget uses. labels: the
+  // outliner's, earliest first, which add the program's name to a service name that several programs share
   const gather = (col: Col, cc: Col | null, looked: boolean) => {
     const nameCol = publishedCol(col)
-    const sums = new Map<string, { values: (number | null)[]; names: Set<string>[] }>()
+    const sums = new Map<string, Line>()
     ds.forEach((d, i) => sel[i].idx.forEach((r, j) => {
       const k = label(d, cc ?? col, r)
       if (cc && noLine(c, cc, k)) return
       if (looked && key && hiddenCode(c, key, label(d, key, r))) return
       let g = sums.get(k)
-      if (!g) { g = { values: ds.map(() => null), names: ds.map(() => new Set<string>()) }; sums.set(k, g) }
+      if (!g) { g = { values: ds.map(() => null), names: ds.map(() => new Set<string>()), labels: new Set() }; sums.set(k, g) }
       g.values[i] = (g.values[i] ?? 0) + sel[i].val[j]
     }))
     // A line's names come from all its rows, as its own trend's do (trendSelection)
-    if (cc) ds.forEach((d, i) => whole[i].idx.forEach(r => sums.get(label(d, cc, r))?.names[i].add(display(col, label(d, nameCol, r)))))
+    if (cc) ds.forEach((d, i) => whole[i].idx.forEach(r => {
+      const g = sums.get(label(d, cc, r)), l = display(col, label(d, col, r))
+      if (!g) return
+      g.names[i].add(display(col, label(d, nameCol, r)))
+      g.labels.delete(l); g.labels.add(l)   // the latest year's comes last
+    }))
     return sums
   }
   // Whether the selection has one service in the year shown, with two or more named activities. The outliner shows the
@@ -1203,7 +1212,7 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
     const all = select(d, lens, path, 'all', drill)
     return distinct(d, all, 'service_code') === 1 && namedActivities(d, all)
   }
-  let level: Col | null = null, groups = new Map<string, { values: (number | null)[]; names: Set<string>[] }>()
+  let level: Col | null = null, groups = new Map<string, Line>()
   for (let at = startOf(by, lens, path, drill); at < depth; at++) {
     const col = levels[at]
     if (col === 'activity' && !ds.some((d, i) => namedActivities(d, sel[i]))) continue
@@ -1226,16 +1235,21 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
   const cc = codeCol(level)
   const last = (v: (number | null)[]) => [...v].reverse().find(x => x !== null) ?? 0
   const base = [...groups].map(([k, g]) => ({ k, g, name: cc ? codeName(c, cc, k) ?? k : k }))
-  const seen = new Map<string, number>()
-  base.forEach(b => seen.set(b.name, (seen.get(b.name) ?? 0) + 1))
+  // Lines with the same name: each takes the outliner's label, which has the program's name, or else its code
+  const many = (names: string[]) => new Set(names.filter((n, i) => names.indexOf(n) !== i))
+  const twice = many(base.map(b => b.name)), latest = (g: Line) => [...g.labels].pop() ?? ''
+  const alike = many(base.map(b => latest(b.g)))
+  const lineName = (k: string, g: Line, name: string) =>
+    (!twice.has(name) ? name : latest(g) && latest(g) !== name && !alike.has(latest(g)) ? latest(g) : `${name} (${k})`)
   const at = ds.findIndex(d => d.year === year)
   const charted = !!level && (!!cc || levels.indexOf(level) < lookups)
   // A line under another lens, or inside a step, has no row in the outliner: it opens as a step
   const open: Map<string, Open> = own && !drill.length ? openPaths(ds[at], lens, path, sel[at], level, measure)
     : charted ? openSteps(ds[at], lens, path, drill, level, m) : new Map()
   const parts: Series[] = base.map(({ k, g, name }) => {
-    const shown = (seen.get(name) ?? 0) > 1 ? `${name} (${k})` : name
-    const aliases = [...new Set(g.names.flatMap(ns => [...ns]))].filter(n => n !== shown)
+    const shown = lineName(k, g, name)
+    // Links from before 1.8.2 can name a line by its code
+    const aliases = [...new Set([...g.names.flatMap(ns => [...ns]), ...g.labels, ...(twice.has(name) ? [`${name} (${k})`] : [])])].filter(n => n !== shown)
     return { name: shown, values: g.values, aliases, published: namesByYear(ds, g.names, name), open: open.get(k) }
   }).sort((a, b) => Math.abs(last(b.values)) - Math.abs(last(a.values)))
   if (cc) groups.forEach((_g, k) => codes.add(k))

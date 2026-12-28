@@ -15,7 +15,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - 1.8.1: [cbrief-070](cbrief-070-org-units-follow-renamed-units.md), a unit's trend By org units keeps the years when its name was spelled differently, and a phone returns to the start of the new trend.
 
 **Open findings from the two reviews,** none urgent:
-- *Needs Henrik's approval:* "by City's category" reads badly in titles; "City category" is suggested (`mappings/lens-levels.csv`, line 15).
+- Approved, not live yet: "City's category" is now "City category" in `mappings/lens-levels.csv` (Henrik, 2026-12-28). It shows after `export_dashboard.py` and the next deploy.
 - A title can give a unit a name that it didn't have in that area, By program too. Repeating the line's "Published as" words under the title would settle it. Staffing titles keep the name of the year selected, so the two can differ.
 - A unit that moved to another area shows dashes for its years there, such as Parks in 2026, opened from Community and Social Services. A sentence pointing to the 2026 structure would help.
 - Names of saved files are cut at 60 characters, so two tables can share a name (`fileBase` in `App.tsx`).

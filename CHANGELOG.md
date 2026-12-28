@@ -24,6 +24,7 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 - When a unit or service was published under another name, its trend now says so, with the years: "Published as Yonge-Dundas Square (2019 to 2024)."
 - Both sentences are also in the citation, the saved chart and the downloaded table.
 - Switching between *As published* and *In the 2026 structure* now keeps the program, agency or service you selected, even where its name or area differs. Before, it could take you back to the whole City.
+- In Trend, lines with the same service name now show the program, not our code: *Corporate Accounts (Non-Program Expenditures)*, not *Corporate Accounts (S012)*. Older links still work.
 - The names of downloaded trend files are longer, so that two selections don't share one. Files from the 2026 structure have `-2026-structure` in their name.
 - *By inputs*, the level *City's category* is now *City category*. The heading in the table of rows is unchanged. No figure changed.
 

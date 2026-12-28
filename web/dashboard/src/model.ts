@@ -1191,7 +1191,7 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
       if (cc && noLine(c, cc, k)) return
       if (looked && key && hiddenCode(c, key, label(d, key, r))) return
       let g = sums.get(k)
-      if (!g) { g = { values: ds.map(() => null), names: ds.map(() => new Set<string>()), labels: new Set() }; sums.set(k, g) }
+      if (!g) { g = { values: ds.map(() => null), names: ds.map(() => new Set<string>()), labels: new Set(cc ? [] : [display(col, k)]) }; sums.set(k, g) }
       g.values[i] = (g.values[i] ?? 0) + sel[i].val[j]
     }))
     // A line's names come from all its rows, as its own trend's do (trendSelection)

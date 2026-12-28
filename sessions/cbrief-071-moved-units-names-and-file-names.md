@@ -303,3 +303,41 @@ The list of sentences above has the new words. Before them, it was the same as t
 - **Finding 3, fixed in part.** The sentence now says "because the area Internal Corporate Services was renamed …", which also reads well where the title is that area. Staffing no longer gives the years twice. The agency rows of three units still have no "Published as" for older years, as before these fixes.
 - **Finding 4, fixed.**
 - **`check_trend.mjs`:** check 9 fails when a line has a code in its name. Check 1 now compares names apart from everything else: each old name must still find its line, and each of the City's published names must still be there, for the same years or more.
+
+## Third review
+
+2026-12-28, by the same separate Claude session (Opus), of 22ad16d against 2db3d70. **By reading only so far:** the full checks were using the machine, so I ran none of the code. What I still want to run is at the end.
+
+**Verdict: from reading, nothing has to stop the deploy.** I found nothing wrong in the code, and no link that should stop working. The changed checks do leave gaps, so a pass doesn't prove the new line names. My short run below would.
+
+**Findings, the most serious first**
+
+1. **The checks would not notice a wrong name on these lines. Low to medium for the checks. I see no such fault in the code.**
+   - **A code could come back.** "Check 9 fails when a line has a code in its name" is true only for another lens's breakdown, or inside a step. The test sits inside that condition, and looks only at lines that open. By functions with its own lines, the case in my second review, isn't tested. Check 1 accepts it too, because a name that is the same as in 1.8.1 passes.
+   - **The wrong program could be shown.** If "Corporate Accounts (S012)" were called "Corporate Accounts (Non-Program Revenues)", check 1 would pass, because it asks only that the name starts with "Corporate Accounts (". Check 9 would pass too, because the right label is still among the line's other names.
+   - **A name could be added under a line.** Check 1 now looks only for published names that were lost. Check 16 reads the names of a selection, not those of the lines.
+   - To close all three: for every line in every lens, compare its name with the service and program of its own rows, and look up its "Published as" names as check 16 does.
+2. **One line's name is only right from 2020. Low.** "Facilities Management (Corporate Real Estate Management)" has $73 million for 2019. In 2019 that service was in Facilities, Real Estate, Environment & Energy (`mappings/codes.services.csv`, S028). The name comes from the latest year. It's still much better than a code.
+3. **`CHANGELOG.md` doesn't mention the new line names. Low.** They change what a reader sees in the table, the chart and the downloaded file, against the live 1.8.1.
+4. **Check 12 doesn't cover the new staffing words. Low.** It builds the sentence under the title, not the reason given in staffing. From the code, that reason now reads "No staffing measure, 2019 to 2022: The area Internal Corporate Services was renamed Corporate Services in the 2023 budget." That's true, and the years are no longer repeated. By itself it doesn't say that the trend leaves those years out, but the sentence under the title does.
+
+**The questions asked**
+
+- **The code.** Lines with one name take the latest label from the outliner, and fall back to the code if there is none, or if two lines would still be alike. By the tables in `mappings/`, only three service names are shared by services placed under one heading: Corporate Accounts (four), FIFA World Cup (seven) and Facilities Management (two). All are shared in 2026 too, so all should get a program's name. "Published as" is worked out as before.
+- **Links.** Only the `lines=` part of a link holds line names. The old name with the code is kept as another name for the line, so it should still be found. A line's present name is tried first, so the added names can't take a link away from another line.
+- **Check 1.** It still compares amounts, totals, levels and the order of the lines exactly. It excuses the loss of names that end in brackets, as ours. No name in the City's code tables ends that way, so nothing of the City's is excused.
+- **The report's claims** are right, except that check 9 covers less than it says (finding 1). I haven't seen the log of the failure in check 9.
+
+**Still to run, each short:** every line in all lenses, for its name against its own rows; that no two lines in a trend share a name; that every line name in 1.8.1 and in 2db3d70 still finds the same line; that amounts are the same as in 2db3d70; the same with a filter on; and the staffing reason for the six units.
+
+**Not checked:** the page in a browser or on a phone, including how the longer names fit in the chart, and the type check and lint.
+
+## After the third review
+
+2026-12-28, by the planner session (Opus).
+
+- **Finding 1, fixed.** Check 17 compares each line's name with the service whose rows give its amounts, and with the program that had it last, both read from `mappings/`. A code, or another program's name, fails. So do two lines with the same name, and a "Published as" name under a line that isn't in `working/`. It noticed a fault of each kind put into a copy of the code.
+- **Finding 2, not changed.** A line has one name for all the years, the latest, as elsewhere in Trend.
+- **Finding 3, fixed.** `CHANGELOG.md` now has the new line names.
+- **Finding 4, fixed.** Check 12 also builds the reason in staffing for a renamed area, and compares it.
+- **From the full checks on 22ad16d:** check 1 failed for one selection, the whole City by inputs, where the lines "revenue" and "expense" had lost their other names, "Revenues" and "Expenses". The page doesn't use those lines (it draws that trend another way), but the names are back. Check 1 no longer expects them under "Published as", because they are our words. Everything else passed, the staffing and all-money checks included.

@@ -49,7 +49,8 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-069](cbrief-069-open-names-under-any-lens-in-trend.md) | Names open under any lens in Trend (version 1.8.0) | running (2026-12-28) |
+| [cbrief-070](cbrief-070-org-units-follow-renamed-units.md) | By org units, a unit's trend keeps the years before and after its name changed | waiting on Henrik's OK (2026-12-28); an older fault in the live dashboard, found by cbrief-069 |
+| [cbrief-069](cbrief-069-open-names-under-any-lens-in-trend.md) | Names open under any lens in Trend (version 1.8.0) | done 2026-12-28 (checks pass); review next, then the deploy (Henrik approved both beforehand, 2026-12-28, unless a problem is found) |
 | [cbrief-068](cbrief-068-trend-leftovers.md) | Three small fixes to Break down in Trend (version 1.7.1) | done and reviewed 2026-12-27 (passes; its one real finding is fixed); the wording is approved (Henrik, 2026-12-27); deployed 2026-12-27 from 4104c69 |
 | [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) | Trend gets the four standard lenses under Break down, and always draws a chart (version 1.7.0) | done and reviewed 2026-12-27 (commit a7087f5, then the review's fixes; passes); the design, the wording and the grey band are approved (Henrik, 2026-12-27); deployed 2026-12-27 from 29fe3e8. Findings 3, 4 and 6 are fixed in cbrief-068 |
 | [cbrief-066](cbrief-066-net-budgets-table.md) | The budget books' net budgets by program, 2019 to 2026, saved as one table | done and reviewed 2026-12-27; all 866 rows match the PDFs. Two totals in the 2019 book don't add up, and are kept as printed with a note |

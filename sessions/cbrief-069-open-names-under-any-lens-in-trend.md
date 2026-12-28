@@ -1,6 +1,6 @@
 ---
 title: Names open under any lens in Trend
-status: running
+status: done (review next)
 written: 2026-12-28
 written_at: ecb08ec
 depends_on: none
@@ -46,3 +46,34 @@ Wait for the Workboxes planner's message before any build, browser or full-CPU s
 **Out of scope:** any figure; One panel and Compare, except the titles already changed in 1.7.3; matching commitment items across years.
 
 **Done when:** the checks pass, a fresh session has reviewed it, and it's deployed, or a problem has stopped it.
+
+## Report
+
+Run by the planner session on 2026-12-28 (Opus). Code: a2a1c78. Check: f40d63d and the commit of this Report. No figure or data file changed.
+
+**What was built.** The design's nine points, as written. In the code, a line now carries what a click on it does: a path selects on the left, and a step goes inside (`Open` in `model.ts`). Point 3's rule, that a label must lead to its line's code and no other, is in `openSteps`.
+
+**Beyond the brief**
+
+- Suggestions of another lens now count names that open, so some appear in Trend that didn't before (307 of the sentences checked, all in Trend, under the Budgetpedia groupings). Each leads to a lens that shows the services.
+- One panel's staffing links could lose a step made under By inputs' "all" measure when checked. They keep it now.
+- Left as it was: in One panel, a step made in a lens's groups doesn't count towards the credit line for the groupings once the breakdown lens changes. In Trend it does.
+- About now says: "You can click most names in the chart or the table to look inside them, with any lens."
+
+**Checks**
+
+- `check_trend.mjs`, all five parts, with `--old` (the source at d7f59a2): every check passes. 987 selections and 9,510 trends. A part takes about two minutes, and all five about nine.
+- **Without steps** (check 1): the same lines, amounts, names and totals. The only difference is in which names open: 1,635 trends by inputs had none, and now have some.
+- **Opened totals** (check 9): 4,681 lines opened. Every step has its line's total in all eight years, one and two steps in. Two kinds of name that select on the left, as before this brief, differ from their line. 353 opened years are of a service that is followed to every program that has it, which is as designed. Nine are the fault below.
+- **Trend against One panel** with the same steps: 2,418 splits at the same level with the same amounts, and no total that differs. The levels that differ are listed by the check. They come from Trend skipping a level that has one line in all the years, where One panel looks at one year.
+- **Against `output/`** (check 10): Toronto Police Service's outsourcing is $51,583,024.26 in 2019 and $97,684,375.26 in 2026, in both, and by sub-category too.
+- `check_all_money.mjs`, `check_staffing.mjs`, `check_support.mjs` and the type check pass. Lint gives the same 31 warnings as before.
+- **In a browser** (headless Chromium, 1280 wide and as a phone): clicks in the chart and the table, the breadcrumb, reload, Back and Forward, the phone's "Look inside" button, the saved chart (PNG and SVG), the download, the citation and print. Also a missing step and an unknown level, changing the view, lens, measure, dollars, selection and Programs setting with a step on, and four old `drill=` links beside the live build. No console errors in Trend. The bar charts give the same Vega warnings as the live build. A window between phone width and 950 pixels scrolls sideways, as the live one does.
+
+**Corrected in the check itself.** Its first run failed 14 times. Ten were its own faults: it compared Revenues with the wrong sign after a click changes the measure from net (8), and it expected the Police's outsourcing by category, where Trend goes on to the sub-category (2). The other four are the fault below. It also took over half an hour a part, so it now opens fewer lines.
+
+**An older fault, found on the way, and not fixed.** By org units, a unit's trend loses the years when its name was spelled differently, such as "&" for "and". 41 names. The live version has it, and the old and new code give the same list. The check counts it apart, so that it doesn't hide. The fix is in [cbrief-070](cbrief-070-org-units-follow-renamed-units.md), waiting for Henrik.
+
+**Not checked:** Safari and Firefox, and a real phone.
+
+**For the skill:** nothing. This is about the dashboard only.

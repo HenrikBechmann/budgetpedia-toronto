@@ -30,9 +30,26 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 3. **Bring decisions to Henrik with a recommendation.** Don't make them silently.
 4. **Feed the skill.** Each Report says what the skill should learn. Write it as a general rule, not a fix for one year.
 5. **Reviews start fresh.** The reviewer uses only the original files, the approved mappings, the output and the brief. They recompute the totals and look for dropped rows, double counting and unexplained jumps.
-6. **Watch usage.** Workboxes shares the weekly allowance and has priority. For larger sessions, ask Henrik for a `/usage` reading at the start and end, and note both in the Report. Let scripts process the rows and print summaries.
+6. **Watch usage.** Workboxes shares the weekly allowance and has priority. For larger sessions, ask Henrik for a `/usage` reading at the start and end, and note both in the Report. Let scripts process the rows and print summaries. If this project's use of Opus threatens what Workboxes needs, defer the work here (Henrik, 2026-12-28).
 7. **Commit and push finished work when it makes sense.** Henrik has given a standing OK (2026-12-18). See "dev update" above for what to leave out, and tell Henrik what went out.
 8. **Know when to stop** (Henrik, 2026-12-20). Settle or disclose anything that could move a main line of the statement, or the surplus, by 1% or more. Note smaller items. A review that finds nothing above that ends the work. Always fix wrong labels, quotes and row counts, whatever their size.
+
+## Disposing of findings
+
+For an audit, or any review with more than a few findings. The audit's register is [findings.md](findings.md).
+
+1. **Log.** The auditor gives each finding a number (A-01, B-01) and a rank. A number is never reused, and a row is never deleted.
+2. **Confirm.** The planner, not the auditor, repeats the evidence. Findings with the same cause are linked, so that the cause is fixed once.
+3. **Propose** one outcome, with the reason:
+   - **Fix:** change it. This is the default for a wrong amount, label, quote, source or count, whatever its size.
+   - **Disclose:** the figure or judgement stays, and the pages say so.
+   - **Accept:** leave it, and say why it doesn't matter.
+   - **Defer:** later, with the date or event that brings it back. The planner puts that in `agenda.md`.
+   - **Not a problem:** the finding was mistaken. Keep the evidence.
+4. **Decide.** Henrik decides one by one on every High finding, and on anything that changes a mapping, a published figure or the public wording. The rest come as one list to approve together, and Henrik can pull out any of them.
+5. **Do.** Group the fixes by what they touch, and work in the order that the data flows: mappings, output, spreadsheets, pages, dashboard. Then each is rebuilt and published once.
+6. **Check.** A session that didn't make the fix checks it, and looks for the same fault in the other years and files. If a check could have caught it, add the check. If there's a general rule, add it to the skill.
+7. **Close.** The audit is closed when every finding has an outcome, every fix and disclosure is checked, and every deferred item is in `agenda.md`.
 
 ## Working alongside other sessions
 
@@ -49,7 +66,7 @@ Status is one of `queued`, `waiting` (say on what), `running` or `done`.
 
 | Brief | Title | Status |
 |---|---|---|
-| [pbrief-021](pbrief-021-audit-of-the-work-so-far.md) | An audit of the work so far, with findings only | waiting for Henrik to read it (written 2026-12-28) |
+| [pbrief-021](pbrief-021-audit-of-the-work-so-far.md) | An audit of the work so far, with findings only | approved (Henrik, 2026-12-28); part A is next, when Workboxes has room |
 | [cbrief-071](cbrief-071-moved-units-names-and-file-names.md) | A trend says when its unit moved and which names it was published under, and long file names stay different (version 1.8.2) | done and reviewed three times 2026-12-28 (the last review found nothing that stops the deploy; every check passed on the final code); deployed 2026-12-28 from 480fa31 as 1.8.2 (Henrik approved it beforehand, 2026-12-28) |
 | [cbrief-070](cbrief-070-org-units-follow-renamed-units.md) | By org units, a unit's trend keeps the years before and after its name changed (version 1.8.1) | done and reviewed 2026-12-28 (passes; four low findings, none stops the deploy); deployed 2026-12-28 from 4b88deb as 1.8.1 (Henrik approved it beforehand, 2026-12-28) |
 | [cbrief-069](cbrief-069-open-names-under-any-lens-in-trend.md) | Names open under any lens in Trend (version 1.8.0) | done and reviewed 2026-12-28 (passes; five findings, none stops the deploy); deployed 2026-12-28 as 1.8.0 (Henrik approved it beforehand, 2026-12-28) |

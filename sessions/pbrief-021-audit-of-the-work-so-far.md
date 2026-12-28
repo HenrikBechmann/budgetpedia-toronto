@@ -1,6 +1,6 @@
 ---
 title: An audit of the work so far, with findings only
-status: waiting (Henrik to read it)
+status: queued
 written: 2026-12-28
 written_at: 87c651f
 depends_on: none
@@ -20,7 +20,8 @@ depends_on: none
 - **Opus only,** for every part and any subagent (Henrik, 2026-12-28). Fable is kept for Workboxes. A session that finds itself on Fable stops before doing any work and tells Henrik.
 - **Findings only.** No script, mapping, output, page or skill changes. Fixes come later, in coding briefs, once Henrik has decided which. No new dashboard features meanwhile.
 - **Tell Henrik right away,** through the planner, if a published figure is wrong by enough to move a main line of a statement, or the surplus, by 1% or more. Everything else waits for the list.
-- **Every finding goes in this file's Report,** with where it is, the evidence, its size in dollars or rows, and a suggested fix. Also say what was checked and found right, and what couldn't be checked.
+- **Every finding goes in this file's Report,** with a number (A-01, B-01), where it is, the evidence, its size in dollars or rows, and a suggested fix. Also say what was checked and found right, and what couldn't be checked. Add one row for each to [findings.md](findings.md). What happens to them next is in [README.md](README.md#disposing-of-findings).
+- **It can wait.** If the audit's use of Opus threatens what Workboxes needs, it's deferred (Henrik, 2026-12-28). Each part writes its results to this file as it goes, so that it can stop and be picked up later.
 - **Ranks:**
   - *High:* moves a main line of a statement, or the surplus, by 1% or more, or would mislead a reader about what a figure is.
   - *Medium:* a smaller wrong amount, or a wrong label, quote, source, count or name.
@@ -107,7 +108,7 @@ Each one gives the City's own words, the amount and year, and the possible treat
 
 ## Approval
 
-_(Henrik's decision, with the date)_
+Approved as written, with both recommendations (Henrik, 2026-12-28). Henrik also asked for a methodical way to dispose of the findings, and said that the audit can be deferred if it threatens the Opus quota for Workboxes. Both were added to the Brief before it ran.
 
 ## Report
 

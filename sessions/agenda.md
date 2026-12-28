@@ -2,20 +2,26 @@
 
 What the daily planner session works from: open questions, what comes next, and ideas that aren't ready for a brief. Remove an item once it's settled and recorded in a brief, a mapping or the skill. Older versions, with the settled items in full, are in this file's git history.
 
-Last updated: 2026-12-27
+Last updated: 2026-12-28
 
-## Carryforward from Sunday, December 27, 2026
+## Carryforward from Monday, December 28, 2026
 
-For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 26 is in this file's git history (77e2ca4).
+For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first. The carryforward of December 27 is in this file's git history (35a0438).
 
-**Where things stand.** Everything finished is pushed, nothing of ours is running, no brief is waiting, and nothing is waiting on Henrik. Dashboard 1.7.2 is live, deployed on December 27 from 1a605bc. All 20 live files match the build, but the live pages weren't opened in a browser after it. The front page says "December 27, 2026 (3)": change it on every deploy. The next deploy needs a new approval. The sessions for cbrief-057 to cbrief-064 and pbrief-018 to pbrief-020 are finished and may be archived.
+**Where things stand.** Everything finished is pushed, and nothing of ours is running. Dashboard 1.8.0 went live on December 28, then 1.8.1, from 4b88deb (Henrik approved both beforehand). All 20 live files match the build, and the live pages were opened in Chromium, on a desktop and an emulated phone. The front page says "December 28, 2026 (2)": change it on every deploy. The next deploy needs a new approval. No brief is waiting.
 
-**Done on December 27**
-- 1.7.0: [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md), the same four lenses under Break down in Trend as elsewhere, a chart every time, and the grey band behind the second row of settings.
-- 1.7.1: [cbrief-068](cbrief-068-trend-leftovers.md), three small fixes to Break down in Trend. The fix for the review's first finding was checked by the planner, not by a second reviewer.
-- 1.7.2: *Programs* is last in the second row of settings, after a bar (Henrik's idea, without a brief). It wasn't reviewed separately, because it only moves a control. In a window narrower than about 970, it drops to its own line with the bar in front.
-- [cbrief-066](cbrief-066-net-budgets-table.md): the budget books' net budgets by program, 2019 to 2026, in one table.
-- [cbrief-067](cbrief-067-small-follow-ups.md): the Planning Act wording on the eight pages and in the reasons for rules C19 and R20, and small fixes to the page checker and the skill.
+**Done on December 28**
+- 1.8.0: [cbrief-069](cbrief-069-open-names-under-any-lens-in-trend.md), names open under any lens in Trend, a breadcrumb and shorter titles, "Select, by lens" and "Further breakdown, by lens", and *Programs* on white (Henrik's interface changes, first numbered 1.7.3).
+- 1.8.1: [cbrief-070](cbrief-070-org-units-follow-renamed-units.md), a unit's trend By org units keeps the years when its name was spelled differently, and a phone returns to the start of the new trend.
+
+**Open findings from the two reviews,** none urgent:
+- *Needs Henrik's approval:* "by City's category" reads badly in titles; "City category" is suggested (`mappings/lens-levels.csv`, line 15).
+- A title can give a unit a name that it didn't have in that area, By program too. Repeating the line's "Published as" words under the title would settle it. Staffing titles keep the name of the year selected, so the two can differ.
+- A unit that moved to another area shows dashes for its years there, such as Parks in 2026, opened from Community and Social Services. A sentence pointing to the 2026 structure would help.
+- Names of saved files are cut at 60 characters, so two tables can share a name (`fileBase` in `App.tsx`).
+- `check_trend.mjs` doesn't try the 2026 structure, and can miss a name that should open but doesn't. A list of names that must open is suggested.
+
+**Offered, not answered:** a planning brief for a version of `prepare-budget-year` that others can use (see "A general version of the skill" below).
 
 **Decided on December 27** (Henrik)
 - "What if" is dropped: no modelling for users.

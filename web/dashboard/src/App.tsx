@@ -6,7 +6,7 @@ import type { Choice, Citation, Lens, Measure, Mode, Step } from './model'
 import {
   retrieved, today, breakdown, children, cityTotal, display, effectiveMeasure, fileSlug, factor, filterName, filterOverlapNote, filterSlug, filterValue, fullPath, groupingsAsOf, internalCharges, keepDrill,
   baseOf, codeCol, CHOICE_NAMES, CHOICES, FLOW_NAMES, groupingsOf, isFlow, isTypeLens, LENS_INFO, LENSES, LEVEL_NAMES, LEVELS, listWords, lookupLensNames, MEASURE_NAMES, MIN_BASE, money, NET_NOTE, PARTS_OF_ITS_OWN,
-  noteHolds, pathName, pathNames, placedBy, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, rowPath, scaleWords, select, sharesShown, stepsIn, trailLevels, unitFor, wholeProgramPath,
+  carried, noteHolds, pathName, pathNames, placedBy, placementNotes, plainMeasure, registerLenses, resolvePath, rowCodes, rowPath, scaleWords, select, sharesShown, stepsIn, trailLevels, unitFor, wholeProgramPath,
 } from './model'
 import { allMoneyFor, corporateAccounts, flowNotes, flowSelection, listRows, noteFor, PART_FROM, PARTS, programSums } from './allmoney'
 import type { Side, State } from './url'
@@ -229,6 +229,10 @@ export default function App() {
   const refit = (next: State, side: Side): Side => {
     const d = rowsOf(side.year, next.filter), lens = lensIn(next)
     if (!d) return { ...side, path: [], drill: [] }
+    // The other structure: a unit is still selected, under the names it has there
+    const was = s.mode === 'trend' && s.restate, is = next.mode === 'trend' && next.restate
+    const same = was !== is ? carried(d, L, lens, side.path, stepsIn(side.drill, was), is) : null
+    if (same) return { ...side, ...same }
     const m = effectiveMeasure(lens, side.path, plainMeasure(next.measure))
     if (side.path.length && select(d, lens, side.path, m).idx.length === 0) return { ...side, path: [], drill: [] }
     return { ...side, drill: keepDrill(d, lens, side.path, m, side.drill) }
@@ -255,7 +259,7 @@ export default function App() {
     },
     rlens: (rlens: Lens) => { kept.current.right[baseOf(s.rlens)] = s.rlens; go({ ...s, rlens, a: shownSide('a'), b: fit(s.b) }) },
     filter: (filter: string) => goRefit({ ...s, filter, ticked: null }),
-    restate: (restate: boolean) => goRefit({ ...s, restate, ticked: null, a: { ...s.a, drill: stepsIn(s.a.drill, restate) } }),
+    restate: (restate: boolean) => { goRefit({ ...s, restate, ticked: null, a: { ...s.a, drill: stepsIn(s.a.drill, restate) } }); setFollow(follow + 1) },
     mode: (mode: Mode) => {
       if (mode === 'compare' && s.mode !== 'compare') {
         const prev = c.years.includes(s.a.year - 1) ? s.a.year - 1 : s.a.year + 1

@@ -7,7 +7,7 @@
 //   node ai-scripts/check_trend.mjs --part 1/5    a fifth of the selections: about two minutes each. Run them side by side, or one
 //                                                 after another when the machine is shared. Checks 4, 5, 10, 11, 13 and 14 run
 //                                                 in part 1
-//   node ai-scripts/check_trend.mjs --only 12,13  only these of the checks 4, 5 and 10 to 14, without the walk through the selections
+//   node ai-scripts/check_trend.mjs --only 12,13  only these of the checks 4, 5 and 10 to 15, without the walk through the selections
 //   node ai-scripts/check_trend.mjs --match '2022 functions Common services > Public commons'   one selection of the walk, as the
 //                                                 differences name it, without the separate checks
 //   node ai-scripts/check_trend.mjs --list        also lists each difference found
@@ -42,6 +42,9 @@
 //   13 a selection's part of a file name is different for each path of names in each lens and year, and for each
 //      program's statement lines and the City categories inside them (cbrief-071)
 //   14 a list of names that must open, with the level inside each (cbrief-071)
+//   15 the choice of structure keeps the unit selected (cbrief-071): for each unit By org units in each year, one in five of
+//      its services, and units reached as steps, the other structure's selection has the same rows, and so has the way back. Where the page
+//      says that the 2026 structure shows all the years, it does: none is left out, and the total is the program's own
 // The lens By org units is tried as published and in the structure of its latest year, but never one inside the other: one
 // setting, Years, changes both sides.
 
@@ -542,6 +545,60 @@ if (runs(14)) {
     lines.push(`${say}: ${u.level}, ${u.parts.length} lines`)
   }
   report(14, 'names that must open', bad, lines)
+}
+
+// 15. Each part takes its share of the selections
+if (ONLY ? runs(15) : !MATCH) {
+  const bad = [], one = model.LENS_INFO.organization.restated, seen = { kept: 0, steps: 0, pointed: 0, moved: 0 }
+  const rows = (d, l, p, drill) => model.select(d, l, p, 'all', drill).idx.join()
+  const total = t => t.sel.map(s => (s.idx.length ? s.val.reduce((a, b) => a + b, 0) : null))
+  const tried = new Set()
+  const look = (d, from, p, drill = []) => {
+    if (hash([d.year, from, ...p, ...drill.map(s => s.value)].join('|')) % PARTS !== PART - 1) return
+    const to = from === one ? 'organization' : from === 'organization' ? one : from, up = from !== one && !drill.some(s => s.col.includes('@'))
+    const say = `${d.year} ${from} ${[...p, ...drill.map(s => s.value)].join(' > ')}`, was = rows(d, from, p, drill)
+    const t = up ? model.trendSelection(c, ds, d.year, from, p, 'expenses', drill) : null, points = t && model.movedPointer(from, t.moved)
+    const k = model.carried(d, from, to, p, drill, up)
+    if (!k) { bad.push(`${say}: not kept${points ? ', and the page says to switch' : ''}`); return }
+    if (rows(d, to, k.path, k.drill) !== was) { bad.push(`${say}: other rows, as ${[...k.path, ...k.drill.map(s => s.value)].join(' > ')}`); return }
+    // A row that stops above the unit isn't carried, and the page keeps its path as it is
+    const back = model.carried(d, to, from, k.path, k.drill, !up) ?? { path: k.path, drill: model.stepsIn(k.drill, !up) }
+    if ( rows(d, from, back.path, back.drill) !== was) bad.push(`${say}: the way back differs, ${back.path.join(' > ')}`)
+    drill.length ? seen.steps++ : seen.kept++
+    if (k.path.join() !== p.join()) seen.moved++
+    if (!points) return
+    seen.pointed++
+    const u = model.trendSelection(c, ds, d.year, to, k.path, 'expenses', k.drill)
+    if (u.moved) bad.push(`${say}: still leaves out ${u.moved.years}`)
+    // The unit's own total, By program: for a selection that is a whole program
+    const ps = new Set(model.select(d, from, p, 'all', drill).idx.map(r => label(d, 'program', r))), P = [...ps][0]
+    if (ps.size === 1 && rows(d, 'structure', [P], []) === was) {
+      const own = total(model.trendSelection(c, ds, d.year, 'structure', [P], 'expenses')), v = total(u)
+      if (own.some((x, i) => !near2(x, v[i]))) bad.push(`${say}: ${v}, and By program ${own}`)
+    }
+  }
+  for (const d of ds) for (const lens of ['organization']) {
+    const L = model.LEVELS[lens], walk = p => {
+      for (const n of model.children(d, lens, p, 'all')) {
+        if (n.path.length === 3 || (n.path.length > 3 && hash(n.path.join()) % 5 === d.year % 5)) look(d, lens, n.path)
+        if (n.path.length < 4 && n.hasChildren) walk(n.path)
+      }
+    }
+    walk([])
+    // The full path of each program, and its steps: from its group and area, and with nothing selected
+    for (let r = 0; r < d.n; r++) {
+      const full = [0, 1, 2, 3].map(i => label(d, L[i], r)), id = `${d.year} ${lens} ${full.join()}`
+      if (tried.has(id)) continue
+      tried.add(id)
+      const st = i => ({ col: L[i], value: full[i] })
+      look(d, lens, full)
+      look(d, lens, full.slice(0, 2), [st(3)])
+      look(d, lens, full.slice(0, 1), [st(1), st(2)])
+      look(d, 'structure', [], [st(0), st(1), st(3)])
+    }
+  }
+  report(15, 'the unit selected is kept when the structure changes', bad, [`${seen.kept} selections and ${seen.steps} with steps, both ways; ${seen.moved} have another name or place there`,
+    `${seen.pointed} where the page says to switch: all the years are there`])
 }
 console.log(failed ? `\n${failed} check${failed > 1 ? 's' : ''} failed` : '\nAll the checks passed')
 process.exit(failed ? 1 : 0)

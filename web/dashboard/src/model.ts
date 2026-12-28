@@ -1088,6 +1088,27 @@ export function stepsIn(drill: Step[], restated: boolean): Step[] {
 }
 
 /**
+ * The same selection when the choice of structure changes: its groups, areas and agencies by the names they have in the other
+ * one, read from the selection's own rows. So Parks, Forestry & Recreation, opened from its 2019 area, is still selected in
+ * the 2026 structure (cbrief-071). drill: the steps before the change. Null for a selection above an agency, because an
+ * area can hold other units in the other structure, and where the rows have two places there. But a row above an agency
+ * that stands for one program, and has no namesake there, is that program.
+ */
+export function carried(d: YearData, from: Lens, to: Lens, path: string[], drill: Step[], restated: boolean): { path: string[]; drill: Step[] } | null {
+  const lookups = LENS_INFO[from].lookups, unit = LEVELS[from].findIndex(isProgram)
+  const inUnit = (placesByYear(publishedLens(from)) && path.length >= lookups) ||
+    drill.some(s => { const by = placedBy(s); return isProgram(s.col) || (by && LEVELS[by].indexOf(s.col) === LENS_INFO[by].lookups - 1) })
+  const sel = select(d, from, path, 'all', drill), rows = sel.idx
+  const alone = !inUnit && path.length > 0 && !select(d, to, path, 'all').idx.length && distinct(d, sel, 'program_code') === 1
+  if (!rows.length || !(inUnit || alone)) return null
+  let one = true
+  const name = (col: Col) => { const v = label(d, col, rows[0]); if (rows.some(r => label(d, col, r) !== v)) one = false; return v }
+  const there = (alone ? LEVELS[to].slice(0, unit + 1) : path).map((v, i) => (alone || (i <= unit && LEVELS[from][i] !== LEVELS[to][i]) ? name(LEVELS[to][i]) : v))
+  const steps = stepsIn(drill, restated).map((s, i) => (s.col === drill[i].col ? s : { ...s, value: name(s.col) }))
+  return one ? { path: resolvePath(d, to, there).path, drill: steps } : null
+}
+
+/**
  * A trend below the statement's lines, or under a lens that doesn't start with them: the selection and the level
  * under it, year by year. A coded level (programs, services, activities, categories, sub-categories) is followed by its
  * codes, so a renamed unit or category stays one line: the selection is the codes that the year shown has under the path. Other

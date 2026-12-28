@@ -420,6 +420,9 @@ export default function App() {
   const fileBase = (side: Side, extra: string[] = [], years = String(side.year)) => {
     return `budgetpedia-toronto-${years}${filterSlug(s.filter)}${side.path.length || extra.length ? '-' + fileSlug(side.path.length ? pathName(L, side.path) : '', extra) : ''}`
   }
+  // A trend's two structures have different figures, so their files have different names (a lens under -by- says it itself)
+  const restatedAs = s.mode === 'trend' && [L, ...trendSide.drill.flatMap(st => placedBy(st) ?? [])].map(l => LENS_INFO[l]?.restatedOf).find(Boolean)
+  const structure = restatedAs ? `-${LENS_INFO[restatedAs].def.restated!.year}-structure` : ''
   // Services that moved between programs: in One panel, in the year of the move; in Compare, between the two years
   const years = figs.map(x => x.side.year), from = Math.min(...years), to = Math.max(...years)
   const moved = (units: Set<string>) => movesOf(c, units, m => (s.mode === 'compare' ? from < m.year && m.year <= to : m.year === from))
@@ -684,7 +687,7 @@ export default function App() {
           ticked={s.ticked} onTick={actions.tick} staff={s.staff ? s.staffLine : null} staffGap={gap ? staffWhy : ''} onStaff={actions.staffLine} by={T} onBy={actions.by} keptBy={v => (v === baseOf(s.lens) ? s.lens : kept.current.by[v] ?? v)}
           restate={s.restate} onRestate={actions.restate} onOpen={open => { if (Array.isArray(open)) actions.pick('a', open); else actions.drill('a', open); stepped() }}
           trail={{ side: 'a', levels: trailLevels(L, s.a.path, fname), onLevel: path => { actions.pick('a', path); stepped() }, steps: trendSide.drill, onStep: n => { actions.trail('a', n); stepped() } }}
-          groupings={groupings} fileName={`${fileBase(s.a, trendSide.drill.map(st => st.value), `${c.years[0]}-${c.years[c.years.length - 1]}`)}${s.by && !s.staff && !flowOn ? `-by-${T.replace(/[^a-z0-9]+/gi, '-')}` : ''}-trend`}
+          groupings={groupings} fileName={`${fileBase(s.a, trendSide.drill.map(st => st.value), `${c.years[0]}-${c.years[c.years.length - 1]}`)}${structure}${s.by && !s.staff && !flowOn ? `-by-${T.replace(/[^a-z0-9]+/gi, '-')}` : ''}-trend`}
           onCite={ct => setDialog({ kind: 'cite', c: ct, title: 'Cite this trend' })} />
       )}
       {s.mode !== 'trend' && (

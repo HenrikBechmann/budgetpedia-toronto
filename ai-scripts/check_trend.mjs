@@ -7,7 +7,7 @@
 //   node ai-scripts/check_trend.mjs --part 1/5    a fifth of the selections: about two minutes each. Run them side by side, or one
 //                                                 after another when the machine is shared. Checks 4, 5, 10, 11, 13 and 14 run
 //                                                 in part 1
-//   node ai-scripts/check_trend.mjs --only 12,13  only these of the checks 4, 5 and 10 to 15, without the walk through the selections
+//   node ai-scripts/check_trend.mjs --only 12,13  only these of the checks 4, 5 and 10 to 16, without the walk through the selections
 //   node ai-scripts/check_trend.mjs --match '2022 functions Common services > Public commons'   one selection of the walk, as the
 //                                                 differences name it, without the separate checks
 //   node ai-scripts/check_trend.mjs --list        also lists each difference found
@@ -45,6 +45,7 @@
 //   15 the choice of structure keeps the unit selected (cbrief-071): for each unit By org units in each year, one in five of
 //      its services, and units reached as steps, the other structure's selection has the same rows, and so has the way back. Where the page
 //      says that the 2026 structure shows all the years, it does: none is left out, and the total is the program's own
+//   16 each name that a selection "was published" under is a label of that level in working/, in each year given (cbrief-071)
 // The lens By org units is tried as published and in the structure of its latest year, but never one inside the other: one
 // setting, Years, changes both sides.
 
@@ -465,12 +466,17 @@ if (ONLY ? runs(12) : !MATCH) {
     const row = d.labels.program.indexOf(program) < 0 ? -1 : [...d.cols.program].findIndex((_v, r) => label(d, 'program', r) === program)
     if (row < 0) { bad.push(`${name}: no rows named ${program}`); continue }
     const steps = [...place.map((value, i) => ({ col: unit[i], value })), { col: 'program', value: program }]
+    // The program first, then its area as a step inside it: the last name selected is the area's
+    const into = steps.slice(0, -1).slice(0, 2)
     const ways = [['the outliner', ORG, [...area, program], [], gone, here], ['steps', 'inputs', [], steps, gone, here],
+      ['by program, then its area', 'structure', [program], into, gone, ''], ['a program step, then its area', 'inputs', [], [steps[steps.length - 1], ...into], gone, ''],
       ['by program', 'structure', [program], [], '', always], ['one structure', IN, now.map(col => label(d, col, row)), [], '', always]]
     if (gone) moves++
     if (here) renamed++
     for (const [way, lens, p, drill, moved, published] of ways) {
       const found = { amounts: model.trendBy(c, ds, y, lens, p, 'net', 'inputs', drill) }
+      // The same words for every measure, whatever rows it has (cbrief-071's review, finding 3)
+      for (const m of ['revenues', 'transfers']) found[m] = model.trendSelection(c, ds, y, lens, p, m, drill)
       // The others take their words from the same selection: once for each place that the program has had
       if (!sameUnit(y + 1)) Object.assign(found, { staffing: staffTrend(c, ds, y, lens, p, 'expenses', drill), from: flowTrend(c, ds, y, lens, p, false, drill), to: flowTrend(c, ds, y, lens, p, true, drill) })
       for (const [view, t] of Object.entries(found)) {
@@ -557,7 +563,8 @@ if (ONLY ? runs(15) : !MATCH) {
     if (hash([d.year, from, ...p, ...drill.map(s => s.value)].join('|')) % PARTS !== PART - 1) return
     const to = from === one ? 'organization' : from === 'organization' ? one : from, up = from !== one && !drill.some(s => s.col.includes('@'))
     const say = `${d.year} ${from} ${[...p, ...drill.map(s => s.value)].join(' > ')}`, was = rows(d, from, p, drill)
-    const t = up ? model.trendSelection(c, ds, d.year, from, p, 'expenses', drill) : null, points = t && model.movedPointer(from, t.moved)
+    const t = up ? model.trendSelection(c, ds, d.year, from, p, 'expenses', drill) : null, points = t && model.movedPointer([from, 'organization'], t.moved)
+    if (t?.moved && !points) bad.push(`${say}: leaves out ${t.moved.years} without saying how to see them`)
     const k = model.carried(d, from, to, p, drill, up)
     if (!k) { bad.push(`${say}: not kept${points ? ', and the page says to switch' : ''}`); return }
     if (rows(d, to, k.path, k.drill) !== was) { bad.push(`${say}: other rows, as ${[...k.path, ...k.drill.map(s => s.value)].join(' > ')}`); return }
@@ -595,10 +602,45 @@ if (ONLY ? runs(15) : !MATCH) {
       look(d, lens, full.slice(0, 2), [st(3)])
       look(d, lens, full.slice(0, 1), [st(1), st(2)])
       look(d, 'structure', [], [st(0), st(1), st(3)])
+      look(d, 'structure', [full[3]], [st(0), st(1)])
     }
   }
   report(15, 'the unit selected is kept when the structure changes', bad, [`${seen.kept} selections and ${seen.steps} with steps, both ways; ${seen.moved} have another name or place there`,
     `${seen.pointed} where the page says to switch: all the years are there`])
+}
+// 16. Each part takes its share of the selections
+if (ONLY ? runs(16) : !MATCH) {
+  const bad = [], clean = s => s.replace(/\s+/g, ' ').trim(), fixed = new Map(), labels = new Map()
+  for (const r of read(readFileSync(at('mappings/display-labels.csv'), 'utf8'))) fixed.set(clean(r.published_label), clean(r.display_label))
+  const COLS = { program: 'program', service: 'service', activity: 'activity', category: 'category', sub_category: 'sub_category' }
+  for (const y of years) for (const r of read(readFileSync(at(`working/${y}.operating-budget.csv`), 'utf8'))) for (const [k, col] of Object.entries(COLS)) {
+    if (r[col] === undefined) throw new Error(`working/${y}.operating-budget.csv has no column ${col}`)
+    const v = clean(r[col])
+    labels.set(`${y} ${k} ${v}`, 1).set(`${y} ${k} ${fixed.get(v) ?? v}`, 1)
+  }
+  let n = 0, named = 0
+  for (const d of ds) for (const lens of lenses) {
+    const levels = model.LEVELS[lens], walk = p => {
+      for (const k of model.children(d, lens, p, 'all')) {
+        // A part has whole branches, from the second level down. Commitment items have no other names
+        const mine = hash([d.year, lens, ...k.path.slice(0, 2)].join('|')) % PARTS === PART - 1
+        if (k.hasChildren && k.path.length < levels.length - 1 && (mine || k.path.length < 2)) walk(k.path)
+        if (!mine || levels[k.path.length - 1] === 'commitment_item') continue
+        n++
+        const s = model.trendSelection(c, ds, d.year, lens, k.path, 'expenses')
+        const col = levels.slice(0, k.path.length).map(l => l.replace(/@.*/, '')).filter(l => COLS[l]).pop() ?? 'program'   // an agency's row can stand for its one program
+        if (s.published.length) named++
+        // Two names in one year are joined by " / ", which a name can have in it too
+        for (const x of s.published) for (const y of x.years) {
+          const has = v => labels.has(`${y} ${col} ${clean(v)}`), parts = x.name.split(' / ')
+          const ok = i => i === parts.length || parts.some((_v, j) => j >= i && has(parts.slice(i, j + 1).join(' / ')) && ok(j + 1))
+          if (!ok(0) || x.name === 'Not assigned') bad.push(`${d.year} ${lens} ${k.path.join(' > ')}: "${x.name}" isn't a ${col} in ${y}`)
+        }
+      }
+    }
+    walk([])
+  }
+  report(16, "each name under “Published as” is the City's own, in each of its years", bad, [`${n} selections, ${named} with other names`])
 }
 console.log(failed ? `\n${failed} check${failed > 1 ? 's' : ''} failed` : '\nAll the checks passed')
 process.exit(failed ? 1 : 0)

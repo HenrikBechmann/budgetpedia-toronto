@@ -114,8 +114,8 @@ function LineName({ s, onOpen }: { s: Series; onOpen?: () => void }) {
 }
 
 /** Below the title or the chart, on the page only: how to see the years that the trend leaves out, where its unit moved (cbrief-071). */
-function MovedPointer({ lens, moved }: { lens: Lens; moved: Moved | null }) {
-  const words = movedPointer(lens, moved)
+function MovedPointer({ shown, moved }: { shown: Lens[]; moved: Moved | null }) {
+  const words = movedPointer(shown, moved)
   return words ? <p className="sub manynote noprint">{words}</p> : null
 }
 
@@ -350,7 +350,7 @@ function StaffTrendView({ c, trail, lens, path, drill, rootName, scale, chart, g
         <Lines title={heading} subtitle={[...within, sub, `Source: Budgetpedia Toronto, ${c.staffing.file}.`]} lines={lines}
           unit={money ? 'Average dollars per position' : what} onView={setView} />
       )}
-      <MovedPointer lens={lens} moved={t.moved} />
+      <MovedPointer shown={[lens]} moved={t.moved} />
       {drawn && (t.rest || dash) && (
         <p className="sub manynote">
           {t.rest && `Too many items to read in one chart. It shows the five with the most positions in any year, and ${t.rest.name.toLowerCase()} added up first, then divided. `}{dash}
@@ -502,7 +502,7 @@ function StaffIndexView({ c, trail, lens, path, drill, rootName, scale, chart, g
       <Trail {...trail} />
       {!drawn && <div className="ptitle"><h2>{heading}</h2><p className="sub">{sub} {STAFF_TERMS}{dash && ` ${dash}`}</p></div>}
       {x.reason && <p className="reason">{x.reason}</p>}
-      <MovedPointer lens={lens} moved={t.moved} />
+      <MovedPointer shown={[lens]} moved={t.moved} />
       {drawn && (
         <>
           <Lines title={heading} subtitle={[...within, `${sub}${what}`, `Source: Budgetpedia Toronto, ${c.staffing.file}.`]} lines={lines} unit={at} base={100} onView={setView} />
@@ -656,7 +656,7 @@ function FlowTrend({ c, trail, year, lens, path, drill, filter, rootName, scale,
           <h2>{heading}</h2>
           <p className="sub">{sub}{dash && ` ${dash}`}</p>
         </div>
-        <MovedPointer lens={lens} moved={t.moved} />
+        <MovedPointer shown={[lens]} moved={t.moved} />
         <Legend parts={parts} />
         <Columns years={c.years} parts={parts} values={vals.map(v => v && shown.map(i => v[i]))} factors={factors} unit={unit} percent={percent}
           name={`${FLOW_NAMES[flow]}, ${name}`} />
@@ -885,7 +885,7 @@ function CodeTrend({ c, trail, ds, year, lens, path, drill, measure, rootName, s
           many={many} ticked={ticked} unit={unit} cell={cell} dash={dash} onView={setView} onOpen={onOpen} />
       )}
       {lone && dash && <p className="sub manynote">{dash}</p>}
-      <MovedPointer lens={lens} moved={t.moved} />
+      <MovedPointer shown={[lens, by]} moved={t.moved} />
       <AmountsTable c={c} head={head} rows={level ? rows : []} many={many} ticked={ticked} onTick={onTick} cell={cell} total={sum} onOpen={onOpen} />
       <YearNotes c={c} notes={notes} />
       {placing.filter(l => LENS_INFO[l].def.grouping || l !== lens || !t.followed).map(l => <PlacingNotes key={l} lens={l} />)}

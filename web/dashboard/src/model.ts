@@ -804,7 +804,7 @@ export interface CodeLines {
 export interface Published { name: string; years: number[] }
 
 /** A unit that isn't always in the area selected: its name, and where it is in the years that the trend leaves out. */
-export interface Moved { name: string; years: number[]; places: { place: string; years: number[] }[] }
+export interface Moved { name: string; lens: Lens; years: number[]; places: { place: string; years: number[] }[] }
 
 /** A program that holds a trend's service, and the years it does. */
 export interface Holder { name: string; years: number[] }
@@ -823,13 +823,16 @@ const HOLDS_FROM = 2
  * opens has the same figures inside as it had as a line.
  */
 export function trendSelection(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], m: RowMeasure, drill: Step[] = []):
-  { sel: Selected[]; named: string[]; steps: string[]; codes: Set<string>; followed: boolean; holders: Holder[]; published: Published[]; moved: Moved | null } {
+  { sel: Selected[]; whole: Selected[]; named: string[]; steps: string[]; codes: Set<string>; followed: boolean; holders: Holder[]; published: Published[]; moved: Moved | null } {
   const levels = LEVELS[lens], lookups = LENS_INFO[lens]?.lookups ?? 0
   const ref = ds.find(d => d.year === year) ?? ds[ds.length - 1]
   // placed: a condition on a level where a lens places programs year by year, so that a unit can leave it
   let conds: Cond[] = [], followed = false
   // The innermost item with one code, for the names it was published under, and the innermost unit, for the years it's elsewhere
   let inner: { col: Col; name: string } | null = null, holds: { lens: Lens; name: string; cond: Cond } | null = null
+  // The one program, service or activity selected, by any lens: a step into an area can leave out the years it was elsewhere
+  let unitOf: { name: string; cond: Cond } | null = null
+  const unitCodes = ['program_code', 'service_code', 'activity_code']
   // Where the levels above a program only repeat its name (copiesNext), as the agency of a unit in no agency does, the
   // selection is the program, followed by its code: a name would lose the years that spell it differently. The outliner
   // shows such levels as one row, so a path that stops at one of them goes on to the program (cbrief-070)
@@ -856,6 +859,7 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
         if (set.size === 1) {
           named[i] = codeName(c, cc, [...set][0]) ?? v
           inner = { col: levels[i], name: named[i] }
+          if (unitCodes.includes(cc)) unitOf = { name: named[i], cond: conds[conds.length - 1] }
         }
         if (isProgram(levels[i]) && placesByYear(lens)) holds = { lens, name: named[i], cond: conds[conds.length - 1] }
         return
@@ -873,20 +877,22 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
     if (!cc || !set.size || set.has('')) {
       const placed = !!by && placesByYear(by)
       conds.push({ col, values: new Set([value]), placed })
-      if (placed && LEVELS[by].indexOf(col) === LENS_INFO[by].lookups - 1) holds = { lens: by, name: display(col, value), cond: conds[conds.length - 1] }
+      if (placed && unitOf) holds = { lens: by, ...unitOf }
+      else if (placed && LEVELS[by].indexOf(col) === LENS_INFO[by].lookups - 1) holds = { lens: by, name: display(col, value), cond: conds[conds.length - 1] }
       return display(col, value)
     }
     conds.push({ col: cc, values: set })
     set.forEach(x => codes.add(x))
     const name = set.size === 1 ? codeName(c, cc, [...set][0]) ?? display(col, value) : display(col, value)
     if (set.size === 1) inner = { col, name }
+    if (set.size === 1 && unitCodes.includes(cc)) unitOf = { name, cond: conds[conds.length - 1] }
     if (isProgram(col)) {
       const from = [lens, ...drill.slice(0, i).flatMap(s => placedBy(s) ?? [])].find(placesByYear)
       if (from) holds = { lens: from, name, cond: conds[conds.length - 1] }
     }
     return name
   })
-  const rowsOf = (conds: Cond[]): Selected[] => ds.map(d => {
+  const rowsOf = (conds: Cond[], m: RowMeasure): Selected[] => ds.map(d => {
     const cs = conds.map(k => ({ col: d.cols[k.col], ks: new Set(d.labels[k.col]?.flatMap((l, x) => (k.values.has(l) ? [x] : [])) ?? []) }))
     const idx: number[] = [], val: number[] = []
     if (cs.some(k => !k.col || !k.ks.size)) return { idx, val }
@@ -898,9 +904,10 @@ export function trendSelection(c: Common, ds: YearData[], year: number, lens: Le
     }
     return { idx, val }
   })
-  const sel = rowsOf(conds)
-  return { sel, named, steps, codes, followed, holders: followed ? holdersOf(c, ds, sel) : [],
-    published: inner ? publishedNames(ds, inner, sel) : [], moved: holds ? movedYears(ds, holds, sel, conds, rowsOf) : null }
+  // Its names and places are the same for every measure, so they come from all its rows: a unit can have no revenue in a year
+  const sel = rowsOf(conds, m), whole = m === 'all' ? sel : rowsOf(conds, 'all')
+  return { sel, whole, named, steps, codes, followed, holders: followed ? holdersOf(c, ds, sel) : [],
+    published: inner ? publishedNames(ds, inner, whole) : [], moved: holds ? movedYears(ds, holds, whole, conds, k => rowsOf(k, 'all')) : null }
 }
 
 interface Cond { col: Col; values: Set<string>; above?: boolean; placed?: boolean }
@@ -908,15 +915,22 @@ interface Cond { col: Col; values: Set<string>; above?: boolean; placed?: boolea
 /** Whether a lens places programs year by year, so that one can be in another group in another year: By org units, as published. */
 const placesByYear = (lens: Lens) => !!LENS_INFO[lens]?.restated
 
-/** The column with the names a level's items were published under: a restated lens names a program as its last year does. */
-const publishedCol = (col: Col): Col => (codeCol(col) === 'program_code' ? 'program' : col)
+/**
+ * The column with the names a level's items were published under: a restated lens names a program as its last year does, and
+ * a grouping of services adds the program's name to a service name that several programs share.
+ */
+const publishedCol = (col: Col): Col => (codeCol(col) === 'program_code' ? 'program' : col.replace(/@.*$/, ''))
+
+/** Whether a label is the City's: not one of ours on an added row, nor the City's word for giving none. */
+const isPublished = (name: string) => name !== NOT_ASSIGNED && !name.startsWith('(added)')
 
 /** The names given to an item each year, where they aren't its latest. */
 function namesByYear(ds: YearData[], names: Set<string>[], latest: string): Published[] {
   const by = new Map<string, number[]>()
-  names.forEach((ns, i) => {
-    if (!ns.size) return
-    const n = [...ns].sort().join(' / ')
+  names.forEach((all, i) => {
+    const ns = [...all].filter(isPublished)
+    if (!ns.length) return
+    const n = ns.sort().join(' / ')
     if (n !== latest) by.set(n, [...(by.get(n) ?? []), ds[i].year])
   })
   return [...by].map(([name, years]) => ({ name, years }))
@@ -946,7 +960,7 @@ function movedYears(ds: YearData[], holds: { lens: Lens; name: string; cond: Con
     const place = listWords([...at])
     places.set(place, [...(places.get(place) ?? []), d.year]); years.push(d.year)
   })
-  return years.length ? { name: holds.name, years, places: [...places].map(([place, ys]) => ({ place, years: ys })) } : null
+  return years.length ? { name: holds.name, lens: holds.lens, years, places: [...places].map(([place, ys]) => ({ place, years: ys })) } : null
 }
 
 /** "Development Review (2019 to 2021)": the names that differ from the latest, each with its years. */
@@ -964,9 +978,9 @@ export function selectionWords({ published, moved }: { published: Published[]; m
 /** "A › B (2024 to 2025) and A › C (2026)": where a unit is in the years left out, with the years where there are two places or more. */
 const placesWords = ({ places }: Moved) => listWords(places.map(p => p.place + (places.length > 1 ? ` (${yearsWords(p.years)})` : '')))
 
-/** On the page only: how to see the years left out. Empty where the selection's own lens doesn't have the choice. */
-export const movedPointer = (lens: Lens, moved: Moved | null): string =>
-  moved && LENS_INFO[lens]?.restated ? `To see all its years in one trend, choose “In the ${LENS_INFO[lens].def.restated!.year} structure” under Years.` : ''
+/** On the page only: how to see the years left out. Empty where none of the lenses shown has the choice. */
+export const movedPointer = (shown: Lens[], moved: Moved | null): string =>
+  moved && shown.includes(moved.lens) ? `To see all its years in one trend, choose “In the ${LENS_INFO[moved.lens].def.restated!.year} structure” under Years.` : ''
 
 /** The longest that a selection's part of a file name can be. */
 const SLUG_MAX = 100
@@ -1096,7 +1110,7 @@ export function stepsIn(drill: Step[], restated: boolean): Step[] {
  */
 export function carried(d: YearData, from: Lens, to: Lens, path: string[], drill: Step[], restated: boolean): { path: string[]; drill: Step[] } | null {
   const lookups = LENS_INFO[from].lookups, unit = LEVELS[from].findIndex(isProgram)
-  const inUnit = (placesByYear(publishedLens(from)) && path.length >= lookups) ||
+  const inUnit = (placesByYear(publishedLens(from)) && path.length >= lookups) || path.some((v, i) => v !== ANY && !!codeCol(LEVELS[from][i])?.match(/^(program|service)_code$/)) ||
     drill.some(s => { const by = placedBy(s); return isProgram(s.col) || (by && LEVELS[by].indexOf(s.col) === LENS_INFO[by].lookups - 1) })
   const sel = select(d, from, path, 'all', drill), rows = sel.idx
   const alone = !inUnit && path.length > 0 && !select(d, to, path, 'all').idx.length && distinct(d, sel, 'program_code') === 1
@@ -1124,7 +1138,7 @@ export function carried(d: YearData, from: Lens, to: Lens, path: string[], drill
 export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, path: string[], measure: Measure, by: Lens = lens, drill: Step[] = []): CodeLines {
   const levels = LEVELS[by], depth = levels.length, lookups = LENS_INFO[by]?.lookups ?? 0, own = by === lens
   while (path.length && path[path.length - 1] === ANY) path = path.slice(0, -1)
-  const m = effectiveMeasure(lens, path, measure), { sel, named, steps, codes, followed, holders, published, moved } = trendSelection(c, ds, year, lens, path, m, drill)
+  const m = effectiveMeasure(lens, path, measure), { sel, whole, named, steps, codes, followed, holders, published, moved } = trendSelection(c, ds, year, lens, path, m, drill)
   // A looked-up level has no codes of its own: its rows' key codes are checked, so the $0 placeholders that a
   // grouping doesn't place ("Not placed", cbrief-043) don't show as a line either
   const key = lookups ? LENS_INFO[by].key : null
@@ -1139,8 +1153,9 @@ export function codeTrend(c: Common, ds: YearData[], year: number, lens: Lens, p
       let g = sums.get(k)
       if (!g) { g = { values: ds.map(() => null), names: ds.map(() => new Set<string>()) }; sums.set(k, g) }
       g.values[i] = (g.values[i] ?? 0) + sel[i].val[j]
-      g.names[i].add(display(col, label(d, nameCol, r)))
     }))
+    // A line's names come from all its rows, as its own trend's do (trendSelection)
+    if (cc) ds.forEach((d, i) => whole[i].idx.forEach(r => sums.get(label(d, cc, r))?.names[i].add(display(col, label(d, nameCol, r)))))
     return sums
   }
   // Whether the selection has one service in the year shown, with two or more named activities. The outliner shows the

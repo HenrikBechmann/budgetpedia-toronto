@@ -37,9 +37,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** Interest is an expense, at the schedule's 42%. Principal is a transfer | no change | +427.6 | −427.6 | 34% |
 | **C.** Interest is an expense, at the 43% of 2025. Principal is a transfer | no change | +437.7 | −437.7 | 35% |
 
-**Your answer:**
+**Your answer:** B (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 2. COVID-19 support, 2022
 
@@ -61,9 +61,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** All of it is government support, on a line of its own that says it was expected | +1,399.1 | no change | +1,399.1 | 70% |
 | **C.** Only the $19 million that had been secured is revenue. The rest is left out, with a note | +19.0 | no change | +19.0 | 0.9% |
 
-**Your answer:**
+**Your answer:** B (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 3. Other Recoveries of $250.3 million, 2024
 
@@ -86,9 +86,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** Leave it out until it is confirmed, with a note | no change | no change | no change | – |
 | **C.** A recovery, taken off the cost of shelters | no change | −250.3 | +250.3 | 15% |
 
-**Your answer:**
+**Your answer:** A (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 4. The special levies, 2026
 
@@ -110,9 +110,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** The levies are tax revenue. This row is an expense | no change | +458.8 | −458.8 | 37% |
 | **C.** The levies are tax revenue. This row is a transfer to reserves | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** C (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 5. Money from the capital budget, 2025
 
@@ -134,9 +134,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** A recovery, taken off expenses | no change | −308.6 | +308.6 | 17% |
 | **C.** A transfer from capital | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** B (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 6. Money from capital for social housing, 2020
 
@@ -159,9 +159,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** A recovery, taken off grants and subsidies | no change | −78.1 | +78.1 | 4.3% |
 | **C.** A transfer from capital | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** A (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given. Not a blind answer: Henrik had already heard how we treat this row.
 
 ## 7. Federal money for refugees, 2020
 
@@ -182,9 +182,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** All of it is federal support | +83.6 | no change | +83.6 | 4.6% |
 | **B.** Only the part that wasn't a request, $6.7 million, is federal support. The rest is left out, with a note | +6.7 | no change | +6.7 | 0.4% |
 
-**Your answer:**
+**Your answer:** A (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 8. Money put aside for insurance, vehicles and sick leave, 2026
 
@@ -206,9 +206,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** Insurance and sick leave are an expense. The rest is a transfer to reserves | no change | +115.6 | −115.6 | 9.3% |
 | **C.** A transfer to reserves | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** C (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 9. Money that Toronto Water and Solid Waste put aside, 2021
 
@@ -231,9 +231,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** A transfer to reserves | no change | no change | no change | – |
 | **C.** A transfer to capital | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** B (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 10. Capital from current, 2024
 
@@ -255,9 +255,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** A transfer to reserves | no change | no change | no change | – |
 | **C.** A transfer to capital | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** C (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 11. Provincial gas tax, 2025
 
@@ -279,9 +279,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Provincial support | +91.6 | no change | +91.6 | 5.0% |
 | **B.** A transfer from reserves | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** A (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 12. Development charges, 2026
 
@@ -303,9 +303,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Revenue from outside the City | +53.7 | no change | +53.7 | 4.3% |
 | **B.** A transfer from reserves | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** A (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 13. Toronto Building's reserve fund, 2024
 
@@ -327,9 +327,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Revenue, with fees | +29.5 | no change | +29.5 | 1.8% |
 | **B.** A transfer from reserves | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** B (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 14. Shelter's draw from reserves, 2026
 
@@ -351,7 +351,7 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Government support, received earlier and used now | +327.7 | no change | +327.7 | 26% |
 | **B.** A transfer from reserves | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** not answered yet
 
 **Why:**
 
@@ -375,9 +375,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** A recovery, taken off expenses | no change | −158.9 | +158.9 | 8.7% |
 | **C.** Money from inside the City, a transfer | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** B (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 16. The solid waste rebate, 2026
 
@@ -397,9 +397,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Taken off revenue from fees | −75.4 | no change | −75.4 | 6.0% |
 | **B.** An expense | no change | +75.4 | −75.4 | 6.0% |
 
-**Your answer:**
+**Your answer:** A (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 17. Tax write-offs, 2019
 
@@ -419,9 +419,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Taken off property tax revenue | −86.0 | no change | −86.0 | 5.1% |
 | **B.** An expense | no change | +86.0 | −86.0 | 5.1% |
 
-**Your answer:**
+**Your answer:** A (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 18. Income Credits, 2023
 
@@ -442,9 +442,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Revenue | +44.0 | no change | +44.0 | 2.1% |
 | **B.** Taken off grants and payments to people, as the City lists it | no change | −44.0 | +44.0 | 2.1% |
 
-**Your answer:**
+**Your answer:** B (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 19. $25 million to a local board or agency, 2026
 
@@ -465,9 +465,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** An expense | no change | +25.0 | −25.0 | 2.0% |
 | **B.** An investment, shown as a transfer | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** B (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## 20. A positive amount among the revenues, 2025
 
@@ -489,9 +489,9 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** An expense | no change | +34.0 | −34.0 | 1.9% |
 | **C.** A transfer | no change | no change | no change | – |
 
-**Your answer:**
+**Your answer:** C (Henrik, in chat, 2026-12-28)
 
-**Why:**
+**Why:** no reason given.
 
 ## Sources
 

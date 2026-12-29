@@ -1,6 +1,6 @@
 ---
 title: The audit's fixes, in all eight years, published once
-status: running (stage 1 done 2026-12-28, on the branch; stop 1 waits for Henrik)
+status: running (stage 1 redone 2026-12-29 for the cash rule, on the branch; stop 1 waits for Henrik)
 written: 2026-12-28
 written_at: 3ac662c
 depends_on: pbrief-021 (every outcome approved by Henrik 2026-12-28)
@@ -311,6 +311,60 @@ Run on Claude Opus 5.6 (`claude-opus-5-6`), as a subagent of the planner session
 - **When a table gives a count before and after changes, take the one that adds up to the total you use elsewhere.**
 - **After changing a rule, read the reasons of the other rules** for words that the change has made untrue.
 - **Before planning one rule for several programs or rows, check what the script can match.**
+
+### Stage 1 redone for the cash rule (2026-12-29)
+
+Done by the planner session, on Claude Opus 5.6 (`claude-opus-5-6`), on the branch `cbrief-072`.
+
+**This section replaces parts of the brief and of the report above.** On 2026-12-29 Henrik replaced the reserve rule with the [cash rule](../notes/2026-12-28-judgements-for-henrik.md#the-cash-rule): a draw from a reserve is a transfer, not revenue. The one exception is the provincial gas tax, labelled as our correction to the City's record. Henrik also answered stage 1's 12 questions, taking the recommendations. Question 6 no longer applies. Shelter's row 10217 (2020) stays provincial support, also as our correction.
+
+**The proposals still wait for approval at stop 1.** Nothing that readers use has changed.
+
+#### What replaces the brief's figures
+
+Published figures → proposed ones, in $ millions:
+
+| | Revenues | Expenses | Surplus | Net reserves | To capital |
+|---|---:|---:|---:|---:|---:|
+| 2019 | 12,139.0 → 12,092.9 | 10,447.1 | 1,691.9 → 1,645.9 | 970.3 → −48.9 | 1,331.4 |
+| 2020 | 12,410.0 → 12,448.5 | 10,588.8 → 10,666.8 | 1,821.3 → 1,781.7 | 1,100.3 → −12.4 | 1,427.5 |
+| 2021 | 13,104.5 → 13,050.4 | 11,151.1 | 1,953.5 → 1,899.4 | 1,188.4 → −12.3 | 1,485.8 |
+| 2022 | 13,908.4 → 13,841.1 | 11,900.8 | 2,007.6 → 1,940.3 | 225.4 → −76.5 | 1,578.6 |
+| 2023 | 14,976.0 → 14,893.5 | 12,852.8 | 2,123.2 → 2,040.7 | 265.8 → −110.2 | 1,659.3 |
+| 2024 | 15,392.7 → 15,316.5 | 13,753.8 | 1,638.9 → 1,562.7 | 45.4 → −672.6 | 1,709.5 |
+| 2025 | 16,938.8 → 16,890.3 | 15,121.6 → 15,096.6 | 1,817.2 → 1,793.8 | 147.5 → −606.4 | 1,823.1 |
+| 2026 | 16,945.3 → 16,890.3 | 15,696.2 → 15,671.2 | 1,249.1 → 1,219.2 | −462.2 → −1,132.9 | 1,736.6 |
+
+- **The surplus falls in every year,** by 1.3% (2025) to 4.6% (2024). The brief says that it rises. It falls by the development charges and Planning Act money, and the $25.0 million investment adds that much back in 2025 and 2026.
+- **"To capital" is new only.** It gains the special levies, capital from current, the money from Toronto Water and Solid Waste (2019 to 2021), and the childcare capital reserve money (2019 to 2023).
+- **2025 and 2026 have the same revenues by coincidence.** The lines in them differ.
+
+#### What replaces the brief's instructions
+
+- **J-12 is new:** development charges and Planning Act money become draws from reserves, in all eight years.
+- **J-13 changes nothing:** Toronto Building's draws stay transfers. C41 and R25 are gone.
+- **Wherever stages 2 to 4 follow the reserve rule, or mention obligatory funds or permit fees,** follow the cash rule and the wording file instead. In the `prepare-budget-year` skill, that is the rule at lines 156 to 158, 193 and 313.
+- **`cbrief-072.optional-draws.proposed.csv` is deleted.**
+- **New proposals:** `mappings/{year}.journal-entries.proposed.csv`, 2020 to 2026. Only the reason on J05's line 2 changes.
+
+#### Checks
+
+- **All eight years:** `normalize_year.py` ran on a scratch copy with the new proposals, starting from `working/`, without a failed check.
+- **The surplus, to the cent:** the published surplus, less development charges and Planning Act money, plus $25.0 million in 2025 and 2026.
+- **Row by row, against today's `output/`:** the same number of rows, and no amount changed. Only the rows named above moved. Every year balances to zero.
+- **The property tax page's script** passes with the proposed parts. Property tax and the special levies are the same.
+- **The wording file's "what if" figures** were worked out again from the scratch output.
+- **Not checked:** nothing was opened in a browser or LibreOffice. No separate session has read the new wording.
+
+#### Corrected in this redo
+
+- **Row 10217's evidence.** The first draft said that the $38.1 million in the budget notes is part of the row. It's the increase over what the program expected to receive in 2019 ($44.0 million). The 2020 page's new words say so.
+
+#### For the later stages
+
+- **`scripts/product_notes.py`** names C17, C19, R16 and R20, and says in many places, for several years, that development charges or Planning Act money count as revenue. Search it for both terms.
+- **The dashboard's `allmoney.ts`** treats development charges as a special case (`DEVELOPMENT`, `kindOf`).
+- **New spreadsheets:** revision 5 for 2026, and revision 4 for 2019 to 2025.
 
 ## Review
 

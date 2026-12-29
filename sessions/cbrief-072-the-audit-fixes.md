@@ -473,7 +473,7 @@ Started before stage 3's drafts were built, because those wait for Workboxes' br
 - **The dashboard's code:** "Investments" is a kind of transfer in `allmoney.ts`. The rule that treated development charges as revenue is gone, because no row needs it now. `staffing.ts` has words for the Wheel-Trans count.
 - **"To reserves, capital and investments"** is the new name of that part of the two money bars, as approved.
 - **About:** the rest of the approved words are in.
-- **Trend notes:** 48, up from 43. Two are gone (`water-waste-capital-2022` and `capital-from-current-2024`), seven are new and five are changed. The source column no longer has our internal finding numbers. The end of `shelter-support-2026` now says "net operating" instead of "net cost" (Henrik, 2026-12-29).
+- **Trend notes:** 48, up from 43. Two are gone (`water-waste-capital-2022` and `capital-from-current-2024`), seven are new and five are changed. The source column no longer has our internal finding numbers. The end of `shelter-support-2026` is corrected: the approved words said that the program's costs rise in 2026, but they fall, from $832.1 million to $726.7 million. Henrik approved the new ending on 2026-12-29.
 - **The all-years guide** has the approved words. Its table of revisions, and the zip, come from the published list, so they are done when publishing.
 - **The front page** has the new words, figures and chart. Its "Last updated" line changes on the day it's deployed.
 - **Version 1.9.0** of the dashboard.

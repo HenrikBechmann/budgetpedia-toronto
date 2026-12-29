@@ -636,7 +636,7 @@ The older list says "The same money goes into reserves", about the special levie
 > - The notes show $78,011 thousand of provincial financing for the program's capital projects in 2020 (PDF p. 15), and a project labelled "TCHC-SHAIP" of the same amount (PDF p. 27). The row is $52 thousand more.
 > - The budget book puts "Social Housing Capital Projects" under "provincial time-limited programs" (PDF p. 199).
 >
-> **Year to year:** in the program's table of revenues, provincial subsidies fall from $205.1 million (expected for 2019) to $184.5 million, while transfers from capital rise from $44.0 million to $85.7 million, and fall to $7.4 million in the outlook for 2021 (PDF p. 198). The budget book also says that $76 million of 2019's funding was "expected to be deferred to 2020" (PDF p. 222). So some provincial money seems to change its label in 2020.
+> **Year to year:** in the program's table of revenues, provincial subsidies fall from $205.1 million (expected for 2019) to $184.5 million, while transfers from capital rise from $44.0 million to $85.7 million (PDF p. 198). In the 2021 detailed budget, transfers from capital are down to $7.4 million (rows 9640, 9816 and 10001). The 2020 budget book also says that $76 million of 2019's funding was "expected to be deferred to 2020" (PDF p. 222). So some provincial money seems to change its label in 2020.
 >
 > **What stays uncertain:** no document says outright that this row is provincial money, and none explains the $52 thousand. We think that the money pays for repairs at Toronto Community Housing.
 >

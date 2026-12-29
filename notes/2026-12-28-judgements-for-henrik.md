@@ -163,6 +163,13 @@ These are 20 places where the City's budget files can be read in more than one w
 
 **Why:** no reason given. Not a blind answer: Henrik had already heard how we treat this row.
 
+**Confirmed on 2026-12-29,** after a check of how the City labelled the money from year to year, which Henrik suggested. It is labelled as our correction to the City's record, like the gas tax:
+
+- The program's provincial subsidies are $317.8 million in the 2019 budget, $205.1 million in the 2019 projected actual, $184.5 million in the 2020 budget and $163.9 million in 2021. Its transfers from capital are $5.3, $44.0, $85.7 and $7.4 million (detailed budgets; 2020 budget book, PDF p. 198). So the label seems to have changed during 2019. No document says so.
+- In this row's own activity, provincial subsidies go from $122.3 million (2019, row 4257) to $5.2 million (2020, row 10216).
+- The $38.1 million is the increase over the 2019 projected actual, not the part of the row that is provincial (PDF p. 199 compares with the table on p. 198). Transfers from capital rise by $41.7 million: this $38.1 million and $3.6 million for other projects. About $40 million already there plus $38.1 million gives the row's $78.1 million.
+- $76 million of the 2019 provincial funding was "expected to be deferred to 2020" (PDF p. 222), so some of the cash may have arrived in 2019.
+
 ## 7. Federal money for refugees, 2020
 
 - **Amount:** $83,593,850
@@ -534,7 +541,13 @@ The other 10 stay as first answered. Six of these decisions change our statement
 - **It is this year's cash.** The City's reserve forecasts show $91.6 million coming in and $91.6 million going out in the same year (2020 PDF p. 9, 2021 p. 8, 2022 p. 6, 2023 p. 6, 2024 p. 7; the 2019 forecast, p. 13, from its second year on). For 2025 and 2026 we found no forecast with both figures.
 - **It isn't counted twice.** No row in any year's detailed budget records this money going into the fund.
 
-**Keep corrections to a minimum** (Henrik). We present an interpretation, and correct data is the City's job. City staff do make mistakes, so a correction is sometimes needed for a fair reading. The budget doesn't have to be precise in every case, but it has to be meaningfully accurate to be useful. Sorting the City's rows into our groups is interpretation. Changing or adding to what the City recorded is a correction, and each one is labelled as ours.
+**Keep corrections to a minimum** (Henrik). We present an interpretation, and correct data is the City's job. City staff do make mistakes, so a correction is sometimes needed for a fair reading. The budget doesn't have to be precise in every case, but it has to be meaningfully accurate to be useful. Sorting the City's rows into our groups is interpretation. Changing or adding to what the City recorded is a correction, and each one is labelled as ours. Year-over-year consistency is another guide: when a label changes and the money doesn't, treat it the same way in both years.
+
+**The corrections we make,** all approved by Henrik:
+
+- The provincial gas tax, every year.
+- The added rows for the surpluses of Toronto Water, Solid Waste and the Parking Authority, which are missing from the City's file (2022 to 2026). Without them the file doesn't add up to zero. They don't change the surplus.
+- The $78.1 million of provincial money for social housing in 2020 (number 6).
 
 **What the rule gives:**
 

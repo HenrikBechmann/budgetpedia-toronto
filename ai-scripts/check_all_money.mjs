@@ -14,7 +14,11 @@
 //   4  each remainder against the net budget beside the program's name in the year's own budget book, and
 //      mappings/program-book-net.csv against what that shows. The books' figures come from
 //      data/summaries/2019-2026.net-budgets.csv, so it needs no PDFs
-//   5  the parts equal the mock-up's figures (notes/2026-12-24-where-the-money-comes-from-mockup.html)
+//   5  every sum and part equals one worked out here a second time, straight from output/{year}.normalized-budget.csv,
+//      and the whole City's sums equal the lines of output/{year}.statement.csv. The rules are written out again below,
+//      in whole cents, so that a mistake in allmoney.ts can't be on both sides. Until 2026-12-29 this check used the
+//      figures in the approved mock-up (notes/2026-12-24-where-the-money-comes-from-mockup.html), which are from
+//      before the statements were corrected
 //   6  the comparison table starts from the Revenues or Expenses measure's figure and adds up to the bar's total,
 //      for every selection that the outliner offers at or above the program, and the list under each group has
 //      bars of equal length with no negative part
@@ -277,52 +281,94 @@ function selections(y, filter = '') {
   report(4, 'the budget books', bad, lines)
 }
 
-// 5. The parts equal the mock-up's figures
+// 5. The sums and the parts, worked out a second time from output/
 {
   const bad = [], lines = []
-  const file = 'notes/2026-12-24-where-the-money-comes-from-mockup.html'
-  const line = readFileSync(at(file), 'utf8').split('\n').find(l => l.startsWith('const D='))
-  const D = JSON.parse(line.slice('const D='.length).replace(/;?\s*$/, ''))
-  const near = (a, b) => Math.abs(a / 1e6 - b) <= 0.00051     // the mock-up's figures are in millions, to three decimals
-  // CreateTO's costs add up to zero in 2025, to within a billionth of a dollar. The mock-up's arithmetic took that
-  // error for costs below zero, and drew a bar. The dashboard judges it to the cent, and has nothing to draw.
-  // Transit Expansion's costs add up to 37 cents below zero in 2020. The mock-up drew each kind of cost on its own side.
-  // The dashboard takes the kinds off each other first (cbrief-057), and has only the 37 cents left.
-  const EXCEPT = {
-    'P15 2025': "Its costs add up to zero, so the dashboard's bar is empty: the mock-up's bar comes from a rounding error.",
-    'P60 2020': "Its costs add up to 37 cents below zero, so the dashboard's bar is empty: the mock-up drew the kinds of cost on both sides.",
+  const span = t => t.split(';').flatMap(part => { const [a, b] = part.trim().split('-').map(Number); return Array.from({ length: (b || a) - a + 1 }, (_, i) => a + i) })
+  const organization = csv(at('mappings/program-organization.csv')), codeRows = csv(at('mappings/codes.programs.csv'))
+  // An amount in the file as whole cents. The City's files hold fractions of a cent, which are kept
+  const cts = t => Number(t) * 100
+  // Which sum holds each line of the statement. A minus sign: the rows are money coming in
+  const SUM_OF = {
+    revenue: { 'User fees and licences': '-own_f', 'Sale of water': '-own_w', 'All other revenue': '-own_o', 'Provincial support': '-gov_p', 'Federal support': '-gov_f',
+      'Expected COVID-19 support': '-gov_c', 'Property tax and special levies': '-t_prop', 'Land transfer tax': '-t_ltt' },
+    expense: { 'Direct service costs': 'c_dir', Offsets: 'c_dir', Outsourcing: 'c_out', 'Grants and transfers': 'c_gr', 'Debt interest': 'debt_i' },
+    transfer: { 'Contributions from reserves': '-res', 'Parking Authority earlier earnings': '-res', 'Contributions to reserves': 'tores', 'To capital': 'tocap', Investments: 'invest', 'Debt principal': 'debt_p' },
   }
-  const excepted = []
-  let n = 0, figures = 0
-  for (const [id, node] of Object.entries(D)) {
-    for (const y of Object.keys(node.y)) {
-      const w = node.y[y], all = [...sums[y].keys()]
-      const codes = id === 'city' ? all : node.kids.length ? node.kids.flatMap(k => (D[k].kids.length ? D[k].kids : [k])).filter(k => sums[y].has(k)) : [id]
-      const a = am.allMoneyFor(c, data[y], codes, id === 'city')
-      const got = { s: a.from, u: a.to }
-      n++
-      // Two program-years are known to differ, and are counted apart
-      const known = EXCEPT[`${codes.join('+')} ${y}`]
-      if (known) {
-        const differs = ['s', 'u'].flatMap(k => got[k].map((v, i) => !near(v, w[k][i]))).filter(Boolean).length
-        if (a.total >= 0.5 || !differs) bad.push(`${y} ${node.name}: expected an empty bar that differs from the mock-up, and found a bar of $${a.total.toFixed(2)} with ${differs} parts that differ`)
-        excepted.push(`${y} ${node.name}: ${differs} parts differ. ${known} The mock-up has $${M(w.s.reduce((x, v) => x + v, 0) * 1e6)}M`)
-        continue
-      }
-      for (const k of ['s', 'u']) got[k].forEach((v, i) => { figures++; if (!near(v, w[k][i])) bad.push(`${y} ${node.name}: part ${k}[${i}] is ${(v / 1e6).toFixed(3)}, the mock-up has ${w[k][i]}`) })
-      for (const [k, v] of [['E', a.expenses], ['V', a.revenues], ['rem', a.remainder]]) { figures++; if (!near(v, w[k])) bad.push(`${y} ${node.name}: ${k} is ${(v / 1e6).toFixed(3)}, the mock-up has ${w[k]}`) }
-      // For the whole City the mock-up's direct costs already hold what is left over of the charges between programs
-      const sub = { ...a.sub }
-      if (id === 'city') sub.c_dir += sub.charges + sub.div_out - sub.charged - sub.div_in
-      for (const k of am.SUM_KEYS) { figures++; if (!near(sub[k], w.sub[k] ?? 0)) bad.push(`${y} ${node.name}: ${k} is ${(sub[k] / 1e6).toFixed(3)}, the mock-up has ${w.sub[k] ?? 0}`) }
-      for (const k of Object.keys(w.sub)) if (!am.SUM_KEYS.includes(k)) bad.push(`${y} ${node.name}: the mock-up has a sum ${k} that the dashboard doesn't`)
+  const pos = v => Math.max(v, 0)
+  /** The two bars, in cents, from sums in cents. */
+  function bars(v, scope) {
+    const s = (...k) => k.reduce((t, x) => t + (v[x] ?? 0), 0)
+    const kinds = [s('c_dir'), s('c_out'), s('c_gr')]
+    let fromCity = s('charged', 'div_in'), toCity = s('charges', 'div_out')
+    if (scope === 'city') { kinds[0] += toCity - fromCity; fromCity = toCity = 0 }              // nothing is outside the whole City
+    if (scope === 'group') { const d = fromCity - toCity; fromCity = pos(d); toCity = pos(-d) } // only the difference crosses a group's edge
+    const costs = kinds[0] + kinds[1] + kinds[2], debt = s('debt_i', 'debt_p'), aside = s('tores', 'tocap', 'invest')
+    const own = s('own_f', 'own_w', 'own_o'), gov = s('gov_p', 'gov_f', 'gov_c'), res = s('res'), tax = s('t_prop', 't_ltt', 't_gen')
+    // The remainder: all the money out, less all the money in from anywhere but taxes. Taxes below zero are refunds, so money out
+    const remainder = costs + debt + aside + toCity - own - gov - res - fromCity - tax
+    // Costs below zero in total are money coming in. Otherwise a kind below zero comes off the largest kind
+    const below = Math.round(costs) < 0 ? -costs : 0
+    if (below || Math.round(costs) === 0) kinds.fill(0)
+    else for (let i = 0; i < 3; i++) if (kinds[i] < 0) { const k = kinds[i]; kinds[i] = 0; kinds[kinds.indexOf(Math.max(...kinds))] += k }
+    return {
+      from: [pos(own) + below, pos(gov), pos(res), fromCity, pos(tax) + pos(remainder)],
+      to: [...kinds, debt, toCity, aside, pos(-remainder), pos(-own) + pos(-gov) + pos(-res) + pos(-tax)],
+      remainder,
     }
   }
-  lines.push(`${n} selection-years (${Object.keys(D).length} programs, groups and the whole City), ${figures.toLocaleString('en-CA')} figures in ${n - excepted.length} of them equal ${file}`)
-  lines.push(`${excepted.length} selection-year${excepted.length === 1 ? ' differs' : 's differ'} as expected`)
-  for (const l of excepted) lines.push('  ' + l)
-  if (excepted.length !== Object.keys(EXCEPT).length) bad.push(`${excepted.length} of the ${Object.keys(EXCEPT).length} known differences were found`)
-  report(5, "the parts equal the mock-up's figures", bad, lines)
+  let n = 0, figures = 0, worst = 0
+  const same = (got, want, what) => {
+    figures++
+    const d = Math.abs(got * 100 - want)
+    worst = Math.max(worst, d)
+    if (!(d <= 0.5)) bad.push(`${what} is $${got.toFixed(2)}, and output/ gives $${(want / 100).toFixed(2)}`)
+  }
+  for (const y of years) {
+    const codeOf = new Map(codeRows.filter(r => span(r.years).includes(y)).map(r => [r.published_name, r.code]))
+    const corporate = new Set(organization.filter(r => r.group === 'Corporate accounts' && span(r.years).includes(y)).map(r => r.program_code))
+    const mine = new Map(), city = {}
+    for (const r of csv(at('output', `${y}.normalized-budget.csv`))) {
+      const code = codeOf.get(r.program), type = r.adj_type, line = type === 'transfer' ? r.adj_category : r.group, v = cts(r.amount)
+      let k = SUM_OF[type]?.[line]
+      if (line === 'Internal charges') k = v < 0 ? '-charged' : 'charges'
+      if (line === 'Parking Authority dividend') k = v < 0 ? '-div_in' : 'div_out'
+      if (type === 'revenue' && corporate.has(code) && /^-own/.test(k)) k = '-t_gen'
+      if (!code || !k) { bad.push(`${y} source row ${r.source_row} ${r.entry_id}: ${code ? `no sum for ${type} "${line}"` : `no code for "${r.program}"`}`); continue }
+      if (!mine.has(code)) mine.set(code, {})
+      const into = mine.get(code), key = k.replace('-', '')
+      into[key] = (into[key] ?? 0) + (k[0] === '-' ? -v : v)
+      const st = `${type === 'revenue' ? 'Revenues' : type === 'expense' ? 'Expenses' : 'transfer'}|${line}`
+      city[st] = (city[st] ?? 0) + v
+    }
+    const { out } = selections(y)
+    for (const s of out) {
+      const who = `${y} ${s.name}`, a = am.allMoneyFor(c, data[y], s.codes, s.city), v = {}
+      for (const code of s.codes) for (const [k, x] of Object.entries(mine.get(code) ?? {})) v[k] = (v[k] ?? 0) + x
+      const want = bars(v, s.city ? 'city' : s.codes.length === 1 ? 'program' : 'group')
+      n++
+      for (const k of am.SUM_KEYS) same(a.sub[k], v[k] ?? 0, `${who}: the sum ${k}`)
+      for (const k of Object.keys(v)) if (!am.SUM_KEYS.includes(k)) bad.push(`${who}: output/ gives a sum ${k} that the dashboard doesn't have`)
+      for (const f of ['from', 'to']) {
+        if (a[f].length !== want[f].length) bad.push(`${who}: "${f}" has ${a[f].length} parts, not ${want[f].length}`)
+        want[f].forEach((x, i) => same(a[f][i], x, `${who}: "${am.PARTS[f][i].name}" (${f})`))
+      }
+      same(a.remainder, want.remainder, `${who}: the remainder`)
+    }
+    // The same rows against the statement's own lines
+    let used = 0
+    for (const r of csv(at('output', `${y}.statement.csv`))) {
+      const key = r.section === 'Operating' && r.group ? `${r.item}|${r.group}` : r.section === 'Internal transfers' ? `transfer|${r.item}` : ''
+      if (!key || /^transfer\|Net /.test(key)) continue
+      same(Number(r.amount), city[key] ?? 0, `${y}: the statement's line ${r.group || r.item}`)
+      used++
+      delete city[key]
+    }
+    for (const k of Object.keys(city)) bad.push(`${y}: output/ has rows on the line ${k}, which isn't in the statement`)
+    lines.push(`${y}: ${mine.size} programs, ${out.length} selections, and the statement's ${used} lines`)
+  }
+  lines.push(`${n} selections, ${figures.toLocaleString('en-CA')} figures, each worked out twice; the largest difference is ${worst.toFixed(4)} cents`)
+  report(5, 'every sum and part equals the one worked out here from output/', bad, lines)
 }
 
 // 6. The comparison table, and the list under each group
@@ -385,7 +431,7 @@ function selections(y, filter = '') {
 // PART_FROM up, and the sentence on a remainder shows from the same amount. The totals keep every cent.
 {
   const bad = [], lines = [], close = [], empty = []
-  // Selections that hold only these are shown as empty although they hold a few cents (see check 5)
+  // Selections that hold only these are shown as empty although they hold a few cents: Transit Expansion's costs add up to 37 cents below zero in 2020
   const CENTS = { 'P60 2020': 0.37 }
   let shown = 0, left = 0, worst = 0, most = 0, n = 0
   const filters = ['', ...c.lensFile.filters.flatMap(f => f.values.map(v => `${f.id}:${v.value}`))]

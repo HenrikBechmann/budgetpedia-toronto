@@ -451,7 +451,7 @@ Henrik approved the two new lines in `CLAUDE.md` (the subsidy and the cash rule)
 
 #### The dashboard's About: "Weak points and issues"
 
-Henrik decided on 2026-12-29 that this section is enough, so there is no separate page on issues. It is stage 4 work, drafted early in `web/dashboard/src/about.md`: the purpose at the top, then "Issues in the City's files" and "Limits of our own work". New points: transfers listed as expenses, and draws from reserves listed as revenue. Henrik read the words and approved them (2026-12-29). The build doesn't check its amounts yet (D-02).
+Henrik decided on 2026-12-29 that this section is enough, so there is no separate page on issues. It is stage 4 work, drafted early in `web/dashboard/src/about.md`: the purpose at the top, then "Issues in the City's files" and "Limits of our own work". New points: transfers listed as expenses, and draws from reserves listed as revenue. Henrik read the words and approved them (2026-12-29). The build now checks its amounts (see stage 4).
 
 #### The dashboard: "Net cost" becomes "Net operating"
 
@@ -463,6 +463,32 @@ Henrik decided this on 2026-12-29, from the Trend chart of Toronto Water, where 
 - **Saved links still work** (`net` in the address hasn't changed), but show the figure with the other sign. `CHANGELOG.md` needs a line on this.
 - **Two trend notes said "net cost":** `shelter-federal-support-2025` and `court-fines-2025`. Henrik approved new words on 2026-12-29, and they are in.
 - **Checked:** the types only. `check_trend.mjs` waits for the dashboard's new data files, in stage 4.
+
+### Stage 4: notes, all-years table, dashboard, front page (2026-12-29, under way)
+
+Started before stage 3's drafts were built, because those wait for Workboxes' browser run.
+
+#### Done
+
+- **The dashboard's code:** "Investments" is a kind of transfer in `allmoney.ts`. The rule that treated development charges as revenue is gone, because no row needs it now. `staffing.ts` has words for the Wheel-Trans count.
+- **"To reserves, capital and investments"** is the new name of that part of the two money bars, as approved.
+- **About:** the rest of the approved words are in.
+- **Trend notes:** 48, up from 43. Two are gone (`water-waste-capital-2022` and `capital-from-current-2024`), seven are new and five are changed. The source column no longer has our internal finding numbers.
+- **The all-years guide** has the approved words. Its table of revisions, and the zip, come from the published list, so they are done when publishing.
+- **The front page** has the new words, figures and chart. Its "Last updated" line changes on the day it's deployed.
+- **Version 1.9.0** of the dashboard.
+- **D-02:** the new `scripts/check_about.py` checks every amount and percentage in `about.md`: 57 against our data, and 9 that come from documents, listed with their sources. `export_dashboard.py` runs it first, so an old figure stops the build. The amounts in the front page's words are now calculated by `export_chart.py`. The page came out identical.
+- **`check_all_money.mjs`, check 5,** compared the bars with the approved mock-up, whose figures are from before the corrections. It now works out every sum and part a second time from `output/`, by its own code, and compares the whole City with the statements. Written, but not run yet: it needs the new data files.
+
+#### For Henrik to see at stop 2
+
+- **Three points put back in "Weak points and issues".** They were approved at stop 1, and the draft that Henrik approved had left them out by mistake: the interest estimate that came out 3 points low, money from reserves that isn't revenue, and the $78.1 million row in 2020.
+- **The property tax page's heading** now says "Set aside for reserves, capital, investments and debt repayment". It follows from the $25.0 million, but wasn't in the approved words.
+
+#### Not done yet
+
+- The dashboard's data files, the four `check_*.mjs` scripts, the build, and a look in the browser.
+- `link-renames.json`: once the new data files are there, look for names that saved links may hold and that have changed.
 
 ## Review
 

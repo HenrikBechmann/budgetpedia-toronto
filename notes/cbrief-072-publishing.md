@@ -1,6 +1,6 @@
 # Publishing the audit's fixes: drafts
 
-Drafts by the planner session (2026-12-29), for Henrik to approve at stop 2. Nothing here is published. Fill in `{date}` on the day, and check the figures again if the review changes anything.
+Drafts by the planner session (2026-12-29), for Henrik to approve at stop 2. **Published on 2026-12-29.** The final changelog entry is in `CHANGELOG.md`, so the draft below is kept only as a record.
 
 ## The entry for `CHANGELOG.md`
 

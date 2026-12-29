@@ -516,6 +516,16 @@ Started before stage 3's drafts were built, because those waited for Workboxes' 
 
 **Not checked:** how the other six spreadsheets look, a real phone, and other browsers.
 
+### Published (planner, 2026-12-29)
+
+Henrik approved the final wording, the review paragraph, the changelog entry and publishing at stop 2.
+
+- **Spreadsheets:** 2026 revision 5 and revision 4 of 2019 to 2025 are in the Products folder on Google Drive, each as a Google Sheet and an .ods file. Downloaded again without signing in, all eight .ods files have the checksums listed below. The Google Sheets open publicly, with the right operating surplus and no formula errors. `data/products/revisions.csv` lists all 33 published files, and each matches its checksum.
+- **All-years table:** its check stopped the first build, because the guide had one stale count and two percentages that the script couldn't check. The guide said that `is_offset` marks 5,278 rows. It is 5,277, because J-06 takes row 10217 of 2020 out of the offsets. `export_all_years.py` now works out the two percentages for Transportation Services from the City's tables. Every check then passed.
+- **GitHub and the site:** `main` was pushed as 1dc0f86, and the site was deployed from the same commit. The first push failed when the connection dropped, so the site was about a minute ahead of GitHub. It needed `-c http.postBuffer=200000000 -c http.version=HTTP/1.1`. All 20 live files match the build. The pages, the zip and the list of revisions on GitHub match ours. 35 of the 36 links in the front page open. Statistics Canada's page refuses automated requests, so it wasn't checked.
+- **Final checks:** `check_all_money.mjs`, `check_staffing.mjs` and `check_support.mjs` pass on the published data. The built site was opened in Chromium, on a desktop and an emulated phone, with no page errors.
+- **Not checked:** `check_trend.mjs` wasn't run again (see the checks after the rebuild). Nobody has looked at the spreadsheets for 2020 and 2022 to 2025 by eye. The site hasn't been opened in Safari or on a real phone. Alex Freeman's figures haven't been compared with the new ones.
+
 ## Review
 
 ### What was done with the findings (planner, 2026-12-29)

@@ -493,7 +493,11 @@ Started before stage 3's drafts were built, because those waited for Workboxes' 
 - **The front page** has the new words, figures and chart. Its "Last updated" line changes on the day it's deployed.
 - **Version 1.9.0** of the dashboard.
 - **D-02:** the new `scripts/check_about.py` checks every amount and percentage in `about.md`: 57 against our data, and 9 that come from documents, listed with their sources. `export_dashboard.py` runs it first, so an old figure stops the build. The amounts in the front page's words are now calculated by `export_chart.py`. The page came out identical.
-- **`check_all_money.mjs`, check 5,** compared the bars with the approved mock-up, whose figures are from before the corrections. It now works out every sum and part a second time from `output/`, by its own code, and compares the whole City with the statements. Written, but not run yet: it needs the new data files.
+- **`check_all_money.mjs`, check 5,** compared the bars with the approved mock-up, whose figures are from before the corrections. It now works out every sum and part a second time from `output/`, by its own code, and compares the whole City with the statements. It passed: 1,778 selections and 64,158 figures, with a largest difference of 0.0003 cents. A break test shows that it catches a wrong mapping: with "Investments" counted as "To capital" in a copy of the code, it failed with 40 differences, the first being the $25.0 million in 2025. The other checks still passed.
+
+- **The dashboard's data files** are rebuilt. `export_support.py` and `export_dashboard.py` passed their own checks. `lenses.json` and `support.json` came out unchanged.
+- **The dashboard's checks:** `check_all_money.mjs`, `check_staffing.mjs` and `check_support.mjs` passed on the new files.
+- **`link-renames.json`** needs no entry. The names that went away, "Development charges" and "Planning Act contributions", appear only in the list of rows, which a saved link can't hold. As a line, "Investments" is new and nothing was renamed.
 
 #### For Henrik to see at stop 2
 
@@ -502,8 +506,8 @@ Started before stage 3's drafts were built, because those waited for Workboxes' 
 
 #### Not done yet
 
-- The dashboard's data files, the four `check_*.mjs` scripts, the build, and a look in the browser.
-- `link-renames.json`: once the new data files are there, look for names that saved links may hold and that have changed.
+- `check_trend.mjs`: parts 1, 2 and 3 of 5 passed. Parts 4 and 5 are still to run.
+- The build, and a look in the browser, on a desktop and a phone.
 
 ## Review
 

@@ -461,7 +461,7 @@ Henrik approved the two new lines in `CLAUDE.md` (the subsidy and the cash rule)
   | 2019 | 4 | `2278f17fc9977493dbaf2bde054afc3104c033b8e74edd52d1475f527aa37429` |
 
 - **Checked in the built files,** with a reader of its own: no formula errors and no unfilled placeholders. Every line of each year's `statement.csv` is on the Statement sheet. The number of blue figures agrees with the note under them. In 2021 to 2024, every amount in the list of changes is also on that year's page.
-- **Not checked:** how the files look when opened. The published files still match their checksums (25).
+- **Not checked** at this stage: how the files look when opened (two were looked at later, in stage 4). The published files still match their checksums (25).
 - **They are drafts.** If the review changes a mapping, a figure or the words, the year has to be built again.
 
 #### The dashboard's About: "Weak points and issues"
@@ -479,7 +479,7 @@ Henrik decided this on 2026-12-29, from the Trend chart of Toronto Water, where 
 - **Two trend notes said "net cost":** `shelter-federal-support-2025` and `court-fines-2025`. Henrik approved new words on 2026-12-29, and they are in.
 - **Checked:** the types only. `check_trend.mjs` waits for the dashboard's new data files, in stage 4.
 
-### Stage 4: notes, all-years table, dashboard, front page (2026-12-29, under way)
+### Stage 4: notes, all-years table, dashboard, front page (2026-12-29, done)
 
 Started before stage 3's drafts were built, because those waited for Workboxes' browser run.
 
@@ -504,10 +504,17 @@ Started before stage 3's drafts were built, because those waited for Workboxes' 
 - **Three points put back in "Weak points and issues".** They were approved at stop 1, and the draft that Henrik approved had left them out by mistake: the interest estimate that came out 3 points low, money from reserves that isn't revenue, and the $78.1 million row in 2020.
 - **The property tax page's heading** now says "Set aside for reserves, capital, investments and debt repayment". It follows from the $25.0 million, but wasn't in the approved words.
 
-#### Not done yet
+- **A note on the property tax page** said that the corporate accounts put the special levies "into reserves, for transit and housing projects". That was out of date, because the levies are now under "To capital" in all eight years. It now says that they "set the same amount aside for transit and housing projects", close to the approved name of that part. Found in the browser look.
 
-- `check_trend.mjs`: parts 1 to 4 of 5 passed. Part 5 is still to run.
-- The build, and a look in the browser, on a desktop and a phone.
+#### The build and the browser look
+
+- **`check_trend.mjs`:** all five parts passed.
+- **Build:** version 1.9.0, from commit c47ace3, in this branch's `web/public/dashboard/`. It isn't deployed. The date on the day it's published may differ, so it is built again then.
+- **Looked at** in Chromium, at desktop and phone sizes: net operating for the City (one year and trend), Toronto Water and the shelter program (table and chart), internal transfers for Toronto Water, both money measures, the property tax page for one year and two, "Weak points and issues" in About, and the front page. Nothing runs off the page and there are no page errors. The two chart warnings in the browser's log are in the live version too. On a phone, a trend chart is wider than the screen and scrolls, as in the live version.
+- **Links and revision numbers** in the dashboard still point to the published revisions. They change when publishing.
+- **Spreadsheets:** 2026 revision 5 and 2021 revision 4 were opened in LibreOffice as PDFs. For 2026 the Statement, the steps, the groups, the categories, Open items and the first page of Changes were looked at, and for 2021 the Statement. Text isn't cut off and the Statement fits on one page.
+
+**Not checked:** how the other six spreadsheets look, a real phone, and other browsers.
 
 ## Review
 

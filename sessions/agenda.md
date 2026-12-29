@@ -265,7 +265,7 @@ To explore once the yearly normalized statements are done (Henrik, 2026-12-20): 
   - **Totals that don't match.** Revenues exceed expenses by $1.0 to $1.2 billion from 2022 on, and the files' totals differ from the budget books'.
   - **Expected COVID-19 money looks like other revenue.** $932.8M in 2023, of which $109.9M had been received by year end.
   - **A section on continuity** (Henrik, 2026-12-29): what breaks between one year's file and the next. We read it as continuity from year to year, and Henrik can correct that. The evidence is in `notes/known-data-problems.md`, `mappings/trend-notes.csv` and `mappings/program-scope-changes.csv`.
-    - **Names:** only 32 of 88 program names are in all eight years, and 10 of 22 category names. About 180 of 1,250 commitment item labels are. Some changes are only spelling, and 2022 and 2023 spell most commitment items differently from the other years.
+    - **Names:** only 32 of 88 program names are in all eight years, and 10 of 21 category names. About 180 of 1,250 commitment item labels are. Some changes are only spelling, and 2022 and 2023 spell most commitment items differently from the other years.
     - **Units:** programs split and merge, and services move between them. The files don't say so.
     - **Contents:** a service can keep its name while its contents change, as Engineering Review & Acceptance does.
     - **Listing:** the same money changes sides or label, or leaves the file. The Toronto Water item above is one example. Another is the money recovered from capital projects: $308.6M of revenue in 2025, and $337.5M of negative expenses in 2026.

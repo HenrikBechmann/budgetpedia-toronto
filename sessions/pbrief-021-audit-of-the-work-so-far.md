@@ -709,3 +709,236 @@ Done by the planner session on 2026-12-28, with its own code. All six findings a
 - **C-06:** only the 2019 to 2022 tables have the line. The four surpluses are right.
 
 Items 1 to 5 weren't repeated beyond the findings.
+
+### Part D: what can be used again
+
+Run by a Claude Opus session on 2026-12-28. It read both skills, every script in `scripts/`, every tool in `ai-scripts/`, the headers of `mappings/`, and the facts typed in the dashboard's code. Two long lists of texts were skimmed, not read line by line: the yearly blocks in `product_notes.py`, and the lists of sentences in `export_staff_positions.py`. Claims marked *tested* were tried on a separate copy, by changing one thing and running the script. Findings are D-01 to D-08, at the end.
+
+**In short:** the method and the machinery that applies rules are mostly general. The reading of PDFs and the words for readers mostly aren't. The rules themselves are where they should be, in `mappings/`, for the statements, the lenses and the property tax page. The staffing figures are the exception: there, several rules are still in the code.
+
+#### Item 1: three groups
+
+**The scripts**
+
+| Script | Group | Why, and what would change |
+|---|---|---|
+| `export_licences.py` | General | It works for any web project built with npm |
+| `normalize_year.py` | General after a small change | It applies any rules, first match wins, and checks rows, amounts, approvals and totals. The change: the three types and their names, the reserve lines (line 59), the statement's name (58), and who approves (68) |
+| `export_working.py` | General after a small change | It copies a spreadsheet to a CSV with row numbers, and stops at anything unexpected. The change: the list of sheets (21) and the column names (32) |
+| `check_organization.py` | General after a small change | It checks that each unit has one code and one place a year. The change: years (39) and top groups (40) |
+| `export_all_years.py` | Split. The checks and the file writing are general. The guide's figures (226–288) fit only these files | It reads the finished file back and compares it with its sources, which is worth copying anywhere |
+| `export_support.py` | General after a medium change | The best example here of rules kept in a mapping file: every row must match one rule, and every label a rule names must occur. The change: what the parts can count as (70–77), and the page's idea of tax support |
+| `export_dashboard.py` | General after a medium change | Lenses, groupings, filters and notes all come from mapping files. The change: the years, the base year, the estimates for 2026, the statement's line names, and the links read from the front page |
+| `export_staffing.py` | Split. The arithmetic of pay and support per position is general. The labels, the TTC, parking tags and the capital share fit only these files | See D-01 and D-03 |
+| `export_products.py` | Split. Numbering, protecting and comparing published revisions is general. The sheets need a medium change | The first note on taxes looks for rules R02, R05 and R10 by number (627). The numbers mean the same three lines in all eight years |
+| `product_notes.py` | Split. Filling amounts into sentences from the data, and refusing typed amounts, is general. The words, over 1,500 lines, fit only these files | |
+| `export_chart.py` | Fits only these files | One chart with its own words. See D-02 |
+| `export_statscan.py` | General after a small change | It works for any Statistics Canada table once the file, place and known breaks are given |
+| `export_net_budgets.py`, `export_summaries.py` | Fit only these budget books | They depend on where words sit on a page. The function `words()`, which reads a PDF's words with their positions, is general. So is the check that the lines add up to the printed totals |
+| `export_staff_positions.py` | Fits only these documents | Its rule is general: stop at any sentence about positions that nobody has read. Its lists aren't (see D-05) |
+
+**The checking tools in `ai-scripts/`**
+
+| Tool | Group | Why |
+|---|---|---|
+| `pdf_text.js`, `pdf_page_image.js`, `session_usage.py` | General | They know nothing about budgets. The first two need a Mac |
+| `check_rows.py` | General after a small change | It reads the spreadsheet a second way, without the pipeline's library. Only the sheet and years are fixed |
+| `compare_rules.py` | General after a small change | It compares two years' rules, using the pipeline's own matching. The thresholds (25% and $5 million) should follow the size of the budget |
+| `check_codes.py`, `check_function_groupings.py` | General after a small change | Years, and the City's label "Not assigned" |
+| `check_page.py` | Split | Checking that each quote is on the page cited is general. How documents and programs are named is Toronto's |
+| `compare_versions/` | General after a small change | It compares two builds of a site, view by view. The list of views is the dashboard's |
+| `check_drive_sources.py` | General after a small change | It compares two lists of file names |
+| `check_all_money.mjs`, `check_staffing.mjs`, `check_support.mjs`, `check_trend.mjs` | Fit only this dashboard | Their approach is general: run the page's own arithmetic, and compare it with sums worked out separately |
+| `book_net_budgets.py` | Fits only these books | It prints what `export_net_budgets.py` reads |
+
+**The kinds of check**
+
+| Check | Group |
+|---|---|
+| Every source row is used once, with its row number, and rows and dollars are counted before and after | General |
+| Every rule matches the number of rows and dollars that were approved | General |
+| Added rows are kept apart, and a split adds up to zero | General |
+| Nothing unapproved is used, and nothing is written if any check fails | General |
+| A quote's words are on the page cited | General |
+| A published file never changes | General |
+| The result is added up a second way, without the first way's code | General |
+| Every unit has one code and one place in each year, and gaps between years are explained | General |
+| Statement totals agree with the approved totals | General. The totals themselves are for one year |
+| Revenues less expenses less net transfers is zero | General where the source holds both sides of a balanced budget. Other figures need another control total |
+| The source agrees with a second official document | General as a step. Which document, and the known differences (special levies, the Atmospheric Fund), fit only these files |
+
+**The steps of `prepare-budget-year`**
+
+| Step | Group | Why, and what would change |
+|---|---|---|
+| Ground rules: ask, estimate and label, keep the publisher's labels, never merge silently | General | |
+| 1. Check the files | General | The lists of documents to look for are the City's |
+| 2. Balance it | General after a small change | It needs a source that should balance. Which programs don't is Toronto's |
+| 3. Split debt charges | General after a small change | Needed wherever interest and principal are one amount. The sources for the split change |
+| 4. Classify every row | Split. "Does the money cross the circle?" is general, and so are the tests of a rule (largest rows, rows that match nothing, pairs that cancel). Most of the examples and labels fit only these files | |
+| 5. Group revenues and expenses | General after a medium change | The test, what a reader would expect, is general. The groups must be chosen again |
+| 6. Check | Split, as in the table above | |
+| 7. Bring it to the person who decides | General | Largest and least certain first |
+| 8. Explain it | General after a small change | The page's plan is general. Its names and links aren't |
+
+**The steps of `prepare-staff-positions`**
+
+| Step | Group | Why, and what would change |
+|---|---|---|
+| 1. Find the documents, and ask which version is final | General | The order of the sources would change |
+| 2. Tell the script about the year | Fits only these files | |
+| 3. Compare each total with a second source | General | |
+| 4. Look for missing splits | General after a small change | Needed where staff are paid from two budgets |
+| 5. Match rows to program codes | General | |
+| 6. Settle the counts that don't fit | Split. The order of estimates, and leaving out what can't be measured, is general. The TTC and parking tags aren't. The range for average pay should be set again | |
+| 7. Take capital recoveries off pay | Fits only these files | The idea applies wherever pay is recovered from another budget. The labels and the 2026 share don't |
+| 8 and 9. Check, and bring it to the person who decides | General | |
+
+**`mappings/`:** the columns of the rules, codes, lenses, notes and scope-change files are general. Every row in them is Toronto's.
+
+#### Item 2: written in code, but should it be in a mapping file?
+
+`CLAUDE.md` says that a lens's groups live in mapping files, never in code, and that name mappings have their own table, with a reason and source. **For the statements, the lenses, the filters and the notes, this holds.** No rule or group of the statements is in the code, and a new grouping needs no code. The exceptions are below.
+
+**Could go wrong without a warning**
+
+| Where | What is in the code | What would happen |
+|---|---|---|
+| `export_staffing.py` 38, 39, 114–117 | The City's labels for pay and for capital recoveries | A renamed label moves money to the wrong measure (tested; D-01) |
+| `export_staffing.py` 37 | The list of years | The dashboard is built without a year of staffing (tested; D-07) |
+| `export_chart.py` 93–98; `about.md` 30, 85, 104–106; `support.ts` 334–335 | Amounts, shares and the 2% assumption, in sentences | The words stay as they are when the figures change (D-02) |
+| `allmoney.ts` 43, 54 | The name "Development charges" | If our name for it changed, up to $47.7 million a year (2026) of corporate development charges would move to general revenue (tested). `check_all_money.mjs` and `check_support.mjs` should show it, if someone runs them |
+| `export_staff_positions.py` 48–82, 253 | Which names mean the same program, and our readings of some sentences | A wrong match shows only if the totals then differ from the budget book (D-05) |
+| `product_notes.py` 160–329 | The meaning of each rule number, and the reason for each group, in words shared by all years | A new year gets the usual words even where its rules differ. The skill warns about this, but no script checks it |
+
+**Would stop with a message, so harmless**
+
+| Where | What is in the code |
+|---|---|
+| `export_working.py` 21–40 | Sheets and column names |
+| `normalize_year.py` 58–59, 110 | The reserve lines, the statement's name, and what counts as a filler row. The approved totals would disagree |
+| `check_organization.py` 40; `export_dashboard.py` 234, 619–626 | Top groups and statement line names |
+| `export_support.py` 70–77 | What the parts can count as. A renamed statement line stops it (tested) |
+| `allmoney.ts` 31–43 | Which part of the bars each of our lines goes to. An unknown line is an error |
+| `export_staffing.py` 50, 57 | Parking tags (P30) and the TTC (P56 and P57), by our own fixed codes |
+| `export_net_budgets.py`, `export_statscan.py` | Repairs to cut-off labels, expected row counts, known breaks. Each is checked |
+| `export_staff_positions.py` 123–384 | Quotes, page numbers and counts. Each quote must be on its page |
+| `export_dashboard.py` 85, 767; `export_chart.py` 26 | The 2026 estimates. Both stop when the real price index arrives |
+| `product_notes.py` 64–69 | Row numbers, each with its label, so a wrong row matches nothing |
+
+The amounts in the checking tools are expected values, which is where they belong.
+
+#### Item 3: the same thing in two places
+
+| What | Where | Agree today? | Would a difference be caught? |
+|---|---|---|---|
+| The list of years | `export_working.py`, `export_dashboard.py` (which `export_all_years.py` and `export_support.py` reuse), `check_organization.py`, `export_staffing.py`, `export_staff_positions.py`, `export_chart.py`, `product_notes.py`, and four tools | Yes | Mostly. Not for staffing (D-07). A tool with a short list would check fewer years, and pass |
+| 2026 as the base year | `export_dashboard.py` and `url.ts` 48 | Yes | No |
+| 2% inflation for 2026 | Numbers: `export_dashboard.py` 85 and `export_chart.py` 26. Words: the front page, `about.md` 34, `support.ts` 334 and the all-years guide | Yes | Only the guide |
+| Reading "2019-2026" as years (`span`) | Three scripts, two tools and the dashboard | Yes. The one in `check_organization.py` takes no lists with ";", and stops at one | Yes |
+| Keeping the old `produced_on` | `normalize_year.py`, `export_all_years.py`, `export_staffing.py` | **No.** The third doesn't work (D-06) | No |
+| What counts as "approved" | `normalize_year.py` asks for a name and a real date. The others ask only that the status starts with "approved". `export_staffing.py` doesn't ask | No (D-03) | No |
+| Property tax support by program | `export_support.py` with its mapping file, and `allmoney.ts` | Yes, by the last recorded run | Yes, by `check_support.mjs` |
+| Staffing for groups of programs | `export_staffing.py` and `staffing.ts` | Yes, by the last recorded run | Yes, by `check_staffing.mjs` |
+| "Direct service costs", and P30 | `export_staffing.py` 40 and 50, `staffing.ts` 157 and 22 | Yes | Partly, by the same tool |
+| The dashboard's measures | `export_dashboard.py` 123 and `url.ts` | Yes | A note naming an unknown measure stops the build. A new measure in `url.ts` isn't noticed |
+| Which rows are fillers | `normalize_year.py`, `check_rows.py`, `export_all_years.py` | Yes | Yes, they check each other |
+| Reasons for the rules | The `reason` columns, and short versions in `product_notes.py` | Not compared in full here | No. The skill asks a person to read them |
+| Debt ratios and special levies by year | The yearly mapping files, and `prepare-budget-year` 109 and 163 | Yes, in all eight years | No (D-08) |
+| A CSV reader | Three `.mjs` tools, in slightly different versions | Yes, in effect | They would fail or miscount |
+
+Some copies are on purpose: a check should not use the code it checks. That applies to the tools in `ai-scripts/`, not to the copies within `scripts/`.
+
+#### Item 4: what a newcomer would need to be told
+
+**The order of the steps isn't written in one place.** `CLAUDE.md` lists the commands under topics. From the code, the order for a new or changed year is:
+
+1. `export_working.py`, then `normalize_year.py` for the year, once its rules are approved.
+2. The staff tables: `export_staff_positions.py`, then `export_staffing.py`. The second needs step 1.
+3. `export_net_budgets.py` and `export_statscan.py`, if there is a new book or release.
+4. The code tables, placements and trend notes, checked with `check_codes.py` and `check_organization.py`.
+5. `export_products.py`, then a review, then `--published` with the reviewed file's checksum. No rebuilding in between.
+6. `export_all_years.py`, which lists the published revisions, and `export_chart.py`.
+7. The front page's date and links, then a commit, then `export_dashboard.py` and the build. The dashboard takes its links and date from the front page, and names the last commit.
+
+**What to know that the files don't say clearly**
+
+- **`expected_rows` and `expected_amount` don't prove that a rule is right.** They prove that it still does what was approved. The skill says how to choose them, but someone reading a mapping file won't know.
+- **The order of the rules matters:** the first match wins. A new rule in the wrong place changes others.
+- **"Approved" in a file is typed by a session.** The proof is in the brief that it names.
+- **Three checks compare with fixed files.** `check_all_money.mjs` compares with a table and a mock-up in `notes/`, and `check_trend.mjs` has a typed list of known renames. When the approved fixes for J-04 to J-19 change figures, the first will fail correctly. Its fixed files will then have to be replaced, not the figures.
+- **Adding a year touches at least 11 lists,** given in item 3. The skills mention four: those of the two staffing scripts, `export_dashboard.py` and `check_organization.py`.
+- **Two tools aren't in the list in `ai-scripts/README.md`:** `check_function_groupings.py` and `pdf_page_image.js`.
+- **`support.json` has no separate check of its own.** The header of `check_support.mjs` says that one should be written. For now, its own build checks and the comparison in item 3 cover it.
+- **What isn't in a fresh copy:** the PDFs, LibreOffice and poppler, and access to the published sheets. Some tools need a Mac.
+- **Knowledge found only in briefs or notes:** how wording for readers gets approved, which rounds of review each dashboard version had, and why some approaches were dropped. The reasons for the figures are in `mappings/` and `docs/`.
+
+#### Item 5: the order of the work, for another set of figures
+
+**Lift out first**
+
+1. The two principles: count the money that crosses the circle, and keep the publisher's rows and labels beside ours.
+2. `export_working.py`: a faithful copy with row numbers, and `check_rows.py` to test it.
+3. `normalize_year.py` with its mapping columns: rules, approvals, added rows, expected totals.
+4. `compare_rules.py`, for carrying rules from one year to the next.
+5. The code tables with years, and `check_organization.py`.
+6. The checks: quotes on pages, protected revisions, and adding up a second way.
+
+**Rewrite**
+
+1. The rules themselves, the groups, and the words for readers.
+2. Everything that reads a table from a PDF, except `words()`.
+3. The balance step, if the source isn't a balanced budget. Another control total has to take its place, chosen before any rule is written.
+4. Staffing, if there is any. Put its labels in a mapping file from the start.
+
+The dashboard's export comes last. It needs only the finished rows, the codes and the lenses.
+
+#### The findings
+
+No published figure was found to be wrong. Two of the eight concern something that is untrue today (D-06, and the skill's status in D-08). The others are places where a later change could go wrong without a warning.
+
+**D-01 (Medium). The staffing figures depend on City labels typed in the code, and a new label moves money without a warning.** `scripts/export_staffing.py` lists the names of the pay categories (line 38) and of the capital recoveries (lines 39 and 114–117). Any other category in direct service costs counts as support. The City does rename these: `Salaries And Benefits` was split in two in 2021, and `Transfers From Capital` became `xTransfers From Capital` in 2025. Each test below changed one label in a copy:
+
+| Label changed | What happened |
+|---|---|
+| `Benefits`, 2024 | No warning. $1,718 million moved from pay to support: pay fell by 24%, and support went from $1,223 to $2,942 million |
+| `xTransfers From Capital`, 2025 | No warning. Support fell by $309 million (24%), and pay rose by $299 million |
+| `Contra-Cap-S&B`, 2026 | No warning. Pay rose in every earlier year, by $100 million in 2019 to $131 million in 2025 |
+| `Benefits`, 2026, and `Salaries`, 2024 | It stopped, but only because a few programs' pay fell below zero |
+
+`export_all_years.py` stops at a category that has no code, so a person would learn that a category is new, but not that it matters for staffing. It wouldn't notice the third. *Suggested fix:* a small mapping file that says, for every category in direct service costs, whether it's pay, a recovery or support, by year. Stop at any category that isn't listed, and when 2026 has no `Contra-Cap-S&B`.
+
+**D-02 (Low). Amounts typed in sentences on the front page's chart and in the dashboard's About aren't checked against the data.** They are in `scripts/export_chart.py` 93–98 and `web/dashboard/src/about.md` 30, 85 and 104–106. All of the ones compared are right today: $1.0 to $1.2 billion, $85 and $459 million, $337.5 million, "flat from 2025 to 2026", the eight support percentages and 42% interest. The amounts on reserves ($154.7 and $209.7 million) and the $1,039.5 million surplus agree with the yearly pages. The spreadsheets' notes refuse typed amounts for this very reason. It matters soon, for two reasons. The approved fixes J-04 to J-19 change the surplus quoted in About, $1,249.1 million. And when the 2026 price index comes out, the scripts stop and point to their own words, but not to `about.md` 34 or `support.ts` 334, which would still say that it "isn't published yet". *Suggested fix:* work the chart's amounts out in the script, add a short check for About, and use the dashboard's own list of estimates in `support.ts`.
+
+**D-03 (Low). `export_staffing.py` never checks that its mapping files are approved.** With every row of `staff-positions.estimates.csv` (105 rows) or `staff-positions.program-codes.csv` (433 rows) set to "proposed" in a copy, it wrote the same file without a word. No other script reads either status. Every row is approved today. *Suggested fix:* the same test as in the other scripts.
+
+**D-04 (Low). A rule can have a condition that `normalize_year.py` ignores.** The classification rules can't be limited by sub-category, service or activity, though the grouping rules can be limited by sub-category. Adding a column `match_sub_category` to the 2026 classification, with a value that doesn't exist, changed nothing: the rule (C17) still took its rows, and every check passed. The expected rows wouldn't help if they came from `compare_rules.py`, because it uses the same matching. No file has such a column today. *Suggested fix:* stop at any column starting with `match_` that the script doesn't use.
+
+**D-05 (Low). Some name mappings and one grouping are in code, against our own rule.** `scripts/export_staff_positions.py` holds 27 pairs of names for the same program (48–68) without a reason or source, and two judgements about differences (249–261), which do have theirs. `web/dashboard/src/allmoney.ts` (31–54) sorts our statement's lines into the parts of "Where all the money comes from". The staff skill describes the first as lists to extend, so the skill and `CLAUDE.md` disagree. No wrong figure was found. *Suggested fix:* move the names to a mapping file, with reasons. For `allmoney.ts`, either do the same or record an exception.
+
+**D-06 (Low). `output/staffing.csv` gets a new date whenever it's rebuilt, even if nothing changed.** Our rule is that `produced_on` changes only when the contents do. Rebuilt in a copy from the same inputs, all 468 rows went from 2026-12-26 to 2026-12-28, and nothing else changed. The cause is line 294: it compares the old file's years, read as text, with the new ones, which are numbers, so they never match. The dashboard shows this date beside its staffing figures. In git, each new date so far came with a real change. *Suggested fix:* compare both as text. In the copy, that kept the old date.
+
+**D-07 (Low). The dashboard can be built without a year of staffing.** With 2026 taken out of a copy of `output/staffing.csv`, `export_dashboard.py` finished without an error. It only leaves the year out of a list that it prints. This is most likely when a year is added, because the staffing script has its own list of years. *Suggested fix:* stop unless every year of the dashboard has staffing rows, and share one list of years.
+
+**D-08 (Low). `prepare-budget-year` holds approved facts for single years, and its status is out of date.** `CLAUDE.md` keeps the method in the skill and approved decisions in `mappings/`. The skill has the debt ratios of all eight years (line 109) and the special levies (line 163), which agree with the mappings today but can drift from them. It also says that it was tested on 2025 to 2020 (line 8) and that the approved years are 2020 to 2026 (line 31), and leaves out 2019 both times. *Suggested fix:* correct the two lines, and point to the mapping files for the yearly figures. Keep an example only where it teaches a judgement.
+
+#### What wasn't checked
+
+- The four `.mjs` tools and the build weren't run. That their results agree is taken from the earlier briefs.
+- `export_products.py`, `export_chart.py`, `export_all_years.py` and the scripts that read PDFs were judged from the code, not run.
+- The short reasons in `product_notes.py` weren't compared with all the reasons in `mappings/`.
+- Toronto Community Housing's $672.1 and $342.2 million, in About, weren't traced to a source here.
+- Whether the general parts really work elsewhere can only be shown by using them on other figures. Nothing here was tried on any.
+
+**Part D is done.** Eight findings: D-01 (Medium), and D-02 to D-08 (Low). None is High, and no figure in `output/` was found to be wrong.
+
+#### The planner's check of part D
+
+Done by the planner session on 2026-12-28. All eight findings are confirmed. The staffing and rule tests were repeated with new code on a scratch copy.
+
+- **D-01:** the three silent changes gave the same results: $1,718 million from pay to support in 2024, $308 million off support in 2025, and $101 to $131 million a year onto pay in 2019 to 2025.
+- **D-03, D-04 and D-06:** each repeated, with the same result.
+- **D-07:** confirmed by reading `export_dashboard.py` 711–736. Nothing there compares the years.
+- **D-02, D-05 and D-08:** the lines cited were read. The amounts weren't traced again.
+
+Henrik's reserve rule (J-12) came while part D was running. It also reaches the code: `web/dashboard/src/allmoney.ts` treats a corporate account's development charges as a special case of revenue, and the skill's steps on outside money in reserves (lines 156 and 157) say to count such money as revenue. Both change with J-12. The other scripts, mapping files and pages that treat these draws as revenue still have to be listed.

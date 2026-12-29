@@ -295,7 +295,7 @@ Run on Claude Opus 5.6 (`claude-opus-5-6`), as a subagent of the planner session
 
 - **Stage 2**
   - If question 1 is approved, change C03 in 2019 to 2023 and its expected totals, and delete the childcare line from `support-parts`: a rule that matches no row stops the build.
-  - The status needs one of the forms that `normalize_year.py` accepts. Some files have Windows line ends, which should stay: `2026.classification.csv`, `2026.journal-entries.csv` and `staff-positions.estimates.csv`.
+  - The status needs one of the forms that `normalize_year.py` accepts. Some files have Windows line ends, which should stay: `2026.classification.csv`, `2026.journal-entries.csv`, `staff-positions.estimates.csv`, and the two in A-01.
   - With the estimates' new method name, `export_staffing.py` already gives each TTC program its own average pay. `TTC`, `TTC_NOTE` and `pair_pay` can go.
   - The nine additions by Council in 2023 (`DECIDED_2023`) can stay in code: they are quoted facts, not judgements.
 - **Stages 3 and 4**

@@ -110,7 +110,7 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** The levies are tax revenue. This row is an expense | no change | +458.8 | −458.8 | 37% |
 | **C.** The levies are tax revenue. This row is a transfer to reserves | no change | no change | no change | – |
 
-**Your answer:** C (Henrik, in chat, 2026-12-28)
+**Your answer:** C (Henrik, in chat, 2026-12-28). Changed the same day: a transfer to capital, to follow the purpose
 
 **Why:** no reason given.
 
@@ -504,6 +504,7 @@ Two rules:
 
 | No. | First answer | Decision | Change to our statements |
 |---:|:-:|:-:|---|
+| 4 | C | To capital, which wasn't among the choices | Yes: to capital, all eight years |
 | 6 | A | A | Yes: provincial support, 2020 |
 | 9 | B | C | Yes: to capital, 2019 to 2021 |
 | 10 | C | C | Yes: to capital, 2024 to 2026 |
@@ -512,7 +513,7 @@ Two rules:
 | 19 | B | B | Yes: an investment, 2025 and 2026 |
 | 20 | C | A | No |
 
-The other 13 stay as first answered. Of those, only number 4 is open: under "follow the purpose", the special levies would go to capital too. Nothing in `mappings/` or `output/` has changed yet.
+The other 12 stay as first answered. The changes are J-04 to J-19 in [the findings register](../sessions/findings.md). Nothing in `mappings/` or `output/` has changed yet.
 
 ## Sources
 

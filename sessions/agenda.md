@@ -28,7 +28,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - "What if" is dropped: no modelling for users.
 - Small multiples are dropped: the trend charts the five largest rows, and readers can tick others.
 
-**Next.** The audit in pbrief-021. Parts A and B are done, and it now waits for Henrik: the 20 judgements in `notes/2026-12-28-judgements-for-henrik.md` first (before the answers file, and before findings B-02, B-03, B-04 and B-07, which give some answers away), then decisions on those four (B-01, B-05, B-06, B-08 and B-09 are decided), then whether parts C to E go on (no rush, and deferred if it threatens the Opus quota for Workboxes; Henrik, 2026-12-28). It finds and doesn't fix, and no new dashboard features start meanwhile. What else is left has its own time: the next spreadsheet revisions and the chart in January (both under "Still open from earlier days"), and 2027.
+**Next.** The audit in pbrief-021. Parts A and B are done, and Henrik has answered the 20 judgements (six change our statements: J-04 to J-19 in [findings.md](findings.md)). It now waits for Henrik's decisions on B-02, B-03, B-04 and B-07, then on whether parts C to E go on (no rush, and deferred if it threatens the Opus quota for Workboxes; Henrik, 2026-12-28). It finds and doesn't fix, and no new dashboard features start meanwhile. What else is left has its own time: the next spreadsheet revisions and the chart in January (both under "Still open from earlier days"), and 2027.
 
 **Worth knowing:** a push with a new all-years zip needs `git -c http.postBuffer=20000000 push`. No separate session has reviewed the wording of the six trend notes changed in 1.6.1.
 

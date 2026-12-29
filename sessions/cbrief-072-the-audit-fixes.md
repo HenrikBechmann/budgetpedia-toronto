@@ -1,6 +1,6 @@
 ---
 title: The audit's fixes, in all eight years, published once
-status: waiting (Henrik's go-ahead)
+status: running (stage 1; Henrik's go-ahead 2026-12-28)
 written: 2026-12-28
 written_at: 3ac662c
 depends_on: pbrief-021 (every outcome approved by Henrik 2026-12-28)

@@ -61,12 +61,18 @@ The City counts positions by program only, in documents that don't always agree.
 | List | What to give |
 |---|---|
 | `BOOK` | The table's PDF pages, the right edge of the approved column, where the labels end, the column's name and the printed totals. Check the column on the page image: the tables also have columns for last year, for proposed figures and for future years |
-| `SAME` | Another name for the same program, in the book or a sentence |
-| `NAMED_BY_HEADING` | A sentence that doesn't name its program |
 | `CHANGES` | Every sentence about a change, and whether it comes on top of the program's stated total |
 | `LEFT_OUT` | Every other use of the words, with the reason it isn't a row |
 | `BUDGET_NOTES` | A split from a program's budget note (step 4) |
-| `HINTS`, `PROBABLE`, `CITED` | Explanations of differences, and the evidence for them (step 3) |
+| `CITED` | The evidence for explanations of differences (step 3) |
+
+Judgements about names aren't in the script. They are rows in `mappings/staff-positions.names.csv`, each with a reason and a source, and the script stops at a row that Henrik hasn't approved:
+
+| `kind` | What to give |
+|---|---|
+| `same program` | Another name for the same program, in the book or a sentence |
+| `named by the text around it` | A sentence that doesn't name its program |
+| `possible explanation`, `probable explanation` | Explanations of differences (step 3) |
 
 Then run it for every year, not only the new one. A note can name "the nearest year with a split", so a new year can change an older year's notes. Compare the files before and after: only notes may change in the older years.
 
@@ -117,7 +123,7 @@ Otherwise, take the first method that applies. The cases with no usable count co
 | An outside authority, whose staff the City's pay doesn't cover (the TRCA) | `outside authority` | None |
 | Positions inside a corporate account whose pay also holds other things (parking tag operations) | `corporate account` | The count is shown on a line of its own, with no figure per position, and stays out of every total |
 | A count with no budget lines that year | `no budget lines` | None |
-| One operating count for the TTC's two programs | `TTC split by pay` | The count, split by each program's share of pay after capital recoveries. Tested on 2019, where the City gives both: 0.9% off. Pay per position is then the same for both, so give it for the pair |
+| One operating count for the TTC's two programs | `budget book's Wheel-Trans count` | The budget book's count for Wheel-Trans, and the rest of the TTC's operating count for the conventional service. Both are estimates, and each program has its own average pay. In 2019 the City gives both counts |
 | The count and the dollars cover different services, and only two programs together fit | `measured together` | Council's counts, with one average for both |
 | The stated split is from before changes in the same decision, or before Council's changes, and no approved note gives it after them | `book total less capital` | The book's total less the item's capital positions, including any among the changes |
 | Only a total, and the program has capital positions in other years | `book total less capital share` | The book's total less the average capital share in the nearest years that state one |
@@ -130,7 +136,9 @@ Otherwise, take the first method that applies. The cases with no usable count co
 
 ### 7. Take capital recoveries off pay
 
-Before any trend in pay, take off what capital projects pay back for staff. Count only the recoveries in direct service costs. Some, like Shelter's $78.1 million in 2020, repay grants, and `prepare-budget-year` puts them with those. In 2026 the City books that inside salaries. Before 2026 it is a separate revenue-like line, so the script takes it off at each program's 2026 share. For a new year, check how the City books it before running the script, and look for a new label.
+Before any trend in pay, take off what capital projects pay back for staff. Count only the recoveries in direct service costs. One of them, Shelter's $78.1 million in 2020, isn't for staff, and `prepare-budget-year` counts it as provincial support. In 2026 the City books that inside salaries. Before 2026 it is a separate revenue-like line, so the script takes it off at each program's 2026 share. For a new year, check how the City books it before running the script, and look for a new label.
+
+Which of the City's categories are pay, capital recoveries or support is in `mappings/staffing-categories.csv`, by year. The script stops at a category that isn't listed, at a listed one with no rows, and at a row that Henrik hasn't approved.
 
 Then add the year to `YEARS` in `scripts/export_staffing.py`. `export_dashboard.py` and `check_organization.py` have lists of years of their own.
 

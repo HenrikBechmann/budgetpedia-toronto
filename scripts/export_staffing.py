@@ -7,18 +7,21 @@ Reads
   data/summaries/{year}.staff-positions.csv   the City's counts: "total", "book only" and "budget note" rows
   mappings/staff-positions.program-codes.csv  staff table rows to program codes
   mappings/staff-positions.estimates.csv      estimated counts, and the program-years with no measure
+  mappings/staffing-categories.csv            which of the City's categories are pay, recoveries from capital, and
+                                              support, by year
   mappings/codes.programs.csv                 published program names to codes
   mappings/program-organization.csv           which codes are corporate accounts
   output/{year}.normalized-budget.csv         the statement's direct service costs
 Writes output/staffing.csv, one row per program code with a budget, and year
 
-Pay: salaries and benefits in direct service costs ("Salaries And Benefits" in 2019 and 2020, then "Salaries" and
-"Benefits"), less the recoveries from capital that pay for staff. In 2026 the City books those inside Salaries
-(Contra-Cap-S&B). Before 2026 they are a category of their own in direct service costs ("Transfers From Capital",
-"xTransfers From Capital" in 2025), taken off pay at the share the program books against salaries in 2026:
-Contra-Cap-S&B / (Contra-Cap-S&B + Contra-Cap-Othr), or 100% where the program has no 2026 recoveries.
-Support: the rest of direct service costs, apart from the capital recoveries. Outsourcing, grants, debt interest,
-offsets and internal charges are left out, being other groups of the statement.
+Pay: the categories listed as "pay" in direct service costs, less the recoveries from capital that pay for staff. In
+2026 the City books those inside Salaries (the item listed as "capital recoveries for staff"). Before 2026 they are a
+category of their own in direct service costs ("capital recoveries"), taken off pay at the share the program books
+against salaries in 2026: recoveries for staff / (recoveries for staff + recoveries for other costs), or 100% where the
+program has no 2026 recoveries.
+Support: the categories listed as "support" in direct service costs. Outsourcing, grants, debt interest, offsets and
+internal charges are left out, being other groups of the statement.
+The script stops at a category in direct service costs that isn't listed for the year, and when a listed one is missing.
 
 A count is the City's (a staff table row with an operating count, or an estimates file row "measured together", which
 gives two programs one average), an estimate (the estimates file gives the count
@@ -35,8 +38,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 MAPPINGS, OUTPUT, SUMMARIES = ROOT / "mappings", ROOT / "output", ROOT / "data" / "summaries"
 YEARS = range(2019, 2027)
-PAY = {"Salaries And Benefits", "Salaries", "Benefits"}
-RECOVERIES = {"Transfers From Capital", "xTransfers From Capital"}
+# What mappings/staffing-categories.csv can say that a whole category counts as, and the same for one item in it
+WHOLE = {"pay": "pay", "capital recoveries": "recoveries", "support": "rest"}
+ITEMS = {"capital recoveries for staff": "cap_pay", "capital recoveries for other costs": "cap_other"}
 DIRECT = "Direct service costs"
 COUNTED = ("total", "book only")
 
@@ -52,12 +56,6 @@ TAGS_METHOD = "parking tag operations"
 TAGS_NOTE = ("Parking tag operations. Non-Program Expenditures' pay also holds central accounts, such as benefits to be "
              "distributed, sick pay and separation pay, which the detailed budget doesn't separate from the parking tag "
              "staff's pay. So no figure per position is given.")
-
-# Pay per position is the same for the TTC's two programs, by construction: the count is split by pay.
-TTC = {"P56", "P57"}
-TTC_NOTE = ("The TTC's operating count is split between its two programs by their shares of pay, so average pay per position "
-            "is given for both together: it is the TTC's as a whole.")
-
 
 # Two programs measured together: their counts and the detailed budget's dollars are on different structures, because
 # services moved between them, and only the two together fit (pbrief-020, approved by Henrik 2026-12-25). The counts are
@@ -87,6 +85,32 @@ def num(text):
     return float(text) if text not in ("", None) else None
 
 
+def approved(name):
+    """A mapping file's rows. Every one must be approved."""
+    rows = read(MAPPINGS / name)
+    waiting = [n for n, r in enumerate(rows, 2) if not (r["status"] or "").startswith("approved")]
+    if waiting:
+        sys.exit(f"mappings/{name}: not approved: line {', '.join(map(str, waiting[:10]))}"
+                 + (f" and {len(waiting) - 10} more" if len(waiting) > 10 else "") + ". Nothing was written.")
+    return rows
+
+
+def categories():
+    """{year: {category: what it counts as}} and {year: {(category, commitment item): what it counts as}}."""
+    whole, items = {y: {} for y in YEARS}, {y: {} for y in YEARS}
+    for r in approved("staffing-categories.csv"):
+        item = r["commitment_item"]
+        kinds, into = (ITEMS, items) if item else (WHOLE, whole)
+        if r["counts_as"] not in kinds:
+            sys.exit(f"staffing-categories.csv: {r['category']} {item} counts as {r['counts_as']!r}, which has no meaning here")
+        for y in span(r["years"]):
+            at = (r["category"], item) if item else r["category"]
+            if at in into[y]:
+                sys.exit(f"staffing-categories.csv: {at} is listed twice for {y}")
+            into[y][at] = kinds[r["counts_as"]]
+    return whole, items
+
+
 def codes():
     """{(year, published name): code} and the corporate accounts."""
     code_of = {}
@@ -97,9 +121,10 @@ def codes():
     return code_of, corporate
 
 
-def dollars(year, code_of, problems):
+def dollars(year, code_of, whole, items, problems):
     """By code: pay categories, capital recoveries in direct service costs, the rest of them, and the published names.
-    In 2026 also each code's Contra-Cap-S&B and Contra-Cap-Othr."""
+    In 2026 also each code's capital recoveries for staff and for other costs. whole and items are the year's lists."""
+    seen, unlisted = set(), set()
     out = defaultdict(lambda: dict(pay=0.0, recoveries=0.0, rest=0.0, cap_pay=0.0, cap_other=0.0, names=set(), rows=0))
     for r in read(OUTPUT / f"{year}.normalized-budget.csv"):
         code = code_of.get((year, r["program"]))
@@ -110,27 +135,28 @@ def dollars(year, code_of, problems):
         d["names"].add(r["program"])
         d["rows"] += 1
         a = float(r["amount"])
-        item = r["commitment_item"].strip()
-        if item == "Contra-Cap-S&B":
-            d["cap_pay"] += a
-        elif item == "Contra-Cap-Othr":
-            d["cap_other"] += a
+        item = (r["category"], r["commitment_item"].strip())
+        if item in items:
+            d[items[item]] += a
+            seen.add(item)
         if r["group"] != DIRECT:
             continue
-        if r["category"] in PAY:
-            d["pay"] += a
-        elif r["category"] in RECOVERIES:
-            d["recoveries"] += a
-        else:
-            d["rest"] += a
+        if r["category"] not in whole:
+            unlisted.add(r["category"])
+            continue
+        d[whole[r["category"]]] += a
+        seen.add(r["category"])
+    problems += [f"{year}: category {c!r} is in {DIRECT} but not in staffing-categories.csv" for c in sorted(unlisted)]
+    problems += [f"{year}: staffing-categories.csv lists {c!r}, which has no rows that count"
+                 for c in [*whole, *items] if c not in seen]
     return out
 
 
 def counts(year, problems):
     """By code: (operating count, source, method, note, sources) from the staff table and the estimates file."""
     staff = {int(r["row"]): r for r in read(SUMMARIES / f"{year}.staff-positions.csv")}
-    matched = {(int(r["year"]), int(r["staff_row"])): r["code"] for r in read(MAPPINGS / "staff-positions.program-codes.csv")}
-    estimates = {r["code"]: r for r in read(MAPPINGS / "staff-positions.estimates.csv") if int(r["year"]) == year}
+    matched = {(int(r["year"]), int(r["staff_row"])): r["code"] for r in approved("staff-positions.program-codes.csv")}
+    estimates = {r["code"]: r for r in approved("staff-positions.estimates.csv") if int(r["year"]) == year}
     by_code = {}
     for n, r in staff.items():
         if r["kind"] not in COUNTED:
@@ -187,8 +213,9 @@ def counts(year, problems):
 def main():
     problems, rows = [], []
     code_of, corporate = codes()
+    whole, items = categories()
     for year in YEARS:
-        money = dollars(year, code_of, problems)
+        money = dollars(year, code_of, whole[year], items[year], problems)
         count = counts(year, problems)
         share = None
         if year == 2026:
@@ -214,9 +241,9 @@ def main():
     for r in rows:
         year, code, d, c = r["year"], r["code"], r["d"], r["count"]
         if year < 2026 and d["cap_pay"]:
-            problems.append(f"{year} {code}: Contra-Cap-S&B before 2026")
+            problems.append(f"{year} {code}: capital recoveries for staff before 2026")
         if year == 2026 and d["recoveries"]:
-            problems.append(f"2026 {code}: Transfers From Capital in 2026")
+            problems.append(f"2026 {code}: a category of capital recoveries in 2026")
         off = d["recoveries"] * share.get(code, 1.0)
         pay = d["pay"] + off
         support = d["rest"] + 0.0
@@ -239,29 +266,14 @@ def main():
             support=f"{support:.2f}",
             pay_per_position=f"{pay / n:.2f}" if ratio else "", support_per_position=f"{support / n:.2f}" if ratio else "",
             measure="yes" if ratio else "no", in_group_totals="yes" if ratio else "no",
-            measure_note=TTC_NOTE if ratio and method == "TTC split by pay" else TAGS_NOTE if code == TAGS
+            measure_note=TAGS_NOTE if code == TAGS
             else TOGETHER_NOTE.get(year, "") if ratio and method == TOGETHER else "",
             sources="; ".join(where + [f"output/{year}.normalized-budget.csv ({DIRECT})"])))
-    pair_pay(out, problems)
     pair_together(out, problems)
     if problems:
         sys.exit("\n".join(problems[:40]) + f"\n{len(problems)} problems. Nothing was written.")
     write(out)
     report(out)
-
-
-def pair_pay(out, problems):
-    """Where the TTC's count is split by pay, its two programs get the pair's pay per position."""
-    for y in YEARS:
-        pair = [r for r in out if r["year"] == y and r["code"] in TTC and r["count_method"] == "TTC split by pay"]
-        if not pair:
-            continue
-        if len(pair) != 2:
-            problems.append(f"{y}: the TTC's split covers {len(pair)} program(s)")
-            continue
-        each = sum(float(r["pay"]) for r in pair) / sum(float(r["operating_positions"]) for r in pair)
-        for r in pair:
-            r["pay_per_position"] = f"{each:.2f}"
 
 
 def pair_together(out, problems):
@@ -290,7 +302,8 @@ def write(out):
     path = OUTPUT / "staffing.csv"
     today = date.today().isoformat()
     old = read(path) if path.exists() else []
-    strip = lambda rs: [{k: v for k, v in r.items() if k != "produced_on"} for r in rs]
+    # The year is a number here and text in the file, so everything is compared as text
+    strip = lambda rs: [{k: str(v) for k, v in r.items() if k != "produced_on"} for r in rs]
     when = old[0]["produced_on"] if old and strip(old) == strip(out) else today
     with path.open("w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, FIELDS, lineterminator="\n")

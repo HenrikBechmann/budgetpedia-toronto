@@ -1,6 +1,6 @@
 ---
 title: The audit's fixes, in all eight years, published once
-status: running (stage 1 redone 2026-12-29 for the cash rule, on the branch; stop 1 waits for Henrik)
+status: running (stop 1 passed 2026-12-29; stage 2 done the same day, on the branch; stage 3 is next)
 written: 2026-12-28
 written_at: 3ac662c
 depends_on: pbrief-021 (every outcome approved by Henrik 2026-12-28)
@@ -365,6 +365,64 @@ Published figures → proposed ones, in $ millions:
 - **`scripts/product_notes.py`** names C17, C19, R16 and R20, and says in many places, for several years, that development charges or Planning Act money count as revenue. Search it for both terms.
 - **The dashboard's `allmoney.ts`** treats development charges as a special case (`DEVELOPMENT`, `kindOf`).
 - **New spreadsheets:** revision 5 for 2026, and revision 4 for 2019 to 2025.
+
+### Stop 1 (2026-12-29)
+
+Henrik approved the proposed mappings and the wording file, and the start of stage 2.
+
+### Stage 2: mappings, output, staffing, scripts, skills (2026-12-29)
+
+Done by the planner session, on Claude Opus 5.6 (`claude-opus-5-6`), on the branch `cbrief-072`. The branch isn't pushed, and nothing that readers use has changed.
+
+#### What was done
+
+- **Mappings.** The 43 proposed files replaced the current ones or became new files, and the `.proposed.csv` files are deleted. Two files are new: `staff-positions.names.csv` (D-05) and `staffing-categories.csv` (D-01).
+- **Status wording.** `support-parts.csv` and the three staff files now read `approved (Henrik, 2026-12-29: cbrief-072)`. "Proposed by cbrief-072" didn't work there: `export_support.py` counts any status with the word "proposed" as waiting for Henrik.
+- **A-01.** The status is quoted in 23 rows of `codes.categories.csv` and 85 of `codes.sub-categories.csv`.
+- **`output/`** is rebuilt for all eight years, and so is `output/staffing.csv`.
+- **`normalize_year.py`** stops at a `match_` column that it doesn't use, and at a missing one, before it writes anything (D-04).
+- **`export_staffing.py`** reads the categories from the mapping file, stops at an unlisted or missing category and at an unapproved row, and keeps `produced_on` when nothing has changed (C-01, C-02, D-01, D-03, D-06).
+- **`export_dashboard.py`** stops when a year is missing from `staffing.csv` (D-07).
+- **`export_staff_positions.py`** reads its name pairs from the mapping file (D-05).
+- **`prepare-budget-year`** has the cash rule, money for capital by its purpose, what a negative "Net reserves" means, stage 1's lessons and the right status. It points to the mapping files for the debt ratios and the levies (D-08).
+- **`prepare-staff-positions`** has the two new mapping files and the new method for the TTC.
+- **`notes/known-data-problems.md`** has a section on Toronto Community Housing's subsidy, 2019 to 2023 (A-03), and the cash rule.
+- **`CLAUDE.md`** describes the two new files, and has a line on the subsidy and one on the cash rule. Henrik hasn't seen those lines yet.
+
+#### Checks
+
+- **Every year matches the figures in the section above.** The surplus was checked to the cent.
+- **Rows:** the same number as before in every year (19,434; 17,788; 17,133; 19,724; 20,137; 18,595; 20,562; 18,044). Each balance is the same to the cent. No column changed except the type, line, group, rule, flag, reason and date columns.
+- **"Taxes and general revenue"** is the same to the cent for every program in every year.
+- **Every row that changed belongs to a finding:**
+
+| Rule | Finding | Rows | Amount ($ millions) | Now |
+|---|---|---|---|---|
+| C03 | J-10 | 1 a year | 1.0 (each of 2019 to 2023), 287.0, 281.0, 156.9 | To capital |
+| C17 | J-12 | 9, 9, 5, 5, 7, 6, 8, 7 | 45.6, 38.4, 52.0, 65.7, 80.3, 73.9, 47.9, 53.7 | Contributions from reserves |
+| C19 | J-12 | 9, 13, 9, 13, 14, 14, 19, 13 | 0.5, 1.1, 2.1, 1.6, 2.2, 2.2, 0.5, 1.3 | Contributions from reserves |
+| C36 | J-04 | 1 a year | 84.6 to 458.8 | To capital |
+| C37 | J-09 | 1 a year, 2019 to 2021 | 867.5, 921.2, 946.5 | To capital |
+| C42 | J-09 | 1 a year, 2019 to 2021 | 20.0, 18.8, 17.1 | To capital |
+| C38 | J-06 | 1, in 2020 | 78.1 | Provincial support |
+| C39 | J-19 | 1 a year, 2025 and 2026 | 25.0 | Investments |
+| C40 | B-02 | 1, in 2025 | 34.0 | The same group |
+
+- **Staffing:** only the TTC's two programs have new figures. The TTC's total positions, pay and support are the same in every year. Wheel-Trans has 623, 591, 592, 611, 616.2, 617 and 675 positions from 2020 to 2026. Corporate accounts have a corrected note in 2019 and 2020.
+- **All eight staff tables** came out identical with the names in the mapping file.
+- **Break tests,** on copies. Each stopped with nothing written: a renamed category; a "proposed" status in each of five files; an unknown `match_` column in the classification rules and in the groups; a missing year for the dashboard.
+- **The property tax page's script and `check_organization.py`** pass. Property tax and the special levies are unchanged, and nothing is marked as waiting for Henrik.
+- **Not checked:** the skills haven't been run on a year. No separate session has read the changes.
+
+#### For the later stages
+
+- **Stage 3:** `product_notes.py` names C17, C19, C21, R16, R20, R21 and E15. It also needs the 2025 change from C21 to C40.
+- **Stage 4:**
+  - `web/dashboard/src/staffing.ts`, line 79, has a label for `TTC split by pay`, and needs one for `budget book's Wheel-Trans count`.
+  - `allmoney.ts` needs the "Investments" line.
+  - `ai-scripts/check_page.py` has a "To capital" rule of its own.
+  - Saved dashboard links can hold names that change (`link-renames.json`).
+  - Run `export_support.py` again after the last commit to its mapping files, so that the date it shows is right.
 
 ## Review
 

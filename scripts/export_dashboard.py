@@ -733,6 +733,9 @@ def staffing(with_rows):
             "measure": r["measure"] == "yes", "in_totals": r["in_group_totals"] == "yes",
             "mnote": note(r["measure_note"]), "sources": r["sources"]}
         produced.add(r["produced_on"])
+    missing = [str(y) for y in with_rows if str(y) not in by_year]
+    if missing:
+        raise SystemExit(f"output/staffing.csv has no rows for {', '.join(missing)}")
     return {"file": "output/staffing.csv", "produced_on": max(produced), "notes": notes, "by_year": by_year}
 
 

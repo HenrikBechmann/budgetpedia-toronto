@@ -5,7 +5,8 @@ Usage: export_staff_positions.py YEAR
 
 Reads the City Council agenda items that approve the budget, in data/budget agendas/
       (for 2023, staff's budget notes in data/budget notes/ instead), and the table of
-      positions in the year's budget book, in data/budget books/
+      positions in the year's budget book, in data/budget books/. Our judgements about names
+      and differences are in mappings/staff-positions.names.csv
 Writes data/summaries/{year}.staff-positions.csv, one row per sentence about positions, and
       after them a row for each split that a program's budget note gives (BUDGET_NOTES)
 
@@ -44,42 +45,39 @@ BOOK = {
     2025: ((108, 109), 418, 205, "2025 Total Positions", [65554]),
     2026: ((268,), 423, 230, "2026 Total Positions", [67076.5]),
 }
-# Book lines, and names in sentences, that mean the same program under another name.
-SAME = {
-    "long term care homes and services": "seniors services and long term care",
-    "arena boards": "arena boards of management",
-    "chief financial officer and treasurer": "chief financial officer", "theatres": "to live",
-    "information and technology": "technology services", "ciso": "chief information security officer",
-    "housing secretariat and the housing development": "housing secretariat",
-    "housing secretariat and housing development": "housing secretariat",
-    "city manager excluding fifa": "city manager",
-    "city manager fifa only": "city manager", "city manager services excluding fifa": "city manager",
-    "city manager services fifa only": "city manager", "city manager services": "city manager",
-    "corporate accounts": "parking tags", "corporate accounts parking tags": "parking tags",
-    "non program expenditures parking tags": "parking tags", "parking tag operations": "parking tags",
-    "non program": "parking tags", "non program parking tags": "parking tags",
-    "police service board": "police services board", "lobbyist": "lobbyist registrar",
-    "yonge and dundas square": "yonge dundas square",
-    "policy planning finance and admin": "policy planning finance and administration",
-    "police services": "police service",
-    "transit commission conventional service": "transit commission conventional",
-    "transit commission wheel trans service": "transit commission wheel trans",
-    "transit expansion division": "transit expansion",
-}
-# Sentences that don't name their program, by year, page and a few of their own words.
-# The name comes from the heading above the sentence.
-NAMED_BY_HEADING = {
-    (2019, 20, "57.0 "): "CreateTO",
-    (2019, 23, "394.0"): "Parking Tags",
-    (2019, 26, "407"): "Non-Program",
-    (2021, 26, "394"): "Non-Program",
-    (2022, 20, "77.0"): "CreateTO",
-    (2022, 26, "394"): "Non-Program (Parking Tags)",
-    (2023, 1, "87 operating"): "Association of Community Centres",
-    (2023, 1, "68 operating"): "Arena Boards of Management",
-    (2024, 14, "84.0"): "Office of the Chief Information Security Officer",
-    (2025, 10, "96.0"): "Office of the Chief Information Security Officer",
-}
+NAMES = ROOT / "mappings" / "staff-positions.names.csv"
+
+
+def load_names():
+    """The judgements in mappings/staff-positions.names.csv, by kind:
+    same       book lines, and names in sentences, that mean the same program under another name
+    headings   sentences that don't name their program, by year, page and a few of their own words
+    hints      what an agenda item says about a difference that it doesn't put in positions
+    probable   differences with a probable explanation, which is our inference: the difference and the note"""
+    same, headings, hints, probable = {}, {}, {}, {}
+    with NAMES.open(encoding="utf-8", newline="") as f:
+        rows = list(csv.DictReader(f))
+    for n, r in enumerate(rows, 2):
+        kind, to = r["kind"], r["same_as"]
+        if not r["status"].startswith("approved"):
+            sys.exit(f"{NAMES.name} line {n} isn't approved. Nothing was written.")
+        if kind == "same program":
+            into, at, value = same, r["compared_as"], to
+        elif kind == "named by the text around it":
+            into, at, value = headings, (int(r["years"]), int(r["pdf_page"]), r["words"]), to
+        elif kind == "possible explanation":
+            into, at, value = hints, (int(r["years"]), to), (int(r["pdf_page"]), r["words"])
+        elif kind == "probable explanation":
+            into, at, value = probable, (int(r["years"]), to), (float(r["difference"]), r["note"])
+        else:
+            sys.exit(f"{NAMES.name} line {n}: unknown kind {kind!r}. Nothing was written.")
+        if at in into:
+            sys.exit(f"{NAMES.name} line {n}: {at} is listed twice. Nothing was written.")
+        into[at] = value
+    return same, headings, hints, probable
+
+
+SAME, NAMED_BY_HEADING, HINTS, PROBABLE = load_names()
 
 WORDS = dict(zip("one two three four five six seven eight nine ten eleven twelve".split(), range(1, 13)))
 NUMBER = r"(\d[\d,]*(?:\.\d+)?|" + "|".join(WORDS) + r")"
@@ -244,20 +242,6 @@ DECIDED_2023 = {
     "building": (9, 12, f"addition of 9 positions {BILL}"),
     "transportation services": (19, 13, f"addition of 19 positions {BILL}"),
     "legal services": (4, 17, f"addition of 4 positions {BILL}"),
-}
-# What an agenda item says about a difference that it doesn't put in positions.
-HINTS = {
-    (2024, "municipal licensing and standards"): (8, "by $0.75 million to hire By-law Officers"),
-}
-# Differences with a probable explanation, which is our inference: the difference and the note.
-PROBABLE = {
-    (2021, "paramedic services"): (-87, "Difference from the budget book: -87, with a probable explanation. The "
-        "program's own pages in the book print both figures: 1,638.3, up 32.0 (PDF p. 266), and 1,725.3, up 119.0 "
-        "(p. 265; also pp. 260 and 268). The lower one is probably from before Council added $10.1 million for four "
-        "strategies (agenda item, p. 8). The City doesn't say so. The book's gross budget and revenue are each $10.1 "
-        "million higher than the agenda item's, so the item's figures are probably from before the addition. The item "
-        "also says that Council approved the program's budget \"as amended\" by the addition, which points the other "
-        "way."),
 }
 # The evidence that notes cite without quoting it: year, file, PDF page, words that must be there.
 BRIEFING = "budget notes/2024.Briefing Note 4 *.pdf"

@@ -79,6 +79,7 @@ export const METHOD_WORDS: Record<string, string> = {
   'TTC split by pay': "the TTC's count split between its two programs by pay",
   'book total less capital': "the budget book's total less the capital positions",
   'book total less capital share': "the budget book's total less an estimated capital share",
+  "budget book's Wheel-Trans count": "the budget book's count for Wheel-Trans, all taken as operating, and the rest of the TTC's for its other program",
 }
 
 /**

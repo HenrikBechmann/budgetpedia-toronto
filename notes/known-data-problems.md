@@ -31,7 +31,9 @@ The 2020 book's table by category (PDF p. 109) puts $12.2M in another category: 
 
 ## Provincial gas tax appears as a reserve fund draw
 
-The workbooks show provincial gas tax as a draw from a reserve fund. The budget books count it as provincial money. 2024 to 2026 have been checked against their books. It is $91.6M in each (2024: PDF p. 109, and p. 112, note 1; 2025: PDF p. 107, and p. 110, note 1; 2026: PDF p. 267, and p. 269, note 1), and entry J05 moves it to revenue. No row shows it separately in any of the three. In 2024 it is inside row 5209, with $878,400 of sick leave reserve draws that stay a transfer.
+The workbooks show provincial gas tax as a draw from a reserve fund. Every other draw from a reserve is a transfer in our statements (the cash rule; Henrik, 2026-12-29). This one we count as provincial support, as our correction to the City's record, in all eight years.
+
+The City's own books count it both ways. The books for 2024 to 2026 say that it is counted with provincial subsidies. The 2023 book counts it as a reserve draw. 2024 to 2026 have been checked against their books. It is $91.6M in each (2024: PDF p. 109, and p. 112, note 1; 2025: PDF p. 107, and p. 110, note 1; 2026: PDF p. 267, and p. 269, note 1), and entry J05 moves it to revenue. No row shows it separately in any of the three. In 2024 it is inside row 5209, with $878,400 of sick leave reserve draws that stay a transfer.
 
 In 2023 it is inside row 5780, $92.5M. The City's list of corporate reserve draws confirms it to the dollar: $91,600,000 of gas tax, and $878,400 of sick leave draws that stay a transfer (staff report's Appendix 3, PDF p. 1). The 2023 book counts the gas tax as a reserve draw (PDF p. 106), so the comparison of categories doesn't show it.
 
@@ -45,9 +47,9 @@ In 2019 it has a row of its own: row 15951, `Cont From Res Fund` in Non-Program 
 
 ## Development charges appear as a reserve fund draw
 
-The 2026 workbook shows $53.7M of development charges as a draw from a reserve fund (`Cont Frm Dev Chg Rf`, 7 rows). Rule C17 counts them as outside revenue. The budget book counts them as reserve draws, so add them back when comparing with it.
+The 2026 workbook shows $53.7M of development charges as a draw from a reserve fund (`Cont Frm Dev Chg Rf`, 7 rows). The budget book counts them as reserve draws too. Rule C17 treats them as transfers from reserves, in all eight years (the cash rule; Henrik, 2026-12-29). Spreadsheets published before then count them as revenue.
 
-Planning Act money is the same kind of case: $1.3M in 2026 (`Cont Frm Plan Act Rf`, 13 rows), counted as outside revenue by rule C19. Add it back too. These were the last 2026 draws whose label names an outside source. The rest say only "Reserves" or "Res Fund".
+Planning Act money is the same kind of case: $1.3M in 2026 (`Cont Frm Plan Act Rf`, 13 rows), a transfer under rule C19. No other 2026 draw has a label that names an outside source. The rest say only "Reserves" or "Res Fund".
 
 In 2025 the amounts are $47.9M of development charges (8 rows) and $0.5M of Planning Act money (19 rows), under the same rules. The 2025 book shows only $0.2M for the second (PDF p. 60), and the files don't say why.
 
@@ -62,17 +64,17 @@ In 2022 they are $65.7M (5 rows) and $1.6M (13 rows). The forecast matches three
 
 The 2022 statement follows the detailed budget. The forecast, the list and the budget notes came with the proposed budget, not the approved one.
 
-In 2021 there are five development charge rows, $51,973,460.09 together (213, 4218, 6836, 15083 and 15425). Two don't match the reserve forecast (PDF pp. 1 and 2): row 4218, Housing Secretariat, is $2.0M more than the forecast's 12,440 thousand, and no draw was found for row 6836, Office of the Controller, $591,510.09. Planning Act money is $2,116,927.75. Both count as revenue (C17 and C19).
+In 2021 there are five development charge rows, $51,973,460.09 together (213, 4218, 6836, 15083 and 15425). Two don't match the reserve forecast (PDF pp. 1 and 2): row 4218, Housing Secretariat, is $2.0M more than the forecast's 12,440 thousand, and no draw was found for row 6836, Office of the Controller, $591,510.09. Planning Act money is $2,116,927.75.
 
-In 2020 there are nine development charge rows, $38,435,718.94 together, and 13 Planning Act rows, $1,140,473.64. Both count as revenue (C17 and C19). The 2020 forecast gives each fund's withdrawals for operating and capital together, so it can't confirm most of them. That row 216, $20.0M in Capital & Corporate Financing, comes from the Spadina subway fund is an inference.
+In 2020 there are nine development charge rows, $38,435,718.94 together, and 13 Planning Act rows, $1,140,473.64. The 2020 forecast gives each fund's withdrawals for operating and capital together, so it can't confirm most of them. That row 216, $20.0M in Capital & Corporate Financing, comes from the Spadina subway fund is an inference.
 
-In 2019 there are nine development charge rows, $45,573,145.60 together, and nine Planning Act rows, $457,857.85. Both count as revenue (C17 and C19). The two largest development charge rows match the reserve forecast, which names the funds: row 4101, $20,667,004.00, from the subsidized housing fund, and row 15843, $20,000,000.00, from the Spadina subway extension fund (PDF pp. 10 and 11). The largest Planning Act row, $180,000 (row 15914), equals three grants in Council's decision (agenda item 2019.EX2.5, PDF p. 25) and an expense of the same amount (row 15909).
+In 2019 there are nine development charge rows, $45,573,145.60 together, and nine Planning Act rows, $457,857.85. The two largest development charge rows match the reserve forecast, which names the funds: row 4101, $20,667,004.00, from the subsidized housing fund, and row 15843, $20,000,000.00, from the Spadina subway extension fund (PDF pp. 10 and 11). The largest Planning Act row, $180,000 (row 15914), equals three grants in Council's decision (agenda item 2019.EX2.5, PDF p. 25) and an expense of the same amount (row 15909).
 
 ## Corporate rows that the files don't explain
 
 Found while testing 2025. Give each one its own look in any year, instead of letting a general rule catch it.
 
-- **Other Recoveries in Non-Program Revenues:** +$34.0M in 2025 (row 7082) and −$250.3M in 2024 (row 5218), counted as federal shelter money by inference (rule C21). The 2024 year-end variance report supports it: the budget for Other Corporate Revenues is exactly $250.0M lower there than in the budget book (PDF p. 13; book, PDF p. 105), and the shelter program's net budget is $247.8M lower (PDF p. 12). Nothing explains the other $0.3M. The row is −$0.3M in 2022, 2023 and 2026.
+- **Other Recoveries in Non-Program Revenues:** +$34.0M in 2025 (row 7082, rule C40), which nothing explains, and −$250.3M in 2024 (row 5218), counted as federal shelter money by inference (rule C21). The 2024 year-end variance report supports it: the budget for Other Corporate Revenues is exactly $250.0M lower there than in the budget book (PDF p. 13; book, PDF p. 105), and the shelter program's net budget is $247.8M lower (PDF p. 12). Nothing explains the other $0.3M. The row is −$0.3M in 2022, 2023 and 2026.
 - **Corporate rows in 2021:** these aren't explained by the files. The 2021 page lists each one.
   - Pay in Non-Program Expenditures, rows 4913 to 4915, $131.4M. They are the corporate program's salaries and benefits.
   - `Fees, Svc Charges` in Non-Program Revenues, row 4970, $19.2M, and `Sundry Revenue` there, row 4983, $10.5M. Both stay revenue.
@@ -110,6 +112,20 @@ Found while testing 2025. Give each one its own look in any year, instead of let
   - The rows: 2019 row 15942, $26.0M, of which about $23.9M is parking tag money by inference (see below); 2020 row 5114, $27.3M, of which about $25.1M is parking tag money by inference; 2021 row 4970, $19.2M; 2022 row 18706, $20.4M; 2023 row 5781, $21.3M; 2024 row 5227, $22.4M; 2025 row 7072, $31.6M; 2026 row 6072, $26.1M. The budget books have no line with this name or any of these amounts.
   - A lead, not a finding: part of it may be parking tag money. In 2022 to 2024 the `Fines` row is $16.7M, $17.6M and $18.7M less than tags bring in, so other rows hold that much. This row is big enough, but so are others together. In 2025 and 2026 `Fines` is larger than the tag revenue, so the comparison shows nothing. The parking tag briefing notes don't mention fees charged on tickets.
   - **A better lead from 2019.** The 2019 budget notes for parking tags describe a fee charged on unpaid tickets, $10 a ticket, rising to $12 on April 1, 2019. They say the $2 rise brings $1.700M (backgroundfile-129943, PDF pp. 19 and 20). The book's parking tag lines are 113,072 of revenue and 70,958 of costs (PDF p. 163), and the notes give 113,071.5 and 70,959.0 (PDF pp. 6 and 17). The `Fines` row (15955, $89.2M) is $23.9M less than the tag revenue. By the notes' own figures the fee brings roughly $11M to $17M, not all of that. So the fee is probably in row 15942, but it doesn't explain the whole gap. Search the other years' program notes for the same fee.
+
+## Toronto Community Housing's subsidy is inside other programs
+
+The City pays the corporation a yearly operating subsidy. The budget book gives it a line of its own. No row of the workbook names it. In each year checked, the workbook's expenses for one or two housing programs equal the book's amounts for those programs plus the subsidy. The pages are the book's.
+
+| Year | Subsidy | PDF page | Where it is |
+|---|---:|---|---|
+| 2019 | $243.4M | p. 161 | Shelter, Support & Housing Administration. The book says that its $1,003.7M budget "includes $243.438 million in operating subsidy for TCHC" (p. 222) |
+| 2020 | $251.0M | p. 103 | Shelter, Support & Housing Administration, by the amounts |
+| 2021 | $251.0M | p. 102 | Housing Secretariat and Shelter, Support & Housing Administration together, by the amounts |
+| 2022 | $275.3M | p. 100 | The same two programs together, by the amounts |
+| 2023 | $272.8M | p. 100 | Housing Secretariat, by the amounts |
+
+Only the 2019 book says where the subsidy is. For the other years, it is our reading of amounts that match. One-time payments to the corporation in 2022 (row 5182) and 2023 (row 5751) are separate.
 
 ## Payments between City programs labelled "From Current" and "To Current"
 

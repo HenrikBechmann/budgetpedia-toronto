@@ -25,8 +25,8 @@ const FLOWS: Flow[] = ['from', 'to']
 // The words of the brief's part 4. None may say that a given tax pays for a given program.
 const LINE: Record<Flow, [string, string]> = {
   from: ['Revenues, plus money from reserves, from other City programs, and from taxes and general revenue.', 'Revenues, plus money from reserves.'],
-  to: ['Expenses, plus money for reserves and capital, borrowing repaid, and costs and money passed on to other City programs.',
-    'Expenses, plus money for reserves and capital, and borrowing repaid.'],
+  to: ['Expenses, plus money for reserves, capital and investments, borrowing repaid, and costs and money passed on to other City programs.',
+    'Expenses, plus money for reserves, capital and investments, and borrowing repaid.'],
 }
 /** What a bar counts. The whole City has no other City programs outside it. */
 export const flowLine = (flow: Flow, city: boolean) => LINE[flow][city ? 1 : 0]

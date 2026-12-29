@@ -4,7 +4,7 @@
 //   node ai-scripts/check_trend.mjs               quick: each program or group with its services and activities in one of
 //                                                 its years, every measure for programs and up, and one in 40 of the rows below
 //   node ai-scripts/check_trend.mjs --years       the same selections in every year that has them (long)
-//   node ai-scripts/check_trend.mjs --part 1/5    a fifth of the selections: about two minutes each. Run them side by side, or one
+//   node ai-scripts/check_trend.mjs --part 1/5    a fifth of the selections: 7 to 16 minutes each on 2026-12-29, slowest when the machine is shared. Run them side by side, or one
 //                                                 after another when the machine is shared. Checks 4, 5, 10, 11, 13 and 14 run
 //                                                 in part 1
 //   node ai-scripts/check_trend.mjs --only 12,13  only these of the checks 4, 5 and 10 to 17, without the walk through the selections
@@ -245,8 +245,8 @@ function open(t, d, yi, lens, p, m, by, drill, name) {
       const title = [...named, ...steps].pop(), plain = s.aliases?.map(a => a.match(/^(.*) \([A-Z]+\d+\)$/)?.[1]).find(a => a && s.name.startsWith(`${a} (`)) ?? s.name
       if (model.display(t.level, title) !== s.name && title !== plain) bad[9].push(`${name} > ${s.name}: called ${title} inside`)
       if (cc) for (const k of new Set(sel[yi].idx.map(r => label(d, cc, r)))) if (!codes.has(k)) bad[9].push(`${name} > ${s.name}: no notes asked for on ${k}`)
-      // Selecting Revenues on the left changes the measure from net, where revenues are negative, to revenues
-      const sign = was === 'net' && now === 'revenues' ? -1 : 1
+      // Selecting Expenses on the left changes the measure from net, where expenses are negative, to expenses
+      const sign = was === 'net' && now === 'expenses' ? -1 : 1
       sel.forEach((x, i) => {
         const v = x.idx.length ? sign * x.val.reduce((a, b) => a + b, 0) : null
         if (near2(v, s.values[i])) return

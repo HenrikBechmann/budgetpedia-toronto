@@ -582,7 +582,7 @@ export default function App() {
         noAmounts={noAmounts} parts={parts} percent={!!fl && s.percent}
         extra={[
           ...(fl && !noAmounts && [A, B].some(x => x.all!.scope !== 'city') ? ["Money that moves between programs is in each program's bar, but not in the whole City's. So the programs' shares add up to more than 100%."] : []),
-          ...(!fl && (A.m === 'net' || B.m === 'net') ? [`Net cost: ${NET_NOTE}`] : []),
+          ...(!fl && (A.m === 'net' || B.m === 'net') ? [`Net operating: ${NET_NOTE}`] : []),
         ]}
         changeFrom={(scaled: number) => scaled / B.f >= MIN_BASE}
         yearNotes={yearNotes}
@@ -727,7 +727,7 @@ export default function App() {
         <p>
           <strong>These are approved budgets, not what was actually spent.</strong> The figures are pro forma normalized statements:
           our rearrangement of the City of Toronto's approved operating budgets into ordinary income statements, partly estimated.
-          Statement base: {c.statement_base}. Revenues are shown as positive amounts, except in net cost, which is expenses less revenues, so revenues count there as negative.
+          Statement base: {c.statement_base}. Revenues and expenses are shown as positive amounts, except in net operating, which is revenues less expenses, so expenses count there as negative.
         </p>
         {[...new Set([year, ...(s.mode === 'compare' ? [s.b.year] : [])])].sort().map(y => {
           const l = c.links[String(y)]

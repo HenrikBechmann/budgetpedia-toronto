@@ -68,6 +68,11 @@ KINDS = ("split", "balancing")
 STATUS = re.compile(r"approved (?:by|mappings,|grouping rules,|as a subtotal of the two lines above,) "
                     r"Henrik ([0-9]{4}-[0-9]{2}-[0-9]{2})(?: and ([0-9]{4}-[0-9]{2}-[0-9]{2}))?"
                     r"(?: \([A-Z][0-9]+\))?(?:; figures from cbrief-[0-9]{3})?")
+# The conditions that matches() and in_group() use. A file with any other match_ column has a condition that
+# would be ignored.
+RULE_MATCHES = {f"match_{c}" for c in ("expense_revenue", "program", "category", "source_row", "commitment_item")}
+GROUP_MATCHES = {f"match_{c}" for c in ("adj_type", "is_offset", "category", "sub_category", "commitment_item",
+                                        "source_row")}
 TOLERANCE = Decimal(1)  # dollars; the City's own file has a few cents of rounding
 
 
@@ -137,6 +142,13 @@ def differences(published, columns, year):
 
 def total(rows):
     return sum((Decimal(r["amount"]) for r in rows), ZERO)
+
+
+def match_column_problems(columns, used, name):
+    """Conditions that a mapping file has and the script doesn't use, or the other way around."""
+    has = {c for c in columns if c.startswith("match_")}
+    return ([f"{name} has a condition that the script doesn't use, {c}" for c in sorted(has - used)]
+            + [f"{name} has no column {c}" for c in sorted(used - has)])
 
 
 def matches(rule, row):
@@ -389,11 +401,16 @@ def main(year):
 
     published, columns = required("operating-budget", "working")
     journal, _ = required("journal-entries")
-    rules, _ = required("classification")
-    group_rules, _ = required("groups")
+    rules, rule_columns = required("classification")
+    group_rules, group_columns = required("groups")
     added_labels, _ = required("added-labels")
     expected, _ = required("expected-totals")
     expected_classes, _ = required("expected-classification")
+
+    unknown = (match_column_problems(rule_columns, RULE_MATCHES, f"{year}.classification.csv")
+               + match_column_problems(group_columns, GROUP_MATCHES, f"{year}.groups.csv"))
+    if unknown:
+        sys.exit("\n".join([*unknown, "Stopped. Nothing was written."]))
 
     failures = []
 

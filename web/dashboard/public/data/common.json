@@ -59,38 +59,6 @@
    "source": "docs/2019-budget-restated.md; 2020 budget book, PDF p. 136; output/ (pbrief-014 Report, Where the figures come from, note 5)"
   },
   {
-   "id": "water-waste-capital-2022",
-   "kind": "break",
-   "years": [
-    2021,
-    2022
-   ],
-   "lines": [
-    "To capital",
-    "Contributions to reserves"
-   ],
-   "below": [],
-   "codes": [],
-   "text": "Before 2022 the City labels the money that Toronto Water and Solid Waste put aside for capital as contributions to reserves ($963.6 million in 2021). From 2022 on, it shows here as money to capital. Add the two lines together before comparing. The surplus doesn't change.",
-   "source": "docs/2021-budget-restated.md"
-  },
-  {
-   "id": "capital-from-current-2024",
-   "kind": "break",
-   "years": [
-    2023,
-    2024
-   ],
-   "lines": [
-    "To capital",
-    "Contributions to reserves"
-   ],
-   "below": [],
-   "codes": [],
-   "text": "In 2023 the City labels almost all of the money it sets aside from operating revenues for capital (capital from current) as a contribution to capital, and from 2024 on as a contribution to reserve funds. Add the capital and reserve lines together before comparing.",
-   "source": "docs/2023-budget-restated.md"
-  },
-  {
    "id": "covid-support-2021-2023",
    "kind": "period",
    "years": [
@@ -119,7 +87,7 @@
     "Outsourcing"
    ],
    "codes": [],
-   "text": "Before 2026 the City lists the money its programs recover from the capital budget as revenue, in its category Transfers From Capital ($308.6 million in 2025). In 2026 it lists it as negative expenses instead ($337.5 million), inside Salaries and Service And Rent. Our statements take it off expenses in every year, so expenses as a whole can be compared. The City's own totals, and its categories, can't. Between our lines there is one small difference: in 2026, $10.4 million of it comes off outsourcing, and before 2026 it comes off direct service costs, apart from $78.1 million in 2020 that comes off grants and transfers.",
+   "text": "Before 2026 the City lists the money its programs recover from the capital budget as revenue, in its category Transfers From Capital ($308.6 million in 2025). In 2026 it lists it as negative expenses instead ($337.5 million), inside Salaries and Service And Rent. Our statements take it off expenses in every year, so expenses as a whole can be compared. The City's own totals, and its categories, can't. Between our lines there is one small difference: in 2026, $10.4 million of it comes off outsourcing, and before 2026 it comes off direct service costs. In 2020, $78.1 million labelled as a transfer from capital is different: we count it as provincial support.",
    "source": "docs/2026-budget-restated.md; docs/2025-budget-restated.md; docs/2020-budget-restated.md"
   },
   {
@@ -173,7 +141,7 @@
     "SC42",
     "SC43"
    ],
-   "text": "Until 2023 the City labels the money it sets aside from operating revenues for capital (capital from current) as a contribution to capital ($343.7 million in 2023). From 2024 on it labels it as a contribution to reserve funds ($287.0 million in 2024, $281.0 million in 2025, $156.9 million in 2026). So in 2024 Contribution To Capital falls from $1,365.8 million to $1,067.6 million, and Contribution To Reserves/Reserve Funds rises from $817.7 million to $1,147.3 million. Most of what is left in Contribution To Capital is money we add: what Toronto Water, Solid Waste and the Parking Authority put aside for capital ($1,065.9 million in 2024), which the City's detailed budgets leave out. Add the two lines together before comparing.",
+   "text": "Until 2023 the City labels the money it sets aside from operating revenues for capital (capital from current) as a contribution to capital ($343.7 million in 2023). From 2024 on it labels it as a contribution to reserve funds ($287.0 million in 2024, $281.0 million in 2025, $156.9 million in 2026). So in 2024 Contribution To Capital falls from $1,365.8 million to $1,067.6 million, and Contribution To Reserves/Reserve Funds rises from $817.7 million to $1,147.3 million. Most of what is left in Contribution To Capital is money we add: what Toronto Water, Solid Waste and the Parking Authority put aside for capital ($1,065.9 million in 2024), which the City's detailed budgets leave out. Add the two categories together before comparing. Our own statement lines don't have this break: they show the money under To capital in every year.",
    "source": "output/2023 and 2024.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/"
   },
   {
@@ -191,7 +159,7 @@
     "SC42",
     "SC43"
    ],
-   "text": "Before 2022 the City labels the money that Toronto Water and Solid Waste put aside for capital as contributions to reserves ($963.6 million in 2021). From 2022 on, its detailed budgets leave this money out. Our statements add it, with the Parking Authority's, as money moved inside the City, under Contribution To Capital ($996.3 million in 2022). So in 2022 Contribution To Reserves/Reserve Funds falls from $1,569.5 million to $679.1 million, and Contribution To Capital rises from $349.5 million to $1,344.0 million. Add the two lines together before comparing: $1,919.0 million in 2021, $2,023.1 million in 2022.",
+   "text": "Before 2022 the City labels the money that Toronto Water and Solid Waste put aside for capital as contributions to reserves ($963.6 million in 2021). From 2022 on, its detailed budgets leave this money out. Our statements add it, with the Parking Authority's, as money moved inside the City, under Contribution To Capital ($996.3 million in 2022). So in 2022 Contribution To Reserves/Reserve Funds falls from $1,569.5 million to $679.1 million, and Contribution To Capital rises from $349.5 million to $1,344.0 million. Add the two categories together before comparing: $1,919.0 million in 2021, $2,023.1 million in 2022. Our own statement lines don't have this break: they show the money under To capital in every year.",
    "source": "output/2021 and 2022.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/; docs/2021-budget-restated.md (change 2)"
   },
   {
@@ -211,7 +179,7 @@
     "SC37",
     "SC60"
    ],
-   "text": "Before 2026 the City lists the money its programs recover from the capital budget as revenue, in its category Transfers From Capital ($308.6 million in 2025). In 2026 it lists it as negative expenses instead ($337.5 million): $327.1 million in Salaries, under Other, and $10.4 million in Service And Rent, under Services. So Transfers From Capital ends in 2025, and Other turns negative in 2026 (−$302.5 million). The City's categories can't be compared across the change. Our statements take the recoveries off expenses in every year, so expenses as a whole can.",
+   "text": "Before 2026 the City lists the money its programs recover from the capital budget as revenue, in its category Transfers From Capital ($308.6 million in 2025). In 2026 it lists it as negative expenses instead ($337.5 million): $327.1 million in Salaries, under Other, and $10.4 million in Service And Rent, under Services. So Transfers From Capital ends in 2025, and Other turns negative in 2026 (−$302.5 million). The City's categories can't be compared across the change. Our statements take the recoveries off expenses in every year, so expenses as a whole can. One row in 2020, $78.1 million, isn't a recovery of that kind, and we count it as provincial support.",
    "source": "output/2025 and 2026.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/"
   },
   {
@@ -264,7 +232,7 @@
     "SC03",
     "SC11"
    ],
-   "text": "Workers' compensation (WSIB) costs moved from Disability to Benefits in 2021: $21.6 million in 2020, $24.2 million in 2021. So Disability falls to about $1.4 million from 2021.",
+   "text": "Workers' compensation (WSIB) costs moved from Disability to Benefits in 2021: $21.6 million in 2020, $24.1 million in 2021. So Disability falls to about $1.4 million from 2021 to 2023.",
    "source": "output/2020 and 2021.normalized-budget.csv; sessions/pbrief-014-category-codes.md, notes redrafted from output/"
   },
   {
@@ -459,7 +427,7 @@
     "P42",
     "S111"
    ],
-   "text": "In 2024 the detailed budget shows only $11.2 million of federal support in Toronto Shelter and Support Services. Another $250.3 million is in the City's corporate accounts, labelled only Other Recoveries. We think that it is federal money for sheltering refugee claimants. In 2025 the shelter division's own budget has $311.2 million of federal support. So its revenues rise, and its net cost falls, by more than the change in its funding.",
+   "text": "In 2024 the detailed budget shows only $11.2 million of federal support in Toronto Shelter and Support Services. Another $250.3 million is in the City's corporate accounts, labelled only Other Recoveries. We think that it is federal money for sheltering refugee claimants. In 2025 the shelter division's own budget has $311.2 million of federal support. So its revenues and its net operating figure rise by more than the change in its funding.",
    "source": "docs/2024-budget-restated.md (row 5218); output/2024 and output/2025"
   },
   {
@@ -478,7 +446,7 @@
     "S031",
     "S032"
    ],
-   "text": "Fines in Court Services' budget fall from $97.5 million in 2024 to $28.2 million in 2025, while fines in the City's corporate accounts rise from $102.5 million to $219.5 million. We think that most of the drop is fines that moved to the corporate accounts, because the 2025 budget book adds money, in Financial Operations and Control, for an Administrative Penalty System for speed and red light cameras. The City's files don't say so. So Court Services' net cost isn't comparable between the two years.",
+   "text": "Fines in Court Services' budget fall from $97.5 million in 2024 to $28.2 million in 2025, while fines in the City's corporate accounts rise from $102.5 million to $219.5 million. We think that most of the drop is fines that moved to the corporate accounts, because the 2025 budget book adds money, in Financial Operations and Control, for an Administrative Penalty System for speed and red light cameras. The City's files don't say so. So Court Services' net operating figure isn't comparable between the two years.",
    "source": "output/2024 and output/2025; 2025 budget book, PDF pp. 106 (Court Services' revenue falls by $69.3 million) and 111 (the penalty system)"
   },
   {
@@ -790,6 +758,141 @@
    ],
    "text": "We think that Social Policy & Analysis was renamed Social Policy in 2024. Its budget also grew, from $11.4 million to $20.4 million.",
    "source": "working/2023 and 2024.operating-budget.csv"
+  },
+  {
+   "id": "internal-charges-2020-programs",
+   "kind": "break",
+   "years": [
+    2019,
+    2020
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "P08",
+    "P11",
+    "P14",
+    "P18",
+    "P22",
+    "P24",
+    "P26",
+    "P29",
+    "P30",
+    "P31",
+    "P34",
+    "P36",
+    "P39",
+    "P40",
+    "P61"
+   ],
+   "text": "In 2020 the City stopped charging between most of its tax-supported divisions. So part of the change in this program's costs from 2019 to 2020 is only that change in accounting. Some programs look cheaper in 2020 because they no longer pay for other divisions' work. Others look more expensive because they no longer get paid for theirs. In the City's figures the charges and the payments for them nearly cancel out for the City as a whole.",
+   "source": "2020 budget book, PDF p. 136 (\"adjusted retroactively to remove interdepartmental charges and recoveries\") and p. 101"
+  },
+  {
+   "id": "human-services-2020",
+   "kind": "break",
+   "years": [
+    2019,
+    2020
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "P43"
+   ],
+   "text": "In 2020 the City moved $8.3 million and 87 positions into this program, from Children's Services, Shelter, Support & Housing Administration and Toronto Employment & Social Services, to set up the Human Services Integration Office.",
+   "source": "2020 budget book, PDF pp. 212 and 214"
+  },
+  {
+   "id": "cyber-security-2021",
+   "kind": "break",
+   "years": [
+    2020,
+    2021
+   ],
+   "lines": [],
+   "below": [],
+   "codes": [
+    "P24",
+    "P35"
+   ],
+   "text": "The Office of the Chief Information Security Officer has its own budget from 2021. In 2020 its work was in the budget of Technology Services: $11.3 million before revenues, and 39 positions, which then moved.",
+   "source": "2021 budget book, PDF pp. 475 and 476"
+  },
+  {
+   "id": "transit-fares-2021",
+   "kind": "break",
+   "years": [
+    2020,
+    2021
+   ],
+   "lines": [
+    "User fees and licences"
+   ],
+   "below": [],
+   "codes": [
+    "P56",
+    "P57"
+   ],
+   "text": "User fees and licences fall by $957.1 million in 2021, and $793.5 million of that is at the TTC, where fewer people were riding because of the pandemic. The City expected this to last through 2021. Government support for COVID-19 costs, a line of its own from 2021 to 2023, was meant to make up for much of it.",
+   "source": "output/2020 and 2021; 2021 budget book, PDF p. 25"
+  },
+  {
+   "id": "child-care-2025",
+   "kind": "break",
+   "years": [
+    2024,
+    2025
+   ],
+   "lines": [
+    "Federal support",
+    "Outsourcing"
+   ],
+   "below": [],
+   "codes": [
+    "P07"
+   ],
+   "text": "Federal support for Children's Services rises from $573.0 million to $1,045.4 million in 2025. Its outsourcing, mostly payments to child care operators, rises from $994.0 million to $1,560.8 million. We think that this is the same federal agreement on child care that began to raise both in 2023.",
+   "source": "output/2024 and 2025"
+  },
+  {
+   "id": "shelter-support-2026",
+   "kind": "break",
+   "years": [
+    2025,
+    2026
+   ],
+   "lines": [
+    "Contributions from reserves"
+   ],
+   "below": [],
+   "codes": [
+    "P42"
+   ],
+   "text": "In 2026, provincial and federal support for Toronto Shelter and Support Services falls from $597.3 million to $221.5 million. The program draws $327.7 million from reserves instead, up from $57.1 million. Money from reserves isn't revenue in our statements, so the program's net operating figure falls, even though its costs fall too.",
+   "source": "output/2025 and 2026; docs/2026-budget-restated.md"
+  },
+  {
+   "id": "reserves-and-capital",
+   "kind": "period",
+   "years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+   ],
+   "lines": [
+    "Contributions to reserves",
+    "Contributions from reserves"
+   ],
+   "below": [],
+   "codes": [],
+   "text": "The difference between money put into reserves and money taken out doesn't show how much the City's reserves grow or shrink. Money that goes into reserve funds for capital projects, such as the special levies, is under To capital. And some of what is taken out never came in through the operating budget: development charges, for example, go straight into a reserve fund.",
+   "source": "The cash rule (notes/2026-12-28-judgements-for-henrik.md); docs/"
   }
  ],
  "revision": {
@@ -850,8 +953,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "",
-    "amount": -12138953147.74,
-    "rows": 612
+    "amount": -12092922144.29,
+    "rows": 594
    },
    {
     "section": "Operating",
@@ -899,8 +1002,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "All other revenue",
-    "amount": -673975527.34,
-    "rows": 224
+    "amount": -627944523.89,
+    "rows": 206
    },
    {
     "section": "Operating",
@@ -955,36 +1058,36 @@
     "section": "Operating",
     "item": "Operating surplus",
     "group": "",
-    "amount": -1691886611.49,
-    "rows": 18955
+    "amount": -1645855608.04,
+    "rows": 18937
    },
    {
     "section": "Internal transfers",
     "item": "Contributions to reserves",
     "group": "",
-    "amount": 1374325816.63,
-    "rows": 361
+    "amount": 401218897.16,
+    "rows": 357
    },
    {
     "section": "Internal transfers",
     "item": "Contributions from reserves",
     "group": "",
-    "amount": -404040656.97,
-    "rows": 105
+    "amount": -450071660.42,
+    "rows": 123
    },
    {
     "section": "Internal transfers",
     "item": "Net reserves",
     "group": "",
-    "amount": 970285159.66,
-    "rows": 466
+    "amount": -48852763.26,
+    "rows": 480
    },
    {
     "section": "Internal transfers",
     "item": "To capital",
     "group": "",
-    "amount": 358280096.02,
-    "rows": 10
+    "amount": 1331387015.49,
+    "rows": 14
    },
    {
     "section": "Internal transfers",
@@ -1004,8 +1107,8 @@
     "section": "Internal transfers",
     "item": "Net internal transfers",
     "group": "",
-    "amount": 1691886611.49,
-    "rows": 479
+    "amount": 1645855608.04,
+    "rows": 497
    },
    {
     "section": "Balance",
@@ -1020,8 +1123,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "",
-    "amount": -12410026499.41,
-    "rows": 633
+    "amount": -12448513493.85,
+    "rows": 612
    },
    {
     "section": "Operating",
@@ -1034,8 +1137,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "Provincial support",
-    "amount": -2314365163.57,
-    "rows": 71
+    "amount": -2392428350.59,
+    "rows": 72
    },
    {
     "section": "Operating",
@@ -1069,15 +1172,15 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "All other revenue",
-    "amount": -722375542.24,
-    "rows": 220
+    "amount": -682799349.66,
+    "rows": 198
    },
    {
     "section": "Operating",
     "item": "Expenses",
     "group": "",
-    "amount": 10588750456.72,
-    "rows": 16659
+    "amount": 10666813643.74,
+    "rows": 16658
    },
    {
     "section": "Operating",
@@ -1097,8 +1200,8 @@
     "section": "Operating",
     "item": "Expenses",
     "group": "Grants and transfers",
-    "amount": 1638469706.72,
-    "rows": 213
+    "amount": 1716532893.74,
+    "rows": 212
    },
    {
     "section": "Operating",
@@ -1125,36 +1228,36 @@
     "section": "Operating",
     "item": "Operating surplus",
     "group": "",
-    "amount": -1821276042.69,
-    "rows": 17292
+    "amount": -1781699850.11,
+    "rows": 17270
    },
    {
     "section": "Internal transfers",
     "item": "Contributions to reserves",
     "group": "",
-    "amount": 1492208008.17,
-    "rows": 357
+    "amount": 419037859.05,
+    "rows": 353
    },
    {
     "section": "Internal transfers",
     "item": "Contributions from reserves",
     "group": "",
-    "amount": -391904021.21,
-    "rows": 125
+    "amount": -431480213.79,
+    "rows": 147
    },
    {
     "section": "Internal transfers",
     "item": "Net reserves",
     "group": "",
-    "amount": 1100303986.96,
-    "rows": 482
+    "amount": -12442354.74,
+    "rows": 500
    },
    {
     "section": "Internal transfers",
     "item": "To capital",
     "group": "",
-    "amount": 354306311.02,
-    "rows": 11
+    "amount": 1427476460.14,
+    "rows": 15
    },
    {
     "section": "Internal transfers",
@@ -1174,8 +1277,8 @@
     "section": "Internal transfers",
     "item": "Net internal transfers",
     "group": "",
-    "amount": 1821276042.69,
-    "rows": 496
+    "amount": 1781699850.11,
+    "rows": 518
    },
    {
     "section": "Balance",
@@ -1190,8 +1293,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "",
-    "amount": -13104521588.09,
-    "rows": 640
+    "amount": -13050431200.25,
+    "rows": 626
    },
    {
     "section": "Operating",
@@ -1239,8 +1342,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "All other revenue",
-    "amount": -667619948.22,
-    "rows": 208
+    "amount": -613529560.38,
+    "rows": 194
    },
    {
     "section": "Operating",
@@ -1302,36 +1405,36 @@
     "section": "Operating",
     "item": "Operating surplus",
     "group": "",
-    "amount": -1953456641.56,
-    "rows": 16667
+    "amount": -1899366253.72,
+    "rows": 16653
    },
    {
     "section": "Internal transfers",
     "item": "Contributions to reserves",
     "group": "",
-    "amount": 1569495247.16,
-    "rows": 344
+    "amount": 422857184.85,
+    "rows": 340
    },
    {
     "section": "Internal transfers",
     "item": "Contributions from reserves",
     "group": "",
-    "amount": -381086482.0,
-    "rows": 112
+    "amount": -435176869.84,
+    "rows": 126
    },
    {
     "section": "Internal transfers",
     "item": "Net reserves",
     "group": "",
-    "amount": 1188408765.16,
-    "rows": 456
+    "amount": -12319684.99,
+    "rows": 466
    },
    {
     "section": "Internal transfers",
     "item": "To capital",
     "group": "",
-    "amount": 339193018.43,
-    "rows": 7
+    "amount": 1485831080.74,
+    "rows": 11
    },
    {
     "section": "Internal transfers",
@@ -1358,8 +1461,8 @@
     "section": "Internal transfers",
     "item": "Net internal transfers",
     "group": "",
-    "amount": 1953456641.56,
-    "rows": 466
+    "amount": 1899366253.72,
+    "rows": 480
    },
    {
     "section": "Balance",
@@ -1374,8 +1477,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "",
-    "amount": -13908401803.36,
-    "rows": 738
+    "amount": -13841086464.76,
+    "rows": 720
    },
    {
     "section": "Operating",
@@ -1423,8 +1526,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "All other revenue",
-    "amount": -662043766.75,
-    "rows": 247
+    "amount": -594728428.15,
+    "rows": 229
    },
    {
     "section": "Operating",
@@ -1486,36 +1589,36 @@
     "section": "Operating",
     "item": "Operating surplus",
     "group": "",
-    "amount": -2007610831.7,
-    "rows": 19174
+    "amount": -1940295493.1,
+    "rows": 19156
    },
    {
     "section": "Internal transfers",
     "item": "Contributions to reserves",
     "group": "",
-    "amount": 679057231.63,
-    "rows": 396
+    "amount": 444469388.63,
+    "rows": 394
    },
    {
     "section": "Internal transfers",
     "item": "Contributions from reserves",
     "group": "",
-    "amount": -453687369.05,
-    "rows": 139
+    "amount": -521002707.65,
+    "rows": 157
    },
    {
     "section": "Internal transfers",
     "item": "Net reserves",
     "group": "",
-    "amount": 225369862.58,
-    "rows": 535
+    "amount": -76533319.02,
+    "rows": 551
    },
    {
     "section": "Internal transfers",
     "item": "To capital",
     "group": "",
-    "amount": 1344030731.03,
-    "rows": 11
+    "amount": 1578618574.03,
+    "rows": 13
    },
    {
     "section": "Internal transfers",
@@ -1535,8 +1638,8 @@
     "section": "Internal transfers",
     "item": "Net internal transfers",
     "group": "",
-    "amount": 2007610831.82,
-    "rows": 550
+    "amount": 1940295493.22,
+    "rows": 568
    },
    {
     "section": "Balance",
@@ -1551,8 +1654,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "",
-    "amount": -14976029142.16,
-    "rows": 779
+    "amount": -14893514935.05,
+    "rows": 758
    },
    {
     "section": "Operating",
@@ -1600,8 +1703,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "All other revenue",
-    "amount": -917962575.74,
-    "rows": 263
+    "amount": -835448368.63,
+    "rows": 242
    },
    {
     "section": "Operating",
@@ -1663,36 +1766,36 @@
     "section": "Operating",
     "item": "Operating surplus",
     "group": "",
-    "amount": -2123228483.02,
-    "rows": 19687
+    "amount": -2040714275.91,
+    "rows": 19666
    },
    {
     "section": "Internal transfers",
     "item": "Contributions to reserves",
     "group": "",
-    "amount": 817736256.6,
-    "rows": 281
+    "amount": 524253777.33,
+    "rows": 279
    },
    {
     "section": "Internal transfers",
     "item": "Contributions from reserves",
     "group": "",
-    "amount": -551962217.07,
-    "rows": 154
+    "amount": -634476424.18,
+    "rows": 175
    },
    {
     "section": "Internal transfers",
     "item": "Net reserves",
     "group": "",
-    "amount": 265774039.53,
-    "rows": 435
+    "amount": -110222646.85,
+    "rows": 454
    },
    {
     "section": "Internal transfers",
     "item": "To capital",
     "group": "",
-    "amount": 1365839084.82,
-    "rows": 12
+    "amount": 1659321564.09,
+    "rows": 14
    },
    {
     "section": "Internal transfers",
@@ -1712,8 +1815,8 @@
     "section": "Internal transfers",
     "item": "Net internal transfers",
     "group": "",
-    "amount": 2123228482.99,
-    "rows": 450
+    "amount": 2040714275.88,
+    "rows": 471
    },
    {
     "section": "Balance",
@@ -1728,8 +1831,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "",
-    "amount": -15392657854.78,
-    "rows": 694
+    "amount": -15316488914.21,
+    "rows": 674
    },
    {
     "section": "Operating",
@@ -1777,8 +1880,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "All other revenue",
-    "amount": -956720636.32,
-    "rows": 219
+    "amount": -880551695.75,
+    "rows": 199
    },
    {
     "section": "Operating",
@@ -1833,36 +1936,36 @@
     "section": "Operating",
     "item": "Operating surplus",
     "group": "",
-    "amount": -1638901426.54,
-    "rows": 18204
+    "amount": -1562732485.97,
+    "rows": 18184
    },
    {
     "section": "Internal transfers",
     "item": "Contributions to reserves",
     "group": "",
-    "amount": 1147332517.92,
-    "rows": 259
+    "amount": 505498199.65,
+    "rows": 257
    },
    {
     "section": "Internal transfers",
     "item": "Contributions from reserves",
     "group": "",
-    "amount": -1101942321.23,
-    "rows": 123
+    "amount": -1178111261.8,
+    "rows": 143
    },
    {
     "section": "Internal transfers",
     "item": "Net reserves",
     "group": "",
-    "amount": 45390196.69,
-    "rows": 382
+    "amount": -672613062.15,
+    "rows": 400
    },
    {
     "section": "Internal transfers",
     "item": "To capital",
     "group": "",
-    "amount": 1067626056.67,
-    "rows": 6
+    "amount": 1709460374.94,
+    "rows": 8
    },
    {
     "section": "Internal transfers",
@@ -1882,8 +1985,8 @@
     "section": "Internal transfers",
     "item": "Net internal transfers",
     "group": "",
-    "amount": 1638901426.13,
-    "rows": 391
+    "amount": 1562732485.56,
+    "rows": 411
    },
    {
     "section": "Balance",
@@ -1898,8 +2001,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "",
-    "amount": -16938773823.6,
-    "rows": 748
+    "amount": -16890348872.3,
+    "rows": 721
    },
    {
     "section": "Operating",
@@ -1947,15 +2050,15 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "All other revenue",
-    "amount": -1024520608.42,
-    "rows": 244
+    "amount": -976095657.12,
+    "rows": 217
    },
    {
     "section": "Operating",
     "item": "Expenses",
     "group": "",
-    "amount": 15121555473.84,
-    "rows": 19394
+    "amount": 15096555473.84,
+    "rows": 19393
    },
    {
     "section": "Operating",
@@ -1975,8 +2078,8 @@
     "section": "Operating",
     "item": "Expenses",
     "group": "Grants and transfers",
-    "amount": 2338018296.9,
-    "rows": 280
+    "amount": 2313018296.9,
+    "rows": 279
    },
    {
     "section": "Operating",
@@ -2003,36 +2106,43 @@
     "section": "Operating",
     "item": "Operating surplus",
     "group": "",
-    "amount": -1817218349.76,
-    "rows": 20142
+    "amount": -1793793398.46,
+    "rows": 20114
    },
    {
     "section": "Internal transfers",
     "item": "Contributions to reserves",
     "group": "",
-    "amount": 1402224049.19,
-    "rows": 270
+    "amount": 696810025.93,
+    "rows": 268
    },
    {
     "section": "Internal transfers",
     "item": "Contributions from reserves",
     "group": "",
-    "amount": -1254768288.31,
-    "rows": 140
+    "amount": -1303193239.61,
+    "rows": 167
    },
    {
     "section": "Internal transfers",
     "item": "Net reserves",
     "group": "",
-    "amount": 147455760.88,
-    "rows": 410
+    "amount": -606383213.68,
+    "rows": 435
    },
    {
     "section": "Internal transfers",
     "item": "To capital",
     "group": "",
-    "amount": 1117699644.66,
-    "rows": 7
+    "amount": 1823113667.92,
+    "rows": 9
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Investments",
+    "group": "",
+    "amount": 25000000.0,
+    "rows": 1
    },
    {
     "section": "Internal transfers",
@@ -2052,8 +2162,8 @@
     "section": "Internal transfers",
     "item": "Net internal transfers",
     "group": "",
-    "amount": 1817218349.89,
-    "rows": 420
+    "amount": 1793793398.59,
+    "rows": 448
    },
    {
     "section": "Balance",
@@ -2068,8 +2178,8 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "",
-    "amount": -16945286194.34,
-    "rows": 674
+    "amount": -16890325133.78,
+    "rows": 654
    },
    {
     "section": "Operating",
@@ -2117,15 +2227,15 @@
     "section": "Operating",
     "item": "Revenues",
     "group": "All other revenue",
-    "amount": -1106914570.68,
-    "rows": 221
+    "amount": -1051953510.12,
+    "rows": 201
    },
    {
     "section": "Operating",
     "item": "Expenses",
     "group": "",
-    "amount": 15696165335.4,
-    "rows": 17014
+    "amount": 15671165335.4,
+    "rows": 17013
    },
    {
     "section": "Operating",
@@ -2145,8 +2255,8 @@
     "section": "Operating",
     "item": "Expenses",
     "group": "Grants and transfers",
-    "amount": 2230395547.52,
-    "rows": 246
+    "amount": 2205395547.52,
+    "rows": 245
    },
    {
     "section": "Operating",
@@ -2173,36 +2283,43 @@
     "section": "Operating",
     "item": "Operating surplus",
     "group": "",
-    "amount": -1249120858.94,
-    "rows": 17688
+    "amount": -1219159798.38,
+    "rows": 17667
    },
    {
     "section": "Internal transfers",
     "item": "Contributions to reserves",
     "group": "",
-    "amount": 1214318096.54,
-    "rows": 256
+    "amount": 598623243.85,
+    "rows": 254
    },
    {
     "section": "Internal transfers",
     "item": "Contributions from reserves",
     "group": "",
-    "amount": -1676532640.01,
-    "rows": 92
+    "amount": -1731493700.57,
+    "rows": 112
    },
    {
     "section": "Internal transfers",
     "item": "Net reserves",
     "group": "",
-    "amount": -462214543.47,
-    "rows": 348
+    "amount": -1132870456.72,
+    "rows": 366
    },
    {
     "section": "Internal transfers",
     "item": "To capital",
     "group": "",
-    "amount": 1120887706.16,
-    "rows": 5
+    "amount": 1736582558.85,
+    "rows": 7
+   },
+   {
+    "section": "Internal transfers",
+    "item": "Investments",
+    "group": "",
+    "amount": 25000000.0,
+    "rows": 1
    },
    {
     "section": "Internal transfers",
@@ -2222,8 +2339,8 @@
     "section": "Internal transfers",
     "item": "Net internal transfers",
     "group": "",
-    "amount": 1249120858.7,
-    "rows": 356
+    "amount": 1219159798.14,
+    "rows": 377
    },
    {
     "section": "Balance",
@@ -4128,21 +4245,24 @@
  },
  "staffing": {
   "file": "output/staffing.csv",
-  "produced_on": "2026-12-26",
+  "produced_on": "2026-12-29",
   "notes": [
    "All positions taken as operating, as in the nearest year with a split (0 capital positions).",
    "Corporate account: no staff row.",
    "The count (25) appears to cover elected officials only: the program's salaries and benefits are $19.1 million. Our reading; the City doesn't say.",
    "The count (1) appears to cover elected officials only: the program's salaries and benefits are $2.5 million. Our reading; the City doesn't say.",
-   "Corporate accounts are left out of the refined products (Henrik, 2026-12-19). Their staff (parking tag operations, 394) are counted but have no program measure.",
+   "Corporate accounts are left out of the refined products (Henrik, 2026-12-19). Their staff are counted but have no program measure. Council's decision says that the 407 are 394 positions for parking tag operations and 13 for the Chief Transformation Office.",
    "Parking tag operations. Non-Program Expenditures' pay also holds central accounts, such as benefits to be distributed, sick pay and separation pay, which the detailed budget doesn't separate from the parking tag staff's pay. So no figure per position is given.",
    "From 2020 the detailed budget holds only the City's payments to the TRCA, with no salaries. In 2019 it held the TRCA's budget, but the 812.9 positions are a budget book total for an outside authority, and give an average of $51,000 of pay per position, too low to be operating positions alone. One year can't make a trend.",
    "The count (25) appears to cover elected officials only: the program's salaries and benefits are $19.2 million. Our reading; the City doesn't say.",
+   "Corporate accounts are left out of the refined products (Henrik, 2026-12-19). Their staff are counted but have no program measure. Of the 397, 394 are for parking tag operations. The City's files don't say what the other 3 are.",
    "The item's total (10.3) is from before changes made in the same item or, for 2023, by Council (difference -2). The budget book's total (8.3) includes them. Operating = book total less the item's 0 capital positions, so the changes are taken as operating positions.",
-   "The City gives 13,720 operating positions for the TTC as a whole (the agenda item). Split by each part's share of pay in the detailed budget: Wheel-Trans 4.52%. Tested on 2019, where the City gives both: 642.8 against the City's 637 (+0.9%). In 2022 the budget book gives 592 for Wheel-Trans (this method: about 566). Pay per position is the same for both parts by construction.",
-   "The TTC's operating count is split between its two programs by their shares of pay, so average pay per position is given for both together: it is the TTC's as a whole.",
+   "The City gives 13,720 operating positions for the TTC as a whole (the agenda item). Wheel-Trans's 623.0 are taken off, which leaves 13,097.0. The budget book's table of approved positions gives 623.0 for Wheel-Trans (2020 book, PDF p. 108). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
+   "The budget book's table of approved positions gives 623.0 for Wheel-Trans (2020 book, PDF p. 108). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
+   "Corporate accounts are left out of the refined products (Henrik, 2026-12-19). Their staff (parking tag operations, 394) are counted but have no program measure.",
    "All positions taken as operating, as the City states for 2019 and 2020 (2020 budget note p. 5: \"7,881.0 operating service delivery positions\"). No capital recoveries appear in the Police budget in any year.",
-   "The City gives 13,789 operating positions for the TTC as a whole (the agenda item). Split by each part's share of pay in the detailed budget: Wheel-Trans 4.14%. Tested on 2019, where the City gives both: 642.8 against the City's 637 (+0.9%). In 2022 the budget book gives 592 for Wheel-Trans (this method: about 566). Pay per position is the same for both parts by construction.",
+   "The City gives 13,789 operating positions for the TTC as a whole (the agenda item). Wheel-Trans's 591.0 are taken off, which leaves 13,198.0. The budget book's table of approved positions gives 591.0 for Wheel-Trans (2021 book, PDF p. 107). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
+   "The budget book's table of approved positions gives 591.0 for Wheel-Trans (2021 book, PDF p. 107). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
    "Council's count, from before the move of Social Housing System Management and part of Homeless and Housing First Solutions from Shelter, Support and Housing Administration. The decision lists neither service in this program ($72.3 million gross), but the detailed budget does ($646.9 million). The two programs' budgets together match the detailed budget's, so average pay and support are given for both together (P02 and P42: 1,140 operating positions). The 2023 budget note restates the 2022 count as 230, capital included; that doesn't fit the detailed budget's pay either.",
    "Council's 2022 staff counts, 50 operating positions for the Housing Secretariat and 1,090 for Shelter, Support and Housing Administration, are from before services moved between them. The detailed budget's pay is from after most of the move. So average pay and support per position are given for the two programs together. A year later the City restated the 2022 counts as 230 and 946.1, including positions paid from the capital budget.",
    "The count (25) appears to cover elected officials only: the program's salaries and benefits are $21.6 million. Our reading; the City doesn't say.",
@@ -4151,7 +4271,8 @@
    "Budget book total (1139.3) less a capital share of 4.90%, the mean of 2021 (budget note) and 2023 (agenda item).",
    "All positions taken as operating, as the City states for 2019, 2020, 2021 and 2026.",
    "The item's total (1806.8) is from before changes made in the same item or, for 2023, by Council (difference +2). The budget book's total (1808.8) includes them. Operating = book total less the item's 5 capital positions, so the changes are taken as operating positions.",
-   "The City gives 13,841 operating positions for the TTC as a whole (the 2023 budget note). Split by each part's share of pay in the detailed budget: Wheel-Trans 4.09%. Tested on 2019, where the City gives both: 642.8 against the City's 637 (+0.9%). In 2022 the budget book gives 592 for Wheel-Trans (this method: about 566). Pay per position is the same for both parts by construction.",
+   "The City gives 13,841 operating positions for the TTC as a whole (the 2023 budget note). Wheel-Trans's 592.0 are taken off, which leaves 13,249.0. The budget book's table of approved positions gives 592.0 for Wheel-Trans (2022 book, PDF p. 105). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
+   "The budget book's table of approved positions gives 592.0 for Wheel-Trans (2022 book, PDF p. 105). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
    "Budget book total (1883.3) less a capital share of 6.74%, the mean of 2021 (budget note) and 2023 (agenda item).",
    "The count (25) appears to cover elected officials only: the program's salaries and benefits are $22.2 million. Our reading; the City doesn't say.",
    "The item's total (485) is from before changes made in the same item or, for 2023, by Council (difference +74). The budget book's total (559) includes them. Operating = book total less the item's 16.1 capital positions, so the changes are taken as operating positions.",
@@ -4162,7 +4283,8 @@
    "The item's total (4797.2) is from before changes made in the same item or, for 2023, by Council (difference +24). The budget book's total (4821.2) includes them. Operating = book total less the item's 192 capital positions, so the changes are taken as operating positions.",
    "The item's total (336) is from before changes made in the same item or, for 2023, by Council (difference +1). The budget book's total (337) includes them. Operating = book total less the item's 0 capital positions, so the changes are taken as operating positions.",
    "The item's total (563) is from before changes made in the same item or, for 2023, by Council (difference +9). The budget book's total (572) includes them. Operating = book total less the item's 0 capital positions, so the changes are taken as operating positions.",
-   "The City gives 13,877 operating positions for the TTC as a whole (the agenda item). Split by each part's share of pay in the detailed budget: Wheel-Trans 4.17%. Tested on 2019, where the City gives both: 642.8 against the City's 637 (+0.9%). In 2022 the budget book gives 592 for Wheel-Trans (this method: about 566). Pay per position is the same for both parts by construction.",
+   "The City gives 13,877 operating positions for the TTC as a whole (the agenda item). The TTC's total is staff's recommended figure, from before Council's decision. Wheel-Trans's 611.0 are taken off, which leaves 13,266.0. The budget book's table of approved positions gives 611.0 for Wheel-Trans (2023 book, PDF p. 105). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
+   "The budget book's table of approved positions gives 611.0 for Wheel-Trans (2023 book, PDF p. 105). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year. The TTC's total is staff's recommended figure, from before Council's decision.",
    "The item's total (1896.3) is from before changes made in the same item or, for 2023, by Council (difference +15). The budget book's total (1911.3) includes them. Operating = book total less the item's 136 capital positions, so the changes are taken as operating positions.",
    "The item's total (1522) is from before changes made in the same item or, for 2023, by Council (difference +19). The budget book's total (1541) includes them. Operating = book total less the item's 235.3 capital positions, so the changes are taken as operating positions.",
    "The item's total (268) is from before changes made in the same item or, for 2023, by Council (difference +5). The budget book's total (273) includes them. Operating = book total less the item's 16 capital positions, so the changes are taken as operating positions.",
@@ -4170,17 +4292,20 @@
    "The item's total (553) is from before changes made in the same item or, for 2023, by Council (difference +1). The budget book's total (554) includes them. Operating = book total less the item's 2 capital positions, so the changes are taken as operating positions.",
    "The item's total (610.5) is from before changes made in the same item or, for 2023, by Council (difference +18). The budget book's total (628.5) includes them. Operating = book total less the item's 3 capital positions, so the changes are taken as operating positions.",
    "The item's total (1900.2) is from before changes made in the same item or, for 2023, by Council (difference +6). The budget book's total (1906.2) includes them. Operating = book total less the item's 5 capital positions, so the changes are taken as operating positions.",
-   "The City gives 14,422 operating positions for the TTC as a whole (the agenda item). Split by each part's share of pay in the detailed budget: Wheel-Trans 4.13%. Tested on 2019, where the City gives both: 642.8 against the City's 637 (+0.9%). In 2022 the budget book gives 592 for Wheel-Trans (this method: about 566). Pay per position is the same for both parts by construction.",
+   "The City gives 14,422 operating positions for the TTC as a whole (the agenda item). Wheel-Trans's 616.2 are taken off, which leaves 13,805.8. The budget book's table of approved positions gives 616.2 for Wheel-Trans (2024 book, PDF p. 110). The 616.2 is the table's total for 2024: 613.2, and 3.0 for new and enhanced services. It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
+   "The budget book's table of approved positions gives 616.2 for Wheel-Trans (2024 book, PDF p. 110). The 616.2 is the table's total for 2024: 613.2, and 3.0 for new and enhanced services. It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
    "The count (25) appears to cover elected officials only: the program's salaries and benefits are $23.1 million. Our reading; the City doesn't say.",
    "The count (1) appears to cover elected officials only: the program's salaries and benefits are $3.0 million. Our reading; the City doesn't say.",
    "The item's total (670.5) is from before changes made in the same item or, for 2023, by Council (difference +9.5). The budget book's total (680) includes them. Operating = book total less the item's 3 capital positions, so the changes are taken as operating positions.",
    "The item's total (5450.3) is from before changes made in the same item or, for 2023, by Council (difference +1.7). The budget book's total (5452) includes them. Operating = book total less the item's 260 capital positions, so the changes are taken as operating positions.",
    "The item's total (365) is from before changes made in the same item or, for 2023, by Council (difference +1). The budget book's total (366) includes them. Operating = book total less the item's 0 capital positions, so the changes are taken as operating positions.",
-   "The City gives 14,916 operating positions for the TTC as a whole (the agenda item). Split by each part's share of pay in the detailed budget: Wheel-Trans 3.90%. Tested on 2019, where the City gives both: 642.8 against the City's 637 (+0.9%). In 2022 the budget book gives 592 for Wheel-Trans (this method: about 566). Pay per position is the same for both parts by construction.",
+   "The City gives 14,916 operating positions for the TTC as a whole (the agenda item). Wheel-Trans's 617.0 are taken off, which leaves 14,299.0. The budget book's table of approved positions gives 617.0 for Wheel-Trans (2025 book, PDF p. 109). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
+   "The budget book's table of approved positions gives 617.0 for Wheel-Trans (2025 book, PDF p. 109). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
    "The count (25) appears to cover elected officials only: the program's salaries and benefits are $29.7 million. Our reading; the City doesn't say.",
    "The count (1) appears to cover elected officials only: the program's salaries and benefits are $3.1 million. Our reading; the City doesn't say.",
    "The item's total (700.5) is from before changes made in the same item or, for 2023, by Council (difference +3). The budget book's total (703.5) includes them. Operating = book total less the item's 2 capital positions, so the changes are taken as operating positions.",
-   "The City gives 15,299 operating positions for the TTC as a whole (the agenda item). Split by each part's share of pay in the detailed budget: Wheel-Trans 4.01%. Tested on 2019, where the City gives both: 642.8 against the City's 637 (+0.9%). In 2022 the budget book gives 592 for Wheel-Trans (this method: about 566). Pay per position is the same for both parts by construction."
+   "The City gives 15,299 operating positions for the TTC as a whole (the agenda item). Wheel-Trans's 675.0 are taken off, which leaves 14,624.0. The budget book's table of approved positions gives 675.0 for Wheel-Trans (2026 book, PDF p. 268). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year.",
+   "The budget book's table of approved positions gives 675.0 for Wheel-Trans (2026 book, PDF p. 268). It doesn't say how many are operating positions. We count them all as operating: in 2019, the one year when Council's decision splits each part, all 637 of Wheel-Trans's were, and the detailed budget shows no money from capital in Wheel-Trans in any year."
   ],
   "by_year": {
    "2019": {
@@ -5405,7 +5530,7 @@
      "n": 397.0,
      "source": "city",
      "method": "parking tag operations",
-     "note": 4,
+     "note": 8,
      "pay": 143285056.21,
      "off": 0.0,
      "support": 51825584.7,
@@ -5495,7 +5620,7 @@
      "n": 8.3,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 8,
+     "note": 9,
      "pay": 1147083.04,
      "off": 0.0,
      "support": 21698.12,
@@ -5777,33 +5902,33 @@
      "sources": "data/summaries/2020.staff-positions.csv row 61; data/summaries/2020.staff-positions.csv row 88; output/2020.normalized-budget.csv (Direct service costs)"
     },
     "P56": {
-     "n": 13100.1,
+     "n": 13097.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 9,
+     "method": "budget book's Wheel-Trans count",
+     "note": 10,
      "pay": 1448025600.0,
      "off": 3600000.0,
      "support": 337780998.92,
-     "ppp": 110535.09,
-     "spp": 25784.61,
+     "ppp": 110561.62,
+     "spp": 25790.72,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2020.staff-positions.csv row 65; mappings/staff-positions.estimates.csv (2020, P56); output/2020.normalized-budget.csv (Direct service costs)"
     },
     "P57": {
-     "n": 619.9,
+     "n": 623.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 9,
+     "method": "budget book's Wheel-Trans count",
+     "note": 11,
      "pay": 68515900.0,
      "off": 0.0,
      "support": 15416399.56,
-     "ppp": 110535.09,
-     "spp": 24869.17,
+     "ppp": 109977.37,
+     "spp": 24745.42,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2020.staff-positions.csv row 65; mappings/staff-positions.estimates.csv (2020, P57); output/2020.normalized-budget.csv (Direct service costs)"
     },
     "P58": {
@@ -6277,7 +6402,7 @@
      "n": 394.0,
      "source": "city",
      "method": "parking tag operations",
-     "note": 4,
+     "note": 12,
      "pay": 131400175.99,
      "off": 0.0,
      "support": 64153535.66,
@@ -6607,7 +6732,7 @@
      "n": 7524.0,
      "source": "estimate",
      "method": "all operating",
-     "note": 11,
+     "note": 13,
      "pay": 1097923300.0,
      "off": 0.0,
      "support": 28916099.03,
@@ -6664,33 +6789,33 @@
      "sources": "data/summaries/2021.staff-positions.csv row 47; output/2021.normalized-budget.csv (Direct service costs)"
     },
     "P56": {
-     "n": 13218.1,
+     "n": 13198.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 12,
+     "method": "budget book's Wheel-Trans count",
+     "note": 14,
      "pay": 1483591197.0,
      "off": 3600000.0,
      "support": 367817703.0,
-     "ppp": 112239.1,
-     "spp": 27826.82,
+     "ppp": 112410.3,
+     "spp": 27869.2,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2021.staff-positions.csv row 51; mappings/staff-positions.estimates.csv (2021, P56); output/2021.normalized-budget.csv (Direct service costs)"
     },
     "P57": {
-     "n": 570.9,
+     "n": 591.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 12,
+     "method": "budget book's Wheel-Trans count",
+     "note": 15,
      "pay": 64073800.0,
      "off": 0.0,
      "support": 14930499.56,
-     "ppp": 112239.1,
-     "spp": 26152.57,
+     "ppp": 108415.91,
+     "spp": 25263.11,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2021.staff-positions.csv row 51; mappings/staff-positions.estimates.csv (2021, P57); output/2021.normalized-budget.csv (Direct service costs)"
     },
     "P58": {
@@ -6774,7 +6899,7 @@
      "n": 50.0,
      "source": "city",
      "method": "measured together",
-     "note": 13,
+     "note": 16,
      "pay": 17834735.28,
      "off": 2240371.36,
      "support": 648086.0,
@@ -6782,7 +6907,7 @@
      "spp": 21481.36,
      "measure": true,
      "in_totals": true,
-     "mnote": 14,
+     "mnote": 17,
      "sources": "data/summaries/2022.staff-positions.csv row 4; mappings/staff-positions.estimates.csv (2022, P02); output/2022.normalized-budget.csv (Direct service costs)"
     },
     "P03": {
@@ -6879,7 +7004,7 @@
      "n": null,
      "source": "none",
      "method": "count does not fit the dollars",
-     "note": 15,
+     "note": 18,
      "pay": 21648967.46,
      "off": 0.0,
      "support": 1425570.76,
@@ -7149,7 +7274,7 @@
      "n": 554.5,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 16,
+     "note": 19,
      "pay": 53269254.33,
      "off": 0.0,
      "support": 2067045.13,
@@ -7164,7 +7289,7 @@
      "n": 394.0,
      "source": "city",
      "method": "parking tag operations",
-     "note": 4,
+     "note": 12,
      "pay": 202961910.14,
      "off": 0.0,
      "support": 64576220.23,
@@ -7344,7 +7469,7 @@
      "n": 1090.0,
      "source": "city",
      "method": "measured together",
-     "note": 17,
+     "note": 20,
      "pay": 116981034.09,
      "off": 6392022.1,
      "support": 23840666.13,
@@ -7352,7 +7477,7 @@
      "spp": 21481.36,
      "measure": true,
      "in_totals": true,
-     "mnote": 14,
+     "mnote": 17,
      "sources": "data/summaries/2022.staff-positions.csv row 7; mappings/staff-positions.estimates.csv (2022, P42); output/2022.normalized-budget.csv (Direct service costs)"
     },
     "P43": {
@@ -7374,7 +7499,7 @@
      "n": 1083.5,
      "source": "estimate",
      "method": "book total less capital share",
-     "note": 18,
+     "note": 21,
      "pay": 95523647.97,
      "off": 5396358.74,
      "support": 19260444.32,
@@ -7479,7 +7604,7 @@
      "n": 326.5,
      "source": "estimate",
      "method": "all operating",
-     "note": 19,
+     "note": 22,
      "pay": 29883331.57,
      "off": 0.0,
      "support": 44418486.45,
@@ -7494,7 +7619,7 @@
      "n": 7604.0,
      "source": "estimate",
      "method": "all operating",
-     "note": 11,
+     "note": 13,
      "pay": 1135269100.0,
      "off": 0.0,
      "support": 29759999.53,
@@ -7539,7 +7664,7 @@
      "n": 1803.8,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 20,
+     "note": 23,
      "pay": 161196368.01,
      "off": 1872072.0,
      "support": 33814913.47,
@@ -7551,40 +7676,40 @@
      "sources": "data/summaries/2022.staff-positions.csv row 45; mappings/staff-positions.estimates.csv (2022, P55); output/2022.normalized-budget.csv (Direct service costs)"
     },
     "P56": {
-     "n": 13274.6,
+     "n": 13249.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 21,
+     "method": "budget book's Wheel-Trans count",
+     "note": 24,
      "pay": 1505783911.0,
      "off": 3422400.0,
      "support": 380360504.59,
-     "ppp": 113433.58,
-     "spp": 28653.26,
+     "ppp": 113652.65,
+     "spp": 28708.62,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2022.staff-positions.csv row 58; mappings/staff-positions.estimates.csv (2022, P56); output/2022.normalized-budget.csv (Direct service costs)"
     },
     "P57": {
-     "n": 566.4,
+     "n": 592.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 21,
+     "method": "budget book's Wheel-Trans count",
+     "note": 25,
      "pay": 64250300.0,
      "off": 0.0,
      "support": 15039999.58,
-     "ppp": 113433.58,
-     "spp": 26553.67,
+     "ppp": 108530.91,
+     "spp": 25405.4,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2022.staff-positions.csv row 59; mappings/staff-positions.estimates.csv (2022, P57); output/2022.normalized-budget.csv (Direct service costs)"
     },
     "P58": {
      "n": 1756.4,
      "source": "estimate",
      "method": "book total less capital share",
-     "note": 22,
+     "note": 26,
      "pay": 180642800.9,
      "off": 10176932.47,
      "support": 123792193.85,
@@ -7766,7 +7891,7 @@
      "n": null,
      "source": "none",
      "method": "count does not fit the dollars",
-     "note": 23,
+     "note": 27,
      "pay": 22237903.25,
      "off": 0.0,
      "support": 1456961.94,
@@ -7796,7 +7921,7 @@
      "n": 542.9,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 24,
+     "note": 28,
      "pay": 58702291.35,
      "off": 2347156.32,
      "support": 747750.0,
@@ -7871,7 +7996,7 @@
      "n": 181.7,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 25,
+     "note": 29,
      "pay": 20391225.14,
      "off": 54287072.53,
      "support": 1547700.52,
@@ -7991,7 +8116,7 @@
      "n": 394.0,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 26,
+     "note": 30,
      "pay": 58343078.76,
      "off": 4130965.19,
      "support": 939673.5,
@@ -8021,7 +8146,7 @@
      "n": null,
      "source": "none",
      "method": "count does not fit the dollars",
-     "note": 27,
+     "note": 31,
      "pay": 2895234.58,
      "off": 0.0,
      "support": 24185.02,
@@ -8036,7 +8161,7 @@
      "n": 609.5,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 28,
+     "note": 32,
      "pay": 57118274.39,
      "off": 0.0,
      "support": 3167484.32,
@@ -8051,7 +8176,7 @@
      "n": 394.0,
      "source": "city",
      "method": "parking tag operations",
-     "note": 4,
+     "note": 12,
      "pay": 161273815.73,
      "off": 0.0,
      "support": 73696853.17,
@@ -8186,7 +8311,7 @@
      "n": 4629.2,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 29,
+     "note": 33,
      "pay": 335109721.04,
      "off": 22403335.38,
      "support": 55411823.43,
@@ -8246,7 +8371,7 @@
      "n": 337.0,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 30,
+     "note": 34,
      "pay": 35008099.86,
      "off": 143676.6,
      "support": 1026635.89,
@@ -8321,7 +8446,7 @@
      "n": 572.0,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 31,
+     "note": 35,
      "pay": 65988812.26,
      "off": 156057.66,
      "support": 3331620.41,
@@ -8366,7 +8491,7 @@
      "n": 326.5,
      "source": "estimate",
      "method": "all operating",
-     "note": 19,
+     "note": 22,
      "pay": 33465853.34,
      "off": 0.0,
      "support": 40273486.08,
@@ -8381,7 +8506,7 @@
      "n": 7690.0,
      "source": "estimate",
      "method": "all operating",
-     "note": 11,
+     "note": 13,
      "pay": 1192916500.0,
      "off": 0.0,
      "support": 35593499.92,
@@ -8438,40 +8563,40 @@
      "sources": "data/summaries/2023.staff-positions.csv row 48; output/2023.normalized-budget.csv (Direct service costs)"
     },
     "P56": {
-     "n": 13298.3,
+     "n": 13266.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 32,
+     "method": "budget book's Wheel-Trans count",
+     "note": 36,
      "pay": 1599611389.0,
      "off": 8243010.0,
      "support": 372832171.48,
-     "ppp": 120286.86,
-     "spp": 28036.08,
+     "ppp": 120579.78,
+     "spp": 28104.34,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2023.staff-positions.csv row 49; mappings/staff-positions.estimates.csv (2023, P56); output/2023.normalized-budget.csv (Direct service costs)"
     },
     "P57": {
-     "n": 578.7,
+     "n": 611.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 32,
+     "method": "budget book's Wheel-Trans count",
+     "note": 37,
      "pay": 69609411.0,
      "off": 0.0,
      "support": 14837857.18,
-     "ppp": 120286.86,
-     "spp": 25639.98,
+     "ppp": 113927.02,
+     "spp": 24284.55,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2023.staff-positions.csv row 49; mappings/staff-positions.estimates.csv (2023, P57); output/2023.normalized-budget.csv (Direct service costs)"
     },
     "P58": {
      "n": 1775.3,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 33,
+     "note": 38,
      "pay": 184714028.88,
      "off": 11896473.32,
      "support": 133727990.74,
@@ -8516,7 +8641,7 @@
      "n": 1305.7,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 34,
+     "note": 39,
      "pay": 117549917.48,
      "off": 23640079.12,
      "support": 60746923.13,
@@ -8548,7 +8673,7 @@
      "n": 257.0,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 35,
+     "note": 40,
      "pay": 29274956.83,
      "off": 2114756.37,
      "support": 1116380.13,
@@ -8653,7 +8778,7 @@
      "n": null,
      "source": "none",
      "method": "count does not fit the dollars",
-     "note": 36,
+     "note": 41,
      "pay": 22738764.95,
      "off": 0.0,
      "support": 1795481.35,
@@ -8668,7 +8793,7 @@
      "n": 552.0,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 37,
+     "note": 42,
      "pay": 78906916.54,
      "off": 309660.52,
      "support": 3615372.97,
@@ -8908,7 +9033,7 @@
      "n": null,
      "source": "none",
      "method": "count does not fit the dollars",
-     "note": 27,
+     "note": 31,
      "pay": 2905271.31,
      "off": 0.0,
      "support": 24185.02,
@@ -8923,7 +9048,7 @@
      "n": 625.5,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 38,
+     "note": 43,
      "pay": 64153369.54,
      "off": 217318.0,
      "support": 3453111.03,
@@ -8938,7 +9063,7 @@
      "n": 394.0,
      "source": "city",
      "method": "parking tag operations",
-     "note": 4,
+     "note": 12,
      "pay": 269227979.33,
      "off": 0.0,
      "support": 73683380.67,
@@ -9253,7 +9378,7 @@
      "n": 326.5,
      "source": "estimate",
      "method": "all operating",
-     "note": 19,
+     "note": 22,
      "pay": 31038109.8,
      "off": 0.0,
      "support": 48455687.8,
@@ -9268,7 +9393,7 @@
      "n": 8098.0,
      "source": "estimate",
      "method": "all operating",
-     "note": 11,
+     "note": 13,
      "pay": 1236039200.0,
      "off": 0.0,
      "support": 38448200.53,
@@ -9313,7 +9438,7 @@
      "n": 1901.2,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 39,
+     "note": 44,
      "pay": 180671039.0,
      "off": 2339276.0,
      "support": 36124942.11,
@@ -9325,33 +9450,33 @@
      "sources": "data/summaries/2024.staff-positions.csv row 50; mappings/staff-positions.estimates.csv (2024, P55); output/2024.normalized-budget.csv (Direct service costs)"
     },
     "P56": {
-     "n": 13825.7,
+     "n": 13805.8,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 40,
+     "method": "budget book's Wheel-Trans count",
+     "note": 45,
      "pay": 1695861004.0,
      "off": 10329110.0,
      "support": 425554193.16,
-     "ppp": 122660.06,
-     "spp": 30779.94,
+     "ppp": 122836.85,
+     "spp": 30824.31,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2024.staff-positions.csv row 52; mappings/staff-positions.estimates.csv (2024, P56); output/2024.normalized-budget.csv (Direct service costs)"
     },
     "P57": {
-     "n": 596.3,
+     "n": 616.2,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 40,
+     "method": "budget book's Wheel-Trans count",
+     "note": 46,
      "pay": 73142331.0,
      "off": 0.0,
      "support": 12279509.17,
-     "ppp": 122660.06,
-     "spp": 20592.84,
+     "ppp": 118699.01,
+     "spp": 19927.8,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2024.staff-positions.csv row 52; mappings/staff-positions.estimates.csv (2024, P57); output/2024.normalized-budget.csv (Direct service costs)"
     },
     "P58": {
@@ -9540,7 +9665,7 @@
      "n": null,
      "source": "none",
      "method": "count does not fit the dollars",
-     "note": 41,
+     "note": 47,
      "pay": 23066732.29,
      "off": 0.0,
      "support": 1157815.96,
@@ -9810,7 +9935,7 @@
      "n": null,
      "source": "none",
      "method": "count does not fit the dollars",
-     "note": 42,
+     "note": 48,
      "pay": 2986385.25,
      "off": 0.0,
      "support": 24185.02,
@@ -9825,7 +9950,7 @@
      "n": 677.0,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 43,
+     "note": 49,
      "pay": 71470172.75,
      "off": 217317.0,
      "support": 4073775.83,
@@ -9840,7 +9965,7 @@
      "n": 394.0,
      "source": "city",
      "method": "parking tag operations",
-     "note": 4,
+     "note": 12,
      "pay": 265200903.38,
      "off": 0.0,
      "support": 65104115.76,
@@ -9975,7 +10100,7 @@
      "n": 5192.0,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 44,
+     "note": 50,
      "pay": 387913260.76,
      "off": 45840538.06,
      "support": 64453384.1,
@@ -10035,7 +10160,7 @@
      "n": 366.0,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 45,
+     "note": 51,
      "pay": 41982425.63,
      "off": 0.0,
      "support": 857422.04,
@@ -10155,7 +10280,7 @@
      "n": 326.5,
      "source": "estimate",
      "method": "all operating",
-     "note": 19,
+     "note": 22,
      "pay": 33905195.01,
      "off": 0.0,
      "support": 54732291.8,
@@ -10170,7 +10295,7 @@
      "n": 8207.0,
      "source": "estimate",
      "method": "all operating",
-     "note": 11,
+     "note": 13,
      "pay": 1350313099.98,
      "off": 0.0,
      "support": 39556634.73,
@@ -10227,33 +10352,33 @@
      "sources": "data/summaries/2025.staff-positions.csv row 54; output/2025.normalized-budget.csv (Direct service costs)"
     },
     "P56": {
-     "n": 14333.8,
+     "n": 14299.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 46,
+     "method": "budget book's Wheel-Trans count",
+     "note": 52,
      "pay": 1897549490.0,
      "off": 8758710.0,
      "support": 438779390.45,
-     "ppp": 132382.79,
-     "spp": 30611.52,
+     "ppp": 132705.05,
+     "spp": 30686.02,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2025.staff-positions.csv row 55; mappings/staff-positions.estimates.csv (2025, P56); output/2025.normalized-budget.csv (Direct service costs)"
     },
     "P57": {
-     "n": 582.2,
+     "n": 617.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 46,
+     "method": "budget book's Wheel-Trans count",
+     "note": 53,
      "pay": 77072200.0,
      "off": 0.0,
      "support": 10779399.77,
-     "ppp": 132382.79,
-     "spp": 18514.94,
+     "ppp": 124914.42,
+     "spp": 17470.66,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2025.staff-positions.csv row 55; mappings/staff-positions.estimates.csv (2025, P57); output/2025.normalized-budget.csv (Direct service costs)"
     },
     "P58": {
@@ -10442,7 +10567,7 @@
      "n": null,
      "source": "none",
      "method": "count does not fit the dollars",
-     "note": 47,
+     "note": 54,
      "pay": 29744761.52,
      "off": 0.0,
      "support": 1303130.98,
@@ -10712,7 +10837,7 @@
      "n": null,
      "source": "none",
      "method": "count does not fit the dollars",
-     "note": 48,
+     "note": 55,
      "pay": 3117124.72,
      "off": 0.0,
      "support": 24524.71,
@@ -10727,7 +10852,7 @@
      "n": 701.5,
      "source": "estimate",
      "method": "book total less capital",
-     "note": 49,
+     "note": 56,
      "pay": 81353757.95,
      "off": 217317.0,
      "support": 3320722.12,
@@ -10742,7 +10867,7 @@
      "n": 394.0,
      "source": "city",
      "method": "parking tag operations",
-     "note": 4,
+     "note": 12,
      "pay": 85373366.0,
      "off": 0.0,
      "support": 62433203.9,
@@ -11072,7 +11197,7 @@
      "n": 8419.0,
      "source": "estimate",
      "method": "all operating",
-     "note": 11,
+     "note": 13,
      "pay": 1553330520.0,
      "off": 0.0,
      "support": 39460299.64,
@@ -11129,33 +11254,33 @@
      "sources": "data/summaries/2026.staff-positions.csv row 50; output/2026.normalized-budget.csv (Direct service costs)"
     },
     "P56": {
-     "n": 14685.1,
+     "n": 14624.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 50,
+     "method": "budget book's Wheel-Trans count",
+     "note": 57,
      "pay": 2047562309.39,
      "off": 0.0,
      "support": 411594795.45,
-     "ppp": 139431.29,
-     "spp": 28028.06,
+     "ppp": 140013.83,
+     "spp": 28145.16,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2026.staff-positions.csv row 51; mappings/staff-positions.estimates.csv (2026, P56); output/2026.normalized-budget.csv (Direct service costs)"
     },
     "P57": {
-     "n": 613.9,
+     "n": 675.0,
      "source": "estimate",
-     "method": "TTC split by pay",
-     "note": 50,
+     "method": "budget book's Wheel-Trans count",
+     "note": 58,
      "pay": 85596960.0,
      "off": 0.0,
      "support": 10408413.81,
-     "ppp": 139431.29,
-     "spp": 16954.58,
+     "ppp": 126810.31,
+     "spp": 15419.87,
      "measure": true,
      "in_totals": true,
-     "mnote": 10,
+     "mnote": -1,
      "sources": "data/summaries/2026.staff-positions.csv row 51; mappings/staff-positions.estimates.csv (2026, P57); output/2026.normalized-budget.csv (Direct service costs)"
     },
     "P58": {

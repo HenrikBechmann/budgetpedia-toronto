@@ -83,6 +83,7 @@ PRODUCTS = ROOT / "data/products"
 REVISIONS = PRODUCTS / "revisions.csv"
 REVISION_COLUMNS = ["year", "revision", "file", "sha256", "published_on"]
 CREDIT = "Budgetpedia (Henrik Bechmann)"
+OUR_LICENCE = "Our own work in this file is under the Creative Commons Attribution 4.0 licence (CC BY 4.0). You may use it if you credit Budgetpedia."
 LICENCE = "Contains information licensed under the Open Government Licence – Toronto"
 LICENCE_LINK = "https://open.toronto.ca/open-data-licence/"
 MAPPINGS_LINK = "https://github.com/HenrikBechmann/budgetpedia-toronto/blob/main/mappings/"
@@ -246,10 +247,14 @@ def year_notes(rows, rules, year):
     if (abs(internal) >= 1) != ("internal_charges" in block):  # under a dollar is rounding, and is left in total expenses
         stop(f"the {year} internal charges come to {internal:,.2f} dollars, so the year's block " + (
             "has to explain them in \"internal_charges\"" if abs(internal) >= 1 else "can't have \"internal_charges\""))
+    def millions(dollars):
+        shown = f"{abs(dollars) / 1000000:,.1f}"
+        return ("-" if dollars < 0 and shown != "0.0" else "") + f"${shown}M"
+
     values = {}
     for name, (kind, *how) in {**shared.FIGURES, **block["figures"]}.items():
         if kind == "millions":
-            values[name] = f"${add_up(rows, how[0]) * how[1] / 1000000:,.1f}M"
+            values[name] = millions(add_up(rows, how[0]) * how[1])
         elif kind == "dollars":  # to the cent, for an amount too small to show in millions; whole dollars without cents
             amount = add_up(rows, how[0]) * how[1]
             values[name] = f"${amount:,.0f}" if amount == amount.to_integral_value() else f"${amount:,.2f}"
@@ -259,7 +264,7 @@ def year_notes(rows, rules, year):
                 stop(f"the figure {name} ({year}) should be more than zero, but it is {left}")
             values[name] = f"${left:,.1f}M"
         elif kind == "without":  # the rows of one filter, less the rows of another
-            values[name] = f"${(add_up(rows, how[0]) - add_up(rows, how[1])) * how[2] / 1000000:,.1f}M"
+            values[name] = millions((add_up(rows, how[0]) - add_up(rows, how[1])) * how[2])
         elif kind == "percent":
             values[name] = f"{add_up(rows, how[0]) / add_up(rows, how[1]):.0%}"
         elif kind == "rows":
@@ -470,6 +475,7 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
         f"Statement base: City of Toronto budgets. Source: the City's {year} detailed budget (its approved operating budget spreadsheet), "
         f"{sum(x['row_kind'] == 'published' for x in rows):,} rows, plus {sum(x['row_kind'] == 'journal' for x in rows)} added by us. "
         "These are approved budget amounts, not actual results.",
+        OUR_LICENCE,
         LICENCE,
     ], widths, landscape=False)
     put(ws, "A2", ws["A2"].value, bold=True)
@@ -524,8 +530,8 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     section("Net internal transfers: where the surplus goes")
     t = lambda label: f"={total(('type', q('transfer')), ('line', q(label)))}/1000000"
     a, b = (line(x, t(x), note, key=("transfer", x)) for x, note in notes["transfers"][:2])  # to and from reserves
-    net = line("Net reserves", f"=B{a}+B{b}", "Negative: this budget takes more out of reserves than it puts in." if statement["Net reserves", ""] < 0
-               else "Positive: this budget puts more into reserves than it takes out.", None, "sub", "net reserves")
+    net = line("Net reserves", f"=B{a}+B{b}", "The two lines above, together. It doesn't show how much the City's reserves grow or shrink: "
+               "money for capital reserve funds is under To capital, and some of what is drawn never came in through the operating budget.", None, "sub", "net reserves")
     others = [line(x, t(x), note, key=("transfer", x)) for x, note in notes["transfers"][2:]]
     nt = line("Net internal transfers", f"=B{net}+SUM(B{others[0]}:B{others[-1]})", "", None, "total", ("transfer", None))
     r += 1
@@ -583,9 +589,10 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
     bridge("Normalized", [f"=SUM({c}{start}:{c}{end - 1})" for c in "BCD"], "Matches the Statement sheet.", "total")
     for c, k in zip("BCD", ("revenue", "expense", "transfer")):
         check[("From City to normalized", f"{c}{end}")] = (k, None)
-    ws.merge_cells(f"A{r + 1}:G{r + 1}")
-    put(ws, f"A{r + 1}", notes["steps_footnote"], color=GREY, italic=True, wrap=True)
-    height(ws, r + 1, (notes["steps_footnote"], sum(widths)))
+    if notes["steps_footnote"]:
+        ws.merge_cells(f"A{r + 1}:G{r + 1}")
+        put(ws, f"A{r + 1}", notes["steps_footnote"], color=GREY, italic=True, wrap=True)
+        height(ws, r + 1, (notes["steps_footnote"], sum(widths)))
     ws.freeze_panes = f"B{start}"
 
     # Groups
@@ -769,7 +776,8 @@ def build(rows, rules, statement, notes, year, revision, history, agreed, made):
 
     rule_block("Change rules", [(code, *words) for code, words in notes["change_rules"].items()], "rule", "Total, change rules")
     rule_block("Group rules", [(code, notes["rule_names"][code], why) for code, why in notes["group_reasons"].items()]
-               + [("(blank)", "Transfers, which have no group rule", "Money moved inside the City, and debt principal, are neither revenue nor expenses. So these rows aren't in a group.")],
+               + [("(blank)", "Transfers, which have no group rule", "Money moved inside the City, " + (
+                   "debt principal and investments" if "Investments" in [x for x, _ in notes["transfers"]] else "and debt principal,") + " are neither revenue nor expenses. So these rows aren't in a group.")],
                "group_rule", "Total, group rules and transfers")
 
     # Changes

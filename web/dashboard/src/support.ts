@@ -186,7 +186,7 @@ function oneYear(f: SupportFile, s: SupportState, b: YearSums): Row[] {
   rows.push({ kind: 'row', look: 'sum', key: NEED, name: ALL_GROUPS, section: NEEDS, within: '', mids: cells(b.needTotal), last: last(b.needTotal), bar: null })
 
   const c = b.corporate
-  const accounts = [REVENUE, '− Set aside for reserves, capital and debt repayment', '+ Drawn from reserves, and parking dividend']
+  const accounts = [REVENUE, '− Set aside for reserves, capital, investments and debt repayment', '+ Drawn from reserves, and parking dividend']
   rows.push(head(PROVIDES, accounts, '= Provides to the groups above'))
   rows.push({
     kind: 'row', key: CORPORATE, id: CORPORATE, name: ACCOUNTS, section: PROVIDES, within: '',
@@ -316,7 +316,7 @@ export function supportNotes(f: SupportFile, s: SupportState): string[] {
   const notes = [
     'These are approved budgets, not actual spending. The table shows what each group needs, not whether that is the right amount.',
     'Most taxes go into one pool, so this doesn’t say that a given tax pays for a given group.',
-    `Property tax here includes special levies, such as the City Building Fund, which the City’s budget book leaves out of its total: ${levies}. The corporate accounts put the same amount into reserves, for transit and housing projects.`,
+    `Property tax here includes special levies, such as the City Building Fund, which the City’s budget book leaves out of its total: ${levies}. The corporate accounts set the same amount aside for transit and housing projects.`,
   ]
   if (compare === null) {
     notes.push('Corporate accounts hold the City’s money and costs that belong to no program, such as the land transfer tax, investment income and debt. The split of debt payments between interest and repayment is our estimate.')

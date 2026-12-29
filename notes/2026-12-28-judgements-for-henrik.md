@@ -531,7 +531,9 @@ The other 10 stay as first answered. Six of these decisions change our statement
 
 **The rule:** a draw from a reserve or reserve fund is an internal transfer, not revenue. The one exception is the provincial gas tax.
 
-**Why:** the budget is on a cash basis, not an accrual basis. Money that comes out of a reserve and is posted to revenue is an accrual entry, so it has no place in the statement as revenue.
+**Why:** we count money once, when it comes in from outside the City. Money in a reserve came in earlier, so taking it out isn't revenue.
+
+**This reason was corrected on 2026-12-29, and Henrik approved the new wording.** We first gave the City's own basis as the reason: the budget is on a cash basis, so a reserve draw posted to revenue is an accrual entry. The City's budget books don't support that. They call the basis "modified cash", and the books for 2023 to 2026 say that it includes reserve draws (2023 PDF p. 77, 2024 p. 81, 2025 p. 91, 2026 p. 91). The books for 2019 to 2022 give the name without that sentence (2019 and 2020 p. 86, 2021 p. 84, 2022 p. 55), but their detailed budgets list the draws among revenues. So the rule is our choice, not the City's, and the pages say so. No figure changes. Don't call our method cash basis accounting: the amounts are the City's, and we leave debt principal out of expenses.
 
 **The exception is our correction to the City's record.** The gas tax stays revenue, as provincial support, $91.6 million in every year. Wherever we show it, we say that this is our correction:
 

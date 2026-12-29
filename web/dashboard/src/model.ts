@@ -85,7 +85,7 @@ export const groupingsOf = (lens: Lens) => {
 }
 
 export const MEASURE_NAMES: Record<Measure, string> = {
-  expenses: 'Expenses', revenues: 'Revenues', transfers: 'Internal transfers', net: 'Net cost (expenses less revenues)',
+  expenses: 'Expenses', revenues: 'Revenues', transfers: 'Internal transfers', net: 'Net operating (revenues less expenses)',
 }
 
 /**
@@ -100,8 +100,8 @@ export const isFlow = (m: Choice): m is Flow => m === 'from' || m === 'to'
 /** The measure of rows in a choice's place: Revenues for "comes from", Expenses for "goes". */
 export const plainMeasure = (m: Choice): Measure => (m === 'from' ? 'revenues' : m === 'to' ? 'expenses' : m)
 
-/** Said under net cost wherever it shows (Henrik, 2026-12-24). */
-export const NET_NOTE = "This leaves out transfers, such as money from reserves, so it can differ from the net budget in the City's budget book."
+/** Said under net operating wherever it shows (Henrik, 2026-12-24). It was "net cost", expenses less revenues, until 2026-12-29 (Henrik). */
+export const NET_NOTE = "Above zero, it brings in more than it costs. Below zero, it costs more than it brings in, as most programs do. This leaves out transfers, such as money from reserves, so it can differ from the net budget in the City's budget book, which is expenses less revenues."
 
 const TYPE_NAMES: Record<string, string> = { expense: 'Expenses', revenue: 'Revenues', transfer: 'Internal transfers' }
 const TYPE_MEASURE: Record<string, Measure> = { expense: 'expenses', revenue: 'revenues', transfer: 'transfers' }
@@ -123,7 +123,7 @@ export function effectiveMeasure(lens: Lens, path: string[], m: Measure): Measur
   return m
 }
 
-/** A row's value under a measure, or null if the measure leaves it out. Revenues are shown as positive amounts. */
+/** A row's value under a measure, or null if the measure leaves it out. Revenues are shown as positive amounts. In net operating, expenses are negative. */
 export function rowValue(d: YearData, r: number, m: RowMeasure): number | null {
   const t = label(d, 'type', r)
   const a = d.amount[r]
@@ -132,7 +132,7 @@ export function rowValue(d: YearData, r: number, m: RowMeasure): number | null {
     case 'expenses': return t === 'expense' ? a : null
     case 'revenues': return t === 'revenue' ? -a : null
     case 'transfers': return t === 'transfer' ? a : null
-    case 'net': return t === 'transfer' ? null : a
+    case 'net': return t === 'transfer' ? null : -a
   }
 }
 
@@ -602,7 +602,7 @@ export function pct(v: number | null, digits = 1): string {
 }
 
 /**
- * Shares mean nothing where amounts of both signs are added up, as in net cost and internal transfers,
+ * Shares mean nothing where amounts of both signs are added up, as in net operating and internal transfers,
  * and a percentage change means nothing from a negative or very small amount (Henrik, 2026-12-22).
  */
 export const sharesShown = (m: Measure) => m === 'expenses' || m === 'revenues'
@@ -1304,7 +1304,7 @@ function selected(ds: YearData[], sel: Selected[]): Pick<CodeLines, 'sel' | 'pro
 }
 
 /**
- * A selection's lines by inputs (cbrief-045, item 8): our statement's lines, or for net cost, revenues and expenses first,
+ * A selection's lines by inputs (cbrief-045, item 8): our statement's lines, or for net operating, revenues and expenses first,
  * as One panel breaks it down (breakdown). The selection is followed by its codes, as codeTrend does. The codes are the
  * selection's own.
  */

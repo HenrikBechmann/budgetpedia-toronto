@@ -701,7 +701,7 @@ Each entry in `sessions/agenda.md` was compared with the files. No new finding.
 
 Done by the planner session on 2026-12-28, with its own code. All six findings are confirmed.
 
-- **C-01:** Wheel-Trans's own line was read in the budget books for 2021, 2022 and 2024 to 2026, on the pages cited. In 2026 the two parts add up to Council's total (17,969 and 675, 18,644 together). The seven gaps and the average pay were recomputed from `output/staffing.csv`, and match to within $6. That all of these positions are operating is still an assumption, supported by 2019.
+- **C-01:** Wheel-Trans's count was seen for all seven years, 2020 to 2026: on the pages cited, except 2024's, which was read in that year's book on p. 110. In 2026 the two parts add up to Council's total (17,969 and 675, 18,644 together). The seven gaps and the average pay were recomputed from `output/staffing.csv`, and match to within $6. That all of these positions are operating is still an assumption, supported by 2019.
 - **C-02:** the sentence is on PDF p. 26 of 2019.EX2.5.
 - **C-03:** the two rows' labels add up to $24.149 million in 2021. What stays in Disability is $1.4 million in 2021 to 2023, then $1.8, $2.0 and $3.5 million.
 - **C-04:** the pairs match in 2022 to 2025, and not in 2026.

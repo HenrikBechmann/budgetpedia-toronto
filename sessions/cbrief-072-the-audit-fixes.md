@@ -199,7 +199,118 @@ The planner does this, in one go: merge the branch, upload the eight spreadsheet
 
 ## Report
 
-_(one section for each stage)_
+### Stage 1: proposed mappings and wording (2026-12-28)
+
+Run on Claude Opus 5.6 (`claude-opus-5-6`), as a subagent of the planner session, on the branch `cbrief-072`. One hour of work, up to the writing of this section: 109 responses, 177,000 tokens written, 1.5 million added to the cache and 11.4 million read from it.
+
+**Nothing is approved, and nothing that readers use has changed.** Only new files were added: the proposals (commit bd31779), the wording file, and this section.
+
+**What Henrik reads**
+
+- [notes/cbrief-072-wording.md](../notes/cbrief-072-wording.md): old words beside new
+- `mappings/{year}.classification.proposed.csv` and `.groups.proposed.csv`, for the eight years. Lines with the status `proposed, cbrief-072 (not approved)` are new or changed. The others are copies of the approved lines.
+- `mappings/{year}.expected-totals.proposed.csv` and `.expected-classification.proposed.csv`: the rows and dollars to expect
+- `mappings/support-parts.proposed.csv`: the property tax page's parts
+- `mappings/staff-positions.estimates.proposed.csv`: the TTC's Wheel-Trans counts, and corrected reasons for the 2019 and 2020 corporate counts
+- `mappings/staffing-categories.proposed.csv` and `mappings/staff-positions.names.proposed.csv`: judgements that are in code today. They don't change a figure.
+- `mappings/cbrief-072.optional-draws.proposed.csv`: draws that match a row, for question 6. They aren't in any total here.
+
+**All eight years match the brief's table,** on revenues, expenses, surplus, reserves, to capital and investments. `normalize_year.py` ran on a scratch copy of the project with the proposed files, starting from `working/`, and finished in every year without a failed check. The number of rows, their amounts, each program's net and each year's balance are the same as today. The only rows that moved:
+
+| Rows | Years | From | To |
+|---|---|---|---|
+| Toronto Building, six a year | all | Contributions from reserves | User fees and licences (C41, R25) |
+| Special levies, one a year | all | Contributions to reserves | To capital (C36) |
+| Toronto Water and Solid Waste, one each | 2019–2021 | Contributions to reserves | To capital (C37, C42) |
+| Capital from current, one a year | 2024–2026 | Contributions to reserves | To capital (C03) |
+| Shelter's row 10217 | 2020 | Recovery in expenses | Provincial support (C38, R23) |
+| The $25.0 million | 2025, 2026 | Grants and transfers | Investments (C39) |
+| Row 7082 | 2025 | C21, R21 | C40, R24: new numbers only |
+
+**Other checks**
+
+- The quotes and figures cited in the rules, the optional draws and the wording were looked up on their PDF pages by script. No cited quote is left that failed.
+- The property tax page's script passes with the proposed parts. Property tax and special levies are the same in every year.
+- The staffing script, with the proposed estimates, changes only TTC Conventional and Wheel-Trans in 2020 to 2026, and one note in 2019 and 2020. The TTC's total stays the same.
+- With the names in a file instead of code, the staff tables for all eight years are identical, byte for byte.
+
+**Not checked:** nothing was opened in a browser or LibreOffice. The links inside the new wording point to headings that stage 3 will add. One claim in it, that the 2026 book lists an item under "Dividend Income" (PDF p. 265), was read as text only: stage 3 should look at the page.
+
+#### Matching the other obligatory funds to rows
+
+**Toronto Building.** For 2020 to 2022, the six rows equal the draw from the Building Code Act fund to the nearest thousand. For 2023 they are $0.7 million more. For 2024 they equal that draw plus $0.7 million from Development Application Review. For 2019 the forecast has $10.4 million and the rows have $7.6 million, and we can't explain it.
+- **2025: no match.** The book has $22.3 million for all programs together (PDF p. 58), and the six rows have $23.2 million. So at least $0.9 million comes from somewhere else.
+- **2026: no match.** The book gives only the fund's net change, −$32.1 million (PDF p. 291).
+
+**Other funds.** Each amount in the reserve forecasts was compared with the program's rows. These are the same:
+
+| Fund | Program | Years | A year |
+|---|---|---|---:|
+| Ontario Cannabis Legalization (third party) | Municipal Licensing & Standards | 2020–2024 | $1.1M–$1.3M |
+| Gardiner West Public Realm (third party) | City Planning | 2019–2023 | $0.8M–$1.4M |
+| National Child Benefit Support (community services) | Social Development, Finance & Administration | 2021–2023 | $0.4M–$0.5M |
+| Social Housing Federal (community services) | Housing Secretariat | 2023 | $3.3M |
+| Section 37 and Community Benefits (Planning Act) | Yonge-Dundas Square | 2024 | $0.2M |
+| Contaminated Land (third party) | Transportation Services | 2019 | $0.3M |
+
+- **The match is by amount and program only.** No row names its fund.
+- **Double counting:** the forecasts show no operating money paid into these funds in those years. Only for cannabis (provincial) and Section 37 (developers) do we know where the money came from.
+- **The check matters:** TO Live's Facility Fee fund also matches its rows (2021 to 2023), but the same budget pays the fee in, so it has already been counted. It stays a transfer.
+- **Tried, without a match:** the draws for cannabis by Police and Legal Services, Conservation Management, Kids @ Computers, Toronto Employment & Social Services, the other Section 37 draws, and the draws by other programs from the Building Code Act fund. For 2025 and 2026 the City gives only totals for groups of funds.
+
+#### Questions for Henrik
+
+*From the brief*
+
+1. **The $1.0 million a year for the childcare capital reserve fund, 2019 to 2023 (C03).** *Recommended: move it to capital.* The fund's name says capital. In 2020 to 2023 the books' "Capital from Current" line includes it. A 2024 list shows it beside the capital from current fund (2024 Appendix 3, PDF p. 1), which suggests that it has been inside that row since. This version was run too, and passes in all eight years.
+2. **The name "Investments".** *Recommended: yes,* with a note that it's probably for Toronto Hydro.
+3. **The part of Toronto Building's rows that isn't permit fees.** *Recommended: count the six rows whole, and say so.* The part is $0.7 million in 2023 and 2024, and at least $0.9 million in 2025. A small double count is also possible: about $2.0 million a year was budgeted to go into the fund (2019 program notes, PDF pp. 16 and 32).
+4. **The property tax page's part for the $25.0 million.** *Recommended: "Set aside for other capital and investments".* The heading in "Where all the money goes" would become "To reserves, capital and investments".
+
+*New*
+
+5. **Two rules instead of C37.** A rule can name only one program and one row, so Toronto Water is C37 and Solid Waste is C42. *Recommended: yes.*
+6. **Count the matched draws as revenue?** *Recommended: only cannabis (2020 to 2024) and Yonge-Dundas Square (2024),* because only for those does a document show where the money came from. Revenues and the surplus would rise by another $1.1 to $1.4 million a year in 2020 to 2024.
+7. **Draws by other programs from the Building Code Act fund,** $0.4 to $2.9 million a year, 2019 to 2024. *Recommended: leave them as transfers, and list them,* because no row has their amounts.
+8. **Wheel-Trans in 2024.** *Recommended: 616.2, not the brief's 613.2.* The book has 613.2 before new and enhanced services and 616.2 after (PDF p. 110). Only 616.2 adds up to the TTC's total in our staff table.
+9. **Six pairs of staff names that no year uses.** *Recommended: leave them out.*
+10. **Which programs get the note on internal charges in 2020 (B-05).** *Recommended: the 15 in the wording file, part 4.3.* The audit's list also has P13, which has no 2020 budget.
+11. **The gas tax fund.** The City's list of obligatory funds doesn't name it, and its tables put it in a group of its own (2026 book, PDF p. 292). *Recommended: keep it as revenue, and say on the pages that calling it obligatory is our reading.*
+12. **Shelter's $327.7 million in 2026.** The 2026 book lists "Provincial New Deal Reserve Funds" among the obligatory funds (PDF p. 79), which the judgements file didn't consider. *Recommended: keep it a transfer, as decided, and say what we can't rule out.* The row doesn't name its fund. All third-party funds together fall by $109.9 million, capital included, and the stabilization reserves by $336.0 million (PDF pp. 291 and 292). Those are net changes, so they make this source unlikely for the whole draw, but don't disprove it.
+
+#### What was wrong in the brief and the notes
+
+- **C-01:** the 2024 count (question 8). The audit has the same mistake.
+- **C37** can't be one rule (question 5).
+- **The judgements file:**
+  - Item 14 doesn't mention the provincial New Deal funds (question 12).
+  - Its reason for Development Application Review is that the forecast doesn't call the fund obligatory. The forecasts for 2022 to 2024 don't use that word for any fund. The decision can stand, but the reason proves little.
+  - The 2020 book's label on PDF p. 106 is "Provincial Gas Tax", not "Provincial Revenue".
+  - For 2019, the $1.0 million paid into the permit fund is the forecast's figure. The rows have $0.4 million.
+- **B-03:** "about $29 million higher" at 45% is $30.5 million.
+- **B-09:** the fall of $788.5 million in user fees is TTC Conventional alone. With Wheel-Trans it's $793.5 million. The fall for the whole City becomes $956.9 million.
+- **More rules had outdated reasons than the audit lists,** and two sources cited the wrong page or both programs' pages for one program. They are corrected in the proposed files.
+
+#### For the later stages
+
+- **Stage 2**
+  - If question 1 is approved, change C03 in 2019 to 2023 and its expected totals, and delete the childcare line from `support-parts`: a rule that matches no row stops the build.
+  - The status needs one of the forms that `normalize_year.py` accepts. Some files have Windows line ends, which should stay: `2026.classification.csv`, `2026.journal-entries.csv` and `staff-positions.estimates.csv`.
+  - With the estimates' new method name, `export_staffing.py` already gives each TTC program its own average pay. `TTC`, `TTC_NOTE` and `pair_pay` can go.
+  - The nine additions by Council in 2023 (`DECIDED_2023`) can stay in code: they are quoted facts, not judgements.
+- **Stages 3 and 4**
+  - `scripts/product_notes.py` names old rules and lines: C21 and R21 in 2025 (now C40 and R24), E15 in 2020 (gone), and levies under "Contributions to reserves".
+  - `ai-scripts/check_page.py` has its own rule for "To capital".
+  - The dashboard's `allmoney.ts` has no entry for "Investments".
+  - Saved links to the dashboard can hold names that change.
+
+#### What the skill should learn
+
+- **When a rule depends on what kind of fund it is, look for the City's own list,** and see whether the document uses the term at all. A document that never uses the word is not evidence that a fund lacks the status.
+- **A matching amount doesn't settle whether to count it.** Ask first whether the same budget pays the money into the fund.
+- **When a table gives a count before and after changes, take the one that adds up to the total you use elsewhere.**
+- **After changing a rule, read the reasons of the other rules** for words that the change has made untrue.
+- **Before planning one rule for several programs or rows, check what the script can match.**
 
 ## Review
 

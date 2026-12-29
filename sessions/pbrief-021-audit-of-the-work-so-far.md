@@ -942,3 +942,5 @@ Done by the planner session on 2026-12-28. All eight findings are confirmed. The
 - **D-02, D-05 and D-08:** the lines cited were read. The amounts weren't traced again.
 
 Henrik's reserve rule (J-11 and J-12) came while part D was running. It also reaches the code: `web/dashboard/src/allmoney.ts` treats a corporate account's development charges as a special case of revenue, and the skill's steps on outside money in reserves (lines 156 and 157) say to count such money as revenue. Both change with J-11 and J-12. The other scripts, mapping files and pages that treat these draws as revenue still have to be listed.
+
+*Added later on 2026-12-28: Henrik changed the reserve rule again. The gas tax, development charges and Planning Act money stay revenue, and Toronto Building's draws become revenue (J-13). So the paragraph above no longer applies, and what part C says about J-13 does. The final rule is in [the judgements file](../notes/2026-12-28-judgements-for-henrik.md#the-reserve-rule).*

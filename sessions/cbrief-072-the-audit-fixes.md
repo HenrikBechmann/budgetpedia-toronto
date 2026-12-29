@@ -534,7 +534,7 @@ The planner checked F1, F3 and M1 to M4 against the files, and all hold.
 - **M2, L2 and L3** are fixed in the words, and the largest contributions without a named fund are now listed on the 2025 and 2026 pages.
 - **F7, skipped:** no separate notes for A-02 (staffing) and B-06 (program trends), because the dashboard's About covers both.
 
-**New words since the approval, for Henrik to see at stop 2:** the paragraph on the Capital Financing Reserve (2019 to 2023), the offsets bullet (2026), and the lines on contributions without a named fund (2025 and 2026).
+**New words since the approval, which Henrik also approved on 2026-12-29:** the paragraph on the Capital Financing Reserve (2019 to 2023), the offsets bullet (2026), and the lines on contributions without a named fund (2025 and 2026).
 
 **Two tables above are out of date** on J-12: "Where each finding goes" and "What each year should come to". "Stage 1 redone for the cash rule" replaces them.
 

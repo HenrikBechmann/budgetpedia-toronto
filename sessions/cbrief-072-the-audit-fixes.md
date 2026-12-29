@@ -558,6 +558,8 @@ The planner checked F1, F3 and M1 to M4 against the files, and all hold.
 | 2020 | 4 | `443c46a72f876c2a61314ebcc722760ba6177132ce6d76cd564bc5ed1e3247b7` |
 | 2019 | 4 | `19f10077af051bb7b8219c640fc925a93b6e2316ba2bbd9fdbbfbf7a71a5edeb` |
 
+**Checked after the rebuild** (2026-12-29): `check_about.py`, `check_all_money.mjs`, `check_staffing.mjs` and `check_support.mjs` pass, and the dashboard's data came out unchanged. The new spreadsheets have no formula errors or unfilled placeholders, and the 25 published ones match their checksums. The dashboard, property tax page and front page were opened in Chromium at desktop and phone sizes, without page errors. The 2019 spreadsheet was opened in LibreOffice, and two of its pages were looked at. **Not run again:** `check_trend.mjs`, which takes about an hour. Since it passed, only one note's text has changed in its data, and only About's text in the dashboard's code. **Not looked at:** how the 2020 and 2022 to 2025 spreadsheets look when opened.
+
 **Two tables above are out of date** on J-12: "Where each finding goes" and "What each year should come to". "Stage 1 redone for the cash rule" replaces them.
 
 ### Review of the figures (fresh session, 2026-12-29)

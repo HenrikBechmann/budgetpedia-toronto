@@ -20,7 +20,7 @@ These changes were made in all eight years from 2019 to 2026. The first group, m
 - **The exception is the [provincial gas tax](#4-provincial-gas-tax-counted-as-provincial-money), $91.6 million, which stays in revenue.** The page now says that this is our correction to the City's record, that it is the provincial tax and not the federal one, and that the City's own books count it in two ways.
 - **The $25.0 million is now on a line of its own, "Investments",** among the transfers. It was in grants and transfers. Expenses are lower by the same amount.
 - **Two Housing Secretariat rows of $1.2 million used to cancel each other in the surplus** (rows 5557 and 5598). One is a negative grant and the other is Planning Act money, so they are now on different sides of the surplus. It is $1.2 million higher than it would be without them.
-- **Most money for capital projects is now under "To capital", even where the City labels it as a contribution to reserves.** This moves the special property tax levies ($424.5 million) and the City's "capital from current" ($281.0 million). The City labels them as contributions to reserve funds, and we showed them that way too. Its documents say that the money is for capital projects. Some stays under reserves, because the City's rows don't name the fund or it isn't only for capital. The largest are the vehicle reserves and, from 2019 to 2023, about $40 million a year for the Capital Financing Reserve.
+- **Most money for capital projects is now under "To capital", even where the City labels it as a contribution to reserves.** This moves the special property tax levies ($424.5 million) and the City's "capital from current" ($281.0 million). The City labels them as contributions to reserve funds, and we showed them that way too. Its documents say that the money is for capital projects. Some stays under reserves, where the City's label puts it, because we change the City's labels as little as we can. The largest amounts are for the vehicle reserves and, from 2019 to 2023, about $40 million a year for the Capital Financing Reserve.
 - **So "Net reserves" is now −$606.4 million. It was $147.5 million.** Part of the change is the development charges and Planning Act money. This doesn't mean that the City's reserves shrink by that amount. See [the note on this line](#money-moved-between-the-citys-own-accounts).
 - **The reserve and capital lines can now be compared much more closely across the eight years,** so the advice on adjusting them is gone.
 - **The table of open items** now shows what changes if the dividend, probably from Toronto Hydro, is money from inside the City.
@@ -279,7 +279,7 @@ Net reserves is a subtotal of the two lines above it. It is negative, so the bud
 
 The City's reserve tables give the balances of the funds (budget book, PDF pp. 58 to 61).
 
-**The detailed budget doesn't name the fund for some of the largest contributions:** $133.7 million (row 7052), $94.0 million (row 7007) and $60.0 million (row 7053). Some of that money may be for capital projects.
+**The detailed budget doesn't name the fund for some of the largest contributions:** $133.7 million (row 7052), $94.0 million (row 7007), $62.2 million (row 16846, in the shelter program) and $60.0 million (row 7053). Some of that money may be for capital projects.
 
 Contributions from reserves leaves out one withdrawal, the provincial gas tax, which we count as revenue. It includes development charges and Planning Act money. See [money from reserves is a transfer](#money-from-reserves-is-a-transfer).
 
@@ -339,7 +339,7 @@ Money put into reserves or capital projects is no longer an expense, and money t
 
 ### Money from reserves is a transfer
 
-**We don't count money from reserves as revenue. The City's budget does.** The City budgets on "a modified cash requirements basis", which includes "Recognition of cash-based funding sources, including reserve draws" (2025 budget book, PDF p. 91). That shows how the budget is balanced. We want to show what comes in and goes out in a year. Money in a reserve came in earlier, so we show a draw as an internal transfer.
+**We don't count money from reserves as revenue. The City's budget does.** The detailed budget lists these withdrawals among its revenues. The City budgets on "a modified cash requirements basis", which includes "Recognition of cash-based funding sources, including reserve draws" (2025 budget book, PDF p. 91). That shows how the budget is balanced. We want to show what comes in and goes out in a year. Money in a reserve came in earlier, so we show a draw as an internal transfer.
 
 **The one exception is the provincial gas tax,** $91.6 million. The province pays it, and it goes into a reserve fund and out again. We count it as provincial support. **This is our correction to the City's record,** and we keep such corrections to a minimum. See [the gas tax](#4-provincial-gas-tax-counted-as-provincial-money).
 

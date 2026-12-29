@@ -536,6 +536,15 @@ The planner checked F1, F3 and M1 to M4 against the files, and all hold.
 
 **New words since the approval, which Henrik also approved on 2026-12-29:** the paragraph on the Capital Financing Reserve (2019 to 2023), the offsets bullet (2026), and the lines on contributions without a named fund (2025 and 2026).
 
+**A third fresh session read only the lines changed after the reviews** (2026-12-29, commit b1c8658). The amounts, row numbers and quotes were right. It found one untrue sentence, one wrong claim in the draft changelog, and reasons that went further than their evidence. The planner checked these against the files, and fixed them:
+
+- **2019 and 2020, Solid Waste.** The pages said that the City's files give no purpose for the largest contribution. In 2020 (row 12225, $19.1 million), most of it must be for the Solid Waste Debt fund: the reserve forecast has $30.5 million for that fund (146010, PDF p. 21), and $7.8 million for the three other funds, which together equal the program's rows. The 2019 page now says that its row may be for the same thing.
+- **2019 to 2022, the City's basis.** The budget books only name the basis, and the next sentence says that revenues are on a full accrual basis. So the quote is gone from those pages and from the reasons for C01. The pages rely on the detailed budget, which lists the draws among revenues.
+- **All years, money for capital left under reserves.** The reason is now that we change the City's labels as little as we can.
+- **2026, offsets.** We can't tell whether the costs behind them changed.
+- **2025.** Shelter's $62.2 million (row 16846) joins the contributions that don't name their fund.
+- **Smaller points:** two notes in the spreadsheets, "City staff's list" on the 2021 to 2023 pages, and three claims in the publishing note.
+
 **Two tables above are out of date** on J-12: "Where each finding goes" and "What each year should come to". "Stage 1 redone for the cash rule" replaces them.
 
 ### Review of the figures (fresh session, 2026-12-29)

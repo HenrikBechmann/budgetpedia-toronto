@@ -252,7 +252,7 @@ CHANGE_RULES = {
             "The file lists the money twice: as Toronto Water's cost, and inside the budget of the Toronto and Region Conservation Authority. Taking the authority's revenue off expenses counts it once."),
     "C19": ("Planning Act money",
             "Property owners pay it. The budget books call it contributions from property owners (2019, PDF p. 54) and from property developers (2026, PDF p. 80). "
-            "It goes into a reserve fund first, so taking it out isn't new revenue, as with development charges."),
+            "It goes into a reserve fund first, so we count taking it out as a transfer, as with development charges."),
     "C34": ("Exhibition Place's rent subsidy for the Royal Agricultural Winter Fair, where Exhibition Place receives it",
             "The City pays itself: Exhibition Place lists {fair_rent} as revenue and the same amount as a cost, in Outsourcing. This row now lowers that cost, so the pair comes to zero. "
             "The 2020 Exhibition Place budget notes say what it is (PDF p. 17)."),
@@ -349,7 +349,7 @@ RESERVES_FOR_COSTS = (
     "Counted as a cost, expenses would be higher and the surplus lower by this amount.")
 DEVELOPMENT_CHARGES = (
     "Development charges", ({"item": "Cont Frm Dev Chg Rf"}, -1),
-    "Counted as money drawn from reserves, as the City does. Developers paid it into a reserve fund first, so we don't count it as revenue when it comes out.",
+    "The City labels it a draw from reserves. Developers paid it into a reserve fund first, so we don't count it as revenue when it comes out.",
     "Counted as revenue, because developers pay it, revenues and the surplus would be higher by this amount.")
 HOTEL_RENT = (
     "Hotel rent and per diems for people who need housing", (HOTELS, 1),
@@ -533,7 +533,7 @@ def audit_fixes(to_capital, investment=False, own=()):
         *own,
         f"Most money for capital projects is now on the line To capital, even where the City labels it as a contribution to reserves. This moves {to_capital}. "
         "The City labels them as contributions to reserve funds, and we showed them that way too. Its documents say that the money is for capital projects. "
-        "Some stays under reserves, because the City's rows don't name the fund or it isn't only for capital. The largest are the vehicle reserves and, from 2019 to 2023, about $40 million a year for the Capital Financing Reserve.",
+        "Some stays under reserves, where the City's label puts it, because we change the City's labels as little as we can. The largest amounts are for the vehicle reserves and, from 2019 to 2023, about $40 million a year for the Capital Financing Reserve.",
         "So Net reserves is now {net_reserves}. It was {net_reserves_before}. Part of the change is the development charges and Planning Act money. This doesn't mean that the City's reserves shrink by that amount: see the note on that line.",
         "The reserve and capital lines can now be compared much more closely across the eight years.",
         "The top of the Statement sheet gives the licence for our own work.",

@@ -36,8 +36,8 @@ Drafts by the planner session (2026-12-29), for Henrik to approve at stop 2. Not
 - In `output/{year}.normalized-budget.csv`:
   - `adj_category` no longer has `Development charges` or `Planning Act contributions`. It has two new values, `Investments` (2025 and 2026) and `Provincial housing funding` (2020).
   - `flag` has new values, such as `special levies`, `development charges` and `Planning Act money`.
-  - `rule_id` has new codes: C36 (special levies), C37 and C42 (Toronto Water and Solid Waste, 2019 to 2021), C38 (social housing repairs, 2020) and C39 (investments, 2025 and 2026). In 2025, C21 is now C40. C03 now also covers the money set aside for capital from 2024 to 2026, and the childcare capital fund from 2019 to 2023.
-  - In `group_rule_id`, R23 (2020) and R24 (2025, in place of R21) are new, and R16 and R20 are gone.
+  - `rule_id` has new codes: C36 (special levies), C37 and C42 (Toronto Water and Solid Waste, 2019 to 2021), C38 (social housing repairs, 2020) and C39 (investments, 2025 and 2026). In 2025, C21 is now C40. Rows with C03 (money set aside for capital from 2024 to 2026, and the childcare capital fund from 2019 to 2023) now have `To capital` in `adj_category`, not `Contributions to reserves`.
+  - In `group_rule_id`, R23 (2020) and R24 (2025, in place of R21) are new, and R16, R20 and E15 (2020) are gone.
 - In `output/staffing.csv`, `count_method` has `budget book's Wheel-Trans count` in place of `TTC split by pay`.
 - New: `mappings/staffing-categories.csv` and `mappings/staff-positions.names.csv`. They hold choices that were in our scripts before.
 
@@ -62,7 +62,7 @@ Drafts by the planner session (2026-12-29), for Henrik to approve at stop 2. Not
 ## Steps on the day
 
 1. Merge the branch, with `{date}`, `{sheet-YEAR-rN}` and `{ods-YEAR-rN}` filled in. The Review section of the brief lists the lines. Search for them again, because the lines have moved.
-2. Replace the "Not reviewed yet" paragraphs (2025 and 2026), and add the paragraph on this review to "Who has checked it" on all eight pages. The draft in the brief must change: the review found that the page gave no source for the budget's cash basis, and we then found that the City's budget books count reserve draws as revenue. So the pages now say that the rule is our choice.
+2. Replace the "Not reviewed yet" paragraphs (2025 and 2026), and add the paragraph on this review to "Who has checked it" on all eight pages. The draft in the brief must change: the review found that the page gave no source for the budget's cash basis, and we then found that the City's budget counts reserve draws as revenue, and that the budget books for 2023 to 2026 say so. So the pages now say that the rule is our choice.
 3. Upload the spreadsheets, and list each with `export_products.py YEAR --published SHA256`.
 4. Update the table of revisions in `docs/2019-2026-all-years-table.md`, then run `export_all_years.py` and `--check`.
 5. Change the links and revision numbers in the dashboard. In About, compare Alex Freeman's figures with ours again, or say that ours have changed since December 24.

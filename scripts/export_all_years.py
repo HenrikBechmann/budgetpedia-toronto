@@ -247,7 +247,14 @@ def guide_figures(rows, prices, notes, moves, size):
     cost = lambda y, p, s=None: add(r for r in rows if r["year"] == y and r["program_code"] == p
                                     and r["adj_type"] == "expense" and s in (None, r["service_code"]))
     offsets = [r for r in rows if r["is_offset"] == "yes"]
+    # Transportation Services' net budget for 2026, against 2025 as approved and as the 2026 book restates it
+    roads = "Transportation Services"
+    approved25 = next(D(r["net_budget"]) for r in rows_of("data/summaries/2019-2026.net-budgets.csv")
+                      if r["year"] == "2025" and r["label"] == roads)
+    book26 = next(r for r in rows_of("data/summaries/2026.net.csv") if r["item"] == roads)
+    change = lambda old: ((D(book26["2026_budget"]) / D(old) - 1) * 100).quantize(D("0.1"), ROUND_HALF_UP)
     out = [
+        f"is {change(approved25)}% more than the one approved for 2025, but {-change(book26['2025_budget'])}% less than the 2025 budget",
         f"lists {len(moves)} of these moves",
         f"went from {millions(cost('2021', 'P02'))} in 2021 to {millions(cost('2022', 'P02'))} in 2022",
         f"Social Housing System Management, with {millions(cost('2022', 'P02', 'S005'))} of expenses in 2022",

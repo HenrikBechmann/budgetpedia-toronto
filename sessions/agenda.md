@@ -326,5 +326,13 @@ To explore once the yearly normalized statements are done (Henrik, 2026-12-20): 
 | 2021 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/11oVoxGJAQLD-V-BHa8014C5qplfXGsyyatfEMM7AcEc/edit) | [.ods](https://drive.google.com/file/d/11oralqITmPV6nnh-TEULtllhkxY_bnly/view) | |
 | 2020 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1YBaRmVmataoIaWhtlu6DYJFaYFCBOh0rs-q-4vxOpBo/edit) | [.ods](https://drive.google.com/file/d/16soi6yUvHOQ4e3cC28VkCc4SJ1YT5U1a/view) | |
 | 2019 revision 3 | [Sheet](https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit) | [.ods](https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view) | |
+| 2026 revision 5 | [Sheet](https://docs.google.com/spreadsheets/d/15sV9CFWuW2kYc4dHKoT1jWF_Beo4UtvR5ViWx3zxB7A/edit) | [.ods](https://drive.google.com/file/d/1qbRSEnMC_o9upZVDEibealZFpGQj1NcB/view) | |
+| 2025 revision 4 | [Sheet](https://docs.google.com/spreadsheets/d/1TMF6MvDOJxeruJ2PQrh4QRogZ3RC6nyWO7Ouyr7i5D8/edit) | [.ods](https://drive.google.com/file/d/1B-r8p80g24LRpeql__RsjReIFxXDcgly/view) | |
+| 2024 revision 4 | [Sheet](https://docs.google.com/spreadsheets/d/1iH8bWFCfG20LG1LUbCXbwS19SQvSuS2bNVr4tksoXG8/edit) | [.ods](https://drive.google.com/file/d/1mx9hMgTGVMahgDwdie0zlwErgge3el4E/view) | |
+| 2023 revision 4 | [Sheet](https://docs.google.com/spreadsheets/d/1BLWoaquSmKJLWhFlBR67W9VcppQEHHE3IybyJOzpSZk/edit) | [.ods](https://drive.google.com/file/d/1N8qqOGXhnYtsl2L9rfe5CvD46kMtS-TT/view) | |
+| 2022 revision 4 | [Sheet](https://docs.google.com/spreadsheets/d/1VVf7XpUA_WZolTBrkp1big_ex02XlDJxsK5ejgovvH0/edit) | [.ods](https://drive.google.com/file/d/1xsjkbT_lEeO7Cf-VMUchp8dMp-b-bcFk/view) | |
+| 2021 revision 4 | [Sheet](https://docs.google.com/spreadsheets/d/1Z5ek9o62hkeTaYoXHNveqwk7zcp_3V38tssA09OF4JA/edit) | [.ods](https://drive.google.com/file/d/1h-Xfbk9OzG7ZH9zvKJJLALQTrQEEijMG/view) | |
+| 2020 revision 4 | [Sheet](https://docs.google.com/spreadsheets/d/1_RAQBFveyfdEL6mJym0pBpnByhVfL2zBjzsJKyJ8m5k/edit) | [.ods](https://drive.google.com/file/d/13lR8JZgIVIT0tl5OyOL9HE6pXeJxKscc/view) | |
+| 2019 revision 4 | [Sheet](https://docs.google.com/spreadsheets/d/1w891CKuG7R3eqilYRY0r3gpYeMK7Wy2ILVKegjY2IHs/edit) | [.ods](https://drive.google.com/file/d/1LrBNMu6S6nPixirFhnDu0ovYWK-eW7MU/view) | |
 
 This repository is public too, and [linked from Bluesky](https://bsky.app/profile/henrikbechmann.bsky.social/post/3n4zzfubeqk2d).

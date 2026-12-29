@@ -129,7 +129,7 @@ A year in brackets links to that year's explanation page, on GitHub.
 
 ## Others working with these figures
 
-For a clear-eyed overview of the restated City of Toronto budgets, see [Alex Freeman's independent analysis](https://freems88.github.io/budgetpedia-toronto-analysis/). It takes you through the budget from top to bottom on one page. Our dashboard lets you explore the same budgets for yourself, so the two go well together. His list of points for readers also helped us review ours. His work is [on GitHub](https://github.com/Freems88/budgetpedia-toronto-analysis). We compared the main figures on his page with ours on December 24, 2026, and they matched.
+For a clear-eyed overview of the restated City of Toronto budgets, see [Alex Freeman's independent analysis](https://freems88.github.io/budgetpedia-toronto-analysis/). It takes you through the budget from top to bottom on one page. Our dashboard lets you explore the same budgets for yourself, so the two go well together. His list of points for readers also helped us review ours. His work is [on GitHub](https://github.com/Freems88/budgetpedia-toronto-analysis). We compared the main figures on his page with ours on December 24, 2026, and they matched. Some of our figures changed on December 29, and we haven't compared them since.
 
 ## Who made this
 

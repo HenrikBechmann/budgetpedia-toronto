@@ -5,7 +5,7 @@ This page takes the budget that the City of Toronto approved for 2019 and sets i
 Every change is listed here with its evidence, and so are the weak points, so that you can check the result for yourself.
 
 - **The figures are in data files.** The statement is [2019.statement.csv](../output/2019.statement.csv), and every row behind it is in [2019.normalized-budget.csv](../output/2019.normalized-budget.csv).
-- **There is a formatted spreadsheet of this statement,** revision 4, to read online as a [Google Sheet](https://docs.google.com/{sheet-2019-r4}) or download as an [.ods file](https://drive.google.com/{ods-2019-r4}). It has the statement, every change and every row, and a list of the rules we applied. Three earlier versions are still available: revision 3, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit) or an [.ods file](https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view), revision 2, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1bz4EQ5SiZhei6VoE8qwqAin1rQiG_815_FbZuQr7CL4/edit) or an [.ods file](https://drive.google.com/file/d/17pY29mhZwBv0WcLmnDNdxYL9-tPSVNLW/view), and revision 1, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1Qn6X_vjKb1RttSkGzWPsw_rAzjb-3RfGNgBn5IDM4ek/edit) or an [.ods file](https://drive.google.com/file/d/1_TjkTSMbQEYlb_Nu3Of9g1tvvAMudKqw/view). None of them has the [changes since revision 3](#changes-since-revision-3). Revisions 1 and 2 also don't have the [change since revision 2](#changes-since-revision-2), and revision 1 doesn't have the [changes since revision 1](#changes-since-revision-1).
+- **There is a formatted spreadsheet of this statement,** revision 4, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/1w891CKuG7R3eqilYRY0r3gpYeMK7Wy2ILVKegjY2IHs/edit) or download as an [.ods file](https://drive.google.com/file/d/1LrBNMu6S6nPixirFhnDu0ovYWK-eW7MU/view). It has the statement, every change and every row, and a list of the rules we applied. Three earlier versions are still available: revision 3, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit) or an [.ods file](https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view), revision 2, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1bz4EQ5SiZhei6VoE8qwqAin1rQiG_815_FbZuQr7CL4/edit) or an [.ods file](https://drive.google.com/file/d/17pY29mhZwBv0WcLmnDNdxYL9-tPSVNLW/view), and revision 1, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1Qn6X_vjKb1RttSkGzWPsw_rAzjb-3RfGNgBn5IDM4ek/edit) or an [.ods file](https://drive.google.com/file/d/1_TjkTSMbQEYlb_Nu3Of9g1tvvAMudKqw/view). None of them has the [changes since revision 3](#changes-since-revision-3). Revisions 1 and 2 also don't have the [change since revision 2](#changes-since-revision-2), and revision 1 doesn't have the [changes since revision 1](#changes-since-revision-1).
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Separate Claude sessions reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures are the City's approved plans for the year. They aren't actual results, and they don't come from its audited financial statements.
 - **The dollars are nominal.** They are 2019 dollars, not adjusted for inflation.
@@ -13,7 +13,7 @@ Every change is listed here with its evidence, and so are the weak points, so th
 
 ## Changes since revision 3
 
-These changes were made in all eight years from 2019 to 2026. The first group, made on {date}, changes some figures. The second, made on 2026-12-27, changes only words.
+These changes were made in all eight years from 2019 to 2026. The first group, made on 2026-12-29, changes some figures. The second, made on 2026-12-27, changes only words.
 
 **The operating surplus is $46.0 million lower: $1,645.9 million, not $1,691.9 million.** Development charges ($45.6 million) and Planning Act money ($0.5 million) that the City takes out of reserve funds no longer count as revenue. The other changes below don't affect it.
 
@@ -359,7 +359,7 @@ The Toronto Parking Authority plans to earn $66.5 million more than it spends. T
 
 **What our choice changes:**
 
-- If development charges and Planning Act money counted as revenue, revenues and the surplus would each be $46.0 million higher, and the surplus would be $1,691.9 million. This page counted them that way before {date}.
+- If development charges and Planning Act money counted as revenue, revenues and the surplus would each be $46.0 million higher, and the surplus would be $1,691.9 million. This page counted them that way before 2026-12-29.
 - If the gas tax were a transfer too, revenues and the surplus would each be $91.6 million lower, and the surplus would be $1,554.3 million.
 
 ### 4. Provincial gas tax counted as provincial money
@@ -391,9 +391,9 @@ Row 15951 is $91,600,000.00, in Non-Program Revenues. The City lists it as a dra
 
 The two largest match the reserve forecast, which names the funds: subsidized housing, and the Spadina subway extension (PDF pp. 10 and 11).
 
-**The case against:** the money comes from outside the City, and the operating budget never shows it as revenue. The City's audited statements count it as revenue when it is used (2019 financial report, PDF p. 52). If we did that, revenues and the surplus would each be $45.6 million higher. This page did so before {date}.
+**The case against:** the money comes from outside the City, and the operating budget never shows it as revenue. The City's audited statements count it as revenue when it is used (2019 financial report, PDF p. 52). If we did that, revenues and the surplus would each be $45.6 million higher. This page did so before 2026-12-29.
 
-**Planning Act money.** Nine rows, $0.46 million, are draws from funds that hold money paid under the Planning Act by property owners (C19). The budget book describes it as "Contributions from property owners as set out in a development agreement under Section 37 of the Provincial Planning Act" (PDF p. 54). The 2026 budget book calls the same kind of money "Contributions from Property Developers" (2026 budget book, PDF p. 80). We count it as a transfer, like development charges. The largest row, $180,000 (row 15914), matches three grants to community groups in Council's decision (agenda item 2019.EX2.5, PDF p. 25), and an expense of the same amount (row 15909). If we counted the money as revenue, revenues and the surplus would each be $0.46 million higher. This page did so before {date}.
+**Planning Act money.** Nine rows, $0.46 million, are draws from funds that hold money paid under the Planning Act by property owners (C19). The budget book describes it as "Contributions from property owners as set out in a development agreement under Section 37 of the Provincial Planning Act" (PDF p. 54). The 2026 budget book calls the same kind of money "Contributions from Property Developers" (2026 budget book, PDF p. 80). We count it as a transfer, like development charges. The largest row, $180,000 (row 15914), matches three grants to community groups in Council's decision (agenda item 2019.EX2.5, PDF p. 25), and an expense of the same amount (row 15909). If we counted the money as revenue, revenues and the surplus would each be $0.46 million higher. This page did so before 2026-12-29.
 
 ### 6. Recoveries, rebates and other offsets
 
@@ -624,6 +624,8 @@ A comparison needs its own checking, which hasn't been done.
 ## Who has checked it
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the rules for 2019. The method is the one used for the [2026](2026-budget-restated.md), [2025](2025-budget-restated.md), [2024](2024-budget-restated.md), [2023](2023-budget-restated.md), [2022](2022-budget-restated.md), [2021](2021-budget-restated.md) and [2020](2020-budget-restated.md) statements.
+
+**Three separate Claude sessions reviewed the changes since revision 3,** on 2026-12-29. Another session had made them, following Henrik Bechmann's decisions. The first worked out every line of the statement again from the City's detailed budget, with its own code, and found no wrong figure in it. The second read this whole page and all the words in the new spreadsheet. It found that we gave no source for our main reason, the budget's "cash basis". When we looked for one, we found that the City's budget counts money from reserves as revenue. So the page now says that our rule is our own choice. It also found a sentence that said too much about money for capital projects. The third read the lines that we changed after that, and found reasons that went further than their evidence. We fixed all of these. No separate session has read the last fixes.
 
 **A separate Claude session reviewed the changes of wording since revision 3,** on 2026-12-27. Another session had made them the same day, with Henrik Bechmann's approval of the wording. The review read the changed lines only, not the rest of the page. It found that the list of changes named the wrong section for one of them, and smaller points of wording. Those are fixed.
 

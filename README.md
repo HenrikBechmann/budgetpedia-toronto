@@ -8,14 +8,14 @@ Budgetpedia Toronto is building a consistent, traceable dataset of the City of T
 
 **Formatted spreadsheets,** with the statement, every change and every row:
 
-- 2026, revision 4: [Google Sheet](https://docs.google.com/spreadsheets/d/1YIa7lubQfg36DBt5-vixsyQWl-N-anQ-fCRAPEfdke8/edit) or [.ods file](https://drive.google.com/file/d/1RcDQIeiQKgiYKH_o4_R-T4EW2IYKQZ48/view)
-- 2025, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1eBqGepcrFloYQdkfgdPuhMsVWWs80qR9tR01v3q5B1w/edit) or [.ods file](https://drive.google.com/file/d/1hkODqTble6hsAEMrB_5C38AUZ4Mo3yh6/view)
-- 2024, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1D5BNN5udoQ6uMVz9oAsehq2hds1k2fIbuW3EDnBp9Tw/edit) or [.ods file](https://drive.google.com/file/d/1czoxZkWsILBiMOE75stR7rG10EaBkDPI/view)
-- 2023, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1E2Gnu6-cWAlO_vFIKEokBFKldeJdi3heJWFgkAY74tc/edit) or [.ods file](https://drive.google.com/file/d/1Ypd_IdTG89-icJlaOjD2eZ3735g2gTVf/view)
-- 2022, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1Cq38S1YF0NwD3osFO75rC6sDy-X-wZvmHN-m5JtwrCc/edit) or [.ods file](https://drive.google.com/file/d/1lqbZ-xq6SY19Si6HHFGcWG7pFXnvoC6x/view)
-- 2021, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/11oVoxGJAQLD-V-BHa8014C5qplfXGsyyatfEMM7AcEc/edit) or [.ods file](https://drive.google.com/file/d/11oralqITmPV6nnh-TEULtllhkxY_bnly/view)
-- 2020, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1YBaRmVmataoIaWhtlu6DYJFaYFCBOh0rs-q-4vxOpBo/edit) or [.ods file](https://drive.google.com/file/d/16soi6yUvHOQ4e3cC28VkCc4SJ1YT5U1a/view)
-- 2019, revision 3: [Google Sheet](https://docs.google.com/spreadsheets/d/1cEGZ8ei3k27Z18YDLvXVfdyZm-Ea1KU2xey8XT-EdgQ/edit) or [.ods file](https://drive.google.com/file/d/1co3oWEBeZIqJLOFizq3O6BrVBfJiVGnJ/view)
+- 2026, revision 5: [Google Sheet](https://docs.google.com/spreadsheets/d/15sV9CFWuW2kYc4dHKoT1jWF_Beo4UtvR5ViWx3zxB7A/edit) or [.ods file](https://drive.google.com/file/d/1qbRSEnMC_o9upZVDEibealZFpGQj1NcB/view)
+- 2025, revision 4: [Google Sheet](https://docs.google.com/spreadsheets/d/1TMF6MvDOJxeruJ2PQrh4QRogZ3RC6nyWO7Ouyr7i5D8/edit) or [.ods file](https://drive.google.com/file/d/1B-r8p80g24LRpeql__RsjReIFxXDcgly/view)
+- 2024, revision 4: [Google Sheet](https://docs.google.com/spreadsheets/d/1iH8bWFCfG20LG1LUbCXbwS19SQvSuS2bNVr4tksoXG8/edit) or [.ods file](https://drive.google.com/file/d/1mx9hMgTGVMahgDwdie0zlwErgge3el4E/view)
+- 2023, revision 4: [Google Sheet](https://docs.google.com/spreadsheets/d/1BLWoaquSmKJLWhFlBR67W9VcppQEHHE3IybyJOzpSZk/edit) or [.ods file](https://drive.google.com/file/d/1N8qqOGXhnYtsl2L9rfe5CvD46kMtS-TT/view)
+- 2022, revision 4: [Google Sheet](https://docs.google.com/spreadsheets/d/1VVf7XpUA_WZolTBrkp1big_ex02XlDJxsK5ejgovvH0/edit) or [.ods file](https://drive.google.com/file/d/1xsjkbT_lEeO7Cf-VMUchp8dMp-b-bcFk/view)
+- 2021, revision 4: [Google Sheet](https://docs.google.com/spreadsheets/d/1Z5ek9o62hkeTaYoXHNveqwk7zcp_3V38tssA09OF4JA/edit) or [.ods file](https://drive.google.com/file/d/1h-Xfbk9OzG7ZH9zvKJJLALQTrQEEijMG/view)
+- 2020, revision 4: [Google Sheet](https://docs.google.com/spreadsheets/d/1_RAQBFveyfdEL6mJym0pBpnByhVfL2zBjzsJKyJ8m5k/edit) or [.ods file](https://drive.google.com/file/d/13lR8JZgIVIT0tl5OyOL9HE6pXeJxKscc/view)
+- 2019, revision 4: [Google Sheet](https://docs.google.com/spreadsheets/d/1w891CKuG7R3eqilYRY0r3gpYeMK7Wy2ILVKegjY2IHs/edit) or [.ods file](https://drive.google.com/file/d/1LrBNMu6S6nPixirFhnDu0ovYWK-eW7MU/view)
 
 **All eight years in one table,** for your own tools: [download the zip](output/2019-2026.normalized-budget.zip), and read [its guide](docs/2019-2026-all-years-table.md). It has every row from 2019 to 2026, codes and names that stay the same from year to year, Toronto's prices and population, notes on years that can't be compared, and a list of services that moved between programs.
 

@@ -6,13 +6,13 @@ This page explains every change, gives the evidence for it, and lists the weak p
 
 - **Who made it:** Budgetpedia (Henrik Bechmann). It is a draft, prepared with an AI assistant. Separate Claude sessions reviewed the figures and this page, but no separate person has. See [who has checked it](#who-has-checked-it).
 - **Statement base: City of Toronto budgets.** The figures come from the City's approved budget, not from its audited financial statements. They are plans, not actual results.
-- **There is a formatted spreadsheet of this statement,** revision 5, to read online as a [Google Sheet](https://docs.google.com/{sheet-2026-r5}) or download as an [.ods file](https://drive.google.com/{ods-2026-r5}). It has the statement, every change and every row, and a list of the rules we applied. Four earlier versions are still available: revision 4, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1YIa7lubQfg36DBt5-vixsyQWl-N-anQ-fCRAPEfdke8/edit) or an [.ods file](https://drive.google.com/file/d/1RcDQIeiQKgiYKH_o4_R-T4EW2IYKQZ48/view); revision 3, as a [Google Sheet](https://docs.google.com/spreadsheets/d/16YoocKl-wqNavWocLzqt6kX2w5wi1aBpmBHSp038Ozg/edit) or an [.ods file](https://drive.google.com/file/d/1857VpA_oKk0UVANn6Au_yrmtXfu_U8Xv/view); revision 2, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit) or an [.ods file](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view); and revision 1, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1tBd6UUBmIOFo7Ui4v-d4vGST8gjNMdQRDwWPCZ2MXw8/edit) or an [.ods file](https://drive.google.com/file/d/1SnTaCukySKlpVRH-LiOSqgZquWk-E0UJ/view). None of them has the [changes since revision 4](#changes-since-revision-4). Revisions 1 to 3 also don't have the [change since revision 3](#changes-since-revision-3), and revisions 1 and 2 don't have the [changes since revision 2](#changes-since-revision-2).
+- **There is a formatted spreadsheet of this statement,** revision 5, to read online as a [Google Sheet](https://docs.google.com/spreadsheets/d/15sV9CFWuW2kYc4dHKoT1jWF_Beo4UtvR5ViWx3zxB7A/edit) or download as an [.ods file](https://drive.google.com/file/d/1qbRSEnMC_o9upZVDEibealZFpGQj1NcB/view). It has the statement, every change and every row, and a list of the rules we applied. Four earlier versions are still available: revision 4, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1YIa7lubQfg36DBt5-vixsyQWl-N-anQ-fCRAPEfdke8/edit) or an [.ods file](https://drive.google.com/file/d/1RcDQIeiQKgiYKH_o4_R-T4EW2IYKQZ48/view); revision 3, as a [Google Sheet](https://docs.google.com/spreadsheets/d/16YoocKl-wqNavWocLzqt6kX2w5wi1aBpmBHSp038Ozg/edit) or an [.ods file](https://drive.google.com/file/d/1857VpA_oKk0UVANn6Au_yrmtXfu_U8Xv/view); revision 2, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1ak16NkJ0DiHzoRMsC473ho6B73WbGRqsG4JEa__8Bwc/edit) or an [.ods file](https://drive.google.com/file/d/1nam-OVABku0hrzH3a5OnfaQMKTvkowvK/view); and revision 1, as a [Google Sheet](https://docs.google.com/spreadsheets/d/1tBd6UUBmIOFo7Ui4v-d4vGST8gjNMdQRDwWPCZ2MXw8/edit) or an [.ods file](https://drive.google.com/file/d/1SnTaCukySKlpVRH-LiOSqgZquWk-E0UJ/view). None of them has the [changes since revision 4](#changes-since-revision-4). Revisions 1 to 3 also don't have the [change since revision 3](#changes-since-revision-3), and revisions 1 and 2 don't have the [changes since revision 2](#changes-since-revision-2).
 - **The dollars are nominal.** They are 2026 dollars, not adjusted for inflation.
 - **The City's own figures are kept.** Every row of the City's detailed budget is in our data file, unchanged, beside our version. "Detailed budget" on this page means the spreadsheet that the City publishes with its approved operating budget.
 
 ## Changes since revision 4
 
-These changes were made in all eight years from 2019 to 2026, except the corrected link, which is only on this page. The first group, made on {date}, changes some figures. The second, made on 2026-12-27, changes only words.
+These changes were made in all eight years from 2019 to 2026, except the corrected link, which is only on this page. The first group, made on 2026-12-29, changes some figures. The second, made on 2026-12-27, changes only words.
 
 **The operating surplus is $30.0 million lower: $1,219.2 million, not $1,249.1 million.** Development charges ($53.7 million) and Planning Act money ($1.3 million) that the City takes out of reserve funds no longer count as revenue. In the other direction, a $25.0 million payment, probably an investment in Toronto Hydro, no longer counts as an expense. The other changes below don't affect it.
 
@@ -353,7 +353,7 @@ Money put into reserves or capital projects is no longer an expense, and money t
 
 **What our choice changes:**
 
-- If development charges and Planning Act money counted as revenue, revenues and the surplus would each be $55.0 million higher, and the surplus would be $1,274.1 million. This page counted them that way before {date}. It also counted the $25.0 million investment as an expense then, so it showed a surplus of $1,249.1 million.
+- If development charges and Planning Act money counted as revenue, revenues and the surplus would each be $55.0 million higher, and the surplus would be $1,274.1 million. This page counted them that way before 2026-12-29. It also counted the $25.0 million investment as an expense then, so it showed a surplus of $1,249.1 million.
 - If the gas tax were a transfer too, revenues and the surplus would each be $91.6 million lower, and the surplus would be $1,127.6 million.
 
 ### 4. Provincial gas tax counted as provincial money
@@ -385,11 +385,11 @@ Developers pay the City these charges to help pay for the infrastructure that gr
 - The budget book counts these amounts as money drawn from reserves too.
 - Some of the money was probably collected in earlier years.
 
-**The case against:** the money comes from outside the City, and the operating budget never shows it as revenue. The City's audited statements count it as revenue when it is used (2025 financial report, PDF p. 49). If we did that, revenues and the surplus would each be $53.7 million higher. This page did so before {date}.
+**The case against:** the money comes from outside the City, and the operating budget never shows it as revenue. The City's audited statements count it as revenue when it is used (2025 financial report, PDF p. 49). If we did that, revenues and the surplus would each be $53.7 million higher. This page did so before 2026-12-29.
 
 ### 6. Planning Act money counted as a transfer
 
-Property owners also pay the City for community improvements, under agreements made through Ontario's Planning Act. The detailed budget lists $1.3 million of this money as drawn from reserves. We count it as a transfer, like development charges. If we counted it as revenue, revenues and the surplus would each be $1.3 million higher. This page did so before {date}.
+Property owners also pay the City for community improvements, under agreements made through Ontario's Planning Act. The detailed budget lists $1.3 million of this money as drawn from reserves. We count it as a transfer, like development charges. If we counted it as revenue, revenues and the surplus would each be $1.3 million higher. This page did so before 2026-12-29.
 
 **It is restricted money.** The City can't spend it freely.
 
@@ -591,6 +591,8 @@ The City's files leave some questions open. This table lists what we assumed, an
 
 **No separate person has checked it.** An AI assistant (Claude) wrote the scripts and this page. Henrik Bechmann set the method and approved the changes.
 
+**Three separate Claude sessions reviewed the changes since revision 4,** on 2026-12-29. Another session had made them, following Henrik Bechmann's decisions. The first worked out every line of the statement again from the City's detailed budget, with its own code, and found no wrong figure in it. The second read this whole page and all the words in the new spreadsheet. It found that we gave no source for our main reason, the budget's "cash basis". When we looked for one, we found that the City's budget counts money from reserves as revenue. So the page now says that our rule is our own choice. It also found a sentence that said too much about money for capital projects, one that gave budgeted amounts as money received, and a few figures that were wrong by 0.1 because of rounding. The second session also checked the second principle and [parking tags as a whole](#parking-tags-as-a-whole), which hadn't been reviewed before. It found both sound, apart from a range of row numbers, which is fixed. The third read the lines that we changed after that, and found reasons that went further than their evidence. We fixed all of these. No separate session has read the last fixes.
+
 **A separate Claude session reviewed the changes of wording since revision 4,** on 2026-12-27. Another session had made them the same day, with Henrik Bechmann's approval of the wording. The review read the changed lines only, not the rest of the page. It found that the list of changes named the wrong section for one of them, and smaller points of wording. Those are fixed.
 
 **A separate Claude session reviewed the change since revision 3,** on 2026-12-21. Another session had made it the same day, following Henrik Bechmann's decision. It changes a name and some notes, but no figure. The review compared revision 4 of the spreadsheet with revision 3, and every number was the same. It also found the amount of the special levies in the City's budget book.
@@ -617,8 +619,6 @@ The reviews described below came before these changes.
 **A later session checked two additions only:** the note on [a grant at Exhibition Place](#exhibition-places-rent-subsidy) that may be counted twice, and the links to the spreadsheets at the top of this page. The amounts, rows and links were right. But it found that the City's budget notes count the grant as sundry revenue, not as City funding.
 
 **We then corrected that note, and another session checked the correction.** It found it right.
-
-**Not reviewed yet:** after the earlier reviews, on 2026-12-19, we set out the second principle near the top of this page, and made the links to the City's detailed budget download the files. No figure changed. Later that day we added [parking tags as a whole](#parking-tags-as-a-whole). It is a separate table, and doesn't change the statement. We then corrected what that section says about the unit's salaries and its own revenue, added a caution about the 2025 support figure, and added a note on [small payments between City programs](#weak-points). We also corrected the description of [fines and penalties](#where-the-money-comes-from): this page used to say that they include penalties for late property tax. No figure changed.
 
 **On 2026-12-20, we added a note on [unexplained corporate fees](#where-the-money-comes-from), and another Claude session checked it.** It found it right. No figure changed.
 

@@ -9,6 +9,55 @@ What has changed in Budgetpedia Toronto's figures, data files, [front page](http
 
 The list starts on December 19, 2026, when the first spreadsheet was published. Each yearly spreadsheet has a revision number, and the earlier revisions stay available. The pages in `docs/` link to them, and explain the changes in more detail.
 
+## 2026-12-29
+
+**Figures**
+
+- **The operating surplus is lower in every year, by $23.4 to $82.5 million.** Money that the City takes out of a reserve now counts as a transfer, not as revenue. The City's budget counts it as revenue. We don't, because it came in earlier. This moves development charges and Planning Act money out of revenue. There is one exception, the provincial gas tax ($91.6 million a year). We still count it as provincial support, and mark that as our correction to the City's record.
+
+  In millions of dollars, before → now:
+
+  | Year | Revenues | Expenses | Operating surplus |
+  |---|---:|---:|---:|
+  | 2019 | 12,139.0 → 12,092.9 | 10,447.1 (same) | 1,691.9 → 1,645.9 |
+  | 2020 | 12,410.0 → 12,448.5 | 10,588.8 → 10,666.8 | 1,821.3 → 1,781.7 |
+  | 2021 | 13,104.5 → 13,050.4 | 11,151.1 (same) | 1,953.5 → 1,899.4 |
+  | 2022 | 13,908.4 → 13,841.1 | 11,900.8 (same) | 2,007.6 → 1,940.3 |
+  | 2023 | 14,976.0 → 14,893.5 | 12,852.8 (same) | 2,123.2 → 2,040.7 |
+  | 2024 | 15,392.7 → 15,316.5 | 13,753.8 (same) | 1,638.9 → 1,562.7 |
+  | 2025 | 16,938.8 → 16,890.3 | 15,121.6 → 15,096.6 | 1,817.2 → 1,793.8 |
+  | 2026 | 16,945.3 → 16,890.3 | 15,696.2 → 15,671.2 | 1,249.1 → 1,219.2 |
+
+- **More money is shown as going to capital, and less to reserves.** *To capital* now has the special levies (all years), the money the City sets aside from operating revenues for capital (2024 to 2026), what Toronto Water and Solid Waste put aside for capital (2019 to 2021), and a childcare capital fund (2019 to 2023). The City labels these as contributions to reserves. The surplus doesn't change because of this, and the line can now be compared much more closely across the eight years. Some money for capital stays under reserves, such as the vehicle reserves and, from 2019 to 2023, about $40 million a year for the Capital Financing Reserve. *Net reserves* is now below zero in every year. That doesn't mean that the City's reserves shrink by that amount, because much of what goes into reserve funds for capital is now under *To capital*.
+- **2025 and 2026: $25.0 million is now an investment, not an expense.** It has a new line, *Investments*, among the internal transfers.
+- **2020: $78.1 million for social housing repairs now counts as provincial support.** Before, it was taken off expenses. Revenues and expenses both rise by that amount, so the surplus doesn't change.
+- **Staffing: the two parts of the TTC have new estimates for 2020 to 2026.** Wheel-Trans now has the number of positions in the City's budget books (675 in 2026, not 613.9), and the rest of the TTC has what is left. The TTC's total is the same.
+- **What hasn't changed:** the City's amounts, the number of rows, and *Taxes and general revenue* for every program in every year.
+
+**Data files**
+
+- New revisions of the spreadsheets: 2026 revision 5, and revision 4 of 2019 to 2025. The earlier ones stay available. The pages in `docs/` list every change.
+- In `output/{year}.statement.csv`, 2025 and 2026 have one more line, `Investments`. No column changed in any file.
+- In `output/{year}.normalized-budget.csv`:
+  - `adj_category` no longer has `Development charges` or `Planning Act contributions`. It has two new values, `Investments` (2025 and 2026) and `Provincial housing funding` (2020).
+  - `flag` has new values, such as `special levies`, `development charges` and `Planning Act money`.
+  - `rule_id` has new codes: C36 (special levies), C37 and C42 (Toronto Water and Solid Waste, 2019 to 2021), C38 (social housing repairs, 2020) and C39 (investments, 2025 and 2026). In 2025, C21 is now C40. Rows with C03 (money set aside for capital from 2024 to 2026, and the childcare capital fund from 2019 to 2023) now have `To capital` in `adj_category`, not `Contributions to reserves`.
+  - In `group_rule_id`, R23 (2020) and R24 (2025, in place of R21) are new, and R16, R20 and E15 (2020) are gone.
+- In `output/staffing.csv`, `count_method` has `budget book's Wheel-Trans count` in place of `TTC split by pay`.
+- New: `mappings/staffing-categories.csv` and `mappings/staff-positions.names.csv`. They hold choices that were in our scripts before.
+
+**Dashboard and front page**
+
+- Dashboard 1.9.0: ***Net cost* is now *Net operating*, and has the opposite sign.** It is revenues less expenses, so a program that brings in more than it costs is above zero. Most programs are below zero, because taxes pay for them. Saved links still open, but show the figure with the new sign.
+- *Weak points and issues*, in About, is a longer version of *Weak points*. It has the issues that we found in the City's files, and the limits of our own work.
+- In *Where all the money goes*, one part is now *To reserves, capital and investments*.
+- There are seven new notes on years that can't be compared. Two are gone, because those years can now be compared.
+- The front page's chart has the new figures. Its text now says that the surplus alone doesn't cover capital costs, debt principal and the investment, and that money from reserves makes up the difference.
+
+**Corrections**
+
+- The spreadsheets now have the wording on Planning Act money that the pages have had since December 27, and the 2019 one no longer has the note that started from a rounded amount.
+
 ## 2026-12-28
 
 **Dashboard and front page**

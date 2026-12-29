@@ -28,14 +28,14 @@ The zip also holds:
 
 | Year | Rows | The City's | Ours | Revision of the statement | Explained in |
 |---|---:|---:|---:|---:|---|
-| 2019 | 19,434 | 19,428 | 6 | 3 | [2019](2019-budget-restated.md) |
-| 2020 | 17,788 | 17,779 | 9 | 3 | [2020](2020-budget-restated.md) |
-| 2021 | 17,133 | 17,127 | 6 | 3 | [2021](2021-budget-restated.md) |
-| 2022 | 19,724 | 19,714 | 10 | 3 | [2022](2022-budget-restated.md) |
-| 2023 | 20,137 | 20,127 | 10 | 3 | [2023](2023-budget-restated.md) |
-| 2024 | 18,595 | 18,585 | 10 | 3 | [2024](2024-budget-restated.md) |
-| 2025 | 20,562 | 20,552 | 10 | 3 | [2025](2025-budget-restated.md) |
-| 2026 | 18,044 | 18,034 | 10 | 4 | [2026](2026-budget-restated.md) |
+| 2019 | 19,434 | 19,428 | 6 | 4 | [2019](2019-budget-restated.md) |
+| 2020 | 17,788 | 17,779 | 9 | 4 | [2020](2020-budget-restated.md) |
+| 2021 | 17,133 | 17,127 | 6 | 4 | [2021](2021-budget-restated.md) |
+| 2022 | 19,724 | 19,714 | 10 | 4 | [2022](2022-budget-restated.md) |
+| 2023 | 20,137 | 20,127 | 10 | 4 | [2023](2023-budget-restated.md) |
+| 2024 | 18,595 | 18,585 | 10 | 4 | [2024](2024-budget-restated.md) |
+| 2025 | 20,562 | 20,552 | 10 | 4 | [2025](2025-budget-restated.md) |
+| 2026 | 18,044 | 18,034 | 10 | 5 | [2026](2026-budget-restated.md) |
 
 The table has the same figures as those revisions of the yearly spreadsheets.
 
@@ -162,7 +162,7 @@ The table has each year's own dollars only. To adjust them, use `2019-2026.price
 - **`Offsets`** is money that lowers the City's costs, where the City's file doesn't show which cost. Most of it is costs recovered from others. The rest is supplier discounts and some corporate fees. The line is negative.
 - **`Internal charges`** is what City programs charge each other, less what they recover from each other. The two sides nearly cancel, so what's left is small.
 
-**The `Offsets` line isn't the same as `is_offset`.** That column marks 5,278 rows, and only 1,273 of them are on the `Offsets` line. The others are on the line that they lower, such as `Direct service costs` or `Internal charges`.
+**The `Offsets` line isn't the same as `is_offset`.** That column marks 5,277 rows, and only 1,273 of them are on the `Offsets` line. The others are on the line that they lower, such as `Direct service costs` or `Internal charges`.
 
 ## Check it
 

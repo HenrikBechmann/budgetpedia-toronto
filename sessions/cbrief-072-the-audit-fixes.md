@@ -506,7 +506,7 @@ Started before stage 3's drafts were built, because those waited for Workboxes' 
 
 #### Not done yet
 
-- `check_trend.mjs`: parts 1, 2 and 3 of 5 passed. Parts 4 and 5 are still to run.
+- `check_trend.mjs`: parts 1 to 4 of 5 passed. Part 5 is still to run.
 - The build, and a look in the browser, on a desktop and a phone.
 
 ## Review

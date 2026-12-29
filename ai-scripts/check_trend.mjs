@@ -4,7 +4,7 @@
 //   node ai-scripts/check_trend.mjs               quick: each program or group with its services and activities in one of
 //                                                 its years, every measure for programs and up, and one in 40 of the rows below
 //   node ai-scripts/check_trend.mjs --years       the same selections in every year that has them (long)
-//   node ai-scripts/check_trend.mjs --part 1/5    a fifth of the selections: 12 to 16 minutes each on 2026-12-29, on a shared machine. Run them side by side, or one
+//   node ai-scripts/check_trend.mjs --part 1/5    a fifth of the selections: 7 to 16 minutes each on 2026-12-29, slowest when the machine is shared. Run them side by side, or one
 //                                                 after another when the machine is shared. Checks 4, 5, 10, 11, 13 and 14 run
 //                                                 in part 1
 //   node ai-scripts/check_trend.mjs --only 12,13  only these of the checks 4, 5 and 10 to 17, without the walk through the selections

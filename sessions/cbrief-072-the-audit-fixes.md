@@ -424,7 +424,7 @@ Done by the planner session, on Claude Opus 5.6 (`claude-opus-5-6`), on the bran
   - Saved dashboard links can hold names that change (`link-renames.json`).
   - Run `export_support.py` again after the last commit to its mapping files, so that the date it shows is right.
 
-### Stage 3: spreadsheets and pages (2026-12-29, under way)
+### Stage 3: spreadsheets and pages (2026-12-29)
 
 Henrik approved the two new lines in `CLAUDE.md` (the subsidy and the cash rule), and the start of this stage. So "Henrik hasn't seen those lines yet", in stage 2 above, is out of date.
 
@@ -439,7 +439,7 @@ Henrik approved the two new lines in `CLAUDE.md` (the subsidy and the cash rule)
 - **The source of the $7.4 million** on the 2020 page is corrected: see the top of the wording file.
 - **"Dividend Income", $25.0 million:** confirmed by looking at the page images (2026 book, PDF p. 265; 2025 book, PDF p. 105).
 
-#### The spreadsheets: words done, drafts not built yet
+#### The spreadsheets: eight drafts built
 
 - **The words** in `scripts/product_notes.py` are written for all eight years: 2026 revision 5, and revision 4 of 2019 to 2025. They pass the script's own checks, and every figure in them fills in from `output/`.
 - **Compared with the pages:** the lists of changes give the same amounts in the four years read side by side (2026, 2025, 2020 and 2019).
@@ -447,7 +447,22 @@ Henrik approved the two new lines in `CLAUDE.md` (the subsidy and the cash rule)
 - **Toronto Building has no note.** The Brief asks for one, but its draws are now ordinary transfers (J-13), so there is nothing to explain.
 - **Published files:** all 25 in `revisions.csv` match their checksums.
 - **For Henrik to see at stop 2:** the words that weren't in the wording file, which are the lists of changes, the steps, the new rules (childcare, Toronto Water, Solid Waste and social housing repairs), and the open items on the dividend and the largest draws.
-- **Next:** build the eight drafts with LibreOffice, when Workboxes' browser run is over.
+- **The drafts** were built on 2026-12-29 from 07:32 to 07:44, one at a time. In each, the script found that every row and total matches `output/`.
+
+  | Year | Revision | sha256 |
+  |---|---|---|
+  | 2026 | 5 | `a201307bdd70f36ba7a15a833dacb820179c4e3525e2f810309fdd63683216fc` |
+  | 2025 | 4 | `81b1ffe19596278560437fc0f10a532e67840320c090cd6a7274090d8659c697` |
+  | 2024 | 4 | `c5a1a45e3ea39e0e951f9164b62e5f1142cbdbc0b4c40e6d7060720dfbee3eea` |
+  | 2023 | 4 | `696d011cbda17776d9168ce2840ef4b69adcb14b6212546db0e0290f4959cd7d` |
+  | 2022 | 4 | `48dc32b9457735360f16dad333c41055935688f6b9bbd8b5b2ab10f59f6110d7` |
+  | 2021 | 4 | `54ea568ec0a441e5f70e2851cc87e0e15ae0b62271cb9d8e2a4dbb24072c8029` |
+  | 2020 | 4 | `2dbf54c837e65ecb26625cbaa6ed0b68f19f300e5e1b5a91ace38fab070a4ccd` |
+  | 2019 | 4 | `2278f17fc9977493dbaf2bde054afc3104c033b8e74edd52d1475f527aa37429` |
+
+- **Checked in the built files,** with a reader of its own: no formula errors and no unfilled placeholders. Every line of each year's `statement.csv` is on the Statement sheet. The number of blue figures agrees with the note under them. In 2021 to 2024, every amount in the list of changes is also on that year's page.
+- **Not checked:** how the files look when opened. The published files still match their checksums (25).
+- **They are drafts.** If the review changes a mapping, a figure or the words, the year has to be built again.
 
 #### The dashboard's About: "Weak points and issues"
 
@@ -466,7 +481,7 @@ Henrik decided this on 2026-12-29, from the Trend chart of Toronto Water, where 
 
 ### Stage 4: notes, all-years table, dashboard, front page (2026-12-29, under way)
 
-Started before stage 3's drafts were built, because those wait for Workboxes' browser run.
+Started before stage 3's drafts were built, because those waited for Workboxes' browser run.
 
 #### Done
 

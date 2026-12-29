@@ -524,7 +524,19 @@ The planner checked F1, F3 and M1 to M4 against the files, and all hold.
 
 - **Fixed:** F3, which is the same as M3 (the trend note's amount, and the dashboard's data rebuilt), L1 (three amounts off by 0.1) and L4 (two row ranges).
 - **For Henrik at stop 2:** F1 with M4, M1, and the other findings that change approved wording or add a note.
-- **At publishing:** F4, M5, M6, M7 and L6.
+- **At publishing:** F4, L5, M7 and what is left of L6. The steps are in [the publishing note](../notes/cbrief-072-publishing.md). M5 and M6 are fixed there.
+
+**Henrik approved the fixes on 2026-12-29,** with one change to the reason for the cash rule:
+
+- **M1, the cash basis.** The first idea was to cite the budget books for it. They don't support our rule. The books for 2023 to 2026 say that the City's "modified cash" basis includes reserve draws (2023 PDF p. 77, 2024 p. 81, 2025 p. 91, 2026 p. 91). The books for 2019 to 2022 only name the basis (2019 and 2020 p. 86, 2021 p. 84, 2022 p. 55). So the pages now say that the City's budget counts money from reserves as revenue, that we don't, and why. The mappings' reasons (C01 and C17), the skill, the spreadsheets' words and the dashboard's About say the same. No amount changed: rebuilding all eight years changed only those reasons in `output/`.
+- **F1 with M4, the Capital Financing Reserve.** About $40 million a year stays under reserves from 2019 to 2023, with the evidence on those pages.
+- **F5, offsets in 2026.** The 2026 page says why they are $77.7 million lower. In Solid Waste, recoveries for collection and for litter each fell to about 18% of 2025.
+- **M2, L2 and L3** are fixed in the words, and the largest contributions without a named fund are now listed on the 2025 and 2026 pages.
+- **F7, skipped:** no separate notes for A-02 (staffing) and B-06 (program trends), because the dashboard's About covers both.
+
+**New words since the approval, for Henrik to see at stop 2:** the paragraph on the Capital Financing Reserve (2019 to 2023), the offsets bullet (2026), and the lines on contributions without a named fund (2025 and 2026).
+
+**Two tables above are out of date** on J-12: "Where each finding goes" and "What each year should come to". "Stage 1 redone for the cash rule" replaces them.
 
 ### Review of the figures (fresh session, 2026-12-29)
 

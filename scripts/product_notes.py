@@ -114,7 +114,7 @@ PRINCIPLES = [
     "Money that goes out to pay for something is an expense. Money that moves from one City account to another is neither, so we list it separately, as an internal transfer. "
     "Repaying debt principal does send money out, but it lowers what the City owes, so it isn't an expense. Interest is. "
     "An investment isn't an expense either, because it adds to what the City owns. "
-    "The budget is on a cash basis, so money drawn from a reserve isn't new revenue either. The one exception is the provincial gas tax, which is our correction to the City's record.",
+    "Money drawn from a reserve came in earlier, so we don't count it as revenue either, although the City's budget does. The one exception is the provincial gas tax, which is our correction to the City's record.",
     "Second principle: recoveries and discounts reduce the cost or revenue they belong to. We call these offsets. "
     "The test: we offset an amount only if it recovers part of that expense, or is a cost of raising that revenue. "
     "Rebates, refunds and taxes that won't be collected also lower revenue. Other money from outside stays in revenue, even if it helps pay for a particular cost. "
@@ -139,8 +139,8 @@ EXPENSE = [
     ("Offsets", "Costs recovered from others, supplier discounts and similar items. They reduce expenses. Includes {boards} that City programs receive, probably from City agencies and boards."),
 ]
 TRANSFERS = [  # the first two must stay first, because the statement shows their subtotal
-    ("Contributions to reserves", "Money set aside, except for capital projects (see To capital)."),
-    ("Contributions from reserves", "Money drawn from reserves for this budget, including development charges and Planning Act money. The budget is on a cash basis, so it isn't new revenue. "
+    ("Contributions to reserves", "Money set aside, except what the City's documents say is for capital projects (see To capital). Some of the rest, such as the vehicle reserves, also pays for capital."),
+    ("Contributions from reserves", "Money drawn from reserves for this budget, including development charges and Planning Act money. The City's budget counts it as revenue. We don't, because it came in earlier. "
      "Leaves out the provincial gas tax, which we count as revenue: our correction to the City's record."),
     ("To capital", "Operating money used for capital projects. Includes what Toronto Water, Solid Waste and the Parking Authority set aside, {levies} from special property tax levies, and what the City calls capital from current. "
      "The City labels some of it as contributions to reserves."),
@@ -156,7 +156,7 @@ STEPS = [
      "The City's file leaves out where these surpluses go: capital projects and, for Parking, partly a dividend to the City."),
     ("Debt principal", ["J04"], "Repaying a loan isn't a cost. The {principal_share} share is an estimate."),
     ("Money put into reserves", ["C02", "C04"], "The City is setting its own money aside."),
-    ("Money taken from reserves", ["C01", "C17", "C19"], "The budget is on a cash basis, so money taken from a reserve isn't new revenue. Includes development charges and Planning Act money."),
+    ("Money taken from reserves", ["C01", "C17", "C19"], "The City's budget counts this as revenue. We don't, because the money came in earlier. Includes development charges and Planning Act money."),
     ("Provincial gas tax", ["J05"], "The City lists it as a reserve draw. We count it as provincial revenue: our correction to the City's record."),
     ("Contributions to capital already in the file", ["C03", "C05", "C36"],
      "Money for the City's own capital projects. The City labels some of it as contributions to reserves, but its documents say that it is for capital."),
@@ -215,7 +215,7 @@ RULE_NAMES = {
 # The Rules sheet. Each change rule and added entry: what it means, and why
 CHANGE_RULES = {
     "C01": ("Money taken from reserves",
-            "The budget is on a cash basis, so money taken from a reserve isn't new revenue. Reserve draws that hold money from outside the City have codes of their own: C17, C19 and J05."),
+            "The City's budget counts money taken from a reserve as revenue. We don't, because it came in earlier. Reserve draws that hold money from outside the City have codes of their own: C17, C19 and J05."),
     "C02": ("Money put into reserves for running costs: insurance, vehicles and sick leave",
             "It stays inside the City, so it's a transfer, not an expense. It works much like a running cost, so it has its own code."),
     "C03": ("Money for capital that the City labels as contributions to reserve funds, such as \"Capital from Current\"",
@@ -247,7 +247,7 @@ CHANGE_RULES = {
     "C16": ("Fees listed among corporate expenses",
             "The budget book counts this row among corporate expenses, so it lowers them. The files don't say what it is for."),
     "C17": ("Development charges",
-            "Developers paid this money into a reserve fund, in this year or earlier. The budget is on a cash basis, so taking it out isn't new revenue. The budget book counts it as a reserve draw too."),
+            "Developers paid this money into a reserve fund, in this year or earlier. We count taking it out as a transfer, like any other money from reserves. The budget book counts it as a reserve draw too."),
     "C18": ("Toronto Water's payment, where the conservation authority receives it",
             "The file lists the money twice: as Toronto Water's cost, and inside the budget of the Toronto and Region Conservation Authority. Taking the authority's revenue off expenses counts it once."),
     "C19": ("Planning Act money",
@@ -349,7 +349,7 @@ RESERVES_FOR_COSTS = (
     "Counted as a cost, expenses would be higher and the surplus lower by this amount.")
 DEVELOPMENT_CHARGES = (
     "Development charges", ({"item": "Cont Frm Dev Chg Rf"}, -1),
-    "Counted as money drawn from reserves, as the City does. Developers paid it into a reserve fund first, so on a cash basis it isn't new revenue.",
+    "Counted as money drawn from reserves, as the City does. Developers paid it into a reserve fund first, so we don't count it as revenue when it comes out.",
     "Counted as revenue, because developers pay it, revenues and the surplus would be higher by this amount.")
 HOTEL_RENT = (
     "Hotel rent and per diems for people who need housing", (HOTELS, 1),
@@ -385,7 +385,7 @@ OUTSIDE_FIRST = "Some of this money may first have come from outside the City. A
 
 def money_drawn(labels):
     return ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
-            "We count it as a transfer, because the budget is on a cash basis. " + labels,
+            "We count it as a transfer, because the money came in earlier. " + labels,
             OUTSIDE_FIRST)
 
 
@@ -502,7 +502,7 @@ CHANGE_GRANT_R18 = "The open item on Exhibition Place's \"municipal\" grant is g
 CHANGE_PLANNING = "Planning Act money is described as paid by property owners, mostly developers, as two budget books say."
 CHANGE_TERMS = "The top of the Statement sheet says that these are approved budget amounts, not actual results."
 CHANGE_REVIEW = "The top of the Statement sheet says how this revision is reviewed."
-CHANGE_TO_CAPITAL = "The note on the line To capital says how to compare it with 2019 to 2021, when the City labelled the Water and Waste money as contributions to reserves. The note is gone now, because our lines can be compared across all eight years."
+CHANGE_TO_CAPITAL = "The note on the line To capital says how to compare it with 2019 to 2021, when the City labelled the Water and Waste money as contributions to reserves. The note is gone now, because our lines can now be compared much more closely across the eight years."
 CHANGE_WHY = "On the Rules sheet, the heading \"Why\" lines up with its text."
 CHANGE_RULES_SHEET = "A Rules sheet explains every code in the Rows sheet."
 # The renamed line (cbrief-034)
@@ -526,15 +526,16 @@ def audit_fixes(to_capital, investment=False, own=()):
     return [
         "The operating surplus is {surplus_drop} lower: {surplus}, not {surplus_before}. Development charges ({dev_charges}) and Planning Act money ({planning_act}) that the City takes out of reserve funds no longer count as revenue. "
         + ("In the other direction, a {investment} payment, probably an investment in Toronto Hydro, no longer counts as an expense. " if investment else "") + "The other changes don't affect it.",
-        "Money from reserves is now a transfer, with one exception. The budget works on a cash basis, so money taken out of a reserve isn't new revenue. "
+        "Money from reserves is now a transfer, with one exception. The City's budget counts it as revenue. We don't, because it came in earlier. "
         "If development charges and Planning Act money still counted, the surplus would be {surplus_with_draws}.",
         "The exception is the provincial gas tax, {gas_tax}, which stays in revenue. The notes now say that this is our correction to the City's record.",
         *(["The {investment} payment is now on a line of its own, Investments, among the transfers. It was in Grants and transfers. Expenses are lower by the same amount."] if investment else []),
         *own,
-        f"Money for capital projects is now on the line To capital, whatever the City's label says. This moves {to_capital}. "
-        "The City labels them as contributions to reserve funds, and we showed them that way too. Its documents say that the money is for capital projects.",
+        f"Most money for capital projects is now on the line To capital, even where the City labels it as a contribution to reserves. This moves {to_capital}. "
+        "The City labels them as contributions to reserve funds, and we showed them that way too. Its documents say that the money is for capital projects. "
+        "Some stays under reserves, because the City's rows don't name the fund or it isn't only for capital. The largest are the vehicle reserves and, from 2019 to 2023, about $40 million a year for the Capital Financing Reserve.",
         "So Net reserves is now {net_reserves}. It was {net_reserves_before}. Part of the change is the development charges and Planning Act money. This doesn't mean that the City's reserves shrink by that amount: see the note on that line.",
-        "The reserve and capital lines can now be compared across all eight years.",
+        "The reserve and capital lines can now be compared much more closely across the eight years.",
         "The top of the Statement sheet gives the licence for our own work.",
         CHANGE_OWNERS,
     ]
@@ -1976,7 +1977,7 @@ YEARS = {
         },
         "change_rules": {
             "C01": ("Money taken from reserves",
-                    "The budget is on a cash basis, so money taken from a reserve isn't new revenue. Reserve draws that hold money from outside the City have codes of their own: C17, C19 and C33."),
+                    "The City's budget counts money taken from a reserve as revenue. We don't, because it came in earlier. Reserve draws that hold money from outside the City have codes of their own: C17, C19 and C33."),
             **CHILDCARE_CAPITAL, **WATER_WASTE_RULES,
             "C07": ("Rows labelled \"Other Recoveries\"",
                     "The City's label calls them recoveries, so they lower expenses. The file doesn't say who pays. Two corporate rows are unexplained, so using them to lower expenses is our judgement (see Open items)."),

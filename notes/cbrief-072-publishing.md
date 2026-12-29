@@ -8,7 +8,7 @@ Drafts by the planner session (2026-12-29), for Henrik to approve at stop 2. Not
 
 **Figures**
 
-- **The operating surplus is lower in every year, by $23.4 to $82.5 million.** Money that the City takes out of a reserve now counts as a transfer, not as revenue. The budget works on a cash basis, so money that was put aside earlier isn't new when it comes back out. This moves development charges and Planning Act money out of revenue. There is one exception, the provincial gas tax ($91.6 million a year). We still count it as provincial support, and mark that as our correction to the City's record.
+- **The operating surplus is lower in every year, by $23.4 to $82.5 million.** Money that the City takes out of a reserve now counts as a transfer, not as revenue. The City's budget counts it as revenue. We don't, because it came in earlier. This moves development charges and Planning Act money out of revenue. There is one exception, the provincial gas tax ($91.6 million a year). We still count it as provincial support, and mark that as our correction to the City's record.
 
   In millions of dollars, before → now:
 
@@ -23,7 +23,7 @@ Drafts by the planner session (2026-12-29), for Henrik to approve at stop 2. Not
   | 2025 | 16,938.8 → 16,890.3 | 15,121.6 → 15,096.6 | 1,817.2 → 1,793.8 |
   | 2026 | 16,945.3 → 16,890.3 | 15,696.2 → 15,671.2 | 1,249.1 → 1,219.2 |
 
-- **More money is shown as going to capital, and less to reserves.** *To capital* now has the special levies (all years), the money the City sets aside from operating revenues for capital (2024 to 2026), what Toronto Water and Solid Waste put aside for capital (2019 to 2021), and a childcare capital fund (2019 to 2023). The City labels these as contributions to reserves. The surplus doesn't change because of this, and the line can now be compared across all eight years. *Net reserves* is now below zero in every year: the budgets take more out of reserves than they put in.
+- **More money is shown as going to capital, and less to reserves.** *To capital* now has the special levies (all years), the money the City sets aside from operating revenues for capital (2024 to 2026), what Toronto Water and Solid Waste put aside for capital (2019 to 2021), and a childcare capital fund (2019 to 2023). The City labels these as contributions to reserves. The surplus doesn't change because of this, and the line can now be compared much more closely across the eight years. Some money for capital stays under reserves, such as the vehicle reserves and, from 2019 to 2023, about $40 million a year for the Capital Financing Reserve. *Net reserves* is now below zero in every year. That doesn't mean that the City's reserves shrink by that amount, because much of what goes into reserve funds for capital is now under *To capital*.
 - **2025 and 2026: $25.0 million is now an investment, not an expense.** It has a new line, *Investments*, among the internal transfers.
 - **2020: $78.1 million for social housing repairs now counts as provincial support.** Before, it was taken off expenses. Revenues and expenses both rise by that amount, so the surplus doesn't change.
 - **Staffing: the two parts of the TTC have new estimates for 2020 to 2026.** Wheel-Trans now has the number of positions in the City's budget books (675 in 2026, not 613.9), and the rest of the TTC has what is left. The TTC's total is the same.
@@ -32,7 +32,12 @@ Drafts by the planner session (2026-12-29), for Henrik to approve at stop 2. Not
 **Data files**
 
 - New revisions of the spreadsheets: 2026 revision 5, and revision 4 of 2019 to 2025. The earlier ones stay available. The pages in `docs/` list every change.
-- In `output/{year}.statement.csv`, 2025 and 2026 have one more line, `Investments`. In `output/{year}.normalized-budget.csv`, `adj_category` no longer has `Development charges` or `Planning Act contributions`. No column changed.
+- In `output/{year}.statement.csv`, 2025 and 2026 have one more line, `Investments`. No column changed in any file.
+- In `output/{year}.normalized-budget.csv`:
+  - `adj_category` no longer has `Development charges` or `Planning Act contributions`. It has two new values, `Investments` (2025 and 2026) and `Provincial housing funding` (2020).
+  - `flag` has new values, such as `special levies`, `development charges` and `Planning Act money`.
+  - `rule_id` has new codes: C36 (special levies), C37 and C42 (Toronto Water and Solid Waste, 2019 to 2021), C38 (social housing repairs, 2020) and C39 (investments, 2025 and 2026). In 2025, C21 is now C40. C03 now also covers the money set aside for capital from 2024 to 2026, and the childcare capital fund from 2019 to 2023.
+  - In `group_rule_id`, R23 (2020) and R24 (2025, in place of R21) are new, and R16 and R20 are gone.
 - In `output/staffing.csv`, `count_method` has `budget book's Wheel-Trans count` in place of `TTC split by pay`.
 - New: `mappings/staffing-categories.csv` and `mappings/staff-positions.names.csv`. They hold choices that were in our scripts before.
 
@@ -53,3 +58,13 @@ Drafts by the planner session (2026-12-29), for Henrik to approve at stop 2. Not
 - **Status:** the latest published spreadsheets become 2026 revision 5, and revision 4 of 2019 to 2025. Say who reviewed cbrief-072.
 - **Agreed terms:** *Net operating* is revenues less expenses for a program, and *operating surplus* is the same for the whole City. *Investments* is a kind of internal transfer.
 - **Tools:** add `scripts/check_about.py`, which checks the amounts in the dashboard's About.
+
+## Steps on the day
+
+1. Merge the branch, with `{date}`, `{sheet-YEAR-rN}` and `{ods-YEAR-rN}` filled in. The Review section of the brief lists the lines. Search for them again, because the lines have moved.
+2. Replace the "Not reviewed yet" paragraphs (2025 and 2026), and add the paragraph on this review to "Who has checked it" on all eight pages. The draft in the brief must change: the review found that the page gave no source for the budget's cash basis, and we then found that the City's budget books count reserve draws as revenue. So the pages now say that the rule is our choice.
+3. Upload the spreadsheets, and list each with `export_products.py YEAR --published SHA256`.
+4. Update the table of revisions in `docs/2019-2026-all-years-table.md`, then run `export_all_years.py` and `--check`.
+5. Change the links and revision numbers in the dashboard. In About, compare Alex Freeman's figures with ours again, or say that ours have changed since December 24.
+6. Change "Last updated" on the front page, run `export_dashboard.py`, commit, build, check and deploy.
+7. Update `CHANGELOG.md`, `CLAUDE.md`, `sessions/findings.md` and `sessions/README.md`.

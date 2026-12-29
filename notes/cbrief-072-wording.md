@@ -23,6 +23,9 @@ Written by [cbrief-072](../sessions/cbrief-072-the-audit-fixes.md), stage 1, on 
 | [7](#7-what-stage-3-works-out-by-itself) | What stage 3 works out by itself |
 | [8](#8-where-each-finding-is) | Where each finding is, with its evidence |
 
+
+**The cash basis wording below was replaced later on 2026-12-29,** with Henrik's approval, after both reviews. Wherever this file says that the budget works on a cash basis, or that our lines can be compared across all eight years, the pages now say something else. See the Report in the brief, and "The cash rule" in [the judgements](2026-12-28-judgements-for-henrik.md).
+
 ## The figures that the words use
 
 | $ millions | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |

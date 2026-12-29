@@ -16,12 +16,12 @@ These changes were made in all eight years from 2019 to 2026, except the correct
 
 **The operating surplus is $30.0 million lower: $1,219.2 million, not $1,249.1 million.** Development charges ($53.7 million) and Planning Act money ($1.3 million) that the City takes out of reserve funds no longer count as revenue. In the other direction, a $25.0 million payment, probably an investment in Toronto Hydro, no longer counts as an expense. The other changes below don't affect it.
 
-- **Money from reserves is now a transfer, with one exception.** The budget works on a cash basis, so money taken out of a reserve isn't new revenue. A [new section](#money-from-reserves-is-a-transfer) explains this, and why the City's audited statements differ. If development charges and Planning Act money still counted, the surplus would be $1,274.1 million.
+- **Money from reserves is now a transfer, with one exception.** The City's budget counts it as revenue. We don't, because it came in earlier. A [new section](#money-from-reserves-is-a-transfer) explains this, and why the City's audited statements differ. If development charges and Planning Act money still counted, the surplus would be $1,274.1 million.
 - **The exception is the [provincial gas tax](#4-provincial-gas-tax-counted-as-provincial-money), $91.6 million, which stays in revenue.** The page now says that this is our correction to the City's record, that it is the provincial tax and not the federal one, and that the City's own books count it in two ways.
 - **The $25.0 million is now on a line of its own, "Investments",** among the transfers. It was in grants and transfers. Expenses are lower by the same amount.
-- **Money for capital projects is now under "To capital", whatever the City's label says.** This moves the special property tax levies ($458.8 million) and the City's "capital from current" ($156.9 million). The City labels them as contributions to reserve funds, and we showed them that way too. Its documents say that the money is for capital projects.
+- **Most money for capital projects is now under "To capital", even where the City labels it as a contribution to reserves.** This moves the special property tax levies ($458.8 million) and the City's "capital from current" ($156.9 million). The City labels them as contributions to reserve funds, and we showed them that way too. Its documents say that the money is for capital projects. Some stays under reserves, because the City's rows don't name the fund or it isn't only for capital. The largest are the vehicle reserves and, from 2019 to 2023, about $40 million a year for the Capital Financing Reserve.
 - **So "Net reserves" is now −$1,132.9 million. It was −$462.2 million.** Part of the change is the development charges and Planning Act money. This doesn't mean that the City's reserves shrink by that amount. See [the note on this line](#money-moved-between-the-citys-own-accounts).
-- **The reserve and capital lines can now be compared across all eight years,** so the advice on adjusting them is gone.
+- **The reserve and capital lines can now be compared much more closely across the eight years,** so the advice on adjusting them is gone.
 - **The table of open items** now shows what changes if the dividend, probably from Toronto Hydro, is money from inside the City.
 - **The page now says more about the largest withdrawals from reserves,** and about how our estimate of debt interest came out the year before.
 
@@ -52,7 +52,7 @@ These changes were made on 2026-12-20, in all eight years from 2019 to 2026. Non
   - The note on the corporate fees row now says why the reasoning that links it to parking tags in 2019 to 2024 doesn't work for 2026. It stays unexplained.
   - "Treats savings as spending" is now "treats savings as expenses", because the figures are budgets, not spending.
   - The list of the script's checks says "added row" where it said "balancing row".
-- **Toronto Water and Solid Waste:** we added a note that before 2022 the City labelled the money they put aside for capital as contributions to reserves. The note is gone now, because our lines can be compared across all eight years.
+- **Toronto Water and Solid Waste:** we added a note that before 2022 the City labelled the money they put aside for capital as contributions to reserves. The note is gone now, because our lines can now be compared much more closely across the eight years.
 - **Exhibition Place's larger pair of rows** matched from 2022 to 2025, but not in 2026. It still stays as the City lists it, and nothing explains it. See [weak points](#weak-points).
 - **The spreadsheet:** its Changes sheet lists the same changes, and also the changes to the spreadsheet's own layout and wording.
 
@@ -178,6 +178,7 @@ Charges between City divisions almost cancel out. Revision 2 didn't show them, b
 - **Property tax the City pays** is in direct service costs: $35.3 million of realty taxes and $17.5 million of payments in lieu of tax. The City files the second with its grants, but it is a tax on property that the City uses, and nobody receives a grant.
 - **Grants and transfers** includes about $9 million of card, bank and collection fees.
 - **Offsets** are kept apart because the detailed budget doesn't link each one to the cost it reduces.
+- **Offsets are $77.7 million lower than in 2025,** when they were $233.8 million. Most of the fall is in rows labelled `Other Recoveries` in two programs: Solid Waste Management Services, from $46.8 million to $9.5 million, and Transportation Services, from $41.2 million to $14.0 million. In Transportation Services, one 2025 row of $28.0 million (row 20499 of the 2025 detailed budget) is only $0.2 million in 2026. The files don't say why. A smaller offset makes our expenses higher, so $77.7 million of the rise in expenses between the two years comes from smaller offsets, not from higher costs.
 - **Staff costs charged to capital projects** aren't in the offsets line. The City has already subtracted them, so they lower direct service costs by $327.1 million and outsourcing by $10.4 million. See [what we left as the City shows it](#what-we-left-as-the-city-shows-it-staff-costs-charged-to-capital-projects).
 - **Outsourcing** can't be compared with earlier Budgetpedia figures, such as those for 2021. They were worked out differently.
 
@@ -275,6 +276,8 @@ Net reserves is a subtotal of the two lines above it. It is negative, so the bud
 
 The City's reserve tables give the balances of the funds (budget book, PDF pp. 291 and 292).
 
+**The detailed budget doesn't name the fund for the largest contribution,** $122.9 million (row 6058). Some of that money may be for capital projects.
+
 Contributions from reserves leaves out one withdrawal, the provincial gas tax, which we count as revenue. It includes development charges and Planning Act money. See [money from reserves is a transfer](#money-from-reserves-is-a-transfer).
 
 The Toronto Parking Authority's dividend to the City doesn't appear because one part of the City pays it and another receives it, so it cancels out.
@@ -304,11 +307,11 @@ Some of the money in these funds may come back to the operating budget later, to
 
 Their labels say only that the money comes from reserves.
 
-**Shelter's draw replaces much of its government support.** In 2025 the province and the federal government gave this program $597.3 million, and it drew $57.1 million from reserves. In 2026 their support is $221.5 million, and it draws $327.7 million.
+**Shelter's draw replaces much of its government support.** The 2025 budget had $597.3 million from the province and the federal government for this program, and drew $57.1 million from reserves. The 2026 budget has $221.5 million from them, and draws $327.7 million.
 
 - **What the documents show:** the City has a stabilization reserve for shelter and support services, one of its three largest of that kind (budget book, PDF p. 78). A 2024 report describes putting money into it "to fund future shelter operations" ([variance report for the first nine months of 2024](https://www.toronto.ca/legdocs/mmis/2024/ex/bgrd/backgroundfile-251139.pdf), PDF p. 5). The City's 2025 financial report says that the province promised $600 million over three years for shelters, and that 2025 was the last (PDF p. 75).
 - **Our reading:** some of the $327.7 million may be government money from those years, saved for later. No document that we found says so.
-- **It stays a transfer,** because the budget is on a [cash basis](#money-from-reserves-is-a-transfer). If the money came from governments, it came in during earlier years. So 2026's provincial and federal support shows only what comes in that year.
+- **It stays a transfer,** by [our rule for money from reserves](#money-from-reserves-is-a-transfer). If the money came from governments, it came in during earlier years. So 2026's provincial and federal support shows only what comes in that year.
 
 ## What was changed
 
@@ -340,17 +343,17 @@ Money put into reserves or capital projects is no longer an expense, and money t
 
 ### Money from reserves is a transfer
 
-**The City's budget works on a cash basis.** Money counts as revenue when it comes in. What isn't spent usually ends up in a reserve. So when money comes out of a reserve, it isn't new revenue, and we show it as an internal transfer. The City's detailed budget lists it as a withdrawal from reserves too.
+**We don't count money from reserves as revenue. The City's budget does.** The City budgets on "a modified cash basis", which includes "Recognition of cash-based funding sources, including reserve draws" (2026 budget book, PDF p. 91). That shows how the budget is balanced. We want to show what comes in and goes out in a year. Money in a reserve came in earlier, so we show a draw as an internal transfer.
 
 **The one exception is the provincial gas tax,** $91.6 million. The province pays it, and it goes into a reserve fund and out again. We count it as provincial support. **This is our correction to the City's record,** and we keep such corrections to a minimum. See [the gas tax](#4-provincial-gas-tax-counted-as-provincial-money).
 
-**Development charges and Planning Act money** come from developers and other property owners, for set purposes. Development charges go straight into a reserve fund, so the operating budget shows them only when they are drawn out, and we count that as a transfer, consistent with the budget's cash-basis accounting. We treat Planning Act money in the same way.
+**Development charges and Planning Act money** come from developers and other property owners, for set purposes. Development charges go straight into a reserve fund, so the operating budget shows them only when they are drawn out, and we count that as a transfer, like any other money from reserves. We treat Planning Act money in the same way.
 
 **The City's audited financial statements work differently.** They count money held for a set purpose as "deferred revenue", a liability, when it arrives, and as revenue only when it is spent on that purpose. The City's 2025 financial report says that "obligatory reserve funds are classified as a liability known as deferred revenues" (PDF p. 9). So the two can't be compared line by line.
 
 **What our choice changes:**
 
-- If development charges and Planning Act money counted as revenue, revenues and the surplus would each be $55.0 million higher, and the surplus would be $1,274.1 million. This page counted them that way before {date}.
+- If development charges and Planning Act money counted as revenue, revenues and the surplus would each be $55.0 million higher, and the surplus would be $1,274.1 million. This page counted them that way before {date}. It also counted the $25.0 million investment as an expense then, so it showed a surplus of $1,249.1 million.
 - If the gas tax were a transfer too, revenues and the surplus would each be $91.6 million lower, and the surplus would be $1,127.6 million.
 
 ### 4. Provincial gas tax counted as provincial money
@@ -371,7 +374,7 @@ We had to infer which 2026 line contains the money. We took it from row 6070, be
 
 ### 5. Development charges counted as a transfer
 
-Developers pay the City these charges to help pay for the infrastructure that growth needs. The City holds the money in a reserve fund until it is used. The detailed budget lists $53.7 million of it as money drawn from reserves. Development charges go straight into a reserve fund, so the operating budget shows them only when they are drawn out, and we count that as a transfer, consistent with the budget's cash-basis accounting. See [money from reserves is a transfer](#money-from-reserves-is-a-transfer).
+Developers pay the City these charges to help pay for the infrastructure that growth needs. The City holds the money in a reserve fund until it is used. The detailed budget lists $53.7 million of it as money drawn from reserves. Development charges go straight into a reserve fund, so the operating budget shows them only when they are drawn out, and we count that as a transfer, like any other money from reserves. See [money from reserves is a transfer](#money-from-reserves-is-a-transfer).
 
 **Most development charges pay for capital projects directly, and aren't in these figures.** They supply about $0.5 billion of the City's $5.3 billion capital budget for 2026 (budget book, PDF p. 17). The operating budget uses a smaller part, $53.7 million. Of that, $45.9 million pays debt charges. Paying for debt is another way to pay for capital projects, over a longer time. The book says that the fees "help pay for the cost of growth-related, eligible capital projects (and related operating costs)" (PDF p. 69).
 
@@ -553,7 +556,7 @@ The City's files leave some questions open. This table lists what we assumed, an
 | Outsourcing labelled only "Other Expenses" (177 rows) | 616.4 | Bought from others | The City files it under `Service And Rent` | Money moves between expense groups. The totals don't change. |
 | Payment to local boards and agencies (row 6069) | 25.0 | An investment, probably in Toronto Hydro | The City describes a yearly investment of the same amount (2025 financial report, PDF p. 52) | If it is an ordinary grant, expenses rise by 25.0 and the surplus falls to 1,194.2. See [weak points](#weak-points). |
 | Dividend, probably from Toronto Hydro (in row 6079) | 40.0 | It is outside revenue | The 2025 figures point to Toronto Hydro. See [investment income](#where-the-money-comes-from). | If internal: revenues 16,850.3, surplus 1,179.2 |
-| Withdrawals from reserves | 1,731.5 | Transfers | The budget is on a cash basis | Some of the money may first have come from outside. See [money from reserves is a transfer](#money-from-reserves-is-a-transfer). |
+| Withdrawals from reserves | 1,731.5 | Transfers | The money came in earlier | Some of the money may first have come from outside. See [money from reserves is a transfer](#money-from-reserves-is-a-transfer). |
 
 **What the City's budget notes say about these items:**
 

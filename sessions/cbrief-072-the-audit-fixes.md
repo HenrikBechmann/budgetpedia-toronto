@@ -447,7 +447,7 @@ Henrik decided this on 2026-12-29, from the Trend chart of Toronto Water, where 
 - **Changed:** `rowValue` in `model.ts`, the names and notes in `App.tsx`, `Trend.tsx` and `about.md`, comments in `Metrics.tsx` and `Panel.tsx`, and the sign in `check_trend.mjs`.
 - **Most programs are now below zero,** because taxes pay for them. The dashboard hides percentage changes from negative amounts, so it won't show them for those programs under this measure. Before, that was so for the few programs that bring in more than they cost.
 - **Saved links still work** (`net` in the address hasn't changed), but show the figure with the other sign. `CHANGELOG.md` needs a line on this.
-- **Two trend notes say "net cost":** `shelter-federal-support-2025` and `court-fines-2025`. New words need Henrik's approval.
+- **Two trend notes said "net cost":** `shelter-federal-support-2025` and `court-fines-2025`. Henrik approved new words on 2026-12-29, and they are in.
 - **Checked:** the types only. `check_trend.mjs` waits for the dashboard's new data files, in stage 4.
 
 ## Review

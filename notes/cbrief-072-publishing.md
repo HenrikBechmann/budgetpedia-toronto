@@ -59,10 +59,20 @@ Drafts by the planner session (2026-12-29), for Henrik to approve at stop 2. Not
 - **Agreed terms:** *Net operating* is revenues less expenses for a program, and *operating surplus* is the same for the whole City. *Investments* is a kind of internal transfer.
 - **Tools:** add `scripts/check_about.py`, which checks the amounts in the dashboard's About.
 
+## The paragraph for "Who has checked it"
+
+For 2020 to 2024:
+
+> **Three separate Claude sessions reviewed the changes since revision 3,** on 2026-12-29. Another session had made them, following Henrik Bechmann's decisions. The first worked out every line of the statement again from the City's detailed budget, with its own code, and found no wrong figure in it. The second read the changed lines of this page and of the new spreadsheet, and searched the rest for words that the changes had made untrue. It found that we gave no source for our main reason, the budget's "cash basis". When we looked for one, we found that the City's budget counts money from reserves as revenue. So the page now says that our rule is our own choice. It also found a sentence that said too much about money for capital projects. The third read the lines that we changed after that, and found reasons that went further than their evidence. We fixed all of these. No separate session has read the last fixes.
+
+- **2019:** the second session read the whole page and all the words in the new spreadsheet.
+- **2026:** the same, and "since revision 4". Add that it found a sentence that gave budgeted amounts as money received, and a few figures that were wrong by 0.1 because of rounding.
+- **2025 and 2026,** in place of the "Not reviewed yet" paragraph: "The second session also checked the second principle and [parking tags as a whole](#parking-tags-as-a-whole), which hadn't been reviewed before. It found both sound, apart from a range of row numbers, which is fixed."
+
 ## Steps on the day
 
 1. Merge the branch, with `{date}`, `{sheet-YEAR-rN}` and `{ods-YEAR-rN}` filled in. The Review section of the brief lists the lines. Search for them again, because the lines have moved.
-2. Replace the "Not reviewed yet" paragraphs (2025 and 2026), and add the paragraph on this review to "Who has checked it" on all eight pages. The draft in the brief must change: the review found that the page gave no source for the budget's cash basis, and we then found that the City's budget counts reserve draws as revenue, and that the budget books for 2023 to 2026 say so. So the pages now say that the rule is our choice.
+2. Replace the "Not reviewed yet" paragraphs (2025 and 2026), and add the paragraph above to "Who has checked it" on all eight pages.
 3. Upload the spreadsheets, and list each with `export_products.py YEAR --published SHA256`.
 4. Update the table of revisions in `docs/2019-2026-all-years-table.md`, then run `export_all_years.py` and `--check`.
 5. Change the links and revision numbers in the dashboard. In About, compare Alex Freeman's figures with ours again, or say that ours have changed since December 24.

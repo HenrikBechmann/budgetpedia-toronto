@@ -533,7 +533,7 @@ def audit_fixes(to_capital, investment=False, own=()):
         *own,
         f"Most money for capital projects is now on the line To capital, even where the City labels it as a contribution to reserves. This moves {to_capital}. "
         "The City labels them as contributions to reserve funds, and we showed them that way too. Its documents say that the money is for capital projects. "
-        "Some stays under reserves, where the City's label puts it, because we change the City's labels as little as we can. The largest amounts are for the vehicle reserves and, from 2019 to 2023, about $40 million a year for the Capital Financing Reserve.",
+        "Some stays under reserves, where the City's label puts it, because we change the City's labels as little as we can. The largest amounts are for the vehicle reserves and, from 2019 to 2023, the Capital Financing Reserve.",
         "So Net reserves is now {net_reserves}. It was {net_reserves_before}. Part of the change is the development charges and Planning Act money. This doesn't mean that the City's reserves shrink by that amount: see the note on that line.",
         "The reserve and capital lines can now be compared much more closely across the eight years.",
         "The top of the Statement sheet gives the licence for our own work.",

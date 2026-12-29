@@ -534,3 +534,178 @@ All nine findings are confirmed, with two corrections:
 **What wasn't:** the restated totals in B-06 for 2020 to 2024, and which programs besides those three B-05 affects. Check both before any wording quotes them. B-06 says that the City moves money "after a budget is approved". The books show only that the next year's book restates the budget, so say that instead.
 
 **Smaller:** in B-07, Shelter's provincial support leaves out the activity for the housing waiting list. For the whole service, it is $193.7, $60.8 and $31.2 million.
+
+### Part C: the known soft spots
+
+Run by a Claude Opus session on 2026-12-28. It used its own code and its own copies of the PDFs' text. "Known" findings (A-01 to J-19) aren't repeated here.
+
+#### Item 1: the staffing estimates
+
+The file `mappings/staff-positions.estimates.csv` has 105 rows: 70 estimated counts, and 35 rows that say why a program has no measure or shares one. The 70 match the rows marked `estimate` in `output/staffing.csv`.
+
+| Kind | Rows | How it was checked | Result |
+|---|---:|---|---|
+| All positions taken as operating | 34 | The count against the City's document, and the capital positions in the years that have a split | All 34 match. Each of the seven programs has a year when the City gives a split, and it shows no capital positions |
+| Budget book total less capital positions | 20 | Recomputed from the staff tables | All 20 match |
+| Budget book total less an estimated capital share | 2 | Recomputed: Solid Waste 2022 (4.90%) and Toronto Water 2022 (6.74%) | Both match |
+| TTC split by pay | 14 | Recomputed from `output/` | All 14 match. The method is weaker than it needs to be: see C-01 |
+| No measure: Council, the Mayor, the conservation authority, the Atmospheric Fund, corporate accounts | 33 | The pay amounts quoted, from the detailed budget; the counts, from the City's documents | All the amounts match. One reason is wrong for two years: see C-02 |
+| Two housing programs measured together (2022) | 2 | The four budget totals and both restated counts | All match (2023 housing note, PDF p. 16; 2023 shelter note, PDF p. 12) |
+
+**A test of the method for "book total less capital".** It takes every position added late as an operating one. The largest case is City Planning in 2023: 74 positions added, for an estimate of 542.9 operating positions. In 2024 Council approved exactly 542.9 operating positions (2024.MPB15.1, PDF p. 11). The other 2023 estimates also sit between the City's figures for the years on either side, or equal the next year's.
+
+**The quotes behind the counts.** Of the 517 quotes in the staff tables, 484 are on the cited page by an automatic match. Another 29 are rows of a budget book's table, where the PDF's text keeps names and numbers apart, so the match can't work. The other four were read by eye, and are right.
+
+**C-01, Medium: the City gives a count for Wheel-Trans every year, and we estimate one instead.** Our reason mentions a budget book count only for 2022. But the book's table of approved positions lists Wheel-Trans on its own line in every year, and with Conventional it adds up to the TTC total in Council's decision (in 2023, 16,787.5 against 16,787). Those are total positions. But in 2019, the one year with a split for each part, all 637 of Wheel-Trans's were operating, and the detailed budget has no recovery from capital in Wheel-Trans in any year. So the book's count is the better estimate.
+
+| Year | Budget book | Its PDF page | Ours | Ours is lower by | Average pay, ours | With the book's count |
+|---|---:|---:|---:|---:|---:|---:|
+| 2020 | 623.0 | 108 | 619.9 | 0.5% | $110,535 | $109,977 |
+| 2021 | 591.0 | 107 | 570.9 | 3.4% | $112,239 | $108,416 |
+| 2022 | 592.0 | 105 | 566.4 | 4.3% | $113,434 | $108,531 |
+| 2023 | 611.0 | 105 | 578.7 | 5.3% | $120,287 | $113,927 |
+| 2024 | 613.2 | 110 | 596.3 | 2.8% | $122,660 | $119,280 |
+| 2025 | 617 | 109 | 582.2 | 5.6% | $132,383 | $124,914 |
+| 2026 | 675.0 | 268 | 613.9 | 9.1% | $139,431 | $126,810 |
+
+TTC Conventional would change by 0.4% or less, and the TTC as a whole not at all. Our method also makes average pay the same in both parts, which the City's counts show isn't so. *Suggested fix:* use the book's count as Wheel-Trans's operating positions, and the TTC's operating total less that for Conventional. It would stay marked as an estimate.
+
+**C-02, Low: the reason given for the 2019 and 2020 corporate counts describes only part of them.** It says "parking tag operations, 394", beside counts of 407 and 397. For 2019, Council's decision says that the 407 are "394 positions for Parking Tag Enforcement and Operations and 13 positions for the Chief Transformation Office" (2019.EX2.5, PDF p. 26). The same words are in `output/staffing.csv`. These positions are outside every measure and total. *Suggested fix:* say in the reason what the other 13 are, and that 3 in 2020 aren't explained.
+
+**Couldn't be checked:** whether the Police have had any capital positions since 2021, because the City gives only a total. The 2021 budget note says that 7,388 of the 7,524 approved positions are funded (PDF p. 10). So average pay per *filled* position would be higher than ours.
+
+#### Item 2: the corrections made after the review of December 20
+
+They are in commit bc77316. All of them are right, worked out from `output/`:
+
+| Page | Sentence | Worked out | On the page |
+|---|---|---|---|
+| 2019 | Without the $207.0 million offset for costs charged to capital | Revenues $12,345.9 million, expenses $10,654.0 million | The same |
+| 2019 | If the $97.8 million dividend is internal | Revenues $12,041.2 million, surplus $1,594.1 million | The same, in both places |
+| 2020 | If row 10217 is provincial support | Revenues $12,488.1 million, expenses $10,666.8 million | The same |
+| 2021 | Without the $1,519.0 million of COVID-19 support | Revenues $11,585.5 million, surplus $434.5 million | The same |
+| All eight | "The changes in how money is counted lower revenues and expenses by the same amount" | The statements before and after differ by $30.0 to $37.0 million, equal on both sides in every year, and the surplus doesn't move | True |
+
+The 2019 page's other correction of that day, the what-if for a 72% share of principal, is also right ($1,790.6 million, or $98.7 million higher). No findings.
+
+#### Item 3: the notes in the dashboard
+
+All 43 notes in `mappings/trend-notes.csv` and all 7 in `mappings/support-notes.csv` were read against `output/`. Every amount was worked out again, and every page they cite was read.
+
+**The six notes changed in version 1.6.1 are right:**
+
+| Note | What it says | What the files show |
+|---|---|---|
+| `equity-2020` | A service of its own in 2019, moved in 2020 | $2.6 million on its own in 2019. In 2020 it's in the name of the larger service (People Equity & Human Rights) |
+| `311-activities-2021` | No activities in 311 Service Delivery in 2021 | None are named that year. They are in 2020 and 2022 |
+| `shelter-sites-2021` | $284.0 million, then $571.6 million; $281.3 million of pandemic costs | The same. The note's page (2021 shelter note, PDF p. 12) has $281.336 million in its text. The table on that page prints 276,335.8, but the appendix (PDF p. 23) has 281,335.8, so the table seems to be the City's own slip |
+| `financial-strategies-2021` | No activity from 2021 to 2023 | True. The 2023 rows are all $0 |
+| `festivals-2021` | The budget doubled, and grants and transfers are new | $7.0 million, then $14.5 million, with $1.4 million of grants and $1.2 million of transfers that weren't there in 2020 |
+| `financial-reporting-2024` | Three activities seem to be merged | $4.7 million for the three in 2023, $5.2 million for the one in 2024 |
+
+**The other 37 trend notes:** every amount matches but one (C-03). So do the sums, such as World Cup costs as 23% of the rise in expenses (23.4%), and the statements about page numbers. The readings that the notes mark as ours ("we think") fit the amounts. Two examples: Shelter's housing stability activity falls by $49.7 million in 2023, and $68.7 million appears in the two new activities; and in 2024 the vacancy adjustments of Transportation, Water, Seniors Services and Real Estate are each close to the rise in their Permanent Salaries (Transportation: $26.7 million against $26.5 million).
+
+**The seven support notes:** all the amounts and pages match.
+
+**C-03, Low: the note `wsib-2021` has one amount slightly off, and one statement that stops being true.** It gives $24.2 million of workers' compensation costs for 2021. The two rows' labels add up to $24.149 million, so it should be $24.1 million. It also says that Disability "falls to about $1.4 million from 2021". That holds for 2021 to 2023. After that it's $1.8, $2.0 and $3.5 million (2024 to 2026). *Suggested fix:* "$24.1 million in 2021", and "about $1.4 million from 2021 to 2023".
+
+**Not a finding, but worth a sentence:** `internal-charges-2020` explains the pair of $150.0 or $60.0 million between corporate accounts. It doesn't mention that in 2026 the World Cup adds $64.2 million of charges from the Police ($56.3 million) and the Paramedics ($7.9 million). So a reader who takes out the $60.0 million will still see 2026 rise.
+
+**Notes that the decided changes will make untrue** (a list, not findings):
+
+| Note | Decision | What changes |
+|---|---|---|
+| `internal-charges-2020` | B-05 | A second note is needed for the programs, as part A and the check of part B say |
+| The two notes on Toronto Water and Solid Waste's contributions, which say "reserves" for 2019 to 2021 | J-09 | The money would be shown as going to capital in all eight years, so most of the break goes away on our lines. It stays for the City's own categories |
+| The two notes on capital from current | J-10, J-04 | 2024 to 2026 would be counted as money to capital, and the special levies would leave that line |
+| The two notes on recoveries from capital | J-06 | They set apart the $78.1 million of 2020 that comes off grants, which would become provincial support |
+
+#### Item 4: the weak points and open items on the eight pages
+
+**What was checked,** in the "Weak points" and "Estimates and open items" sections of all eight pages:
+
+- **Amounts with a row number:** about 150, against `output/`. All match, to rounding.
+- **Sums and counts without row numbers,** such as the money set aside in reserves, property tax that the City pays itself, payments from agencies and boards, costs charged to capital, hotels, and reserve draws that we couldn't match to a fund. All the amounts are right.
+- **Every what-if,** worked out again from the statement's totals. All are right.
+- **The tables of restricted reserve funds** (2019 to 2024), against the City's reserve forecasts. The amounts, pages and totals that were checked are right.
+- **About 45 PDF citations.** All but one are on the page cited. The other is the 2026 page's "about 44%", which it says was read by eye from a chart (2026 budget book, PDF p. 88). The page has no text that could confirm it.
+- **The Community Housing money.** The 2022 page says that the subsidy of $275.3 million is inside the rows of two programs. Those programs' expenses are $1,325.1 million, and the book's figures for the two, plus the subsidy, give the same.
+
+**Findings**
+
+**C-04 (Low). The 2022 page says that a pair of matching rows at Exhibition Place is in 2026 too, and it isn't.** `docs/2022-budget-restated.md`, line 635: "A pair like it is in every year from 2022 to 2026." The two amounts are the same in 2022 ($3,801,300), 2023 ($3,773,111), 2024 ($3,575,943) and 2025 ($3,662,811). In 2026 they are $3,731,327 (row 3641) and $4,407,928 (row 3634). The 2024, 2025 and 2026 pages have this right. *Suggested fix:* "from 2022 to 2025".
+
+**C-05 (Low). The 2019 page says that its table of open items is complete, and it isn't.** Line 516: "These are all the items of $16.9 million or more, which is 1% of the surplus, and the smaller ones that the files don't explain." The table leaves out at least five larger items that are judgements: costs charged to capital ($207.0 million), provincial gas tax ($91.6 million), property tax that the City pays itself ($49.9 million), development charges ($45.6 million) and grants to developers ($31.2 million). The page explains each of them elsewhere, with a what-if for the ones that could move the surplus. So no information is missing, but the sentence is wrong. *Suggested fix:* "These are the items that we are least sure of. The [changes](…) above have their own what-ifs."
+
+**C-06 (Low). The pages for 2023 to 2026 don't say what changes if the dividend, probably from Toronto Hydro, is counted as internal.** The tables for 2019 to 2022 do. The later pages say that investment income includes it, and who we think pays it. The 2025 and 2026 pages also say that we treat Toronto Hydro as an outside organization, but only in the weak point about the $25.0 million. The 2023 and 2024 pages don't say it at all. The effect is more than 1% of the surplus every year:
+
+| Year | Dividend, $ millions | Share of the surplus | Surplus if internal |
+|---|---:|---:|---:|
+| 2023 | 95.4 | 4.5% | 2,027.8 |
+| 2024 | 80.0 | 4.9% | 1,558.9 |
+| 2025 | 60.0 | 3.3% | 1,757.2 |
+| 2026 | 40.0 | 3.2% | 1,209.1 |
+
+These use today's surplus, before J-13 and J-19. *Suggested fix:* add the line to the four tables, in the words that the 2022 page uses. J-19 is about the same company, so both can be done together.
+
+**Small things, not findings:**
+
+- The eight tables don't list the same items. Gas tax and development charges are in the tables for 2021 to 2024 only. The other pages cover them under their own headings.
+- The 2022 page counts "133 rows" in 36 programs among the draws that we couldn't match. That includes rows of zero. Without them it's 108 rows in 33 programs. The amount, $234.2 million, is right.
+- Street furniture money is called advertising on the 2021 and 2022 pages, and money from an unnamed source, with a lead, on the later ones.
+
+**What couldn't be checked:** four lines in the 2023 and 2024 tables of restricted funds that each add several funds together (State of Good Repair, Community Services, Community Initiatives and Third Party Agreements). I didn't work out which funds they contain.
+
+**Sentences that the decisions will make untrue.** This is a list for whoever makes the fixes, not findings. Each fix also needs the 2019 to 2026 figures in `scripts/product_notes.py` looked at, because the next spreadsheet revisions use them.
+
+| Decision | Pages | What becomes untrue |
+|---|---|---|
+| J-04, special levies | All eight | "The same money goes into reserves", in the changes since the earlier revision, and the section on money moved between the City's own accounts |
+| J-13, Building Code Act fund | All eight | Every surplus and revenue total, and every what-if that gives one. The withdrawals from reserves, and the draws that "we haven't matched" |
+| J-13 | 2019 to 2025 | The Building Code Act line in the table of restricted funds (10.8, 10.5, 12.2, 17.6, 21.5, 31.7 and 22.3), the table's total, the same total in the table of open items, and "We left all of this in the transfers" (2019 to 2024) |
+| J-19, $25.0 million | 2025, 2026 | The weak point "One $25.0 million expense may be an investment" (2025) or "is almost certainly an investment" (2026), its line in 2025's table, the expense and surplus totals, and the what-ifs |
+| J-06, $78.1 million | 2020 | The line "Capital money for shelter grants", the section on that judgement, and the revenue and expense totals |
+| J-09, Water and Solid Waste | 2019 to 2021 | "The money that Toronto Water and Solid Waste save for capital is on a different line", and change 2 |
+| J-09 | 2022 to 2025 | "Before 2022, the City labelled the money … so compare our 'To capital projects' line with 'Contributions to reserves'" |
+| J-10, capital from current | 2024 to 2026 | Anything that counts it in the contributions to reserves |
+| A-03 | 2019 | "We haven't checked which rows hold it" |
+| B-03 | 2026 | The line on the interest share of debt charges |
+| B-04 | 2025, 2026 | The paragraphs on large reserve draws |
+| Item 2 above | All eight | "so no session has reviewed those corrections" (or "that correction"), under "Who has checked it" |
+
+#### Item 5: the list "Still open from earlier days"
+
+Each entry in `sessions/agenda.md` was compared with the files. No new finding.
+
+| Entry | State |
+|---|---|
+| Our labels are fixed, because links use them | **Still holds, and has been kept.** `link-renames.json` is empty. The names of the groups in the Budgetpedia lens and the display labels are the same as on December 23, when the dashboard went live |
+| Alex Freeman's page reads our files | **Still holds.** The fixes for J-04 to J-19 will change figures and lines in `output/`, so they belong in `CHANGELOG.md` |
+| Next revisions: add the CC BY 4.0 notice | **Still open, and nothing in the code will remind anyone.** `scripts/export_products.py` has only the City's licence notice (line 86), and `product_notes.py` doesn't mention ours. J-04 to J-19 will need new revisions of all eight years, so this comes due then |
+| Next revisions: the Planning Act wording and 2019's amount | **Done, as it says.** Both are in `product_notes.py`. 2019 now starts from $45.404 million |
+| Links in a PDF saved from Safari | **Still open.** It needs a person with Safari. Not checked here |
+| Corrections after the December 20 review | **Settled** by item 2. The pages still say that nobody has reviewed them |
+| `export_summaries.py` can't read the 2021 book | **Still true from reading the code, but mostly overtaken.** The program looks for the words "Appendix 1.1.1" to "1.1.3". In the 2021 book they are also on a contents page (PDF p. 99). I didn't run it. The 2021 net budgets now come from `export_net_budgets.py`, written later. Only the tables of gross expenses and revenues would be new, and nothing needs them. It could be dropped |
+| In January: redraw the chart | **Still open.** The script does stop once a 2026 price index is in the file, and the file ends at 2025. The figures quoted there ($1,691.9 and $1,249.1 million) will change with J-13 and J-19, and "a transfer (C04)" will need J-04's new wording. The chart will also need redrawing when those fixes are made, which may be before January |
+| Worth remembering: source files on Drive | **Agrees with the folder here:** 325 PDFs and workbooks. The Drive copy itself wasn't checked. The checksum list has 329, because it also has the four Statistics Canada files, which are in git instead |
+| Worth remembering: the other entries | Rules, not tasks. They agree with `CLAUDE.md` |
+
+**Outside that list:**
+
+- The agenda says that no session has reviewed the six trend notes changed in version 1.6.1. Item 3 settles it: all six are right.
+- **The list leaves something out.** The 2025 and 2026 pages each have a paragraph that starts "Not reviewed yet", about additions made on December 19: the second principle, parking tags as a whole, and a few notes. The agenda doesn't carry it. The amounts in the weak points were checked under item 4, but I didn't review the sections on parking tags or the second principle.
+
+**Part C is done.** Six findings: C-01 (Medium), and C-02 to C-06 (Low). None is High, and no figure in `output/` was found to be wrong. In `output/staffing.csv`, C-01 is about a weaker estimate where the City gives a count.
+
+#### The planner's check of part C
+
+Done by the planner session on 2026-12-28, with its own code. All six findings are confirmed.
+
+- **C-01:** Wheel-Trans's own line was read in the budget books for 2021, 2022 and 2024 to 2026, on the pages cited. In 2026 the two parts add up to Council's total (17,969 and 675, 18,644 together). The seven gaps and the average pay were recomputed from `output/staffing.csv`, and match to within $6. That all of these positions are operating is still an assumption, supported by 2019.
+- **C-02:** the sentence is on PDF p. 26 of 2019.EX2.5.
+- **C-03:** the two rows' labels add up to $24.149 million in 2021. What stays in Disability is $1.4 million in 2021 to 2023, then $1.8, $2.0 and $3.5 million.
+- **C-04:** the pairs match in 2022 to 2025, and not in 2026.
+- **C-05:** the five items are on the page, outside the table.
+- **C-06:** only the 2019 to 2022 tables have the line. The four surpluses are right.
+
+Items 1 to 5 weren't repeated beyond the findings.

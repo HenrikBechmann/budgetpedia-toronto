@@ -439,6 +439,20 @@ Henrik approved the two new lines in `CLAUDE.md` (the subsidy and the cash rule)
 - **The source of the $7.4 million** on the 2020 page is corrected: see the top of the wording file.
 - **"Dividend Income", $25.0 million:** confirmed by looking at the page images (2026 book, PDF p. 265; 2025 book, PDF p. 105).
 
+#### The spreadsheets: words done, drafts not built yet
+
+- **The words** in `scripts/product_notes.py` are written for all eight years: 2026 revision 5, and revision 4 of 2019 to 2025. They pass the script's own checks, and every figure in them fills in from `output/`.
+- **Compared with the pages:** the lists of changes give the same amounts in the four years read side by side (2026, 2025, 2020 and 2019).
+- **Changed in `scripts/export_products.py`:** the licence for our own work, the note on Net reserves, a minus sign before the dollar sign, no empty line where 2026 has no footnote, and "investments" in the note on rows without a group.
+- **Toronto Building has no note.** The Brief asks for one, but its draws are now ordinary transfers (J-13), so there is nothing to explain.
+- **Published files:** all 25 in `revisions.csv` match their checksums.
+- **For Henrik to see at stop 2:** the words that weren't in the wording file, which are the lists of changes, the steps, the new rules (childcare, Toronto Water, Solid Waste and social housing repairs), and the open items on the dividend and the largest draws.
+- **Next:** build the eight drafts with LibreOffice, when Workboxes' browser run is over.
+
+#### The dashboard's About: "Weak points and issues"
+
+Henrik decided on 2026-12-29 that this section is enough, so there is no separate page on issues. It is stage 4 work, drafted early in `web/dashboard/src/about.md`: the purpose at the top, then "Issues in the City's files" and "Limits of our own work". New points: transfers listed as expenses, and draws from reserves listed as revenue. **Henrik hasn't seen the words yet.** The build doesn't check its amounts yet (D-02).
+
 #### The dashboard: "Net cost" becomes "Net operating"
 
 Henrik decided this on 2026-12-29, from the Trend chart of Toronto Water, where money coming in was below zero. It is stage 4 work, done early:

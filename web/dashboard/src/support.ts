@@ -186,7 +186,7 @@ function oneYear(f: SupportFile, s: SupportState, b: YearSums): Row[] {
   rows.push({ kind: 'row', look: 'sum', key: NEED, name: ALL_GROUPS, section: NEEDS, within: '', mids: cells(b.needTotal), last: last(b.needTotal), bar: null })
 
   const c = b.corporate
-  const accounts = [REVENUE, '− Set aside for reserves, capital and debt repayment', '+ Drawn from reserves, and parking dividend']
+  const accounts = [REVENUE, '− Set aside for reserves, capital, investments and debt repayment', '+ Drawn from reserves, and parking dividend']
   rows.push(head(PROVIDES, accounts, '= Provides to the groups above'))
   rows.push({
     kind: 'row', key: CORPORATE, id: CORPORATE, name: ACCOUNTS, section: PROVIDES, within: '',

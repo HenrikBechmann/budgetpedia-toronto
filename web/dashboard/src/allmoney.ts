@@ -234,7 +234,7 @@ export const PARTS: Record<Flow, Part[]> = {
     { name: 'Grants and transfers', fill: '#00b894', dark: true, subs: [] },
     { name: 'Debt charges', fill: '#2a4a9e', dark: false, subs: [['debt_i', 'Interest (our estimate)'], ['debt_p', 'Borrowing repaid (our estimate)']] },
     { name: 'To other City programs', fill: '#c49ef0', dark: true, subs: [] },
-    { name: 'To reserves and capital', fill: '#a3195b', dark: false, subs: [['tores', 'To reserves'], ['tocap', 'To capital'], ['invest', 'Investments']] },
+    { name: 'To reserves, capital and investments', fill: '#a3195b', dark: false, subs: [['tores', 'To reserves'], ['tocap', 'To capital'], ['invest', 'Investments']] },
     { name: 'To general revenue', fill: '#257de0', dark: false, subs: [] },
     { name: 'Refunds of taxes and fees', fill: '#8a96a1', dark: true, subs: [] },
   ],
@@ -283,7 +283,7 @@ export function comparison(a: AllMoney): Record<Flow, CompareLine[]> {
     ],
     to: [
       { label: 'Expenses, as that measure shows them', amount: a.expenses },
-      { label: 'To reserves and capital', amount: a.to[TO.res] },
+      { label: 'To reserves, capital and investments', amount: a.to[TO.res] },
       { label: 'Borrowing repaid', amount: s.debt_p },
       { label: 'To general revenue', amount: a.to[TO.gen] },
       { label: 'Refunds of taxes and fees', amount: a.to[TO.ref] },

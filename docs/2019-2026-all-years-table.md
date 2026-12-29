@@ -51,7 +51,7 @@ The table has **151,417 rows**. Each one is a single amount in one year's budget
 - **To add amounts that the City's files leave out.** From 2022 to 2026, the City's rows alone don't add up to zero. They show between $1,003.4 million and $1,179.0 million more revenue than expenses each year, all in Toronto Water, Solid Waste Management Services and the Toronto Parking Authority. The budget books show where that money goes: to capital projects and, for Parking, partly to the City as a dividend. The added rows put it in.
 - **To split a row that mixes two things.** There are three of these:
   - **Debt charges,** in every year. The City budgets them as one amount. Interest is an expense, but repaying principal isn't, because it repays borrowing. The split between them is our estimate.
-  - **Provincial gas tax,** from 2020 on. The City lists it inside a draw from reserve funds, but it is money from the Province, so we count it as revenue.
+  - **Provincial gas tax,** from 2020 on. The City lists it inside a draw from reserve funds, but it is money from the Province, so we count it as revenue. This is our correction to the City's record. All other draws from reserves are transfers, including development charges and Planning Act money.
   - **The Parking Authority's payment,** in 2019 and 2020. Part goes to the City as a dividend, and part to capital projects.
 
 **A row that we split appears first as published, then taken back out, and then in its parts.** This is the debt row of 2026, `source_row` 107:
@@ -78,12 +78,12 @@ Each answer is for 2026, so you can check your method against it.
 
 | To get | Keep these rows | Add up `amount` |
 |---|---|---|
-| **The operating surplus:** revenue from outside the City, less costs paid outside it | `year` is 2026, and `adj_type` isn't `transfer` | The answer is −1,249,120,858.94, so the operating surplus is $1,249,120,858.94 |
+| **The operating surplus:** revenue from outside the City, less costs paid outside it | `year` is 2026, and `adj_type` isn't `transfer` | The answer is −1,219,159,798.38, so the operating surplus is $1,219,159,798.38 |
 | **One line of our statement,** such as outsourcing | `year` is 2026, and `statement_line` is `Outsourcing` | The answer is 3,683,137,384.23 |
 | **One program's expenses,** such as Toronto Fire Services | `year` is 2026, `program_code` is `P21`, and `adj_type` is `expense` | The answer is 581,720,683.41 |
 | **The City's own totals** | `year` is 2026, and `row_kind` is `published`. Then add up `Expenses` and `Revenues` in `expense_revenue` separately | 18,143,452,665.84 of expenses, and −19,322,454,979.19 of revenues |
 
-**When to leave out `transfer` rows.** Most are money that stays with the City, such as money moved to reserves or to capital projects. Repayments of debt principal are listed with them. That money does leave the City, but it repays borrowing, so it isn't an expense. Leave them out for any total of our revenues or expenses, and for the operating surplus. Keep them for the City's own totals, and to see a year add up to zero.
+**When to leave out `transfer` rows.** Most are money that stays with the City, such as money moved to reserves or to capital projects. Repayments of debt principal and investments are listed with them. That money does leave the City, but it repays borrowing or adds to what the City owns, so it isn't an expense. Leave them out for any total of our revenues or expenses, and for the operating surplus. Keep them for the City's own totals, and to see a year add up to zero.
 
 **Our figure for a program is often lower than the City's.** For Toronto Fire Services, the City's rows have $587,874,330.91 of expenses. We leave out what the program puts into reserves, and take amounts that it recovers off its costs. The second kind is marked `yes` in `is_offset`: money that the City lists as revenue, but that lowers a cost, or the other way around. So use `adj_type`, not `expense_revenue`, for our version.
 
@@ -96,7 +96,9 @@ Each answer is for 2026, so you can check your method against it.
 - **Two different services can have the same name.** The table's 199 services share 187 names, so a service's name alone isn't enough. Use `service_code`.
 - **Activities have codes too, but only in some services.** Of the services in the table, activities have codes in 75 of them: those with two or more named activities in at least one year. For those, use `activity_code`, which stays the same through a rename. In the other services it is empty. `AC000` marks rows where the City gives no activity, so don't follow it from year to year.
 - **Commitment items have no codes.** Their names may change from year to year, so a name that disappears isn't always a cost that ended. One activity, `Financial and employment benefits administration`, ends in a hidden non-breaking space in 847 rows from 2019 to 2023, as in the City's files. From 2024 on it doesn't, so clean the ends of names before you match them.
-- **The same code doesn't prove the same scope.** A program can keep its name and take on new work, or give some up. The 43 notes in `2019-2026.notes-on-years.csv` say where we know that a change affects a comparison. They mention few of the services that moved between programs, which are in a list of their own.
+- **The same code doesn't prove the same scope.** A program can keep its name and take on new work, or give some up. The 48 notes in `2019-2026.notes-on-years.csv` say where we know that a change affects a comparison. They mention few of the services that moved between programs, which are in a list of their own.
+
+**Each year is the budget as approved.** The next year's budget book restates it, so the City's own comparison with the year before can differ from one made with this table. For Transportation Services, the City's net budget for 2026 is 3.0% more than the one approved for 2025, but 7.6% less than the 2025 budget as the 2026 book gives it.
 
 **Services move between programs.** When one does, the totals of both programs jump. Housing Secretariat's expenses went from $42.4 million in 2021 to $644.2 million in 2022, mostly because it took over Social Housing System Management, with $556.4 million of expenses in 2022, from Toronto Shelter and Support Services.
 
@@ -153,7 +155,7 @@ The table has each year's own dollars only. To adjust them, use `2019-2026.price
 
 - **Revenues:** `Property tax and special levies`, `Provincial support`, `Federal support`, `Expected COVID-19 support` (2021 to 2023), `User fees and licences`, `Sale of water`, `Land transfer tax`, `All other revenue`
 - **Expenses:** `Direct service costs`, `Outsourcing`, `Grants and transfers`, `Debt interest`, `Offsets`, `Internal charges`
-- **Transfers:** `Contributions to reserves`, `Contributions from reserves`, `To capital`, `Parking Authority dividend`, `Parking Authority earlier earnings` (2021), `Debt principal`
+- **Transfers:** `Contributions to reserves`, `Contributions from reserves`, `To capital`, `Investments` (2025 and 2026), `Parking Authority dividend`, `Parking Authority earlier earnings` (2021), `Debt principal`
 
 **Two of the expense lines aren't costs of their own:**
 

@@ -305,7 +305,7 @@ The detailed budget has one row for debt charges, $637.4 million (row 15841). In
 
 The budget book's own restatement takes out $409 million for "Debt principal repayments budgeted and Sinking Fund earnings" together (PDF p. 20). The levies leave out other kinds of principal, and the two larger figures cover more than this row, so none of them fits exactly.
 
-**What it would change:** each percentage point moves $6.4 million between interest and principal. With the levies alone as principal (49.5%), interest is $321.9 million and the surplus is $1,598.1 million. That is $47.8 million, or 2.9%, lower. With the $462 million due in 2019 as principal (72%), interest is $175.4 million and the surplus is $1,744.6 million, $98.7 million higher.
+**What it would change:** each percentage point moves $6.4 million between interest and principal. With the levies alone as principal (49.5%), interest is $321.9 million and the surplus is $1,598.1 million. That is $47.8 million, or 2.9%, lower. With the $462 million due in 2019 as principal (72%), interest is $175.4 million and the surplus is $1,744.5 million, $98.7 million higher.
 
 ### 2. Reserves and capital counted as transfers
 

@@ -1,6 +1,6 @@
 ---
 title: The audit's fixes, in all eight years, published once
-status: running (stop 1 passed 2026-12-29; stage 2 done the same day, on the branch; stage 3 is next)
+status: running (stop 1 passed 2026-12-29; stages 1 to 5 done, on the branch; stop 2 is next)
 written: 2026-12-28
 written_at: 3ac662c
 depends_on: pbrief-021 (every outcome approved by Henrik 2026-12-28)
@@ -518,4 +518,220 @@ Started before stage 3's drafts were built, because those waited for Workboxes' 
 
 ## Review
 
-_(added by a fresh session)_
+### What was done with the findings (planner, 2026-12-29)
+
+The planner checked F1, F3 and M1 to M4 against the files, and all hold.
+
+- **Fixed:** F3, which is the same as M3 (the trend note's amount, and the dashboard's data rebuilt), L1 (three amounts off by 0.1) and L4 (two row ranges).
+- **For Henrik at stop 2:** F1 with M4, M1, and the other findings that change approved wording or add a note.
+- **At publishing:** F4, M5, M6, M7 and L6.
+
+### Review of the figures (fresh session, 2026-12-29)
+
+**Verdict: no wrong statement figure stops publishing.** Every line of all eight statements follows from the City's detailed budgets and the approved mappings. Two things to settle first:
+
+1. **F1 (Medium)** needs Henrik's decision. About $40 million a year to the Capital Financing Reserve, 2019 to 2023, is still under "Contributions to reserves", but the pages say that money for capital is now under "To capital". Either the figures move or the sentences change. The surplus is the same either way.
+2. **F3 (Low)** is one wrong number in a dashboard note: $956.9 million should be $957.1 million.
+
+The rest can be fixed or accepted.
+
+#### What was checked, and how
+
+| Check | Result |
+|---|---|
+| Statements recomputed from the eight workbooks (main sheet only) and `mappings/`, with new code that uses no project script, `working/` or `output/` as input | Pass, all eight years: every statement line, every rule's rows and dollars, `by-category.csv`, `reconciliation.csv`. No row dropped, added without a mapping, or counted twice. Each year balances to within $0.41 |
+| Differences from `main`'s `output/`, by rule | Pass. Only the approved rules moved rows. No row's amount or program changed |
+| Eight new spreadsheets (`content.xml` read directly) against the recomputed figures | Pass |
+| Published revisions against `data/products/revisions.csv` | Pass, 25 files. The eight drafts match the checksums in the Report |
+| Dashboard data (`year-*.json`, `common.json`, `support.json`) | Pass, apart from F3. Revision numbers are still the published ones, which is right until publishing |
+| `output/staffing.csv` | Pass, 468 rows. Only the TTC's Conventional and Wheel-Trans rows, 2020 to 2026, and the notes on the 2019 and 2020 corporate accounts changed |
+| Front page's chart figures and words; amounts in the dashboard's About | Pass (`check_about.py`: 66 amounts right) |
+| The pages' what-ifs: Hydro dividend and gas tax for all eight years, debt split 2026, $25.0 million investment | Pass, recomputed |
+| Evidence in the City's PDFs, a sample | Pass; list below |
+
+Surplus, before and after, in millions of dollars:
+
+| | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---|---|---|---|---|---|---|---|
+| Published now | 1,691.9 | 1,821.3 | 1,953.5 | 2,007.6 | 2,123.2 | 1,638.9 | 1,817.2 | 1,249.1 |
+| This branch | 1,645.9 | 1,781.7 | 1,899.4 | 1,940.3 | 2,040.7 | 1,562.7 | 1,793.8 | 1,219.2 |
+| Change | −2.7% | −2.2% | −2.8% | −3.4% | −3.9% | −4.6% | −1.3% | −2.4% |
+
+These falls come from J-12 (development charges and Planning Act money are now transfers), partly offset in 2025 and 2026 by J-19 (the $25.0 million investment). J-04, J-09 and J-10 move money between the transfer lines only. J-06 moves money between two revenue lines only.
+
+**Jumps between years.** The large ones have a trend note or an explanation on a page. The exception is the Offsets line in 2026 (F5).
+
+**Evidence sampled, all as cited:**
+
+- Wheel-Trans counts: 2024 budget book PDF p. 110, 2025 book p. 109, 2023 book p. 105. The approved 616.2 for 2024 is 613.2 plus 3.0 for new and enhanced services.
+- Community Housing's $243.438 million: 2019 book p. 222.
+- 394 + 13 positions: `2019.Budget.Agenda Item History - 2019.EX2.5.pdf` p. 26.
+- Row 10217: 2020 book p. 199, and Shelter's 2020 budget note (`…8f5a-SSHA-PUBLIC-BOOK-BN.pdf`) pp. 8 and 9.
+- Hydro, "$25 million from 2025 through 2034": `2025.8df0-2025-CoT-Annual-Financial-Report.pdf` p. 52. Obligatory reserve funds as deferred revenue: p. 9.
+- $25.0 million and $60.0 million dividend lines: 2025 book pp. 105 and 107. Capital from current: 2026 book p. 265.
+- Levies: 2019 book p. 97, 2024 book p. 16. Water and Solid Waste capital contributions: 2021 book pp. 399 and 332.
+- Interdepartmental charges removed: 2020 book p. 136. Transportation and Police net budgets: 2025 book p. 102, 2026 book p. 262.
+
+#### Findings
+
+| ID | Rank | Finding | Fix |
+|---|---|---|---|
+| F1 | **Medium** | **Money for capital that goes through the Capital Financing Reserve is still under "Contributions to reserves", 2019 to 2023.** Details below | Henrik decides: move it, or disclose it and soften the sentences |
+| F3 | Low | Trend note `transit-fares-2021` (`mappings/trend-notes.csv:46`, `web/dashboard/public/data/common.json:837`, `notes/cbrief-072-wording.md:889`) says user fees fall by $956.9 million. `output/` has 2,497,335,750 to 1,540,247,231, a fall of $957.1 million. It looks like a leftover from the reserve rule that was dropped. No script checks amounts in trend notes | Change to $957.1 million and rebuild the dashboard's data |
+| F2 | Low | `docs/2019-budget-restated.md:329` and `docs/2020-budget-restated.md:313` say Solid Waste's other reserve contributions "are for things like vehicles and insurance". The largest is labelled only "Cont To Res Fnds": $20.2 million (2019 row 17708) and $19.1 million (2020 row 12225) | Say that the largest has no stated purpose |
+| F5 | Low | Already on `main`. The Offsets line falls by a third in 2026, from $233.8 to $156.1 million, and nothing says so. "Other Recoveries" falls from $158.9 to $92.0 million, mostly in Solid Waste (46.8 to 9.5) and Transportation (41.2 to 14.0). The files don't say why. In Transportation, a $28.0 million recovery (2025 row 20499) is gone and the same activity has $14.2 million of user fees in 2026 (row 17980), so part of it may be a new label. That is a guess | A sentence on the 2026 page, or a trend note |
+| F6 | Low | The largest draws from reserves are now disclosed (B-04), but not the largest contributions. 2025 rows 7052 ($133.7 million) and 7053 ($60.0 million) and 2026 row 6058 ($122.9 million) are labelled only as contributions to reserves, and we found no document that names the fund | A line on the 2025 and 2026 pages |
+| F7 | Low | Two approved disclosures are only partly there, and the Report doesn't say so. A-02 asked for "a note beside the six programs", but only the About sentence exists (`web/dashboard/src/about.md:84`). B-06 asked for "a note on program trends", but only the About (`about.md:35`) and the all-years guide (line 101) have it | Add the notes, or have Henrik accept the shorter form |
+| F4 | Low | `notes/cbrief-072-publishing.md` and the brief's Publishing paragraph (line 185) leave out steps: rebuilding the all-years zip and the guide's revisions table, the dashboard's data (revision numbers and links), and updating `findings.md`, where every row still says "decided". The Report does mention the first two | Add them to the publishing list |
+
+**F1 in detail**
+
+- **The rows.** All are under rule C04.
+
+| Year | Row | Row's amount | Part for the Capital Financing Reserve | Source for the part |
+|---|---|---|---|---|
+| 2019 | 15929 | $40,000,000 | $40,000,000 | 2019 reserve forecast (129960) PDF p. 1 |
+| 2020 | 5101 | $68,038,752 | $40,000,000 | 2020 forecast (146010) p. 1 |
+| 2021 | 4962 | $67,703,996 | $39,665,244 | 2021 staff report appendices (163792) p. 11 |
+| 2022 | 5187 | $68,038,752 | $40,000,000 | 2022 Appendix 3 (199451) p. 1 |
+| 2023 | 5767 | $68,038,752 | $40,000,000 | 2023 Appendix 3 (231108) p. 1 |
+
+- **The rest of each row** in 2020 to 2023 is $28,038,752 for tax rate stabilization, so it stays with the reserves. The 2024 list has no contribution to this fund.
+- **Evidence that the fund is for capital.** `2019.Briefing Note 2 Contributions to and Withdrawals from Reserves.backgroundfile-129912.pdf` p. 5 says that it "provides financing for capital projects that would otherwise be financed through the issuance of debentures". Page 4 lists it with the funds that get yearly contributions "from the operating budgets to fund capital expenditures".
+- **Our own mapping knows it.** The reasons for C04 in `mappings/{year}.classification.csv` for 2019 to 2022 name this fund. The one for 2023 doesn't.
+- **The rule.** `prepare-budget-year` says money goes under "To capital" when a City document says it is for capital, even if the row says it goes to a reserve fund. The $1.0 million child care fund was moved on similar or weaker evidence.
+- **The other side.** The fund sometimes pays operating costs too. $16.0 million of it was drawn into the 2024 operating budget (2024 list, 242118, p. 1). So this is a judgement, not a plain error. The brief also puts "other contributions to reserves that may be for capital, such as vehicle reserves" out of scope, but doesn't name this fund.
+- **Effect if moved.** To capital rises by 2.4% to 3.0%, and contributions to reserves fall by 8% to 10%. Net reserves change from −48.9 to −88.9 (2019), −12.4 to −52.4, −12.3 to −52.0, −76.5 to −116.5 and −110.2 to −150.2 (2023), in millions. The rise in To capital from 2023 to 2024 shrinks from about $50 million to about $10 million. Revenue, expenses and the surplus don't change.
+- **Sentences that say too much today.**
+  - "The reserve and capital lines can now be compared across all eight years": `docs/2019:24`, `2020:25`, `2021:24`, `2022:24`, `2023:23`, `2024:23`, `2025:25`, `2026:24`, and again at `2019:327`, `2020:311`, `2021:359`.
+  - "Money for capital projects is now under 'To capital', whatever the City's label says": `docs/2019:22`, `2020:23`, `2021:22`, `2022:22`, `2023:21`, `2024:21`, `2025:23`, `2026:22`.
+  - Also `scripts/product_notes.py:534` and `537` (the spreadsheets) and `notes/cbrief-072-publishing.md:26`.
+- **Fix, one of two.**
+  - Move it: a rule for 2019 row 15929, and journal entries that split the four rows of 2020 to 2023. Then rebuild all eight years' pages, spreadsheets and dashboard data that quote these lines.
+  - Leave it: say on the 2019 to 2023 pages and spreadsheets that about $40 million a year for this fund is under reserves, and why, and soften the sentences above.
+- **Smaller cases to decide with it.** 2019 row 15928, $7.6 million for Strategic Infrastructure Partnerships (same list, p. 4). SmartTrack, $0.9 to $7.2 million a year. An affordable housing capital fund, $10.0 million in 2023 and in 2024, inside rows 5766 and 5195.
+
+#### Each row of `findings.md`
+
+| ID | Fix present | Where, and other years |
+|---|---|---|
+| A-01 | Yes | `mappings/codes.categories.csv` (23 rows), `codes.sub-categories.csv` (85). Every other mapping file has the right number of fields |
+| A-02 | **Partly** | `about.md:84`. No note beside the six programs (F7). The $7.9 to $9.5 million is right |
+| A-03 | Yes | `docs/2019-budget-restated.md:25`, `606`; `notes/known-data-problems.md:116`; `CLAUDE.md:134`; `scripts/product_notes.py:2083`, `2149` |
+| B-01 | Yes | Reasons for D01 and C12 in `mappings/{2019–2024}`. No row said to stay is taken by a later rule |
+| B-02 | Yes | 2025 uses C40 and R24; 2024 keeps C21 |
+| B-03 | Yes | `docs/2026-budget-restated.md:335`. $30.5 million, $1,188.6 million and 2.5% recomputed |
+| B-04 | Yes | `docs/2026-budget-restated.md:300–311`, `docs/2025-budget-restated.md:27`, `299`. For contributions, see F6 |
+| B-05 | Yes | `trend-notes.csv:43`, 15 programs |
+| B-06 | **Partly** | `about.md:35`, `docs/2019-2026-all-years-table.md:101`. No note on program trends (F7) |
+| B-07 | Yes | `docs/2020-budget-restated.md:209` |
+| B-08 | Yes | `trend-notes.csv:44`, `45` |
+| B-09 | **Partly** | `trend-notes.csv:46–48`. The three notes are there, but one amount is wrong (F3) |
+| J-04 | Yes | C36, all eight years |
+| J-06 | Yes | 2020: C38 and R23, labelled as our correction |
+| J-09 | Yes | C37 and C42, 2019 to 2021 |
+| J-10 | Yes | 2024 to 2026: $287.0, $281.0 and $156.9 million under To capital |
+| J-11 | Yes | "Our correction to the City's record" on all eight pages, such as `docs/2019:365` and `docs/2026:358` |
+| J-12 | Yes | C17 and C19 are transfers in all eight years. Two tables in the brief ("Where each finding goes", "What each year should come to") are out of date on this |
+| J-13 | Yes (accepted) | No change needed. Now consistent with J-12 |
+| J-19 | Yes | C39, line "Investments"; `docs/2025:269`, `297`, `615`; `docs/2026:265`, `293`, `577` |
+| C-01 | Yes | `staff-positions.estimates.csv`, `output/staffing.csv`. 2020 to 2026: 623, 591, 592, 611, 616.2, 617, 675 |
+| C-02 | Yes | Same files. 2019 is 394 + 13; the 3 in 2020 are said to be unexplained |
+| C-03 | Yes | `trend-notes.csv:12`: $24.1 million, "from 2021 to 2023" |
+| C-04 | Yes | `docs/2022:25`, `691`. `docs/2026:571` agrees |
+| C-05 | Yes | 2019 page, sentence replaced |
+| C-06 | Yes | `docs/2023:145`, `628`; `2024:143`, `633`; `2025:147`, `568`; `2026:149`, `555`. What-ifs recomputed |
+| D-01 | Yes | `mappings/staffing-categories.csv`; `export_staffing.py:98` |
+| D-02 | Yes | `scripts/check_about.py`, `scripts/export_chart.py`. Amounts in trend notes are still not checked, which is how F3 got through |
+| D-03 | Yes | `export_staffing.py:88` |
+| D-04 | Yes | `normalize_year.py:147`, `410–411` |
+| D-05 | Yes | `mappings/staff-positions.names.csv` (34 rows); `export_staff_positions.py:51` |
+| D-06 | Yes | `export_staffing.py`, compares the years as text |
+| D-07 | Yes | `export_dashboard.py:711`, `staffing()` |
+| D-08 | Yes | `.claude/skills/prepare-budget-year/SKILL.md` |
+
+For D-01 to D-07 the code was read, not run.
+
+#### What wasn't checked
+
+- The normalize and export scripts weren't run, because they overwrite files. There was no build, browser, LibreOffice or `check_*.mjs` run, so the look of the pages, spreadsheets and dashboard is unchecked.
+- Wording and consistency between pages, which the other reviewer covers.
+- The PDF evidence is a sample. Not reread: the 2019 budget notes for Water and Solid Waste, the levy quotes for 2020 to 2023 and 2025, and the 34 reasons in `staff-positions.names.csv`.
+- Staff positions against the council agenda items, beyond the sample above.
+- Amounts in trend notes were sampled, not all checked.
+- The all-years zip is still the old one. It has to be rebuilt and checked when publishing.
+- Whether the live site matches `main`.
+
+### Review of the words (separate Claude session, 2026-12-29)
+
+Branch `cbrief-072` at `be43fa0`, compared with `main`. The reviewer did none of the work. Another session recomputes the figures.
+
+**Verdict.** No High finding. Nothing found is wrong about the treatment, the statements or the direction of a change. Fix the seven Medium findings before publishing. All are changes of wording, and no output figure changes. M3 is in a data file that the dashboard copies, so the dashboard needs a rebuild after it.
+
+#### What was checked, and how
+
+- **Read in full:** the 2019 and 2026 pages, every word in 2026 revision 5 and 2019 revision 4 of the spreadsheets (from the XML), the About text, the front page, `trend-notes.csv`, `support-parts.csv`, `support-notes.csv`, `lens-notes.csv`, the publishing note.
+- **2020 to 2025:** every changed line of the pages and the spreadsheets' words, and the unchanged lines that mention reserves, capital, levies or the surplus.
+- **Amounts, counts and directions** in new or changed text, worked out again from `output/`. The surplus, net reserves, "To capital" parts and nearly all the "if we counted it otherwise" figures agree.
+- **Quotes and figures from the City's PDFs:** every new or changed citation, by page text, for all eight years. All are on the page cited.
+- **Links:** 1,102 checked. Every link to a heading in `docs/` resolves, from the pages, the dashboard and the spreadsheets.
+- **Old wording:** no reader text still describes the old treatment as current. Old surplus figures appear only as "not $X" or in a history of changes.
+- **The same thing in different places:** names, amounts and explanations agree between spreadsheets, pages, dashboard text, front page and mappings, except as listed.
+
+#### Medium
+
+| # | Where | Words as they are | Evidence | Proposed |
+|---|---|---|---|---|
+| M1 | Each page's change list and its section on reserves (2019:20, 350; 2020:20, 340; 2021:20, 393; 2022:20, 376; 2023:19, 378; 2024:19, 387; 2025:19, 340; 2026:19, 343) | "The budget works on a cash basis" / "The City's budget works on a cash basis" | This is the reason for the main change, and no page gives a source. The City's words are more qualified. The budget books say "modified cash requirements basis" (2019 p. 86, 2020 p. 86, 2021 p. 84, 2022 p. 55, 2023 p. 77, 2024 p. 81, 2025 p. 91) or "modified cash basis" (2026 p. 91). The 2019 to 2022 books add "Revenues are on a full accrual basis, while expenses are reflected on a modified accrual basis", which sits badly with our next sentence, "Money counts as revenue when it comes in." The 2020 financial report says "modified accrual" (p. 8). The 2022 to 2025 reports say "cash basis" (2022 p. 7, 2023 p. 15, 2024 p. 10, 2025 p. 10) | Add to the section on reserves. 2026: "The 2026 budget book says that the City develops its budgets on "a modified cash basis" (PDF p. 91). Its 2025 financial report calls the method "cash basis" (PDF p. 10), and says that the budget "Does not recognize contributions to or withdrawals from reserves"." The same for each year with its own book's words and page. In 2019 to 2022 add: "The book also says that "Revenues are on a full accrual basis" (same page). We follow the cash basis, because the money was already in the City's reserves." The short form elsewhere can stay |
+| M2 | `docs/2026-budget-restated.md:307` | "In 2025 the province and the federal government gave this program $597.3 million, and it drew $57.1 million from reserves. In 2026 their support is $221.5 million, and it draws $327.7 million." | These are budgets, and the words state them as money received | "The 2025 budget had $597.3 million from the province and the federal government for this program, and drew $57.1 million from reserves. The 2026 budget has $221.5 million from them, and draws $327.7 million." |
+| M3 | `mappings/trend-notes.csv:46` (new note `transit-fares-2021`); copied to `web/dashboard/public/data/common.json:837` and the wording note, line 889 | "User fees and licences fall by $956.9 million in 2021" | 2,497,335,750.03 − 1,540,247,231.07 = 957,088,518.96 | "fall by $957.1 million". The TTC's $793.5 million is right |
+| M4 | The "To capital" bullet on all eight pages (2019:22, 2020:23, 2021:22, 2022:22, 2023:21, 2024:21, 2025:23, 2026:22); `scripts/product_notes.py:534` and `:142` | "Money for capital projects is now under "To capital", whatever the City's label says." / "Money set aside, except for capital projects (see To capital)." | Not all of it moved. "Contributions to reserves" still has vehicle and equipment reserves (C02: $79.6 million in 2019, about $94 million in 2026). The City's books say that reserves of this kind pay for capital too (2026 book p. 78; 2019 book p. 52; 2025 book p. 52). The skill says to leave them there "unless a document settles it", but the pages and spreadsheets don't tell the reader | Bullet: "Money that the City's documents say is for capital projects is now under "To capital", even where its label says reserves." Line note: "Money set aside, except what the City's documents say is for capital projects (see To capital). Some of the rest, such as the vehicle reserves, also pays for capital." |
+| M5 | `notes/cbrief-072-publishing.md`, changelog draft, second bullet | "*Net reserves* is now below zero in every year: the budgets take more out of reserves than they put in." | True only of our line. The levies and the money for Toronto Water and Solid Waste go into reserve funds, as the draft says two sentences before. In 2019 the line is −$48.9 million, but $973.1 million of such contributions is now under "To capital". The pages and About give this caution, and the draft doesn't | "*Net reserves* is now below zero in every year. That doesn't mean that the City's reserves shrink by that amount, because much of what goes into reserve funds for capital is now under *To capital*." |
+| M6 | Same draft, "Data files", second bullet | "`adj_category` no longer has `Development charges` or `Planning Act contributions`. No column changed." | Others rebuild from these files. The draft leaves out the new values and the changed rule codes. Compared column by column with `main` | Add: "It has two new values, `Investments` (2025 and 2026) and `Provincial housing funding` (2020). `flag` has new values, such as `special levies`, `development charges` and `Planning Act money`. `rule_id` has new codes: C36 (special levies), C37 and C42 (Toronto Water and Solid Waste, 2019 to 2021), C38 (2020) and C39 (investments). In 2025, C21 is now C40. C03 now also covers the money set aside for capital from 2024 to 2026, and the childcare capital fund from 2019 to 2023. In `group_rule_id`, R23 (2020) and R24 (2025, in place of R21) are new, and R16 and R20 are gone." |
+| M7 | `docs/2026-budget-restated.md:618`; `docs/2025-budget-restated.md:655` | "a note on [small payments between City programs](#weak-points)" | Neither page's Weak points section has that note any more. The link opens the section, but the reader won't find it | Goes away when the "Not reviewed yet" paragraph is replaced. If the history stays, say "a note, since removed, on small payments between City programs" |
+
+#### Low
+
+| # | Where | Finding | Proposed |
+|---|---|---|---|
+| L1 | 2026:441 and 549; 2026:487; 2019:308 | Figures off by 0.1. Revenues "$16,891.1 million" are 16,891.156. "$881.7 million" is 881.639. "$1,744.6 million" is 1,744.534. They seem to be sums of rounded parts | 16,891.2; 881.6; 1,744.5 |
+| L2 | `about.md:112` | Reserve draws: "It was already the City's, so we count it as a transfer." Line 125 says that some of it first came from outside | "It had already come in, so we count it as a transfer." |
+| L3 | 2026:353; 2025:350 | "the surplus would be $1,274.1 million. This page counted them that way before {date}." The page then showed $1,249.1 million, because the $25.0 million investment was an expense. In 2025, $1,842.2 against $1,817.2 million | Add: "The surplus was then $1,249.1 million, because the $25.0 million investment counted as an expense." 2025: $1,817.2 million |
+| L4 | 2026:255; 2025:259 | The rows given for ticket costs include revenue rows (2026: 3986; 2025: 4365 to 4367). The amounts are right | "rows 3970 to 3985"; "rows 4315 to 4364" |
+| L5 | `about.md:132` | "We compared the main figures on his page with ours on December 24, 2026, and they matched." True of the old figures. His page rebuilds daily, so it will differ from ours until it does, and may group things differently | "...and they matched. Our figures changed on {date}, and we haven't compared them since." Or compare again and change the date |
+| L6 | Brief's front matter; queue row in `sessions/README.md` | Status is out of date | Update at close |
+
+#### The two sections marked "Not reviewed yet": both sound
+
+- **The second principle (2025 and 2026).** The test is clear, and the claim that an offset never changes the surplus is true: each offset step lowers revenues and expenses by the same amount, in the data for every year. It agrees with the spreadsheets and the other pages.
+- **Parking tags as a whole, 2026.** The totals ($76.6, $155.6 and $79.0 million) follow from the agenda item (MPB38.1, pp. 23 and 25), the briefing note's support figure ($14.379 million) and the detailed budget. The unit's capital, reserve and salary figures are in the budget notes (p. 12).
+- **Parking tags as a whole, 2025.** The totals ($70.4, $145.0 and $74.6 million) follow from MPB27.1 (p. 16), Briefing Note 9 and the detailed budget. The unit's figures are in the budget notes (p. 11). The 2026 book's $72.2 million for 2025 is on p. 265.
+- L4 is the only correction. Once this review is recorded, the "Not reviewed yet" paragraphs can go (2025:655, 2026:618). The rest of each paragraph, on corrected wording, was read too, and matches the page except for M7.
+
+#### To do on the day of publishing
+
+- **`{date}`:** 2019:16, 360, 392, 394; 2020:16, 217, 350, 384, 388; 2021:16, 403, 448, 452; 2022:16, 386, 437, 441; 2023:15, 388, 431, 435; 2024:15, 397, 443, 447; 2025:15, 350, 383, 387; 2026:15, 353, 385, 389; publishing note:3 and 7.
+- **`{sheet-YEAR-rN}` and `{ods-YEAR-rN}`:** 2019:8, 2020:8, 2021:8, 2022:8, 2023:7, 2024:9, 2025:9 (revision 4); 2026:9 (revision 5). No placeholder is left in `about.md`, `index.html`, `README.md`, `product_notes.py` or `mappings/`.
+- **Spreadsheets:** each says that it is a draft made on a date, and that it is published only after a separate AI review. M4 changes `product_notes.py`, so the files must be built again, and the figures review's checksums will no longer apply to them.
+- **Rebuild or update:** `output/2019-2026.normalized-budget.zip` (after M3), the dashboard (after M3 and L2), `data/products/revisions.csv`, `CHANGELOG.md`, the front page's "Last updated" line, and the status in `CLAUDE.md`. The proposed changes to `CLAUDE.md` agree with the branch.
+- **"Who has checked it":** the paragraph below, on every page.
+
+#### Paragraph for "Who has checked it"
+
+True only once the findings are fixed. Take the sentence on the figures from the other review. The reviews were on 2026-12-29.
+
+2019 and 2026:
+
+> **Two separate Claude sessions reviewed the changes since revision 4,** on 2026-12-29. Other sessions had made them, following Henrik Bechmann's decisions. One worked out the figures again from the City's detailed budget. [Its result.] The other read this page and the words in the new spreadsheet in full. It compared them with our data files, the dashboard and the front page, and checked that the City's words are on the PDF pages cited for the changes. It found that this page gave no source for our main reason, the budget's cash basis. It also found a sentence that said too much about money for capital projects, one that gave budgeted amounts as money received, and a few figures that were rounded wrongly by 0.1. Those are fixed. It didn't look at the dashboard on screen.
+
+- **2019:** "since revision 3", and leave out "one that gave budgeted amounts as money received".
+- **2020 to 2025:** "since revision 3". In place of "read this page and the words in the new spreadsheet in full": "read the changed lines of this page and of the new spreadsheet, and searched the rest for words that the changes had made untrue". End the findings with "It also found a sentence that said too much about money for capital projects. Both are fixed."
+- **2025 and 2026, add:** "It also checked the second principle and [parking tags as a whole](#parking-tags-as-a-whole), which hadn't been reviewed before. It found both sound, apart from a range of row numbers, which is fixed."
+
+#### Not checked
+
+- The dashboard and the front page as they look on screen, the spreadsheets as they open, and links to outside sites.
+- The split of parking tag support by division (Legal, Revenue Services, Court Services). It is in table images that have no text. Also one 2025 claim about page 3 of `backgroundfile-261659`.
+- The number of reserve draws whose fund isn't named (2019 to 2022), the 2020 page's comparison of social housing repair amounts, and the 2019 and 2020 sums of development charges from the reserve forecasts (about $410 and $386 million). The sums for 2021 to 2025 were checked.
+- Unchanged text on the 2020 to 2025 pages, beyond the search described above, and older citations that this work didn't touch.
+- The checking scripts (`ai-scripts/check_*.mjs`, `scripts/check_about.py`) were not run.

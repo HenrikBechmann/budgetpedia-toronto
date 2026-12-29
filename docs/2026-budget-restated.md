@@ -252,7 +252,7 @@ The statement doesn't show what parking tickets cost and bring in, because the m
 
 **Why this is only a table:** the detailed budget doesn't list the unit as a program, so we can't pick out all of its rows. Two amounts can be matched: its capital contribution (row 6023, $3,366,400) and the payments to the Province. Its salaries and benefits, $55.2 million, have no row of their own. The budget book's total for Non-Program Expenditures includes the cost of parking tags, and it matches the detailed budget's total for that program ($541.2 million, PDF p. 265). So the salaries are in that program, but the file doesn't show which rows hold them.
 
-**Some ticket processing can be seen in another program.** Financial Operations and Control has a service named `RS-Parking Ticket`, with $2.8 million of costs (rows 3970 to 3986). It isn't in the table. A second service there combines parking tickets with property tax and utility accounts, and the file doesn't split them.
+**Some ticket processing can be seen in another program.** Financial Operations and Control has a service named `RS-Parking Ticket`, with $2.8 million of costs (rows 3970 to 3985). It isn't in the table. A second service there combines parking tickets with property tax and utility accounts, and the file doesn't split them.
 
 ## Money moved between the City's own accounts
 
@@ -438,7 +438,7 @@ Three rows are labelled `Cont From Current` or `Cont To Current`, but they aren'
 
 **What it changes:** revenues and expenses are each $0.8 million lower. The paying row moves from grants and transfers to the internal charges line. The receiving side is $256,080 larger, and the internal charges line lowers expenses by that much. In revision 2 all three rows were counted as the City lists them.
 
-**If you count them as the City lists them,** revenues are $16,891.1 million and expenses $15,672.0 million. The surplus is the same.
+**If you count them as the City lists them,** revenues are $16,891.2 million and expenses $15,672.0 million. The surplus is the same.
 
 #### Payments from City agencies and boards
 
@@ -484,7 +484,7 @@ Some staff work on building projects that are paid for from the separate capital
 
 **Why we kept it:** this page aims to show the cost of running the City. Time spent on building projects isn't part of that.
 
-**The case against:** we show money going *to* capital projects as an internal transfer, so you could expect money coming *from* them to be shown the same way. Expenses would then be $337.5 million higher and the surplus $337.5 million lower, at $881.7 million. The files also don't show that every one of these rows pays for capital work.
+**The case against:** we show money going *to* capital projects as an internal transfer, so you could expect money coming *from* them to be shown the same way. Expenses would then be $337.5 million higher and the surplus $337.5 million lower, at $881.6 million. The files also don't show that every one of these rows pays for capital work.
 
 ## From the City's totals to ours
 
@@ -546,7 +546,7 @@ The City's files leave some questions open. This table lists what we assumed, an
 | FIFA World Cup, "Sundry Revenue" (row 686) | 7.5 | Outside revenue | The label doesn't name a payer | The same, for 7.5 |
 | Exhibition Place, "Other Recoveries" (row 3665) | 14.6 | A recovery that lowers expenses | The label calls it a recovery | If it is ordinary income, revenues and expenses rise by 14.6 each. The surplus doesn't change. |
 | Payments from City agencies and boards (22 rows, including CreateTO's 16.3 in row 1981) | 34.4 | They lower the programs' costs | The largest payers serve the City's agencies and boards | If some payers are outside the City, revenues and expenses are too low by that part. The surplus doesn't change. |
-| Payments labelled from and to "current" (3 rows) | 0.8 | They are charges between programs | Row 14046 nearly matches row 5345 | As listed: revenues 16,891.1, expenses 15,672.0, same surplus |
+| Payments labelled from and to "current" (3 rows) | 0.8 | They are charges between programs | Row 14046 nearly matches row 5345 | As listed: revenues 16,891.2, expenses 15,672.0, same surplus |
 | Exhibition Place's rent subsidy (row 3664) | 0.97 | The City's own money, set against Exhibition Place's costs | The 2020 notes say that the City pays the fair's rent | If it is outside money, revenues and expenses both rise by 0.97. The surplus doesn't change. |
 | Revenue labelled only "Sundry Revenue", "Contrib - Other" or "Cont-Others" (109 rows, including rows 17663, 683 and 686) | 190.2 | Outside revenue | The City lists it as revenue, and the labels don't name a payer | The surplus falls by any part that came from City reserves. For any part paid by another City program, revenues and expenses fall equally. |
 | Hotel rent and per diems (4 rows) | 324.0 | Services bought from others | The City files them under `Service And Rent` | Up to 324.0 moves from outsourcing to grants and transfers. The totals don't change. |

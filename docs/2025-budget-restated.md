@@ -256,7 +256,7 @@ The amounts were added before rounding, so the last line looks $0.1 million off.
 
 **Why this is only a table:** the detailed budget doesn't list the unit as a program, so we can't pick out all of its rows. Two amounts can be matched: its capital contribution (row 7008, $3,268,400) and the payments to the Province. Its salaries and benefits, $47.9 million before the collective agreement money, have no row of their own. The budget book's total for Non-Program Expenditures includes the cost of parking tags, and it matches the detailed budget's total for that program ($740.5 million, PDF p. 105). So the salaries are in that program, but the file doesn't show which rows hold them. Some may be in row 7015, $150.1 million of regular pay.
 
-**Some ticket processing can be seen in another program.** Financial Operations and Control has a service named `RS-Parking Ticket`, with $3.0 million of costs (rows 4315 to 4367). Don't add it to the table: the support figure already covers ticket processing. The service's costs are less than the $6.0 million that the briefing note gives for Revenue Services, and we don't know why.
+**Some ticket processing can be seen in another program.** Financial Operations and Control has a service named `RS-Parking Ticket`, with $3.0 million of costs (rows 4315 to 4364). Don't add it to the table: the support figure already covers ticket processing. The service's costs are less than the $6.0 million that the briefing note gives for Revenue Services, and we don't know why.
 
 ## Money moved between the City's own accounts
 

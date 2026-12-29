@@ -886,7 +886,7 @@ These are in `mappings/trend-notes.csv`. The dashboard shows them, and the all-y
 
 **`transit-fares-2021`** (break, 2020-2021; lines: User fees and licences; codes: P56, P57)
 
-> User fees and licences fall by $956.9 million in 2021, and $793.5 million of that is at the TTC, where fewer people were riding because of the pandemic. The City expected this to last through 2021. Government support for COVID-19 costs, a line of its own from 2021 to 2023, was meant to make up for much of it.
+> User fees and licences fall by $957.1 million in 2021, and $793.5 million of that is at the TTC, where fewer people were riding because of the pandemic. The City expected this to last through 2021. Government support for COVID-19 costs, a line of its own from 2021 to 2023, was meant to make up for much of it.
 
 *Source:* B-09. output/2020 and 2021; 2021 budget book, PDF p. 25
 

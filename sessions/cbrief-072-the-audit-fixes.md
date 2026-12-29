@@ -545,6 +545,19 @@ The planner checked F1, F3 and M1 to M4 against the files, and all hold.
 - **2025.** Shelter's $62.2 million (row 16846) joins the contributions that don't name their fund.
 - **Smaller points:** two notes in the spreadsheets, "City staff's list" on the 2021 to 2023 pages, and three claims in the publishing note.
 
+**The spreadsheets were built again** on 2026-12-29, from 16:18 to 16:30, with the new words. In each, the script found that every row and total matches `output/`. These checksums replace the ones in stage 3:
+
+| Year | Revision | sha256 |
+|---|---|---|
+| 2026 | 5 | `8f3e7aba8670a0b2dfda7a37d1e42b8e38939f92037269e1ed607cc9ac02e502` |
+| 2025 | 4 | `026cc46e48a9da22a0c765d29798538eb356ea417c5ef2b6a9d935f9fdf16b5c` |
+| 2024 | 4 | `e02f16d89c1c84729d97c693940888c8b03811d9b8166d4ab9e1095a3ec94d29` |
+| 2023 | 4 | `fa5e4afe199cdec586f956b1895c16771d45f9f5c7f6ec8b2b7adb337f5f162c` |
+| 2022 | 4 | `699282f2ca1d49bb219c311dd9963d25b592be259085a42c45082f3fe6d49383` |
+| 2021 | 4 | `bc1fc4098de4c0d7461127938e797d678e8c9bd942f09d414bbe1ce4e689f937` |
+| 2020 | 4 | `443c46a72f876c2a61314ebcc722760ba6177132ce6d76cd564bc5ed1e3247b7` |
+| 2019 | 4 | `19f10077af051bb7b8219c640fc925a93b6e2316ba2bbd9fdbbfbf7a71a5edeb` |
+
 **Two tables above are out of date** on J-12: "Where each finding goes" and "What each year should come to". "Stage 1 redone for the cash rule" replaces them.
 
 ### Review of the figures (fresh session, 2026-12-29)

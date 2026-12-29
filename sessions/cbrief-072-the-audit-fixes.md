@@ -424,6 +424,32 @@ Done by the planner session, on Claude Opus 5.6 (`claude-opus-5-6`), on the bran
   - Saved dashboard links can hold names that change (`link-renames.json`).
   - Run `export_support.py` again after the last commit to its mapping files, so that the date it shows is right.
 
+### Stage 3: spreadsheets and pages (2026-12-29, under way)
+
+Henrik approved the two new lines in `CLAUDE.md` (the subsidy and the cash rule), and the start of this stage. So "Henrik hasn't seen those lines yet", in stage 2 above, is out of date.
+
+#### The pages: done
+
+- **All eight pages** in `docs/` have the new figures and the approved words. `check_page.py` finds no failure in any of them.
+- **Placeholders to fill in when publishing:** `{date}`, `{sheet-YEAR-rN}` and `{ods-YEAR-rN}`.
+- **New words that weren't in the wording file,** for Henrik to see at stop 2:
+  - The explanation of what development charges pay for, on every page. Henrik asked for it (2026-12-29).
+  - 2025 and 2026: the first principle now has two exceptions, debt and investments.
+  - 2025 and 2026: in the table of open items, lines for the $25.0 million and for the dividend.
+- **The source of the $7.4 million** on the 2020 page is corrected: see the top of the wording file.
+- **"Dividend Income", $25.0 million:** confirmed by looking at the page images (2026 book, PDF p. 265; 2025 book, PDF p. 105).
+
+#### The dashboard: "Net cost" becomes "Net operating"
+
+Henrik decided this on 2026-12-29, from the Trend chart of Toronto Water, where money coming in was below zero. It is stage 4 work, done early:
+
+- **The measure is now revenues less expenses,** so a program that brings in more than it costs is above zero. Its breakdown shows revenues as positive and expenses as negative.
+- **Changed:** `rowValue` in `model.ts`, the names and notes in `App.tsx`, `Trend.tsx` and `about.md`, comments in `Metrics.tsx` and `Panel.tsx`, and the sign in `check_trend.mjs`.
+- **Most programs are now below zero,** because taxes pay for them. The dashboard hides percentage changes from negative amounts, so it won't show them for those programs under this measure. Before, that was so for the few programs that bring in more than they cost.
+- **Saved links still work** (`net` in the address hasn't changed), but show the figure with the other sign. `CHANGELOG.md` needs a line on this.
+- **Two trend notes say "net cost":** `shelter-federal-support-2025` and `court-fines-2025`. New words need Henrik's approval.
+- **Checked:** the types only. `check_trend.mjs` waits for the dashboard's new data files, in stage 4.
+
 ## Review
 
 _(added by a fresh session)_

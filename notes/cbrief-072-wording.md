@@ -1,6 +1,9 @@
 # Wording for the audit's fixes: old words beside new
 
-Written by [cbrief-072](../sessions/cbrief-072-the-audit-fixes.md), stage 1, on 2026-12-28, and **redone on 2026-12-29 for Henrik's cash rule**: money drawn from a reserve is a transfer, not revenue. The one exception is the provincial gas tax, which is our correction to the City's record. **Nothing here is approved yet.** Henrik approves or corrects it at stop 1. Until then, no page, note or spreadsheet changes.
+Written by [cbrief-072](../sessions/cbrief-072-the-audit-fixes.md), stage 1, on 2026-12-28, and **redone on 2026-12-29 for Henrik's cash rule**: money drawn from a reserve is a transfer, not revenue. The one exception is the provincial gas tax, which is our correction to the City's record. **Henrik approved it on 2026-12-29,** at stop 1. Since then:
+
+- **Added, approved the same day:** each page's section on development charges explains that most of them pay for capital projects directly, and gives what the operating budget uses, year by year.
+- **Corrected:** the source of the $7.4 million on the 2020 page. It is the 2021 detailed budget (rows 9640, 9816 and 10001), not the outlook in the 2020 book.
 
 **How to read it**
 

@@ -29,9 +29,9 @@ interface Props {
   unit: Unit
   chart: boolean
   domain: [number, number]
-  shares: boolean   // false under net cost and internal transfers, where shares would mislead
+  shares: boolean   // false under net operating and internal transfers, where shares would mislead
   charges: number | null   // scaled: internal charges among the expenses, where there are any (One panel; Compare has them in its measurements)
-  /** A sentence under the title, such as what net cost leaves out (One panel; Compare has it in its measurements). */
+  /** A sentence under the title, such as what net operating leaves out (One panel; Compare has it in its measurements). */
   note?: string
   onDrill: (s: Step) => void
   onRows: () => void

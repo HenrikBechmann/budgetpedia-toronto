@@ -846,7 +846,7 @@ function CodeTrend({ c, trail, ds, year, lens, path, drill, measure, rootName, s
   const placing = placers(own || path.length ? [lens] : [], drill, !own && level ? [by] : [])
   const how = placing.map(l => placingWords(l, l === lens && t.followed, placing.length > 1)).join('')
   const follow = inputs
-    ? level === 'line' ? ` The lines are our statement's, not the City's categories.${rows.length === 1 ? ` All of it is in one line: ${rows[0].name}.` : ''}` : level === 'type' ? ' Net cost is expenses less revenues, so revenues are negative here.' : ''
+    ? level === 'line' ? ` The lines are our statement's, not the City's categories.${rows.length === 1 ? ` All of it is in one line: ${rows[0].name}.` : ''}` : level === 'type' ? ' Net operating is revenues less expenses, so expenses are negative here.' : ''
     : coded ? ` Each ${levelName} is one line for all years, under its latest name.` : level && !t.charted ? " As each year's detailed budget labels it." : ''
   const net = effectiveMeasure(lens, path, measure) === 'net' ? ` ${NET_NOTE}` : ''
   const sub = `Approved budgets, ${words}.${net}${how}${follow}${selectionWords(t)}${holderWords(t.holders)}`

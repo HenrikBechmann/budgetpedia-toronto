@@ -245,8 +245,8 @@ function open(t, d, yi, lens, p, m, by, drill, name) {
       const title = [...named, ...steps].pop(), plain = s.aliases?.map(a => a.match(/^(.*) \([A-Z]+\d+\)$/)?.[1]).find(a => a && s.name.startsWith(`${a} (`)) ?? s.name
       if (model.display(t.level, title) !== s.name && title !== plain) bad[9].push(`${name} > ${s.name}: called ${title} inside`)
       if (cc) for (const k of new Set(sel[yi].idx.map(r => label(d, cc, r)))) if (!codes.has(k)) bad[9].push(`${name} > ${s.name}: no notes asked for on ${k}`)
-      // Selecting Revenues on the left changes the measure from net, where revenues are negative, to revenues
-      const sign = was === 'net' && now === 'revenues' ? -1 : 1
+      // Selecting Expenses on the left changes the measure from net, where expenses are negative, to expenses
+      const sign = was === 'net' && now === 'expenses' ? -1 : 1
       sel.forEach((x, i) => {
         const v = x.idx.length ? sign * x.val.reduce((a, b) => a + b, 0) : null
         if (near2(v, s.values[i])) return

@@ -31,7 +31,7 @@ interface Props {
   measureName: string
   hint?: string
   shareName?: string    // "Share of the City's total", or of the filter's programs
-  shares: boolean       // false under net cost and internal transfers
+  shares: boolean       // false under net operating and internal transfers
   changeFrom: (b: number) => boolean   // whether a percentage change from B's amount (scaled) is shown
   yearNotes: { kind: TrendNote['kind']; years: number[]; text: string; link?: string; linkYear?: string; moved?: boolean }[]   // years that can't be compared simply
   /** Staffing measures for A and B: null on a side where they aren't given (cbrief-042). */

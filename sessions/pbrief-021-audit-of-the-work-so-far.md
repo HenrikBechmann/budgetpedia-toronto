@@ -941,4 +941,4 @@ Done by the planner session on 2026-12-28. All eight findings are confirmed. The
 - **D-07:** confirmed by reading `export_dashboard.py` 711–736. Nothing there compares the years.
 - **D-02, D-05 and D-08:** the lines cited were read. The amounts weren't traced again.
 
-Henrik's reserve rule (J-12) came while part D was running. It also reaches the code: `web/dashboard/src/allmoney.ts` treats a corporate account's development charges as a special case of revenue, and the skill's steps on outside money in reserves (lines 156 and 157) say to count such money as revenue. Both change with J-12. The other scripts, mapping files and pages that treat these draws as revenue still have to be listed.
+Henrik's reserve rule (J-11 and J-12) came while part D was running. It also reaches the code: `web/dashboard/src/allmoney.ts` treats a corporate account's development charges as a special case of revenue, and the skill's steps on outside money in reserves (lines 156 and 157) say to count such money as revenue. Both change with J-11 and J-12. The other scripts, mapping files and pages that treat these draws as revenue still have to be listed.

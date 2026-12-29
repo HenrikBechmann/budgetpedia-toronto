@@ -279,7 +279,7 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Provincial support | +91.6 | no change | +91.6 | 5.0% |
 | **B.** A transfer from reserves | no change | no change | no change | – |
 
-**Your answer:** A (Henrik, in chat, 2026-12-28)
+**Your answer:** A (Henrik, in chat, 2026-12-28). Changed the same day to B, under the reserve rule below
 
 **Why:** no reason given.
 
@@ -499,7 +499,7 @@ These are 20 places where the City's budget files can be read in more than one w
 
 Three rules. The reserve rule came last, and goes ahead of "follow the source":
 
-- **The reserve rule.** Money drawn from a reserve or reserve fund is an internal transfer, never revenue. The one exception is the provincial gas tax, and the pages say so, with the reasons.
+- **The reserve rule.** Money drawn from a reserve or reserve fund is an internal transfer, never revenue. There are no exceptions.
 - **Follow the purpose.** When the label says "reserve funds" but a City document says that the money is for capital, show it as a transfer to capital.
 - **Follow the source.** When a City document shows that a row's money comes from outside the City, count it with that source, even if the label doesn't say so. When no document shows it, keep the label. This no longer applies to draws from reserves.
 
@@ -509,7 +509,7 @@ Three rules. The reserve rule came last, and goes ahead of "follow the source":
 | 6 | A | A | Yes: provincial support, 2020 |
 | 9 | B | C | Yes: to capital, 2019 to 2021 |
 | 10 | C | C | Yes: to capital, 2024 to 2026 |
-| 11 | A | A, as the one exception to the reserve rule | No |
+| 11 | A | B, under the reserve rule | Yes: a transfer from reserves, all eight years |
 | 12 | A | B, under the reserve rule, with Planning Act money | Yes: transfers from reserves, all eight years |
 | 13 | B | B, under the reserve rule (for a time A, to match 12) | No |
 | 14 | none | B | No |
@@ -518,25 +518,29 @@ Three rules. The reserve rule came last, and goes ahead of "follow the source":
 
 The other 10 stay as first answered. The changes are J-04 to J-19 in [the findings register](../sessions/findings.md). Nothing in `mappings/` or `output/` has changed yet.
 
-### The reserve rule, and its one exception
+### The reserve rule
 
-*Henrik, 2026-12-28: money from reserves should never be marked as revenue in a budget, but as internal transfers; "best to be consistent", and "reveal the exception with reasons".*
+*Henrik, 2026-12-28: money from reserves should never be marked as revenue in a budget, but as internal transfers. Henrik first kept the provincial gas tax as an exception. Then the check below showed that the City counts it in two ways, and Henrik decided: "Let's be consistent". So there is no exception.*
 
 **What becomes a transfer** (now revenue in our statements), in millions of dollars. The surplus falls by the same amount:
 
 | | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Provincial gas tax | 91.6 | 91.6 | 91.6 | 91.6 | 91.6 | 91.6 | 91.6 | 91.6 |
 | Development charges and Planning Act money | 46.0 | 39.6 | 54.1 | 67.3 | 82.5 | 76.2 | 48.4 | 55.0 |
+| Together | 137.6 | 131.2 | 145.7 | 158.9 | 174.1 | 167.8 | 140.0 | 146.6 |
 
-**Why the gas tax ($91.6 million every year) stays with provincial support:**
+**How the City counts the gas tax:**
 
 - The budget books name it as provincial money, on a line of its own, in all eight years: "Provincial Gas Tax" (2019, PDF p. 163; 2024, p. 109) or "Provincial Revenue" (2020, p. 106; 2021, p. 105; 2022, p. 103; 2023, p. 103; 2025, p. 107; 2026, p. 267).
-- The books' totals by category count it under provincial subsidies in 2024 to 2026 (PDF p. 112, 110 and 269, note 1).
-- The City's reserve forecasts for 2019 and 2020 show it coming into its fund and going out again in the same year. So it only passes through, and isn't money saved from earlier years.
+- In 2019 to 2023, the books' totals by category count it as a draw from reserves, as the detailed budget does. Outside the rate-supported programs, the reserve draws there equal the detailed budget's to the thousand, with the gas tax included (2019, PDF p. 166; 2020, p. 109; 2021, p. 108; 2022 and 2023, p. 106).
+- In 2024 to 2026, the books' totals by category count it under provincial subsidies (PDF p. 112, 110 and 269, note 1). The detailed budget still labels it as a draw from reserves.
 
-**The case against:** in 2019 to 2023, the books' totals by category count it as a draw from reserves, as the detailed budget does. Outside the rate-supported programs, the reserve draws there equal the detailed budget's to the thousand, with the gas tax included (2019, PDF p. 166; 2020, p. 109; 2021, p. 108; 2022 and 2023, p. 106). If it were a transfer, the surplus would be $91.6 million lower in every year.
+**What the rule leaves out, and the pages should say:**
 
-**What the rule leaves out:** development charges and permit fees do come from people outside the City. They go straight into a reserve fund, so under this rule they never appear in the statement as revenue. The pages should say so.
+- The gas tax, development charges and permit fees come from people and governments outside the City. They go straight into a reserve fund, so under this rule they never appear in the statement as revenue.
+- Provincial support will be $91.6 million lower than the budget books' provincial subsidies in 2024 to 2026, for this reason.
+- The City's reserve forecasts for 2019 and 2020 show the gas tax coming into its fund and going out again in the same year. That is the best argument for counting it as revenue.
 
 ## Sources
 

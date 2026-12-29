@@ -163,6 +163,13 @@ These are 20 places where the City's budget files can be read in more than one w
 
 **Why:** no reason given. Not a blind answer: Henrik had already heard how we treat this row.
 
+**Confirmed on 2026-12-29,** after a check of how the City labelled the money from year to year, which Henrik suggested. It is labelled as our correction to the City's record, like the gas tax:
+
+- The program's provincial subsidies are $317.8 million in the 2019 budget, $205.1 million in the 2019 projected actual, $184.5 million in the 2020 budget and $163.9 million in 2021. Its transfers from capital are $5.3, $44.0, $85.7 and $7.4 million (detailed budgets; 2020 budget book, PDF p. 198). So the label seems to have changed during 2019. No document says so.
+- In this row's own activity, provincial subsidies go from $122.3 million (2019, row 4257) to $5.2 million (2020, row 10216).
+- The $38.1 million is the increase over the 2019 projected actual, not the part of the row that is provincial (PDF p. 199 compares with the table on p. 198). Transfers from capital rise by $41.7 million: this $38.1 million and $3.6 million for other projects. About $40 million already there plus $38.1 million gives the row's $78.1 million.
+- $76 million of the 2019 provincial funding was "expected to be deferred to 2020" (PDF p. 222), so some of the cash may have arrived in 2019.
+
 ## 7. Federal money for refugees, 2020
 
 - **Amount:** $83,593,850
@@ -279,7 +286,7 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Provincial support | +91.6 | no change | +91.6 | 5.0% |
 | **B.** A transfer from reserves | no change | no change | no change | – |
 
-**Your answer:** A (Henrik, in chat, 2026-12-28). Changed the same day to B, then back to A, under the reserve rule below
+**Your answer:** A (Henrik, in chat, 2026-12-28). Changed the same day to B, then back to A, under the reserve rule below. Kept on 2026-12-29, as the one exception to the cash rule
 
 **Why:** no reason given.
 
@@ -303,7 +310,7 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Revenue from outside the City | +53.7 | no change | +53.7 | 4.3% |
 | **B.** A transfer from reserves | no change | no change | no change | – |
 
-**Your answer:** A (Henrik, in chat, 2026-12-28). Changed the same day to B, then back to A, under the reserve rule below
+**Your answer:** A (Henrik, in chat, 2026-12-28). Changed the same day to B, then back to A, under the reserve rule below. Changed to B on 2026-12-29, under the cash rule
 
 **Why:** no reason given.
 
@@ -327,7 +334,7 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Revenue, with fees | +29.5 | no change | +29.5 | 1.8% |
 | **B.** A transfer from reserves | no change | no change | no change | – |
 
-**Your answer:** B (Henrik, in chat, 2026-12-28). Changed the same day to A, to match number 12, then to B, and at the end to A again, under the reserve rule below
+**Your answer:** B (Henrik, in chat, 2026-12-28). Changed the same day to A, to match number 12, then to B, and at the end to A again, under the reserve rule below. Changed to B on 2026-12-29, under the cash rule
 
 **Why:** no reason given.
 
@@ -497,11 +504,11 @@ These are 20 places where the City's budget files can be read in more than one w
 
 *December 28, 2026. The first answers above were blind, except number 6. These came after Claude pointed out contradictions and compared 19 of the answers with ours. Number 14 was answered before our answer to it was shown.*
 
-Three rules. The reserve rule came last:
+Three rules. The first replaced the reserve rule of December 28 a day later:
 
-- **The reserve rule.** A draw from a reserve or reserve fund is revenue if it comes from an obligatory fund and the budget hasn't already counted the money as revenue. Every other draw is an internal transfer.
+- **The cash rule** (2026-12-29). A draw from a reserve or reserve fund is an internal transfer, not revenue. The one exception is the provincial gas tax, which is our correction to the City's record.
 - **Follow the purpose.** When the label says "reserve funds" but a City document says that the money is for capital, show it as a transfer to capital.
-- **Follow the source.** When a City document shows that a row's money comes from outside the City, count it with that source, even if the label doesn't say so. When no document shows it, keep the label. For draws from reserves, the reserve rule decides.
+- **Follow the source.** When a City document shows that a row's money comes from outside the City, count it with that source, even if the label doesn't say so. When no document shows it, keep the label. For draws from reserves, the cash rule decides.
 
 | No. | First answer | Decision | Change to our statements |
 |---:|:-:|:-:|---|
@@ -509,18 +516,63 @@ Three rules. The reserve rule came last:
 | 6 | A | A | Yes: provincial support, 2020 |
 | 9 | B | C | Yes: to capital, 2019 to 2021 |
 | 10 | C | C | Yes: to capital, 2024 to 2026 |
-| 11 | A | A, under the reserve rule | No |
-| 12 | A | A, under the reserve rule, with Planning Act money | No |
-| 13 | B | A, under the reserve rule | Yes: revenue, with fees, all eight years |
+| 11 | A | A, as the one exception to the cash rule (2026-12-29) | No figure changes, but it is labelled as our correction |
+| 12 | A | B, under the cash rule, with Planning Act money (2026-12-29) | Yes: transfers from reserves, all eight years |
+| 13 | B | B, under the cash rule (2026-12-29) | No |
 | 14 | none | B | No |
 | 19 | B | B | Yes: an investment, 2025 and 2026 |
 | 20 | C | A | No |
 
 The other 10 stay as first answered. Six of these decisions change our statements. They are among J-04 to J-19 in [the findings register](../sessions/findings.md). Nothing in `mappings/` or `output/` has changed yet.
 
-### The reserve rule
+### The cash rule
 
-*Approved by Henrik on 2026-12-28, as the last of three versions that day. The first was "money from reserves is never revenue", with the gas tax as an exception. The second had no exceptions. The third is the test below, which replaces both.*
+*Decided by Henrik on 2026-12-29. It replaces the reserve rule of December 28, which is kept below as history.*
+
+**The rule:** a draw from a reserve or reserve fund is an internal transfer, not revenue. The one exception is the provincial gas tax.
+
+**Why:** the budget is on a cash basis, not an accrual basis. Money that comes out of a reserve and is posted to revenue is an accrual entry, so it has no place in the statement as revenue.
+
+**The exception is our correction to the City's record.** The gas tax stays revenue, as provincial support, $91.6 million in every year. Wherever we show it, we say that this is our correction:
+
+- **No row in the detailed budget says "gas tax".** The City's label is `Cont From Res Fund`, a contribution from a reserve fund. We identified the money by comparison with other City documents.
+- **2026:** row 6070 is $421,650,148. We split it into $91,600,000 of gas tax and $330,050,148 of other draws. The budget book lists $91,600 thousand of "Provincial Revenue" under Non-Program Revenues (PDF p. 267), and a note says that gas tax is included under Provincial Subsidies (PDF p. 269).
+- **2019:** row 15951 is exactly $91,600,000. The reserve forecast lists the fund as "Prov. Gas Tax Revenues for Public Transit" (PDF p. 13).
+- **It is this year's cash.** The City's reserve forecasts show $91.6 million coming in and $91.6 million going out in the same year (2020 PDF p. 9, 2021 p. 8, 2022 p. 6, 2023 p. 6, 2024 p. 7; the 2019 forecast, p. 13, from its second year on). For 2025 and 2026 we found no forecast with both figures.
+- **It isn't counted twice.** No row in any year's detailed budget records this money going into the fund.
+
+**Keep corrections to a minimum** (Henrik). We present an interpretation, and correct data is the City's job. City staff do make mistakes, so a correction is sometimes needed for a fair reading. The budget doesn't have to be precise in every case, but it has to be meaningfully accurate to be useful. Sorting the City's rows into our groups is interpretation. Changing or adding to what the City recorded is a correction, and each one is labelled as ours. Year-over-year consistency is another guide: when a label changes and the money doesn't, treat it the same way in both years.
+
+**The corrections we make,** all approved by Henrik:
+
+- The provincial gas tax, every year.
+- The added rows for the surpluses of Toronto Water, Solid Waste and the Parking Authority, which are missing from the City's file (2022 to 2026). Without them the file doesn't add up to zero. They don't change the surplus.
+- The $78.1 million of provincial money for social housing in 2020 (number 6).
+
+**What the rule gives:**
+
+| Draws | Treatment | Change from what is published |
+|---|---|---|
+| Provincial gas tax | Revenue: provincial support, labelled as our correction | No figure changes |
+| Development charges and Planning Act money | Transfers from reserves | Yes, all eight years: revenues and the surplus fall |
+| Toronto Building's permit fees | Transfers | None |
+| Shelter's $327.7 million in 2026 (row 14878) | A transfer | None |
+| Every other draw | Transfers | None |
+
+**The surplus,** in millions of dollars. Two things change it: development charges and Planning Act money come out, and the $25.0 million for Toronto Hydro stops being an expense (number 19). Worked out from the published files in `output/`. The new files don't exist yet:
+
+| | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 | 2026 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Published | 1,691.9 | 1,821.3 | 1,953.5 | 2,007.6 | 2,123.2 | 1,638.9 | 1,817.2 | 1,249.1 |
+| Development charges and Planning Act money | −46.0 | −39.6 | −54.1 | −67.3 | −82.5 | −76.2 | −48.4 | −55.0 |
+| Toronto Hydro | – | – | – | – | – | – | +25.0 | +25.0 |
+| **Under the cash rule** | **1,645.9** | **1,781.7** | **1,899.4** | **1,940.3** | **2,040.7** | **1,562.7** | **1,793.8** | **1,219.2** |
+
+Amounts are rounded one by one, so a column can differ by 0.1.
+
+### The reserve rule of December 28 (replaced)
+
+*Replaced on 2026-12-29 by the cash rule above. Approved by Henrik on 2026-12-28, as the last of three versions that day. The first was "money from reserves is never revenue", with the gas tax as an exception. The second had no exceptions. The third is the test below, which replaces both.*
 
 **The test:** a draw is revenue if it comes from an obligatory fund and the budget hasn't already counted the money as revenue. Every other draw is a transfer.
 

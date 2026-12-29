@@ -451,7 +451,7 @@ Henrik approved the two new lines in `CLAUDE.md` (the subsidy and the cash rule)
 
 #### The dashboard's About: "Weak points and issues"
 
-Henrik decided on 2026-12-29 that this section is enough, so there is no separate page on issues. It is stage 4 work, drafted early in `web/dashboard/src/about.md`: the purpose at the top, then "Issues in the City's files" and "Limits of our own work". New points: transfers listed as expenses, and draws from reserves listed as revenue. **Henrik hasn't seen the words yet.** The build doesn't check its amounts yet (D-02).
+Henrik decided on 2026-12-29 that this section is enough, so there is no separate page on issues. It is stage 4 work, drafted early in `web/dashboard/src/about.md`: the purpose at the top, then "Issues in the City's files" and "Limits of our own work". New points: transfers listed as expenses, and draws from reserves listed as revenue. Henrik read the words and approved them (2026-12-29). The build doesn't check its amounts yet (D-02).
 
 #### The dashboard: "Net cost" becomes "Net operating"
 

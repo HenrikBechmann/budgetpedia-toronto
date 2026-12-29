@@ -73,6 +73,23 @@ def chart(w, h, fs, years):
 SVG = {name: vlc.vegalite_to_svg(c.to_json()) for name, c in (
     ("wide", chart(620, 330, 14, list(YEARS))), ("narrow", chart(265, 320, 13, [2019, 2021, 2023, 2026])))}
 
+# The amounts in the words next to the chart, worked out from output/ so that they can't go out of date
+def total(y, test):
+    return sum((D(r["amount"]) for r in read(f"output/{y}.normalized-budget.csv") if test(r)), D(0))
+published = lambda r: r["row_kind"] == "published"
+left_out = [-total(y, published) / 10**9 for y in range(2022, 2027)]
+levies = {y: total(y, lambda r: r["rule_id"] == "C36") / 10**6 for y in YEARS}
+# In 2026 the City takes the money from the capital budget off its expenses, in the items that start with Contra-Cap
+recovered = -total(2026, lambda r: published(r) and r["commitment_item"].startswith("Contra-Cap")) / 10**6
+invested = {y: total(y, lambda r: r["adj_type"] == "transfer" and r["adj_category"] == "Investments") / 10**6 for y in YEARS}
+if any(invested[y] for y in range(2019, 2025)) or invested[2025] != invested[2026]:
+    raise SystemExit(f"The words say that the investment starts in 2025 and is the same each year: {invested}")
+if not all(a < b for a, b in zip(levies.values(), list(levies.values())[1:])):
+    raise SystemExit(f"The words say that the special levies rise: {levies}")
+city = {r["year"]: r["city_budget_2026_dollars"] / 10**6 for r in rows}
+if abs(city[2026] + recovered - city[2025]) > city[2025] / 100:
+    raise SystemExit(f"The words say that the City's line would be flat from 2025 to 2026: {city[2025]:.1f}, {city[2026] + recovered:.1f}")
+
 rows = list(csv.DictReader(open(FIGURES)))
 def svg(n):
     s = SVG[n]
@@ -90,12 +107,12 @@ sec = f'''  <h2>Toronto's operating budget, 2019 to 2026 (inflation adjusted)</h
 {svg("narrow")}
   </div>
   <ul class="notes">
-    <li><strong>City's budget:</strong> the total of the City's detailed budget, including money moved between the City's own accounts. In 2022 to 2026 the City's files list $1.0 to $1.2 billion more revenue than expenses. We use the revenue total, which is what the budget comes to when it balances.</li>
+    <li><strong>City's budget:</strong> the total of the City's detailed budget, including money moved between the City's own accounts. In 2022 to 2026 the City's files list ${min(left_out):.1f} to ${max(left_out):.1f} billion more revenue than expenses. We use the revenue total, which is what the budget comes to when it balances.</li>
     <li><strong>Normalized revenues:</strong> our version. It counts only money that comes in from outside the City.</li>
-    <li><strong>Normalized operating surplus:</strong> those revenues less the expenses paid to people and organizations outside the City. It pays for capital costs, debt principal and, from 2025, an investment of $25 million a year. Those come to more than the surplus, and money from reserves makes up the difference.</li>
-    <li><strong>Special levies:</strong> the City's budget here is higher than the total in its budget books, by $85 million in 2019, rising to $459 million in 2026 (before inflation). Nearly all of the difference is the special levies, such as the City Building Fund and the Scarborough subway. These are property taxes set aside for capital costs. The City's detailed budget includes them, but the City's budget books' totals leave them out. The normalized revenues and surplus include them too.</li>
-    <li><strong>The City's dip in 2026 comes from a change in how it lists some money.</strong> Until 2025 it listed money recovered from the capital budget as revenue. In 2026 it subtracts that money, $337.5 million, from expenses instead (which is good, because it isn't new revenue). Without the change, the City's line would be flat from 2025 to 2026. The normalized lines treat this money the same way in every year.</li>
-    <li><strong>Inflation:</strong> Statistics Canada's price index for the Toronto area. The 2026 index isn't out yet, so we assumed 2% inflation for 2026.</li>
+    <li><strong>Normalized operating surplus:</strong> those revenues less the expenses paid to people and organizations outside the City. It pays for capital costs, debt principal and, from 2025, an investment of ${invested[2026]:.0f} million a year. Those come to more than the surplus, and money from reserves makes up the difference.</li>
+    <li><strong>Special levies:</strong> the City's budget here is higher than the total in its budget books, by ${levies[2019]:.0f} million in 2019, rising to ${levies[2026]:.0f} million in 2026 (before inflation). Nearly all of the difference is the special levies, such as the City Building Fund and the Scarborough subway. These are property taxes set aside for capital costs. The City's detailed budget includes them, but the City's budget books' totals leave them out. The normalized revenues and surplus include them too.</li>
+    <li><strong>The City's dip in 2026 comes from a change in how it lists some money.</strong> Until 2025 it listed money recovered from the capital budget as revenue. In 2026 it subtracts that money, ${recovered:.1f} million, from expenses instead (which is good, because it isn't new revenue). Without the change, the City's line would be flat from 2025 to 2026. The normalized lines treat this money the same way in every year.</li>
+    <li><strong>Inflation:</strong> Statistics Canada's price index for the Toronto area. The 2026 index isn't out yet, so we assumed {(GROWTH_2026 - 1) * 100:.0f}% inflation for 2026.</li>
   </ul>
   <details><summary>The figures as a table</summary>
   <table class="fig">

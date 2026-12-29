@@ -763,16 +763,18 @@ def main():
     import check_organization
     check_organization.MAPPINGS = MAPPINGS
     check_organization.check()
+    import check_about
+    check_about.check()
     OUT.mkdir(parents=True, exist_ok=True)
     idx = {int(r["year"]): D(r["index_2002_100"]) for r in read("data/summaries/toronto.price-index.csv")}
     pop = {int(r["year"]): int(r["population"]) for r in read("data/summaries/toronto.population.csv")}
     est = []
     if 2026 in idx:
-        raise SystemExit("The 2026 price index is published: take out the estimate here")
+        raise SystemExit("The 2026 price index is published: take out the estimate here, in about.md and in support.ts's notes")
     idx[2026] = idx[2025] * GROWTH_2026
     est.append("The 2026 price index isn't published yet: 2% inflation over 2025 is assumed, as on the front page.")
     if 2026 in pop:
-        raise SystemExit("The 2026 population is published: take out the estimate here")
+        raise SystemExit("The 2026 population is published: take out the estimate here, in about.md and in support.ts's notes")
     pop[2026] = pop[2025]
     est.append("The 2026 population isn't published yet: the 2025 figure is used.")
     rev = {}

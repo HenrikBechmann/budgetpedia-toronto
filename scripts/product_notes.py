@@ -61,13 +61,14 @@ OTHER_EXPENSES = {"item": "Other Expenses", "type": "expense"}
 HOTELS = {"item": ("Motel/Hotel Rent Chg", "Welfar Per Diem Cost"), "type": "expense"}
 HOTELS_2023 = {"item": ("Motel/Hotel Rental Charges", "Welfare Per Diem Costs"), "type": "expense"}
 PROPERTY_TAX_PAID = {"group_rule": "E10"}, {"item": "Realty Taxes", "type": "expense"}
-WATER_WASTE_2021 = {"row": ("15428", "10932"), "item": "Cont To Res Fnds"}
 CORPORATE_PAY_2021 = {"row": ("4913", "4914", "4915"), "item": ("Full Time Reg Py Sap", "Sick Pay", "Benefits To Be Dist")}
-WATER_WASTE_2020 = {"row": ("15976", "12853"), "item": "Cont To Res Fnds"}
 CORPORATE_PAY_2020 = {"row": ("5051", "5066", "5086"), "item": ("Benefits To Be Dist", "Full Time Reg Py Sap", "Sick Pay")}
-WATER_WASTE_2019 = {"row": ("18635", "18302"), "item": "Cont To Res Fnds"}
 CORPORATE_PAY_2019 = {"row": ("15863", "15852", "15853"), "item": ("Full Time Reg Py Sap", "Benefits To Be Dist", "Sick Pay")}
 EVEN_BOTH = "If another City program paid some of it, revenues and expenses would fall equally."
+
+OUTSIDE = {"type": ("revenue", "expense")}
+DRAWS = ({"rule": "C17"}, {"rule": "C19"})
+RESERVES = {"line": ("Contributions to reserves", "Contributions from reserves")}
 
 # ---------------------------------------------------------------------------- every year
 
@@ -80,13 +81,30 @@ FIGURES = {
     "other_expenses_police": ("millions", {**OTHER_EXPENSES, "program": "Toronto Police Service"}, 1),
     "interest_share": ("percent", {"item": "(added) Debt Interest"}, {"item": ("(added) Debt Interest", "(added) Debt Principal")}),
     "principal_share": ("percent", {"item": "(added) Debt Principal"}, {"item": ("(added) Debt Interest", "(added) Debt Principal")}),
-    "levies": ("millions", {"program": "Non-Program Taxation Tax Levy", "line": "Contributions to reserves"}, 1),
+    "levies": ("millions", {"program": "Non-Program Taxation Tax Levy", "line": "To capital"}, 1),
     "divisions": ("millions", {"category": "Inter-Divisional Recoveries", "line": "Internal charges"}, -1),
     "dev_charges": ("millions", {"rule": "C17"}, -1),
     "planning_act": ("millions", {"rule": "C19"}, -1),
     "fair_rent": ("dollars", {"rule": "C34"}, -1),
     "fair_rent_m": ("millions", {"rule": "C34"}, -1),
     "boards": ("millions", {"rule": "C35"}, -1),
+    "own_capital": ("millions", {"rule": "C03"}, 1),
+    # for the Changes sheet's list of what cbrief-072 changed. 2025 and 2026 have an investment too, and 2019 to 2021 have Water and Waste
+    "surplus": ("millions", OUTSIDE, -1),
+    "surplus_with_draws": ("millions", (OUTSIDE, *DRAWS), -1),
+    "surplus_before": ("millions", (OUTSIDE, *DRAWS), -1),
+    "surplus_drop": ("millions", DRAWS, -1),
+    "net_reserves": ("millions", RESERVES, 1),
+    "net_reserves_before": ("without", (RESERVES, {"rule": "C36"}, {"rule": "C03"}), DRAWS, 1),
+}
+INVESTMENT_FIGURES = {
+    "investment": ("millions", {"rule": "C39"}, 1),
+    "surplus_before": ("millions", (OUTSIDE, *DRAWS, {"rule": "C39"}), -1),
+    "surplus_drop": ("millions", (*DRAWS, {"rule": "C39"}), -1),
+}
+WATER_WASTE_FIGURES = {
+    "water_waste": ("millions", ({"rule": "C37"}, {"rule": "C42"}), 1),
+    "net_reserves_before": ("without", (RESERVES, {"rule": "C36"}, {"rule": "C03"}, {"rule": "C37"}, {"rule": "C42"}), DRAWS, 1),
 }
 VACANCY = {"vacancy_rows": ("rows", {"item": "Vacancy Adjustments"})}
 
@@ -94,7 +112,9 @@ VACANCY = {"vacancy_rows": ("rows", {"item": "Vacancy Adjustments"})}
 PRINCIPLES = [
     "First principle: money moved inside the City is neither revenue nor an expense. Money that comes in from outside is revenue. "
     "Money that goes out to pay for something is an expense. Money that moves from one City account to another is neither, so we list it separately, as an internal transfer. "
-    "Repaying debt principal does send money out, but it lowers what the City owes, so it isn't an expense. Interest is.",
+    "Repaying debt principal does send money out, but it lowers what the City owes, so it isn't an expense. Interest is. "
+    "An investment isn't an expense either, because it adds to what the City owns. "
+    "The budget is on a cash basis, so money drawn from a reserve isn't new revenue either. The one exception is the provincial gas tax, which is our correction to the City's record.",
     "Second principle: recoveries and discounts reduce the cost or revenue they belong to. We call these offsets. "
     "The test: we offset an amount only if it recovers part of that expense, or is a cost of raising that revenue. "
     "Rebates, refunds and taxes that won't be collected also lower revenue. Other money from outside stays in revenue, even if it helps pay for a particular cost. "
@@ -103,13 +123,13 @@ PRINCIPLES = [
 
 REVENUE = [
     ("Property tax and special levies", "The property tax levy and supplementary taxes, less tax that isn't expected to be collected. "
-     "Includes {levies} from special levies for transit and housing, which goes into reserves (see Contributions to reserves)."),
-    ("Provincial support", "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw."),
+     "Includes {levies} from special levies for transit and housing projects, which goes to capital (see To capital)."),
+    ("Provincial support", "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw. Counting the gas tax here is our correction to the City's record."),
     ("Federal support", "Federal subsidies. {child_care} is for child care."),
     ("User fees and licences", "Transit fares, waste fees after rebates, licences, permits and other fees."),
     ("Sale of water", "Water and wastewater charges."),
     ("Land transfer tax", "The City's own tax on property sales."),
-    ("All other revenue", "Investment income, fines, hotel and vacant home taxes, payments in lieu of tax, development charges, Planning Act money and smaller items."),
+    ("All other revenue", "Investment income, fines, hotel and vacant home taxes, payments in lieu of tax and smaller items."),
 ]
 EXPENSE = [
     ("Direct service costs", "Salaries, benefits, materials and equipment, plus insurance, rentals, phones, training, travel and the property tax the City pays."),
@@ -119,9 +139,11 @@ EXPENSE = [
     ("Offsets", "Costs recovered from others, supplier discounts and similar items. They reduce expenses. Includes {boards} that City programs receive, probably from City agencies and boards."),
 ]
 TRANSFERS = [  # the first two must stay first, because the statement shows their subtotal
-    ("Contributions to reserves", "Money set aside. Includes {levies} from special property tax levies for transit and housing."),
-    ("Contributions from reserves", "Money drawn from reserves for this budget. Leaves out gas tax, development charges and Planning Act money, which count as revenue."),
-    ("To capital", "Operating money used for capital projects, including the Water and Waste surpluses."),
+    ("Contributions to reserves", "Money set aside, except for capital projects (see To capital)."),
+    ("Contributions from reserves", "Money drawn from reserves for this budget, including development charges and Planning Act money. The budget is on a cash basis, so it isn't new revenue. "
+     "Leaves out the provincial gas tax, which we count as revenue: our correction to the City's record."),
+    ("To capital", "Operating money used for capital projects. Includes what Toronto Water, Solid Waste and the Parking Authority set aside, {levies} from special property tax levies, and what the City calls capital from current. "
+     "The City labels some of it as contributions to reserves."),
     ("Debt principal", "Repayment of borrowing. An estimate: {principal_share} of the City's row labelled 'Debt Charges'."),
     ("Parking Authority dividend", "Paid by the Parking Authority and received by the City, so it comes to zero."),
 ]
@@ -133,10 +155,11 @@ STEPS = [
     ("Add the surpluses of Water, Waste and Parking", ["J01", "J02", "J03"],
      "The City's file leaves out where these surpluses go: capital projects and, for Parking, partly a dividend to the City."),
     ("Debt principal", ["J04"], "Repaying a loan isn't a cost. The {principal_share} share is an estimate."),
-    ("Money put into reserves", ["C02", "C03", "C04"], "The City is setting its own money aside."),
-    ("Money taken from reserves", ["C01"], "The City is using its own savings. It isn't new revenue."),
-    ("Provincial gas tax", ["J05"], "Provincial money that only passes through a reserve fund, so it counts as revenue."),
-    ("Contributions to capital already in the file", ["C05"], "Money moved to the City's own capital budget."),
+    ("Money put into reserves", ["C02", "C04"], "The City is setting its own money aside."),
+    ("Money taken from reserves", ["C01", "C17", "C19"], "The budget is on a cash basis, so money taken from a reserve isn't new revenue. Includes development charges and Planning Act money."),
+    ("Provincial gas tax", ["J05"], "The City lists it as a reserve draw. We count it as provincial revenue: our correction to the City's record."),
+    ("Contributions to capital already in the file", ["C03", "C05", "C36"],
+     "Money for the City's own capital projects. The City labels some of it as contributions to reserves, but its documents say that it is for capital."),
     ("Parking Authority dividend", ["C12"], "Paid by one part of the City to another."),
     ("Charges between City divisions", ["C06"], "One division pays another. Counting both sides would count the cost twice."),
     ("Recoveries and supplier discounts", ["C07", "C08", "C09"], "Shown as a reduction in cost, not as revenue."),
@@ -155,7 +178,7 @@ ADDED = [
 ]
 
 # Rules that move nothing between revenues, expenses and transfers, so they aren't steps on the bridge
-NOT_STEPS = {"C17", "C19", "D01", "D02"}
+NOT_STEPS = {"D01", "D02"}
 
 RULE_NAMES = {
     "E01": "Charges between City divisions, and the matching recoveries",
@@ -175,7 +198,7 @@ RULE_NAMES = {
     "R05": "Property tax levy, with the special levies, and supplementary taxes",
     "R06": "Less: tax billed but not expected to be collected",
     "R07": "Provincial subsidies",
-    "R08": "Provincial gas tax",
+    "R08": "Provincial gas tax (our correction to the City's record)",
     "R09": "Federal subsidies",
     "R10": "Sale of water",
     "R11": "Less: waste fee rebates and refunds",
@@ -183,24 +206,22 @@ RULE_NAMES = {
     "R13": "Investment income",
     "R14": "Fines and penalties",
     "R15": "Payments in lieu of tax",
-    "R16": "Development charges",
     "R17": "Less: costs of collecting taxes and earning investment income",
     "R18": "Miscellaneous revenue and other subsidies",
     "R19": "Donations",
-    "R20": "Planning Act money",
     "E17": "Exhibition Place's rent subsidy for the Royal Agricultural Winter Fair",
 }
 
 # The Rules sheet. Each change rule and added entry: what it means, and why
 CHANGE_RULES = {
     "C01": ("Money taken from reserves",
-            "The City is using its own savings, so it isn't outside revenue. Some reserve draws hold money from outside the City. They have codes of their own: C17, C19 and J05."),
+            "The budget is on a cash basis, so money taken from a reserve isn't new revenue. Reserve draws that hold money from outside the City have codes of their own: C17, C19 and J05."),
     "C02": ("Money put into reserves for running costs: insurance, vehicles and sick leave",
             "It stays inside the City, so it's a transfer, not an expense. It works much like a running cost, so it has its own code."),
-    "C03": ("Money put into reserve funds by Capital & Corporate Financing",
-            "It stays inside the City, so it's a transfer. The budget book counts it as operating money for capital projects (\"Capital from Current\")."),
+    "C03": ("Money for capital that the City labels as contributions to reserve funds, such as \"Capital from Current\"",
+            "It goes to the City's own capital projects, so it's a transfer to capital, not an expense."),
     "C04": ("All other money put into reserves",
-            "The City is setting its own money aside, so it's a transfer, not an expense. Includes the special property tax levies for transit and housing."),
+            "The City is setting its own money aside, so it's a transfer, not an expense."),
     "C05": ("Money moved to the City's capital budget",
             "It goes from one City budget to another, so it's a transfer, not an expense."),
     "C06": ("Charges between City divisions, on the side that receives the money",
@@ -226,12 +247,12 @@ CHANGE_RULES = {
     "C16": ("Fees listed among corporate expenses",
             "The budget book counts this row among corporate expenses, so it lowers them. The files don't say what it is for."),
     "C17": ("Development charges",
-            "Developers pay this money, and it only passes through a reserve fund. Counting it as revenue is our judgement: the budget book counts it as a reserve draw."),
+            "Developers paid this money into a reserve fund, in this year or earlier. The budget is on a cash basis, so taking it out isn't new revenue. The budget book counts it as a reserve draw too."),
     "C18": ("Toronto Water's payment, where the conservation authority receives it",
             "The file lists the money twice: as Toronto Water's cost, and inside the budget of the Toronto and Region Conservation Authority. Taking the authority's revenue off expenses counts it once."),
     "C19": ("Planning Act money",
             "Property owners pay it. The budget books call it contributions from property owners (2019, PDF p. 54) and from property developers (2026, PDF p. 80). "
-            "It comes from outside the City and only passes through a reserve fund. Counting it as revenue is our judgement, as with development charges."),
+            "It goes into a reserve fund first, so taking it out isn't new revenue, as with development charges."),
     "C34": ("Exhibition Place's rent subsidy for the Royal Agricultural Winter Fair, where Exhibition Place receives it",
             "The City pays itself: Exhibition Place lists {fair_rent} as revenue and the same amount as a cost, in Outsourcing. This row now lowers that cost, so the pair comes to zero. "
             "The 2020 Exhibition Place budget notes say what it is (PDF p. 17)."),
@@ -239,6 +260,8 @@ CHANGE_RULES = {
             "It repays programs for services they provide, so it lowers their costs. CreateTO and Fleet Services receive the most. "
             "No row in the City's file pays it, so the payers can't be traced. That they are City agencies and boards is probable, from the labels and the 2020 Fleet Services budget notes (PDF p. 1). "
             "Counting it as an offset is our judgement."),
+    "C36": ("Special property tax levies for transit and housing projects",
+            "The money goes to the City's own capital projects, so it's a transfer to capital, not an expense. The City labels it as a contribution to reserve funds."),
     "D01": ("Every other row that the City lists under revenues",
             "No change. The row stays in revenue, where the City put it."),
     "D02": ("Every other row that the City lists under expenses",
@@ -252,7 +275,7 @@ CHANGE_RULES = {
     "J04": ("Added: debt charges split into interest and principal",
             "An estimate, from the City's row labelled 'Debt Charges'. One added row takes it out, and two put it back as interest ({interest_share}) and principal ({principal_share}), so this entry comes to zero."),
     "J05": ("Added: provincial gas tax taken out of a reserve draw",
-            "One added row takes out a City row of reserve draws. Two put it back, as {gas_tax} of provincial revenue and a smaller reserve draw, so this entry comes to zero. That the gas tax is in this row is an inference."),
+            "One added row takes out a City row of reserve draws. Two put it back, as {gas_tax} of provincial revenue and a smaller reserve draw, so this entry comes to zero. Counting it as revenue is our correction to the City's record. That the gas tax is in this row is an inference."),
 }
 # Each grouping rule: why it's in its group. The meanings are in RULE_NAMES
 GROUP_REASONS = {
@@ -273,7 +296,7 @@ GROUP_REASONS = {
     "R05": "The City files these under Taxation, along with water charges and other taxes. This rule picks out only the property tax rows.",
     "R06": "It lowers property tax revenue (C13).",
     "R07": "Paid by the province.",
-    "R08": "Provincial money that only passes through a reserve fund (J05).",
+    "R08": "Provincial money that the City lists as a reserve draw. Counting it as revenue is our correction to the City's record (J05).",
     "R09": "Paid by the federal government.",
     "R10": "Water charges have their own line. The City files them under Taxation.",
     "R11": "They lower the fees that they relate to (C10 and C11).",
@@ -281,11 +304,9 @@ GROUP_REASONS = {
     "R13": "Interest, other investment earnings and dividends. Two inferences: that the dividends in the budget book are in these rows, and that one row is interest on late taxes.",
     "R14": "Paid by people outside the City. Penalties for late property tax are probably under investment income instead (R13). That is an inference.",
     "R15": "Paid by governments on property that is exempt from property tax.",
-    "R16": "Money from developers (C17). It has no line of its own because it leaves out the charges that pay for capital projects, so a line could mislead.",
     "R17": "They lower the revenue that they help to raise (C15). The City's file doesn't say which revenue each one belongs to.",
     "R18": "Outside money that fits no other line. Some payers aren't named in the City's file.",
     "R19": "Too small for a line of their own.",
-    "R20": "Money from property owners (C19), grouped with development charges.",
     "E17": "It lowers the cost that it pays for, which is in Outsourcing, so the two cancel there (C34).",
 }
 # Words for the Rules sheet that only some years use
@@ -295,6 +316,15 @@ CORPORATE_SUNDRY = ("Sundry revenue listed among corporate expenses",
                     "The City lists this row beside its corporate expenses, so it lowers them. The files don't explain it, so this is our judgement.")
 CAPITAL_PAYS_BACK = ("Costs charged to capital projects",
                      "The capital budget pays operating programs back for staff and other costs spent on capital projects. Those costs are already listed, so this lowers them. It isn't outside revenue.")
+CHILDCARE_CAPITAL = {"C03": ("Money for childcare buildings, in the row of Capital & Corporate Financing",
+                             "The City labels it as a contribution to a reserve fund. It goes to the City's own capital projects, so it's a transfer to capital, not an expense.")}
+# 2019 to 2021: the money that Toronto Water and Solid Waste save for capital projects, which later files leave out
+WATER_WASTE_RULES = {
+    code: (who + "'s money for capital projects",
+           "The City labels it as a contribution to reserve funds, but the budget book calls it a capital contribution. It goes to the City's own capital projects, so it's a transfer to capital, not an expense.")
+    for code, who in (("C37", "Toronto Water"), ("C42", "Solid Waste"))}
+WATER_WASTE_STEP = ("Money that Toronto Water and Solid Waste save for capital projects", ["C37", "C42"],
+                    "The City labels it as contributions to reserves. The budget book calls it a capital contribution.")
 PARKING_INFERENCE = ("Added: where the Parking Authority's surplus goes",
                      "The City's file leaves this out. Part is paid to the City as a dividend. That the rest is for the Authority's capital projects is an inference from the 2024 budget book.")
 UNEXPLAINED_RECOVERY = ("Rows labelled \"Other Recoveries\"",
@@ -311,7 +341,7 @@ FINANCIAL_EXPENSES = ("Nobody receives a grant, so it isn't with grants and tran
 PURCHASED = ("What is left in this category is mostly payments to people and organizations. Partly a judgement: one row is labelled as purchased services, so the City may be buying a service.")
 GAS_TAX_NAMED = ("Added: provincial gas tax taken out of a reserve draw",
                  "One added row takes out a City row of reserve draws. Two put it back, as {gas_tax} of provincial revenue and a smaller reserve draw, so this entry comes to zero. "
-                 "The City's list of corporate reserve draws names the gas tax.")
+                 "Counting it as revenue is our correction to the City's record. The City's list of corporate reserve draws names the gas tax.")
 
 RESERVES_FOR_COSTS = (
     "Reserves for running costs", ({"rule": "C02"}, 1),
@@ -319,8 +349,8 @@ RESERVES_FOR_COSTS = (
     "Counted as a cost, expenses would be higher and the surplus lower by this amount.")
 DEVELOPMENT_CHARGES = (
     "Development charges", ({"item": "Cont Frm Dev Chg Rf"}, -1),
-    "Counted as revenue. Developers pay it, and it only passes through a reserve fund.",
-    "Counted as money drawn from reserves, as the City does, the surplus would be lower by this amount.")
+    "Counted as money drawn from reserves, as the City does. Developers paid it into a reserve fund first, so on a cash basis it isn't new revenue.",
+    "Counted as revenue, because developers pay it, revenues and the surplus would be higher by this amount.")
 HOTEL_RENT = (
     "Hotel rent and per diems for people who need housing", (HOTELS, 1),
     "Counted as outsourcing, because the City buys a service. The per diem label doesn't say who is paid.",
@@ -341,6 +371,44 @@ WORDING_ONLY = [
     "The notes on debt charges name the City's row by its label, 'Debt Charges'.",
     "The Open items sheet keeps each heading with its rows, and lines up the column headings with their text.",
 ]
+
+
+def planning_act_item(extra=""):
+    return ("Planning Act money", ({"rule": "C19"}, -1),
+            "Counted as money drawn from reserves, like development charges. It is restricted: the City can't spend it freely." + extra,
+            "Counted as revenue, because property owners pay it, revenues and the surplus would be higher by this amount.")
+
+
+OLD_DRAWS = ("The labels name no fund, apart from development charges and Planning Act money. Includes {what}. We haven't matched {{draws_unmatched}} of the rest to any fund.")
+OUTSIDE_FIRST = "Some of this money may first have come from outside the City. Any part that we should count as revenue would raise revenues and the surplus."
+
+
+def money_drawn(labels):
+    return ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
+            "We count it as a transfer, because the budget is on a cash basis. " + labels,
+            OUTSIDE_FIRST)
+
+
+def water_waste(rows, forecast, book):
+    """The open item for rules C37 and C42, 2019 to 2021. rows, forecast, book: the City's rows, and the pages in the reserve forecast (None: not cited) and the budget book."""
+    also = f", and so does the City's reserve forecast (PDF pp. {forecast})" if forecast else ""
+    return ("Water and Waste money for capital", (({"rule": "C37"}, {"rule": "C42"}), 1),
+            f"Counted as going to capital, because the budget book calls it a capital contribution (PDF pp. {book}). The City's file labels it as contributions to reserve funds ({rows}){also}.",
+            "Counted as contributions to reserves, the money would move from one transfer line to another. The surplus wouldn't change.")
+
+
+def hydro_dividend(amount, row, why):
+    """The amount is typed, in millions, because the City's row holds other income too. why: the evidence, with its page."""
+    return ("Dividend, probably from Toronto Hydro", (amount, None),
+            "We count it as outside revenue, because we treat Toronto Hydro as an outside organization. It is part of row " + row + ". " + why,
+            "Counted as money from inside the City, revenues and the surplus would be lower by this amount.")
+
+
+def investment(row, item):
+    return ("Investment, probably in Toronto Hydro", ({"row": row, "item": item}, 1),
+            "We count it as an investment, not an expense, because it adds to what the City has in a company that it owns. The row (" + row + ") doesn't name Toronto Hydro. "
+            "The City describes a yearly investment of the same amount (2025 financial report, PDF p. 52).",
+            "If it is an ordinary grant, expenses would be higher and the surplus lower by this amount.")
 
 
 def tax_grants(row, item="TIEGs"):
@@ -400,12 +468,16 @@ def from_current(who):
             "Left as the City lists them, revenues and expenses would both be higher by this amount. The surplus wouldn't change.")
 
 
-# 2022 to 2026: the City's label for the Water and Waste money changed in 2022
-TO_CAPITAL = ("Operating money used for capital projects, including the Water and Waste surpluses. "
-              "Before 2022, the City labelled the Water and Waste money as contributions to reserves. Compare this line with Contributions to reserves in 2019 to 2021.")
+# 2025 and 2026: a payment that is probably an investment in Toronto Hydro
+INVESTMENT_LINE = ("Investments", "Debt principal", "A payment of {investment}, probably an investment in Toronto Hydro. The City's files don't name who gets it. "
+                   "It adds to what the City has in a company that it owns, so it isn't an expense.")
+INVESTMENT_STEP = ("Investment, probably in Toronto Hydro", ["C39"], "It adds to what the City has in a company that it owns, so it isn't an expense. The City's files don't name who gets it.")
+INVESTMENT_RULE = {"C39": ("A payment to local boards and agencies, probably an investment in Toronto Hydro",
+                           "The City describes a yearly investment of the same amount (2025 financial report, PDF p. 52). An investment adds to what the City owns, so it isn't an expense. "
+                           "The City's files don't name who gets it, so this is an inference.")}
 
-# The review of each year's last published revision, and what the new one changes (cbrief-034, cbrief-067). The note must stay true after its review and after it is published
-def last_review(revision, change="only rewords some notes"):
+# The review of each year's last published revision, and what the new one changes (cbrief-034, cbrief-067, cbrief-072). The note must stay true after its review and after it is published
+def last_review(revision, change="changes some figures and notes, which the Changes sheet lists"):
     return (f"An AI review of all eight years, on 2026-12-21, covered revision {revision}. This revision {change}. "
             "It is published only after a separate AI review. No separate person has checked it.")
 
@@ -430,7 +502,7 @@ CHANGE_GRANT_R18 = "The open item on Exhibition Place's \"municipal\" grant is g
 CHANGE_PLANNING = "Planning Act money is described as paid by property owners, mostly developers, as two budget books say."
 CHANGE_TERMS = "The top of the Statement sheet says that these are approved budget amounts, not actual results."
 CHANGE_REVIEW = "The top of the Statement sheet says how this revision is reviewed."
-CHANGE_TO_CAPITAL = "The note on the line To capital says how to compare it with 2019 to 2021, when the City labelled the Water and Waste money as contributions to reserves."
+CHANGE_TO_CAPITAL = "The note on the line To capital says how to compare it with 2019 to 2021, when the City labelled the Water and Waste money as contributions to reserves. The note is gone now, because our lines can be compared across all eight years."
 CHANGE_WHY = "On the Rules sheet, the heading \"Why\" lines up with its text."
 CHANGE_RULES_SHEET = "A Rules sheet explains every code in the Rows sheet."
 # The renamed line (cbrief-034)
@@ -439,7 +511,33 @@ CHANGE_LEVIES = [
     "To match, the plain name of rule R05 mentions the special levies. The columns that show the line's name are wider, and the top of the Statement sheet says which revision the last review covered.",
 ]
 # The wording of cbrief-067, for each year's next revision
-CHANGE_OWNERS = "The notes on Planning Act money (rules C19 and R20) say that property owners pay it, and no longer add \"mostly developers\". That was our wording, and no budget book says it. This changes no figure."
+CHANGE_OWNERS = "The notes on Planning Act money (rule C19) say that property owners pay it, and no longer add \"mostly developers\". That was our wording, and no budget book says it. This changes no figure."
+
+
+# What cbrief-072 changed, for each year's next revision. The pages in docs/ list the same changes
+LEVIES_TO_CAPITAL = "the special property tax levies ({levies})"
+CHILDCARE_TO_CAPITAL = " and {own_capital} for childcare buildings"
+CURRENT_TO_CAPITAL = " and the City's \"capital from current\" ({own_capital})"
+WASTE_TO_CAPITAL = ", what Toronto Water and Solid Waste save for capital projects ({water_waste})"
+
+
+def audit_fixes(to_capital, investment=False, own=()):
+    """to_capital: the money that moved to the line To capital. own: the changes that only this year has."""
+    return [
+        "The operating surplus is {surplus_drop} lower: {surplus}, not {surplus_before}. Development charges ({dev_charges}) and Planning Act money ({planning_act}) that the City takes out of reserve funds no longer count as revenue. "
+        + ("In the other direction, a {investment} payment, probably an investment in Toronto Hydro, no longer counts as an expense. " if investment else "") + "The other changes don't affect it.",
+        "Money from reserves is now a transfer, with one exception. The budget works on a cash basis, so money taken out of a reserve isn't new revenue. "
+        "If development charges and Planning Act money still counted, the surplus would be {surplus_with_draws}.",
+        "The exception is the provincial gas tax, {gas_tax}, which stays in revenue. The notes now say that this is our correction to the City's record.",
+        *(["The {investment} payment is now on a line of its own, Investments, among the transfers. It was in Grants and transfers. Expenses are lower by the same amount."] if investment else []),
+        *own,
+        f"Money for capital projects is now on the line To capital, whatever the City's label says. This moves {to_capital}. "
+        "The City labels them as contributions to reserve funds, and we showed them that way too. Its documents say that the money is for capital projects.",
+        "So Net reserves is now {net_reserves}. It was {net_reserves_before}. Part of the change is the development charges and Planning Act money. This doesn't mean that the City's reserves shrink by that amount: see the note on that line.",
+        "The reserve and capital lines can now be compared across all eight years.",
+        "The top of the Statement sheet gives the licence for our own work.",
+        CHANGE_OWNERS,
+    ]
 
 
 YEARS = {
@@ -448,26 +546,29 @@ YEARS = {
         "reviewed": "Separate AI reviews checked the figures and our changes against the City's file. " + last_review(4),
         "renamed": {4: SPECIAL_LEVIES_NAMES},
         "figures": {
-            **VACANCY, **CURRENT_FIGURES,
+            **VACANCY, **CURRENT_FIGURES, **INVESTMENT_FIGURES,
             "createto": ("millions", {"row": "1981", "item": "Cont - Local Boards"}, -1),
             "to_police": ("millions", {"row": "14046", "item": "Cont To Current"}, 1),
             "lower_surplus": ("debt_at", 44, 0),
+            "lower_surplus_45": ("debt_at", 45, 1),
+            "share_45": ("typed", "45%", "our 42% and the 3 points by which the same method was low for 2025: 2024 financial report, PDF p. 60, and 2025 financial report, PDF p. 12"),
+            "estimate_2025": ("typed", "40%", "the payment schedule in the 2024 financial report, PDF p. 60"),
+            "report_2025": ("typed", "43%", "from the principal in the 2025 financial report, PDF p. 12"),
             "share_44": ("typed", "44%", "read by eye from the chart in the budget book, PDF p. 88"),
             "tchc_budget": ("typed", "$672.1M", "budget book, PDF p. 151"),
         },
-        "named_rows": {"1981": "Cont - Local Boards", "6070": "Cont From Res Fund", "6071": "Cont From Reserves", "6072": "Fees, Svc Charges", "14046": "Cont To Current"},
+        "named_rows": {"6069": "Trns-Local Bds & Agc", "6079": "Investment Income", "1981": "Cont - Local Boards", "6070": "Cont From Res Fund", "6071": "Cont From Reserves", "6072": "Fees, Svc Charges", "14046": "Cont To Current"},
         "revenue": {},
         "expense": {},
         "internal_charges": CURRENT_LINE,
-        "transfers": {"To capital": TO_CAPITAL},
-        "steps": [CURRENT_STEP,
+        "extra_transfers": [INVESTMENT_LINE],
+        "steps": [CURRENT_STEP, INVESTMENT_STEP,
                   ("Corporate costs and fees listed on the opposite side", ["C14", "C15", "C16"],
                    "For example, the costs of collecting a tax now reduce that tax revenue.")],
         "not_steps": set(),
-        "steps_footnote": "Development charges ({dev_charges}) and Planning Act money ({planning_act}) aren't steps. "
-                          "The City lists them under revenues as reserve draws, and we keep them in revenue.",
+        "steps_footnote": "",
         "rule_names": CURRENT_NAME,
-        "change_rules": current_rules("Cont From Current", "Cont To Current"),
+        "change_rules": {**current_rules("Cont From Current", "Cont To Current"), **INVESTMENT_RULE},
         "group_reasons": {
             **CURRENT_REASONS,
             "R13": "Interest, other investment earnings and dividends. That one row is interest on late taxes is an inference.",
@@ -477,10 +578,10 @@ YEARS = {
             ("Estimates", None, None, None),
             ("Interest share of debt charges", ({"line": "Debt interest"}, 1),
              "The City's file has one line for debt charges. We count {interest_share} as interest, based on the payment schedule in the City's 2025 financial report (PDF p. 58).",
-             "A chart in the budget book suggests about {share_44} (PDF p. 88). The operating surplus would be about {lower_surplus} lower."),
+             "A chart in the budget book suggests about {share_44} (PDF p. 88). The operating surplus would be about {lower_surplus} lower. For 2025, the payment schedule gave {estimate_2025}, and the City's report after the year gave {report_2025}. If 2026 is out by as much, interest is {share_45}, and the surplus is {lower_surplus_45} lower."),
             ("Where the provincial gas tax is", ({"group_rule": "R08"}, -1),
-             "No 2026 row names it. We took it from row 6070, a reserve draw. The amount is in the budget book (PDF p. 267).",
-             "It could be in row 6071 instead. The totals would be the same."),
+             "We count it as provincial support, which is our correction to the City's record. No 2026 row names it. We took it from row 6070, a reserve draw. The amount is in the budget book (PDF p. 267).",
+             "It could be in row 6071 instead. The totals would be the same. Counted as a transfer, revenues and the surplus would be lower by this amount."),
             ("Who pays, or what it's for", None, None, None),
             LABELLED_OTHER,
             ("Revenue with no named payer", ({"item": ("Sundry Revenue", "Contrib - Other", "Cont-Others"), "type": "revenue"}, -1),
@@ -494,16 +595,13 @@ YEARS = {
             ("FIFA World Cup sundry revenue", ({"row": "686", "item": "Sundry Revenue"}, -1),
              "We count it as outside revenue. The label is only \"Sundry Revenue\".", "As above."),
             corporate_fees("6072", FEES_NOT_TAGS.format(page="budget book, PDF p. 267")),
-            ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
-             "We count it as the City's own savings. The labels say only \"Reserves\" or \"Res Fund\".",
-             "Any outside money in it would raise revenues and the surplus."),
+            hydro_dividend(40.0, "6079", "The figures for 2025 point to Toronto Hydro: the City budgeted the same amount of dividend income (2025 budget book, PDF p. 107) as Hydro paid it (2025 financial report, PDF p. 81)."),
+            money_drawn("Most of the labels say only \"Reserves\" or \"Res Fund\"."),
             ("Exhibition Place recoveries", ({"row": "3665", "item": "Other Recoveries"}, -1),
              "The City labels it a recovery, so it reduces expenses.",
              "If it is ordinary income, revenues and expenses would both rise by this amount."),
             boards("1981", " Some of CreateTO's part is recovered from the City's own capital projects.", " The part paid from capital, counted as a transfer, would lower the surplus."),
-            ("Transfer to local boards and agencies", ({"row": "6069", "item": "Trns-Local Bds & Agc"}, 1),
-             "Almost certainly the City's yearly investment in Toronto Hydro, an outside organization, so it stays an expense. The row doesn't name Hydro.",
-             "If it is an investment and not a cost, expenses would be lower and the surplus higher by this amount."),
+            investment("6069", "Trns-Local Bds & Agc"),
             ("Savings from unfilled jobs", ({"item": "Vacancy Adjustments"}, -1),
              "The City subtracts these from salaries, in {vacancy_rows} labelled \"Vacancy Adjustments\". We left them that way. That they are expected savings is our reading of the label.",
              "They are part of the budget either way. If the savings don't happen, actual costs would be higher."),
@@ -520,8 +618,7 @@ YEARS = {
             from_current("Legal Services receives all of it. On the paying side, the only row is the Toronto Police Service Board's, {to_police} (row 14046). The file doesn't show who pays the rest."),
             RESERVES_FOR_COSTS,
             DEVELOPMENT_CHARGES,
-            ("Planning Act money", ({"item": "Cont Frm Plan Act Rf"}, -1),
-             "Counted as revenue, like development charges. It is restricted: the City can't spend it freely.", "As above."),
+            planning_act_item(),
             HOTEL_RENT,
             tax_grants("6047"),
             # Typed in revision 1, so it is kept, and checked against the rows
@@ -542,7 +639,8 @@ YEARS = {
             3: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE,
                 "A new note on the fees in the corporate accounts says why they can't be explained as parking tag revenue.", CHANGE_TO_CAPITAL] + WORDING_ONLY,
             4: CHANGE_LEVIES,
-            5: [CHANGE_OWNERS],
+            5: audit_fixes(LEVIES_TO_CAPITAL + CURRENT_TO_CAPITAL, investment=True) + [
+                "On Open items, new notes cover the dividend that is probably from Toronto Hydro, and how our estimate of debt interest came out the year before."],
         },
     },
     # ------------------------------------------------------------------------------ 2025
@@ -550,13 +648,15 @@ YEARS = {
         "reviewed": "Separate AI reviews checked the figures and our changes against the City's file. " + last_review(3),
         "renamed": {3: SPECIAL_LEVIES_NAMES},
         "figures": {
-            **VACANCY, **CURRENT_FIGURES,
+            **VACANCY, **CURRENT_FIGURES, **INVESTMENT_FIGURES,
             "createto": ("millions", {"row": "2089", "item": "Cont - Local Boards"}, -1),
             "to_police": ("millions", {"row": "15956", "item": "Cont To Current"}, 1),
             "capital_costs": ("millions", {"rule": "C20"}, -1),
             "other_recoveries": ("millions", {"row": "7082", "item": "Other Recoveries"}, 1),
             "row_118": ("millions", {"row": "118", "item": "Cont From Res Fund"}, -1),
             "reserve_paid": ("millions", {"row": "20142", "item": "Cont To Res Fnds"}, 1),
+            "unexplained_draw": ("millions", {"row": "7068", "line": "Contributions from reserves"}, -1),
+            "housing_pair": ("millions", {"row": "5598", "item": "Cont Frm Plan Act Rf"}, 1),
             "higher_surplus": ("debt_at", 40, 1),
             "share_40": ("typed", "40%", "2024 financial report, PDF p. 60"),
             "principal_report": ("typed", "$552M", "2025 financial report, PDF p. 12"),
@@ -564,39 +664,38 @@ YEARS = {
             "planning_act_book": ("typed", "$0.2M", "budget book, PDF p. 60"),
             "tchc_budget": ("typed", "$656.3M", "budget book, PDF p. 172"),
         },
-        "named_rows": {"118": "Cont From Res Fund", "2089": "Cont - Local Boards", "7068": "Cont From Res Fund", "7072": "Fees, Svc Charges", "15956": "Cont To Current", "20142": "Cont To Res Fnds"},
+        "named_rows": {"118": "Cont From Res Fund", "2089": "Cont - Local Boards", "5557": "Grants", "5598": "Cont Frm Plan Act Rf", "7067": "Trns-Local Bds & Agc", "7068": "Cont From Res Fund", "7080": "Investment Income", "7072": "Fees, Svc Charges", "15956": "Cont To Current", "20142": "Cont To Res Fnds"},
         "revenue": {},
         "expense": {
             "Direct service costs": "Salaries, benefits, materials and equipment, plus insurance, rentals, phones, training, travel and the property tax the City pays. "
                                     "Less {capital_costs} of staff and other costs charged to capital projects.",
         },
         "internal_charges": CURRENT_LINE.replace("charges and recoveries cancel.", "charges and recoveries cancel, apart from rounding in the City's file."),
-        "transfers": {"To capital": TO_CAPITAL},
-        "steps": [CURRENT_STEP,
+        "extra_transfers": [INVESTMENT_LINE],
+        "steps": [CURRENT_STEP, INVESTMENT_STEP,
                   ("Costs charged to capital projects", ["C20"],
                    "The capital budget pays back staff and other costs spent on capital projects. Shown as a reduction in cost, not as revenue."),
                   ("Corporate costs and revenues listed on the opposite side", ["C14", "C15", "C16", "C22"],
                    "For example, the costs of collecting a tax now reduce that tax revenue.")],
-        "not_steps": {"C21"},
-        "steps_footnote": "Development charges ({dev_charges}), Planning Act money ({planning_act}) and {other_recoveries} of \"Other Recoveries\" (rule C21) aren't steps. "
-                          "The City lists them under revenues, and we keep them there.",
+        "not_steps": {"C40"},
+        "steps_footnote": "{other_recoveries} of \"Other Recoveries\" (rule C40) isn't a step. The City lists it under revenues, and we keep it there.",
         "rule_names": {
             **CURRENT_NAME,
             "E02": "Recoveries, supplier discounts, and fees and sundry revenue listed among corporate expenses",
             "E11": "Less: staff and other costs charged to capital projects",
-            "R21": "Less: \"Other Recoveries\" in the corporate accounts, not explained in the file",
+            "R24": "Less: \"Other Recoveries\" in the corporate accounts, not explained in the file",
         },
         "change_rules": {
-            **current_rules("Cont From Current", "Cont To Current"),
+            **current_rules("Cont From Current", "Cont To Current"), **INVESTMENT_RULE,
             "C16": BUDGET_BOOK_FEES, "C20": CAPITAL_PAYS_BACK, "C22": CORPORATE_SUNDRY,
-            "C21": ("A corporate row labelled \"Other Recoveries\" that lowers revenue",
+            "C40": ("A corporate row labelled \"Other Recoveries\" that lowers revenue",
                     "The City lists it under revenues, with the sign of an expense. The files don't say what it is for. We left it where the City put it, which is our judgement."),
         },
         "group_reasons": {
             **CURRENT_REASONS,
             "E01": CURRENT_REASONS["E01"].replace("the two sides cancel.", "the two sides cancel, apart from rounding in the City's file."),
             "E02": UNCERTAIN_OFFSETS, "E08": PURCHASED, "E11": REPAYS_STAFF,
-            "R21": "The files don't say what this row is for (C21). It has its own rule so that the question stays visible.",
+            "R24": "The files don't say what this row is for (C40). It has its own rule so that the question stays visible.",
         },
         "open_items": [
             ("Estimates", None, None, None),
@@ -604,8 +703,8 @@ YEARS = {
              "The City's file has one line for debt charges. We count {interest_share} as interest, because the City's 2025 financial report takes {principal_report} of principal out of the approved budget (PDF p. 12).",
              "The payment schedule in the 2024 financial report suggests {share_40} (PDF p. 60). The operating surplus would be {higher_surplus} higher."),
             ("Where the provincial gas tax is", ({"group_rule": "R08"}, -1),
-             "No 2025 row names it. We took it from row 7068, a reserve draw. The amount is in the budget book (PDF p. 107).",
-             "If it is in another reserve draw, the totals would be the same."),
+             "We count it as provincial support, which is our correction to the City's record. No 2025 row names it. We took it from row 7068, a reserve draw. The amount is in the budget book (PDF p. 107).",
+             "If it is in another reserve draw, the totals would be the same. Counted as a transfer, revenues and the surplus would be lower by this amount."),
             ("Who pays, or what it's for", None, None, None),
             LABELLED_OTHER,
             ("Revenue with no named payer", ({"item": ("Sundry Revenue", "Contrib - Other", "Cont-Others", "Others"), "type": "revenue"}, -1),
@@ -615,9 +714,9 @@ YEARS = {
              "We count it as outside revenue. The same activity puts {reserve_paid} into a reserve (row 20142), so it may be outside money on its way there, perhaps street furniture income. No 2025 document says so.",
              "If it came from a City reserve, the surplus would be lower by this amount. If another City program paid it, revenues and expenses would fall equally."),
             corporate_fees("7072", FEES_NOT_TAGS.format(page="budget book, PDF p. 107")),
-            ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
-             "We count it as the City's own savings. The labels say only \"Reserves\" or \"Res Fund\". In one draw of {row_118} (row 118), {repair_fund} seems to come from the State of Good Repair fund, which holds mostly City money (budget book, PDF p. 60).",
-             "Any outside money in it would raise revenues and the surplus."),
+            hydro_dividend(60.0, "7080", "The budget book lists dividend income of this amount (PDF p. 107), and Hydro paid the City the same amount for 2025 (2025 financial report, PDF p. 81)."),
+            money_drawn("Most of the labels say only \"Reserves\" or \"Res Fund\". No document that we found says which funds {unexplained_draw} of the largest draw comes from (row 7068). "
+                        "In one draw of {row_118} (row 118), {repair_fund} seems to come from the State of Good Repair fund, which holds mostly City money (budget book, PDF p. 60)."),
             ("\"Other Recoveries\" in the corporate accounts", ({"row": "7082", "item": "Other Recoveries"}, 1),
              "One row that lowers revenue, where the City lists it. The file doesn't explain it. The budget book's total agrees only if it is subtracted (PDF p. 107).",
              "If it is really a cost, revenues and expenses would both rise by this amount. The surplus wouldn't change."),
@@ -628,9 +727,7 @@ YEARS = {
              "The City labels it a recovery, so it reduces expenses.",
              "If it is ordinary income, revenues and expenses would both rise by this amount."),
             boards("2089"),
-            ("Transfer to local boards and agencies", ({"row": "7067", "item": "Trns-Local Bds & Agc"}, 1),
-             "Probably the City's yearly investment in Toronto Hydro, an outside organization, so it stays an expense. The row doesn't name Hydro.",
-             "If it is an investment and not a cost, expenses would be lower and the surplus higher by this amount."),
+            investment("7067", "Trns-Local Bds & Agc"),
             ("Savings from unfilled jobs", ({"item": "Vacancy Adjustments"}, -1),
              "The City subtracts these from salaries, in {vacancy_rows} labelled \"Vacancy Adjustments\". Most are negative, some are zero and a few are positive. We left them that way. That they are expected savings is our reading of the label.",
              "They are part of the budget either way. If the savings don't happen, actual costs would be higher."),
@@ -644,8 +741,7 @@ YEARS = {
             from_current("Legal Services receives all of it. On the paying side, the only row with an amount is the Toronto Police Service Board's, {to_police} (row 15956). The file doesn't show who pays the rest."),
             RESERVES_FOR_COSTS,
             DEVELOPMENT_CHARGES,
-            ("Planning Act money", ({"item": "Cont Frm Plan Act Rf"}, -1),
-             "Counted as revenue, like development charges. It is restricted: the City can't spend it freely. The budget book shows only {planning_act_book} leaving these funds (PDF p. 60), and we can't explain the difference.", "As above."),
+            planning_act_item(" The budget book shows only {planning_act_book} leaving these funds (PDF p. 60), and we can't explain the difference."),
             HOTEL_RENT,
             tax_grants("7037"),
             ("Property tax the City may pay itself", (PROPERTY_TAX_PAID, 1),
@@ -655,12 +751,16 @@ YEARS = {
              "The City's file covers only the City's support, not the housing corporation's full {tchc_budget} budget (budget book, PDF p. 172). No row names it.",
              "Including the whole corporation would raise both revenues and expenses."),
         ],
-        "typed_note": "The figure in blue was typed in from the budget book. The others are calculated from the Rows sheet.",
+        "typed_note": "The figures in blue were typed in from the budget book. The others are calculated from the Rows sheet.",
         "changes": {1: ["The first version for this year."],
                     2: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE,
                         "A new note on the fees in the corporate accounts says why they can't be explained as parking tag revenue.", CHANGE_TO_CAPITAL] + WORDING_ONLY,
                     3: CHANGE_LEVIES,
-                    4: [CHANGE_OWNERS]},
+                    4: audit_fixes(LEVIES_TO_CAPITAL + CURRENT_TO_CAPITAL, investment=True, own=[
+                        "Two Housing Secretariat rows of {housing_pair} used to cancel each other in the surplus (rows 5557 and 5598). One is a negative grant and the other is Planning Act money, "
+                        "so they are now on different sides of the surplus. It is {housing_pair} higher than it would be without them."]) + [
+                        "Rule C40 is the new number of the rule for \"Other Recoveries\", which was C21, and R24 is its grouping rule, which was R21. The same numbers meant something else in 2024.",
+                        "On Open items, new notes cover the dividend that is probably from Toronto Hydro, and the part of the largest draw on reserves that no document explains."]},
     },
     # ------------------------------------------------------------------------------ 2024
     "2024": {
@@ -687,16 +787,17 @@ YEARS = {
             "principal_report": ("typed", "$522M", "2024 financial report, PDF p. 12"),
             "refugees_book": ("typed", "$250M", "budget book, PDF p. 103"),
             "refugees_rest": ("less", {"row": "5218", "item": "Other Recoveries"}, -1, "refugees_book"),
+            "hydro_paid": ("typed", "$84M", "2024 financial report, PDF p. 83"),
             "studies": ("typed", "$0.8M", "Appendix 3 to the staff budget report, on corporate reserve draws, PDF p. 1"),
             "tchc_budget": ("typed", "$750M", "budget book, PDF p. 129"),
             "housing_secretariat": ("millions", {"program": "Housing Secretariat", "city_side": "Revenues"}, -1),
         },
         "named_rows": {"5209": "Cont From Res Fund", "5189": "Cont From Res Fund", "18149": "Cont To Res Fnds", "2099": "Cont Frm Plan Act Rf",
-                       "1890": "Cont - Local Boards", "1911": "Cont From Current", "5213": "Fines", "5227": "Fees, Svc Charges", "14243": "Cont To Current"},
+                       "1890": "Cont - Local Boards", "1911": "Cont From Current", "5213": "Fines", "5215": "Investment Income", "5227": "Fees, Svc Charges", "14243": "Cont To Current"},
         "revenue": {
             "Federal support": "Federal subsidies, of which {child_care} is for child care, plus {refugees} that we think is federal money for sheltering refugee claimants. "
                                "The City's file doesn't say who pays it.",
-            "All other revenue": "Investment income, fines, hotel and vacant home taxes, payments in lieu of tax, development charges, Planning Act money, "
+            "All other revenue": "Investment income, fines, hotel and vacant home taxes, payments in lieu of tax, "
                                  "{dividend} that we think is a dividend from CreateTO, and smaller items.",
         },
         "expense": {
@@ -706,15 +807,13 @@ YEARS = {
                            "and {other_expenses} that the City labels only \"Other Expenses\".",
         },
         "internal_charges": CURRENT_LINE,
-        "transfers": {"To capital": TO_CAPITAL},
         "steps": [CURRENT_STEP,
                   ("Costs charged to capital projects", ["C20"],
                    "The capital budget pays back staff and other costs spent on capital projects. Shown as a reduction in cost, not as revenue."),
                   ("Corporate costs and revenues listed on the opposite side", ["C14", "C15", "C16", "C22"],
                    "For example, the costs of collecting a tax now reduce that tax revenue.")],
         "not_steps": {"C21"},
-        "steps_footnote": "Development charges ({dev_charges}), Planning Act money ({planning_act}) and {refugees} of \"Other Recoveries\" (rule C21) aren't steps. "
-                          "The City lists them under revenues, and we keep them there.",
+        "steps_footnote": "{refugees} of \"Other Recoveries\" (rule C21) isn't a step. The City lists it under revenues, and we keep it there.",
         "rule_names": {
             **CURRENT_NAME,
             "E02": "Recoveries, supplier discounts, and fees and sundry revenue listed among corporate expenses",
@@ -740,8 +839,8 @@ YEARS = {
              "The City's file has one line for debt charges. We count {interest_share} as interest, because the City's 2024 financial report takes {principal_report} of principal out of the approved budget (PDF p. 12).",
              "For each percentage point less interest, the operating surplus would be about {one_point} higher."),
             ("Where the provincial gas tax is", ({"group_rule": "R08"}, -1),
-             "No 2024 row names it. We took it from row 5209, a reserve draw. The amount is in the budget book (PDF p. 109). The other {gas_tax_rest} in that row stays a reserve draw.",
-             "If it is in another reserve draw, the totals would be the same."),
+             "We count it as provincial support, which is our correction to the City's record. No 2024 row names it. We took it from row 5209, a reserve draw. The amount is in the budget book (PDF p. 109). The other {gas_tax_rest} in that row stays a reserve draw.",
+             "If it is in another reserve draw, the totals would be the same. Counted as a transfer, revenues and the surplus would be lower by this amount."),
             ("Who pays, or what it's for", None, None, None),
             ("Federal money for refugee claimants", ({"row": "5218", "item": "Other Recoveries"}, -1),
              "The label is only \"Other Recoveries\", and no document that we found names the row. That it is federal support is our inference: the City expected {refugees_book} of federal money for sheltering refugee claimants (budget book, PDF p. 103). The other {refugees_rest} may come from somewhere else.",
@@ -758,9 +857,8 @@ YEARS = {
             ("CreateTO dividend", ({"row": "5216", "item": "Contrib - Other"}, -1),
              "We count it as outside revenue, because no row in the City's file pays it. The label is only \"Contrib - Other\". We think it is the one-time dividend in Council's budget decision, which is the same amount (agenda item 2024.MPB15.1, PDF p. 24 of our copy).",
              "The dividend seems to come from Build Toronto, which the City owns. Counted as money moved inside the City, revenues and the surplus would both be lower by this amount."),
-            ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
-             "We count it as the City's own savings. The labels say only \"Reserves\" or \"Res Fund\". In one draw (row 5189), {studies} is probably development charges (staff's list of corporate reserve draws, PDF p. 1).",
-             "Any outside money in it would raise revenues and the surplus."),
+            hydro_dividend(80.0, "5215", "The budget book lists dividend income of this amount (PDF p. 109), and Hydro paid the City {hydro_paid} in 2024 (2024 financial report, PDF p. 83)."),
+            money_drawn("Most of the labels say only \"Reserves\" or \"Res Fund\". In one draw (row 5189), {studies} is probably development charges (staff's list of corporate reserve draws, PDF p. 1)."),
             ("Recoveries and revenue listed among corporate expenses", ({"row": ("5191", "5192", "5194"), "item": ("Other Recoveries", "Sundry Revenue", "Fees, Svc Charges")}, -1),
              "Three rows that we use to lower expenses, because the City lists them inside its corporate expenses. The largest, {corporate_recovery}, is labelled \"Other Recoveries\". The file doesn't say what they are for, or what they recover.",
              "If they are ordinary revenue, revenues and expenses would both rise by this amount. The surplus wouldn't change."),
@@ -794,21 +892,19 @@ YEARS = {
                          "The file doesn't show who pays the rest."),
             RESERVES_FOR_COSTS,
             DEVELOPMENT_CHARGES,
-            ("Planning Act money", ({"item": "Cont Frm Plan Act Rf"}, -1),
-             "Counted as revenue, like development charges. It is restricted: the City can't spend it freely. One row, {planning_row} (row 2099), may have the wrong label: the City's reserve forecast shows that program drawing on the Land Acquisition fund instead (PDF p. 26).",
-             "Counted as money drawn from reserves, the surplus would be lower by this amount."),
+            planning_act_item(" One row, {planning_row} (row 2099), may have the wrong label: the City's reserve forecast shows that program drawing on the Land Acquisition fund instead (PDF p. 26)."),
             tax_grants("5163"),
             ("Property tax the City may pay itself", (PROPERTY_TAX_PAID, 1),
              "City programs budget this for property tax and payments in lieu of it. We left it in.",
              "The part that comes back to the City would come out of both revenues and expenses."),
         ],
-        "typed_note": "All the figures in the second column are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
+        "typed_note": "The figure in blue was typed in from the budget book. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
                     2: [CHANGE_FAIR_RENT, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.", CHANGE_TO_CAPITAL,
                         WORDING_ONLY[5], WORDING_ONLY[6]],
                     3: CHANGE_LEVIES,
-                    4: [CHANGE_OWNERS]},
+                    4: audit_fixes(LEVIES_TO_CAPITAL + CURRENT_TO_CAPITAL) + ["On Open items, a new note covers the dividend that is probably from Toronto Hydro."]},
     },
     # ------------------------------------------------------------------------------ 2023
     "2023": {
@@ -837,6 +933,7 @@ YEARS = {
             "one_point": ("debt_at", 40, 1),
             "principal_report": ("typed", "$495M", "2023 financial report, PDF p. 73"),
             "city_interest": ("typed", "$333M", "2023 financial report, PDF p. 83"),
+            "hydro_paid": ("typed", "$98M", "2023 financial report, PDF p. 80"),
             "studies": ("typed", "$0.3M", "Appendix 3 to the staff budget report, on corporate reserve draws, PDF p. 1"),
             "casino": ("typed", "$34.9M", "budget book, PDF p. 103"),
             "tchc_yearly": ("typed", "$272.8M", "budget book, PDF p. 100"),
@@ -844,7 +941,7 @@ YEARS = {
             "tchc_second": ("typed", "$10.754M", "agenda item 2023.MPB4.1, PDF p. 7 of our copy"),
         },
         "named_rows": {"2111": "Contributions-Local Boards", "2990": "Contribution From Planning Act Rf", "3597": "Miscellaneous", "5754": "Contributions From Reserve Funds",
-                       "5780": "Contributions From Reserve Funds", "5781": "Fees, Service Charges", "5782": "Fines", "5794": "Provincial Grants & Subsidies",
+                       "5780": "Contributions From Reserve Funds", "5781": "Fees, Service Charges", "5782": "Fines", "5787": "Investment Income", "5794": "Provincial Grants & Subsidies",
                        "15967": "Contribution To Current", "19646": "Contrib.To Reserve Funds"},
         "extra_revenue": [
             ("Expected COVID-19 support", "Provincial support",
@@ -856,7 +953,7 @@ YEARS = {
              "What the surplus would be without the {covid} of expected COVID-19 support."),
         ],
         "revenue": {
-            "Provincial support": "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw. Leaves out the expected COVID-19 support, on the next line.",
+            "Provincial support": "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw. Counting the gas tax here is our correction to the City's record. Leaves out the expected COVID-19 support, on the next line.",
             "Federal support": "Federal subsidies. {child_care} is for Children's Services.",
         },
         "expense": {
@@ -866,15 +963,13 @@ YEARS = {
                            "and {other_expenses} that the City labels only \"Other Expenses\".",
         },
         "internal_charges": CURRENT_LINE,
-        "transfers": {"To capital": TO_CAPITAL},
         "steps": [CURRENT_STEP,
                   ("Costs charged to capital projects", ["C20"],
                    "The capital budget pays back staff and other costs spent on capital projects. Shown as a reduction in cost, not as revenue."),
                   ("Corporate costs and revenues listed on the opposite side", ["C14", "C15", "C16", "C22"],
                    "For example, the costs of collecting a tax now reduce that tax revenue.")],
         "not_steps": {"C23"},
-        "steps_footnote": "Development charges ({dev_charges}), Planning Act money ({planning_act}) and the expected COVID-19 support ({covid}, rule C23) aren't steps. "
-                          "The City lists them under revenues, and we keep them there. "
+        "steps_footnote": "The expected COVID-19 support ({covid}, rule C23) isn't a step. The City lists it under revenues, and we keep it there. "
                           "The total in the City's budget book is lower than the City's revenues here. It leaves out special property tax levies ({levies}) and the Toronto Atmospheric Fund ({atmospheric}), "
                           "which explain the whole difference (budget book, PDF pp. 99, 106, 134 and 136).",
         "rule_names": {
@@ -886,7 +981,7 @@ YEARS = {
             "R22": "Expected federal and provincial COVID-19 support, which wasn't certain (the City labels this row \"Provincial Grants & Subsidies\")",
         },
         "change_rules": {
-            **current_rules("Contribution From Current", "Contribution To Current"),
+            **CHILDCARE_CAPITAL, **current_rules("Contribution From Current", "Contribution To Current"),
             "C07": UNEXPLAINED_RECOVERY, "C08": PROVINCE_RECOVERIES, "C16": BUDGET_BOOK_FEES, "C20": CAPITAL_PAYS_BACK, "C22": CORPORATE_SUNDRY, "C23": COVID_EXPECTED,
             "J03": PARKING_INFERENCE, "J05": GAS_TAX_NAMED,
         },
@@ -906,7 +1001,7 @@ YEARS = {
              "The City's file has one line for debt charges. We count {interest_share} as interest, because the City's 2023 financial report takes {principal_report} of principal out of the approved budget (PDF p. 73). The City's own interest on long-term debt in 2023 was {city_interest} (PDF p. 83), which is close.",
              "For each percentage point less interest, the operating surplus would be about {one_point} higher."),
             ("Where the provincial gas tax is", ({"group_rule": "R08"}, -1),
-             "No 2023 row names it. We took it from row 5780, a reserve draw. The City's list of corporate reserve draws names the gas tax and accounts for the whole row (Appendix 3 to the staff budget report, PDF p. 1). The other {gas_tax_rest} in that row stays a reserve draw.",
+             "We count it as provincial support, which is our correction to the City's record. No 2023 row names it. We took it from row 5780, a reserve draw. The City's list of corporate reserve draws names the gas tax and accounts for the whole row (Appendix 3 to the staff budget report, PDF p. 1). The other {gas_tax_rest} in that row stays a reserve draw.",
              "Counted as money drawn from reserves, revenues and the surplus would both be lower by this amount."),
             ("Parking Authority's surplus after its dividend", ({"rule": "J03", "line": "To capital"}, 1),
              "We count it as going to capital projects. The notes in the 2023 budget book don't say where it goes. The City's 2024 budget book says so for that year (PDF p. 105).",
@@ -939,12 +1034,11 @@ YEARS = {
             ("Recoveries and revenue listed among corporate expenses", ({"row": ("5756", "5759", "5760"), "item": ("Fees, Service Charges", "Other Recoveries", "Sundry Revenue")}, -1),
              "Three rows that we use to lower expenses, because the City lists them inside its corporate expenses. The largest, {corporate_recovery}, is labelled \"Other Recoveries\". The file doesn't say what they are for, or what they recover.",
              "If they are ordinary revenue, revenues and expenses would both rise by this amount. The surplus wouldn't change."),
+            hydro_dividend(95.4, "5787", "The budget book lists dividend income of this amount (PDF p. 103), and Hydro paid the City {hydro_paid} in 2023 (2023 financial report, PDF p. 80)."),
             ("The largest draw on reserves", ({"row": "5754", "item": "Contributions From Reserve Funds"}, -1),
-             "We count it as the City's own savings (row 5754). The City's list of corporate reserve draws shows that it is mostly for insurance, employee benefits and sick leave. {studies} of it is development charges (Appendix 3 to the staff budget report, PDF p. 1).",
+             "We count it as a transfer, like the other draws (row 5754). The City's list of corporate reserve draws shows that it is mostly for insurance, employee benefits and sick leave. {studies} of it is development charges (Appendix 3 to the staff budget report, PDF p. 1).",
              "Counting the development charges as revenue would raise revenues and the surplus by {studies}."),
-            ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
-             "We count it as the City's own savings. The labels say only \"Reserves\" or \"Reserve Funds\". Includes the item above. Some of the rest probably comes from restricted funds, but no row names one.",
-             "Any outside money in it would raise revenues and the surplus."),
+            money_drawn("The labels say only \"Reserves\" or \"Reserve Funds\", apart from development charges and Planning Act money. Includes the item above. Some of the rest probably comes from restricted funds, but no row names one."),
             boards("2111"),
             ("Transfer to local boards and agencies", ({"row": "5751", "item": "Transfer-Local Boards & Agenci"}, 1),
              "We think it is two one-time payments to Toronto Community Housing in Council's budget decision, {tchc_first} and {tchc_second}, which add up to the same amount (agenda item 2023.MPB4.1, PDF p. 7 of our copy). "
@@ -968,22 +1062,20 @@ YEARS = {
             from_current("Legal Services receives all of it. On the paying side, the only row with an amount is the Toronto Police Service Board's, {to_police} (row 15967). The file doesn't show who pays the rest."),
             RESERVES_FOR_COSTS,
             (DEVELOPMENT_CHARGES[0], ({"rule": "C17"}, -1), *DEVELOPMENT_CHARGES[2:]),
-            ("Planning Act money", ({"rule": "C19"}, -1),
-             "Counted as revenue, like development charges. It is restricted: the City can't spend it freely. One row, {planning_row} (row 2990), may have the wrong label: the City's reserve forecast shows that program drawing on the Land Acquisition fund instead (PDF p. 22).",
-             "Counted as money drawn from reserves, the surplus would be lower by this amount."),
+            planning_act_item(" One row, {planning_row} (row 2990), may have the wrong label: the City's reserve forecast shows that program drawing on the Land Acquisition fund instead (PDF p. 22)."),
             tax_grants("5749", "Tax Increment Equivalent Grant"),
             ("Property tax the City may pay itself", (PROPERTY_TAX_PAID, 1),
              "City programs budget this for property tax and payments in lieu of it. We left it in.",
              "The part that comes back to the City would come out of both revenues and expenses."),
         ],
-        "typed_note": "All the figures in the second column are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
+        "typed_note": "The figure in blue was typed in from the budget book. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
                     2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_RULES_SHEET, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.",
                         "The note on the larger pair of Exhibition Place rows says that no document explains it.", CHANGE_TO_CAPITAL,
                         WORDING_ONLY[5], WORDING_ONLY[6]],
                     3: CHANGE_LEVIES,
-                    4: [CHANGE_OWNERS]},
+                    4: audit_fixes(LEVIES_TO_CAPITAL + CHILDCARE_TO_CAPITAL) + ["On Open items, a new note covers the dividend that is probably from Toronto Hydro."]},
     },
     # ------------------------------------------------------------------------------ 2022
     "2022": {
@@ -1012,8 +1104,7 @@ YEARS = {
             "corporate_sundry": ("millions", {"row": "18701", "item": "Sundry Revenue"}, -1),
             "principal_row": ("millions", {"rule": "C24"}, 1),
             "gas_tax_rest": ("millions", ({"row": "18705", "line": "Contributions from reserves", "rule": "C01"}, {"rule": "J05", "line": "Contributions from reserves"}), -1),
-            "draws_unmatched": ("without", {"line": "Contributions from reserves"},
-                                ({"row": ("18696", "18256", "18697", "18705"), "rule": "C01"}, {"rule": "J05", "line": "Contributions from reserves"}), -1),
+            "draws_unmatched": ("without", {"rule": "C01"}, {"row": ("18696", "18256", "18697", "18705"), "rule": "C01"}, -1),
             "reserve_paid": ("millions", {"row": "17838", "item": "Contrib.To Reserve Funds"}, 1),
             "createto": ("millions", {"row": "18422", "item": "Contributions-Local Boards"}, -1),
             "ccf_current": ("millions", {"row": "18255", "item": "Contribution From Current"}, -1),
@@ -1034,7 +1125,7 @@ YEARS = {
         "named_rows": {"203": "Debt Charges", "1370": "Contribution To Current", "2088": "Debt Charges - Principal", "3313": "Miscellaneous",
                        "14341": "Contribution To Current", "17838": "Contrib.To Reserve Funds", "18255": "Contribution From Current",
                        "18422": "Contributions-Local Boards", "18696": "Contributions From Reserve Funds",
-                       "18705": "Contributions From Reserve Funds", "18706": "Fees, Service Charges", "18707": "Fines", "18719": "Provincial Grants & Subsidies"},
+                       "18705": "Contributions From Reserve Funds", "18706": "Fees, Service Charges", "18707": "Fines", "18712": "Investment Income", "18719": "Provincial Grants & Subsidies"},
         "extra_revenue": [
             ("Expected COVID-19 support", "Provincial support",
              "Money that the City expected from the federal and provincial governments when it set the budget. It wasn't certain. The City received {covid_received}. "
@@ -1045,9 +1136,9 @@ YEARS = {
              "What the surplus would be without the {covid} of expected COVID-19 support."),
         ],
         "revenue": {
-            "Provincial support": "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw. Leaves out the expected COVID-19 support, on the next line.",
+            "Provincial support": "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw. Counting the gas tax here is our correction to the City's record. Leaves out the expected COVID-19 support, on the next line.",
             "Federal support": "Federal subsidies, mostly for housing, shelter and child care.",
-            "All other revenue": "Investment income, fines, payments in lieu of tax, development charges, the sign tax, Planning Act money and smaller items. "
+            "All other revenue": "Investment income, fines, payments in lieu of tax, the sign tax and smaller items. "
                                  "The hotel tax comes to zero here, because the City passes all of it on.",
         },
         "expense": {
@@ -1058,7 +1149,6 @@ YEARS = {
         },
         "internal_charges": CURRENT_LINE,
         "transfers": {
-            "To capital": TO_CAPITAL,
             "Debt principal": "Repayment of borrowing. An estimate: {principal_share} of the City's row labelled 'Debt Charges'. Also {principal_row} in one row that the City labels as principal.",
         },
         "steps": [CURRENT_STEP,
@@ -1071,8 +1161,7 @@ YEARS = {
                   ("Corporate costs and revenues listed on the opposite side", ["C14", "C15", "C16", "C22"],
                    "For example, the costs of collecting a tax now reduce that tax revenue.")],
         "not_steps": {"C23"},
-        "steps_footnote": "Development charges ({dev_charges}), Planning Act money ({planning_act}) and the expected COVID-19 support ({covid}, rule C23) aren't steps. "
-                          "The City lists them under revenues, and we keep them there. "
+        "steps_footnote": "The expected COVID-19 support ({covid}, rule C23) isn't a step. The City lists it under revenues, and we keep it there. "
                           "The totals in the City's budget book are lower than the City's totals here. They leave out special property tax levies ({levies}) and the Toronto Atmospheric Fund ({atmospheric}), "
                           "which explain the whole difference (budget book, PDF pp. 99, 101, 103 and 744).",
         "rule_names": {
@@ -1086,6 +1175,7 @@ YEARS = {
             "R22": "Expected federal and provincial COVID-19 support, which wasn't certain (the City labels this row \"Provincial Grants & Subsidies\")",
         },
         "change_rules": {
+            **CHILDCARE_CAPITAL,
             "C07": ("Rows labelled \"Other Recoveries\"",
                     "The City's label calls them recoveries, so they lower expenses. The file doesn't say who pays. Two corporate rows are unexplained, so using them to lower expenses is our judgement (see Open items)."),
             "C08": PROVINCE_RECOVERIES,
@@ -1128,7 +1218,7 @@ YEARS = {
              "For each percentage point more interest, the operating surplus would be about {one_point} lower. The report's results for the City and its agencies together, {interest_paid} of interest and {principal_paid} of principal (PDF pp. 81 and 65), give {higher_share}. "
              "The surplus would then be about {lower_surplus} lower."),
             ("Where the provincial gas tax is", ({"group_rule": "R08"}, -1),
-             "No 2022 row names it. We took it from row 18705, a reserve draw. The City's list of corporate reserve draws has exactly this amount (Appendix 3 to the staff budget report, PDF p. 1), and the budget book has the same amount, rounded (PDF pp. 99 and 103). "
+             "We count it as provincial support, which is our correction to the City's record. No 2022 row names it. We took it from row 18705, a reserve draw. The City's list of corporate reserve draws has exactly this amount (Appendix 3 to the staff budget report, PDF p. 1), and the budget book has the same amount, rounded (PDF pp. 99 and 103). "
              "The other {gas_tax_rest} in that row stays a reserve draw. That it comes from two sick pay funds is an inference.",
              "Counted as money drawn from reserves, revenues and the surplus would both be lower by this amount."),
             ("Parking Authority's surplus after its dividend", ({"rule": "J03", "line": "To capital"}, 1),
@@ -1173,17 +1263,16 @@ YEARS = {
              ({"row": ("18260", "18698", "18700", "18701"), "item": ("Other Recoveries", "Fees, Service Charges", "Sundry Revenue")}, -1),
              "Four rows that we use to lower expenses, because the City lists them inside its corporate expense programs. The largest, {corporate_sundry}, is labelled \"Sundry Revenue\". The files don't say what they are for, or what they recover.",
              "If they are ordinary revenue, revenues and expenses would both rise by this amount. The surplus wouldn't change."),
+            hydro_dividend(79.0, "18712", "The budget book lists dividend income of this amount (PDF p. 103), and the City's year-end report explains its dividend income by Toronto Hydro's earnings (Operating Variance Report, PDF p. 57)."),
             ("The largest draw on reserves", ({"row": "18696", "item": "Contributions From Reserve Funds"}, -1),
-             "We count it as the City's own savings (row 18696). The row names no fund. Amounts in the City's list of corporate reserve draws add up to it: insurance, employee benefits, sick leave and workers' compensation (Appendix 3 to the staff budget report, PDF p. 1). "
+             "We count it as a transfer, like the other draws (row 18696). The row names no fund. Amounts in the City's list of corporate reserve draws add up to it: insurance, employee benefits, sick leave and workers' compensation (Appendix 3 to the staff budget report, PDF p. 1). "
              "That part of the sick leave money is in another row is an inference.",
-             "Any outside money in it would raise revenues and the surplus."),
-            ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
-             "We count it as the City's own savings. The labels name no fund. Includes the item above. We haven't matched {draws_unmatched} of it to any fund.",
-             "Any outside money in it would raise revenues and the surplus."),
+             OUTSIDE_FIRST),
+            money_drawn(OLD_DRAWS.format(what="the item above")),
             ("Draws on restricted reserve funds", (101.1, None),
              "Eight funds, including Public Realm, Building Code and Tree Canopy, whose names suggest outside or restricted money. The City's reserve forecast shows these draws (PDF pp. 6, 21 and 23 to 26). "
              "We can't match them to rows, because no label names a fund. They should be in the money drawn from reserves, above. The list isn't complete, and the forecast came with the proposed budget.",
-             "Any outside money in them would raise revenues and the surplus, unless it is counted already. The Public Realm fund receives the street furniture money, which we count as revenue."),
+             OUTSIDE_FIRST + " The Public Realm fund receives the street furniture money, which we count as revenue."),
             boards("18422"),
             from_current("Capital & Corporate Financing receives {ccf_current} (row 18255), and Legal Services the rest. On the paying side, Corporate Real Estate Management (row 1370) and Parks, Forestry & Recreation "
                          "pay most of it, and the Toronto Police Services Board {to_police} (row 14341). The two sides don't match exactly, so the line Internal charges isn't zero."),
@@ -1211,9 +1300,7 @@ YEARS = {
              "Treated as a transfer from capital, expenses would be higher and the surplus lower by this amount. Left as revenue, revenues and expenses would both be higher."),
             RESERVES_FOR_COSTS,
             (DEVELOPMENT_CHARGES[0], ({"rule": "C17"}, -1), *DEVELOPMENT_CHARGES[2:]),
-            ("Planning Act money", ({"rule": "C19"}, -1),
-             "Counted as revenue, like development charges. Property owners pay it under development agreements (budget book, PDF p. 75).",
-             "Counted as money drawn from reserves, the surplus would be lower by this amount."),
+            planning_act_item(" Property owners pay it under development agreements (budget book, PDF p. 75)."),
             ("Debt principal in a row of its own", ({"rule": "C24"}, 1),
              "Counted as a transfer, because the City labels it as principal (row 2088). The file doesn't say what debt it repays.",
              "Counted as an expense, the surplus would be lower by this amount."),
@@ -1222,14 +1309,14 @@ YEARS = {
              "City programs budget this for property tax and payments in lieu of it. We left it in.",
              "The part that comes back to the City would come out of both revenues and expenses."),
         ],
-        "typed_note": "The figure in blue was typed in from the City's reserve forecast. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
+        "typed_note": "The figures in blue were typed in from the budget book and the City's reserve forecast. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
                     2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_CURRENT, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.",
                         "The note on the larger pair of Exhibition Place rows says that no document explains it.", CHANGE_TO_CAPITAL, CHANGE_WHY,
                         WORDING_ONLY[5], WORDING_ONLY[6]],
                     3: CHANGE_LEVIES,
-                    4: [CHANGE_OWNERS]},
+                    4: audit_fixes(LEVIES_TO_CAPITAL + CHILDCARE_TO_CAPITAL) + ["On Open items, a new note covers the dividend that is probably from Toronto Hydro."]},
     },
     # ------------------------------------------------------------------------------ 2021
     "2021": {
@@ -1257,13 +1344,10 @@ YEARS = {
             "other_expenses_parking": ("millions", {**OTHER_EXPENSES, "program": "Toronto Parking Authority"}, 1),
             "corporate_pay": ("millions", CORPORATE_PAY_2021, 1),
             "corporate_sundry": ("millions", {"row": "4951", "item": "Sundry Revenue"}, -1),
-            "water_waste": ("millions", WATER_WASTE_2021, 1),
-            "reserves_comparable": ("without", {"line": "Contributions to reserves"}, WATER_WASTE_2021, 1),
-            "capital_comparable": ("millions", ({"line": "To capital"}, WATER_WASTE_2021), 1),
+            **WATER_WASTE_FIGURES,
             "from_current": ("millions", {"rule": "C27"}, -1),
             "parking_deficit": ("millions", {"rule": "C26"}, -1),
-            "draws_unmatched": ("without", {"line": "Contributions from reserves"},
-                                ({"row": ("4948", "212", "4980"), "rule": "C01"}, {"rule": "J05", "line": "Contributions from reserves"}), -1),
+            "draws_unmatched": ("without", {"rule": "C01"}, {"row": ("4948", "212", "4980"), "rule": "C01"}, -1),
             "reserve_paid": ("millions", {"row": "16730", "item": "Cont To Res Fnds"}, 1),
             "createto": ("millions", {"row": "1972", "item": "Cont - Local Boards"}, -1),
             "tag_fees": ("typed", "$15.0M", "the parking tag revenue in Briefing Note 2 less the fines in row 4976, Briefing Note 2, PDF p. 2"),
@@ -1280,7 +1364,7 @@ YEARS = {
         },
         "named_rows": {"209": "Debt Charges", "217": "Cont From Current", "1972": "Cont - Local Boards",
                        "4292": "Cont From Current", "4327": "Cont To Current", "4948": "Cont From Res Fund", "4951": "Sundry Revenue", "4960": "Other Expenses",
-                       "4969": "Prov Grants/Subs", "4970": "Fees, Svc Charges", "4976": "Fines", "4980": "Cont From Res Fund", "4981": "Trans Fr Parking", "10932": "Cont To Res Fnds",
+                       "4969": "Prov Grants/Subs", "4970": "Fees, Svc Charges", "4976": "Fines", "4978": "Investment Income", "4980": "Cont From Res Fund", "4981": "Trans Fr Parking", "10932": "Cont To Res Fnds",
                        "14248": "Cont - Local Boards", "14281": "Cont From Current", "14287": "Cont To Current", "15428": "Cont To Res Fnds", "16730": "Cont To Res Fnds"},
         "leave_out": {"J01", "J02", "J03"},
         "extra_revenue": [
@@ -1293,9 +1377,9 @@ YEARS = {
              "What the surplus would be without the {covid} of expected COVID-19 support."),
         ],
         "revenue": {
-            "Provincial support": "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw. Leaves out the expected COVID-19 support, on the next line.",
+            "Provincial support": "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw. Counting the gas tax here is our correction to the City's record. Leaves out the expected COVID-19 support, on the next line.",
             "Federal support": "Federal subsidies. {federal_shelter} is for Shelter, Support & Housing Administration.",
-            "All other revenue": "Investment income, fines, payments in lieu of tax, development charges, the sign tax, a smaller tax levy, Planning Act money and smaller items. "
+            "All other revenue": "Investment income, fines, payments in lieu of tax, the sign tax, a smaller tax levy and smaller items. "
                                  "The hotel tax comes to zero here, because the City passes all of it on.",
         },
         "expense": {
@@ -1307,10 +1391,9 @@ YEARS = {
         "internal_charges": "What City divisions charge each other ({charged}), less what they recover ({recovered}). The two sides should cancel, but the divisions plan to recover more than they are charged. "
                             "The gap is in the City's budget, and we didn't adjust it.",
         "transfers": {
-            "Contributions to reserves": "Money set aside. Includes {water_waste} for the capital projects of Toronto Water and Solid Waste, and {levies} from special property tax levies for transit and housing. "
-                                         "Our statements for later years show the Water and Waste money on the line To capital. To compare, use {reserves_comparable} here and {capital_comparable} there.",
             "To capital": "Operating money used for capital projects, less {from_current} that the same corporate account receives from current (row 217). "
-                          "Leaves out the Water and Waste money, which the City's 2021 file puts into reserves.",
+                          "Includes what Toronto Water and Solid Waste set aside ({water_waste}), {levies} from special property tax levies, and what the City calls capital from current. "
+                          "The City labels some of it as contributions to reserves.",
             "Parking Authority dividend": "A one-time dividend that the City receives. No row pays it, and the Authority budgeted a deficit. So we think that it comes from what the Authority earned in earlier years.",
         },
         "extra_transfers": [
@@ -1321,7 +1404,8 @@ YEARS = {
             "Parking Authority dividend": "It seems to come from what the Authority earned in earlier years, so it isn't this year's revenue. No row pays it.",
             "Charges between City divisions": "One division pays another. Counting both sides would count the cost twice. The two sides don't quite cancel, so a small amount stays on the line Internal charges.",
         },
-        "steps": [("Parking Authority deficit, covered from earlier earnings", ["C26"], "Money that the Authority earned in earlier years. It isn't new revenue."),
+        "steps": [WATER_WASTE_STEP,
+                  ("Parking Authority deficit, covered from earlier earnings", ["C26"], "Money that the Authority earned in earlier years. It isn't new revenue."),
                   ("Contribution from current", ["C27"],
                    "Operating money that Council directs to capital. The City lists this row as revenue. We take it off the amount going to capital projects."),
                   ("Payments between programs, labelled from and to \"current\"", ["C28", "C29"],
@@ -1333,8 +1417,7 @@ YEARS = {
                   ("Corporate costs and revenues listed on the opposite side", ["C14", "C15", "C16", "C22"],
                    "For example, the costs of collecting a tax now reduce that tax revenue.")],
         "not_steps": {"C23"},
-        "steps_footnote": "Development charges ({dev_charges}), Planning Act money ({planning_act}) and the expected COVID-19 support ({covid}, rule C23) aren't steps. "
-                          "The City lists them under revenues, and we keep them there. "
+        "steps_footnote": "The expected COVID-19 support ({covid}, rule C23) isn't a step. The City lists it under revenues, and we keep it there. "
                           "The totals in the City's budget book are lower than the City's totals here. The book's expenses leave out what Toronto Water and Solid Waste put aside for capital ({water_waste}). "
                           "Both of its totals leave out special property tax levies ({levies}) and the Toronto Atmospheric Fund ({atmospheric}). "
                           "The book also shows the Parking Authority's deficit ({parking_deficit}) instead of the revenue that covers it. Together these explain the whole difference (budget book, PDF pp. 101, 103, 105 and 699).",
@@ -1349,11 +1432,7 @@ YEARS = {
             "R22": "Expected federal and provincial COVID-19 support, partly secured (the City labels this row \"Prov Grants/Subs\")",
         },
         "change_rules": {
-            "C03": ("Money put into a reserve fund by Capital & Corporate Financing",
-                    "It stays inside the City, so it's a transfer. The budget book counts it as operating money for capital projects (\"Capital from Current\")."),
-            "C04": ("All other money put into reserves",
-                    "The City is setting its own money aside, so it's a transfer, not an expense. Includes the special property tax levies for transit and housing, "
-                    "and the money that Toronto Water and Solid Waste put aside for capital projects. For later years, we show that money going to capital."),
+            **CHILDCARE_CAPITAL, **WATER_WASTE_RULES,
             "C07": ("Rows labelled \"Other Recoveries\"",
                     "The City's label calls them recoveries, so they lower expenses. The file doesn't say who pays. Three corporate rows are unexplained, so using them to lower expenses is our judgement (see Open items)."),
             "C08": PROVINCE_RECOVERIES,
@@ -1404,8 +1483,8 @@ YEARS = {
              "For each percentage point more interest, the operating surplus would be about {one_point} lower. The City's own interest in the report, {city_interest} (PDF p. 39), is {lower_share} of the row. The surplus would then be about {higher_surplus} higher. "
              "The report's results for the City and its agencies together, {interest_paid} of interest and {principal_paid} of principal (PDF pp. 33 and 26), give {higher_share}. The surplus would then be about {lower_surplus} lower."),
             ("Where the provincial gas tax is", ({"group_rule": "R08"}, -1),
-             "No 2021 row names it. We took it from row 4980, a reserve draw. The City's list of corporate reserve draws has exactly this amount (staff report appendices, PDF p. 11), and the budget book has the same amount, rounded (PDF p. 105).",
-             "Counted as money drawn from reserves, revenues and the surplus would both be lower by this amount."),
+             "We count it as provincial support, which is our correction to the City's record. No 2021 row names it. We took it from row 4980, a reserve draw. The City's list of corporate reserve draws has exactly this amount (staff report appendices, PDF p. 11), and the budget book has the same amount, rounded (PDF p. 105).",
+             "Counted as a transfer, revenues and the surplus would be lower by this amount."),
             ("The rest of the gas tax row", (({"row": "4980", "rule": "C01"}, {"rule": "J05", "line": "Contributions from reserves"}), -1),
              "It stays a reserve draw. We think that it comes from the sick leave fund and the police sick pay fund, because the amounts fit the City's reserve forecast (PDF pp. 26 and 27).",
              "Counted as revenue, revenues and the surplus would both be higher by this amount."),
@@ -1431,6 +1510,7 @@ YEARS = {
             ("Sundry revenue in the corporate accounts", ({"row": "4983", "item": "Sundry Revenue"}, -1),
              "We count it as outside revenue. The files don't say what it is.",
              "If it came from a City reserve, the surplus would be lower by this amount. If another City program paid it, revenues and expenses would fall equally."),
+            hydro_dividend(88.0, "4978", "The budget book lists dividend income of this amount (PDF p. 105), and the City's year-end report explains its dividend income by Toronto Hydro's earnings (Operating Variance Report, PDF p. 59)."),
             ("Toronto Atmospheric Fund", ({"row": "12803", "item": "Sundry Revenue"}, -1),
              "This is all of the fund's revenue. We count it as outside revenue, but the label doesn't say who pays. The budget book's tables of programs leave the fund out.",
              "If it came from a City reserve, the surplus would be lower by this amount. If another City program paid it, revenues and expenses would fall equally."),
@@ -1446,16 +1526,14 @@ YEARS = {
              "The City labels the row a recovery, so it reduces expenses. We read \"Abcs\" in its label as the City's agencies, boards and commissions. We didn't find the rows that pay it.",
              "If it is ordinary revenue, revenues and expenses would both rise by this amount. The surplus wouldn't change."),
             ("The largest draw on reserves", ({"row": "4948", "item": "Cont From Res Fund"}, -1),
-             "We count it as the City's own savings (row 4948). The row names no fund. Amounts in the City's list of corporate reserve draws add up to it: insurance, employee and retiree benefits, sick leave and workers' compensation (staff report appendices, PDF p. 11). "
+             "We count it as a transfer, like the other draws (row 4948). The row names no fund. Amounts in the City's list of corporate reserve draws add up to it: insurance, employee and retiree benefits, sick leave and workers' compensation (staff report appendices, PDF p. 11). "
              "That part of the sick leave money is in another row is an inference.",
-             "Any outside money in it would raise revenues and the surplus."),
-            ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
-             "We count it as the City's own savings. The labels name no fund. Includes the item above. We haven't matched {draws_unmatched} of it to any fund.",
-             "Any outside money in it would raise revenues and the surplus."),
+             OUTSIDE_FIRST),
+            money_drawn(OLD_DRAWS.format(what="the item above")),
             ("Draws on restricted reserve funds", (77.2, None),
              "Eight funds, including Public Realm, Building Code and Tree Canopy, whose names suggest outside or restricted money. The City's reserve forecast shows these draws (PDF pp. 8, 9, 29, 31, 33 and 35 to 37). "
              "We can't match them to rows, because no label names a fund. They should be in the money drawn from reserves, above. The list isn't complete, and the forecast came with the proposed budget.",
-             "Any outside money in them would raise revenues and the surplus, unless it is counted already. The Public Realm fund receives the street furniture money, which we count as revenue."),
+             OUTSIDE_FIRST + " The Public Realm fund receives the street furniture money, which we count as revenue."),
             boards("1972"),
             ("Toronto Community Housing", (251.0, None),
              "We treat it as an outside organization, because its own accounts aren't in the City's file. This is the City's yearly subsidy to it, from the budget book (PDF p. 102). No row names the subsidy. "
@@ -1473,17 +1551,13 @@ YEARS = {
              "Counted as direct service costs. The TTC, with Wheel-Trans, has almost all of it ({financial_ttc}). The file doesn't say what it pays for. We think it is mostly insurance and claims.",
              "Counted as grants and transfers, where the City files it, it would move between expense groups. Total expenses wouldn't change."),
             ("Judgements about the circle around the City", None, None, None),
-            ("Water and Waste money for capital", (WATER_WASTE_2021, 1),
-             "Counted as contributions to reserves, because the City's file labels it that way (rows 15428 and 10932). So does the City's reserve forecast (PDF pp. 13 and 35). The budget book calls it a capital contribution (PDF pp. 399 and 332).",
-             "Shown as going to capital, as in our statements for later years, contributions to reserves would be {reserves_comparable} and the line To capital {capital_comparable}. The surplus wouldn't change."),
+            water_waste("rows 15428 and 10932", "13 and 35", "399 and 332"),
             ("Costs charged to capital projects", ({"rule": "C20"}, -1),
              "The City lists this money from its capital budget as revenue. We use it to lower direct service costs, as the City does in its 2026 file.",
              "Treated as a transfer from capital, expenses would be higher and the surplus lower by this amount. Left as revenue, revenues and expenses would both be higher."),
             RESERVES_FOR_COSTS,
             DEVELOPMENT_CHARGES,
-            ("Planning Act money", ({"rule": "C19"}, -1),
-             "Counted as revenue, like development charges. Property owners pay it under development agreements (budget book, PDF p. 53).",
-             "Counted as money drawn from reserves, the surplus would be lower by this amount."),
+            planning_act_item(" Property owners pay it under development agreements (budget book, PDF p. 53)."),
             ("Parking Authority dividend", ({"rule": "C12"}, -1),
              "Counted as a transfer from the Authority's earlier earnings (row 4981). Council called it a special dividend (agenda item 2021.EX21.2, PDF p. 26 of our copy). That it comes from earlier earnings is an inference, because no row pays it and the Authority budgeted a deficit.",
              "Counted as revenue, as the City does, revenues and the surplus would both be higher by this amount."),
@@ -1507,12 +1581,12 @@ YEARS = {
              "City programs budget this for property tax and payments in lieu of it. We left it in.",
              "The part that comes back to the City would come out of both revenues and expenses."),
         ],
-        "typed_note": "The two figures in blue were typed in, from the City's reserve forecast and budget book. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
+        "typed_note": "The figures in blue were typed in, from the City's reserve forecast and budget book. The others are calculated from the Rows sheet. Amounts in the text that come from a City document give its page.",
         "changes": {1: ["The first version for this year."],
                     2: [CHANGE_FAIR_RENT, CHANGE_GRANT_ITEM, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW,
                         "A new note on the fees in the corporate accounts says that most of them are probably parking tag revenue.", CHANGE_WHY],
                     3: CHANGE_LEVIES,
-                    4: [CHANGE_OWNERS]},
+                    4: audit_fixes(LEVIES_TO_CAPITAL + WASTE_TO_CAPITAL + CHILDCARE_TO_CAPITAL) + ["On Open items, a new note covers the dividend that is probably from Toronto Hydro."]},
     },
     # ------------------------------------------------------------------------------ 2020
     "2020": {
@@ -1532,7 +1606,7 @@ YEARS = {
             "revenue_no_dividend": ("less", {"type": "revenue"}, -1, "dividend"),
             "surplus_no_dividend": ("less", {"type": ("revenue", "expense")}, -1, "dividend"),
             "capital_staff": ("millions", {"group_rule": "E11"}, -1),
-            "capital_shelter": ("millions", {"group_rule": "E15"}, -1),
+            "housing_repairs": ("millions", {"rule": "C38"}, -1),
             "shelter_repairs": ("typed", "$78.0M", "approved budget notes for Shelter, Support & Housing Administration, PDF pp. 15 and 27"),
             "atmospheric": ("millions", {"program": "Toronto Atmospheric Fund", "type": "revenue"}, -1),
             "financial": ("millions", {"group_rule": "E13"}, 1),
@@ -1541,9 +1615,7 @@ YEARS = {
             "other_expenses_exhibition": ("millions", {**OTHER_EXPENSES, "program": "Exhibition Place"}, 1),
             "corporate_pay": ("millions", CORPORATE_PAY_2020, 1),
             "sick_pay": ("millions", {"row": "5086", "item": "Sick Pay"}, 1),
-            "water_waste": ("millions", WATER_WASTE_2020, 1),
-            "reserves_comparable": ("without", {"line": "Contributions to reserves"}, WATER_WASTE_2020, 1),
-            "capital_comparable": ("millions", ({"line": "To capital"}, WATER_WASTE_2020), 1),
+            **WATER_WASTE_FIGURES,
             "parking_surplus": ("millions", {"rule": "C30"}, 1),
             "parking_dividend": ("millions", {"item": "(added) Dividend To City"}, 1),
             "parking_kept": ("millions", {"item": "(added) Contribution To Capital"}, 1),
@@ -1554,8 +1626,7 @@ YEARS = {
             "sundry_rest": ("less", {"row": "5129", "item": "Sundry Revenue"}, -1, "casino"),
             "tag_fees": ("typed", "$25.1M", "the book's parking tag revenue less the fines in row 5115, budget book, PDF p. 106"),
             "fees_rest": ("less", {"row": "5114", "item": "Fees, Svc Charges"}, -1, "tag_fees"),
-            "draws_unmatched": ("without", {"line": "Contributions from reserves"},
-                                ({"row": ("5091", "218", "5092", "5113"), "rule": "C01"}, {"rule": "J05", "line": "Contributions from reserves"}), -1),
+            "draws_unmatched": ("without", {"rule": "C01"}, {"row": ("5091", "218", "5092", "5113"), "rule": "C01"}, -1),
             "createto": ("millions", {"row": "2041", "item": "Cont - Local Boards"}, -1),
             "parking_realty": ("millions", {"row": "14748", "item": "Realty Taxes"}, 1),
             "parking_realty_paid": ("typed", "$22M", "2020 financial report, PDF p. 76"),
@@ -1573,27 +1644,28 @@ YEARS = {
                        "14758": "Trns-Local Bds & Agc", "14780": "Cont From Current", "15976": "Cont To Res Fnds"},
         "leave_out": {"J01", "J02"},
         "revenue": {
+            "Provincial support": "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw, and {housing_repairs} for repairs to social housing that it shows as a transfer from capital. "
+                                  "Counting these two here is our correction to the City's record.",
             "Federal support": "Federal subsidies. Includes {refugee_request} for refugees that the City had requested. We found nothing to say that it was confirmed (see Open items).",
-            "All other revenue": "Investment income, including a dividend that is probably Toronto Hydro's, fines, payments in lieu of tax, the part of the hotel tax that the City keeps, development charges, "
-                                 "the sign tax, a smaller tax levy, Planning Act money and smaller items.",
+            "All other revenue": "Investment income, including a dividend that is probably Toronto Hydro's, fines, payments in lieu of tax, the part of the hotel tax that the City keeps, "
+                                 "the sign tax, a smaller tax levy and smaller items.",
         },
         "expense": {
             "Direct service costs": "Salaries, benefits, materials and equipment, plus insurance, rentals, phones, training, travel, {financial} of general financial expenses and the property tax the City pays. "
                                     "Less {capital_staff} of costs charged to capital projects.",
-            "Grants and transfers": "Payments to people and organizations, including social assistance and housing. Less {capital_shelter} of capital money that we think pays for repairs to social housing.",
         },
         "internal_charges": "What City divisions charge each other ({charged}), less what they recover ({recovered}). The two sides should cancel, but the divisions plan to recover more than they are charged. "
                             "The gap is in the City's budget, and we didn't adjust it.",
         "transfers": {
-            "Contributions to reserves": "Money set aside. Includes {water_waste} for the capital projects of Toronto Water and Solid Waste, and {levies} from special property tax levies for transit and housing. "
-                                         "Our statements from 2022 on show the Water and Waste money on the line To capital. To compare, use {reserves_comparable} here and {capital_comparable} there.",
-            "To capital": "Operating money used for capital projects. Includes {parking_kept} that we think the Parking Authority keeps for its own projects, less {from_current} that comes back from capital (row 217). "
-                          "Leaves out the Water and Waste money, which the City's 2020 file puts into reserves.",
+            "To capital": "Operating money used for capital projects, less {from_current} that comes back from capital (row 217). "
+                          "Includes what Toronto Water and Solid Waste set aside ({water_waste}), {parking_kept} that we think the Parking Authority keeps for its own projects, "
+                          "{levies} from special property tax levies, and what the City calls capital from current. The City labels some of it as contributions to reserves.",
         },
         "step_words": {
             "Charges between City divisions": "One division pays another. Counting both sides would count the cost twice. The two sides don't quite cancel, so a small amount stays on the line Internal charges.",
         },
-        "steps": [("The Parking Authority's surplus, split in two", ["C30", "J03"],
+        "steps": [WATER_WASTE_STEP,
+                  ("The Parking Authority's surplus, split in two", ["C30", "J03"],
                    "The City lists this surplus as an expense of the Authority. But part of it is paid to the City, and we think that the Authority keeps the rest for capital projects."),
                   ("Contribution from current", ["C27"],
                    "Operating money that Council directs to capital. Here some of it comes back, and the City lists it as revenue. We take it off the amount going to capital projects."),
@@ -1606,8 +1678,8 @@ YEARS = {
                   ("Corporate costs and revenues listed on the opposite side", ["C14", "C15", "C16", "C22"],
                    "For example, the costs of collecting a tax now reduce that tax revenue.")],
         "added": [("The Parking Authority's surplus, split in two", ["J03"])],
-        "not_steps": {"C31"},
-        "steps_footnote": "Development charges ({dev_charges}), Planning Act money ({planning_act}) and one row of federal support ({refugee_row}, rule C31) aren't steps. "
+        "not_steps": {"C31", "C38"},
+        "steps_footnote": "One row of federal support ({refugee_row}, rule C31) and the money for repairs to social housing ({housing_repairs}, rule C38) aren't steps. "
                           "The City lists them under revenues, and we keep them there. "
                           "The totals in the City's budget book are lower than the City's totals here, because they leave out special property tax levies ({levies}) and the Toronto Atmospheric Fund ({atmospheric}). "
                           "Together these explain the whole difference (budget book, PDF pp. 102, 104 and 625).",
@@ -1616,24 +1688,18 @@ YEARS = {
             "E11": "Less: staff and other costs charged to capital projects",
             "E13": "General financial expenses, mostly the TTC's",
             "E14": "Payments between City programs, labelled from and to \"current\"",
-            "E15": "Less: capital money for subsidies to housing providers",
             "R01": "Other taxes (the City labels this row \"Tax Levy\")",
+            "R23": "Provincial money for repairs to social housing (our correction to the City's record)",
         },
         "change_rules": {
-            "C03": ("Money put into a reserve fund by Capital & Corporate Financing",
-                    "It stays inside the City, so it's a transfer. The budget book counts it as operating money for capital projects (\"Capital from Current\")."),
-            "C04": ("All other money put into reserves",
-                    "The City is setting its own money aside, so it's a transfer, not an expense. Includes the special property tax levies for transit and housing, "
-                    "and the money that Toronto Water and Solid Waste put aside for capital projects. From 2022 on, we show that money going to capital."),
+            **CHILDCARE_CAPITAL, **WATER_WASTE_RULES,
             "C07": ("Rows labelled \"Other Recoveries\"",
                     "The City's label calls them recoveries, so they lower expenses. The file doesn't say who pays. Three corporate rows are unexplained, so using them to lower expenses is our judgement (see Open items)."),
             "C08": PROVINCE_RECOVERIES,
             "C14": ("Hotel tax passed on",
                     "The City collects this money and passes it on, so it lowers hotel tax revenue. It is about half of the tax, and the City keeps the rest. The 2020 files don't say who receives it."),
             "C16": BUDGET_BOOK_FEES,
-            "C20": ("Costs charged to capital projects",
-                    "The capital budget pays operating programs back for costs spent on capital projects. Those costs are already listed, so this lowers them. It isn't outside revenue. "
-                    "Most of it is for staff, but one large row is for subsidies to housing providers (E15)."),
+            "C20": CAPITAL_PAYS_BACK,
             "C22": CORPORATE_SUNDRY,
             "C25": ("Loan repayments from the City's agencies",
                     "The City's label calls this row a recovery, so it lowers expenses. That is our judgement. That the payers are the City's own agencies is an inference."),
@@ -1648,11 +1714,14 @@ YEARS = {
                     "The City lists it as an expense of the Authority. A surplus isn't a cost, and this money stays with the City or its Authority, so it's a transfer. J03 splits it in two."),
             "C31": ("Federal money for shelters, mostly requested",
                     "No change. We think that this row holds money for refugees that the City had requested from the federal government. We found nothing to say that it was confirmed. It stays in revenue, because Council approved the budget with it. That is our judgement."),
+            "C38": ("Provincial money for repairs to social housing, labelled as a transfer from capital",
+                    "The City's documents tie the increase in this money to a provincial program, so it counts as provincial support. That is our correction to the City's record. "
+                    "No document says outright that this row is provincial money."),
             "J03": ("Added: the Parking Authority's surplus, split in two",
                     "One added row takes out the City's row (C30). Two put it back, as the dividend paid to the City and the rest, so this entry comes to zero. That the rest is for the Authority's capital projects is an inference."),
             "J05": ("Added: provincial gas tax taken out of a reserve draw",
                     "One added row takes out a City row of reserve draws. Two put it back, as {gas_tax} of provincial revenue and a smaller reserve draw, so this entry comes to zero. "
-                    "The budget book and the City's reserve forecast both have this amount of gas tax. That it is in this row is an inference."),
+                    "Counting it as revenue is our correction to the City's record. The budget book and the City's reserve forecast both have this amount of gas tax. That it is in this row is an inference."),
         },
         "group_reasons": {
             "E01": "One division's charge is another's recovery, so the two sides should cancel. In 2020 they don't, because the divisions plan to recover more from Toronto Water and Solid Waste than the two are charged. The gap is in the City's budget.",
@@ -1661,11 +1730,11 @@ YEARS = {
             "E09": "The City's own staff, and what supports them. The files don't explain {corporate_pay} of corporate pay and benefits (see Open items).",
             "E11": REPAYS_STAFF, "E13": FINANCIAL_EXPENSES,
             "E14": "They seem to be City programs paying each other, so they go with the other charges between divisions (C28 and C29). That is our judgement.",
-            "E15": "This row (C20) pays back an activity that is mostly subsidies to housing providers, with little pay, so it lowers grants, not staff costs. That is our judgement (see Open items).",
             "R01": "The label says \"Tax Levy\", but it isn't the property tax levy. The amount matches the budget book's line for other tax revenues.",
             "R05": "The City files these under Taxation, along with water charges and other taxes. This rule picks out only the property tax rows. "
                    "The smallest one matches a cost in the budget book for tax rebates to charities, so we think that it pays for those. That is an inference.",
             "R09": "Paid by the federal government. The City had requested part of it, and we found nothing to say that it was confirmed (C31).",
+            "R23": "The City lists it as a transfer from capital, but its documents point to the province. Counting it as provincial support is our correction to the City's record (C38).",
             "R18": "Money that we count as coming from outside, and that fits no other line. Some payers aren't named in the City's file.",
         },
         "open_items": [
@@ -1681,12 +1750,17 @@ YEARS = {
              "For each percentage point more interest, the operating surplus would be about {one_point} lower. The report also says that {principal_paid} of principal was repaid (PDF p. 81), for the City and its agencies together. "
              "That is {higher_share} of the row. The surplus would then be about {higher_surplus} higher."),
             ("Where the provincial gas tax is", ({"group_rule": "R08"}, -1),
-             "No 2020 row names it. We took it from row 5113, a reserve draw. The budget book has this amount (PDF p. 106), and so does the City's reserve forecast, where it comes into a fund and goes out again in the same year (PDF p. 9).",
-             "Counted as money drawn from reserves, revenues and the surplus would both be lower by this amount."),
+             "We count it as provincial support, which is our correction to the City's record. No 2020 row names it. We took it from row 5113, a reserve draw. The budget book has this amount (PDF p. 106), and so does the City's reserve forecast, where it comes into a fund and goes out again in the same year (PDF p. 9).",
+             "Counted as a transfer, revenues and the surplus would be lower by this amount."),
             ("The rest of the gas tax row", (({"row": "5113", "rule": "C01"}, {"rule": "J05", "line": "Contributions from reserves"}), -1),
              "It stays a reserve draw. We think that it comes from the sick leave fund and the police sick pay fund, because the amounts fit the City's reserve forecast (PDF pp. 7 and 16).",
              "Counted as revenue, revenues and the surplus would both be higher by this amount."),
             ("Who pays, or what it's for", None, None, None),
+            ("Provincial money for repairs to social housing", ({"rule": "C38"}, -1),
+             "We count it as provincial support, which is our correction to the City's record. The City lists it with revenues, as a transfer from capital (row 10217). "
+             "The program's budget notes explain the increase in that transfer by a \"fully funded provincial time-limited program\" (PDF p. 9). They also show {shelter_repairs} of provincial financing for its capital projects, "
+             "and a project of that amount that we think is for repairs at Toronto Community Housing (PDF pp. 15 and 27). No document says outright that this row is provincial money.",
+             "Taken off grants and transfers, as in revisions 1 to 3, revenues and expenses would both be lower by this amount. The surplus wouldn't change."),
             (*LABELLED_OTHER[:2],
              "We count it as outsourcing. The largest amounts are in the TTC ({other_expenses_ttc}), the Toronto Police Service ({other_expenses_police}), the Toronto Parking Authority ({other_expenses_parking}) and Exhibition Place ({other_expenses_exhibition}).",
              LABELLED_OTHER[3]),
@@ -1731,15 +1805,13 @@ YEARS = {
              "Two rows that we count as outside revenue, following the City's labels: interest and a provincial subsidy.",
              "Any part that came from inside the City would make revenues too high."),
             ("The largest draw on reserves", ({"row": "5091", "item": "Cont From Res Fund"}, -1),
-             "We count it as the City's own savings (row 5091). The row names no fund. Amounts in the City's reserve forecast add up to it: insurance, retiree benefits, sick leave and workers' compensation (PDF pp. 6 and 7).",
-             "Any outside money in it would raise revenues and the surplus."),
-            ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
-             "We count it as the City's own savings. The labels name no fund. Includes the largest draw and the rest of the gas tax row, above. We haven't matched {draws_unmatched} of it to any fund.",
-             "Any outside money in it would raise revenues and the surplus."),
+             "We count it as a transfer, like the other draws (row 5091). The row names no fund. Amounts in the City's reserve forecast add up to it: insurance, retiree benefits, sick leave and workers' compensation (PDF pp. 6 and 7).",
+             OUTSIDE_FIRST),
+            money_drawn(OLD_DRAWS.format(what="the largest draw and the rest of the gas tax row, above")),
             ("Draws on restricted reserve funds", (79.1, None),
              "Eight funds, including Public Realm, Building Code and Tree Canopy, whose names suggest outside or restricted money. The City's reserve forecast shows these draws (PDF pp. 9, 12, 20, 21 and 23). "
              "We can't match them to rows, because no label names a fund. They should be in the money drawn from reserves, above. The list isn't complete, and the forecast came with the proposed budget.",
-             "Any outside money in them would raise revenues and the surplus, unless it is counted already."),
+             OUTSIDE_FIRST),
             boards("2041"),
             ("Toronto Community Housing", (251.0, None),
              "We treat it as an outside organization, because its own accounts aren't in the City's file. This is the City's yearly subsidy to it, from the budget book (PDF p. 103). No row names the subsidy. "
@@ -1749,9 +1821,6 @@ YEARS = {
              "One negative row that lowers grants and transfers (row 13973). The files don't explain it. We left it where the City put it.",
              "If it is really revenue, revenues and expenses would both rise by this amount."),
             ("Judgements about the groups", None, None, None),
-            ("Capital money for shelter grants", ({"group_rule": "E15"}, -1),
-             "The City lists it with revenues, as a transfer from capital (row 10217). We take it off grants. We think that it pays for repairs at Toronto Community Housing, because the program's budget notes show a capital project of {shelter_repairs} for them, and the same amount of provincial financing (PDF pp. 27 and 15).",
-             "Counted as provincial support, revenues and expenses would both be higher by this amount. The surplus wouldn't change."),
             HOTEL_RENT,
             ("Shelter rent", ({"row": "9770", "item": "Rental Of Prop."}, 1),
              "Counted as direct service costs, because its label is for ordinary rent (row 9770).",
@@ -1763,17 +1832,13 @@ YEARS = {
              "Counted as direct service costs. The TTC has most of it ({financial_ttc}). The file doesn't say what it pays for. We think that the TTC's part is mostly insurance and claims.",
              "Counted as grants and transfers, where the City files it, it would move between expense groups. Total expenses wouldn't change."),
             ("Judgements about the circle around the City", None, None, None),
-            ("Water and Waste money for capital", (WATER_WASTE_2020, 1),
-             "Counted as contributions to reserves, because the City's file labels it that way (rows 15976 and 12853). So does the City's reserve forecast (PDF pp. 24 and 21). The budget book calls it a capital contribution (PDF pp. 344 and 304).",
-             "Shown as going to capital, as in our statements from 2022 on, contributions to reserves would be {reserves_comparable} and the line To capital {capital_comparable}. The surplus wouldn't change."),
+            water_waste("rows 15976 and 12853", '24 and 21', "344 and 304"),
             ("Costs charged to capital projects", ({"rule": "C20"}, -1),
-             "The City lists this money from its capital budget as revenue. We use it to lower direct service costs and, for one row, grants. It includes the capital money for shelter grants, above.",
+             "The City lists this money from its capital budget as revenue. We use it to lower direct service costs, as the City does in its 2026 file.",
              "Treated as a transfer from capital, expenses would be higher and the surplus lower by this amount. Left as revenue, revenues and expenses would both be higher."),
             RESERVES_FOR_COSTS,
             DEVELOPMENT_CHARGES,
-            ("Planning Act money", ({"rule": "C19"}, -1),
-             "Counted as revenue, like development charges. Property owners pay it under development agreements (budget book, PDF p. 52).",
-             "Counted as money drawn from reserves, the surplus would be lower by this amount."),
+            planning_act_item(" Property owners pay it under development agreements (budget book, PDF p. 52)."),
             ("The Parking Authority's surplus", ({"rule": "C30"}, 1),
              "Counted as a transfer (row 14758). The City lists it as an expense of the Authority. {parking_dividend} of it is the dividend, which the City lists again as revenue (row 5133).",
              "Left as an expense, expenses would be higher and the surplus lower by this amount."),
@@ -1801,11 +1866,13 @@ YEARS = {
         "changes": {1: ["The first version for this year."],
                     2: [CHANGE_FAIR_RENT, CHANGE_GRANT_R18, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW, CHANGE_WHY],
                     3: CHANGE_LEVIES,
-                    4: [CHANGE_OWNERS]},
+                    4: audit_fixes(LEVIES_TO_CAPITAL + WASTE_TO_CAPITAL + CHILDCARE_TO_CAPITAL, own=(
+                        "{housing_repairs} for repairs to social housing now counts as provincial support (rules C38 and R23). It was taken off Grants and transfers. This too is our correction to the City's record: "
+                        "the City labels it as a transfer from capital, but its budget notes tie the increase in that transfer to a provincial program. Revenues and expenses are each {housing_repairs} higher.",))},
     },
     # ------------------------------------------------------------------------------ 2019
     "2019": {
-        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + last_review(3, "only rewords some notes and corrects one amount in a note"),
+        "reviewed": "A separate AI review checked the figures and our changes against the City's file, before revision 1 of this spreadsheet was made. " + last_review(3),
         "renamed": {3: SPECIAL_LEVIES_NAMES},
         "figures": {
             "charged": ("millions", {"category": "Inter-Divisional Charges"}, 1),
@@ -1831,9 +1898,8 @@ YEARS = {
             "other_expenses_exhibition": ("millions", {**OTHER_EXPENSES, "program": "Exhibition Place"}, 1),
             "corporate_pay": ("millions", CORPORATE_PAY_2019, 1),
             "sick_pay": ("millions", {"row": "15853", "item": "Sick Pay"}, 1),
-            "water_waste": ("millions", WATER_WASTE_2019, 1),
-            "reserves_comparable": ("without", {"line": "Contributions to reserves"}, WATER_WASTE_2019, 1),
-            "capital_comparable": ("millions", ({"line": "To capital"}, WATER_WASTE_2019), 1),
+            **WATER_WASTE_FIGURES,
+            "housing_costs": ("millions", {"program": "Shelter, Support & Housing Administration", "city_side": "Expenses"}, 1),
             "parking_dividend": ("millions", {"item": "(added) Dividend To City"}, 1),
             "parking_kept": ("millions", {"item": "(added) Contribution To Capital"}, 1),
             "notes_city_share": ("typed", "$56.558M", "the Parking Authority's budget notes, PDF p. 35"),
@@ -1842,7 +1908,7 @@ YEARS = {
             "sundry_rest": ("less", {"row": "15958", "item": "Sundry Revenue"}, -1, "casino"),
             "tag_fees": ("typed", "$23.9M", "the book's parking tag revenue less the fines in row 15955, budget book, PDF p. 163"),
             "fees_rest": ("less", {"row": "15942", "item": "Fees, Svc Charges"}, -1, "tag_fees"),
-            "draws_unmatched": ("without", {"line": "Contributions from reserves"}, {"row": ("15915", "15844", "15916"), "rule": "C01"}, -1),
+            "draws_unmatched": ("without", {"rule": "C01"}, {"row": ("15915", "15844", "15916"), "rule": "C01"}, -1),
             "createto": ("millions", {"row": "14654", "item": "Cont - Local Boards"}, -1),
             "parking_realty": ("millions", {"row": "18314", "item": "Realty Taxes"}, 1),
             "trca_costs": ("millions", {"program": "Toronto & Region Conservation Authority", "city_side": "Expenses"}, 1),
@@ -1861,11 +1927,12 @@ YEARS = {
                        "18302": "Cont To Res Fnds", "18314": "Realty Taxes", "18323": "Trns-Local Bds & Agc", "18629": "Trns-Local Bds & Agc", "18635": "Cont To Res Fnds"},
         "leave_out": {"J01", "J02", "J05"},
         "revenue": {
+            "Provincial support": "Provincial subsidies, plus {gas_tax} of gas tax that the City shows as a reserve draw (row 15951). Counting the gas tax here is our correction to the City's record.",
             "Property tax and special levies": "The property tax levy, supplementary taxes and a smaller tax levy (row 15919), less tax that isn't expected to be collected. "
-                                               "Includes {levies} from special levies for the City Building Fund and the Scarborough subway, which goes into reserves (see Contributions to reserves).",
+                                               "Includes {levies} from special levies for the City Building Fund and the Scarborough subway, which goes to capital (see To capital).",
             "Federal support": "Federal subsidies. {child_care} is for child care. Includes {refugee_request} for refugees that the City had requested. The budget documents don't say that it was confirmed (see Open items).",
             "All other revenue": "Investment income, including a dividend that is probably Toronto Hydro's, fines, payments in lieu of tax, the part of the hotel tax that the City keeps, "
-                                 "the sign tax, other taxes, development charges, Planning Act money and smaller items.",
+                                 "the sign tax, other taxes and smaller items.",
         },
         "expense": {
             "Direct service costs": "Salaries, benefits, materials and equipment, plus insurance, rentals, phones, training, travel, {financial} of general financial expenses and the property tax the City pays. "
@@ -1877,15 +1944,14 @@ YEARS = {
                             "The gap is too small to show here. It is in the City's budget, and we didn't adjust it. "
                             "Both sides are about twice as large as in our 2020 statement. The 2020 budget book shows the 2019 figures adjusted to remove charges between divisions (PDF p. 136, and many other programs' pages).",
         "transfers": {
-            "Contributions to reserves": "Money set aside. Includes {water_waste} for the capital projects of Toronto Water and Solid Waste, and {levies} from special property tax levies for the City Building Fund and the Scarborough subway. "
-                                         "From 2022 on, the City's files leave the Water and Waste money out, and our statements show it on the line To capital. To compare, use {reserves_comparable} here and {capital_comparable} there.",
-            "To capital": "Operating money used for capital projects, including Council's contribution from current. Includes {parking_kept} that we think the Parking Authority keeps for its own projects. "
-                          "Leaves out the Water and Waste money, which the City's 2019 file puts into reserves.",
+            "To capital": "Operating money used for capital projects. Includes what Toronto Water and Solid Waste set aside ({water_waste}), {parking_kept} that we think the Parking Authority keeps for its own projects, "
+                          "{levies} from special property tax levies, and what the City calls capital from current. The City labels some of it as contributions to reserves.",
         },
         "step_words": {
             "Charges between City divisions": "One division pays another. Counting both sides would count the cost twice. The two sides don't quite cancel, so a small amount stays on the line Internal charges.",
         },
-        "steps": [("The Parking Authority's surplus, split in two", ["C30", "J03"],
+        "steps": [WATER_WASTE_STEP,
+                  ("The Parking Authority's surplus, split in two", ["C30", "J03"],
                    "The City lists this surplus as an expense of the Authority. But part of it is paid to the City, and we think that the Authority keeps the rest for capital projects."),
                   ("Loan repayments from the City's agencies", ["C25"],
                    "The City's label calls this row a recovery, so it is shown as a reduction in cost. That the payers are the City's own agencies is an inference."),
@@ -1897,7 +1963,7 @@ YEARS = {
                    "For example, the costs of collecting a tax now reduce that tax revenue.")],
         "added": [("The Parking Authority's surplus, split in two", ["J03"])],
         "not_steps": {"C31", "C33"},
-        "steps_footnote": "Development charges ({dev_charges}), Planning Act money ({planning_act}), the provincial gas tax ({gas_tax}, rule C33) and one row of federal support ({refugee_row}, rule C31) aren't steps. "
+        "steps_footnote": "The provincial gas tax ({gas_tax}, rule C33) and one row of federal support ({refugee_row}, rule C31) aren't steps. "
                           "The City lists them under revenues, and we keep them there. "
                           "The total in the City's budget book is lower than the City's total here, because it leaves out the special property tax levies ({levies}). "
                           "They explain the whole difference (budget book, PDF p. 161). Without the three fee-funded programs and the levies, the City's categories agree with the book's table "
@@ -1910,12 +1976,8 @@ YEARS = {
         },
         "change_rules": {
             "C01": ("Money taken from reserves",
-                    "The City is using its own savings, so it isn't outside revenue. Some reserve draws hold money from outside the City. They have codes of their own: C17, C19 and C33."),
-            "C03": ("Money put into a reserve fund by Capital & Corporate Financing",
-                    "It stays inside the City, so it's a transfer. The budget book counts it as operating money for capital projects (\"Capital from Current\")."),
-            "C04": ("All other money put into reserves",
-                    "The City is setting its own money aside, so it's a transfer, not an expense. Includes the special property tax levies for the City Building Fund and the Scarborough subway, "
-                    "and the money that Toronto Water and Solid Waste put aside for capital projects. From 2022 on, we show that money going to capital."),
+                    "The budget is on a cash basis, so money taken from a reserve isn't new revenue. Reserve draws that hold money from outside the City have codes of their own: C17, C19 and C33."),
+            **CHILDCARE_CAPITAL, **WATER_WASTE_RULES,
             "C07": ("Rows labelled \"Other Recoveries\"",
                     "The City's label calls them recoveries, so they lower expenses. The file doesn't say who pays. Two corporate rows are unexplained, so using them to lower expenses is our judgement (see Open items)."),
             "C08": PROVINCE_RECOVERIES,
@@ -1934,7 +1996,7 @@ YEARS = {
                     "Its label makes it a recovery, so it lowers expenses. We think that it and a cost in the same activity are two sides of one movement inside the City, so it is set against that cost (E16). "
                     "That is our judgement, based on an inference. The surplus is the same either way."),
             "C33": ("Provincial gas tax, labelled as a reserve draw",
-                    "The Province pays it, and it only passes through a reserve fund, so it counts as provincial revenue. The budget book and the City's reserve forecast both have this amount of gas tax. "
+                    "The Province pays it, and it only passes through a reserve fund, so it counts as provincial revenue. That is our correction to the City's record. The budget book and the City's reserve forecast both have this amount of gas tax. "
                     "The whole row is gas tax, so no added entry is needed."),
             "J03": ("Added: the Parking Authority's surplus, split in two",
                     "One added row takes out the City's row (C30). Two put it back, as the dividend paid to the City and the rest, so this entry comes to zero. That the rest is for the Authority's capital projects is an inference."),
@@ -1949,7 +2011,7 @@ YEARS = {
             "R01": "The label says \"Tax Levy\", but it isn't the property tax levy. The amount matches the budget book's line for other tax revenues.",
             "R05": "The City files these under Taxation, along with water charges and other taxes. This rule picks out only the property tax rows. "
                    "The smallest one matches a cost in the budget book for tax rebates to charities, so we think that it pays for those. That is an inference.",
-            "R08": "Provincial money that only passes through a reserve fund (C33).",
+            "R08": "Provincial money that only passes through a reserve fund. Counting it as revenue is our correction to the City's record (C33).",
             "R09": "Paid by the federal government. The City had requested part of it, and the budget documents don't say that it was confirmed (C31).",
             "R18": "Money that we count as coming from outside, and that fits no other line. Some payers aren't named in the City's file.",
         },
@@ -2020,7 +2082,7 @@ YEARS = {
             boards("14654"),
             ("Toronto Community Housing", (243.4, None),
              "We treat it as an outside organization, because its own accounts aren't in the City's file. This is the City's yearly subsidy to it, from the budget book (PDF p. 161). "
-             "No row names the subsidy, and we haven't checked which rows hold it.",
+             "No row names the subsidy. The book says that it is in the budget of Shelter, Support & Housing Administration (PDF p. 222). That program's expenses here, {housing_costs}, match the book's amount for that budget.",
              "Including the whole corporation would raise both revenues and expenses."),
             ("Income credits", ({"row": "5024", "item": "Income Credits"}, -1),
              "One negative row in Toronto Employment & Social Services, which lowers grants and transfers (row 5024). The files don't explain it, and the program's budget notes don't mention income credits. "
@@ -2040,22 +2102,17 @@ YEARS = {
              "We think that the TTC's part is mostly insurance and claims, because its 2025 file has rows labelled insurance instead. That is an inference.",
              "Counted as grants and transfers, where the City files it, it would move between expense groups. Total expenses wouldn't change."),
             ("Judgements about the circle around the City", None, None, None),
-            ("Water and Waste money for capital", (WATER_WASTE_2019, 1),
-             "Counted as contributions to reserves, because the City's file labels it that way (rows 18635 and 18302). The budget book shows both as capital contributions (PDF pp. 277, 295 and 298). "
-             "From 2022 on, the City's files leave this money out.",
-             "Shown as going to capital, as in our statements from 2022 on, contributions to reserves would be {reserves_comparable} and the line To capital {capital_comparable}. The surplus wouldn't change."),
+            water_waste("rows 18635 and 18302", None, "277, 295 and 298"),
             ("Costs charged to capital projects", ({"rule": "C20"}, -1),
              "The City lists this money from its capital budget as revenue. We use it to lower direct service costs. The budget book says that capital positions are fully recovered from capital projects (PDF p. 517).",
              "Treated as a transfer from capital, expenses would be higher and the surplus lower by this amount. Left as revenue, revenues and expenses would both be higher."),
             RESERVES_FOR_COSTS,
             ("Provincial gas tax", ({"rule": "C33"}, -1),
-             "The City lists the row as a draw from a reserve fund (row 15951). We count all of it as provincial support. The budget book has this amount of gas tax (PDF p. 163), "
+             "The City lists the row as a draw from a reserve fund (row 15951). We count all of it as provincial support, which is our correction to the City's record. The budget book has this amount of gas tax (PDF p. 163), "
              "and the City's reserve forecast shows it coming into a fund and going out again in the same year (PDF p. 13).",
-             "Counted as money drawn from reserves, revenues and the surplus would both be lower by this amount."),
+             "Counted as a transfer, revenues and the surplus would be lower by this amount."),
             DEVELOPMENT_CHARGES,
-            ("Planning Act money", ({"rule": "C19"}, -1),
-             "Counted as revenue, like development charges. Property owners pay it under development agreements (budget book, PDF p. 54).",
-             "Counted as money drawn from reserves, the surplus would be lower by this amount."),
+            planning_act_item(" Property owners pay it under development agreements (budget book, PDF p. 54)."),
             ("The Parking Authority's surplus", ({"rule": "C30"}, 1),
              "Counted as a transfer (row 18323). The City lists it as an expense of the Authority. {parking_dividend} of it is the dividend, which the City lists again as revenue (row 15959).",
              "Left as an expense, expenses would be higher and the surplus lower by this amount."),
@@ -2064,17 +2121,15 @@ YEARS = {
              "so we think that it keeps the money for that.",
              "It would be on another transfer line. The surplus wouldn't change."),
             ("The largest draw on reserves", ({"row": "15915", "item": "Cont From Res Fund"}, -1),
-             "We count it as the City's own savings (row 15915). The row names no fund. Amounts in the City's reserve forecast add up to it: insurance, employee benefits, sick leave, "
+             "We count it as a transfer, like the other draws (row 15915). The row names no fund. Amounts in the City's reserve forecast add up to it: insurance, employee benefits, sick leave, "
              "workers' compensation and innovation (PDF pp. 7, 8 and 11).",
-             "Any outside money in it would raise revenues and the surplus."),
-            ("Money drawn from reserves", ({"line": "Contributions from reserves"}, -1),
-             "We count it as the City's own savings. The labels name no fund. Includes the largest draw, above. We haven't matched {draws_unmatched} of it to any fund.",
-             "Any outside money in it would raise revenues and the surplus."),
+             OUTSIDE_FIRST),
+            money_drawn(OLD_DRAWS.format(what="the largest draw, above")),
             ("Draws on restricted reserve funds", (85.9, None),
              "Ten funds, including Public Realm, National Child Benefit Support, Building Code Act and Tree Canopy, whose names suggest outside or restricted money. "
              "The City's reserve forecast shows these draws (PDF pp. 14, 19, 20 and 21). We can't match them to rows, because no label names a fund. "
              "They should be in the money drawn from reserves, above. The list isn't complete, and the forecast came with the recommended budget.",
-             "Any outside money in them would raise revenues and the surplus, unless it is counted already."),
+             OUTSIDE_FIRST),
             ("Toronto Water's payment to the conservation authority", ({"rule": "C18"}, -1),
              "Counted once. It is in the City's file twice: as Toronto Water's cost (row 18629), and as revenue of the Toronto and Region Conservation Authority (row 14771). "
              "The authority's 2020 budget notes name Toronto Water as a source (PDF p. 7). In 2019 the authority is shown with its whole budget, {trca_costs} of costs, including {trca_fees} paid for by its own fees.",
@@ -2090,7 +2145,8 @@ YEARS = {
         "changes": {1: ["The first version for this year."],
                     2: [CHANGE_FAIR_RENT, CHANGE_GRANT_R18, CHANGE_BOARDS, CHANGE_PLANNING, CHANGE_TERMS, CHANGE_GOOGLE, CHANGE_REVIEW, CHANGE_WHY],
                     3: CHANGE_LEVIES,
-                    4: [CHANGE_OWNERS,
-                        "On Open items, revenues without the federal money for refugees are now {revenue_without}. Revision 3 started from the rounded {refugee_request}, not from {refugee_exact}, so it was slightly too high. Only that note changes."]},
+                    4: audit_fixes(LEVIES_TO_CAPITAL + WASTE_TO_CAPITAL + CHILDCARE_TO_CAPITAL) + [
+                        "On Open items, the note on Toronto Community Housing says which program's budget holds the City's subsidy.",
+                        "On Open items, the note on the requested federal money for refugees now takes off the exact amount, {refugee_exact}. Revision 3 took off the rounded {refugee_request}."]},
     },
 }

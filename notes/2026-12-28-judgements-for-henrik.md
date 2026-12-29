@@ -231,7 +231,7 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** A transfer to reserves | no change | no change | no change | – |
 | **C.** A transfer to capital | no change | no change | no change | – |
 
-**Your answer:** B (Henrik, in chat, 2026-12-28)
+**Your answer:** B (Henrik, in chat, 2026-12-28). Changed the same day to C, to follow the purpose
 
 **Why:** no reason given.
 
@@ -327,7 +327,7 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Revenue, with fees | +29.5 | no change | +29.5 | 1.8% |
 | **B.** A transfer from reserves | no change | no change | no change | – |
 
-**Your answer:** B (Henrik, in chat, 2026-12-28)
+**Your answer:** B (Henrik, in chat, 2026-12-28). Changed the same day to A, to match number 12
 
 **Why:** no reason given.
 
@@ -351,7 +351,7 @@ These are 20 places where the City's budget files can be read in more than one w
 | **A.** Government support, received earlier and used now | +327.7 | no change | +327.7 | 26% |
 | **B.** A transfer from reserves | no change | no change | no change | – |
 
-**Your answer:** not answered yet
+**Your answer:** B (Henrik, in chat, 2026-12-28, after the other 19)
 
 **Why:**
 
@@ -489,9 +489,30 @@ These are 20 places where the City's budget files can be read in more than one w
 | **B.** An expense | no change | +34.0 | −34.0 | 1.9% |
 | **C.** A transfer | no change | no change | no change | – |
 
-**Your answer:** C (Henrik, in chat, 2026-12-28)
+**Your answer:** C (Henrik, in chat, 2026-12-28). Changed the same day to A
 
 **Why:** no reason given.
+
+## What Henrik decided after seeing the comparison
+
+*December 28, 2026. The first answers above were blind, except number 6. These came after Claude pointed out contradictions and compared 19 of the answers with ours. Number 14 was answered before our answer to it was shown.*
+
+Two rules:
+
+- **Follow the purpose.** When the label says "reserve funds" but a City document says that the money is for capital, show it as a transfer to capital.
+- **Follow the source.** When a City document shows that a row's money comes from outside the City, count it with that source, even if the label doesn't say so. When no document shows it, keep the label.
+
+| No. | First answer | Decision | Change to our statements |
+|---:|:-:|:-:|---|
+| 6 | A | A | Yes: provincial support, 2020 |
+| 9 | B | C | Yes: to capital, 2019 to 2021 |
+| 10 | C | C | Yes: to capital, 2024 to 2026 |
+| 13 | B | A, to match 12 | Yes: revenue, all eight years |
+| 14 | none | B | No |
+| 19 | B | B | Yes: an investment, 2025 and 2026 |
+| 20 | C | A | No |
+
+The other 13 stay as first answered. Of those, only number 4 is open: under "follow the purpose", the special levies would go to capital too. Nothing in `mappings/` or `output/` has changed yet.
 
 ## Sources
 

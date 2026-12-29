@@ -19,7 +19,7 @@ export type Flow = 'from' | 'to'
 /** Money coming in: each sum is positive when money comes in (the rows' amounts reversed). */
 const IN = ['own_f', 'own_w', 'own_o', 'gov_p', 'gov_f', 'gov_c', 't_prop', 't_ltt', 't_gen', 'res', 'charged', 'div_in'] as const
 /** Money going out: each sum is the rows' amounts as they are. */
-const OUT = ['charges', 'div_out', 'c_dir', 'c_out', 'c_gr', 'debt_i', 'debt_p', 'tores', 'tocap'] as const
+const OUT = ['charges', 'div_out', 'c_dir', 'c_out', 'c_gr', 'debt_i', 'debt_p', 'tores', 'tocap', 'invest'] as const
 export type SumKey = (typeof IN)[number] | (typeof OUT)[number]
 export const SUM_KEYS: readonly SumKey[] = [...IN, ...OUT]
 const COMES_IN = new Set<SumKey>(IN)
@@ -27,7 +27,7 @@ const COMES_IN = new Set<SumKey>(IN)
 /** A program's rows in a year, added up: the sums, and what the Revenues and Expenses measures show for it. */
 export interface ProgramSums { code: string; v: Record<SumKey, number>; rows: number; amount: number; revenues: number; expenses: number }
 
-// Our statement's lines, and the City's category that stays with a corporate account's own revenue
+// Our statement's lines
 const REVENUE: Record<string, SumKey> = {
   'Provincial support': 'gov_p', 'Federal support': 'gov_f', 'Expected COVID-19 support': 'gov_c',
   'Property tax and special levies': 't_prop', 'Land transfer tax': 't_ltt',
@@ -38,20 +38,19 @@ const EXPENSE: Record<string, SumKey> = {
 }
 const TRANSFER: Record<string, SumKey> = {
   'Contributions from reserves': 'res', 'Parking Authority earlier earnings': 'res', 'Debt principal': 'debt_p',
-  'Contributions to reserves': 'tores', 'To capital': 'tocap',
+  'Contributions to reserves': 'tores', 'To capital': 'tocap', Investments: 'invest',
 }
-const CHARGES = 'Internal charges', DIVIDEND = 'Parking Authority dividend', DEVELOPMENT = 'Development charges'
+const CHARGES = 'Internal charges', DIVIDEND = 'Parking Authority dividend'
 
 /**
  * The sum a row goes into, or null if it fits none. line is our statement's line (for a transfer, its kind);
- * adj is the row's category in our statement; corporate says whether its program is a corporate account.
+ * corporate says whether its program is a corporate account.
  */
-export function kindOf(type: string, line: string, adj: string, amount: number, corporate: boolean): SumKey | null {
+export function kindOf(type: string, line: string, amount: number, corporate: boolean): SumKey | null {
   if (type === 'revenue') {
     if (REVENUE[line]) return REVENUE[line]
     if (!OWN[line]) return null
-    // A corporate account's other revenue is general revenue, except development charges, which are for set uses
-    return corporate && adj !== DEVELOPMENT ? 't_gen' : OWN[line]
+    return corporate ? 't_gen' : OWN[line]   // a corporate account's other revenue is general revenue
   }
   if (type === 'expense') {
     if (line === CHARGES) return amount < 0 ? 'charged' : 'charges'
@@ -79,7 +78,7 @@ export function programSums(c: Common, d: YearData): Map<string, ProgramSums> {
   if (!corporate.size) throw new Error(`No corporate accounts are listed for ${d.year}`)
   for (let r = 0; r < d.n; r++) {
     const code = label(d, 'program_code', r), type = label(d, 'type', r), a = d.amount[r]
-    const k = kindOf(type, label(d, 'line', r), label(d, 'adj_category', r), a, corporate.has(code))
+    const k = kindOf(type, label(d, 'line', r), a, corporate.has(code))
     if (!k) throw new Error(`${d.year}, source row ${d.sourceRow[r]}: a ${type} row on the line "${label(d, 'line', r)}" fits no part of the two bars`)
     let p = m.get(code)
     if (!p) { p = { code, v: zero(), rows: 0, amount: 0, revenues: 0, expenses: 0 }; m.set(code, p) }
@@ -143,7 +142,7 @@ export function allMoney(programs: ProgramSums[], scope: Scope): AllMoney {
   let tax = sub.t_prop + sub.t_ltt + sub.t_gen
   let othIn = sub.charged + sub.div_in, othOut = sub.charges + sub.div_out
   const costs = [sub.c_dir, sub.c_out, sub.c_gr]
-  const debt = sub.debt_i + sub.debt_p, toRes = sub.tores + sub.tocap
+  const debt = sub.debt_i + sub.debt_p, toRes = sub.tores + sub.tocap + sub.invest
   let ref = 0, gen = 0, costsIn = 0
   // 1
   if (scope === 'group') {
@@ -235,7 +234,7 @@ export const PARTS: Record<Flow, Part[]> = {
     { name: 'Grants and transfers', fill: '#00b894', dark: true, subs: [] },
     { name: 'Debt charges', fill: '#2a4a9e', dark: false, subs: [['debt_i', 'Interest (our estimate)'], ['debt_p', 'Borrowing repaid (our estimate)']] },
     { name: 'To other City programs', fill: '#c49ef0', dark: true, subs: [] },
-    { name: 'To reserves and capital', fill: '#a3195b', dark: false, subs: [['tores', 'To reserves'], ['tocap', 'To capital']] },
+    { name: 'To reserves and capital', fill: '#a3195b', dark: false, subs: [['tores', 'To reserves'], ['tocap', 'To capital'], ['invest', 'Investments']] },
     { name: 'To general revenue', fill: '#257de0', dark: false, subs: [] },
     { name: 'Refunds of taxes and fees', fill: '#8a96a1', dark: true, subs: [] },
   ],

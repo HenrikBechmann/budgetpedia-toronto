@@ -615,8 +615,8 @@ class Page:
     def statement_value(self, name, header):
         """What a line of a main table should show, as a list of acceptable dollar amounts by column name."""
         name = re.sub(r" \(.*", "", name)
-        renamed = {"To capital projects": "To capital", "Detailed budget": None}
-        name = renamed.get(name, name)
+        if name == "Detailed budget":
+            name = None
         if "normalized" in header.lower():
             for r in self.statement:
                 if name == (r["group"] or r["item"]):

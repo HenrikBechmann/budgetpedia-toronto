@@ -944,3 +944,326 @@ Done by the planner session on 2026-12-28. All eight findings are confirmed. The
 Henrik's reserve rule (J-11 and J-12) came while part D was running. It also reaches the code: `web/dashboard/src/allmoney.ts` treats a corporate account's development charges as a special case of revenue, and the skill's steps on outside money in reserves (lines 156 and 157) say to count such money as revenue. Both change with J-11 and J-12. The other scripts, mapping files and pages that treat these draws as revenue still have to be listed.
 
 *Added later on 2026-12-28: Henrik changed the reserve rule again. The gas tax, development charges and Planning Act money stay revenue, and Toronto Building's draws become revenue (J-13). So the paragraph above no longer applies, and what part C says about J-13 does. The final rule is in [the judgements file](../notes/2026-12-28-judgements-for-henrik.md#the-reserve-rule).*
+
+### Part E: housekeeping
+
+Done on 2026-12-29 by two subagents on Claude Opus, one for items 1, 2 and 6 and one for items 3 to 5. Findings only: nothing in the project was changed.
+
+**In short:** no High finding, and no wrong published figure. A rebuild from nothing gave the same files, spreadsheets and site. Four findings are Medium: three are gaps in our checks that could let a later mistake through, and one is that `README.md` still calls the project "early". The other 20 are Low.
+
+#### Item 1: rebuild from scratch
+
+**Everything came out the same.** On 2026-12-29 I cloned the repository at `1dc0f86` (the commit the live site was built from; the commits after it change only records in `notes/` and `sessions/`), copied the PDFs in, made a new virtual environment from `requirements.txt`, moved the made files aside, and ran each script as `CLAUDE.md` says.
+
+| What was rebuilt | Result |
+|---|---|
+| `working/`, 8 files | The same, byte for byte |
+| `data/summaries/`: 2026 tables, net budgets (866 rows), price index, population, staff positions for 8 years | The same, byte for byte |
+| `output/`: 32 yearly files, `staffing.csv` | The same, byte for byte |
+| All-years zip | The same, byte for byte, with the old zip in place. Without it, only the `produced_on` dates in two of its files differ |
+| Front page's chart and its CSV; the dashboard's 11 data files; the licences file | The same, byte for byte |
+| The newest spreadsheet of each year (5 for 2026, 4 for the others) | Every cell compared: 2,130,327 cells and 3,687 formulas, with links and styles. One cell differs in each file: the time that it was made |
+| The site | All 21 files built from the copy have the same checksums as the ones at https://budgetpedia.ca |
+| `check_organization.py`, `check_about.py` | Both pass |
+
+- **The dates match partly by luck.** `normalize_year.py` keeps the old `produced_on` date only when it finds the old file. With no old file it writes today's date, and today happens to be the date in the files. From tomorrow, a rebuild from nothing will differ in that column. The dashboard's main script also has its build date in it.
+- **The instructions have gaps (E-06).** A newcomer who runs only the commands in `CLAUDE.md` can't finish. The rebuild needed four things that they don't say: how to run `export_staffing.py` and `export_dashboard.py`, how to install and build the dashboard (`npm ci`, `npm run build` in `web/dashboard/`), and that most yearly commands must be run once for each year. `check_about.py` stops with `FileNotFoundError` until `export_staffing.py` has run.
+- **`export_products.py 2026` stops as documented today (E-07).** It says "product_notes.py needs a list of changes for each 2026 revision from 1 to 6". That is right when nothing is new, but it means that no command rebuilds a published spreadsheet to check it. I did it in a second copy, by taking the newest revision out of `revisions.csv` first.
+
+**Not checked:** how the spreadsheets look when opened, and the Google Sheets and Drive copies. The Python packages that ours depend on aren't pinned, and one came out newer than the project's (`rpds-py`), with no effect.
+
+#### Item 2: the source files
+
+**All of them are right.**
+
+- **`data/MANIFEST.sha256`:** 329 files listed, 329 match, and there are no source files on disk that it doesn't list.
+- **`data/products/revisions.csv`:** all 33 published spreadsheets match their checksums (5 for 2026, 4 for each other year), and the folder has no other spreadsheet.
+- **`ai-scripts/check_drive_sources.py`:** 325 PDFs and workbooks here, 325 on Drive, none missing or extra. It needs no sign-in. It compares names only, not contents, and it doesn't look at the 4 Statistics Canada zips.
+- **A small gap (E-08):** `data/articles/` has 2 PDFs in the manifest, but the "Source data" table in `CLAUDE.md` doesn't list the folder.
+
+#### Item 3: the documents against the files
+
+**Checked and found right**
+
+- **Names.** Every path, script and rule number in `CLAUDE.md`, `README.md`, both skills, `ai-scripts/README.md` and `sessions/README.md` exists. The rule numbers in the changelog's entry for today are in the years it says.
+- **Counts of source files.** 8 workbooks, 8 budget books, 8 financial reports, 27 agenda items, 261 budget notes (also by year), 11 variance reports and 4 Statistics Canada tables. The checksum list has 329 lines: the 327 files above, and two PDFs in `data/articles/`.
+- **`notes/known-data-problems.md`.** The totals, the gaps, the gas tax, development charge and Planning Act figures, the 32 of 88 program names, the 180 commitment items and the repeated rows match `working/`. So do about 100 rows picked by hand. I didn't check its page references.
+- **`CHANGELOG.md`, today's entry.** The table of surpluses, the range of $23.4 to $82.5 million, the $91.6 million of gas tax in all eight years, the new statement line, and 48 trend notes (43, plus 7, less 2).
+- **Versions.** `README.md`, `CLAUDE.md` and `revisions.csv` agree on 2026 revision 5 and revision 4 of the others.
+- **Links.** Every relative link in `README.md`, `CHANGELOG.md`, both skills and `docs/` opens a file. Of 17 outside links in `README.md` that I tried, 13 answer. The other four, to Statistics Canada, refuse automated requests (403), so I can't say if they work.
+- **The audit's recorded fixes.** I looked in the files for the fixes of A-01, A-02, B-02, B-06, B-08, C-01, C-04 to C-06 and D-01 to D-08. All were made. For D-08, step 3 of the skill still gives some yearly ratios as examples. The other rows (B-01, B-03 to B-05, B-07, B-09, C-02, C-03 and the J rows) weren't looked at again.
+
+**Wrong or out of date**
+
+- **`README.md` (E-31).**
+  - Line 5 says "Status: early". All eight years are restated, published and reviewed, and the dashboard is live.
+  - Under "Plan", item 1 says "This is done". Item 2, the dashboard, doesn't, though it has been live since 2026-12-23.
+  - "What's here" leaves out `web/` and `data/products/`. The row for `scripts/` mentions only the CSVs and the restated budgets.
+  - It says that the PDFs are "about 460 MB in total". They are about 631 MB (317 files). `.gitignore` line 1 has the same number.
+- **`CLAUDE.md` (E-32).**
+  - "**TypeScript** for anything on the web, later." The dashboard is in TypeScript now.
+  - The row for `mappings/` says what is in the folder, but leaves out these files that the scripts use: `{year}.journal-entries.csv`, `{year}.classification.csv`, `codes.services.csv`, `codes.categories.csv`, `codes.sub-categories.csv`, `lenses.csv`, `lens-levels.csv`, `lens-groupings.csv`, `lens-grouping-levels.csv`, `service-functions.city.csv` and `staff-positions.program-codes.csv`.
+  - `data/articles/` (two PDFs) isn't in the table of source folders.
+  - It calls `notes/2026-12-18-terminology-draft.md` "the full list" of terms. That note lacks four terms that `CLAUDE.md` has: net operating, investments, contribution from current, and statement base.
+- **`sessions/agenda.md` (E-33).** The section headed "Carryforward from Monday, December 28" is mostly out of date since today's update:
+  - Line 11: the last deploy is given as 1.8.2 from 480fa31. It is 1.9.0 from 1dc0f86.
+  - Line 31: stage 3 of cbrief-072 "is next", and the branch "isn't pushed". It is published. The line also quotes a sentence about "the budget's cash-basis accounting", and that reason was withdrawn on 2026-12-29 (`notes/2026-12-28-judgements-for-henrik.md` line 536).
+  - Line 35: splitting the TTC by the Wheel-Trans count is listed as work for 2027. It is done for 2020 to 2026, so 2027 only has to follow it.
+  - Line 37: "Net cost stays in the Measure menu". It is now *Net operating*, with the opposite sign.
+  - Line 53: add the CC BY 4.0 notice at the next revision. Done. I saw it in 2026 revision 5 and 2019 revision 4.
+  - Lines 33 and 57: six trend notes, and the corrections of December 20, are said not to have been reviewed. Part C reviewed both. Line 57 adds "The pages say so", and I no longer find that on the pages.
+  - Line 65: the surpluses $1,691.9 and $1,249.1 million are now $1,645.9 and $1,219.2 million. It also calls the entry for the special levies a contribution to reserves. It now goes to capital.
+  - Line 278: budget book totals for 2019 to 2022 "aren't" reconciled. `notes/known-data-problems.md` explains the difference for every year.
+  - Lines 282 and 296: the range of surpluses, and "$1,120.9M" going to capital in 2026, are from before today. The line "To capital" is now $1,736.6 million.
+- **Things that part D said, but that never got a row in `findings.md` (E-34).** They are still open:
+  - `check_function_groupings.py` and `pdf_page_image.js` aren't in `ai-scripts/README.md`.
+  - Adding a year means changing at least 13 lists of years. The skills name four (`export_staff_positions.py`, `export_staffing.py`, `export_dashboard.py` and `check_organization.py`). The others are in `export_working.py`, `export_net_budgets.py`, `product_notes.py`, `export_chart.py`, `check_about.py`, `check_codes.py`, `check_function_groupings.py`, `check_rows.py` and `check_page.py`. A tool with a short list passes without checking the new year. This will matter in 2027.
+  - The order in which to run the scripts isn't written anywhere but in part D's Report.
+- **Small wording (E-35).**
+  - `ai-scripts/README.md` says that `check_all_money.mjs` compares with the mock-up. Since today it doesn't.
+  - `mappings/lenses.csv`, the row for functions: the source says that each service code is placed in both groupings. Since cbrief-058 the Budgetpedia grouping places whole programs, as `lens-groupings.csv` says.
+  - `notes/known-data-problems.md` line 259 says "All five" services, and four bullets follow. It may be counting notes.
+  - The "Not covered yet" list in `prepare-budget-year` has matching program names between years. `codes.programs.csv` does that now.
+  - No other file links to `notes/2026-12-18-normalization-method.md`, Henrik's own method.
+  - `notes/cbrief-072-publishing.md` and `cbrief-072-wording.md` are finished records, but have no date in their names, unlike the other records.
+
+**What could be shorter: `CLAUDE.md`** (26.4 KB, E-36). No rule is lost in any of these. Together they save about 7.6 KB, or 29%. The savings are estimates.
+
+| Passage | Now | Where it could go | Saves about |
+|---|---:|---|---:|
+| The row for `mappings/` | 3.7 KB | A new `mappings/README.md`, one line for each file. It would also help readers on GitHub. Keep here: who changes them, that none hold amounts, and a link | 3.2 KB |
+| The commands under Tools | 2.5 KB | A new `scripts/README.md`, in the order that part D worked out, with the lists of years. Keep here: the setup, `normalize_year.py`, and the rules on publishing (never rebuild between review and `--published`) | 1.8 KB |
+| "Status", with a sentence for each year | 1.4 KB | Cut to: all eight years are restated, reviewed by separate Claude sessions and not by a person, and published; the latest revisions; the earlier ones stay public. The briefs have the rest | 1.0 KB |
+| The row for `budget notes/` | 1.0 KB | A new `notes/source-files.md`. Keep here: the total, that most of 2019's are staff's recommendations, and that `backgroundfile` in 2022 means the staff version | 0.8 KB |
+| The rows for `{year}.staff-positions.csv` and `output/` | 1.4 KB | The first is explained in the `prepare-staff-positions` skill. Keep "add up only the `total` and `book only` rows" and "2023 is staff's figures", and the rule on rerunning the all-years table | 0.8 KB |
+
+Keep as they are: Rules for working with the data, Agreed terms, Known problems, and Git.
+
+**What could be shorter: `sessions/agenda.md`** (60.8 KB, E-37). It could come down to about 20 KB.
+
+| Part | Size | Suggestion |
+|---|---:|---|
+| Lines 154–248: the dashboard's design, first thoughts, notes and views | 16.2 KB | Built. Can go, after moving any idea that wasn't built. I only skimmed these lines |
+| Lines 298–338: published files with their links | 8.0 KB | Must be kept, but not here. Move to its own file, such as `sessions/published-files.md`. `revisions.csv` doesn't have the links |
+| Lines 258–273: outline of an "Issues" page | 4.8 KB | Can go. It became "Weak points and issues" in the dashboard's About |
+| Lines 146–153: history of the web site | 3.2 KB | Can go, except where the snapshot of the old site is, and the idea of a page for outside reviews |
+| Line 31: "Next" | 3.1 KB | Replace with one line on part E |
+| Lines 288–295: staffing measures | 2.5 KB | Can go. Built by cbrief-042. The decisions are in the skill |
+| Lines 13–30: done on December 28 | 1.7 KB | Can go, except "Known and left after 1.8.2" |
+| Lines 121–133: "The order" | 0.9 KB | Can go. All seven steps are done, except the sentence after them |
+| Questions 1, 2 and 4 | 0.4 KB | Settled, can go |
+
+Must stay: the rules since the deploy, the January chart with corrected figures, "Worth remembering", questions 3 and 5, the things nobody has checked, the general version of the skill, the ideas not yet built, and the Workboxes rules.
+
+**What could be shorter: `sessions/README.md`** (33.2 KB, E-38). It says "keep this page short". The rules take 6.3 KB and the tables 26.8 KB. The Queue has 43 rows, of which only pbrief-021 is open. Moving the finished rows to a page of their own, such as `sessions/history.md`, leaves about 7 KB. Cutting each finished row's status to a word and a date takes about 12 KB off the tables, wherever they are. The details are in the briefs already. The rows also aren't in number order.
+
+**Skimmed or not checked:** the bodies of the older briefs; the page references in `notes/known-data-problems.md`; the changelog's entries before today, except their file names; the Google Drive links; the dated notes, which are records.
+
+#### Item 4: the briefs
+
+**Checked and found right**
+
+- 93 briefs and 93 rows. No brief is missing from the tables, no row lacks a file, and none is listed twice.
+- Every brief has commits. cbrief-001 to 003 and pbrief-001 aren't named in a commit message, but their files are in the history.
+- pbrief-021 says `running`, which is right while part E is open.
+
+**The front matter is wrong (E-39)**
+
+| Brief | It says | It should say |
+|---|---|---|
+| cbrief-065 | `running` | `done`: reviewed and deployed 2026-12-27 |
+| cbrief-072 | `running`, "stop 2 is next" | `done`: published and deployed 2026-12-29 |
+| pbrief-015 | "placements proposed, waiting for Henrik" | `done`: approved 2026-12-22 |
+| cbrief-045 | "not built or deployed; awaiting Henrik's look … and the joint review" | `done`: reviewed and deployed 2026-12-23 |
+| cbrief-042, 043, 044, 046 | "not deployed", a stale build, or a fault left for the next build | `done`: reviewed and deployed 2026-12-23. cbrief-047 fixed the fault |
+| cbrief-036, 037, 038, 040 | "not deployed". 040 also says "ready for review" | `done`: reviewed 2026-12-22, deployed 2026-12-23 |
+
+26 briefs add more after the status word (036 to 038, 040 to 049, 061 to 063 and 072; pbriefs 010 to 012 and 014 to 019). The rules allow only one of four words, so a search by status can't be trusted. All the wrong ones above but cbrief-065 come from these additions, which nobody updates.
+
+**The row in the tables is out of date (E-40)**
+
+| Row | It says | Now |
+|---|---|---|
+| cbrief-041 | "built, not deployed … fresh check next" | Reviewed 2026-12-22, deployed 2026-12-23 |
+| cbrief-042 to 046 | "not deployed", or waiting for a joint review | Reviewed and deployed 2026-12-23 |
+| cbrief-037 to 040 (Done) | "not deployed", or points that wait for Henrik | Deployed 2026-12-23 |
+| cbrief-063 | "deployed", and then "deploys with it" | Take out the second |
+| cbrief-035 (Done) | "follow-up 3 and the wording wait for Henrik" | Follow-up 3 was approved 2026-12-22 and done in cbrief-037; the wording went live 2026-12-23 |
+| cbrief-057 | "one review will cover both" | That review is done, in cbrief-059 |
+| pbrief-011, 012 | "next: a coding brief" | Built by cbrief-042 and cbrief-043 |
+| pbrief-017, 018, 020 | cbrief-055, 060 and 061 "will build it" | Built and deployed |
+
+**Reviews (E-41).** Only cbrief-047 was never reviewed. Its Review says "(none yet)", and its Report and its row say so too. It changed five small things just before the first deploy. Later reviews looked at the same screens. cbrief-050 says "only if Henrik asks". The reviews of cbrief-002, 030 to 032 and 057 are in another brief, and each says which. The planning briefs were approved by Henrik instead.
+
+**Not checked:** whether each Review's follow-ups were all done. I read the start of the reviews and searched them for open words, not every line.
+
+#### Item 5: files and code that nothing uses
+
+**Checked and found right**
+
+- No `.DS_Store`, `__pycache__`, log or build file is in git, and `.gitignore` covers them. The two PDFs in `data/articles/` and `web/.firebase/` are ignored too. No stashes.
+- Every script in `scripts/`, every tool in `ai-scripts/` and every file in `web/public/` is used or described somewhere.
+- TypeScript's check for unused names finds nothing. Every style in `index.css` is used; some class names are put together in the code. The one export that looks unused, `comparisonTotal` in `allmoney.ts`, is used by `check_all_money.mjs`. That tool passes at this commit.
+
+**Found**
+
+| What | How I know | Do outside readers use it? | Size | Keep? |
+|---|---|---|---|---|
+| The branch `cbrief-072` and its folder `budgetpedia-toronto-cbrief-072`, beside the project (E-42) | Merged into `main` by 0184166. The folder has no uncommitted work, and the branch isn't on GitHub | No | 167 MB | No. Remove both, after Henrik agrees |
+| `data/summaries/2026.expenditures.csv` and `2026.revenues.csv` (E-43) | Only the script that writes them names them, and `CLAUDE.md` | They may. They are the City's own tables | 36 KB | Yes. Say in `CLAUDE.md` that they are for readers |
+| `notes/2026-12-24-where-the-money-comes-from-mockup.html` and `2026-12-25-support-table-mockup.html` (E-43) | Since today no tool reads them. Finished briefs link to them | Unlikely | 239 KB | Yes, as records. Deleting them breaks the links in the briefs |
+| 58 `export` words in `web/dashboard/src` (E-44) | The name is used only inside its own file, and no tool in `ai-scripts/` uses it | No | None | Leave them. They do no harm. Take each away when its file is next changed |
+| `grouping_source` and `not_placed` in `lenses.json`, and `category_code` and `sub_category_code` in the `labels` of the year files (E-44) | The dashboard's code doesn't name the first two, except in a type. The last two are loaded with the other columns, and I found no use by name | No | Small | Leave the first two. Look again at the codes if the files must get smaller |
+| `notes/.gitkeep` and `sessions/.gitkeep` (E-44) | The folders have files in git | No | 0 | No. The three under `data/` are needed, because those folders have no other file in git |
+
+`notes/2026-12-24-taxes-and-general-revenue-by-program.csv` looks like a record, but `check_all_money.mjs` reads it. Don't move it.
+
+`output/{year}.by-category.csv` and the reconciliation files are written and never read by a script. They are there for readers, and the pages cite them. `service-functions.budgetpedia.csv` and `category-names.2019-2026.csv` are explained in `CLAUDE.md`, so they aren't findings.
+
+**Not checked:** the dashboard in a browser, and whether anyone outside downloads a given file.
+
+#### Item 6: which checks can pass while the thing they check is wrong
+
+I read the checks, then planted mistakes in a copy, one at a time, and put each one back (`git status` was clean after each). The first 27 trials are in the table. A 28th set changed 473 figures, page numbers, quotes and row numbers in three yearly pages.
+
+**In short: changes to the City's rows and to our calculated figures are caught well. Changes to an approved decision, a note, a typed table or a link are mostly not.** 14 of the 27 were caught, and 13 were missed. None of the planted mistakes is in the real files.
+
+| # | What was planted | Caught? | By which check, or which ones passed |
+|---|---|---|---|
+| 1 | $1 million added to a row of `working/2025` | Yes | `normalize_year.py` ("row 5000 has changed"), `check_rows.py` |
+| 2 | A row dropped from `working/2023` | Yes | Both ("row 7000 is missing") |
+| 3 | A row doubled in `working/2022` | Yes | Both ("row 9000 is repeated") |
+| 4 | A sign swapped in `working/2024` | Yes | Both |
+| 5 | $5 million moved between two rows of `output/2024`, so that the total stays the same | Yes | `check_rows.py`, `export_all_years.py`, `check_all_money.mjs` |
+| 6 | Rule C35 of 2024 also takes "User Fees", $214.1 million or 1.4% of revenues | Yes | `normalize_year.py` (6 checks failed) |
+| 7 | The same, with the expected figures changed to fit | **No** | All the main checks pass. Two hints: the all-years guide's count of offset rows is wrong, and `check_page.py` lists 19 failures but ends as a success |
+| 8 | $49.1 million of 2025 property assessment put under grants (E04) | Yes | `normalize_year.py` |
+| 9 | The same, with the expected figures changed to fit | **No** | Everything passes, and the all-years zip is written. `check_page.py` lists 4 failures but ends as a success |
+| 10 | The program codes of Exhibition Place and the Zoo swapped | Yes | `check_organization.py`, `check_codes.py`, `export_all_years.py` |
+| 11 | Fire Services left in its old area for one year too many (2023) | **No** | Six checks pass, `check_organization.py` among them |
+| 12 | Fire Services put in the function group of City Council | **No** | `check_function_groupings.py`, the dashboard's export and `check_all_money.mjs` pass |
+| 13 | A trend note's $316.1 million changed to $361.1 million | **No** | The dashboard and the all-years zip are written with it |
+| 14 | The same kind of change in a note on the property tax page | **No** | `export_support.py`, `check_support.mjs` pass |
+| 15 | A staffing estimate of 36 positions changed to 63 | **No** | `export_staffing.py`, `check_about.py`, `check_staffing.mjs` pass |
+| 16 | 1,023.1 positions changed to 1,203.1 in the 2025 staff table, though the City's words beside it say 1,023.1 | **No** | The same three pass. The average pay falls by 15% |
+| 17 | The 2022 price index changed from 153.7 to 157.3 | **No** | `export_chart.py`, `check_about.py`, `export_all_years.py`, `check_all_money.mjs` pass. Every 2022 figure in 2026 dollars moves by 2.3% |
+| 18 | A figure in the net budgets table | Yes | `check_all_money.mjs`, `export_net_budgets.py --check` |
+| 19 | Front page: the 2024 .ods link leads to 2023's file, and the "Last updated" date is old | **No** | `export_chart.py`, `export_dashboard.py` and the build pass, and the dashboard copies the wrong link |
+| 20 | About: $91.6 million changed to $96.1 million | Yes | `check_about.py` |
+| 21 | About: "six programs" changed to "eight programs" | Yes | `check_about.py` |
+| 22 | About: a figure that comes from a document, changed in the text and in the check's own list | **No** | `check_about.py` looks only for the same words. This covers 7 phrases |
+| 23 | An amount in `support.json` | Yes | `check_support.mjs` (3 of 6 checks failed) |
+| 24 | The all-years guide's count of rows | Yes | `export_all_years.py` |
+| 25 | $100 million added to a line of `output/2023.statement.csv` | Yes | `export_all_years.py`, `export_dashboard.py`, `check_all_money.mjs` |
+| 26 | Property tax page: money drawn from reserves listed as the Parking Authority dividend, $740 million in 2024 | **No** | `export_support.py`, `check_support.mjs` pass, because the parts still add up |
+| 27 | A PDF page number in a rule's source | **No** | Nothing reads the sources in `mappings/` |
+
+**The yearly pages.** `check_page.py` was run on changed copies of the pages for 2026, 2023 and 2020:
+
+| What was changed | Changed | Caught |
+|---|---:|---:|
+| Figures | 120 | 37 (31%) |
+| Page numbers of PDFs | 120 | 61 (51%) |
+| Words inside quotation marks | 113 | 51 (45%) |
+| Row numbers | 120 | 60 (50%) |
+| **All** | **473** | **209 (44%)** |
+
+- **Even the 2026 headline isn't tied to anything.** On the 2026 page, the checker lists the operating surplus in the sentences of line 17 ($1,219.2 million) as "not checked". About half of all claims are: 498 of 954 on the 2026 page.
+- **It always ends as a success.** With 19 failures it still returns 0 (`ai-scripts/check_page.py`, last lines), so a session that runs it with other checks can miss them.
+- **The caught share is a low estimate.** Some of the quotation marks hold our own terms, not the City's words.
+
+**Three small checks would catch 12 of the 13.** I tried the first two in a copy, and did the third by hand on the live links.
+
+1. **Changed decisions.** List every row of `mappings/` that differs from the last published commit while its approval date is the same. A trial of about 25 lines named the exact row in all nine cases above that change a mapping (7, 9, 11 to 15, 26 and 27), and nothing on the clean files. Run over the project's history, it would have named no change to a code, group, year or amount since December 26. It would have named rewordings of reasons and notes, such as those of December 29. It can only ask "was this approved?". The answer is still a person's.
+2. **The tables taken from sources.** `export_net_budgets.py` has `--check`, which found trial 18 in a second. `export_staff_positions.py` and `export_statscan.py` have none. They do give the same files again (item 1), so the same option would catch 16 and 17.
+3. **The front page's links.** Drive's public page for each link has the file's name in its title. I read all 16 today: each one is the right year and the newest revision (5 for 2026, 4 for the others).
+
+That leaves the "Last updated" date (part of 19) and the seven phrases in About from documents (22). They need a person's eye, or a list of phrases with file and page.
+
+**Also checked on the real files, and right:**
+
+- **Areas in the Organization lens.** I compared each program's area with the subtotal it stands under in that year's budget book, from `2019-2026.net-budgets.csv`: 400 agree, none differs, and 7 book lines have no program of ours (the Community Housing subsidy and the FIFA-only lines). The same comparison finds trial 11. It isn't in the project's checks.
+- **Staffing estimates.** I worked out 53 of the 54 estimates made by the two plain methods ("all operating" and "book total less capital") again, and all 53 are what their method gives. `export_staffing.py` doesn't check this.
+
+**What each of the checks doesn't say about itself**
+
+- **`expected_rows` and `expected_amount`** show that a rule still does what it did, not that it is what was approved. The brief says this already. Trials 7 and 9 show that nothing after them notices either.
+- **`compare_rules.py 2024 2025`** does show trial 7 (C35 goes from $33 to $246 million), in a list of nine rules that moved. It ends with "Problems: none".
+- **`check_all_money.mjs`, `check_staffing.mjs`, `check_support.mjs`** work out the figures a second way, but from the same mapping and staff files. A valid but wrong code, group or count is on both sides.
+- **`check_drive_sources.py`** compares names, not contents (item 2).
+
+**The fixes for D-01 to D-08 work.** I read those findings only after my own trials. I planted a mistake for six of them and read the changes for the other two.
+
+| ID | How it was checked | Result |
+|---|---|---|
+| D-01 | `Benefits` renamed in 2024 | `export_staffing.py` stops, names the category, and writes nothing |
+| D-02 | Trials 20 and 21 | `check_about.py` finds both. It can't find trial 22 |
+| D-03 | One estimate set to "proposed" | `export_staffing.py` stops and names the line |
+| D-04 | A `match_sub_category` column added for 2026 | `normalize_year.py` stops and names it |
+| D-05 | Read | 33 judgements about names are in `mappings/staff-positions.names.csv`, each with a reason, a source and an approval |
+| D-06 | `staffing.csv` rebuilt with an older date in it | The older date stays on all 468 rows |
+| D-07 | One year removed from `staffing.csv` (2019, 2021 and 2026 in turn) | `export_dashboard.py` stops, but with a bare `ZeroDivisionError` from `check_about.py` 110, which runs first. Its own clear message, "output/staffing.csv has no rows for 2021", comes only when that check is skipped (E-10) |
+| D-08 | Read | The skill's status includes 2019, and it points to the mapping files for the yearly ratios and levies |
+
+**The trend check.** `check_trend.mjs` was run in full in the copy, by itself: five parts one after another, from 18:35 to 19:09 EST. **All five passed**: 2,334 selections and 18,591 trends. Each part took 6 to 7½ minutes. The dashboard and data files were the rebuilt ones. No mistakes were planted for this check, so I can't say what it would miss.
+
+**Dividing it.** It can already run side by side:
+
+- `--part i/N` takes any N. Each selection belongs to one part, and the parts share nothing and write nothing.
+- Each part uses one core and about 400 MB, because each loads all eight years.
+- Five at once should take about as long as the slowest one, so 7 to 8 minutes instead of 34, if five cores are free. I didn't try that, because the heavy steps had to run one at a time.
+- Checks 4, 5, 10, 11, 13 and 14 run only in part 1. They can also be run on their own with `--only 4,5,10,11,13,14`.
+
+**Not checked in item 6**
+
+- `check_trend.mjs` and `check_drive_sources.py` had no planted mistakes.
+- The 27 trials are examples, not a full search. Mistakes in two places at once were tried only where the table says so.
+- The seven phrases in About from documents weren't compared with the documents.
+- One slip: a few seconds of small mapping trials, in the second copy, ran while the trend check was running. They share no files, so neither result is affected.
+
+#### The findings
+
+**No wrong figure was found.** All of these are places where a later mistake could pass, or where the instructions fall short. Medium is for a gap that could let a wrong figure or label reach readers.
+
+| ID | Rank | Finding, in one line | Evidence | Size | Suggested fix |
+|---|---|---|---|---|---|
+| E-01 | Medium | A row in `mappings/` can change after it was approved, and nothing notices, not even when the expected figures are changed with it | Trials 7, 9, 11 to 15, 26 and 27. `scripts/normalize_year.py`, `approved()` at line 105, checks only the form of the status | None today. In the trials: $214.1 million (1.4% of 2024 revenues), $49.1 million, $740 million | A small script, run before each publishing, that lists rows changed since the last published commit whose approval date is the same |
+| E-02 | Medium | `check_page.py` ends as a success even when claims fail, and it caught 44% of planted mistakes. About half of a page's claims are "not checked" | `ai-scripts/check_page.py`, the last three lines; 209 of 473 | None today: 0 failures on the 2024 and 2026 pages | Exit 1 when a claim fails. Tie the main figures of the first sections to the statement's lines |
+| E-03 | Medium | The staff tables and the price index and population tables have no check against their sources, so a changed value passes everything after them | Trials 16 and 17. `export_net_budgets.py` has `--check`; `export_staff_positions.py` and `export_statscan.py` don't | None today: both give the same files again. In the trials: 15% of one program's average pay, and 2.3% on every 2022 figure in 2026 dollars | Give both a `--check`, and run it before publishing |
+| E-04 | Low | Nothing checks that the front page's links lead to the right year and newest revision, or that its date is new. The dashboard copies the links from there | Trial 19; `scripts/export_dashboard.py` 742–752 | None today: all 16 links are right | Compare each link's file name on Drive with `revisions.csv`, after each publishing |
+| E-05 | Low | `check_organization.py` checks that the areas agree with each other, not with the budget books | Trial 11 | None today: 400 programs and years agree | Compare each program's area with the subtotal it stands under in `2019-2026.net-budgets.csv` |
+| E-06 | Low | The commands in `CLAUDE.md` don't rebuild everything: `export_staffing.py`, `export_dashboard.py`, `npm ci` and `npm run build` are missing, and `check_about.py` stops without the first | `CLAUDE.md`, "Tools" | None | Add the four commands, in order, and say which ones run once for each year |
+| E-07 | Low | There is no command that rebuilds a published spreadsheet to compare it. `export_products.py 2026` stops when nothing is new | Its message: "needs a list of changes for each 2026 revision from 1 to 6" | None | A `--check` that builds the newest revision in a temporary folder and compares the cells, or a sentence saying how |
+| E-08 | Low | `data/articles/` (2 PDFs) isn't in the table of source data | `CLAUDE.md`, "Source data"; `data/MANIFEST.sha256` | 2 files | Add a row |
+| E-09 | Low | Seven phrases in About with figures from documents are compared only with the same phrases typed in the check | Trial 22; `scripts/check_about.py` 28–36 | None found; not traced to the documents here | Look each figure up in the page or PDF that the list names |
+| E-10 | Low | When a year is missing from `output/staffing.csv`, the fix for D-07 stops the build, but the reader sees a `ZeroDivisionError` and not the message written for it | `scripts/check_about.py` 110 runs before `scripts/export_dashboard.py` 738 | None: nothing wrong can get out | Make the missing-year check before calling `check_about.check()` |
+| E-31 | Medium | `README.md` says "early", lists the live dashboard as a plan, leaves out two folders, and gives the wrong size for the PDFs | `README.md` line 5, "Plan", "What's here", line 58; `.gitignore` line 1 | 460 MB against 631 MB; no figure | Correct the five places |
+| E-32 | Low | `CLAUDE.md` has a line on TypeScript that is out of date, and leaves out 11 kinds of mapping file, `data/articles/`, and four terms from "the full list" | "Tools", "Data layers", "Source data", "Agreed terms" | Four places | Correct with E-36 |
+| E-33 | Low | The agenda describes cbrief-072 as unfinished, and has figures from before it | `sessions/agenda.md` lines 11, 31, 33, 35, 37, 53, 57, 65, 278, 282, 296 | 11 lines | Correct with E-37 |
+| E-34 | Low | Three gaps that part D described never got a row in `findings.md`, and are still open: two tools not listed, the lists of years, and the order of the scripts | Part D, items 3 and 4; `ai-scripts/README.md`; `prepare-staff-positions` line 143 | Two tools, at least 13 lists | Add the two tools; put the lists and the order in one place before 2027 |
+| E-35 | Low | Small wording that no longer holds in a tool's description, a lens's source, a data note and a skill; and three notes that are hard to find or to date | See item 3 | Four places and three notes | Correct the wording; name the method note in `CLAUDE.md` |
+| E-36 | Low | `CLAUDE.md` is read in every session, and about 29% of it could be elsewhere | See the table in item 3 | 7.6 of 26.4 KB | Move the passages to `mappings/README.md`, `scripts/README.md` and a note |
+| E-37 | Low | Most of the agenda is settled | See the table in item 3 | About 33 KB can go, and 8 KB can move, of 60.8 KB | Cut it, and give the published files their own page |
+| E-38 | Low | The queue holds 42 finished briefs | `sessions/README.md` lines 65 to 111 | About 26 of 33.2 KB | Move finished rows to their own page, with short statuses |
+| E-39 | Low | 12 briefs have a wrong status in their front matter | cbrief-036 to 038, 040, 042 to 046, 065, 072; pbrief-015 | 12 briefs | Correct them; allow only the one word |
+| E-40 | Low | 18 rows in the tables are out of date | cbrief-035, 037 to 046, 057, 063; pbrief-011, 012, 017, 018, 020 | See item 4 | Correct with E-38 |
+| E-41 | Low | cbrief-047 was never reviewed | Its Review section | Five small changes, live since 2026-12-23 | Accept, and say so in its Review |
+| E-42 | Low | The branch and folder of cbrief-072 are left over | `git worktree list` | 167 MB | Remove, with Henrik's agreement |
+| E-43 | Low | Two summary tables and two mock-ups that no script uses | See item 5 | 275 KB | Keep; say why in `CLAUDE.md` |
+| E-44 | Low | Small leftovers in the dashboard's code and data, and two `.gitkeep` files | See item 5 | Very small | Leave, except the two `.gitkeep` files |
+
+#### The planner's check of part E
+
+Done by the planner session on 2026-12-29. All 24 findings are confirmed, two with additions.
+
+- **The source files:** checked again, 329 of 329 match.
+- **The rebuild:** `working/`, `output/` and `data/summaries/` in the rebuilt copy are the same as ours. The site's files are the same as the live ones, except for one amount in the copy's `support.json`. That is trial 19 of the auditor's script, a planted mistake left in the copy's built folder. The build before it matches the live site.
+- **E-01:** a trend note's amount was changed in the copy, and the trial script named that row. `approved()` in `normalize_year.py` was read.
+- **E-02:** the 2026 surplus was changed on a copy of its page. `check_page.py` lists three failures, all in tables, and still ends as a success. So the surplus is tied to the statement in the tables, but not in the sentences of lines 17 and 73, where the reader meets it first. "Even the 2026 headline isn't tied to anything", in item 6, is true only of those sentences.
+- **E-05:** the comparison was run on the project's own files, with the same result: 400 agree and none differs.
+- **E-10:** repeated, with the same `ZeroDivisionError`.
+- **E-03, E-04 and E-06 to E-09:** the lines cited were read.
+- **E-31 to E-44:** the lines, sizes, statuses and folders cited were looked at. For E-31, add the paragraph of `README.md` that starts "The proposed approach is", which describes as a proposal what has been done. For E-35, add the opening comment of `check_all_money.mjs`, which still names the mock-up.
+- **E-42:** the folder holds no work of its own. Its PDFs are links to the ones here, so removing it doesn't touch them.
+
+**Not repeated:** the rebuild itself, the cell-by-cell comparison of the spreadsheets, the full trend check, 24 of the 27 planted mistakes, and the seven phrases in About (E-09).

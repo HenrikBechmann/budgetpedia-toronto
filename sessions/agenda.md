@@ -15,7 +15,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - **Recoveries and discounts are offsets, in every year** (Henrik, 2026-12-30). Every row of all eight years was checked by its label. Recoveries: all are taken off expenses, capital recoveries included, except three corporate or provincial rows that have their own approved rules (C38 in 2020, C21 in 2024, C40 in 2025). Discounts: all are offset, except the developer grants below.
 - **Decided: the developer grants stay an expense** (`TIEGs`, or `Tax Increment Equivalent Grant` in 2022 and 2023), and property tax is left alone (Henrik, 2026-12-30). The pages already say so under "Some tax rebates are counted as expenses". Don't propose it again.
 - **For the next deploy:** the trend note `solid-waste-recoveries-2023` (approved, Henrik, 2026-12-30) is in `mappings/trend-notes.csv` and the all-years zip, with the matching explanation on the 2026 page. The dashboard shows it only after it is built and deployed again, which needs Henrik's approval. Move its line in `CHANGELOG.md` to match.
-- **To do:** compare the figures on [Alex Freeman's page](https://freems88.github.io/budgetpedia-toronto-analysis/) with ours, once it has rebuilt from the 2026-12-29 files.
+- **Deferred (Henrik, 2026-12-30):** compare the figures on [Alex Freeman's page](https://freems88.github.io/budgetpedia-toronto-analysis/) with ours, once it has rebuilt from the 2026-12-29 files.
 
 ## Rules and facts to keep in mind
 

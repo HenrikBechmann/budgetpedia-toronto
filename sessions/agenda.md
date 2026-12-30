@@ -12,9 +12,10 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 
 - **Where things stand.** [cbrief-072](cbrief-072-the-audit-fixes.md) is published (2026-12-29): 2026 revision 5, revision 4 of 2019 to 2025, and dashboard 1.9.0. The next deploy needs a new approval.
 - **The audit is closed** (2026-12-30). [pbrief-021](pbrief-021-audit-of-the-work-so-far.md) has the evidence, and [findings.md](findings.md) has every finding and its outcome. The git tag `baseline-2026-12-30` marks the result (agreed, Henrik, 2026-12-29). No brief is open.
-- **For Henrik's approval:** a trend note for the expenses of Solid Waste and Transportation from 2025 to 2026, where the money recovered from capital projects moved from revenue to negative expenses.
+- **Recoveries and discounts are offsets, in every year** (Henrik, 2026-12-30). Every row of all eight years was checked by its label. Recoveries: all are taken off expenses, capital recoveries included, except three corporate or provincial rows that have their own approved rules (C38 in 2020, C21 in 2024, C40 in 2025). Discounts: one gap.
+- **For Henrik's approval:** treat the grants to developers based on added property tax (`TIEGs`, or `Tax Increment Equivalent Grant` in 2022 and 2023) as an offset to property tax, in all eight years. They are $29.3 million to $50.6 million a year, now counted as an expense. The surplus wouldn't change.
+- **For Henrik's approval:** a trend note for Solid Waste's expenses, 2023 to 2026. Its `Other Recoveries` rose from $1.2 million in 2022 to $46.8 million in 2025, then fell to $9.5 million in 2026. The 2023 budget notes (PDF p. 13) say that the blue box program moves to "full cost recovery" from July 1, 2023 to December 31, 2025. The reason given here before, capital recoveries, was wrong. Transportation's total needs no note. The 2026 page says that the files don't say why the recoveries fell: change that for Solid Waste at the same time.
 - **To do:** compare the figures on [Alex Freeman's page](https://freems88.github.io/budgetpedia-toronto-analysis/) with ours, once it has rebuilt from the 2026-12-29 files.
-- **Offered, not answered:** a planning brief for a version of `prepare-budget-year` that others can use. See "A general version of the skill" below.
 
 ## Rules and facts to keep in mind
 
@@ -126,7 +127,7 @@ Statistics Canada should publish both in January 2027.
 
 ## Other work, not ready for a brief
 
-- **A general version of the skill, to share** (agreed, Henrik, 2026-12-20): a version of `prepare-budget-year` that other people can use, such as for another city's budget.
+- **A general version of the skill, to share** (agreed, Henrik, 2026-12-20): a version of `prepare-budget-year` that other people can use, such as for another city's budget. **Waiting: "not quite yet" (Henrik, 2026-12-30). Don't raise it until Henrik does.**
   - Separate the method from the Toronto details, and change "Henrik approves" to the person responsible.
   - It can't run alone now. It relies on this project's scripts, mappings and files.
   - If possible, try it on another city's budget before sharing it.

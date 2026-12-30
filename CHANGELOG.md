@@ -11,17 +11,19 @@ The list starts on December 19, 2026, when the first spreadsheet was published. 
 
 ## 2026-12-30
 
-No figure changed, and no spreadsheet, data file in `output/` or dashboard page.
+No figure changed, and no spreadsheet or dashboard page.
 
 **Data files**
 
 - In `mappings/lenses.csv`, the source of *By functions* now names the plan for its two groupings. No grouping changed.
+- A new note in `mappings/trend-notes.csv`, and in the notes inside `output/2019-2026.normalized-budget.zip`, on Solid Waste's expenses from 2023 to 2026. Its recoveries rise from $1.2 million in 2022 to $46.8 million in 2025, then fall to $9.5 million in 2026. We think that this is mostly the change in who pays for the blue box program. The dashboard will show the note after its next update.
 
 **Guides and pages**
 
 - New guides: [what each mapping file holds](mappings/README.md), and [how to run the scripts](scripts/README.md), in order, with the checks before publishing.
 - `README.md` describes the project as it is now. The PDFs that aren't in the repository take 631 MB, not 460 MB.
 - The [2026 page](docs/2026-budget-restated.md) now says that the $342.2 million that Toronto Community Housing gets from the City is our sum of four amounts in the budget book, which doesn't print the total. It also says that the book doesn't name the payer of two of them, $6.3 million together.
+- The 2026 page also gives a likely reason for the fall in Solid Waste's recoveries, from the City's 2023 budget notes. It said before that the files don't say why.
 
 ## 2026-12-29
 

@@ -1,6 +1,6 @@
 ---
 title: Propose the dashboard's "By functions" lens, with a choice of groupings, starting with 2026
-status: done (approved by Henrik, 2026-12-22)
+status: done
 written: 2026-12-22
 depends_on: cbrief-036 (lenses and filters from mapping files), and its review; Henrik's decisions of 2026-12-20, 2026-12-21 and 2026-12-22 below
 ---

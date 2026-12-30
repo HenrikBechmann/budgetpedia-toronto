@@ -2,7 +2,7 @@
 
 Budgetpedia Toronto is building a consistent, traceable dataset of the City of Toronto's approved operating budgets, so that journalists, advocates and residents can compare them from year to year.
 
-**Status:** early. The City's spreadsheets have been exported to one CSV per year, and all eight budgets, 2019 to 2026, have been restated. Separate AI sessions have reviewed all eight, and the formatted spreadsheets for all eight. No separate person has reviewed any of them. The [dashboard](https://budgetpedia.ca/dashboard/) follows programs, services and categories across the years. [One table](output/2019-2026.normalized-budget.zip) has every row of all eight years, to download. A separate AI session has reviewed it, but no separate person has.
+**Status:** all eight budgets, 2019 to 2026, have been restated. The spreadsheets, the [table of all eight years](output/2019-2026.normalized-budget.zip) and the [dashboard](https://budgetpedia.ca/dashboard/) are public. Separate AI sessions have reviewed them, but no separate person has.
 
 **Start here:** [Toronto's 2026 operating budget, restated](docs/2026-budget-restated.md) explains what was changed, the evidence and the weak points. There are pages like it for [2025](docs/2025-budget-restated.md), [2024](docs/2024-budget-restated.md), [2023](docs/2023-budget-restated.md), [2022](docs/2022-budget-restated.md), [2021](docs/2021-budget-restated.md), [2020](docs/2020-budget-restated.md) and [2019](docs/2019-budget-restated.md).
 
@@ -30,10 +30,10 @@ The City publishes a detailed operating budget spreadsheet each year, with rough
 ## Plan
 
 1. **Dataset:** combine the 2019–2026 spreadsheets into one table, with every row traceable to its source file. This is done.
-2. **Dashboard:** let people explore the data by program, category and year.
+2. **Dashboard:** let people explore the data by program, category and year. It has been [live](https://budgetpedia.ca/dashboard/) since December 23, 2026.
 3. **Later:** integrate with the Workboxes project.
 
-The proposed approach is to leave the City's original figures untouched and record each decision about matching programs across years in a separate table, with its reason and source. The data could then be viewed as published or adjusted for comparison.
+The City's original figures are left untouched. Each decision about matching programs across years is recorded in a separate table, with its reason and source.
 
 ## What's here
 
@@ -43,10 +43,12 @@ The proposed approach is to leave the City's original figures untouched and reco
 | `data/summaries/` | Summary tables copied from the City's budget books, in thousands of dollars; staff positions by program; and Toronto's yearly population and price index |
 | `data/MANIFEST.sha256` | Checksums for all source files |
 | `working/` | One CSV per year, with rows and labels exactly as published and the source row number added |
-| `mappings/` | Every approved change, with its reason and source |
+| `data/products/` | The formatted spreadsheets, with every published revision and its checksum |
+| `mappings/` | Every approved change, with its reason and source. [Its guide](mappings/README.md) has a line for each file |
 | `output/` | Restated budgets, with the City's original values alongside: one set of files per year, and all eight years in one table (`2019-2026.normalized-budget.zip`) |
 | `docs/` | Plain-language explanations of the restated figures, and the guide to the table of all eight years |
-| `scripts/` | The scripts that create the CSVs and the restated budgets |
+| `scripts/` | The scripts that create the CSVs, the restated budgets, the spreadsheets, the table of all eight years, and the figures for the front page and the dashboard. [Its guide](scripts/README.md) says how to run them |
+| `web/` | The web site, [budgetpedia.ca](https://budgetpedia.ca/): the front page and the dashboard |
 | `notes/` | Project notes and background |
 | `sessions/` | Planning and coding briefs, with review notes |
 | `ai-scripts/` | Small tools for looking things up and checking work |
@@ -55,7 +57,7 @@ The proposed approach is to leave the City's original figures untouched and reco
 
 The spreadsheets are in `data/summary by category/source/`.
 
-The budget books, annual financial reports, council agenda items, budget notes and variance reports are PDFs, about 460 MB in total. They are not stored in git, so a fresh clone won't include them.
+The budget books, annual financial reports, council agenda items, budget notes and variance reports are PDFs, about 631 MB in total. They are not stored in git, so a fresh clone won't include them.
 
 **Copies of the source files**, PDFs and spreadsheets, are in a [public folder on Google Drive](https://drive.google.com/drive/folders/1OHfr1esAZWI0ttugJ6hy3Cy3EGcFRRI4), with the same folder names as `data/`. It is updated by hand, so the newest files may not be there yet. To check that a copy is the one we used, compare its checksum with the one in `data/MANIFEST.sha256`.
 

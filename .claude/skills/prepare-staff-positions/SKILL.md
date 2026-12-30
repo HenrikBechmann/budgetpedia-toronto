@@ -56,7 +56,7 @@ The City counts positions by program only, in documents that don't always agree.
 
 ### 2. Tell the script about the year
 
-`export_staff_positions.py` stops at anything it can't read or explain. That's how unread sentences are found. Add the year to `YEARS`, then to these lists, reading each sentence as you go:
+`export_staff_positions.py` stops at anything it can't read or explain. That's how unread sentences are found. Add the year to `YEARS` in `scripts/export_dashboard.py`, then to these lists, reading each sentence as you go:
 
 | List | What to give |
 |---|---|
@@ -140,7 +140,7 @@ Before any trend in pay, take off what capital projects pay back for staff. Coun
 
 Which of the City's categories are pay, capital recoveries or support is in `mappings/staffing-categories.csv`, by year. The script stops at a category that isn't listed, at a listed one with no rows, and at a row that Henrik hasn't approved.
 
-Then add the year to `YEARS` in `scripts/export_staffing.py`. `export_dashboard.py` and `check_organization.py` have lists of years of their own.
+The year must also be in `YEARS` in `scripts/export_dashboard.py`, the one list that every script uses (`scripts/README.md`, "Adding a year").
 
 ### 8. Check
 

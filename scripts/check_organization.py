@@ -1,7 +1,8 @@
 """Check the program codes and the Organization lens mappings against the City's files.
 
-Reads working/{year}.operating-budget.csv for 2019 to 2026, and these files in mappings/:
-codes.programs.csv, codes.org-areas.csv, program-organization.csv,
+Reads working/{year}.operating-budget.csv for 2019 to 2026, the table of net expenditures
+in data/summaries/2019-2026.net-budgets.csv, and these files in mappings/:
+codes.programs.csv, codes.org-areas.csv, program-organization.csv, program-book-net.csv,
 organization-sources.csv, program-scope-changes.csv, lens-notes.csv, filters.csv
 and program-filters.csv.
 
@@ -16,6 +17,11 @@ Checks, and stops on the first kind of failure:
   every year of the range, in the same group and with the same name;
 - the program column lists the unit's display names over the range, in order;
 - a placement that is ours rather than the City's has a note saying why;
+- each program's area in each year is the one whose subtotal it stands above in that
+  year's budget book, and each agency is under the agencies' total. The lines without
+  a program (BOOK_ONLY), and the programs without a line there (NO_LINE), are listed
+  below with the reason. Any other stops the script. The book doesn't split the
+  agencies into large and other, so that split isn't checked;
 - every year has a source table, every code that another file names exists, and
   every row is approved (withdrawn area codes are kept, so they aren't reused,
   but nothing may point to them);
@@ -30,14 +36,33 @@ runs it on every build:
     .venv/bin/python scripts/check_organization.py [--mappings DIR]
 """
 import csv
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 
+from export_dashboard import YEARS
+
 repo = Path(__file__).resolve().parent.parent
 MAPPINGS = repo / "mappings"  # a copy can be checked instead, to test a change: --mappings DIR
-YEARS = range(2019, 2027)
 GROUPS = {"City operations": True, "Agencies": True, "Corporate accounts": False, "Not a program": False}  # needs an area?
+BOOK = "data/summaries/2019-2026.net-budgets.csv"
+# Lines of the book's table that aren't a program of ours, with their years
+BOOK_ONLY = {
+    "Toronto Community Housing Corporation Subs": (range(2019, 2020), "the label as cut off in the 2019 book: see the next one"),
+    "Toronto Community Housing Corporation Subsidy": (range(2020, 2024), "the detailed budget has no row for it: it's inside other housing programs"),
+    "City Manager's Office (FIFA Only)": (range(2025, 2026), "part of P10, whose other line, without FIFA, is compared"),
+    "City Manager Services (FIFA Only)": (range(2026, 2027), "part of P10, whose other line, without FIFA, is compared"),
+}
+# Programs placed in an area or with the agencies that have no line under one in the book, with the years
+NO_LINE = {
+    "P03": (range(2023, 2027), "Arena Boards: under the corporate accounts from 2023. Kept with the agencies (Henrik, 2026-12-21)"),
+    "P04": (range(2023, 2027), "Community Centres: under the corporate accounts from 2023. Kept with the agencies (Henrik, 2026-12-21)"),
+    "P44": (YEARS, "Solid Waste Management Services: with the non-levy operations, below the City's totals"),
+    "P47": (range(2019, 2024), "Toronto Atmospheric Fund: the table doesn't list it before 2024"),
+    "P51": (YEARS, "Toronto Parking Authority: with the non-levy operations, below the City's totals"),
+    "P58": (YEARS, "Toronto Water: with the non-levy operations, below the City's totals"),
+}
 
 
 def read(name):
@@ -54,6 +79,61 @@ def fail(problems, what):
     if problems:
         raise SystemExit(f"check_organization: {what}:\n  " + "\n  ".join(problems[:20])
                          + (f"\n  ... and {len(problems) - 20} more" if len(problems) > 20 else ""))
+
+
+def plain(label, drop=""):
+    """A label without case, punctuation and "Sub-Total", and with "and" for "&"."""
+    text = re.sub(r"[^a-z0-9 ]", " ", label.lower().replace("&", " and ").replace("sub-total", ""))
+    return " ".join(w for w in text.split() if w not in drop.split())
+
+
+def check_book(shown, placement):
+    """Each program's area against the subtotal that it stands above in the budget book. Returns the number compared."""
+    small = "toronto the and office of city s for"  # words that the book and the detailed budget use differently in names
+    code, problems = defaultdict(set), []
+    for c, names in shown.items():
+        for y, name in names.items():
+            code[y, plain(name, small)].add(c)
+    for r in read("codes.programs.csv"):
+        for y in span(r["years"]):
+            code[y, plain(r["published_name"], small)].add(r["code"])
+    for r in read("program-book-net.csv"):
+        if r["book_label"] and "|" not in r["book_label"] and not r["together_with"]:
+            for y in span(r["years"]):
+                code[y, plain(r["book_label"], small)].add(r["program_code"])
+    with open(repo / BOOK, encoding="utf-8-sig") as f:
+        book = list(csv.DictReader(f))
+    compared, only = set(), set()
+    for y in YEARS:
+        lines, done = [], False
+        for r in (r for r in book if r["year"] == str(y) and not done):
+            if r["kind"] == "line":
+                lines.append(r["label"])
+                continue
+            done = r["label"] == "TOTAL - AGENCIES"  # the corporate accounts and the totals below it have no areas
+            for label in lines:
+                if y in BOOK_ONLY.get(label, [()])[0]:
+                    only.add((label, y))
+                    continue
+                found = code[y, plain(label, small)]
+                if len(found) != 1:
+                    problems.append(f"{y}: the book's line {label!r} fits {len(found)} program codes: {' '.join(sorted(found))}")
+                    continue
+                c, = found
+                p = placement.get((c, y))
+                compared.add((c, y))
+                # The 2019 book cuts an area's name off, so the start of the name is enough
+                if p and not (p["group"] == "Agencies" if done else plain(p["area"]).startswith(plain(r["label"]))):
+                    problems.append(f"{y}: {c} {label!r} is in {p['area'] or p['group']!r}, but stands above {r['label']!r} in the book")
+            lines = []
+        if not done:
+            problems.append(f"{BOOK}: no table, or no total for the agencies, for {y}")
+    problems += [f"{y}: {c} {p['program']!r} has no line under an area in the book" for (c, y), p in placement.items()
+                 if GROUPS[p["group"]] and (c, y) not in compared and y not in NO_LINE.get(c, [()])[0]]
+    problems += [f"{y}: BOOK_ONLY names {label!r}, but the book has no such line" for label, (ys, _) in BOOK_ONLY.items()
+                 for y in ys if (label, y) not in only]
+    fail(problems, "areas against the budget books")
+    return len(compared), len(only)
 
 
 def check(quiet=False):
@@ -102,7 +182,7 @@ def check(quiet=False):
     fail(problems, "area codes")
 
     # Placements.
-    placed = defaultdict(list)
+    placed, placement = defaultdict(list), {}
     ours = 0
     for i, r in enumerate(read("program-organization.csv"), start=2):
         where = f"program-organization.csv line {i} ({r['program_code']} {r['years']})"
@@ -116,6 +196,7 @@ def check(quiet=False):
             if y not in shown[c]:
                 problems.append(f"{where}: the code has no name in {y}")
             placed[c].append(y)
+            placement[c, y] = r
         names = []
         for y in ys:
             if y in shown[c] and shown[c][y] not in names:
@@ -146,6 +227,7 @@ def check(quiet=False):
         if got != sorted(ys):
             problems.append(f"program-organization.csv: {c} is placed in {got}, but exists in {sorted(ys)}")
     fail(problems, "Organization lens placements")
+    compared, only = check_book(shown, placement)
 
     # Sources and the other files that name codes.
     years_with_source = {int(r["year"]) for r in read("organization-sources.csv") if r["status"].startswith("approved")}
@@ -200,6 +282,8 @@ def check(quiet=False):
     if not quiet:
         print(f"check_organization: {len(shown)} codes, {len(code_of)} name-years, {n} placements "
               f"({ours} rows are our own placement, each with a note); all match working/")
+        print(f"check_organization: {compared} programs by year stand under the same area in the budget books; "
+              f"{only} lines there have no program, each with its reason")
         for k in sorted(proposed):
             print(f"check_organization: the filter {k!r} is proposed, not approved; the dashboard leaves it out")
     return n

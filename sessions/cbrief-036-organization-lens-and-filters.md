@@ -1,6 +1,6 @@
 ---
 title: The dashboard's Organization lens, lenses and filters from data, and trends by organization
-status: done 2026-12-22, reviewed 2026-12-22 (fresh session) with follow-ups for cbrief-037 (not deployed)
+status: done
 written: 2026-12-21
 written_at: f7af57a
 depends_on: pbrief-010 (the Organization lens, approved by Henrik 2026-12-21); cbrief-035 (the dashboard's first version)

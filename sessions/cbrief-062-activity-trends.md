@@ -1,6 +1,6 @@
 ---
 title: Trends that follow activities, and services that change programs
-status: done, reviewed 2026-12-26: passes, with findings on the notes' wording
+status: done
 written: 2026-12-26
 written_at: 04aa3ef
 depends_on: pbrief-019 (activity codes and its seven answers, approved 2026-12-25)

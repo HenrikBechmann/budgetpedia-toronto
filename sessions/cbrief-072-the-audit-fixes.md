@@ -1,6 +1,6 @@
 ---
 title: The audit's fixes, in all eight years, published once
-status: running (stop 1 passed 2026-12-29; stages 1 to 5 done, on the branch; stop 2 is next)
+status: done
 written: 2026-12-28
 written_at: 3ac662c
 depends_on: pbrief-021 (every outcome approved by Henrik 2026-12-28)

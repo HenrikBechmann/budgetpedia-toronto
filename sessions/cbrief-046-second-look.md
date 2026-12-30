@@ -1,6 +1,6 @@
 ---
 title: Changes from Henrik's second look at the dashboard, before the deploy
-status: done 2026-12-23; looked at in a browser with cbrief-044's part 2, one small fault left for the next build (Henrik, 2026-12-23)
+status: done
 written: 2026-12-23
 written_at: 66493f8
 depends_on: cbrief-045

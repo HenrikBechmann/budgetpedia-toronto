@@ -1,6 +1,6 @@
 ---
 title: Propose codes for the City's activities, 2019 to 2026, so that trends can follow them
-status: done 2026-12-25 (approved by Henrik the same day; the trend notes' wording 2026-12-26)
+status: done
 written: 2026-12-25
 depends_on: pbrief-013 (service codes, approved 2026-12-22)
 ---

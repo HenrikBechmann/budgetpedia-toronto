@@ -1,6 +1,6 @@
 ---
 title: Staffing always visible, its averages named, positions per 100,000, a Break down choice in Trend, and small fixes, before the deploy
-status: done 2026-12-23 (commit bce6392; not built or deployed); awaiting Henrik's look, his answers to A to C, and the joint review of cbrief-042 to cbrief-045
+status: done
 written: 2026-12-23
 written_at: 5a0fef7
 depends_on: cbrief-042 (staffing measures), cbrief-044 part 1

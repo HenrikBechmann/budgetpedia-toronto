@@ -1,6 +1,7 @@
 """Copy Toronto's price index and population from Statistics Canada's tables into two small CSVs.
 
-    .venv/bin/python scripts/export_statscan.py
+    .venv/bin/python scripts/export_statscan.py            # read the tables, check them, write the CSVs
+    .venv/bin/python scripts/export_statscan.py --check    # compare the CSVs with the tables, and write nothing
 
 Reads   data/statscan/{release date}.{table number}-eng.zip   the full tables, as downloaded
 Writes  data/summaries/toronto.price-index.csv                annual all-items index, 2002 = 100
@@ -18,6 +19,7 @@ table's estimate status, below.
 
 import csv
 import io
+import sys
 import zipfile
 from pathlib import Path
 
@@ -67,14 +69,25 @@ def by_year(found, first, last):
     return dict(sorted(zip(years, found)))
 
 
-def write(name, header, lines):
-    with open(OUT / name, "w", newline="", encoding="utf-8") as file:
-        writer = csv.writer(file, lineterminator="\n")
-        writer.writerow(header)
-        writer.writerows(lines)
-    print(f"{name}: {len(lines)} years, {lines[0][0]} to {lines[-1][0]}")
+def write(name, header, lines, check):
+    """Write one CSV, or with --check compare it. False if it isn't what the tables give."""
+    out = io.StringIO()
+    writer = csv.writer(out, lineterminator="\n")
+    writer.writerow(header)
+    writer.writerows(lines)
+    data, years = out.getvalue().encode(), f"{len(lines)} years, {lines[0][0]} to {lines[-1][0]}"
+    if not check:
+        (OUT / name).write_bytes(data)
+        print(f"{name}: {years}")
+        return True
+    same = (OUT / name).exists() and (OUT / name).read_bytes() == data
+    print(f"{name} equals the tables: {years}" if same else f"{name} isn't what the tables give")
+    return same
 
 
+if sys.argv[1:] not in ([], ["--check"]):
+    sys.exit("Usage: export_statscan.py [--check]")
+check = bool(sys.argv[1:])
 items = [r for r in rows(PRICES, PRICE_AREA) if r["Products and product groups"] == "All-items"]
 index = by_year(items, 1971, int(PRICES[:4]) - 1)
 prices = []
@@ -93,7 +106,9 @@ for name, code, area, first, last in POPULATION:
         people.append([year, round(float(row["VALUE"]) * scale), area, status, BREAKS.get(year, ""),
                        name, row["VECTOR"]])
 
-write("toronto.price-index.csv",
-      ["year", "index_2002_100", "change_percent", "area", "source_file", "source_vector"], prices)
-write("toronto.population.csv",
-      ["year", "population", "area", "estimate_status", "note", "source_file", "source_vector"], people)
+same = [write("toronto.price-index.csv",
+              ["year", "index_2002_100", "change_percent", "area", "source_file", "source_vector"], prices, check),
+        write("toronto.population.csv",
+              ["year", "population", "area", "estimate_status", "note", "source_file", "source_vector"], people, check)]
+if not all(same):
+    sys.exit("Look at the difference before running this script without --check, which writes over it")

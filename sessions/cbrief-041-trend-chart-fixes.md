@@ -1,6 +1,6 @@
 ---
 title: The trend chart's names in one column at the right, trends charted as clicked, and the cbrief-040 review's follow-ups, before the deploy
-status: done 2026-12-22 (approved by Henrik 2026-12-22, with item 9's About section); the Housing note approved by Henrik 2026-12-22
+status: done
 written: 2026-12-22
 depends_on: cbrief-040 (done) and its Review (533f018); Henrik's decisions of 2026-12-22 in sessions/agenda.md ("Trend chart formatting") and below
 ---

@@ -1,6 +1,6 @@
 ---
 title: Staffing measures: pay and support per operating position, 2019 to 2026
-status: done (approved by Henrik, 2026-12-22)
+status: done
 written: 2026-12-22
 depends_on: cbrief-013 and cbrief-015 (the staff position tables); pbrief-010 (program codes); Henrik's decisions of 2026-12-19 and 2026-12-21 on staffing measures
 ---

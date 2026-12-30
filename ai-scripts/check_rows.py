@@ -23,6 +23,9 @@ from pathlib import Path
 from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from export_dashboard import YEARS  # noqa: E402
+
 MAIN = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 REL = "{http://schemas.openxmlformats.org/officeDocument/2006/relationships}"
 LABELS = ["program", "service", "activity", "expense_revenue",
@@ -88,7 +91,7 @@ def check(year):
 
 
 if __name__ == "__main__":
-    years = sys.argv[1:] or [str(y) for y in range(2019, 2027)]
+    years = sys.argv[1:] or [str(y) for y in YEARS]
     with ProcessPoolExecutor(4) as pool:
         results = [r for group in pool.map(check, years) for r in group]
     print("\n".join(line for _, line in results))

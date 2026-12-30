@@ -1,7 +1,9 @@
 """Copy a year's staff positions, split into operating and capital where the City
 gives the split.
 
-Usage: export_staff_positions.py YEAR
+Usage: export_staff_positions.py YEAR            read the documents, check them, write the year's table
+       export_staff_positions.py YEAR --check    compare the table with the documents, and write nothing
+       export_staff_positions.py --check         the same for every year
 
 Reads the City Council agenda items that approve the budget, in data/budget agendas/
       (for 2023, staff's budget notes in data/budget notes/ instead), and the table of
@@ -15,6 +17,7 @@ total, marked as an estimate. Nothing is written unless every check passes.
 """
 
 import csv
+import io
 import re
 import sys
 from collections import Counter
@@ -23,12 +26,12 @@ from pathlib import Path
 import pypdfium2 as pdfium
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from export_dashboard import YEARS
 from export_summaries import words
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 OUT = DATA / "summaries"
-YEARS = range(2019, 2027)
 FIELDS = ["year", "row", "program", "kind", "total_positions", "operating_positions",
           "capital_positions", "split", "total_source", "basis", "book_program",
           "book_positions", "difference", "note", "item", "quote", "source_file", "pdf_page"]
@@ -714,7 +717,8 @@ def capital_note(year, k, known):
     return f"{opening} {odds}: the nearest year with a split, {named(near)}, has {capital:,g} capital positions out of {total:,g}."
 
 
-def main(year):
+def main(year, check=False):
+    """Write the year's table, or with check compare it. False if it isn't what the documents give."""
     problems, skipped = [], []
     rows = build(year, problems, skipped)
     if problems:
@@ -846,18 +850,25 @@ def main(year):
         sys.exit("\n".join(problems[:40]) + f"\n{len(problems)} problems. Nothing was written.")
 
     out = OUT / f"{year}.staff-positions.csv"
-    with out.open("w", encoding="utf-8", newline="") as f:
-        writer = csv.DictWriter(f, FIELDS, lineterminator="\n")
-        writer.writeheader()
-        for n, r in enumerate(rows, 1):
-            only = r["kind"] == "book only"
-            writer.writerow(dict(
-                year=year, row=n, program=r["program"], kind=r["kind"], total_positions=show(r["total"]),
-                operating_positions=show(r["op"]), capital_positions=show(r["cap"]), split=r["split"],
-                total_source=r["total_source"],
-                basis=r.get("basis") or ("book estimate" if only else "recommended" if year == 2023 else "approved"),
-                book_program=r.get("book", ""), book_positions=show(r.get("book_value")), difference=show(r.get("gap")),
-                note=" ".join(r["notes"]), item=r["item"], quote=r["quote"].strip(), source_file=r["file"], pdf_page=r["page"]))
+    f = io.StringIO()
+    writer = csv.DictWriter(f, FIELDS, lineterminator="\n")
+    writer.writeheader()
+    for n, r in enumerate(rows, 1):
+        only = r["kind"] == "book only"
+        writer.writerow(dict(
+            year=year, row=n, program=r["program"], kind=r["kind"], total_positions=show(r["total"]),
+            operating_positions=show(r["op"]), capital_positions=show(r["cap"]), split=r["split"],
+            total_source=r["total_source"],
+            basis=r.get("basis") or ("book estimate" if only else "recommended" if year == 2023 else "approved"),
+            book_program=r.get("book", ""), book_positions=show(r.get("book_value")), difference=show(r.get("gap")),
+            note=" ".join(r["notes"]), item=r["item"], quote=r["quote"].strip(), source_file=r["file"], pdf_page=r["page"]))
+    data = f.getvalue().encode()
+    if check:
+        same = out.exists() and out.read_bytes() == data
+        print(f"{out.relative_to(ROOT)} equals the documents, all {len(rows)} rows" if same
+              else f"{out.relative_to(ROOT)} isn't what the documents give")
+        return same
+    out.write_bytes(data)
     report(year, rows, skipped, gaps, lines, out)
 
 
@@ -907,6 +918,11 @@ def report(year, rows, skipped, gaps, lines, out):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 2 or not sys.argv[1].isdigit() or int(sys.argv[1]) not in BOOK:
-        sys.exit("Usage: export_staff_positions.py YEAR")
-    main(int(sys.argv[1]))
+    args = sys.argv[1:]
+    check = args[-1:] == ["--check"]
+    years = args[:-1] if check else args
+    if len(years) > 1 or not (years or check) or not all(y.isdigit() and int(y) in BOOK for y in years):
+        sys.exit("Usage: export_staff_positions.py YEAR [--check], or --check for every year")
+    same = [main(int(y), check) for y in years or BOOK]
+    if check and not all(same):
+        sys.exit("Look at the difference before running this script without --check, which writes over it")

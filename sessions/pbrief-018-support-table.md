@@ -1,6 +1,6 @@
 ---
 title: A one-page support table for the whole City, from each group's budget down to the property tax
-status: done (approved by Henrik, 2026-12-25); the coding brief is cbrief-060
+status: done
 written: 2026-12-25
 depends_on: none (it doesn't touch the dashboard's files, so it can run beside cbrief-057 or cbrief-058)
 ---

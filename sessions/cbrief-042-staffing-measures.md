@@ -1,6 +1,6 @@
 ---
 title: Staffing measures in the dashboard (operating positions, pay and support per position), before the deploy; with three small fixes
-status: done 2026-12-22 (approved by Henrik 2026-12-22; parking tag operations added by Henrik the same day; About wording and CLAUDE.md lines approved by Henrik 2026-12-22); commits 8d931bb, 0ba700a; built, not deployed; click-through partly pending (Workboxes hold)
+status: done
 written: 2026-12-22
 depends_on: pbrief-011 (approved 2026-12-22, with both mapping files); the cbrief-041 check (its Review committed first); Henrik's decisions of 2026-12-22 below
 ---

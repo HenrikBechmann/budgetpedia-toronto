@@ -1,6 +1,6 @@
 ---
 title: The approved text and notices for the dashboard's deploy
-status: done 2026-12-23 (part 1 commit 4be6f70; built from 3481a73, not deployed); one small header fault, under cbrief-046, is left for the next build (Henrik, 2026-12-23)
+status: done
 written: 2026-12-23
 written_at: 5303c96
 depends_on: notes/2026-12-23-deploy-text.md (approved 2026-12-23)

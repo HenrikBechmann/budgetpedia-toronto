@@ -46,8 +46,10 @@ from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from export_dashboard import YEARS  # noqa: E402
+
 M = ROOT / "mappings"
-YEARS = range(2019, 2027)
 LEVELS = {
     "service": ("codes.services.csv", "service"),
     "activity": ("codes.activities.csv", "activity"),

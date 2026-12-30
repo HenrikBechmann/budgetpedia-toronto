@@ -1,6 +1,6 @@
 ---
 title: A combined measure for the dashboard, showing who pays for each program
-status: done (approved by Henrik, 2026-12-24); the coding brief is cbrief-055
+status: done
 written: 2026-12-24
 depends_on: none (Henrik's answer on the layout can come from the mock-ups)
 ---

@@ -1,6 +1,6 @@
 ---
 title: Count visits to the site with GoatCounter, without cookies
-status: done 2026-12-23, deployed
+status: done
 written: 2026-12-23
 written_at: b295f05
 depends_on: none

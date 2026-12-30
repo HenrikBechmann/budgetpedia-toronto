@@ -38,6 +38,7 @@ from pathlib import Path
 
 import pypdfium2 as pdfium
 
+from export_dashboard import YEARS
 from export_summaries import words  # (left, right, distance from top, text)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -270,6 +271,8 @@ def build(show=print):
     books, out = tables(), io.StringIO()
     writer = csv.DictWriter(out, COLUMNS, lineterminator="\n")
     writer.writeheader()
+    if sorted(books) != list(YEARS):
+        stop(f"organization-sources.csv has the books of {', '.join(map(str, sorted(books)))}, but YEARS in export_dashboard.py is {YEARS[0]} to {YEARS[-1]}")
     unexpected, seen, labels = [], set(), {(y, r["label"]) for y, b in books.items() for r in b["rows"]}
     for year, book in books.items():
         checked, off = add_up(year, book["rows"]), []

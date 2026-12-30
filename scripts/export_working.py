@@ -13,6 +13,8 @@ from pathlib import Path
 
 from openpyxl import load_workbook
 
+from export_dashboard import YEARS
+
 ROOT = Path(__file__).resolve().parent.parent
 SOURCE = ROOT / "data" / "summary by category" / "source"
 WORKING = ROOT / "working"
@@ -96,6 +98,8 @@ def read_rows(path, year):
 def main():
     # Read every year before writing, so a problem never leaves a partial update.
     results = {}
+    if list(SHEETS) != list(YEARS):
+        sys.exit(f"SHEETS has {', '.join(map(str, SHEETS))}, but YEARS in export_dashboard.py is {YEARS[0]} to {YEARS[-1]}. Nothing was written.")
     for year in SHEETS:
         path = find_workbook(year)
         results[year] = read_rows(path, year)

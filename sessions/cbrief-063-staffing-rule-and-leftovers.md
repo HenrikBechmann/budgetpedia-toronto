@@ -1,6 +1,6 @@
 ---
 title: The staffing rule for the City groupings, split bars, small leftovers, and the end of beta
-status: done, reviewed 2026-12-26: passes
+status: done
 written: 2026-12-26
 written_at: 04aa3ef
 depends_on: cbrief-061 (its review's five findings), cbrief-062 (deployed together)

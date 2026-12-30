@@ -7,10 +7,13 @@
 
 Reads docs/{year}-budget-restated.md and compares it with working/, output/, mappings/ and the City's PDFs.
 Every claim passes, fails or isn't checked. Failures and unchecked claims are listed with their line numbers.
+It exits with 1 when a claim fails, and with 0 otherwise, whatever is left unchecked.
 
 - "Not checked" means just that. Check those by other means.
 - A figure passes only against the thing that the page ties it to: a row number, a cited PDF page,
   a line of the statement, a label, or the parts of its own table.
+- Before "The idea behind it", a sentence that gives this year's operating surplus, revenues or expenses must have the
+  statement's amount, or it fails (HEADLINES). Older amounts, differences and "without" figures there aren't checked.
 - A figure of one or two digits passes against a PDF page only if the page has it with a dollar sign,
   a percent sign or a unit. A bare "47" is on too many pages to prove anything.
 - Some failures are false alarms: a figure that adds up several amounts on the cited page isn't on the page itself.
@@ -28,6 +31,7 @@ import argparse
 import csv
 import re
 import subprocess
+import sys
 import tempfile
 import unicodedata
 import urllib.parse
@@ -38,6 +42,9 @@ from pathlib import Path
 import pypdfium2
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from export_dashboard import YEARS  # noqa: E402
+
 LEFT_ALONE = "secure.toronto.ca"  # never requested, even with --web or through a redirect
 MOST_REDIRECTS = 10
 TOO_MANY = "too many redirects"
@@ -47,6 +54,16 @@ CACHE = Path(tempfile.gettempdir()) / "budgetpedia-pdf-text"
 # The budget book's file name. 2019 to 2021 have "Budget-Public-Book", and the programs' notes have only "Public-Book".
 BOOK = r"Budget-Summary|[Bb]udget-[Pp]ublic-[Bb]ook\.pdf"
 PROGRAM_NOTES = r"(?<![Bb]udget-)Public-Book"
+# Sentences before "The idea behind it" that give one of the year's main totals. Each must start a sentence and say "is"
+# or "are" with nothing before it, so that "Without any of the support, the surplus is" isn't one. The older total,
+# after "not", and the difference, before "lower", aren't the year's figures.
+OPENING_ENDS = "## The idea behind it"
+MONEY = r"(?P<now>\$[\d,.]*\d) (?:million|billion)"
+HEADLINES = [
+    rf"(?:^|(?<=[.!?] ))The (?P<item>operating surplus) (?:is|was) \$[\d,.]*\d (?:million|billion) (?:lower|higher): {MONEY}",
+    rf"(?:^|(?<=[.!?] ))The {MONEY} is not spare cash",
+    rf"(?:^|(?<=[.!?] ))(?:The |Normalized |The normalized )?(?P<item>operating surplus|[Rr]evenues|[Ee]xpenses) (?:is|are) {MONEY}(?! (?:lower|higher|more|less|of)\b)",
+]
 # How the pages name documents, and the words that the file's name contains. The file must also be in the page's
 # Sources list. Where several files fit, the year beside the name decides, and then the page's own year.
 DOCUMENTS = [
@@ -186,7 +203,7 @@ class Page:
         self.normalized = {int(r["source_row"]): r for r in read_csv(ROOT / f"output/{year}.normalized-budget.csv") if r["source_row"]}
         self.published = {side: sum(float(r["amount"]) for r in rows.values() if r["expense_revenue"] == side)
                           for side in ("Revenues", "Expenses")}
-        self.labels = {y: {r[c].strip() for r in self.rows(y).values() for c in LABEL_COLUMNS} for y in range(2019, 2027)}
+        self.labels = {y: {r[c].strip() for r in self.rows(y).values() for c in LABEL_COLUMNS} for y in YEARS}
         self.words = set()   # column names, row kinds and the like, from the output files
         for p in (ROOT / "output").glob(f"{year}.*.csv"):
             with open(p, encoding="utf-8", newline="") as f:
@@ -379,11 +396,30 @@ class Page:
         ends = [m.end() for m in re.finditer(r"(?:(?<!\bp)(?<!\bpp)[.?!]|:)[\"”)]*\s+(?=[\"“(\[$`A-Z−])", line)]
         return list(zip([0] + ends, ends + [len(line)]))
 
+    def check_headlines(self, line, figures):
+        """The main totals in the opening sections, against the statement."""
+        for pattern in HEADLINES:
+            for m in re.finditer(pattern, line):
+                item = (m.groupdict().get("item") or "operating surplus").capitalize()
+                amount = next(float(r["amount"]) for r in self.statement if (r["section"], r["item"], r["group"]) == ("Operating", item, ""))
+                for f in figures:
+                    if f.start <= m.start("now") < f.end:
+                        self.headlines += 1
+                        if f.equals(amount):
+                            f.passed = "the statement"
+                        else:
+                            f.failed = f"the statement's {item.lower()}: ${abs(amount) / 10**6:,.1f} million"
+
     def check_body(self):
         table, table_unit, table_cite = None, None, None
+        opening, self.headlines = True, 0
         for index, line in enumerate(self.text):
             number = index + 1
             if line.startswith("#"):
+                if line.startswith(OPENING_ENDS):
+                    opening = False
+                    if not self.headlines:
+                        self.add(number, "figure", "the year's operating surplus", "not checked", "no opening sentence gives it in words that this script knows")
                 if line.startswith("## Sources"):
                     for m in re.finditer(r"`(\d{4}[^`]+\.(?:pdf|xlsx))`", "\n".join(self.text[index:])):
                         at = index + 1 + "\n".join(self.text[index:])[:m.start()].count("\n")
@@ -412,6 +448,8 @@ class Page:
             figures = self.find_figures(line, table_unit if is_table else None)
             for start, end in self.sentences(line):
                 self.check_sentence(index, start, end, [f for f in figures if start <= f.start < end], is_table)
+            if opening and not is_table:
+                self.check_headlines(line, figures)
             if is_table:
                 self.check_table_row(index, table, cells, figures, table_cite)
                 table["rows"].append((number, cells, figures))
@@ -437,7 +475,7 @@ class Page:
             self.cited[index, c.start()] = (c.group(), page_numbers(c["pages"]), set())
         quotes = [m for m in re.finditer(r'"([^"]+)"', line) if start <= m.start() < end]
         codes = [m for m in re.finditer(r"`([^`]+)`", line) if start <= m.start() < end]
-        years = [self.year] + [int(y) for y in dict.fromkeys(re.findall(r"\b20\d\d\b", line)) if 2019 <= int(y) <= 2026 and int(y) != self.year]
+        years = [self.year] + [int(y) for y in dict.fromkeys(re.findall(r"\b20\d\d\b", line)) if int(y) in YEARS and int(y) != self.year]
 
         for m in re.finditer(r"\b[CDEGJR]\d\d\b", line[start:end]):
             self.add(number, "rule code", m[0], "passed" if m[0] in self.codes else "failed", "not in mappings/")
@@ -779,6 +817,7 @@ class Page:
         for kind in kinds + ["all"]:
             row = [sum(n for (k, r), n in counts.items() if r == result and kind in (k, "all")) for result in ("passed", "failed", "not checked")]
             print(f"{kind:20}{row[0]:>9}{row[1]:>9}{row[2]:>13}")
+        return row[1]
 
 
 if __name__ == "__main__":
@@ -789,4 +828,6 @@ if __name__ == "__main__":
     options = parser.parse_args()
     page = Page(options.year, options.page or ROOT / f"docs/{options.year}-budget-restated.md")
     page.run(options.web)
-    page.report()
+    failed = page.report()
+    if failed:
+        sys.exit(f"\n{failed} {'claim' if failed == 1 else 'claims'} FAILED. They are listed at the top")

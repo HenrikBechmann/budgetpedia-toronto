@@ -54,6 +54,8 @@ Once Henrik approves, rename them without `.proposed` and record the approval in
 
 ### 1. Check the files
 
+**A year that isn't in `YEARS` yet** has to be added in several places before the scripts will take it. `scripts/README.md` lists them, under "Adding a year".
+
 **Read `notes/known-data-problems.md` first.** It lists the problems already found in the City's files, by year. Read it even if the brief says to leave the rest of `notes/` alone, unless the brief names this file. Look for each problem in the new year, and add what you find when the work is approved.
 
 **Make sure they are the right ones.**
@@ -401,5 +403,4 @@ Keep a one-line note under a table, such as `typed_note` on Open items, no wider
 ## Not covered yet
 
 - Parking tag enforcement as its own program. Step 8 shows it as a separate table, because most of its rows can't be identified.
-- Matching program names between years.
 - Payments between the City and its boards, other than the Parking dividend.

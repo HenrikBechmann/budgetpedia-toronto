@@ -1,6 +1,6 @@
 ---
 title: The dashboard's About drawer, saving and sharing, compare layout and phone size
-status: done 2026-12-22, reviewed 2026-12-22 (fresh session, with cbrief-037) with follow-ups for the fix pass (not deployed)
+status: done
 written: 2026-12-22
 written_at: cf7ceca
 depends_on: cbrief-037 (done 2026-12-22); Henrik's decisions of 2026-12-22, below

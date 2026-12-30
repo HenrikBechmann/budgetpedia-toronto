@@ -1,6 +1,6 @@
 ---
 title: The "By functions" lens in the dashboard, with its two groupings, 2019 to 2026, before the deploy
-status: done (approved by Henrik 2026-12-22; run 2026-12-22; clicked through in the Workboxes gap; wording and answers approved by Henrik 2026-12-22; the built copy is stale until the planner rebuilds after the hold)
+status: done
 written: 2026-12-22
 depends_on: pbrief-012 (approved 2026-12-22); pbrief-015 (placements approved 2026-12-22); cbrief-042 (runs first, in the same files)
 ---

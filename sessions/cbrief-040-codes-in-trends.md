@@ -1,6 +1,6 @@
 ---
 title: Trends that follow codes (services, categories, sub-categories, and programs in the program view), the activity level hidden where it adds nothing, links that keep working, and the trend notes for codes
-status: done 2026-12-22 (approved by Henrik 2026-12-22, with items 9 to 11 added after the cbrief-039 review); Henrik's decisions applied the same day; built from 8b45c58, not deployed; ready for review
+status: done
 written: 2026-12-22
 depends_on: cbrief-039 (done) and its Review (a4d717a); pbrief-013 and pbrief-014 (codes approved 2026-12-22); Henrik's decisions of 2026-12-22 in sessions/agenda.md
 ---

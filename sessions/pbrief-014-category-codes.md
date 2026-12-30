@@ -1,6 +1,6 @@
 ---
 title: Propose codes for the City's categories and sub-categories, 2019 to 2026, so trends can follow them
-status: done 2026-12-22 (codes and the ten notes approved by Henrik, 2026-12-22)
+status: done
 written: 2026-12-22
 depends_on: Henrik's decision of 2026-12-22 below; each year's approved mappings in mappings/{year}.groups.csv
 ---

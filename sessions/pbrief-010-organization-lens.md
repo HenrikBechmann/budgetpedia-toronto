@@ -1,6 +1,6 @@
 ---
 title: Propose the dashboard's Organization lens, 2019 to 2026
-status: done (approved by Henrik, 2026-12-21, including the regrouping by the summary tables and the note on the mayor's powers); the coding brief is cbrief-036
+status: done
 written: 2026-12-21
 depends_on: cbrief-035 (the dashboard's first version)
 ---

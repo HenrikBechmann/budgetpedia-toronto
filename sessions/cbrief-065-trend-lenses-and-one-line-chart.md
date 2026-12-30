@@ -1,6 +1,6 @@
 ---
 title: Trend gets the four standard lenses under Break down, and always draws a chart
-status: running
+status: done
 written: 2026-12-27
 written_at: 8008145
 depends_on: none

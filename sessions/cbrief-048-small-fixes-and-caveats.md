@@ -1,6 +1,6 @@
 ---
 title: Small dashboard fixes, and the additions from Alex Freeman's list
-status: done 2026-12-23, in the planner session (20deb84; checks pass; deployed 2026-12-23 at 11:54 EST, f371582, and again at 12:02 with the numbered date, 49aae8a)
+status: done
 written: 2026-12-23
 written_at: 2c4c251
 depends_on: pbrief-016

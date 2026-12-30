@@ -19,11 +19,13 @@ from pathlib import Path
 import altair as alt
 import vl_convert as vlc
 
+from export_dashboard import YEARS
+
 repo = Path(__file__).resolve().parent.parent
 PAGE = repo / "web/public/index.html"
 FIGURES = repo / "web/public/budget-inflation-adjusted.csv"
 START, END = "  <!-- chart: written by scripts/export_chart.py -->\n", "  <!-- end of chart -->\n"
-YEARS = range(2019, 2027); GROWTH_2026 = D("1.02")
+GROWTH_2026 = D("1.02")
 
 read = lambda p: csv.DictReader(open(repo / p, encoding="utf-8-sig"))
 idx = {int(r["year"]): D(r["index_2002_100"]) for r in read("data/summaries/toronto.price-index.csv")}

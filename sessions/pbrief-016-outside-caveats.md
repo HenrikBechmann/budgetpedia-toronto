@@ -1,6 +1,6 @@
 ---
 title: Answer every point in Alex Freeman's list of caveats
-status: done 2026-12-23, in the planner session; proposals 1 to 4 approved by Henrik the same day, applied by cbrief-048; the reply to Alex is Henrik's to send
+status: done
 written: 2026-12-23
 depends_on: the dashboard's deploy (cbrief-044 adds the About line that covers K19, approved by Henrik 2026-12-23)
 ---

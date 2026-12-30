@@ -6,7 +6,9 @@ export_dashboard.py also runs it, so a figure that has gone out of date stops th
 The words are in web/dashboard/src/about.md, which Henrik approves. This script never changes them. Each amount and
 percentage there must be in one of two lists below:
 - calculated(): a phrase, and the figures that belong in it, worked out from output/, data/summaries/ or mappings/;
-- DOCUMENTS: a phrase with figures that come from a document, or from an approved explanation page, with the source.
+- DOCUMENTS: a phrase with figures that come from a document, with the words as printed, the file and the PDF page. The
+  figures are worked out from those words, and the words are looked for on that page. The PDFs aren't in git: without
+  them, that look is skipped, and the script says so.
 It stops if a phrase isn't there with its right figures, or if an amount or percentage is in neither list.
 It also checks the 2% inflation assumed for 2026 in support.ts. It writes nothing.
 """
@@ -18,21 +20,47 @@ from decimal import Decimal as D
 from functools import cache
 from pathlib import Path
 
+from export_dashboard import YEARS
+
 repo = Path(__file__).resolve().parent.parent
 ABOUT = repo / "web/dashboard/src/about.md"
 SUPPORT = repo / "web/dashboard/src/support.ts"
-YEARS = range(2019, 2027)
 FIGURE = re.compile(r"\$\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?(?=%| points)")
 
-# Figures that aren't in our data: the phrase, and where it comes from
+VARIANCE = "data/operating budget variances/{}.Operating Variance Report Year Ended December 31.backgroundfile-{}.pdf"
+BOOK_2026 = "data/budget books/2026.8f04-2026-City-of-Toronto-Budget-Summary.pdf"
+# Figures that aren't in our data. For each: the phrase; the words as printed that hold its figures, each with the file and
+# the PDF page; and the phrase's figures, worked out from the numbers in those words (n), in their order
 DOCUMENTS = [
-    ("27.87% in Henrik Bechmann's 2021 article", "the article"),
-    ("in 2021, when $1,578.3 million came in", "docs/2021-budget-restated.md"),
-    ("in 2022, of which $850.3 million had come in", "docs/2022-budget-restated.md"),
-    ("in 2023, of which $109.9 million had come in", "docs/2023-budget-restated.md"),
-    ("$45.4 million and $76.9 million, which the City had asked for", "docs/2019-budget-restated.md and docs/2020-budget-restated.md"),
-    ("Its own 2026 budget is $672.1 million, of which $342.2 million comes from the City", "docs/2026-budget-restated.md"),
-    ("came out 3 points low for 2025", "docs/2026-budget-restated.md"),
+    ("{}% in Henrik Bechmann's 2021 article", [("the 27.87% figure", "data/articles/Staff kpi.sha256.pdf", 1)],
+     lambda n: [f"{n[0]}"]),
+    # The table's column of actual figures, in thousands of dollars, after the budget
+    ("in 2021, when {} million came in", [("Recovery 1,518,975 1,578,297", VARIANCE.format(2021, 228258), 19)],
+     lambda n: [m(n[1] * 1000)]),
+    # The same report's pp. 17 and 21 have $867.4 million. docs/2022-budget-restated.md says why we use this one
+    ("in 2022, of which {} million had come in", [("COVID-19 support funding of $850.3 million", VARIANCE.format(2022, 237914), 1)],
+     lambda n: [f"${n[-1]}"]),
+    ("in 2023, of which {} million had come in",
+     [("the City received $109.9 million in intergovernmental funding support", VARIANCE.format(2023, 247403), 2)],
+     lambda n: [f"${n[0]}"]),
+    ("{} million and {} million, which the City had asked for",
+     [("The City has requested that the federal government provide additional funding of $45.4 million",
+       "data/budget books/2019.968e-2019-Toronto-Budget-Public-Book.pdf", 109),
+      ("a request of $76.9 million to the Government of Canada",
+       "data/budget books/2020.8de8-2020-city-of-toronto-budget-public-book.pdf", 199)],
+     lambda n: [f"${v}" for v in n]),
+    # The book has no $342.2 million: it's the sum of the City's four amounts for 2026, and the total less other revenues
+    ("Its own 2026 budget is {} million, of which {} million comes from the City",
+     [("Gross Expenditures $672.1", BOOK_2026, 151), ("City Base Funding $332.6", BOOK_2026, 151),
+      ("City Reserve Repayment $ 3.3", BOOK_2026, 151), ("Bridge Funding TCHC $ 5.1", BOOK_2026, 151),
+      ("Bridge Funding TSHC $ 1.2", BOOK_2026, 151)],
+     lambda n: [f"${n[0]}", f"${sum(n[1:])}"]),
+    # The schedule of payments (principal, interest) gives 40%. The year's own report takes the principal out of the
+    # budget's debt charges, $968.5 million, which leaves 43%. Both in millions of dollars
+    ("came out {} points low for 2025",
+     [("2025 $ 655 $ 439", "data/financial reports/2024.9515-2024-City-of-Toronto-Financial-Report.pdf", 60),
+      ("Debt principal repayments (552)", "data/financial reports/2025.8df0-2025-CoT-Annual-Financial-Report.pdf", 12)],
+     lambda n: [str(int(pc(interest_share(2025), 0)) - int(pc(n[2] / (n[1] + n[2]), 0)))]),
 ]
 # The 2025 net budgets as the 2026 budget book gives them, in thousands of dollars (PDF p. 262)
 RESTATED_2025 = {"Transportation Services": D(329258), "Toronto Police Service": D(1339044)}
@@ -107,6 +135,8 @@ def calculated():
     share = {}
     for y in YEARS:
         mine = [r for r in staff if r["year"] == str(y) and r["in_group_totals"] == "yes"]
+        if not mine:
+            raise SystemExit(f"check_about.py: output/staffing.csv has no rows for {y}")
         share[y] = pc(sum(D(r["support"]) for r in mine) / sum(D(r["pay"]) for r in mine))
     out.append(("programs with a measure: {}% in 2019, {}% in 2020, {}% in 2021, {}% in 2022, {}% in 2023, {}% in 2024, {}% in 2025 and {}% in 2026",
                 [share[y] for y in YEARS]))
@@ -181,6 +211,30 @@ def direct_costs(y):
     return sums
 
 
+def interest_share(y):
+    """The share of the year's debt charges that is interest, as we split them."""
+    interest = add(y, lambda r: r["adj_type"] == "expense" and r["adj_category"] == "Debt interest")
+    return interest / (interest + add(y, lambda r: r["adj_type"] == "transfer" and r["adj_category"] == "Debt principal"))
+
+
+def printed():
+    """Look for the words of DOCUMENTS and RESTATED_2025 on their PDF pages. (found, files that aren't here, problems)"""
+    import pypdfium2
+    wanted = [w for _, words, _ in DOCUMENTS for w in words] + [(f"{p} {v:,}", BOOK_2026, 262) for p, v in RESTATED_2025.items()]
+    found, absent, problems = 0, set(), []
+    for words, file, page in wanted:
+        if not (repo / file).exists():
+            absent.add(file)
+            continue
+        pdf = pypdfium2.PdfDocument(repo / file)
+        if words in " ".join(pdf[page - 1].get_textpage().get_text_range().split()):
+            found += 1
+        else:
+            problems.append(f"\"{words}\" isn't on PDF p. {page} of {file}")
+        pdf.close()
+    return found, absent, problems
+
+
 def growth():
     """The inflation assumed for 2026, as export_dashboard.py has it."""
     found = re.findall(r'^GROWTH_2026 = D\("([\d.]+)"\)', (repo / "scripts/export_dashboard.py").read_text(), re.M)
@@ -202,8 +256,11 @@ def check():
     found = calculated()
     for phrase, figures in found:
         cover(phrase.format(*figures), "calculated")
-    for phrase, source in DOCUMENTS:
-        cover(phrase, f"from {source}")
+    for phrase, words, work_out in DOCUMENTS:
+        numbers = [D(n.replace(",", "")) for w, _, _ in words for n in re.findall(r"\d[\d,]*(?:\.\d+)?", w)]
+        cover(phrase.format(*work_out(numbers)), "from " + ", ".join(dict.fromkeys(f"{Path(f).name} p. {p}" for _, f, p in words)))
+    on_page, absent, not_there = printed()
+    problems += not_there
     # The 32 of 88 program names, which have no dollar or percent sign
     names = defaultdict(set)
     for y in YEARS:
@@ -221,6 +278,8 @@ def check():
     if problems:
         raise SystemExit("The dashboard's About doesn't match the data (scripts/check_about.py):\n  " + "\n  ".join(problems))
     print(f"About: its {len(all_figures)} amounts and percentages are right: {sum(len(f) for _, f in found)} calculated, the rest from documents")
+    print(f"About: the words behind the documents' figures were found on their PDF pages: {on_page}"
+          + (f". Not looked for, because the PDFs aren't here: {', '.join(sorted(Path(f).name for f in absent))}" if absent else ""))
 
 
 if __name__ == "__main__":

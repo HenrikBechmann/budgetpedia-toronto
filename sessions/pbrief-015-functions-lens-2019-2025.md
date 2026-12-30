@@ -1,6 +1,6 @@
 ---
 title: Place the 2019–2025 services in the "By functions" lens's two groupings, so the lens covers all eight years
-status: done 2026-12-22 (placements proposed, waiting for Henrik)
+status: done
 written: 2026-12-22
 depends_on: pbrief-012 (2026 groupings, approved 2026-12-22); pbrief-013 (service codes 2019–2025, approved 2026-12-22)
 ---

@@ -35,9 +35,10 @@ from collections import defaultdict
 from datetime import date
 from pathlib import Path
 
+from export_dashboard import YEARS
+
 ROOT = Path(__file__).resolve().parent.parent
 MAPPINGS, OUTPUT, SUMMARIES = ROOT / "mappings", ROOT / "output", ROOT / "data" / "summaries"
-YEARS = range(2019, 2027)
 # What mappings/staffing-categories.csv can say that a whole category counts as, and the same for one item in it
 WHOLE = {"pay": "pay", "capital recoveries": "recoveries", "support": "rest"}
 ITEMS = {"capital recoveries for staff": "cap_pay", "capital recoveries for other costs": "cap_other"}

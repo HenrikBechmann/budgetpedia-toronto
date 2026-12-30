@@ -81,7 +81,10 @@ from pathlib import Path
 repo = Path(__file__).resolve().parent.parent
 OUT = repo / "web/dashboard/public/data"
 MAPPINGS = repo / "mappings"
-YEARS = range(2019, 2027)
+YEARS = range(2019, 2027)  # the one list of the years: the other scripts, and those in ai-scripts/, take it from here
+_not_listed = sorted(p.name[:4] for p in (repo / "output").glob("*.normalized-budget.csv") if int(p.name[:4]) not in YEARS)
+if _not_listed:
+    raise SystemExit(f"output/ has {', '.join(_not_listed)}, but YEARS in scripts/export_dashboard.py stops at {YEARS[-1]}. Add the year there")
 GROWTH_2026 = D("1.02")
 
 read = lambda p: csv.DictReader(open(repo / p, encoding="utf-8-sig"))
@@ -733,9 +736,6 @@ def staffing(with_rows):
             "measure": r["measure"] == "yes", "in_totals": r["in_group_totals"] == "yes",
             "mnote": note(r["measure_note"]), "sources": r["sources"]}
         produced.add(r["produced_on"])
-    missing = [str(y) for y in with_rows if str(y) not in by_year]
-    if missing:
-        raise SystemExit(f"output/staffing.csv has no rows for {', '.join(missing)}")
     return {"file": "output/staffing.csv", "produced_on": max(produced), "notes": notes, "by_year": by_year}
 
 
@@ -763,6 +763,10 @@ def main():
     import check_organization
     check_organization.MAPPINGS = MAPPINGS
     check_organization.check()
+    staffed = {r["year"] for r in read("output/staffing.csv")}
+    missing = [str(y) for y in YEARS if str(y) not in staffed]
+    if missing:
+        raise SystemExit(f"output/staffing.csv has no rows for {', '.join(missing)}")
     import check_about
     check_about.check()
     OUT.mkdir(parents=True, exist_ok=True)

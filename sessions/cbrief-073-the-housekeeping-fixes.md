@@ -49,7 +49,50 @@ Done by the planner session.
 
 ## Report
 
-_(added by the session that runs it)_
+### Part 1: the checks (a subagent on Opus, 2026-12-30)
+
+Each planted mistake was made only in a copy of the project. "Before" is the code at 1dc0f86.
+
+| Finding | What was built | The planted mistake | Before | After |
+|---|---|---|---|---|
+| E-01 | `ai-scripts/check_approvals.py`. It exits with 1 when there is something for a person to answer | Nine of part E's, and a removed row | No such tool | Each listed, exit 1 |
+| E-02 | `check_page.py` exits with 1 when a claim fails, and ties the opening sentences that give the surplus to the statement | Three wrong figures on the 2025 page | Two "not checked", one listed as failed; exit 0 | Exit 1 for each |
+| E-03 | `--check` in `export_statscan.py` and `export_staff_positions.py` | A wrong price index, and a wrong staff count | No such option | Exit 1 for each |
+| E-04 | `ai-scripts/check_front_page_links.py` | A link to the wrong year, and an old "Last updated" date | No such tool | Both named, exit 1 |
+| E-05 | `check_organization.py` compares areas with the budget books | Fire Services one year too long in its old area | Exit 0 | Exit 1, naming it |
+| E-09 | `check_about.py` holds the printed words, the file and the PDF page behind the seven phrases, and looks for them | A wrong figure in both the About and the script | Exit 0 | Exit 1 |
+| E-10 | The missing-year check runs first | 2026 taken out of `staffing.csv` | "ZeroDivisionError" | "output/staffing.csv has no rows for 2026" |
+| E-34 | One list of years, `YEARS` in `export_dashboard.py`, used by 12 scripts. `ai-scripts/README.md` lists the missing tools | A file for 2027 in `output/` | Exit 0 in the five scripts tried | All 12 stop, and say where to add it |
+
+**All seven phrases in the About are right.** But the $342.2 million that Toronto Community Housing gets from the City isn't printed in the budget book. It's the sum of four amounts on PDF p. 151: 332.6 + 3.3 + 5.1 + 1.2. The 2026 page cites the page without saying so. Whether to say so is a question for Henrik, in the agenda.
+
+**Not checked by the new tools:** our split of agencies into large and other, because the book has none. Two of the known exceptions in E-05 rest on Henrik's decision of 2026-12-21 to keep Arena Boards and Community Centres with the agencies.
+
+**Found and not fixed:** `check_page.py` can still miss a wrong amount beside a row number. On the 2025 page (line 393), $1,221,942 for $1,221,924 was listed as not checked.
+
+**Nothing else changed.** Checksums of `working/`, `output/`, `data/`, `docs/`, `mappings/` and `web/` before and after differ only in `lenses.csv` and the new `mappings/README.md`, both from part 2. In the copy, `export_dashboard.py` and seven other scripts wrote the same files with the old and new code.
+
+The planner session read the changes, and ran the new checks on the real files, with `check_page.py` for all eight years. Every one exits with 0.
+
+### Part 2: the documents (planner session, 2026-12-30)
+
+| Finding | What was done |
+|---|---|
+| E-06, E-07, E-34, E-36 | New [scripts/README.md](../scripts/README.md): every script in order, the checks before publishing, the lists of years, and how to rebuild a published spreadsheet to compare it |
+| E-08, E-32, E-36, E-43 | `CLAUDE.md` went from 26.4 to 18.7 KB. Moved to [mappings/README.md](../mappings/README.md), `scripts/README.md` and [notes/source-files.md](../notes/source-files.md), all new. Corrected: the TypeScript line, the articles folder, the sentence on "the full list" of terms, and the two summary tables that no script reads |
+| E-31 | `README.md` has the approved wording. The size of the PDFs is corrected there and in `.gitignore` |
+| E-33, E-37 | `agenda.md` went from 60.8 to 18.9 KB. The published files are in [published-files.md](published-files.md), with every row unchanged |
+| E-35 | Reworded: the source of the By functions lens in `lenses.csv`, the note on services in `known-data-problems.md`, and the "Not covered yet" list of `prepare-budget-year`. `CLAUDE.md` names the method note. The two `cbrief-072` notes keep their names, because a finished brief links to them, and both give their dates in the first lines |
+| E-38 to E-40 | 91 finished briefs are in [history.md](history.md), and `README.md` here has only the rules and the open queue. `status` is now one word everywhere. That changed 27 briefs: the 26 with more after the word, and cbrief-065, which was wrong without it |
+| E-41 | A note in cbrief-047's Review |
+| E-42 | The branch and folder are removed. The folder held no work of its own. The project's `data/` had 384 files before and after |
+| E-44 | `notes/.gitkeep` and `sessions/.gitkeep` removed |
+
+**Checks:**
+
+- **Links:** 150 links between files in the 38 changed documents. Three don't work: two headings quoted from another page in cbrief-072, and a path shortened with "…" in cbrief-040. All three are old, and aren't meant as links.
+- **`CLAUDE.md`:** every passage taken out was compared with the new files. The closest match for each says the same thing. The list of which brief built which year is now only in `history.md`.
+- **`mappings/README.md`** names every kind of file in the folder, and no others.
 
 ## Review
 

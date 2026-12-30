@@ -64,7 +64,7 @@ Each planted mistake was made only in a copy of the project. "Before" is the cod
 | E-10 | The missing-year check runs first | 2026 taken out of `staffing.csv` | "ZeroDivisionError" | "output/staffing.csv has no rows for 2026" |
 | E-34 | One list of years, `YEARS` in `export_dashboard.py`, used by 12 scripts. `ai-scripts/README.md` lists the missing tools | A file for 2027 in `output/` | Exit 0 in the five scripts tried | All 12 stop, and say where to add it |
 
-**All seven phrases in the About are right.** But the $342.2 million that Toronto Community Housing gets from the City isn't printed in the budget book. It's the sum of four amounts on PDF p. 151: 332.6 + 3.3 + 5.1 + 1.2. The 2026 page cites the page without saying so. Whether to say so is a question for Henrik, in the agenda.
+**All seven phrases in the About are right.** But the $342.2 million that Toronto Community Housing gets from the City isn't printed in the budget book. It's the sum of four amounts on PDF p. 151: 332.6 + 3.3 + 5.1 + 1.2. The 2026 page cites the page without saying so. Henrik agreed on 2026-12-30 to say so on that page, and it was added in a commit of its own, after the fixes.
 
 **Not checked by the new tools:** our split of agencies into large and other, because the book has none. Two of the known exceptions in E-05 rest on Henrik's decision of 2026-12-21 to keep Arena Boards and Community Centres with the agencies.
 

@@ -13,7 +13,6 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - **Where things stand.** [cbrief-072](cbrief-072-the-audit-fixes.md) is published (2026-12-29): 2026 revision 5, revision 4 of 2019 to 2025, and dashboard 1.9.0. The next deploy needs a new approval.
 - **Next.** [cbrief-073](cbrief-073-the-housekeeping-fixes.md) makes the last fixes of the audit in [pbrief-021](pbrief-021-audit-of-the-work-so-far.md). A session that didn't make them checks them. Then the audit closes, and a dated git tag marks the baseline (agreed, Henrik, 2026-12-29).
 - **For Henrik's approval:** a trend note for the expenses of Solid Waste and Transportation from 2025 to 2026, where the money recovered from capital projects moved from revenue to negative expenses.
-- **For Henrik to decide:** whether the 2026 page should say that the $342.2 million Toronto Community Housing gets from the City is our sum of four amounts on PDF p. 151 of the budget book (332.6 + 3.3 + 5.1 + 1.2). The figure is right either way. Recommended: yes, the next time that page changes.
 - **To do:** compare the figures on [Alex Freeman's page](https://freems88.github.io/budgetpedia-toronto-analysis/) with ours, once it has rebuilt from the 2026-12-29 files.
 - **Offered, not answered:** a planning brief for a version of `prepare-budget-year` that others can use. See "A general version of the skill" below.
 

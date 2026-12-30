@@ -284,6 +284,9 @@ def check(quiet=False):
               f"({ours} rows are our own placement, each with a note); all match working/")
         print(f"check_organization: {compared} programs by year stand under the same area in the budget books; "
               f"{only} lines there have no program, each with its reason")
+        print("check_organization: not compared: the corporate accounts, which have no area, and these, which have no line in the book under an area or the agencies:")
+        for c, (ys, why) in NO_LINE.items():
+            print(f"  {c}, {ys[0]} to {ys[-1]}: {why}")
         for k in sorted(proposed):
             print(f"check_organization: the filter {k!r} is proposed, not approved; the dashboard leaves it out")
     return n

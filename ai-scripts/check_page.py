@@ -64,6 +64,8 @@ HEADLINES = [
     rf"(?:^|(?<=[.!?] ))The {MONEY} is not spare cash",
     rf"(?:^|(?<=[.!?] ))(?:The |Normalized |The normalized )?(?P<item>operating surplus|[Rr]evenues|[Ee]xpenses) (?:is|are) {MONEY}(?! (?:lower|higher|more|less|of)\b)",
 ]
+# The first two, which every page has, in words. Either one missing is listed as not checked
+SURPLUS = ["The operating surplus is $A lower: $B", "The $B is not spare cash"]
 # How the pages name documents, and the words that the file's name contains. The file must also be in the page's
 # Sources list. Where several files fit, the year beside the name decides, and then the page's own year.
 DOCUMENTS = [
@@ -400,11 +402,11 @@ class Page:
         """The main totals in the opening sections, against the statement."""
         for pattern in HEADLINES:
             for m in re.finditer(pattern, line):
+                self.headlines.add(pattern)
                 item = (m.groupdict().get("item") or "operating surplus").capitalize()
                 amount = next(float(r["amount"]) for r in self.statement if (r["section"], r["item"], r["group"]) == ("Operating", item, ""))
                 for f in figures:
                     if f.start <= m.start("now") < f.end:
-                        self.headlines += 1
                         if f.equals(amount):
                             f.passed = "the statement"
                         else:
@@ -412,14 +414,15 @@ class Page:
 
     def check_body(self):
         table, table_unit, table_cite = None, None, None
-        opening, self.headlines = True, 0
+        opening, self.headlines = True, set()
         for index, line in enumerate(self.text):
             number = index + 1
             if line.startswith("#"):
                 if line.startswith(OPENING_ENDS):
                     opening = False
-                    if not self.headlines:
-                        self.add(number, "figure", "the year's operating surplus", "not checked", "no opening sentence gives it in words that this script knows")
+                    for pattern, words in zip(HEADLINES, SURPLUS):
+                        if pattern not in self.headlines:
+                            self.add(number, "figure", "the year's operating surplus", "not checked", f"no opening sentence that this script knows as \"{words}\"")
                 if line.startswith("## Sources"):
                     for m in re.finditer(r"`(\d{4}[^`]+\.(?:pdf|xlsx))`", "\n".join(self.text[index:])):
                         at = index + 1 + "\n".join(self.text[index:])[:m.start()].count("\n")

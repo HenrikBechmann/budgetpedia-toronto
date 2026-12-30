@@ -84,7 +84,7 @@ MAPPINGS = repo / "mappings"
 YEARS = range(2019, 2027)  # the one list of the years: the other scripts, and those in ai-scripts/, take it from here
 _not_listed = sorted(p.name[:4] for p in (repo / "output").glob("*.normalized-budget.csv") if int(p.name[:4]) not in YEARS)
 if _not_listed:
-    raise SystemExit(f"output/ has {', '.join(_not_listed)}, but YEARS in scripts/export_dashboard.py stops at {YEARS[-1]}. Add the year there")
+    raise SystemExit(f"output/ has {', '.join(_not_listed)}, but YEARS in scripts/export_dashboard.py covers {YEARS[0]} to {YEARS[-1]}. Add the year there")
 GROWTH_2026 = D("1.02")
 
 read = lambda p: csv.DictReader(open(repo / p, encoding="utf-8-sig"))

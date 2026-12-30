@@ -68,5 +68,4 @@ Open briefs only. When a brief is finished, move its row to [history.md](history
 
 | Brief | Title | Status |
 |---|---|---|
-| [cbrief-073](cbrief-073-the-housekeeping-fixes.md) | The housekeeping fixes from part E of the audit | running |
-| [pbrief-021](pbrief-021-audit-of-the-work-so-far.md) | An audit of the work so far, with findings only | running: all five parts are done, and it closes when cbrief-073 is checked. Every finding and its outcome is in [findings.md](findings.md) |
+| – | None open | – |

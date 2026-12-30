@@ -34,11 +34,11 @@ Most stop and write nothing if a check fails. They need the source files in `dat
 
 ## Before publishing
 
-Run all of these after step 15. The Python ones exit with 1 when something fails.
+Run all of these after step 15, except the first, which comes before step 10. The Python ones exit with 1 when something fails.
 
 | Check | What it covers |
 |---|---|
-| `ai-scripts/check_approvals.py` | Lists every mapping row changed since the last publishing, and says which have the same approval as before. It can't know whether a change was approved, so answer each one it lists. Run it before step 10, because it compares with the last commit that listed a published file |
+| `ai-scripts/check_approvals.py` | Lists every mapping row changed since the last publishing, and says which have the same approval as before. It can't know whether a change was approved, so answer each one it lists, and read the list of new approvals too. Run it before step 10, because it compares with the last commit that listed a published file |
 | `ai-scripts/check_rows.py` | Every row in `working/` and `output/`, against the workbooks |
 | `scripts/export_net_budgets.py --check`, `scripts/export_statscan.py --check`, `scripts/export_staff_positions.py --check` | The files in `data/summaries/`, against the documents they were copied from. The last takes about two minutes for all the years. Give it a year to check only that one |
 | `ai-scripts/check_codes.py` (with `--level service`, `activity`, `category` and `sub_category`), `ai-scripts/check_function_groupings.py` | Every row has one code, and one place in each grouping |
@@ -60,10 +60,12 @@ Then these, which hold something about each year:
 - **`mappings/organization-sources.csv`:** the new budget book, with the pages of its table. `export_net_budgets.py` stops without it.
 - **`scripts/export_staff_positions.py`:** the lists that the `prepare-staff-positions` skill describes.
 - **`scripts/product_notes.py`:** the words for the year's spreadsheet. `export_products.py` refuses a year without them.
+- **The 2% inflation assumed for 2026,** and the 2025 population used for it: `GROWTH_2026` in `export_chart.py` and `export_dashboard.py`. Both scripts stop once `data/summaries/` has the real 2026 index, and the second one once it has the population. Then take out the estimate there, in the About, and in two sentences of `web/dashboard/src/support.ts`. If the new year's index isn't out yet, it needs an estimate of its own. `check_about.py` and `export_all_years.py` take theirs from `export_dashboard.py`.
 
-Some years are fixed in the code, and nothing stops if they are forgotten. Search for `2026` and `2027` in these:
+Some years are fixed in the code, and nothing may stop if they are forgotten. Search for `2026` and `2027` in these:
 
-- **The assumed inflation:** `GROWTH_2026`, in `export_dashboard.py`, `export_chart.py` and `check_about.py`, and in `web/dashboard/src/support.ts`. It goes when Statistics Canada publishes the year's index, and the new year needs its own.
+- **The base year for prices:** `BASE_YEAR` in `web/dashboard/src/url.ts`, and `"base_year"` in `export_dashboard.py`.
+- **Capital recoveries for staff,** in `export_staffing.py`. The City books them inside salaries in 2026 only, and the 2026 shares are used to estimate the earlier years. Look at how the new year's file does it first.
 - **The ranges and phrases** in `export_chart.py`, `check_about.py` and `export_all_years.py`, such as the years from 2022 whose totals leave out a surplus.
 - **File names with `2019-2026` in them,** in `export_net_budgets.py` and `export_all_years.py`. Others link to those files, so decide on the names first.
 

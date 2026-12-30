@@ -6,11 +6,13 @@
 Run it before every publishing. It compares the files as they are now, committed or not, with the ones in that
 commit, and lists every row changed, added or removed. It can't know whether a change was approved. It shows where the
 approval (the status column) is no newer than the change, so that a person can say. Those rows come first:
-- a changed row with the same approval as before, or with one that other rows of the file already had;
+- a changed row with the same approval as before, with one that other rows of the file already had, or with one whose
+  latest date is no later than the old one's;
 - an added row with an approval that the file already had, or with none;
+- any new approval dated before the commit compared with or after today, or without a date;
 - a removed row, because nothing is left to hold an approval;
 - any change in a file without a status column, and rows in another order, because the first rule that fits is used.
-The rows with a new approval follow, in short.
+The rows with a new approval follow, in short. Read them too: a date in the status column is only what someone typed.
 
 A changed row is matched with the old row that shares the most values with it, so that a repeated code doesn't make
 it look like one row removed and another added. A row with less than half its values in common, and no id of its own
@@ -21,7 +23,9 @@ That is a question, not a mistake found. It exits with 0 when nothing changed, o
 and with 2 when it can't compare. It changes nothing.
 """
 import csv
+import datetime
 import io
+import re
 import subprocess
 import sys
 from collections import Counter
@@ -97,8 +101,13 @@ def name(columns, row):
     return ", ".join(f"{c} {short(row[c])}" for c in [c for c in columns if c != "status" and row[c]][:3])
 
 
-def compare(before, now):
-    """What a person must answer, and what has a new approval, for one file."""
+def latest(status):
+    """The latest date in an approval, as 2026-12-30, or nothing."""
+    return max(re.findall(r"\b20\d\d-\d\d-\d\d\b", status), default="")
+
+
+def compare(before, now, since):
+    """What a person must answer, and what has a new approval, for one file. since is the date of the commit compared with."""
     ask, fine = [], []
     (was, old), (columns, new) = before, now
     shared = [c for c in columns if c in was]
@@ -118,7 +127,16 @@ def compare(before, now):
             return f"not marked approved: {short(r['status'])}"
         if r["status"] == kept:
             return f"SAME APPROVAL as before: {short(r['status'])}"
-        return f"an approval that the file already had: {short(r['status'])}" if r["status"] in known else None
+        if r["status"] in known:
+            return f"an approval that the file already had: {short(r['status'])}"
+        date = latest(r["status"])
+        if not date:
+            return f"new words, but no date: {short(r['status'])}"
+        if date > datetime.date.today().isoformat():
+            return f"new words, but dated after today: {short(r['status'])}"
+        if kept and date <= latest(kept):
+            return f"new words, but no later date than before: {short(r['status'], kept)}"
+        return f"new words, but dated before that commit ({since}): {short(r['status'])}" if date < since else None
 
     pairs, removed, added = pair(leftover(old, new, shared), leftover(new, old, shared), shared)
     for (_, a), (n, b) in pairs:
@@ -156,6 +174,7 @@ def main():
         sys.exit(2)
     base = args[0] if args else git("log", "-1", "--format=%H", "--", PUBLISHED).strip()
     print(f"Since {git('log', '-1', '--format=%h, %ad: %s', '--date=short', base, '--').strip()}\n")
+    since = git("log", "-1", "--format=%ad", "--date=short", base, "--").strip()
     before = {f for f in git("ls-tree", "-r", "--name-only", base, "--", "mappings").splitlines() if f.endswith(".csv")}
     now = {str(p.relative_to(ROOT)) for p in (ROOT / "mappings").rglob("*.csv")}
     asks, fines, plain = {}, {}, []
@@ -167,7 +186,7 @@ def main():
         if "status" not in columns:
             plain.append(f)
         old = table(git("show", f"{base}:{f}")) if f in before else (columns, [])
-        ask, fine = compare(old, (columns, rows))
+        ask, fine = compare(old, (columns, rows), since)
         if ask:
             asks[f] = ask
         if fine:

@@ -1,6 +1,6 @@
 ---
 title: The housekeeping fixes from part E of the audit
-status: running
+status: done
 written: 2026-12-30
 written_at: cd6d0b5
 depends_on: pbrief-021
@@ -96,4 +96,37 @@ The planner session read the changes, and ran the new checks on the real files, 
 
 ## Review
 
-_(added by a fresh session)_
+2026-12-30, by a separate Claude session (a subagent on Opus) that didn't make the fixes. The planner session wrote this section from its report.
+
+**The work is sound. There were 17 findings, none of them High.** No figure, City label or published file changed. The export scripts still write the same files, except for the dates in the dashboard's `lenses.json`. Each new check catches its planted mistake. Every rule taken out of `CLAUDE.md` and `sessions/README.md` is still in one of the files. The pages recorded for the About's seven phrases (E-09) were opened, and they agree.
+
+What it found, and what the planner session did, all on 2026-12-30:
+
+| Where | Finding | What was done |
+|---|---|---|
+| `agenda.md` | One paragraph said that six trend notes and some corrections had never been reviewed. They have been | Sentences removed |
+| `agenda.md` | Four points were lost in the cut: audited statements as a separate dataset, Henrik's prototype, internal services counted twice, and where the outline for an issues page is | Three restored. The one on internal services is already built, as the second reading below found |
+| `agenda.md` | The line on adding a year described the old way | Corrected |
+| `check_about.py` | A mistyped PDF name was passed over as a missing PDF | It stops, unless no PDF is there |
+| `check_page.py` | If only one of the two surplus sentences was reworded, nothing said so | Each is listed as not checked |
+| `check_approvals.py` | Any new words in `status` counted as a new approval | It needs a date, no older than the last publishing and later than the row's old one |
+| `check_organization.py` | It didn't show which programs it can't compare | It lists all six, with the reason |
+| `export_dashboard.py` | The message about a missing year was wrong for an earlier year | Reworded |
+| `scripts/README.md` | The order of one check, and the list of years fixed in the code | Corrected, with three places added |
+| `mappings/README.md` | Not every file has a reason or source, two status words were missing, and so was one way of writing years (three findings) | Corrected, and the same phrase in `CLAUDE.md` |
+| `CLAUDE.md` | The two mock-ups weren't mentioned (E-43) | One line added |
+| `history.md` | pbrief-001's approval, and details of cbrief-062 and cbrief-072 (two findings) | Corrected |
+| `lenses.csv` | The dashboard's "Groupings as of" date will move to December 30 at the next export, though no grouping changed | Accepted |
+| 2026 page | The book says "City" on only two of the four amounts for Toronto Community Housing | The page says that taking the other two as the City's is our reading |
+
+The planner session planted a mistake for each changed check, in copies: a mistyped PDF name, each surplus sentence reworded, a wrong surplus, and approvals with an old date, the same date or no date. All were caught. A run with no PDFs still passes, and says what it didn't look for. On the real files, every check exits with 0.
+
+**A second reading, the same day.** The same reviewer read the changes above, but not this section, the findings register, the queue or the changelog. It found that no check now passes anything it caught before, and six smaller points:
+
+- **Medium:** the idea about internal services, which the first reading called lost, is already built. The dashboard shows the charges between City units, less recoveries, on a line of their own (cbrief-048). Its amount was also older than today's group, which holds $627.1 million of the City's 2026 expenses. The line is out of the agenda again.
+- **Low, fixed:** `mappings/README.md` named four of the six tables that write years with a semicolon. `check_about.py` didn't say that it stops when only some PDFs are there. `check_organization.py` didn't say that the corporate accounts aren't compared. `check_approvals.py` accepted a date in the future.
+- **Low, left:** on a year's page, "higher" in place of "lower" in the sentence on the surplus isn't noticed. The amount after it is checked.
+
+The planner session made these last fixes and ran the checks again. Nobody else has read them.
+
+**Not checked by anyone:** the steps for rebuilding a published spreadsheet (E-07) were read, not run. Neither were `npm ci`, `npm run build`, the four `.mjs` checks, `check_drive_sources.py`, or `normalize_year.py` for six of the years. No code of the spreadsheet builder, the dashboard, those checks or `normalize_year.py` changed since the last publishing.

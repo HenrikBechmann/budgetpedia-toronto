@@ -8,7 +8,8 @@ Every finished brief, newest first. What each one found, decided and left open i
 
 | Brief | Title | Finished | Checked | Went live |
 |---|---|---|---|---|
-| [cbrief-072](cbrief-072-the-audit-fixes.md) | The audit's fixes, in all eight years, published once | 2026-12-29 | reviewed 2026-12-29, by two sessions | 2026-12-29, as 1.9.0 |
+| [cbrief-073](cbrief-073-the-housekeeping-fixes.md) | The housekeeping fixes from part E of the audit | 2026-12-30 | reviewed 2026-12-30 | |
+| [cbrief-072](cbrief-072-the-audit-fixes.md) | The audit's fixes, in all eight years, published once | 2026-12-29 | reviewed 2026-12-29, by two sessions, and a third read the lines changed after | 2026-12-29, as 1.9.0 |
 | [cbrief-071](cbrief-071-moved-units-names-and-file-names.md) | A trend says when its unit moved and which names it was published under, and long file names stay different (version 1.8.2) | 2026-12-28 | reviewed 2026-12-28 | 2026-12-28, as 1.8.2 |
 | [cbrief-070](cbrief-070-org-units-follow-renamed-units.md) | By org units, a unit's trend keeps the years before and after its name changed (version 1.8.1) | 2026-12-28 | reviewed 2026-12-28 | 2026-12-28, as 1.8.1 |
 | [cbrief-069](cbrief-069-open-names-under-any-lens-in-trend.md) | Names open under any lens in Trend (version 1.8.0) | 2026-12-28 | reviewed 2026-12-28 | 2026-12-28, as 1.8.0 |
@@ -18,7 +19,7 @@ Every finished brief, newest first. What each one found, decided and left open i
 | [cbrief-065](cbrief-065-trend-lenses-and-one-line-chart.md) | Trend gets the four standard lenses under Break down, and always draws a chart (version 1.7.0) | 2026-12-27 | reviewed 2026-12-27 | 2026-12-27, as 1.7.0 |
 | [cbrief-064](cbrief-064-one-service-trends.md) | The trend of a program with one service in the year shown goes straight to its activities (version 1.6.2) | 2026-12-26 | reviewed 2026-12-26 | 2026-12-26, as 1.6.2 |
 | [cbrief-063](cbrief-063-staffing-rule-and-leftovers.md) | Staffing in the City service groupings by direct service costs, average bars split into pay and support, small fixes, and the beta label | 2026-12-26 | reviewed 2026-12-26 | 2026-12-26, as 1.6.0 |
-| [cbrief-062](cbrief-062-activity-trends.md) | Trends that follow activities by code, and services that change programs; 15 notes; `activity_code` in the all-years table | 2026-12-26 | reviewed 2026-12-26 | 2026-12-26, as 1.6.0 |
+| [cbrief-062](cbrief-062-activity-trends.md) | Trends that follow activities by code, and services that change programs; 15 notes; `activity_code` in the all-years table | 2026-12-26 | reviewed 2026-12-26 | 2026-12-26, as 1.6.0, and its reworded notes as 1.6.1 |
 | [cbrief-061](cbrief-061-staffing-2022-and-small-wording.md) | One staffing average for the Housing Secretariat and Shelter in 2022, and small wording fixes (version 1.5.1) | 2026-12-26 | reviewed 2026-12-26 | 2026-12-26, as 1.5.1 |
 | [cbrief-060](cbrief-060-support-table.md) | "How the budget adds up to the property tax": a one-page view in the dashboard, for one year or two | 2026-12-25 | reviewed 2026-12-25 | 2026-12-25, as 1.5.0 |
 | [cbrief-059](cbrief-059-trend-tables.md) | A table of all the years under every trend chart, in place of the box for one year on phones | 2026-12-25 | reviewed 2026-12-25, with cbrief-057 | 2026-12-25, as 1.3.2 |
@@ -85,6 +86,7 @@ Every finished brief, newest first. What each one found, decided and left open i
 
 | Brief | Title | Finished | Checked |
 |---|---|---|---|
+| [pbrief-021](pbrief-021-audit-of-the-work-so-far.md) | An audit of the work so far, with findings only. Every outcome is in [findings.md](findings.md) | 2026-12-30 | every outcome decided by Henrik, 2026-12-28 to 2026-12-30 |
 | [pbrief-020](pbrief-020-staff-counts-after-moves.md) | Staff counts in the year that a service moves: what to show for the Housing Secretariat and Shelter in 2022, and a check of the other moves | 2026-12-25 | approved by Henrik 2026-12-25 |
 | [pbrief-019](pbrief-019-activity-codes.md) | Propose activity codes for 2019 to 2026, so trends can follow activities | 2026-12-25 | approved by Henrik 2026-12-25 |
 | [pbrief-018](pbrief-018-support-table.md) | Design a one-page support table for the whole City: which groups need support from taxes and general revenue, and which provide it; mock-ups for Henrik to judge | 2026-12-25 | approved by Henrik 2026-12-25 |
@@ -104,4 +106,4 @@ Every finished brief, newest first. What each one found, decided and left open i
 | [pbrief-004](pbrief-004-plan-2023.md) | Build the rule comparison tool, then propose the 2023 mappings | 2026-12-19 | approved by Henrik 2026-12-19 |
 | [pbrief-003](pbrief-003-plan-2024.md) | Propose the 2024 mappings, starting with row 5218 | 2026-12-19 | approved by Henrik 2026-12-19 |
 | [pbrief-002](pbrief-002-test-skill-on-2025.md) | Test the prepare-budget-year skill on 2025 | 2026-12-19 | approved by Henrik 2026-12-19 |
-| [pbrief-001](pbrief-001-first-skill.md) | First skill: correct and extend one year's spreadsheet | 2026-12-18 | not recorded |
+| [pbrief-001](pbrief-001-first-skill.md) | First skill: correct and extend one year's spreadsheet | 2026-12-18 | approved by Henrik 2026-12-18 |

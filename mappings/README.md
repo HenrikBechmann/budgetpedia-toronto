@@ -1,11 +1,12 @@
 # Mappings
 
-Every judgement behind the restated budgets and the dashboard, in small tables. Each row has a reason or a source, and a `status` that says who approved it and when. The words `approved` and `proposed` in `status` stay as they are, because scripts read them, ours and other people's.
+Every judgement behind the restated budgets and the dashboard, in small tables. Each judgement has a reason, a source or a note, and a `status` that says who approved it and when. Three kinds of file have only the status, because they restate or check what is approved elsewhere: `{year}.added-labels.csv`, the `expected` files, and the two files of levels. `category-names.2019-2026.csv` has no status.
 
+- **The words in `status`:** a row starts with `approved`, `proposed`, `replaced` (kept for readers, but no longer used) or `withdrawn` (a code that isn't used again). No row is `proposed` now. These words stay as they are, because scripts read them, ours and other people's.
 - **Who changes them:** Henrik, or Claude with Henrik's approval. Approval comes first.
 - **Amounts:** only the journal entries hold amounts that go into the output. Other amounts are there to check a rule, or are quoted in the words of a note.
 - **The City's labels stay as published.** Names and codes of ours are in columns of their own.
-- **Years** are written as a year (`2021`) or a range (`2019-2026`).
+- **Years** are written as a year (`2021`) or a range (`2019-2026`). Some tables can have several, joined by a semicolon (`2019;2021-2023`).
 
 ## One set for each year
 

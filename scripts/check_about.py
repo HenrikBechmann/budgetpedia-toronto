@@ -8,7 +8,7 @@ percentage there must be in one of two lists below:
 - calculated(): a phrase, and the figures that belong in it, worked out from output/, data/summaries/ or mappings/;
 - DOCUMENTS: a phrase with figures that come from a document, with the words as printed, the file and the PDF page. The
   figures are worked out from those words, and the words are looked for on that page. The PDFs aren't in git: without
-  them, that look is skipped, and the script says so.
+  them, that look is skipped, and the script says so. If only some are here, a missing one is an error.
 It stops if a phrase isn't there with its right figures, or if an amount or percentage is in neither list.
 It also checks the 2% inflation assumed for 2026 in support.ts. It writes nothing.
 """
@@ -232,6 +232,8 @@ def printed():
         else:
             problems.append(f"\"{words}\" isn't on PDF p. {page} of {file}")
         pdf.close()
+    if len(absent) < len({file for _, file, _ in wanted}):  # some are here, so a missing one has a wrong name
+        problems += [f"{file} isn't there, but other PDFs are: is its name right?" for file in sorted(absent)]
     return found, absent, problems
 
 

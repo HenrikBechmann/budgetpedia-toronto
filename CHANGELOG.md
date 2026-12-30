@@ -9,6 +9,20 @@ What has changed in Budgetpedia Toronto's figures, data files, [front page](http
 
 The list starts on December 19, 2026, when the first spreadsheet was published. Each yearly spreadsheet has a revision number, and the earlier revisions stay available. The pages in `docs/` link to them, and explain the changes in more detail.
 
+## 2026-12-30
+
+No figure changed, and no spreadsheet, data file in `output/` or dashboard page.
+
+**Data files**
+
+- In `mappings/lenses.csv`, the source of *By functions* now names the plan for its two groupings. No grouping changed.
+
+**Guides and pages**
+
+- New guides: [what each mapping file holds](mappings/README.md), and [how to run the scripts](scripts/README.md), in order, with the checks before publishing.
+- `README.md` describes the project as it is now. The PDFs that aren't in the repository take 631 MB, not 460 MB.
+- The [2026 page](docs/2026-budget-restated.md) now says that the $342.2 million that Toronto Community Housing gets from the City is our sum of four amounts in the budget book, which doesn't print the total. It also says that the book doesn't name the payer of two of them, $6.3 million together.
+
 ## 2026-12-29
 
 **Figures**

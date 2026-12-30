@@ -1,6 +1,6 @@
 ---
 title: An audit of the work so far, with findings only
-status: running
+status: done
 written: 2026-12-28
 written_at: 87c651f
 depends_on: none

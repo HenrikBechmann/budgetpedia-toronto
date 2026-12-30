@@ -11,7 +11,7 @@ Last updated: 2026-12-30
 For the next planner session. Name it starting with "Budgetpedia Agenda". Read this first.
 
 - **Where things stand.** [cbrief-072](cbrief-072-the-audit-fixes.md) is published (2026-12-29): 2026 revision 5, revision 4 of 2019 to 2025, and dashboard 1.9.0. The next deploy needs a new approval.
-- **Next.** [cbrief-073](cbrief-073-the-housekeeping-fixes.md) makes the last fixes of the audit in [pbrief-021](pbrief-021-audit-of-the-work-so-far.md). A session that didn't make them checks them. Then the audit closes, and a dated git tag marks the baseline (agreed, Henrik, 2026-12-29).
+- **The audit is closed** (2026-12-30). [pbrief-021](pbrief-021-audit-of-the-work-so-far.md) has the evidence, and [findings.md](findings.md) has every finding and its outcome. The git tag `baseline-2026-12-30` marks the result (agreed, Henrik, 2026-12-29). No brief is open.
 - **For Henrik's approval:** a trend note for the expenses of Solid Waste and Transportation from 2025 to 2026, where the money recovered from capital projects moved from revenue to negative expenses.
 - **To do:** compare the figures on [Alex Freeman's page](https://freems88.github.io/budgetpedia-toronto-analysis/) with ours, once it has rebuilt from the 2026-12-29 files.
 - **Offered, not answered:** a planning brief for a version of `prepare-budget-year` that others can use. See "A general version of the skill" below.
@@ -31,7 +31,7 @@ For the next planner session. Name it starting with "Budgetpedia Agenda". Read t
 - "What if" is dropped: no modelling for users. So are small multiples and pie charts.
 - No Sankey chart of a program: money isn't earmarked, so a flow from revenues to a program's expenses would be false.
 - Charts are simple displays, "a basic analytical tool, not forensics". The library is Vega-Lite. Try Apache ECharts only if it becomes frustrating.
-- No separate "Issues" page. "Weak points and issues" in the About covers it (2026-12-29).
+- No separate "Issues" page. "Weak points and issues" in the About covers it (2026-12-29). The outline for such a page, with design suggestions for the City's files and a section on continuity, is kept as source material in this file at commit 6a608d5.
 - Measure needs no further review, and the page's own sideways slide on a phone is fine (2026-12-26).
 
 **About the figures**
@@ -65,7 +65,7 @@ Statistics Canada should publish both in January 2027.
 
 - It will be the first real use of the `prepare-staff-positions` skill, which has been tested on 2020 only.
 - The TTC's staff are split by the budget book's Wheel-Trans count, not by pay (C-01, Henrik, 2026-12-28). 2020 to 2026 are done that way.
-- Each script that keeps its own list of years needs the new one. The list is in [scripts/README.md](../scripts/README.md).
+- Add the year as [scripts/README.md](../scripts/README.md#adding-a-year) says, under "Adding a year".
 
 ## Questions for Henrik
 
@@ -106,7 +106,7 @@ Statistics Canada should publish both in January 2027.
 - The three agency rows have no "Published as" names for older years.
 - Facilities Management's line has its latest program's name for 2019 too, when it was in another program.
 
-**Not checked by anyone,** and left until later (Henrik, 2026-12-27): the dashboard in Safari itself, on an iPhone, and the links in a PDF saved from Safari. Version 1.6.0 passed in the engines of Chrome, Safari and Firefox (cbrief-063), the phone layout in the first two only. Henrik's trials were on an Android phone. No separate session has reviewed the wording of the six trend notes changed in 1.6.1, or the corrections to the pages after the joint review of December 20 (four what-ifs and one sentence). The pages say so.
+**Not checked by anyone,** and left until later (Henrik, 2026-12-27): the dashboard in Safari itself, on an iPhone, and the links in a PDF saved from Safari. Version 1.6.0 passed in the engines of Chrome, Safari and Firefox (cbrief-063), the phone layout in the first two only. Henrik's trials were on an Android phone.
 
 **Agreed in the design of 2026-12-21, and not built:**
 
@@ -138,11 +138,11 @@ Statistics Canada should publish both in January 2027.
   - **Debt interest estimate.** The note removes 552 of debt principal for 2025 (p. 12). That is 57% of the 2025 workbook's debt charges (968.5), which leaves 43% for interest. It is now the 2025 estimate. Our 2026 estimate is 42%, from the previous year's schedule, until the 2026 report is out.
   - **The 2025 gap.** Operating plus non-levy is 19,274 for both revenues and expenses. The 2025 workbook has the same revenues (19,273.6) but expenses of only 18,131.3. The 2025 budget book confirms the difference, 1,142.2 (PDF p. 103).
 - **One line of inquiry, for later** (Henrik, 2026-12-21): how the City's capital budgets carry over into the audited statements, and what that does to the surplus. It joins three items here: the City's converted budget (note 21 in 2025), the statements based on audited accounts, and a normalized capital budget. Trace the note through all eight financial reports in `data/financial reports/`. Henrik's motivating question: the audited statements show a surplus of about $6.7 billion during the pandemic, while the budgets planned operating surpluses of $1.8 to $2.1 billion a year in 2020 to 2023, counting on COVID-19 support not yet promised. The two measure differently (accrual, a larger group of organizations, capital money counted as revenue), so part of the gap may come from that. Henrik doubts that explains much: the amount is too big and unusual, and audited surpluses used to be in the low hundreds of millions, though some accounting rules have changed. Test: compare the audited surpluses before and during the pandemic, and note each rule change.
-- **Statements based on the audited accounts** (Henrik, 2026-12-19, reported by the cbrief-005 session). Henrik expects a later skill to start from the audited statements instead of the budgets. Every line of `output/2026.statement.csv` now has a `statement_base` column, "City of Toronto budgets", so the two can't be confused. Related to the note 21 item above.
+- **Statements based on the audited accounts** (Henrik, 2026-12-19, reported by the cbrief-005 session). Henrik expects a later skill to start from the audited statements instead of the budgets. Every line of `output/2026.statement.csv` now has a `statement_base` column, "City of Toronto budgets", so the two can't be confused. Later, the dashboard could have a selector for budgets or audited statements. They are separate datasets, never mapped onto each other line by line: the mapping is highly problematic (Henrik), and the audited statements count a larger group of organizations. Related to the note 21 item above.
 - **A normalized capital budget** (Henrik, 2026-12-18, lower priority). The operating budget comes first. What "normalized" means for capital is still to be worked out. We have no detailed capital files yet, only what the budget books and council agenda items say. The operating statement already shows the link between the two, $1,736.6 million going to capital in 2026. That money should be counted once if the two are ever shown together.
 
 ## Where this is heading
 
-Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for diagnosis (drilling down), comparisons and timelines. It's live since 2026-12-23. It is also meant as a prototype for the City, to encourage it to provide the service itself.
+Henrik's "top of the mountain" (2026-12-18): a public analytical dashboard for diagnosis (drilling down), comparisons and timelines. It's live since 2026-12-23. It is also meant as a prototype for the City, to encourage it to provide the service itself. Henrik's very rough prototype from years ago is on [Data Studio](https://datastudio.google.com/u/0/reporting/9ab99198-d006-4ee3-b56a-352c3d9905cd/page/p_mtiztjgsoc). Nobody has looked at it for this project yet.
 
 **Scope for now:** detailed budgets to statements (Henrik, 2026-12-18). Each year's detailed budget goes in, and a statement that reconciles to it by category comes out. Two things wait (Henrik): the full budgets of organizations such as TCHC, and the note 21 reconciliation. The budget book is used only as a check.
